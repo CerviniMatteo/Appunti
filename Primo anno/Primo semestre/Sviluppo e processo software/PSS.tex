@@ -1,0 +1,56 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[italian]{babel}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{amsmath, amssymb}
+\usepackage{listings}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage[utf8]{inputenc}
+\usepackage{tikz}
+
+\usetikzlibrary{arrows.meta, positioning, shapes, calc}
+
+\title{Processo e sviluppo software}
+\author{Matteo Cervini}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+\tableofcontents
+\newpage
+
+\section{CMM/CMMI, Ingegnerizzazione dei Requisiti, ORM, JPA, Clean Code e Clean Architecture}
+Il miglioramento dei processi (CMM/CMMI) e l'ingegnerizzazione dei requisiti sono la base per uno sviluppo software prevedibile e di qualità. Tecniche e pattern architetturali (ORM, JPA, Clean Code, Clean Architecture) supportano l'adozione pratica di tali processi, traducendo politiche e procedure in codice manutenibile e testabile.
+\input{introduzione.tex}
+
+\section{Requisiti}
+\input{requisiti.tex}
+
+\section{Ingegnerizzazione dei requisiti}
+\input{ingegnerizzazione_requisiti.tex}
+
+\section{Valutazione dei requisiti}
+\input{valutazione_requisiti.tex}
+
+
+\section{Documentazione dei requisiti}
+\input{documentazione_requisiti.tex}
+
+\section{Garanzia di Qualità dei Requisiti (Requirements Quality Assurance)}
+\input{garanzia_qualità_evoluzione_requisiti.tex}
+
+\section{Risk managment}
+\input{risk_managment.tex}
+
+
+\section{CMMI}
+\input{CMMI.tex}
+
+\end{document}

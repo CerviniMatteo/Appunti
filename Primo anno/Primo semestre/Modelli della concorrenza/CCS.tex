@@ -1,0 +1,1355 @@
+Applicare la semantica della programmazione sequenziale a quella
+concorrente non è possibile perchè non è sufficiente: triple di 
+hoare e stati della memoria.
+\section{Processo}
+Un \textbf{processo} è definito da:
+\begin{itemize}
+    \item \textbf{Nome}
+    \item \textbf{Interfaccia}:
+        \begin{itemize}
+            \item \textbf{Input}: tea
+            \item \textbf{Output}: $\overline{\text{coffee}}$
+        \end{itemize}
+    \item \textbf{Comportamento}
+    \item .: operatore di prefisso
+\end{itemize}
+Per far si che due interfacce comunichino una deve essere di input
+e una di output, o viceversa, sostanzialmente devono essere 
+complementari. \\
+La comunicazione viene denotata da un
+segmento che collega le interfacce.\\
+Queste non scambiano informazioni ma, impulsi di comunicazione. 
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8  \textwidth]{esempio_ccs.png}
+    \caption{Esempio di processo ccs}
+    \label{fig:esempio_di_processo_ccs}
+\end{figure}
+
+\section{Sintassi}
+\begin{itemize}
+    \item $K$: insieme di nomi di processo
+    \item $A$: insieme di nomi di interfaccia o porta 
+        di input
+    \item $\overline{A}=\{\overline{a} | a \in A\}$: insieme di nomi di interfacca 
+        o porta di output
+    \item $L = A \cup \overline{A}$: insieme delle etichette
+        delle porte 
+    \item $L = A \cup \overline{A} \cup \{\tau\} = L \cup \{\tau\}$
+        , con $\tau \not \in L$: 
+        insieme di tutte le possibili azioni  $\rightarrow$ 
+        $\tau$: i processi possono avere una struttura di sottoprocesso
+        che operano indipendentemente dall'ambiente. Queste azioni
+        però modificano lo stato del processo senza essere visibili.
+\end{itemize}
+
+\subsection{Espressioni CCS di processo}
+Definiamo le espressioni CCS con l'insieme \text{Pccs}, per induzione:
+\begin{enumerate}
+    \item \textbf{Nil(deadlock)} $\in$ Pccs: costante del linguaggio
+        che denota il deadlock
+    \item $c \in K \rightarrow c \in Pccs$: caso base. Nella $=^{def}$
+        C=Q è ammesso che C occorra nell'espressione Q, così definiamo
+        processi con comportamento infinito
+    \item Dati $P \in \text{Pccs}, \alpha \in \text{Act} 
+        \rightarrow (\alpha.P) \in \text{Pccs}$
+    \item \textbf{Somma:} $P_1, P_2 \in \text{Pccs} \rightarrow 
+        P_1 + P_2 \in \text{Pccs}$,in generale:
+        \begin{equation}
+            \sum_{i = 1}^{I}P_i
+        \end{equation}
+    con $I \subseteq \mathbb{N}$, inoltre se $I = \emptyset$:
+    \begin{equation}
+        \sum_{i = 1}^{I}P_i =^{def} Nil
+    \end{equation} 
+    \item \textbf{Composizione parallela:} $P_1, P_2 \in \text{Pccs} \rightarrow 
+        P_1 | P_2 \in \text{Pccs}$
+    \item \textbf{Restrizione:} $P \in \text{Pccs}, L \subseteq A, 
+        \rightarrow (P \backslash L) \in \text{Pccs}$: diamo
+        nomi locali al processo alle porte non visibili 
+        all'ambiente 
+    \item $P \in \text{Pccs}, f:\text{Act} \rightarrow \text{Act}
+        t.c. f(\tau)=\tau \wedge \forall a \in A: 
+        f(\overline{a}) = \overline{f(a)} \rightarrow (P[f]) \in \text{Pccs}$:
+        rinomino le porte
+\end{enumerate}
+Ogni Pccs è un processo
+\subsection{Sistemi di equazioni di procsso}
+Un sistema di equazioni è:
+\begin{equation}
+    \{C_1=^{def} Q_1, \cdots, C_n =^{def} Q_n\}
+\end{equation}
+dove $C_i \in K, Q_i \in$ Pccs e se $i \ne j \rightarrow C_i \ne Q_j$,
+ossia do a un identificatore una e una sola Pccs.
+
+\subsection{Precedenza tra gli operatori}
+
+Ordine decrescente di precedenza:
+\begin{enumerate}
+    \item Restrizione e rietichettatura;
+    \item Prefisso;
+    \item Composizione parallela;
+    \item Somma.
+\end{enumerate}
+
+\subsection{Richiamo della semantica intuitiva}
+
+\begin{itemize}
+    \item \textbf{Restrizione / nascondimento} $P \backslash L$: le azioni in $L$ non sono più visibili all’ambiente. 
+    Quando due processi interni si sincronizzano su un’azione nascosta, 
+    la transizione risultante diventa un’azione interna $\tau$.
+    \item \textbf{Prefisso} $a.P$ (o $\overline{a}.P$): il processo deve prima eseguire l’azione $a$ (input o output), poi comportarsi come $P$.
+    \item \textbf{Composizione parallela} $P \,|\, Q$: i due processi possono procedere in interleaving o sincronizzarsi
+    quando uno offre $\overline{a}$ e l’altro $a$.
+    \item \textbf{Somma / scelta} $P + Q$: rappresenta una scelta esterna tra due comportamenti; 
+    l’ambiente determina quale alternativa viene eseguita.
+\end{itemize}
+
+\subsection{Esempio 1}
+
+Definiamo $A$ senza parentesi:
+\begin{enumerate}
+    \item $A =^{\text{def}} \; in.B$
+    \item $B =^{\text{def}} \; in.C$
+    \item $C =^{\text{def}} \; \overline{out}.D$
+    \item $D =^{\text{def}} \; \overline{out}.A$
+\end{enumerate}
+
+Sistema CCS dove:
+\begin{itemize}
+    \item $A = \{in, out\}$
+    \item $K = \{A, B, C, D\}$
+\end{itemize}
+
+Applicando le sostituzioni ricorsive, otteniamo:
+\[
+A = in.B = in.in.C = in.in.\overline{out}.D = in.in.\overline{out}.\overline{out}.A
+\]
+
+\noindent
+quindi il sistema può essere descritto come:
+\[
+A =^{\text{def}} \; in.in.\overline{out}.\overline{out}.A
+\]
+
+Poiché $B$, $C$ e $D$ vengono sostituiti nella definizione ricorsiva, 
+si può ridefinire:
+\[
+K = \{A, \cancel{B}, \cancel{C}, \cancel{D}\}
+\]
+
+\paragraph{Comportamento.} 
+Il processo $A$ esegue ciclicamente due input seguiti da due output, 
+in maniera deterministica:
+\[
+\text{in}, \; \text{in}, \; \text{out}, \; \text{out}, \; \text{in}, \; \text{in}, \; \text{out}, \; \text{out}, \; \dots
+\]
+Non vi sono azioni interne $\tau$ poiché non è applicata alcuna restrizione.
+
+\vspace{1em}
+\hrule
+\vspace{1em}
+
+\subsection{Esempio 2}
+
+\[
+V =^{\text{def}} \; \text{dueeuro.big.collect.V} + \text{uneuro.little.collect.V}
+\]
+
+Sistema CCS dove:
+\begin{itemize}
+    \item $A = \{\text{dueeuro}, \text{big}, \text{collect}, \text{uneuro}, \text{little}\}$
+    \item $K = \{V\}$
+\end{itemize}
+
+\paragraph{Comportamento.}
+Il processo $V$ offre una \textbf{scelta esterna} tra due sequenze di azioni:
+\begin{itemize}
+    \item $\text{dueeuro} \rightarrow \text{big} \rightarrow \text{collect} \rightarrow V$
+    \item $\text{uneuro} \rightarrow \text{little} \rightarrow \text{collect} \rightarrow V$
+\end{itemize}
+
+Ogni volta che termina la sequenza, il sistema torna allo stato iniziale $V$, 
+quindi la definizione è ricorsiva e infinita.
+
+\paragraph{Tracciati possibili.}
+\begin{align*}
+    & \text{dueeuro}, \text{ big}, \text{ collect}, \text{ dueeuro}, \text{ big}, \text{ collect}, \dots \\
+    & \text{uneuro}, \text{ little}, \text{ collect}, \text{ dueeuro}, \text{ big}, \text{ collect}, \dots
+\end{align*}
+La scelta tra i due rami dipende dalle azioni offerte dall’ambiente.
+
+\vspace{1em}
+\hrule
+\vspace{1em}
+
+\subsection{Esempio 3}
+
+\begin{enumerate}
+    \item $S =^{\text{def}} \; T \backslash \{\text{deposita}, \text{estrae}\}$
+    \item $T =^{\text{def}} \; (P \,|\, B) \,|\, C$
+    \item $P =^{\text{def}} \; \text{produce}.\overline{\text{deposita}}.P$
+    \item $B =^{\text{def}} \; \text{deposita}.\overline{\text{estrae}}.B$
+    \item $C =^{\text{def}} \; \text{estrae}.\text{consuma}.C$
+\end{enumerate}
+
+Sistema CCS dove:
+\begin{itemize}
+    \item $K = \{S, T, P, B, C\}$
+    \item $A = \{\text{deposita}, \text{estrae}, \text{produce}, \text{consuma}\}$
+\end{itemize}
+
+\paragraph{Analisi del comportamento.}
+
+\begin{itemize}
+    \item $P$ produce un elemento e lo deposita nel buffer $B$ 
+    tramite la sincronizzazione tra $\overline{\text{deposita}}$ e $\text{deposita}$.
+    \item $B$ a sua volta lo estrae e lo passa al consumatore $C$ 
+    mediante la sincronizzazione su $\overline{\text{estrae}}$ e $\text{estrae}$.
+    \item $C$ infine consuma l’elemento e ripete il ciclo.
+\end{itemize}
+
+Le azioni di deposito ed estrazione sono nascoste 
+nella restrizione $\backslash \{\text{deposita}, \text{estrae}\}$, 
+quindi le sincronizzazioni corrispondenti diventano azioni interne $\tau$.
+
+\paragraph{Sequenza osservabile.}
+All’esterno, l’ambiente può osservare solo:
+\[
+\text{produce} \;\xrightarrow{\tau\tau}\; \text{consuma} \;\xrightarrow{\tau\tau}\; \text{produce} \;\xrightarrow{\tau\tau}\; \text{consuma} \;\dots
+\]
+dove le due transizioni interne $\tau$ corrispondono alle sincronizzazioni 
+su \textit{deposita} ed \textit{estrae}.
+
+\paragraph{Interpretazione.}
+Il sistema $S$ rappresenta una \textbf{pipeline produttore–buffer–consumatore}, 
+in cui il passaggio di dati tra i componenti è interno e invisibile all’ambiente.
+L’ambiente può solo osservare la produzione e il consumo degli elementi, 
+mentre le azioni intermedie avvengono internamente.
+
+\vspace{1em}
+\hrule
+\vspace{1em}
+
+\subsection{Esempio 4}
+
+\begin{enumerate}
+    \item $P =^{\text{def}} \; (B[f] \,|\, B[g]) \backslash \{\text{com}\}$
+    \item $B =^{\text{def}} \; \text{in}.\overline{\text{out}}.B$
+\end{enumerate}
+
+con $f(\text{out}) = \text{com}$, $g(\text{in}) = \text{com}$.
+
+\begin{itemize}
+    \item $K = \{P, B\}$;
+    \item $A = \{\text{in}, \text{out}, \text{com}\}$
+\end{itemize}
+
+\paragraph{Analisi.}
+\begin{itemize}
+    \item $B[f]$ rietichetta l’uscita $\text{out}$ in $\text{com}$;
+    \item $B[g]$ rietichetta l’ingresso $\text{in}$ in $\text{com}$;
+    \item la restrizione $\backslash \{\text{com}\}$ nasconde l’azione $\text{com}$,
+    quindi quando $B[f]$ e $B[g]$ si sincronizzano su $\text{com}$, 
+    l’interazione diventa una transizione interna $\tau$.
+\end{itemize}
+
+\paragraph{Comportamento.}
+L’intero sistema $P$ si comporta come un ciclo infinito di azioni interne:
+\[
+\tau \;\tau \;\tau \;\dots
+\]
+poiché ogni sincronizzazione su $\text{com}$ (che deriva da un $\text{out}$ di $B[f]$ e un $\text{in}$ di $B[g]$)
+è nascosta all’ambiente. Nessuna azione visibile rimane esposta.
+
+\vspace{1em}
+\hrule
+\vspace{1em}
+
+\subsection{Riepilogo}
+
+\begin{itemize}
+    \item Il \textbf{prefisso} impone un ordine sequenziale.
+    \item La \textbf{somma} rappresenta una scelta esterna tra alternative.
+    \item La \textbf{composizione parallela} consente interleaving e sincronizzazione.
+    \item La \textbf{restrizione} trasforma azioni nascoste in transizioni interne $\tau$.
+    \item La \textbf{rietichettatura} consente di rinominare le azioni per sincronizzare processi.
+\end{itemize}
+
+\paragraph{Esempi riassuntivi.}
+\begin{center}
+\begin{tabular}{ll}
+\hline
+Esempio & Comportamento osservabile \\
+\hline
+1 & $\text{in, in, out, out, in, in, out, out, } \dots$ \\
+2 & $(\text{dueeuro, big, collect})$ o $(\text{uneuro, little, collect})$, ricorsivo \\
+3 & $(\text{produce, consuma})$ ripetuto, con azioni interne $\tau$ \\
+4 & Solo transizioni interne $\tau$, nessuna azione visibile \\
+\hline
+\end{tabular}
+\end{center}
+
+\section{Semantica}
+
+\begin{itemize}
+    \item Per dare significato alla sintassi CCS usiamo la nozione di Sistema
+        di Transizioni Etichettato(Labelled Transistion System), una 
+        generalizzazione del concetto di Automa a Stati Finiti
+    \item Detto in modo informale, LTS permette di fornire una semantica alle
+        definizioni di processo
+\end{itemize}
+
+\subsection{LTS}
+
+Un \textbf{Labelled Transition System (LTS)} è una tripla:
+\begin{equation}
+    \mathcal{T} = (\mathcal{S}, \mathcal{A}, \{\, \xrightarrow{t} \mid t \in \mathcal{A} \,\})
+\end{equation}
+dove:
+
+\begin{itemize}
+    \item $\mathcal{S} \neq \emptyset$ è l'insieme degli stati, 
+          $\mathcal{A} \neq \emptyset$ è l'insieme delle azioni;
+    \item Per ogni $t \in \mathcal{A}$, $\xrightarrow{t} \subseteq \mathcal{S} \times \mathcal{S}$, 
+          ossia ogni $t$ definisce una relazione binaria sugli stati;
+    \item In generale, la terza componente può essere considerata come 
+          una \textbf{relazione ternaria di transizione}:
+          \[
+              \rightarrow \subseteq \mathcal{S} \times \mathcal{A} \times \mathcal{S},
+          \]
+          dove $(s,t,s') \in \rightarrow$ denota che lo stato $s$ evolve nello stato $s'$ tramite l'azione $t$;
+    \item Se $s \in \mathcal{S}$ è uno stato iniziale, allora
+          \[
+              s \xrightarrow{t} s' \quad \text{denota} \quad (s,t,s') \in \rightarrow;
+          \]
+    \item In alternativa, un LTS può essere definito come quadrupla 
+          $(\mathcal{S}, \mathcal{A}, \rightarrow, s_0)$ per evidenziare lo stato iniziale $s_0 \in \mathcal{S}$;
+    \item Nel contesto CCS, $\mathcal{S}$ sarà instanziato con le espressioni di processo $P_{CCS}$;
+    \item L'insieme delle azioni $\mathcal{A}$ sarà instanziato con $\text{Act}$, 
+          l'insieme di tutte le possibili azioni.
+\end{itemize}
+
+\subsection{Semantica per le espresssioni di processo}
+\begin{itemize}
+    \item Dati $\mathcal{S}$ e  $\mathcal{A}$, la relazione di transizione
+        $\rightarrow$ viene definita usando il calcolo di transizioni
+        descritto nelle prossime pagine
+    \item La semantica degli operatori e di Nil viene fornita mediante tale 
+        calcolo
+    \item Il calcolo descrive come gli operatori determinano il cambio di stato
+        di un processo
+    \item E' per questo che parliamo di calcolo di transizioni
+    \item Le regole del calcolo seguono la struttura  delle espressioni CCS:\\
+        \quad Le transizioni di un processo composto sono determinate dalle 
+            transizioni dei processi che lo compongono
+\end{itemize}
+
+\subsection{Regole di transizione}
+
+\subsubsection{Assioma}
+
+La regola base (prefisso/azione) è:
+
+\begin{equation}
+    \frac{}{\alpha.P \xrightarrow{\alpha} P} \quad (Act)
+\end{equation}
+
+Ciò significa:
+
+\begin{itemize}
+    \item Non ci sono prerequisiti affinché il processo $\alpha.P$ possa effettuare
+          la transizione $\alpha$ e comportarsi come il processo $P$.
+    \item Quindi la transizione $\alpha.P \xrightarrow{\alpha} P$ è sempre possibile:
+    \[
+        (\alpha.P, \alpha, P) \in \rightarrow
+    \]
+    \item In termini di relazioni etichettate:
+    \[
+        (\alpha.P, P) \in \xrightarrow{\alpha}
+    \]
+\end{itemize}
+
+\subsubsection{Esercizio}
+
+Consideriamo il processo:
+\begin{equation}
+    a.\overline{b}.Nil
+\end{equation}
+
+Applicando la transizione $\xrightarrow{a}$:
+\begin{equation}
+    \overline{b}.Nil
+\end{equation}
+
+Applicando la transizione $\xrightarrow{\overline{b}}$:
+\begin{equation}
+    Nil
+\end{equation}
+
+Formalmente, usando la regola $(Act)$:
+
+\begin{equation}
+    \frac{}{a.\overline{b}.Nil \xrightarrow{a} \overline{b}.Nil} \quad (Act)
+\end{equation}
+
+\begin{equation}
+    \frac{}{\overline{b}.Nil \xrightarrow{\overline{b}} Nil} \quad (Act)
+\end{equation}
+
+\subsubsection{Somma o scelta}
+
+La regola operazionale per la somma (scelta) è:
+
+\begin{equation}
+    \frac{P \xrightarrow{\alpha} P'}{P + Q \xrightarrow{\alpha} P'} \quad (Sum_1)
+\end{equation}
+
+Vale inoltre la proprietà commutativa:
+
+\begin{equation}
+    \frac{P \xrightarrow{\alpha} P'}{Q + P \xrightarrow{\alpha} P'} \quad (Sum_2)
+\end{equation}
+
+Generalizzando a un insieme di processi $\{P_i \mid i \in I\}$:
+
+\begin{equation}
+    \frac{P_j \xrightarrow{\alpha} P_j'}{\sum_{i \in I} P_i \xrightarrow{\alpha} P_j'} \quad (Sum_j), \; \forall j \in I
+\end{equation}
+
+La regola significa: se vale $P \xrightarrow{\alpha} P'$, allora tutte le somme in cui $P$ compare come addendo possono effettuare la transizione $\alpha$ e portarsi nello stato $P'$.
+
+\begin{equation}
+\begin{tikzpicture}[>=stealth, node distance=2cm]
+
+% Ovale principale
+\draw[rounded corners=30pt, thick, fill=purple!10] (-2, -0.5) rectangle (2, 1.5);
+\node at (0,1.8) {Sistema};
+
+% Nodi interni (processi)
+\node (P) at (-1,0.5) {$P$};
+\node (Plus) at (0, 0.5) {$+$};
+\node (Q) at (1, 0.5) {$Q$};
+
+% Nodi esterni (fuori dall'ovale) come ovali pieni
+\node[draw, ellipse, fill=purple!10, minimum width=2.5cm, minimum height=0.8cm] (P1) [left=2.5cm of P] {$P_1$};
+\node[draw, ellipse, fill=purple!10, minimum width=2.5cm, minimum height=0.8cm] (Pn) [below=2cm of P1] {$P_n$};
+\node[draw, ellipse, fill=purple!10, minimum width=2.5cm, minimum height=0.8cm] (Q1) [right=2.5cm of Q] {$Q_1$};
+\node[draw, ellipse, fill=purple!10, minimum width=2.5cm, minimum height=0.8cm] (Qn) [below=2cm of Q1] {$Q_n$};
+
+% Archi da P verso l'esterno
+\draw[->, thick] (P) -- node[above] {$\alpha_1$} (P1);
+\draw[->, thick] (P) -- node[below] {$\alpha_n$} (Pn);
+\node at ($(P1)!0.5!(Pn) + (-0.5,0)$) {$\cdots$};
+
+% Archi da Q verso l'esterno
+\draw[->, thick] (Q) -- node[above] {$\beta_1$} (Q1);
+\draw[->, thick] (Q) -- node[below] {$\beta_n$} (Qn);
+\node at ($(Q1)!0.5!(Qn) + (0.5,0)$) {$\cdots$};
+
+\end{tikzpicture}
+\end{equation}
+
+\subsubsection{Esercizio}
+
+Verifichiamo se vale:
+\begin{equation}
+    a.Nil + b.Nil \xrightarrow{a} Nil
+\end{equation}
+
+Usando le regole operative, il sistema di transizione per il processo CCS $a.Nil + b.Nil$ è derivato come segue:
+
+\begin{equation}
+    \cfrac{\frac{}{
+        \cfrac{a.Nil \xrightarrow{a} Nil}{a.Nil + b.Nil \xrightarrow{a} Nil}(Sum)
+    }{ }} \quad 
+\end{equation}
+
+\subsection{Osservazione 1}
+Siano $P, Q \in \text{Pccs}$, per le regole del calcolo vale quanto segue:
+\begin{itemize}
+    \item P + Q $\xrightarrow{\alpha}$ X sse Q + P $\xrightarrow{\alpha}$ X
+    \item P + P $\xrightarrow{\alpha}$ X sse P $\xrightarrow{\alpha}$ X
+    \item P + Nil $\xrightarrow{\alpha}$ X sse P $\xrightarrow{\alpha}$ X
+    \item P + (Q + R) $\xrightarrow{\alpha}$ X sse (P + Q) + R $\xrightarrow{\alpha}$ X
+\end{itemize}
+
+
+\subsection{Composizione parallela}
+\begin{equation}
+    \frac{P \xrightarrow{\alpha} P'}{P|Q \xrightarrow{\alpha} P'|Q}(Com_1)
+\end{equation}
+
+\begin{equation}
+    \frac{P \xrightarrow{\alpha} P'}{Q|P \xrightarrow{\alpha} Q|P'}(Com_2)
+\end{equation}
+
+\begin{equation}
+    \frac{P \xrightarrow{\alpha} P' \quad Q \xrightarrow{\overline{\alpha}} Q'}{P|Q \xrightarrow{\tau} P'|Q'}(Com_3)
+\end{equation}
+
+Com3 ci dice che: se P effettua una transzione $\alpha$ e Q una transizione
+co-$\alpha$ allora possono sincronizzarsi senza necessitare di scambio di 
+informazioni e il processo complessivo effettua un cambiamentl di stato
+senza che l'ambiente se ne accorga.
+
+\paragraph{Se i due processi non hanno transizioni interne otteniamo il seguente schema:}
+
+\begin{equation}
+\begin{tikzpicture}[>=latex, auto, node distance=3cm,
+    every state/.style={draw, rectangle, rounded corners=3mm, minimum height=10mm,
+    minimum width=45mm, fill=purple!10, font=\small}]
+
+% Stato iniziale e finale
+\node[state] (P) {$P \mid Q$};
+\node[state, below= of P] (PQ) {$P' \mid Q'$};
+
+% Transizione visibile
+\path[->] (P) edge node {$\tau$} (PQ);
+
+\end{tikzpicture}
+\end{equation}
+
+
+\paragraph{Se i due processi hanno ciascuno n transizioni interne otteniamo il seguente schema:}
+\begin{equation}
+\begin{tikzpicture}[>=latex, auto,
+    every state/.style={draw, rectangle, rounded corners=3mm, minimum height=10mm,
+    minimum width=25mm, fill=purple!10, font=\small}]
+
+% Nodo iniziale
+\node[state] (PQ) {$P \mid Q$};
+
+% Nodi intermedi allineati sotto PQ, distanza laterale 1cm
+\node[state, below=3cm of PQ, xshift=-4.5cm] (P1) {$P_1 \mid Q$};
+\node[state, below=3cm of PQ, xshift=-1.5cm] (Pn) {$P_n \mid Q$};
+\node[state, below=3cm of PQ, xshift=1.5cm] (Q1) {$P \mid Q_1$};
+\node[state, below=3cm of PQ, xshift=4.5cm] (Qn) {$P \mid Q_n$};
+
+% Archi dalle transizioni interne
+\path[->] (PQ) edge node[right] {$\alpha_1 \ \cdots$} (P1)
+          (PQ) edge node[right] {$\alpha_n$} (Pn)
+          (PQ) edge node[right] {$\beta_1 \ \cdots$} (Q1)
+          (PQ) edge node[right] {$\beta_n$} (Qn);
+
+% Nodo finale centrato sotto PQ
+\node[state, below=6cm of PQ] (PQf) {$P' \mid Q'$};
+
+% Archi τ verso il risultato finale
+\path[->] (P1) edge node[left] {$\tau$} (PQf)
+          (Pn) edge node[left] {$\tau$} (PQf)
+          (Q1) edge node[right] {$\tau$} (PQf)
+          (Qn) edge node[right] {$\tau$} (PQf);
+
+\end{tikzpicture}
+\end{equation}
+
+\subsubsection{Esercizio}
+
+Verifichiamo se vale:
+\begin{equation}
+    a.P | \overline{a}.Q
+\end{equation}
+
+\begin{equation}
+\begin{tikzpicture}[>=latex, auto, node distance=1.5cm,
+    every state/.style={draw, rectangle, rounded corners=3mm, minimum height=10mm, 
+    minimum width=45mm, fill=purple!10, font=\small}]
+
+% Stati
+\node[state] (S0) {$(a.P \mid \overline{a}.Q)$};
+\node[state, below left=of S0] (S1) {$(P \mid \overline{a}.Q)$};
+\node[state, below right=of S0] (S2) {$(a.P \mid Q)$};
+\node[state, below=of S0, yshift=-3cm] (S3) {$(P \mid Q)$};
+
+% Transizioni etichettate
+\path[->] 
+    (S0) edge node[left] {$a$} (S1)
+    (S0) edge node[right] {$\overline{a}$} (S2)
+    (S1) edge node[left] {$\overline{a}$} (S3)
+    (S2) edge node[right] {$a$} (S3)
+    (S1) edge[bend left] node[above] {$\tau$} (S3)
+    (S2) edge[bend right] node[above] {$\tau$} (S3);
+
+\end{tikzpicture}
+\end{equation}
+Avendo disegnato il sistema, usando le regole operative, il sistema di transizione per il processo CCS
+ $a.P | \overline{a}.Q$ è derivato come segue:
+\begin{enumerate}
+    \item Effettuo la transizione sinistra $\xrightarrow{a}$
+
+    \begin{itemize}
+        \item Effettuo una $\xrightarrow{a}$ da $P$:
+        \begin{equation}
+            \bigfrac{
+                \bigfrac{}{a.P \xrightarrow{a} P}\quad (\text{Act})
+            }{
+                a.P \mid \overline{a}.Q \xrightarrow{a} P \mid \overline{a}.Q
+            }
+            \quad (\text{Com1}) 
+        \end{equation}
+
+        \item Ora effettuo una $\xrightarrow{\overline{a}}$ da $Q$:
+        \begin{equation}
+            \bigfrac{
+                \bigfrac{}{\overline{a}.Q \xrightarrow{\overline{a}} Q}\quad (\text{Act})
+            }{
+                P \mid \overline{a}.Q \xrightarrow{\overline{a}} P \mid Q
+            }
+            \quad (\text{Com2}) 
+        \end{equation}
+    \end{itemize}
+
+    \item Effettuo la transizione destra $\xrightarrow{\overline{a}}$
+
+    \begin{itemize}
+        \item Effettuo una $\xrightarrow{\overline{a}}$ da $Q$:
+        \begin{equation}
+            \bigfrac{
+                \bigfrac{}{\overline{a}.Q \xrightarrow{\overline{a}} Q}\quad (\text{Act})
+            }{
+                a.P \mid \overline{a}.Q \xrightarrow{\overline{a}} a.P \mid Q
+            }
+            \quad (\text{Com2}) 
+        \end{equation}
+
+        \item Ora effettuo una $\xrightarrow{a}$ da $P$:
+        \begin{equation}
+            \bigfrac{
+                \bigfrac{}{a.P \xrightarrow{a} P}\quad (\text{Act})
+            }{
+                a.P \mid Q \xrightarrow{a} P \mid Q
+            }
+            \quad (\text{Com1})
+        \end{equation}
+    \end{itemize}
+
+    \item Se invece effettuo una $\tau$ transizione dai due nodi esterni:
+    \begin{equation}
+        \bigfrac{
+            \bigfrac{}{a.P \xrightarrow{a} P} \; (\text{Act})
+            \quad
+            \bigfrac{}{\overline{a}.Q \xrightarrow{\overline{a}} Q} \; (\text{Act})
+        }{
+            a.P \mid Q \xrightarrow{\tau} P \mid Q
+        }
+        \quad (\text{Com3})
+    \end{equation}
+\end{enumerate}
+
+\subsubsection{Significato della composizione parallela}
+\begin{itemize}
+    \item Le regole $(Com_1)$ e $(Com_2)$ per | mostrano che siamo nel caso
+        di simulazione sequenziale non-deterministca: uno dei due processi
+        può fare una transizione, mentre l'altro non si muove(interleaving)
+    \item La regola $(Com_3)$ mostra la sincronizzazione di due processi e 
+        l'avanzamento in parallelo
+    \item Per effetto della semantica di |, la composizione parallela di due
+        processi può dar luogo a numerose transizioni
+\end{itemize}
+
+\subsection{Restrizione }
+\begin{equation}
+    \frac{P \xrightarrow{\alpha} P'}{P \backslash L \xrightarrow{\alpha} P' \backslash L}(Res)
+\end{equation}
+dove $a, \overline{a} \not \in L$
+
+\subsubsection{Esercizio}
+\begin{equation}
+    a.P | \overline{a}.Q \backslash \{a\}
+\end{equation}
+Non è dimostrabile nè:
+\begin{equation}
+    (a.P|\overline{a}.P \backslash \{a\} \xrightarrow{a} (P|\overline{a}.Q \backslash \{a\}))
+\end{equation}
+nè:
+\begin{equation}
+\begin{tikzpicture}[>=latex, auto, node distance=4cm,
+    every state/.style={draw, rectangle, rounded corners=3mm, minimum height=10mm, 
+    minimum width=50mm, fill=purple!10, font=\small}]
+
+% Stato iniziale
+\node[state] (S0) {$(a.P \mid \overline{a}.Q) \setminus \{a\}$};
+
+% Stato successivo
+\node[state, below of=S0] (S1) {$(P \mid Q) \setminus \{a\}$};
+
+% Transizione τ
+\path[->, thick] (S0) edge node[right] {$\tau$} (S1);
+
+\end{tikzpicture}
+\end{equation}
+
+\subsection{Rietichettatura}
+\begin{equation}
+    \frac{P\xrightarrow{\alpha}P'}{P[f]\xrightarrow{f(\alpha)P'[f]}}(Rel)
+\end{equation}
+
+\subsubsection{Esempio}
+\begin{equation}
+    B =^{def} in.\overline{out}.B
+\end{equation}
+\begin{center}
+    dove g(in)=com
+\end{center}
+\begin{equation}
+            \bigfrac{
+                \bigfrac{}{in.\overline{out}.B \xrightarrow{in} \overline{out}.B}\quad (\text{Act})
+            }{
+                (in.\overline{out}.B)[g] \xrightarrow{g(in)} (\overline{out}.B)[g]
+            }
+            \quad (\text{Rel})
+        \end{equation}
+
+\subsection{Costanti}
+\begin{equation}
+    \frac{P \xrightarrow{\alpha}P'}{K \xrightarrow{\alpha}P'}\text{(Rel),\ \ se}\ K=^{def}P
+\end{equation}
+
+\subsubsection{Esempio}
+\begin{equation}
+    B =^{def} in.\overline{out}.B
+\end{equation}
+\begin{equation}
+            \bigfrac{
+                \bigfrac{}{in.\overline{out}.B \xrightarrow{in} \overline{out}.B}\quad (\text{Act})
+            }{
+                B \xrightarrow{in} \overline{out}.B
+            }
+            \quad (\text{Rel})
+        \end{equation}
+
+\subsection{Commenti sulle regole di calcolo}
+\begin{itemize}
+    \item Nessuna regola per Nil$\rightarrow$
+        \begin{itemize}
+            \item Non ci sono transizioni in uscita da Nil
+            \item Il significato di Nil è quello di un processo in deadlock
+        \end{itemize}
+    \item La regola $(Com_3)$ è l'unica con due premesse, le altri ne hanno una, 
+        questo semplifica molto la ricerca di una prova per dimostrare che esiste
+        una transizione A$\xrightarrow{\alpha}B$
+    \item Il calcolo assume che le azioni siano elementari, non ulteriormente scomponibili
+    \item I combinatori + e | occorrono nella conclusione di due o più regole
+    \item Dalle regole non è chiaro se i connettivi siano interdefinibili
+\end{itemize}
+
+\subsubsection{Esempio}
+
+\begin{align}
+S &\stackrel{def}{=} T \setminus \{\text{deposita}, \text{estrae}\} \\[4pt]
+T &\stackrel{def}{=} (P \mid B) \mid C \\[4pt]
+P &\stackrel{def}{=} \text{produce}.\overline{\text{deposita}}.P \\[4pt]
+B &\stackrel{def}{=} \text{deposita}.\overline{\text{estrae}}.B \\[4pt]
+C &\stackrel{def}{=} \text{estrae}.\text{consuma}.C
+\end{align}
+
+         
+Tramite gli LTS siamo in grado di attribuire un significato alle espressioni
+CCS e le regole del calcolo permettono di giustificare il seguente LTS
+
+\subsection{Buffer}
+L'apice è la capacità del buffer, il pedice indica la quale quantità contiene
+il buffer(in bit)
+\subsubsection{Buffer a capacità 1}
+Scrivo sul buffer:
+\begin{equation}
+    B_0^1 =^{def} in.B_1^1
+\end{equation}
+Leggo il buffer:
+\begin{equation}
+    B_1^1 =^{def} \overline{out}.B_0^1
+\end{equation}
+Scrivo un unica espressione CCS per la lettura e scrittura:
+\begin{equation}
+    B_0^1 =^{def} in.\overline{out}.B_0^1
+\end{equation}
+\subsubsection{Buffer a capacità 2}
+Scrivo sul buffer:
+\begin{equation}
+    B_0^2 =^{def} in.B_1^2
+\end{equation}
+Leggo il buffer oppure scrivo di nuovo:
+\begin{equation}
+    B_1^2 =^{def} \overline{out}.B_0^2 + in.B_2^2 
+\end{equation}
+Leggo da buffer pieno:
+\begin{equation}
+    B_2^2 =^{def} \overline{out}.B_1^2
+\end{equation}
+\begin{equation}
+\begin{tikzpicture}[>=latex, auto, node distance=15mm, 
+    every state/.style={draw, rectangle, rounded corners=3mm, minimum height=10mm, 
+    minimum width=25mm, fill=purple!10, font=\small}]
+
+    % Stati
+    \node[state] (B0) {$B_0^2$};
+    \node[state] (B1) [right=of B0] {$B_1^2$};
+    \node[state] (B2) [right=of B1] {$B_2^2$};
+
+    % Transizioni
+    \path[->]
+        (B0) edge[bend left] node {in} (B1)
+        (B1) edge[bend left] node {$\overline{out}$} (B0)
+
+        (B1) edge[bend left] node {in} (B2)
+        (B2) edge[bend left] node {$\overline{out}$} (B1);
+\end{tikzpicture}    
+\end{equation}
+
+Metto in parallelo due buffer a capacità 1:
+\begin{equation}
+    D =^{def} B_0^1 | B_0^1 
+\end{equation}
+\begin{equation}
+    B_0^1 =^{def} in.\overline{out}.B_0^1 
+\end{equation}
+
+\begin{equation}
+\begin{tikzpicture}[>=latex, auto, node distance=15mm, 
+    every state/.style={draw, rectangle, rounded corners=3mm, minimum height=10mm, 
+    minimum width=25mm, fill=purple!10, font=\small}]
+
+\node[state] (Q) {$B_0^1 | B_0^1$};
+\node[state, below of=Q, yshift=-0.5cm, xshift=-2.5cm] (Q1) {$B_1^1 | B_0^1$};
+\node[state, right of=Q1, xshift=3.5cm] (Q2) {$B_0^1 | B_1^1$};
+\node[state, below of=Q, yshift=-3cm] (Q3) {$B_1^1 | B_1^1$};
+
+\path[->] (Q) edge[bend right] node[left] {in} (Q1);
+\path[->] (Q1) edge[bend right] node[left] {in} (Q3);
+\path[->] (Q3) edge[bend right] node[right] {$\overline{out}$} (Q2);
+\path[->] (Q2) edge[bend right] node[right] {$\overline{out}$} (Q);
+\path[->] (Q1) edge[bend right] node[left] {$\overline{out}$} (Q);
+\path[->] (Q3) edge[bend right] node[left] {$\overline{out}$} (Q1);
+\path[->] (Q) edge[bend right] node[right] {in} (Q2);
+\path[->] (Q2) edge[bend right] node[right] {in} (Q3);
+    \end{tikzpicture}
+\end{equation}
+
+Ora realizziamo il buffer in modo da mostrae all'esterno unicamente 
+la porta di input del primo e quella di output del secondo, e il resto
+è nascosto all'ambiente e avviene internamente così che il primo
+passi il dato al secondo:
+\begin{equation}
+    Tpb =^{def} (ib | ob) \backslash \{com\}
+\end{equation}
+\begin{equation}
+    ib =^{def} in.\overline{com}.ib
+\end{equation}
+\begin{equation}
+    ob =^{def} com.\overline{out}.ob
+\end{equation}
+In alternativa:
+\begin{equation}
+    Tpb' =^{def} (B[f] | B[g]) \backslash \{com\}
+\end{equation}
+\begin{equation}
+    b = ^{def} in.\overline{out}.B
+\end{equation}
+\begin{center}
+    dove f(out)=com, g(in)=com
+\end{center}
+
+\section{Uguaglianza di processi}
+\subsection{Intuizioni}
+\begin{itemize}
+    \item Due processi CCS sono uguali se si comportano allo stesso modo 
+        rispetto all'ambiente
+    \item L'ambiente non percepisce differenze nel comportamento dei due processi
+    \item Siano:
+        Erogatore di lezioni cicliche:
+        \begin{equation}
+            S = \overline{lezione}.S
+        \end{equation}
+        Erogatore cicliclo di caffè:
+        \begin{equation}
+            M =^{def} coin.\overline{\text{caffè}}.M
+        \end{equation}
+        Erogatore lezioni e caffè:
+        \begin{equation}
+            LP =^{def} \overline{lezione}.\overline{coin}.\text{caffè}.LP
+        \end{equation}
+    \item Definisco U, e mi chiedo se si comporti come S:
+        \begin{equation}
+            U =^{def} (LP | M) \backslash \text{\{coin, caffe\}}
+        \end{equation}
+\end{itemize}
+
+\begin{equation}
+\begin{tikzpicture}[>=latex, auto, node distance=15mm, 
+    every state/.style={draw, rectangle, rounded corners=3mm, minimum height=10mm, 
+    minimum width=25mm, fill=purple!10, font=\small}]
+
+\node[state] (S0) {S};
+
+\path [->] (S0) edge[loop above] node {$\overline{\text{lezione}}$} (S0);
+
+\end{tikzpicture}
+\end{equation}
+
+\begin{equation}
+\begin{tikzpicture}[>=latex, auto, node distance=15mm, 
+    every state/.style={draw, rectangle, rounded corners=3mm, minimum height=10mm, 
+    minimum width=25mm, fill=purple!10, font=\small}]
+
+  % Stati
+  \node[state] (M0) {$\text{coin}.\overline{\text{caffè}}.M$};
+  \node[state,right=of M0] (M1) {$\overline{\text{caffè}}.M$};
+
+  % Transizioni
+  \path [->]
+    (M0) edge[bend left] node {coin} (M1)
+    (M1) edge[bend left] node {$\overline{\text{caffè}}$} (M0);
+
+\end{tikzpicture}
+\end{equation}
+
+\begin{equation}
+\begin{tikzpicture}[>=latex, auto, node distance=15mm, 
+    every state/.style={draw, rectangle, rounded corners=3mm, minimum height=10mm, 
+    minimum width=25mm, fill=purple!10, font=\small}]
+
+% Stati
+\node[state] (LP0) {$\overline{\text{lezione}}.\overline{\text{coin}}.\text{caffè}.LP$};
+\node[state,right=of LP0] (LP1) {$\overline{\text{coin}}.\text{caffè}.M$};
+\node[state,right=of LP1] (LP2) {$\text{caffè}.M$};
+
+% Transizioni
+\path [->]
+(LP0) edge node {$\overline{\text{lezione}}$} (LP1)
+(LP1) edge node {$\overline{\text{coin}}$} (LP2)
+(LP2) edge[bend left] node {caffè} (LP0);
+
+\end{tikzpicture}
+ \end{equation}
+
+\begin{equation}
+\begin{tikzpicture}[>=latex, auto, node distance=25mm, 
+    every state/.style={draw, rectangle, rounded corners=3mm, minimum height=10mm, 
+    minimum width=25mm, fill=purple!10, font=\small}]
+% Nodi con array per multilinea
+\node[state] (U) {$\begin{array}{c} U =^{def} (\overline{\text{lezione.coin}}.\text{caffè.LP} \,|\, \text{coin}.\overline{\text{caffè}}.\text{M}) \\ \backslash\{\text{coin, caffè}\} \end{array}$};
+
+\node[state, below of=U] (LP1) {$\begin{array}{c} (\overline{\text{coin}}.\text{caffè.LP} \,|\, \text{coin}.\overline{\text{caffè}}.\text{M}) \\ \backslash\{\text{coin, caffè}\} \end{array}$};
+
+\node[state, below of=LP1] (LP2) {$\begin{array}{c} (\text{caffè.LP} \,|\, \text{coin}.\overline{\text{caffè}}.\text{M}) \\ \backslash\{\text{coin, caffè}\} \end{array}$};
+
+% Transizioni
+\path [->] (U) edge [bend left] node[right] {$\overline{lezione}$} (LP1);
+\path [->] (LP1) edge [bend right] node[right] {$\tau$} (LP2);
+\path [->] (LP2) edge [bend left=80] node[left] {$\tau$} (U);
+
+\end{tikzpicture}
+\end{equation}
+
+
+\begin{itemize}
+    \item Sia la specifica $S=^{def}\overline{\text{lezione}}$.S che l'implementazione
+        (LP | M)$\backslash$\{coin, caffè\} interagiscono con l'ambiente in modo 
+        ciclico erogando lezioni
+    \item Dal punto di vista dell'ambiente sono equivalenti anche se internamente
+        l'implementazione da delle sincronizzazioni internet
+    \item In realtà l'implementazione appare come una scatola nera che eroga
+        continuamente lezioni
+    \item Il mondo esterno di mette in comunicazione con i due sistemi
+        in questione esattamente alla stessa maniera
+    \item Dato che $\overline{lezione}$ è l'unico modo che ha il mondo esterno
+        di interagire sia con la specifica che con il sistema e questa interazione
+        per entrambi i sistemi dura all'infinito, c'è il sospetto che essi siano uguali
+    \item Serve una nozione di uguaglianza
+    \item Tale nozione di equivalenza su Pccs è che sia sostituitiva:
+        \begin{itemize}
+            \item Se le espressioni A e B sono uguali, secondo una nozione 
+                fissata che ci siamo dati e nell'espressione CCS C occorre A,
+                allora il risultato di rimpiazzare con l'espressione CCS B una o 
+                più occorrenze di A in C, produce una nuova espressione che è uguale,
+                secondo la nozione fissata che si ciamo dati, a can
+            \item Questa proprietà si chiama congruenza
+        \end{itemize}
+\end{itemize}
+
+\subsection{Congruenza CCS}
+Sia $\mathcal{R} \subseteq \text{Pccs} \times \text{Pccs}$ una relazione di equivalenza.
+Diremo che $\mathcal{R}$ è una congruenza CCS see per ogni P e Q tale che
+(P,Q) $\in \mathcal{R}$ vale quanto segue:
+\begin{itemize}
+    \item $\forall \alpha \in$ Act, $\quad (\alpha.P,\alpha.Q) \in \mathcal{R}$
+    \item $\forall T \in$ Act, $\quad (P+T,Q+T) \in \mathcal{R}$
+    \item $\forall \alpha \in$ Act, $\quad (P|T,Q|T) \in \mathcal{R}$
+    \item $\forall L \subseteq A, \quad (P\backslash L,Q \backslash L) \in \mathcal{R}$
+    \item $\forall f:A \rightarrow A, \quad (P[f],Q[f]) \in A$
+\end{itemize}
+
+Se una relazione $\mathcal{R}$ è una congruenza e vale che (P,Q) $\in \mathcal{R}$
+allora P può sostituire Q e viceversa in ogni contesto:
+\begin{itemize}
+    \item P potrebbe essere una specifica più dettagliata di Q e quindi si può 
+        passare da P a Q  a seconda delle esigenze di analisi:
+
+        \textbf{\color{purple}Model-based devolpment through refinement}
+    \item P potrebbe essere un'implementazione più efficiente di Q e quindi
+        la sostituzione di Q con P all'interno di apparati/programmi che contengono
+        Q come componente garantisce che l'apparato/programma risultante si comporti
+        come l'originale
+
+        \textbf{\color{purple}Ottimizzazione}
+\end{itemize}
+
+\subsection{Isomorfismo come nozione di uguaglianza}
+\begin{itemize}
+    \item Un candidato naturale per definire l'uguaglianza tra processi è 
+        l'isomorfismo tra LTS:
+            \begin{itemize}
+                \item Due espressioni CCS A e B sono uguali sse i loro LTS
+                    sono isomorfi
+                \item In tale caso scriveremo $\equiv_{iso}$
+            \end{itemize}
+    \item In altri termini due processi sono considerati uguali dal punto di vista
+            comportamentale quando i rispettivi LTS sono isomorfismo
+    \item La relazione $\equiv_{iso}$ è troppo restrittiva:
+            \begin{equation}
+                X =^{def} a.X
+            \end{equation}
+            \begin{equation}
+                Y =^{def} a.a.Y
+            \end{equation}
+        Vale che:
+            \begin{equation}
+                X \not\equiv_{iso} Y
+            \end{equation}
+        nonostante l'ambiente possa interagire con X e Y allo stesso modo
+    \item Detto matematicamente $\equiv_{iso}$ è troppo fine, costruisce troppe
+        classi di equivalenza
+    \item L'idea è quella di rilassare la relazione $\equiv_{iso}$, in un certo
+            senso trovare una relazione $\equiv_?$ la cui definizione accorpi
+            più classi di equivalenza di $\equiv_{iso}$:
+            \begin{equation}
+                X \equiv_{iso} Y \quad \text{implica} X \equiv_? Y
+            \end{equation}
+    \item Deve essere una congruenza rispetto agli operatori ccs
+    
+            \textbf{\color{purple}Sostituitivà}
+    \item Deve valere la  \textbf{\color{purple}preservazione del deadlock:}
+            \begin{itemize}
+                \item Se X $\equiv_?$Y, allora X va in deadlock se e solo Y va in deadlock
+            \end{itemize} 
+\end{itemize}
+
+\subsection{Tracce}
+\begin{itemize}
+    \item Informalmente: due processi vengono definiti uguale se eseguono le stesse sequenze di azioni
+    \item Formalmente:
+    \begin{equation}
+        \text{Sia Act*} = \bigcup_{n \in \mathcal{N}} \text{Act}^n
+    \end{equation}
+    \item Una  \textbf{\color{purple}traccia} un elemento di Act*
+    \item Estendiamo la relazione ternaria $\rightarrow \subseteq$ Pccs $\times$
+        Act $\times$ Pccs all'insieme Pccs $\times$
+        Act* $\times$ Pccs, e scriviamo P $\xrightarrow{w}$ Q quando (P, w, Q)$\in \rightarrow$
+    \item Definiamo la relazione $\rightarrow$ per riduzione se $w \i$ Act*
+        come segue:
+        \begin{itemize}
+            \item Caso base, w=$\epsilon: \forall P \in$ Pcss, (P, $\epsilon$,P) $\in \rightarrow$
+            \item Caso induttivo, w=$\alpha$x, dove $\alpha \in$ Act
+                e x $\in$ Act*: se esiste P' $\in$ Pccs tale (P,$\alpha$,P')
+                $\in \rightarrow$ e (P,x,Q) $\in \rightarrow$ allora (P,w,Q) 
+                $\in \rightarrow$
+                    
+        \end{itemize}
+    \item Definiamo allora $\sim^T \subseteq$ Pccs $\times$ Pccs come segue:
+        \begin{equation}
+            P \sim^T Q \quad \text{sse Tracce(P) = Tracce(Q)}
+        \end{equation}
+    \item Quando vale $P \sim^T$ Q diremo che \textbf{\color{purple} P è
+        equivalente rispetto alle tracce a Q}
+    \item La relazione $\sim^T$ è di equivalenza
+    \item Se P $\equiv_{iso}$ Q, allora P $\sim^T$ Q
+    \item La relazione $\sim^T$ è di congruenza:
+    
+
+    Dimostrazione per induzione strutturale sulla sintassi CCS:
+    
+    Casi del +: supponiamo valga P $\sim_T$Q, quindi vale Tracce(P)=Tracce(Q):
+        \begin{equation}
+            \text{Tracce(P+R) = Tracce(P)+Tracce(R)}
+        \end{equation}
+        \begin{equation}
+            \text{= Tracce(Q)+Tracce(R)}
+        \end{equation}
+        \begin{equation}
+            \text{= Tracce(Q+R)}
+        \end{equation}
+    \item Il problema dell'equivalenza delle tracce è il problema di decidere
+        se vale P $\sim^T$Q
+    \item Il problema di decidire P $\sim^T$ viene ridotto al problema di decidere
+        se due automi a stati finiti accettano lo stesso linguaggio
+    \item A tale scopo dato un processo P, il suo LTS viene trasformato in automa a stati finiti
+        rendendo accettanti tutti gli stati
+    \item a questo punto dati due processi P e Q è sufficiente confrontare gli
+        automi ottenuto dalla riduzione:
+    
+        Il problema dell'equivalenze delle tracce è: \textbf{\color{purple} PSPACE-completo} 
+\end{itemize}
+
+\subsubsection{Esempio}
+Consideriamo come specifica l'espressione CCS:
+\begin{equation}
+    (L|M)\backslash\{\text{coin,caffè}\}
+\end{equation}
+Dove L è implementato come:
+\begin{equation}
+    L =^{def} \overline{\text{coin}}.\text{caffè}.L
+\end{equation}
+Abbiamo in mente due implementazioni di M:
+\begin{equation}
+    M_1 =^{def} \text{coin}.(\overline{\text{caffè}}.M_1+\text{coin}.\overline{\text{tea}}.M_1)
+\end{equation}
+\begin{equation}
+    M_2 =^{def} \text{coin}.\overline{\text{caffè}}.M_2+\text{coin.coin}.\overline{\text{tea}}.M_2
+\end{equation}
+e ci domandiamo se:
+\begin{equation}
+    (L \mid M_1)\backslash\{\text{coin, caffè}\} \quad \text{e} \quad (L \mid M_2)\backslash\{\text{coin, caffè}\}
+\end{equation}
+si comportino alla stessa maniera.\\
+Iniziamo a rispondere alla domanda:$M_1 \sim^T M_2$?\\
+Guardiamo i due LTS:
+\begin{equation}
+\begin{tikzpicture}[>=latex, auto, node distance=25mm, 
+    every state/.style={draw, rectangle, rounded corners=3mm, minimum height=10mm, 
+    minimum width=25mm, fill=purple!10, font=\small}]
+
+% =====================
+%        M1
+% =====================
+
+\node[state] (M1) {$M_1 =^{def}\ \text{coin}.(\overline{\text{caffè}}.M_1 + \text{coin}.\overline{\text{tea}}.M_1)$};
+
+\node[state, below of=M1] (M1caff) {$\overline{\text{caffè}}.M_1 + \text{coin}.\overline{\text{tea}}.M_1$};
+
+\node[state, below of=M1caff] (M1tea) {$\overline{\text{tea}}.M_1$};
+
+% Transizioni M1 con direzioni
+\path[->] (M1) edge node[left] {coin} (M1caff);
+
+\path[->] (M1caff) edge[bend right] node[right] {$\overline{\text{caffè}}$} (M1);
+
+\path[->] (M1caff) edge node[right] {coin} (M1tea);
+
+\path[->] (M1tea) edge[bend left=40mm] node[left] {$\overline{\text{tea}}$} (M1);
+
+
+
+% =====================
+%        M2
+% =====================
+
+\node[state, below of=M1caff, yshift=-3cm] (M2) {$M_2 =^{def}\ \text{coin}.\overline{\text{caffè}}.M_2 + \text{coin.coin}.\overline{\text{tea}}.M_2$};
+
+\node[state, below of=M2, xshift=-4cm] (M2caff) {$\overline{\text{caffè}}.M_2$};
+
+\node[state, right of=M2caff, xshift=4cm] (M2coin) {$\text{coin}.\overline{\text{tea}}.M_2$};
+
+\node[state, below of=M2coin] (M2tea) {$\overline{\text{tea}}.M_2$};
+
+% Transizioni M2 con direzioni
+\path[->] (M2) edge node[left] {coin} (M2caff);
+
+\path[->] (M2) edge node[right] {coin} (M2coin);
+
+\path[->] (M2caff) edge[bend right] node[right] {$\overline{\text{caffè}}$} (M2);
+
+\path[->] (M2coin) edge node[left] {coin} (M2tea);
+
+\path[->] (M2tea) edge[bend left=-40mm] node[right] {$\overline{\text{tea}}$} (M2);
+
+\end{tikzpicture}
+\end{equation}
+
+Allora:
+\begin{itemize}
+    \item Tracce($M_1$) = Tracce($M_2$)
+    \item Per definizione di $\sim^T$ vale $M_1 \sim^T M_2$
+    \item Dato che $\sim^T$ è una congruenza:
+        \begin{equation}
+            (L \mid M_1)\backslash\{\text{coin, caffè}\} \sim^T \quad (L \mid M_2)\backslash\{\text{coin, caffè}\}
+        \end{equation}  
+    \item Guardiamo i sistemi di transizione:
+\end{itemize}
+
+\begin{tikzpicture}[>=latex, auto, node distance=15mm, 
+    every state/.style={draw, rectangle, rounded corners=3mm, minimum height=10mm, 
+    minimum width=25mm, fill=purple!10, font=\small}]
+
+% ================= M1 =================
+\node[state] (M1) {
+\small
+$(L \mid M_1)\backslash\{\text{coin,caffè}\}
+=^{def} ((\overline{\text{coin}}.\text{caffè}.L) 
+\mid (\text{coin}.(\overline{\text{caffè}}.M_1 + 
+\text{coin}.\overline{\text{tea}}.M_1)))\backslash\{\text{coin,caffè}\}$
+};
+
+\node[state, below=of M1] (M1caff) {
+\small
+$(\text{caffè}.L 
+\mid (\overline{\text{caffè}}.M_1 
++ \text{coin}.\overline{\text{tea}}.M_1))\backslash\{\text{coin,caffè}\}$
+};
+
+\path [->] (M1) edge[bend left] node[right] {$\tau$} (M1caff)
+      (M1caff) edge[bend left] node[left] {$\tau$} (M1);
+
+% ================= M2 =================
+\node[state, below=4.7cm of M1caff] (M2) {
+\small
+$(L \mid M_2)\backslash\{\text{coin,caffè}\}
+=^{def} ((\overline{\text{coin}}.\text{caffè}.L)
+\mid (\text{coin}.(\overline{\text{caffè}}.M_2 +
+\text{coin}.\overline{\text{tea}}.M_2)))\backslash\{\text{coin,caffè}\}$
+};
+
+\node[state, below=of M2] (M2caff) {
+\small
+$(\text{caffè}.L \mid \overline{\text{caffè}}.M_2)\backslash\{\text{coin,caffè}\}$
+};
+
+\node[state, below=of M2caff] (M2tea) {
+\small
+$(\text{caffè}.L \mid \text{coin}.\overline{\text{tea}}.M_2)\backslash\{\text{coin,caffè}\}$
+};
+
+% Transizioni
+\path [->]
+  (M2) edge[bend left] node[right] {$\tau$} (M2caff)
+
+  (M2caff) edge[bend left] node[left] {$\tau$} (M2)
+
+  (M2) edge[bend left=-30mm] node[left] {$\tau$} (M2tea);
+
+\end{tikzpicture}
+
+\subsubsection{Commenti}
+\begin{itemize}
+    \item Il sistema 
+    \[
+    \big( \overline{\text{coin}.caffè}.L \;\big|\; 
+    coin.(\overline{\text{caffè}}.M_2 + coin.coin.\overline{\text{tea}}.M_2) \big) \backslash \{coin, caffè\}
+    \]
+    può andare in deadlock.
+
+    \item Al contrario, il sistema
+    \[
+    \big( \overline{\text{coin}.caffè}.L \;\big|\; 
+    coin.(\overline{\text{caffè}}.M_2 + coin.\overline{\text{tea}}.M_2) \big) \backslash \{coin, caffè\}
+    \]
+    non va in deadlock.
+    \item Ne segue che la relazione $\sim^T$ non cattura il concetto di equivalenza all'osservazione che abbiamo in mente e di cui abbiamo bisogno
+    \item Osserviamo che L è una semplificazione di LP definito in precedenza:
+    \[
+    LP =^{def} \overline{\text{lezione.coin}}.\text{caffè.LP}
+    \]
+    \item Se usiamo LP al posto di L otteniamo due LTS che si interfaccian con il mondo esterno mediante l'azione $\overline{\text{lezione}}$
+    \item Il sistema di transizione basato su $M_2$ va in deadlock
+    \item Il sistema vbasato su $M_2$ non rispetta la specifica:
+    $\quad S =^{def} \overline{\text{lezione}}.S$
+\end{itemize}
+
+\subsection{Tracce e deadlock}
+
+\begin{equation}
+\begin{tikzpicture}[>=latex, auto, node distance=15mm, 
+    every state/.style={draw, rectangle, rounded corners=3mm, minimum height=10mm, 
+    minimum width=25mm, fill=purple!10, font=\small}]
+% Automa P
+\node[state] (P1) {P};
+\node[state] (P1a) [below=of P1] {};
+\node[state] (P1b) [right=of P1a] {};
+\node[state] (P1c) [below=of P1b] {};
+
+\path[->] 
+(P1) edge node {a} (P1a)
+(P1) edge node {a} (P1b)
+(P1b) edge node {b} (P1c);
+
+% Automa Q (a destra)
+\node[state,  right=6cm of P1] (Q1) {Q};
+\node[state] (Q1a) [below=of Q1] {};
+\node[state] (Q1b) [below=of Q1a] {};
+
+\path[->]
+(Q1) edge node {a} (Q1a)
+(Q1a) edge node {b} (Q1b);
+
+\end{tikzpicture}
+\end{equation}
+\begin{center}
+    Stesse tracce ma deadlock differenti
+\end{center}
+
+% BLOCCO 2
+\begin{equation}
+\begin{tikzpicture}[>=latex, auto, node distance=15mm, 
+    every state/.style={draw, rectangle, rounded corners=3mm, minimum height=10mm, 
+    minimum width=25mm, fill=purple!10, font=\small}]
+% Automa P
+\node[state] (P2) {P};
+\node[state] (P2a) [below=of P2] {};
+\node[state] (P2b) [right=of P2a] {};
+
+\path[->]
+(P2) edge node {a} (P2a)
+(P2) edge node {b} (P2b)
+(P2b) edge [loop above] node {b} ();
+
+% Automa Q (a destra)
+\node[state, right=6cm of P2] (Q2) {Q};
+\node[state] (Q2a) [below=of Q2] {};
+\node[state] (Q2b) [right=of Q2a] {};
+
+\path[->]
+(Q2) edge node {a} (Q2a)
+(Q2) edge node {c} (Q2b)
+(Q2b) edge [loop above] node {c} ();
+
+\end{tikzpicture}
+\end{equation}
+\begin{center}
+Stesse tracce  e stessi deadlock
+\end{center}
+
+\subsubsection{Commenti}
+\begin{itemize}
+    \item Il succo della situazione è la differenza tra i due seguenti tipi di processi:
+
+\begin{equation}
+\begin{tikzpicture}[>=latex, auto, node distance=15mm, 
+    every state/.style={draw, rectangle, rounded corners=3mm, minimum height=10mm, 
+    minimum width=25mm, fill=purple!10, font=\small}]
+% Automa P
+\node[state] (P0) {$P_0$};
+\node[state] (P1) [below=of P0] {$P_1$};
+
+\path[->] 
+(P0) edge node[right] {a} (P1)
+(P1) edge [bend right] node[right] {b} (P0)
+(P1) edge [bend left] node[left] {c} (P0);
+
+% Automa Q (a destra)
+\node[state, right=4cm of P0] (Q0) {$Q_0$};
+\node[state] (Q1) [below=of Q0, xshift=-1.5cm] {$Q_1$};
+\node[state] (Q2) [right=of Q1] {$Q_2$};
+
+\path[->]
+(Q0) edge[bend left] node[left] {a} (Q1)
+(Q0) edge[bend right] node[above] {a} (Q2)
+(Q1) edge [bend left] node[left] {b} (Q0)
+(Q2) edge [bend right] node[above] {c} (Q0);
+
+\end{tikzpicture}
+\end{equation}
+
+    \item Il branching conta e la nozione di uguaglianza di processi di cui siamo alla ricerca deve tenerne conto
+    \item I processi $P_1 \ Q_1$ non sono equivalenti  rispetto alle tracce 
+\end{itemize}

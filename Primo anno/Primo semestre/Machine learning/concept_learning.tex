@@ -1,0 +1,379 @@
+Quando si lavora con basi di dati relazionali possono emergere delle 
+\textbf{spurious regularities}, cioè regolarità spurie che riflettono la struttura del database 
+(più relazioni, tabelle interconnesse, dati replicati), piuttosto che la vera distribuzione statistica 
+del fenomeno studiato. Questo porta a modelli \textbf{biased}, ossia distorti, a causa di dati duplicati 
+o fortemente correlati.
+
+Molti modelli assumono che i dati siano \textbf{\color{purple}Indipendentemente e Identicamente Distribuiti (i.i.d.)}. 
+In tal caso, la \textbf{\color{purple}Funzione di Probabilità Congiunta} per un campione 
+\(X = (X_1, \ldots, X_n)\), dove \(X_i\) sono variabili aleatorie indipendenti, si scrive come:
+
+\begin{center}
+\begin{equation}
+f(X, \theta) = f(X_1, \theta) \cdot f(X_2, \theta) \cdot \ldots \cdot f(X_n, \theta)
+= \prod_{i=1}^n f(X_i, \theta)
+\end{equation}
+\end{center}
+
+Nella pratica, molti algoritmi considerano un campione alla volta, 
+ignorando qualsiasi relazione o dipendenza con gli altri campioni. 
+Questo può risultare problematico quando i dati hanno natura relazionale.
+
+\begin{figure}[!h]
+    \centering
+    \includegraphics[width=\textwidth]{Albero_genealogico.png}
+    \caption{Esempio di albero genealogico}
+    \label{fig:albero_genealogico}
+\end{figure}
+
+\begin{figure}[!h]
+    \centering
+    \includegraphics[width=\textwidth]{Tabella_genealogica.png}
+    \caption{Rappresentazione tabellare di dati genealogici}
+    \label{fig:tabella_genealogica}
+\end{figure}
+
+\begin{figure}[!h]
+    \centering
+    \includegraphics[width=\textwidth]{Tabella_relazioni_tra_sorelle.png}
+    \caption{Tabella che rappresenta la relazione tra sorelle}
+    \label{fig:tabella_genealogica_sorelle}
+\end{figure}
+
+\begin{figure}[!h]
+    \centering
+    \includegraphics[width=\textwidth]{Tabella_genealogica_completa.png}
+    \caption{Tabella completa che rappresenta la relazione tra famiglia e sorelle}
+    \label{fig:tabella_completa}
+\end{figure}
+
+\subsubsection{Generare un file piatto}
+
+Per applicare molti algoritmi di machine learning è necessario rendere 
+i dati tabellari in forma piatta. Questo processo è detto 
+\textbf{\color{purple}proposizionalizzazione}, ossia il procedimento con cui 
+relazioni multiple vengono fuse in una sola tabella.
+
+Tuttavia, questa operazione introduce diversi problemi:
+\begin{itemize}
+    \item Se le relazioni non specificano il numero di oggetti collegati,
+    si rischia di perdere informazione strutturale
+    \item Possono comparire duplicazioni e ridondanze che violano l'assunzione i.i.d.
+    \item Entità collegate (es. membri della stessa famiglia) finiscono per comparire in più tuple, 
+    rendendo i dati correlati
+\end{itemize}
+
+\paragraph{Esempio di proposizionalizzazione}
+
+Si consideri una base dati relazionale con due tabelle:
+
+\begin{center}
+\textbf{Tabella Famiglia}  
+\begin{tabular}{|c|c|}
+\hline
+ID\_Famiglia & Cognome \\
+\hline
+1 & Rossi \\
+2 & Bianchi \\
+\hline
+\end{tabular}
+\end{center}
+
+\begin{center}
+\textbf{Tabella Figlio}  
+\begin{tabular}{|c|c|}
+\hline
+ID\_Famiglia & Nome \\
+\hline
+1 & Luca \\
+1 & Maria \\
+2 & Anna \\
+\hline
+\end{tabular}
+\end{center}
+
+La proposizionalizzazione fonde queste informazioni in un unico file piatto, ad esempio:
+
+\begin{center}
+\textbf{Tabella Piatta}  
+\begin{tabular}{|c|c|c|c|}
+\hline
+ID\_Famiglia & Cognome & NumeroFigli & Figli\_Nomi \\
+\hline
+1 & Rossi & 2 & [Luca, Maria] \\
+2 & Bianchi & 1 & [Anna] \\
+\hline
+\end{tabular}
+\end{center}
+
+In questo modo è possibile applicare algoritmi standard, ma si perde informazione strutturale: 
+ad esempio le relazioni individuali tra fratelli non sono più esplicitamente rappresentate.
+
+\subsubsection{Attributi}
+
+Ogni istanza è descritta da un numero finito di feature, 
+ossia gli \textbf{attributi}, i quali possono essere:
+
+\begin{itemize}
+    \item \textbf{Nominali}: non sono confrontabili; non esiste un ordine intrinseco. 
+    Per rappresentarli numericamente, si utilizzano codifiche binarie o categoriche (es. one-hot encoding)
+    
+    \item \textbf{Ordinali}: esiste un ordine tra i valori, ma non sono definite distanze metriche 
+    tra di essi (es. basso, medio, alto)
+    
+    \item \textbf{Intervalli}: i valori sono numerici e le differenze tra valori sono significative, 
+    ma non esiste uno zero assoluto (es. temperatura in gradi Celsius)
+    
+    \item \textbf{Rapporti (o Frazioni)}: i valori hanno uno zero assoluto e sia le differenze 
+    che i rapporti tra valori sono significativi (es. peso, altezza)
+\end{itemize}
+
+\subsection{Allenamento deduttivo}
+
+L'allenamento deduttivo è un approccio dove il modello
+applica regole generali per produrre predizioni.
+È l'opposto dell'allenamento induttivo.
+
+\subsubsection{Idee core}
+
+\begin{enumerate}[itemsep=0.5em]
+    \item Si inizia con \textbf{principi generali}, teorie o 
+        regole conosciute
+    \item Si applicano tali regole a situazioni particolari per determinare l'output
+    \item Essenzialmente è un processo ragionativo deduttivo:
+        \textbf{dal generale \(\rightarrow\) verso lo specifico}
+\end{enumerate}
+
+\subsection{Allenamento induttivo}
+
+Un modello genera regole o pattern a partire da esempi e osservazioni, 
+ossia \textbf{dallo specifico \(\rightarrow\) verso il generale}.
+
+\subsubsection{Idee core}
+
+\begin{enumerate}[itemsep=0.5em]
+    \item Si inizia con \textbf{dati specifici} (esempi o dati di allenamento/training)
+    \item Il modello tenta di \textbf{generalizzare} dagli esempi verso ipotesi
+    o regole che predicono casi non forniti
+    \item Essenzialmente il processo ragionativo induttivo delle AI:
+        \textbf{dallo specifico \(\rightarrow\) verso il generale}
+\end{enumerate}
+
+\noindent
+La maggior parte dell'apprendimento consiste nell'acquisire concetti generali da esempi
+specifici.
+
+\subsubsection{Definizione di concetto}
+
+Ogni concetto può essere visto come la descrizione di un sottoinsieme 
+di oggetti o eventi definiti su un insieme più grande.
+
+\begin{center}
+\fcolorbox{purple}{purple!10}{\parbox{0.9\textwidth}{
+\textbf{Formalizzazione:} Ogni concetto può essere rappresentato come una \textbf{funzione a valori 
+booleani} definita su un insieme più grande: \(c: X \rightarrow \{0, 1\}\)
+}}
+\end{center}
+
+\subsubsection{Rappresentazione delle ipotesi}
+
+Consideriamo una rappresentazione in cui ogni ipotesi consiste di \textbf{congiunzioni di vincoli sugli attributi}.
+
+Ogni ipotesi è un vettore di \(n\) vincoli generici,
+specificando i valori degli \(n\) attributi. Per ognuno di questi attributi,
+le ipotesi specificano uno tra:
+
+\begin{enumerate}[itemsep=0.5em]
+    \item \textbf{\textcolor{blue}{\(?\)}} \(\rightarrow\) qualsiasi valore è accettabile per quell'attributo
+    \item \textbf{Valore specifico} \(\rightarrow\) un singolo valore richiesto per quell'attributo
+    \item \textbf{\textcolor{red}{\(\emptyset\)}} \(\rightarrow\) nessun valore tra i disponibili è accettato
+\end{enumerate}
+
+\subsubsection{Classificazione e ipotesi limite}
+
+\begin{enumerate}[itemsep=0.5em]
+    \item Se esiste almeno un'istanza \(x\) che soddisfa tutti i vincoli posti
+        dall'ipotesi \(h\), allora \(x\) viene 
+        classificato da \(h\) come un campione positivo: \(h(x) = 1\)
+    
+    \item \textbf{Ipotesi più generale possibile} (lavorando con 6 attributi):
+    \[
+    h_{\text{max}} = \langle ?, ?, ?, ?, ?, ? \rangle
+    \]
+    Accetta \textit{qualsiasi} istanza.
+    
+    \item \textbf{Ipotesi più specifica possibile} (lavorando con 6 attributi):
+    \[
+    h_{\text{min}} = \langle \emptyset, \emptyset, \emptyset, \emptyset, \emptyset, \emptyset \rangle
+    \]
+    Non accetta \textit{nessuna} istanza (ipotesi contraddittoria).
+\end{enumerate}
+
+\subsubsection{Obiettivi dell'apprendimento}
+
+\begin{center}
+\fcolorbox{purple}{purple!10}{\parbox{0.85\textwidth}{
+\textbf{\textcolor{purple}{Obiettivo principale:}} Determinare quell'ipotesi \(h\) tale che:
+\begin{equation}
+h \in \mathcal{H} : \quad h(x) = c(x) \quad \forall \, x \in X
+\end{equation}
+dove \(c\) è il concetto target da apprendere.
+}}
+\end{center}
+
+\subsubsection{Ipotesi di apprendimento induttivo}
+
+\textit{Ogni ipotesi trovata per approssimare bene la funzione target rispetto a 
+un insieme sufficientemente grande di campioni di allenamento porterà
+anche ad approssimare bene la funzione target su un insieme di campioni
+sconosciuti.}
+
+\bigskip
+
+Il concept learning può essere visto come il compito di \textbf{cercare 
+in un grande spazio di ipotesi} \(\mathcal{H}\) definite implicitamente dalla rappresentazione
+dell'ipotesi.
+
+\begin{center}
+\fcolorbox{purple}{purple!10}{\parbox{0.85\textwidth}{
+\textbf{\textcolor{purple}{Obiettivo della ricerca:}} Trovare l'ipotesi che fitta al meglio i dati di allenamento \(D\).
+}}
+\end{center}
+
+\noindent
+Sia \(\mathcal{H}\) lo spazio di ricerca: si cerca quella \(h\) che meglio fitta \(D\). 
+La definizione della rappresentazione determina la grandezza
+dello spazio di ricerca \(\mathcal{H}\). In spazi molto grandi (o infiniti) 
+si punta a un tipo di ricerca efficiente per il miglior \(h\).
+
+\subsubsection{Esempio pratico: calcolo dello spazio delle ipotesi}
+
+Consideriamo un problema con 6 attributi:
+
+\begin{center}
+\begin{tabular}{ll}
+\textbf{Sky:} & Sunny, Cloudy, Rainy (3 valori) \\
+\textbf{AirTemp:} & Warm, Cold, Mid (3 valori) \\
+\textbf{Humidity:} & Normal, High (2 valori) \\
+\textbf{Wind:} & Strong, Weak (2 valori) \\
+\textbf{Water:} & Warm, Cold (2 valori) \\
+\textbf{Forecast:} & Same, Change (2 valori)
+\end{tabular}
+\end{center}
+
+\paragraph{Istanze distinte}
+
+Il numero di \textbf{istanze possibili} nello spazio degli esempi \(X\) è:
+\[
+|X| = 3 \times 3 \times 2 \times 2 \times 2 \times 2 = 72
+\]
+
+\paragraph{Ipotesi sintatticamente distinte}
+
+Per ogni attributo, possiamo avere:
+\begin{itemize}
+    \item I valori specifici dell'attributo
+    \item Il simbolo \(?\) (qualsiasi valore)
+    \item Il simbolo \(\emptyset\) (nessun valore)
+\end{itemize}
+
+Quindi, per ogni attributo con \(|D_i|\) valori, abbiamo \(|D_i| + 2\) scelte:
+\begin{itemize}
+    \item Sky: \(3 + 2 = 5\) scelte (Sunny, Cloudy, Rainy, ?, \(\emptyset\))
+    \item AirTemp: \(3 + 2 = 5\) scelte
+    \item Humidity: \(2 + 2 = 4\) scelte
+    \item Wind: \(2 + 2 = 4\) scelte
+    \item Water: \(2 + 2 = 4\) scelte
+    \item Forecast: \(2 + 2 = 4\) scelte
+\end{itemize}
+
+\textbf{Numero totale di ipotesi sintatticamente distinte:}
+\[
+|\mathcal{H}_{\text{sintattiche}}| = 5 \times 5 \times 4 \times 4 \times 4 \times 4 = 6400
+\]
+
+\paragraph{Ipotesi semanticamente distinte}
+
+Tuttavia, molte di queste ipotesi sono \textbf{semanticamente equivalenti} perché contengono almeno un \(\emptyset\). 
+Qualsiasi ipotesi con almeno un \(\emptyset\) è contraddittoria e classifica \textit{tutte} le istanze come negative.
+
+\textbf{Numero di ipotesi con almeno un \(\emptyset\):}
+
+Usiamo il principio del complemento:
+\begin{align*}
+|\text{ipotesi con } \emptyset| &= |\mathcal{H}_{\text{sintattiche}}| - |\text{ipotesi senza } \emptyset| \\
+&= 6400 - (5-1) \times (5-1) \times (4-1) \times (4-1) \times (4-1) \times (4-1) \\
+&= 6400 - 4 \times 4 \times 3 \times 3 \times 3 \times 3 \\
+&= 6400 - 1296 \\
+&= 5104
+\end{align*}
+
+\textbf{Numero di ipotesi semanticamente distinte (escludendo le contraddizioni):}
+\[
+|\mathcal{H}_{\text{semantiche}}| = 6400 - 5104 = \textcolor{red}{1296}
+\]
+
+\textbf{Oppure direttamente:}
+\[
+|\mathcal{H}_{\text{semantiche}}| = 4 \times 4 \times 3 \times 3 \times 3 \times 3 = \textcolor{red}{1296}
+\]
+
+\paragraph{Formula generale}
+
+Per \(n\) attributi con domini \(D_1, D_2, \ldots, D_n\):
+
+\textbf{Ipotesi sintatticamente distinte:}
+\begin{equation}
+|\mathcal{H}_{\text{sintattiche}}| = \prod_{i=1}^{n} (|D_i| + 2)
+\end{equation}
+
+\textbf{Ipotesi semanticamente distinte (includendo l'ipotesi contraddittoria):}
+\begin{equation}
+|\mathcal{H}_{\text{semantiche}}| = \prod_{i=1}^{n} (|D_i| + 1) + 1
+\end{equation}
+
+dove il \(+1\) finale rappresenta l'ipotesi completamente vuota \(\langle \emptyset, \ldots, \emptyset \rangle\).
+
+\textbf{Ipotesi semanticamente distinte (escludendo le contraddizioni):}
+\begin{equation}
+|\mathcal{H}_{\text{utili}}| = \prod_{i=1}^{n} (|D_i| + 1)
+\end{equation}
+
+Nel nostro esempio:
+\[
+|\mathcal{H}_{\text{utili}}| = (3+1) \times (3+1) \times (2+1) \times (2+1) \times (2+1) \times (2+1) = 1296
+\]
+
+\subsubsection{Confronto tra apprendimento induttivo e deduttivo}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{2.5cm}XX}
+\toprule
+\textbf{} & \textbf{Inductive Learning} & \textbf{Deductive Learning} \\
+\midrule
+\textbf{Definizione} & Apprendimento di pattern e modelli da esempi di dati 
+                     & Applicazione di regole o logiche note per derivare predizioni \\
+\\
+\textbf{Approccio} & Bottom-up: generalizza da dati di training specifici 
+                   & Top-down: usa conoscenza/regole esistenti per ragionare su nuovi dati \\
+\\
+\textbf{Input} & Dati etichettati o non etichettati (es. feature e label) 
+                & Regole formali, statement logici o base di conoscenza \\
+\\
+\textbf{Output} & Modello predittivo o ipotesi (es. rete neurale) 
+                 & Conclusioni derivate logicamente da regole esistenti \\
+\\
+\textbf{Obiettivo} & Apprendere una funzione che mappa input a output basandosi sui dati 
+               & Derivare conseguenze o inferenze da regole \\
+\\
+\textbf{Esempio in ML} & Training di un classificatore su immagini etichettate (es. gatto vs. cane) 
+                        & Uso di una base di conoscenza e inferenza logica per classificare un'immagine \\
+\\
+\textbf{Algoritmi comuni} & Decision Trees, SVM, Neural Networks, k-NN, ecc. 
+                            & Programmazione logica, Sistemi Esperti, sistemi basati su Prolog \\
+\bottomrule
+\end{tabularx}
+\caption{Confronto tra apprendimento induttivo e deduttivo}
+\end{table}

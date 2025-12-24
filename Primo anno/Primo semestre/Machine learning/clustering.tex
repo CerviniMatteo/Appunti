@@ -1,0 +1,300 @@
+\begin{table}[h]
+\centering
+\begin{tabular}{p{6cm}p{6cm}}
+\toprule
+\textbf{Clustering} & \textbf{Classificazione} \\
+Non supervisionato & Supervisionato \\
+\midrule
+Scopre pattern nei dati & Predice etichette conosciute \\
+Nessuna label a priori & Label disponibili nel training \\
+Raggruppa dati simili & Assegna a categorie predefinite \\
+Raggruppa punti in insiemi detti cluster basati
+su quanto siano tra loro vicini & Una funzione è scelta
+per assegnare accuratamente etichette a punti non conosciuti \\
+Es: K-means, DBSCAN & Es: SVM, Random Forest \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{itemize}
+    \item Un problema di clustering può essere visto come una classificazione
+        non supervisionato
+    \item Il clustering è appropriato quando non ce conoscenza
+        a-priori sui dati
+    \item Il dataset non è etichettato
+    \item Il clustering p una metodologia di analisi comune che permettere:
+        \begin{itemize}
+            \item Verifica intuitivamente ipotesi relazionate a grandi distribuzioni di dati
+            \item Scopre pattern nei dati
+        \end{itemize} 
+    \item Genericamente lo usiamo quanto i dati analizzati contengono 
+        naturalmente  raggruppamenti di classi rappresentativi e non si hanno 
+        ,come già detto, delle etichette
+    \item Vogliamo raggruppare elementi per scoprire sequenzialmente
+        tali etichette basate sull'interpretazione umana dei gruppi scoperti
+\end{itemize}
+
+\subsection{Il cluster}
+Un cluster è:
+\begin{itemize}
+    \item un insieme di oggetti simili, e oggetti di altri cluster sono tra loro simili ma diversi da tutti gli altri oggetti in altri clusters, in questa definizione non specifichiamo come la similiratià è misurata - textbf{contettuale}
+    \item un'aggregazione di punti nello spazio dei test tale che la distanza tra due punti nel cluster sia minore della distanza tra algri punti nel cluster e punti che non sono nel cluster, questa definizione è allineata con algoritmi(come il k-mean) che si basano sulla distanza tra i dati- \textbf{distance-based}
+    \item una regione continua dell spazio contenenti una relativa alta densita di punti, separati da altre regioni le quali contengono una densistà relativa bassa di dati, questa definizione classifica i cluster come gruppi di punti a denstà alta- \textbf{densitu-based}
+\end{itemize}
+
+\subsubsection{Similarità intra-cluster}
+Vogliamo massimizzare la similarità intra-cluster, in quanto
+un buon cluster è ristretto e coerente. Ciò significa che i punti 
+all'intern dello stesso cluster dovrebbero essere simili
+l'uno rispetto all'altro il più possibile.
+
+\subsubsection{Similarità inter-cluster}
+Vogliamo minimizzare la similarità inter-cluster, in quanto
+cluster diversi rappresentano pattern o gruppi diversi nei dati.
+Ciò significa che i punti di cluster diversi dovrebbero essere 
+il più possibile non simili.
+
+\subsection{Clustering come Problema di Ottimizzazione}
+
+Il clustering può essere visto come un problema di ottimizzazione nel quale, dato un insieme di punti
+\[
+x_1, x_2, \ldots, x_m \in \mathbb{R}^n,
+\]
+e un numero fissato \(k\) di cluster, si vogliono determinare \(k\) centri (o centroidi)
+\[
+c^1, c^2, \ldots, c^k \in \mathbb{R}^n,
+\]
+in modo tale da minimizzare la distanza tra ciascun punto e il centro del cluster più vicino.
+
+\subsubsection{Modello Matematico}
+
+La funzione di costo del clustering è definita da:
+\[
+\min_{c^1,\ldots,c^k} \sum_{i=1}^{m} \min_{\ell = 1,\ldots,k} \lVert x^i - c^\ell \rVert.
+\]
+
+Questa funzione obiettivo è la somma di minimi di funzioni convesse e, in generale, non è né convessa né concava. Ciò rende il problema di difficile risoluzione.
+
+\subsubsection{Variabili di Selezione}
+
+Per rendere il modello più trattabile, si introduce una variabile binaria di selezione:
+\[
+t_{i\ell} =
+\begin{cases}
+1 & \text{se il punto } x_i \text{ è assegnato al centro } c^\ell,\\
+0 & \text{altrimenti.}
+\end{cases}
+\]
+
+Il problema può allora essere riscritto come:
+\[
+\min_{c^\ell,\, t_{i\ell}} \quad 
+\sum_{i=1}^{m} \sum_{\ell=1}^{k} t_{i\ell}\, \lVert x_i - c^\ell \rVert,
+\]
+soggetto ai vincoli:
+\[
+\sum_{\ell=1}^{k} t_{i\ell} = 1 \quad \forall i,
+\]
+\[
+t_{i\ell} \ge 0 \quad \forall i, \ell.
+\]
+
+Ogni punto è quindi assegnato a uno e un solo cluster.  
+Se più centri hanno la stessa distanza minima da un punto, i valori \(t_{i\ell}\) corrispondenti saranno non nulli e la combinazione risultante fornirà comunque un minimo valido.
+
+\subsubsection{Formulazione dell'Algoritmo}
+
+La formulazione matematica porta al seguente schema algoritmico.
+
+\begin{algorithm}
+\caption{Algoritmo di Clustering}
+\begin{algorithmic}
+\State \textbf{Variabili decisionali:}
+\State $x_{ij} \in \{0,1\}$: indica se il punto $i$ è assegnato al cluster $j$
+\State $C = \{C_1, C_2, \ldots, C_k\}$: insiemi dei cluster
+\State $\mu_j$: centroide del cluster $j$
+
+\Statex
+\State \textbf{Funzione obiettivo:}
+\State Minimizzare la distanza intra-cluster:
+\[
+f = \sum_{j=1}^{k} \sum_{i \in C_j} d(x_i, \mu_j)^2
+\]
+
+\Statex
+\State \textbf{Vincoli:}
+\State Ogni punto deve essere assegnato ad un unico cluster:
+\[
+\sum_{j=1}^{k} x_{ij} = 1 \quad \forall i
+\]
+\State Vincolo di binarietà:
+\[
+x_{ij} \in \{0,1\} \quad \forall i, j
+\]
+\State Definizione del centroide:
+\[
+\mu_j = \frac{\sum_{i: x_{ij}=1} x_i}{\sum_{i} x_{ij}}
+\]
+
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Considerazioni Finali}
+
+Questa formulazione mostra come il clustering sia allo stesso tempo un problema di ottimizzazione e un processo algoritmico iterativo.  
+Problemi di piccola scala possono essere risolti con metodi esatti (ad es. Simplex, Branch and Bound), mentre per problemi di grandi dimensioni si ricorre tipicamente ad algoritmi euristici come K-Means o K-Medians.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{clustering_pipeline.png}
+\caption{Clustering Pipeline}
+\label{fig:clustering_pipeline}
+\end{figure}
+
+\subsection{Misurazione della distanza}
+La similarità è misurata tramite numeri finiti.
+\subsubsection{Definizione}
+Una funzione di distanza su un dataset X è definita per
+soddisfare le condizioni di:
+\begin{itemize}
+    \item \textbf{Simmetria:}
+    \begin{equation}
+        D(x_i,x_j) = D(x_j,x_i)        
+    \end{equation}
+    \item \textbf{Positività:}
+    \begin{equation}
+        D(x_i,x_j) \ge \forall x_i,x_j
+    \end{equation}
+\end{itemize}
+Inoltre deve anche essere una metrica.
+
+\subsubsection{Misurazione della distanza per Variabili Continue}
+\begin{itemize}
+    \item La più comune è la distanza euclidea:
+    \begin{equation}
+        D(x_i,x_j) = (\sum_{l=1}^{d}\sqrt{|x_{il}-x_{jl}|})^2
+    \end{equation}
+    \item Questo tipo di misure porta a cluster sferici in quanto penalizza grandi deviazioni uguali in tutte le direzioni
+    \item La distanza euclidea tiene conto della direzione e modulo dei vettori
+\end{itemize}
+
+\subsubsection{Misurazione della similarità per Variabili Continue}
+
+Per dati continui una delle misure di similarità più utilizzate è la \textbf{similarità coseno}.  
+Questa misura valuta quanto due vettori puntano nella stessa direzione nello spazio delle caratteristiche.
+
+\begin{itemize}
+    \item La \textbf{similarità coseno} tra due vettori $x_i$ e $x_j$ è definita come:
+    \begin{equation}
+        S(x_i, x_j) = \cos(\alpha) = 
+        \frac{x_i^{T} x_j}{\|x_i\| \, \|x_j\|}
+    \end{equation}
+
+    \item Il valore di $S(x_i, x_j)$ è compreso nell'intervallo:
+    \[
+        S(x_i, x_j) \in [-1, 1]
+    \]
+    dove:
+    \begin{itemize}
+        \item $S = 1$ indica massima similarità (vettori paralleli e concordi),
+        \item $S = 0$ indica assenza di correlazione direzionale (vettori ortogonali),
+        \item $S = -1$ indica vettori paralleli ma opposti.
+    \end{itemize}
+
+    \item La similarità coseno si basa esclusivamente sull'\textbf{angolo} tra i vettori,  
+    quindi \textbf{non è influenzata dal loro modulo}.  
+    Due vettori possono avere lunghezze molto diverse ma risultare comunque molto simili se orientati nella stessa direzione.
+\end{itemize}
+
+\subsubsection{Misurazione della distanza per variabili binarie usando la distanza di Jaccard}
+
+La distanza di Jaccard è una misura comunemente utilizzata per confrontare vettori binari, ovvero vettori le cui componenti possono assumere solo i valori 0 o 1. Questa distanza si basa sul concetto di similarità: due vettori sono considerati simili se condividono un alto numero di valori pari a 1 nelle stesse posizioni.
+
+Siano due vettori binari \(A = (a_1, a_2, \dots, a_n)\) e \(B = (b_1, b_2, \dots, b_n)\). La \textit{similarità di Jaccard} è definita come:
+
+\[
+J(A, B) = \frac{|A \cap B|}{|A \cup B|} = \frac{\sum_{i=1}^{n} a_i b_i}{\sum_{i=1}^{n} \max(a_i, b_i)}
+\]
+
+dove \(|A \cap B|\) indica il numero di posizioni in cui entrambi i vettori hanno valore 1, mentre \(|A \cup B|\) rappresenta il numero di posizioni in cui almeno uno dei due vettori ha valore 1.
+
+La \textit{distanza di Jaccard} \(d_J\) viene ottenuta come complemento della similarità:
+
+\[
+S_J(A, B) = 1 - J(A, B) = 1 - \frac{\sum_{i=1}^{n} a_i b_i}{\sum_{i=1}^{n} \max(a_i, b_i)}
+\]
+
+Questa metrica assume valori nell'intervallo \([0,1]\), dove 0 indica che i vettori sono identici rispetto alle componenti con valore 1, mentre 1 indica che non condividono alcun elemento con valore 1. La distanza di Jaccard è particolarmente utile in contesti in cui la presenza di un attributo (valore 1) è più significativa della sua assenza (valore 0), come ad esempio nell'analisi di dati categoriali binari o nel clustering di documenti testuali rappresentati da vettori di parole presenti/assenti.
+
+\subsubsection{Misurazione della distanza per feature ordinali}
+
+Le feature ordinali rappresentano variabili categriche che possiedono un ordine intrinseco tra le categorie, ma per le quali le differenze tra categorie non sono necessariamente uniformi o numericamente interpretabili. Ad esempio, livelli di soddisfazione come \textit{basso, medio, alto} sono ordinali: è chiaro che \textit{alto} > \textit{medio} > \textit{basso}, ma non possiamo assumere che la distanza tra \textit{basso} e \textit{medio} sia uguale a quella tra \textit{medio} e \textit{alto}.
+
+Per misurare la distanza tra due osservazioni rispetto a feature ordinali, una strategia comune consiste nel mappare le categorie su numeri interi consecutivi preservando l'ordine e quindi normalizzare i valori per ottenere una distanza standardizzata. Sia \(x_i\) e \(y_i\) i valori ordinali della i-esima feature per due osservazioni. Una distanza semplice normalizzata può essere definita come:
+
+\[
+d_i(x_i, y_i) = \frac{|x_i - y_i|}{\max(x_i) - \min(x_i)}
+\]
+
+dove \(\max(x_i)\) e \(\min(x_i)\) rappresentano rispettivamente il massimo e il minimo valore della feature ordinata. Questa normalizzazione garantisce che la distanza sia compresa tra 0 e 1, facilitando la combinazione con altre feature di diverso tipo (ad esempio nominali o continue).
+
+Per vettori di feature ordinali \(X\) e \(Y\), la distanza complessiva può essere calcolata tramite la somma o la media delle distanze normalizzate sulle singole feature:
+
+\[
+D(X,Y) = \frac{1}{m} \sum_{i=1}^{m} d_i(x_i, y_i)
+\]
+
+dove \(m\) è il numero di feature ordinali considerate. Questo approccio preserva l’informazione sull’ordine delle categorie senza assumere spaziature arbitrarie tra di esse, risultando particolarmente utile in tecniche di clustering e classificazione su dati misti.
+
+\subsection{Tecniche di clustering}
+\begin{itemize}
+    \item \textbf{Algoritmi di partizionamento: }divide direttamente i punti in più cluster di numero pre-scelto senza una struttura gerarchica
+    \item \textbf{Algoritmi gerarchici: }raggruppano i dati in sequenze di partizioni nestate, sia in forma da singoli cluster verso un cluster contenente tutti gli elementi o il viceversa
+    \item \textbf{Density-based: }divide lo spazio delle feature per ottenere aree dense separate da aree vuote
+    \item \textbf{Grid-based: }basati su strutture a granularità a livello multiplo
+    \item \textbf{Model-based: }basati su modelli ipotetitici nei quali un cluster può fittare
+\end{itemize}
+
+\subsubsection{Clustering di partizionamento}
+\begin{itemize}
+    \item Il clustering di partizionamento assegna un insieme di istanze a K cluster
+    \item L'algoritmo si basa sull'ottimizzazione della funzione costo
+    \item La soluzione ottima si potrebbe trovare enumerando tutte le possibili vie di assegnamento dei punti ai K cluster, ma è computazionalmente irrealistico, in quanto cresce esponezialmente
+    \item Gli algorimi di questo tipo usano euristiche o rifinimenti iterativi per approssimare una buona soluzione invece di garantire un ottimo globale
+    \item L'idea è di considerare tutti i possibili clustering, e scegliere quello che le migliori proprietà di intra e iter clustering
+    \item Suponendo di abere n punti e di volerli clusterizzare verso k cluster, allora avremmo un numero di possibili configurazioni pari:
+        \begin{equation}
+            \frac{k^n}{k!}
+        \end{equation}
+    \item Troppo difficile ottimizzare o effetture un brute force
+    \item La soluzione: un algoritmo di ottimizzazione usando un euristica
+    \item Si parte da un cluster di assegnamento, e lo migliora iterativamente
+    \item Questo tipo di algoritmi, come il k-means, non garantiscono l'ottimo globale
+    \item Sono però efficienti
+\end{itemize}
+
+\subsubsection{Funzione costo}
+\begin{itemize}
+    \item La scelta più diffusa è quella di minimizzare la somma di errori quadratici - SSE
+    \item Questa funzione divide il dataset in K cluster, SSE misura come ogni punto è distante dal centroice del cluster al quale è stato assegnamento
+    \item L'obbiettivo è quelli di trovare quegli assegnamenti per i cluster e le posizioni dei centroidi che minimizzano la distanza quadrata totale
+    \item Il centroide è quindi la media di tutti i punti assegnati a quel cluster
+    \item Supponendo di disporre di un insieme di oggetti $x_j \in R^d, \ j \in {1,\cdots,N}$ e vogliamo organizzare quest oggetti in K cluster
+    \item SSE è definita come:
+        \begin{equation}
+            J_S=(\Gamma,M) = \sum_{i=1}^{K}\sum_{j=1}^{N}\gamma_{ij}\dot||x_j-m_i||^2
+        \end{equation}
+        dove $\Gamma$ è la matrice di partizione,$\gamma_{ij}$ è definita come: 
+        \begin{equation}
+            \gamma_{ij}=\begin{cases}
+                1 \ \text{se $x_j$ è nel custer}\\
+                0 \ \text{se $x_j$ non è nel custer}
+            \end{cases}
+        \end{equation}
+        e M è l'insieme dei centroidi, tale che dato un cluster C di punti $x_1,x_2,\cdots,x_N$, un singlo centroide $m_i \in M$ è definito come:
+        \begin{equation}
+            m_i = \frac{\sum_{j=!}^{N}}{x_j}
+        \end{equation}
+    \item La matrice di partizione $\Gamma$ tiene traccia di quali punti assegnamento a un cluster
+    \item Minimizzare la SSE porta a compattare i cluster e li separa tra di loro
+\end{itemize}

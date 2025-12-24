@@ -1,0 +1,894 @@
+Studiamo ora una logica per analizzare la correttezza di programmi concorrenti.
+
+I modelli che studieremo dovranno seguire tre caratteristiche:
+\begin{enumerate}
+    \item Ogni oggetto prodotto viene prima o poi consumat
+    \item Nessun oggetto viene consumato più di una volta
+    \item Il sistema non raggiunge mai uno stato di deadlock
+\end{enumerate}
+
+\subsubsection{Sistema reattivo}
+\begin{itemize}
+    \item Sistemi concorrenti, distribuiti, asincroni
+    \item Non obbediscono al paradigma: \textbf{input-computazione-output}
+    \item Non si possono analizzare globalmente con gli strumenti della logica di Hoar
+\end{itemize}
+
+\subsubsection{Analisi di sistemi concorrenti}
+\begin{itemize}
+    \item \textbf{Problema:} stabilire se un sistema reattivo è concorrente
+    \item \textbf{Metodo:} esprimiamo il criterio di correttezza come formula di un opportuno linguaggio
+        logico, modelliamo il sistema nella forma di sistema di transizioni, valutiamo se la formula 
+        vera nel sistema di transizioni
+    \item \textbf{Strumenti:} sistema di transizioni $\rightarrow$ 
+        \textbf{\color{purple} modelli di Kripke}, logiche temporali e algoritmi
+\end{itemize}
+
+\section{Sistemi di transizoni}
+\subsection{Elementi di un sistema di transizioni}
+Elementi di un sistema di transizioni: stati e transizione di stato
+\begin{equation}
+    A = (Q, T)
+\end{equation}
+\begin{itemize}
+    \item Q: insieme degli stati
+    \item $T \subseteq Q \times Q$: insieme delle transizioni di stato
+    \item Cammino: $\tau = q_0q_1q_2\cdots,(q_i,q_{i+1}) \in T \forall i$
+\end{itemize}
+
+Un cammino è massimale se non può essere esteso
+
+\subsection{Famiglie di cammini massimali}
+\begin{equation}
+\resizebox{0.4\linewidth}{!}{%
+\begin{tikzpicture}[->, >=stealth, node distance=1.7cm, auto]
+
+% Secondo automa (con tagli tratteggiati)
+\node[state] (n1) {1};
+\node[state] (n2) [right=of n1] {2};
+\node[state] (n3) [below=of n2] {3};
+\node[state] (n4) [left=of n3] {4};
+\node[state] (n5) [right=of n2] {5};
+\node[state] (n6) [below=of n5] {6};
+
+
+% Archi originali
+\path[->] (n1) edge (n2);
+\path[->] (n2) edge (n3);
+\path[->] (n3) edge (n4);
+\path[->] (n4) edge (n1);
+\path[->] (n2) edge (n5);
+\path[->] (n5) [bend left] edge (n6);
+\path[->] (n6) [bend left] edge (n5);
+\end{tikzpicture}%
+}
+\end{equation}
+
+Famiglia 1: $(1234)^w$
+
+Famiglia 2: $(1234)^*(12)(56)^w$
+
+\section{Logica temporale lineare - LTL}
+\subsection{Sintassi}
+\subsubsection{Insieme di proposizioni atomiche}
+\begin{equation}
+    AP = \{p_1,p_2,\cdots,p_i,\cdots,p,q,r\}
+\end{equation}
+\subsubsection{Modelli di Kripke\\}
+Dato un sistema di transizioni A, associamo a ogni stato $q \in Q$ l'insieme delle proposizioni
+atomiche che sono vere in quello stato:
+\begin{equation}
+    I:Q\rightarrow2^{AP}
+\end{equation}
+Allora un \textbf{\color{purple}modello di Kripke} è:
+\begin{equation}
+    A = (Q, T,I)
+\end{equation}
+
+\subsubsection{Suffisso di ordine i di $\pi$\\}
+Cammino $\pi^{(i)}$ tale che:
+\begin{equation}
+    \pi^{(i)} = q_1,q_{i+1}\cdots
+\end{equation}
+
+\begin{equation}
+\resizebox{0.5\linewidth}{!}{%
+\begin{tikzpicture}[->, >=stealth, node distance=1.7cm, auto]
+
+% Stati
+\node[state] (n1) {1};
+\node[state] (n2) [right=of n1] {2};
+\node[state] (n3) [below=of n2] {3};
+\node[state] (n4) [left=of n3] {4};
+\node[state] (n5) [right=of n2] {5};
+\node[state] (n6) [below=of n5] {6};
+
+% Testi accanto ai nodi (NON etichette di archi)
+
+% a sinistra di n1
+\node[left=2mm of n1] {$q$};
+
+% sopra n2
+\node[above=2mm of n2] {$q$};
+
+% sotto n3
+\node[below=2mm of n3] {$q,p$};
+
+% a sinistra di n4
+\node[left=2mm of n4] {$r,p$};
+
+% a destra di n5
+\node[right=2mm of n5] {$p$};
+
+% a destra di n6
+\node[right=2mm of n6] {$r,p$};
+
+% Archi
+\path[->] (n1) edge (n2);
+\path[->] (n2) edge (n3);
+\path[->] (n3) edge (n4);
+\path[->] (n4) edge (n1);
+\path[->] (n2) edge (n5);
+\path[->] (n5) edge[bend left] (n6);
+\path[->] (n6) edge[bend left] (n5);
+
+\end{tikzpicture}%
+}
+\end{equation}
+Allora data la sintassi LTL appena definita, scriviamo quella relativa al modello di Kripke sopra
+disegnato:
+\begin{equation}
+    AP=\{p,q,r\}
+\end{equation}
+\begin{equation}
+    Q=\{1, 2, 3, 4, 5, 6\}
+\end{equation}
+\begin{equation}
+    T=\{(1,2),(2,3),(3,4),(4,1),(2,5),(5,6),(6,5)\}
+\end{equation}
+\begin{equation}
+    I(4) = \{p,r\} \ I(2) = \{q\} \ \cdots
+\end{equation}
+
+\subsubsection{Insieme delle formule ben formate: FBF$_{LTL}$\\}
+
+\begin{itemize}
+    \item Ogni proposizione atomica è una FBF
+    \item TURE e FALSE sono FBF
+    \item Se $\alpha, \beta$ sono FBF, allora anche $\alpha \vee \beta, \neg \alpha$ sono FBF 
+    \item $\mathcal{X}\alpha$ vuol dire: \textbf{\color{purple} Nel prossimo stato vale $\alpha$}
+    \item $\mathcal{F}\alpha$ vuol dire: \textbf{\color{purple} Prima o poi varrà $\alpha$}
+    \item $\mathcal{G}\alpha$ vuol dire: \textbf{\color{purple} Sempre, globalmente, varrà e vale $\alpha$}
+    \item $\alpha\mathcal{U}\beta$ vuol dire: \textbf{\color{purple} Fino a quando non vale $\alpha$
+        non può valere $\beta$, da quando vale $\alpha$ potrà prima o poi valere $\beta$ }
+\end{itemize}
+
+\subsection{Semantica}
+Interpretiamo le formule di LTL su un modello di Kripke
+
+Procediamo in due fasi:
+\begin{enumerate}
+    \item Definiamo un criterio per stabilire se una formula $\alpha$ è vera in un cammino massimale $\pi$
+    \item Diciamo che la formula è vera rispetto a uno stato q, se è vera in tutti i cammini massimali che partono da q
+\end{enumerate}
+Sia $\pi = q_0q_1q_2\cdots$ un cammino massimale e $\alpha$ una formula di LTL:
+\begin{equation}
+    \pi \models \alpha
+\end{equation}
+significa che $\alpha$ è vera nel cammino $\pi$
+
+\subsubsection{Relazione $\models$\\}
+Definiamo la relazione $\models$ per induzione sulla struttura delle formule.
+
+Supponiamo che $\alpha$ e $\beta$ siano due formule e p una proposizione atomica:
+\begin{equation}
+    \pi \models p \quad \text{sse} \ p\in I(q_0)
+\end{equation}
+
+\begin{equation}
+        pi \models \neg p \quad \text{sse} \ p \not \models \alpha
+\end{equation}
+
+\begin{equation}
+    \pi \models \alpha \vee \beta \quad \text{sse} \pi \models \alpha \ o \ \pi \models \beta
+\end{equation}
+
+\subsubsection{Semantica degli operatori temporali\\}
+Ipotesi: $\beta,\gamma \in$ FBF 
+\begin{equation}
+    \pi \models \mathcal{X} \beta \quad \text{se e solo se }  \ \pi^{(1)} \models \beta
+\end{equation} 
+\begin{equation}
+    \pi \models \mathcal{F} \beta \quad \text{se e solo se }  \ \exists i \in N: \ \pi^{(i)} \models \beta
+\end{equation} 
+\begin{equation}
+    \pi \models \mathcal{G} \beta \quad \text{se e solo se }  \ \forall i \in N: \ \pi^{(i)} \models \beta
+\end{equation} 
+\begin{equation}
+\pi \models \beta \,\mathcal{U}\, \gamma
+\quad \text{se e solo se}
+\quad
+\exists i \in \mathbb{N} \ \text{tale che}
+\begin{cases}
+\pi^{(i)} \models \gamma \\
+\forall h \in \mathbb{N},\ 0 \le h < i \Rightarrow \pi^{(h)} \models \beta
+\end{cases}
+\end{equation}
+
+\begin{equation}
+\resizebox{0.35\linewidth}{!}{%
+\begin{tikzpicture}[->, >=stealth, node distance=1.7cm, auto]
+
+% Stati
+\node[state] (n1) {$q_1$};
+\node[state] (n2) [right=of n1] {$q_2$};
+\node[state] (n3) [below=of n1] {$q_3$};
+\node[state] (n4) [below=of n2] {$q_4$};
+
+% Proposizioni associate agli stati (NON archi)
+
+\node[left=2mm of n1] {$p$};
+\node[right=2mm of n2] {$p,s$};   % verifica se "2" è corretto
+\node[left=2mm of n3] {$r$};
+\node[right=2mm of n4] {$r,s$};
+
+% Archi
+\path[->] (n1) edge (n2);
+\path[->] (n2) edge (n4);
+\path[->] (n3)[bend right] edge (n1);
+\path[->] (n4) edge (n1);
+\path[->] (n1)[bend right] edge (n3);
+\path[->] (n4) [loop below] edge (n4);
+ 
+\end{tikzpicture}%
+}
+\end{equation}
+
+\paragraph{Esempio\\}
+Definiamo le relazioni:
+\begin{equation}
+    \begin{aligned}
+        \alpha \quad \mathcal{X}s\\
+        \beta \quad \mathcal{F}r\\
+        \gamma \quad \mathcal{G}(p \vee r)\\
+        \delta \quad \mathcal{U}(p,s)
+    \end{aligned}
+\end{equation}
+Definiamo 4 cammini
+\begin{equation}
+    I(q_1) = \{p\} \ I(q_2) = \{p,s\} \cdots
+\end{equation}
+\begin{equation}
+    \pi_1 \ q_1q_3q_1q_1q_3\cdots
+\end{equation}
+\begin{equation}
+    \pi_2 \ q_1q_2q_4q_4q_4q_4\cdots
+\end{equation}
+\begin{equation}
+    \pi_3 \ q_1q_2q_4q_4q_1q_3q_1q_3q_1q_3\cdots
+\end{equation}
+\begin{equation}
+    \pi_4 \ q_1q_3q_1q_2\cdots
+\end{equation}
+Valutiamo le seguenti relazioni:
+\begin{equation}
+\begin{minipage}[t]{0.22\linewidth}
+\[
+\begin{aligned}
+\pi_1 &\not\models \alpha \\
+\pi_1 &\models \beta \\
+\pi_1 &\not\models \gamma \\
+\pi_1 &\not\models \delta
+\end{aligned}
+\]
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.22\linewidth}
+\[
+\begin{aligned}
+\pi_2 &\models \alpha \\
+\pi_2 &\models \beta \\
+\pi_2 &\not\models \gamma \\
+\pi_2 &\not\models \delta
+\end{aligned}
+\]
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.22\linewidth}
+\[
+\begin{aligned}
+\pi_3 &\models \alpha \\
+\pi_3 &\models \beta \\
+\pi_3 &\models \gamma \\
+\pi_3 &\models \delta
+\end{aligned}
+\]
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.22\linewidth}
+\[
+\begin{aligned}
+\pi_4 &\not\models \alpha \\
+\pi_4 &\models \beta \\
+\pi_4 &\models \gamma \\
+\pi_4 &\not\models \delta
+\end{aligned}
+\]
+\end{minipage}
+\end{equation}
+\subsubsection{Esempi di formule LTL}
+
+\begin{itemize}
+
+\item $\alpha$ è invariante da un certo punto in poi
+\begin{equation}
+\mathcal{F}\mathcal{G}\,\alpha
+\end{equation}
+
+\item $\alpha$ è vera in un numero infinito di stati
+\begin{equation}
+\mathcal{G}\mathcal{F}\,\alpha
+\end{equation}
+
+\item Mutua esclusione
+\begin{equation}
+\mathcal{G}\,\neg (cs_1 \wedge cs_2)
+\end{equation}
+
+\item È sempre vero che se in un certo stato ricevo una richiesta, 
+      allora prima o poi, a partire dallo stato successivo, riceverò un acknowledge
+\begin{equation}
+\mathcal{G}(req \rightarrow \mathcal{X}\mathcal{F}\,ack)
+\end{equation}
+
+\item È sempre vero che se in un certo stato ricevo una richiesta, 
+      allora la richiesta rimane pending finché ricevo l’acknowledge;
+      da quel punto in poi la richiesta non è più rilevante
+\begin{equation}
+\mathcal{G}(req \rightarrow (req \,\mathcal{U}\, ack))
+\end{equation}
+
+\item È sempre vero che se in un certo stato ricevo una richiesta,
+      allora finché la richiesta è pending non ricevo l’acknowledge;
+      quando ricevo l’acknowledge, la richiesta non può più essere pending
+\begin{equation}
+\mathcal{G}(req \rightarrow ((req \wedge \neg ack) \,\mathcal{U}\, (ack \wedge \neg req)))
+\end{equation}
+\end{itemize}
+
+\subsubsection{Operatori derivati}
+\paragraph{Weak until\\}
+Possiamo rendere più comoda la until rendendola più debole, considerando il caso in cui $\alpha$ sia 
+sempre vera:
+\begin{equation}
+    \alpha \mathcal{W} \beta \equiv G \alpha \vee (\alpha \mathcal{U} \beta)
+\end{equation}
+\paragraph{Release\\}
+Definiamo anche la release:
+\begin{equation}
+    \alpha \mathcal{R} 
+\end{equation}
+ossia:
+\begin{equation}
+    \pi \models \alpha \mathcal{R} \beta \quad \text{sse} \quad \beta \quad \text{sse} \quad \forall k \ge 0: \ (\pi^{(k)} \models \beta 
+    \vee \exists h < k: \ \pi^{(h)} \models \alpha)
+\end{equation}
+Una volta che vale $\alpha$ non conta più $\beta$.\\\\ 
+Possiamo riscrivere $\mathcal{R}$ con una equivalenza:
+\begin{equation}
+    \alpha \mathcal{R} \beta \equiv \beta \mathcal{W} (\alpha \wedge \beta) \equiv \mathcal{G}\beta \vee (\beta \mathcal{U} (\alpha \vee \beta))
+\end{equation}
+Preso il seguente modello:
+\begin{equation}
+\resizebox{0.35\linewidth}{!}{%
+\begin{tikzpicture}[->, >=stealth, node distance=1.7cm, auto]
+
+% Stati
+\node[state] (n1) {};
+\node[state] (n2) [right=of n1] {};
+\node[state] (n3) [right=of n2] {};
+
+% Proposizioni associate agli stati (NON archi)
+
+\node[below=1mm of n1] {$p$};
+\node[below=1mm of n2] {$p,r$};   % verifica se "2" è corretto
+\node[below=1mm of n3] {};
+% Archi
+\path[->] (n1) edge (n2);
+\path[->] (n2) edge (n3);
+\path[->] (n1) [loop above] edge (n1);
+\path[->] (n3) [loop above] edge (n3);
+ 
+\end{tikzpicture}%
+}
+\end{equation}
+
+In questo modello è verificata la formula:
+\begin{equation}
+    r \mathcal{R} p
+\end{equation}
+
+\subsubsection{Formule equivalenti}
+
+Due formule $\alpha$ e $\beta$ si dicono \emph{equivalenti} se e solo se
+soddisfano le stesse tracce:
+\begin{equation}
+\alpha \equiv \beta 
+\quad \Longleftrightarrow \quad
+\forall \pi \; (\pi \models \alpha \iff \pi \models \beta).
+\end{equation}
+
+\paragraph{Esempi\\}
+\begin{itemize}
+    \item $\mathcal{F}\alpha \equiv \alpha \vee \mathcal{XF} \alpha$
+    \item $\mathcal{G}\alpha \equiv \alpha \wedge \mathcal{XG} \alpha$
+    \item $\alpha \mathcal{U}\beta \equiv \beta \vee (\alpha \wedge \mathcal{X}(\alpha \mathcal{U} \beta)) \alpha$
+\end{itemize}
+
+\subsubsection{Formule particolari}
+\begin{equation}
+    True \ \mathcal{U} \ \alpha
+\end{equation}
+Dato che True è sempre vera, rimane solo la richiesta che $\alpha$ accada prima o poi
+
+\subsubsection{Insiemi minimali di operatori}
+\begin{equation}
+    \text{True} \ \mathcal{U} \ \alpha \equiv \mathcal{F} \alpha
+\end{equation}
+\begin{equation}
+    \neg \mathcal{F} \neg \mathcal{\alpha} \equiv \mathcal{G} \alpha
+\end{equation}
+
+Di fatti l'insieme:
+\begin{equation}
+    \{\mathcal{X,U}\}
+\end{equation}
+forma un insieme minimale di operatori, dal quale possiamo derivare tutti gli altri: $\mathcal{F,G,W,R}$
+\paragraph{Esercizio}
+Trovare altri insiemi minimali di Operatori
+
+\subsubsection{Negazione in LTL}
+La formulazione:
+\begin{equation}
+    \text{Non è vero che } \mathcal{F} \alpha
+\end{equation}
+equivale a: non è vero che in ogni cammino, prima o poi $\alpha$ diventerà vera.\\
+Ossia: NON un cammino nel quale $\alpha$ è sempre falsa
+La formulazione:
+\begin{equation}
+    \neg \mathcal{F} \alpha
+\end{equation}
+\textbf{\color{purple}Attenzione:}
+\begin{equation}
+    \color{purple} \neg \mathcal{F} \alpha \text{ NON è la negazione logica di: } \mathcal{F}\alpha
+\end{equation}
+Ma piuttosto significa: NON è vero che prima o poi $\alpha$ diventerà vera:
+\begin{equation}
+    \neg \mathcal{F} \alpha \equiv \mathcal{G} \neg \alpha
+\end{equation} 
+
+\subsubsection{Limiti espressivi di LTL}
+LTL non è in grado di esprimere proprietà del tipo: esiste un cammino in cui $\alpha$, ossia LTL
+non è in grado di esprimere condizioni sull'esistenza di un singolo cammino:
+\begin{itemize}
+    \item E' sempre possibile ritornare allo stato iniziale
+    \item Se il processo P chiede la risorsa, è possibile raggiungere uno stato di deadlock
+\end{itemize}
+
+\subsubsection{Esercizio}
+\begin{equation}
+\resizebox{0.5\linewidth}{!}{%
+\begin{tikzpicture}[->, >=stealth, node distance=1.7cm, auto]
+
+% Stati
+\node[state] (n1) {$\begin{aligned}x=1\\y=0\end{aligned}$};
+\node[state] (n2) [below left=1.5cm and 1.5cm of n1] {$\begin{aligned}x=0\\y=0\end{aligned}$};
+\node[state] (n3) [below right=1.5cm and 1.5cm of n1] {$\begin{aligned}x=0\\y=1\end{aligned}$};
+
+% Proposizioni associate agli stati
+\node[below=1mm of n1] {$q_1$};
+\node[below=1mm of n2] {$q_2$};
+\node[below=1mm of n3] {$q_3$};
+
+% Archi
+\path[->] (n1) edge[bend left] (n2);
+\path[->] (n2) edge[bend left] (n1);
+\path[->] (n1) edge (n3);
+\path[->] (n3) edge (n2);
+
+\end{tikzpicture}
+}
+\end{equation}
+\begin{equation}
+    \mathcal{G}(x=0 \vee y=0) 
+\end{equation}
+Vale in: $q_1 \ q_2 \ q_3$
+\begin{equation}
+  \mathcal{GF}(y=0)
+\end{equation}
+Vale in: $q_1 \ q_2 \ q_3$
+\begin{equation}
+  \mathcal{GF}(y=1)
+\end{equation}
+Vale in: $\emptyset$
+\begin{equation}
+  \mathcal{GF}(x=1 \rightarrow \mathcal{F}(y=1))
+\end{equation}
+Vale in: $\emptyset$
+
+\subsubsection{Problema della mutua esclusione}
+
+Modelliamo tre proprietà tipiche del problema della mutua esclusione:
+
+\begin{itemize}
+
+\item I due processi non sono mai contemporaneamente nella sezione critica
+\begin{equation}
+\mathcal{G}\,\neg (sc_1 \wedge sc_2)
+\end{equation}
+
+\item Se un processo richiede la risorsa, prima o poi entrerà nella sezione critica
+\begin{equation}
+\mathcal{G}(req_i \rightarrow \mathcal{F}\,sc_i)
+\end{equation}
+
+\item Se un solo processo richiede la risorsa, allora quel processo deve poter
+      entrare nella sezione critica senza essere bloccato dall’altro
+\begin{equation}
+\mathcal{G}\big((req_1 \wedge \neg req_2) \rightarrow \mathcal{F}(sc_1 \wedge \neg sc_2)\big)
+\end{equation}
+
+\end{itemize}
+
+\section{Logiche degli alberi computazionali}
+Sia una \textbf{\color{purple}computazione} un cammino nell'albero a partire dalla radice, allora creiamo
+una logica temporale basata sugli alberi di computazione 
+\subsection{Sintassi}
+\subsubsection{Proposizioni atomiche\\}
+\begin{equation}
+    AP = \{p_1,p_2,\cdots,q,r,\cdots\}
+\end{equation}
+\subsubsection{FBF}
+\begin{equation}
+    \forall p \in AP: \ p \in FBF_{CTL}
+\end{equation}
+\begin{equation}
+    \forall \alpha, \beta \in FBF_{CTL}
+\end{equation}
+\begin{enumerate}
+    \item $\neg \alpha,\ \alpha \lor \beta \in \mathrm{FBF}_{\mathrm{CTL}}$
+    \item $A\mathcal{X}\,\alpha,\ E\mathcal{X}\,\alpha \in \mathrm{FBF}_{\mathrm{CTL}}$
+    \item $A\mathcal{G}\,\alpha,\ E\mathcal{G}\,\alpha \in \mathrm{FBF}_{\mathrm{CTL}}$
+    \item $A(\alpha \,\mathcal{U}\, \beta),\ 
+          E(\alpha \,\mathcal{U}\, \beta) \in \mathrm{FBF}_{\mathrm{CTL}}$
+\end{enumerate}
+\paragraph{A - Per ogni cammino \\}
+\paragraph{E - Esiste un cammino\\}
+Esempio: Dopo l'accensione della spia, sarà sempre possibile riportare il sistema allo stato iniziale.
+
+s: la spia è accesa
+
+init: il sistema si trova nello stato iniziale.\\
+Allora:
+\begin{equation}
+    A\mathcal{G} (s \rightarrow A \mathcal{X}E\mathcal{F} initi)
+\end{equation}
+\paragraph{Esercizio\\}
+\begin{equation}
+\resizebox{0.35\linewidth}{!}{%
+\begin{tikzpicture}[->, >=stealth, node distance=1.7cm, auto]
+
+% Stati
+\node[state] (n1) {$p,q$};
+\node[state] (n2) [right=of n1] {$r,q$};
+\node[state] (n3) [below=of n1] {$p,t$};
+\node[state] (n4) [below=of n2] {$r$};
+
+% Proposizioni associate agli stati (NON archi)
+
+\node[left=2mm of n1] {$s_0$};
+\node[right=2mm of n2] {$s_1$};   % verifica se "2" è corretto
+\node[left=2mm of n3] {$s_2$};
+\node[right=2mm of n4] {$s_3$};
+
+% Archi
+\path[->] (n1) edge [bend left] (n2);
+\path[->] (n2) edge [bend left](n1);
+\path[->] (n1) edge (n3);
+\path[->] (n4) edge (n1);
+\path[->] (n3) edge (n4);
+\path[->] (n3) [loop below] edge (n3);
+ 
+\end{tikzpicture}%
+}
+\end{equation}
+\begin{equation}
+    A\mathcal{F} q
+\end{equation}
+E' vero in tutti i cammini a partire dagli stati: $s_0 \ s_1 \ s_2 \ s_3$
+\begin{equation}
+    A\mathcal{G} (E \mathcal{F}(p \vee q))
+\end{equation}
+E' vero in tutti i cammini a partire dagli stati: $s_0 \ s_1 \ s_2 \ s_3$
+\begin{equation}
+    \mathcal{GF}(p \vee q)
+\end{equation}
+E' vero in tutti i cammini a partire dagli stati: $\emptyset$
+\begin{equation}
+    E\mathcal{X} (E \mathcal{X}(r))
+\end{equation}
+E' vero in tutti i cammini a partire dagli stati: $s_0 \ s_1 \ s_2 \ s_3$
+\begin{equation}
+    \mathcal{X}\mathcal{X}(r)
+\end{equation}
+E' vero in tutti i cammini a partire dagli stati: $\emptyset$
+\begin{equation}
+    A\mathcal{G} (A \mathcal{F} q)
+\end{equation}
+E' vero in tutti i cammini a partire dagli stati: $\emptyset$
+
+\subsection{Confronto fra LTL e CTL}
+
+Molte proprietà di interesse possono essere espresse sia in LTL sia in CTL,
+sebbene con sintassi differenti.
+
+\subsubsection{Invarianti}
+\begin{equation}
+A\mathcal{G}\,\neg p
+\qquad \text{(CTL)}
+\qquad\equiv\qquad
+\mathcal{G}\,\neg p
+\qquad \text{(LTL)}
+\end{equation}
+
+\subsubsection{Reattività}
+\begin{equation}
+A\mathcal{G}(p \rightarrow A\mathcal{F} q)
+\qquad \text{(CTL)}
+\qquad\equiv\qquad
+\mathcal{G}(p \rightarrow \mathcal{F} q)
+\qquad \text{(LTL)}
+\end{equation}
+
+\subsubsection{Proprietà non esprimibili in entrambe le logiche}
+
+Non tutte le proprietà possono essere espresse indistintamente in LTL e CTL.
+Esistono infatti formule che appartengono esclusivamente a una delle due logiche.
+
+\subsubsection{Espressioni CTL non esprimibili in LTL}
+\begin{equation}
+A\mathcal{G}\,E\mathcal{F}\,p
+\end{equation}
+
+Ossia: da ogni stato raggiungibile lungo ogni cammino è sempre possibile
+raggiungere uno stato in cui vale $p$.
+Tale proprietà non è esprimibile in LTL.
+
+\paragraph{Espressioni LTL non esprimibili in CTL}
+\begin{equation}
+\mathcal{F}\mathcal{G}\,p
+\end{equation}
+
+Ossia: lungo ogni cammino, prima o poi si raggiunge uno stato a partire dal quale
+$p$ rimane sempre vero.
+Questa proprietà non è esprimibile in CTL.
+
+\subsubsection{Esempi su modelli di Kripke}
+
+\paragraph{Primo modello\\}
+
+\begin{figure}[h]
+\centering
+\resizebox{0.5\linewidth}{!}{%
+\begin{tikzpicture}[->, >=stealth, node distance=1.7cm]
+
+\node[state] (s0) {$s_0$};
+\node[state] (s1) [right=of s0] {$s_1$};
+\node[state] (s2) [right=of s1] {$s_2$};
+
+\node[below=2mm of s0] {\{p\}};
+\node[below=2mm of s1] {\{\}};
+\node[below=2mm of s2] {\{p\}};
+
+\path[->] (s0) edge (s1);
+\path[->] (s1) edge (s2);
+\path[->] (s0) edge[loop above] (s0);
+\path[->] (s2) edge[loop above] (s2);
+
+\end{tikzpicture}}
+\caption{Primo modello di Kripke}
+\end{figure}
+
+Le seguenti formule risultano valide a partire dallo stato $s_0$:
+\begin{equation}
+M, s_0 \models \mathcal{F}\mathcal{G}\,p
+\qquad
+M, s_0 \not\models A\mathcal{F}A\mathcal{G}\,p
+\qquad
+M, s_0 \models A\mathcal{F}E\mathcal{G}\,p
+\end{equation}
+
+\paragraph{Secondo modello\\}
+
+\begin{figure}[H]
+\centering
+\resizebox{0.4\linewidth}{!}{%
+\begin{tikzpicture}[->, >=stealth, node distance=1.7cm]
+
+\node[state] (s1) {$s_1$};
+\node[state] (s2) [right=of s1] {$s_2$};
+
+\node[below=2mm of s1] {\{\}};
+\node[below=2mm of s2] {\{p\}};
+
+\path[->] (s1) edge (s2);
+\path[->] (s2) edge[loop above] (s2);
+
+\end{tikzpicture}}
+\caption{Secondo modello di Kripke}
+\end{figure}
+
+Le seguenti formule risultano valide a partire dallo stato $s_1$:
+\begin{equation}
+M, s_1 \models A\mathcal{F}E\mathcal{G}\,p
+\qquad
+M, s_1 \not\models \mathcal{F}\mathcal{G}\,p
+\end{equation}
+
+
+\section{Logiche di alberi computazionali estesa - CTL*}
+La logica CLT* estende sia LTL che CTL, mantenendo i due quantificatori sui cammini, ma eliminando il 
+vincolo di CTL.\\
+Esempi:
+\begin{equation}
+    A\mathcal{FG}p \vee A\mathcal{F}E\mathcal{G}q \quad \quad E\mathcal{FG}q
+\end{equation}
+Rappresentiamo la relazione tra questi insiemi:
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+
+% CTL*
+\draw[thick, fill=gray!20] (0,0) ellipse (4cm and 2.5cm);
+\node at (3.2,2.1) {$\mathrm{CTL}^\ast$};
+
+% CTL
+\draw[thick, fill=blue!30, opacity=0.8] (-1.3,0) ellipse (1.6cm and 1.3cm);
+\node at (-1.3,0) {$\mathrm{CTL}$};
+
+% LTL
+\draw[thick, fill=red!30, opacity=0.8] (1.3,0) ellipse (1.6cm and 1.3cm);
+\node at (1.3,0) {$\mathrm{LTL}$};
+
+\end{tikzpicture}
+\caption{Relazione di inclusione tra CTL, LTL e CTL$^\ast$}
+\end{figure}
+
+\subsection{Equivalenza di modelli rispetto a una logica}
+Due modelli di Kripke, $M_1 \ M_2$, con stati iniziali $q_0$ e $s_0$ si dicono equivalenti rispetto a
+una logica L se, per ogni formula $\alpha \in FBF_L$:
+\begin{equation}
+    M_1,q_0 \models \alpha \quad \rightleftarrows \quad M_2,s_0 \models \alpha
+\end{equation} 
+
+\begin{figure}
+\begin{minipage}[c]{0.48\linewidth}
+\textbf{Cammini massimali}
+\centering
+\resizebox{0.9\linewidth}{!}{%
+\begin{tikzpicture}[->, >=stealth, node distance=1.7cm]
+
+\node[state] (s0) {1};
+\node[state] (s1) [right= of s0] {2};
+\node[state] (s2) [right=of s1] {3};
+
+\node[above=2mm of s0] {$q$};
+\node[above=2mm of s1] {$r$};
+\node[above=2mm of s2] {$p$};
+
+\path[->] (s0) edge (s1);
+\path[->] (s2) edge (s1);
+\path[->] (s1) edge (s2);
+\path[->] (s2) edge[loop below] (s2);
+
+\end{tikzpicture}}
+\end{minipage}
+\hfill
+\begin{minipage}[c]{0.48\linewidth}
+
+\textbf{Percorsi massimali}
+
+\[
+\begin{aligned}
+(1\,2)^\omega 
+&\quad (\{q\}\,\{p\})^\omega \\[4pt]
+(1\,2)^k(3)^\omega 
+&\quad (\{q\}\,\{r\})^k\{p\}^\omega
+\end{aligned}
+\]
+\end{minipage}
+\end{figure}
+
+\begin{figure}
+\begin{minipage}[c]{0.4\linewidth}
+\textbf{Cammini massimali}
+
+\resizebox{0.4\linewidth}{!}{%
+\begin{tikzpicture}[->, >=stealth, node distance=1.7cm]
+
+\node[state] (s0) {5};
+\node[state] (s1) [below= of s0] {4};
+\node[state, initial] (s2) [below=of s1] {1};
+\node[state] (s3) [below=of s2] {2};
+\node[state] (s4) [below=of s3] {3};
+
+\node[left=2mm of s0] {$q$};
+\node[left=2mm of s1] {$r$};
+\node[left=2mm of s2] {$q$};
+\node[left=2mm of s3] {$r$};
+\node[left=2mm of s4] {$p$};
+
+\path[->] (s0) edge [bend left] (s1);
+\path[->] (s1) edge [bend left](s0);
+\path[->] (s1) edge (s2);
+\path[->] (s2) edge[bend left] (s3);
+\path[->] (s3) edge [bend left](s2);
+\path[->] (s3) edge (s4);
+\path[->] (s4) edge[loop below] (s4);
+
+\end{tikzpicture}}
+\end{minipage}
+\hfill
+\begin{minipage}[c]{0.40\linewidth}
+\textbf{Percorsi massimali}
+
+\[
+\begin{aligned}
+1(4\,5)^\omega &\quad \{q\}(\{r\}\,\{q\})^\omega = (\{q\}\,\{r\})^\omega \\
+(1\,2)^\omega &\quad (\{q\}\{r\})^\omega\\
+(1\,2)^k3^\omega &\quad (\{q\}\{r\})^k\{p\}^\omega\\
+(1\,2)^k1(4\,5)^\omega &\quad (\{q\}\{r\})^k(\{q\})(\{r\}\,\{q\})^\omega = \\
+\quad \quad \quad \quad (\{q\}\,\{r\})^\omega
+\end{aligned}
+\]
+
+\end{minipage}
+\end{figure}
+
+\subsection{Esercizio}
+\subsubsection{1}
+Chi ruba, presto o tardi finirà in galera.\\
+hr = ho rubato.\\
+c = sono stato in carcere.\\
+\begin{equation}
+    \mathcal{G}(hr \rightarrow \mathcal{XF}c)
+\end{equation}
+\subsubsection{2}
+Solo chi ruba finirà in galera.\\
+hr = ho rubato.\\
+c = sono stato in carcere.\\
+\begin{equation}
+    \neg c \mathcal{W} hr
+\end{equation}
+\subsubsection{3}
+Chi ruba finità in carcere, ma solo dopo aver parlato con un avvocato.\\
+hr = ho rubato.\\
+c = sono stato in carcere.\\
+pa = ho parlato con un avvocato.\\
+\begin{equation}
+    G (hr \rightarrow (\mathcal{XF}c \wedge (\neg c \mathcal{U} pa)))
+\end{equation}
+\subsubsection{4}
+Se la cabina è in movimento verso l’alto, si trova all’altezza
+del secondo piano, ed è stato premuto il pulsante interno
+di richiesta del quinto piano, allora la cabina non cambierà
+direzione fino a quando avrà raggiunto il quinto piano”
+su=“cabina sta salendo”.\\
+p$_i$=“cabina all’altezza del piano i.\\
+r$_i$=“pulsante interno del piano i è stato premuto.\\
+\begin{equation}
+    \mathcal{G}(su \wedge p_2 \wedge \wedge r_5 \rightarrow (su \mathcal{U} p_5))
+\end{equation}
+
+
+

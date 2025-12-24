@@ -1,0 +1,100 @@
+\subsection{CMM/CMMI (sintesi)}
+\begin{itemize}
+  \item \textbf{Initial:} processi ad-hoc.
+  \item \textbf{Repeatable:} procedure documentate e ripetibili.
+  \item \textbf{Defined:} processi standardizzati a livello organizzativo.
+  \item \textbf{Managed:} misurazione e controllo quantitativo.
+  \item \textbf{Optimizing:} miglioramento continuo e innovazione.
+\end{itemize}
+
+\subsection{Ingegnerizzazione dei Requisiti}
+Attività fondamentali:
+\begin{enumerate}[label=\arabic*.]
+  \item Comprendere il dominio e gli stakeholder.
+  \item Elicitazione: interviste, workshop, user story, casi d'uso.
+  \item Specifica: requisiti funzionali e non funzionali, criteri di accettazione.
+  \item Verifica e validazione: review, prototipi, test di accettazione.
+  \item Gestione del cambiamento: tracciabilità, versioning, impact analysis.
+\end{enumerate}
+
+\subsection{ORM (Object‑Relational Mapping)}
+\subsubsection{Concetti}
+L'ORM è una tecnica che mappa classi e oggetti del dominio su tabelle relazionali, riducendo il lavoro manuale di conversione tra modelli e DB. Benefici:
+\begin{itemize}
+  \item Riduzione del codice boilerplate SQL.
+  \item Maggior coesione tra modello di dominio e codice applicativo.
+  \item Supporto per lazy/eager loading, transazioni e caching.
+\end{itemize}
+
+\subsubsection{Rischi e mitigazioni}
+\begin{itemize}
+  \item \textbf{N+1 query problem:} monitorare e profilare query; usare fetch join o batch fetching.
+  \item \textbf{Leak di performance:} testare con dataset realistici; ottimizzare indici.
+  \item \textbf{Accoppiamento eccessivo:} separare logica di business da logica di persistenza (repository, DTO).
+\end{itemize}
+
+\subsection{JPA (Java Persistence API)}
+JPA è la specifica standard Java per la persistenza ORM. Componenti tipici:
+\begin{itemize}
+  \item \texttt{Entity} annotate (\texttt{@Entity}, \texttt{@Id}, \texttt{@Column}).
+  \item \texttt{EntityManager} / \texttt{Repository} per operazioni CRUD.
+  \item Query: JPQL, Criteria API, NamedQuery.
+\end{itemize}
+
+Esempio minimo di entity:
+\begin{lstlisting}[language=Java,breaklines=true]
+@Entity
+public class Utente {
+  @Id @GeneratedValue
+  private Long id;
+  private String nome;
+  private String email;
+  // getters/setters
+}
+\end{lstlisting}
+
+Buone pratiche con JPA:
+\begin{itemize}
+  \item Usare DTO per isolare il livello di persistenza dal servizio.
+  \item Evitare logica complessa nelle entity; mantenerle focalizzate sullo stato.
+  \item Gestire le transazioni a livello di servizio.
+  \item Testare repository con DB in-memory o containerizzati per integrazione.
+\end{itemize}
+
+\subsection{Clean Code}
+I principi fondamentali (tratti dall'insieme di best practice):
+\begin{itemize}
+  \item Nomi chiari e significativi (metodi, variabili, classi).
+  \item Funzioni piccole e con una sola responsabilit\`a.
+  \item Eliminare duplicazioni (DRY).
+  \item Scrivere test automatici e maintainable (TDD quando possibile).
+  \item Refactoring continuo per rimuovere debito tecnico.
+\end{itemize}
+
+Impatto sul processo: il rispetto del Clean Code rende le revisioni di codice e le metriche di processo (CMMI liv. 3+) efficaci, poich\'e il codice diventa misurabile e standardizzabile.
+
+\subsection{Clean Architecture}
+\subsubsection{Principi chiave}
+La Clean Architecture (Uncle Bob) promuove una separazione netta tra livelli applicativi:
+\begin{itemize}
+  \item Dipendenze dirette verso il centro (entit\`a) solo attraverso astrazioni.
+  \item Livelli: Entities \(\rightarrow\) Use Cases (Interactor) \(\rightarrow\) Interface Adapters \(\rightarrow\) Frameworks e Drivers.
+  \item Indipendenza da framework, UI, DB e agenti esterni.
+\end{itemize}
+
+\subsubsection{Benefici pratici}
+\begin{itemize}
+  \item Testabilit\`a: use cases testabili isolatamente.
+  \item Manutenibilit\`a: cambio di infrastruttura (es. DB) senza impatto sul dominio.
+  \item Allineamento con i requisiti: i casi d'uso rispecchiano direttamente i requisiti funzionali.
+\end{itemize}
+
+\subsection{Integrazione: come tutto si collega al processo (CMMI)}
+Per portare ORM/JPA, Clean Code e Clean Architecture all'interno di un processo maturo si raccomanda:
+\begin{enumerate}
+  \item \textbf{Policy e standard:} definire standard di codifica, regole JPA/ORM, naming convention e checklist per le review.
+  \item \textbf{Formazione:} training su JPA, pattern di persistenza e principi della Clean Architecture.
+  \item \textbf{Tooling:} static analysis, linters, profiler SQL, CI con esecuzione dei test e analisi delle metriche.
+  \item \textbf{Misurazione:} tracciare metriche quali copertura dei test, numero di code smells, tempo medio di fix, latenza media delle query.
+  \item \textbf{Continuous Improvement:} retrospettive e azioni correttive allineate ai livelli CMMI (ad es. definire pratiche a livello 3, misurarle a livello 4, ottimizzare al livello 5).
+\end{enumerate}

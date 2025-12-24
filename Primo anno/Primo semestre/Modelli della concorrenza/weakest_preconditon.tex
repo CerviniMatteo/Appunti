@@ -1,0 +1,409 @@
+\section{Introduzione alla Weakest Precondition}
+
+Dati un comando \(C\) e una formula \(q\), 
+vogliamo trovare una \(p\) tale che:
+\begin{equation}
+    \vdash \{p\} C \{q\}
+\end{equation}
+Esiste allora una precondizione migliore?
+
+Preso un comando \(C\) e una postcondizione \(q\), definiamo il \emph{weakest precondition} come
+\begin{equation}
+    wp(C,q)
+\end{equation}
+
+Le proprietà fondamentali del WP sono:
+
+\begin{enumerate}
+    \item Il WP esiste per ogni comando \(C\) e postcondizione \(q\).
+    \item Il WP soddisfa il seguente teorema:
+    \begin{equation}
+        \models \{p\}\, C \, \{q\} \quad \Longleftrightarrow \quad p \rightarrow wp(C,q),
+    \end{equation}
+    cioè \(wp(C,q)\) è la più debole precondizione tale che l'esecuzione di \(C\) garantisca \(q\).
+\end{enumerate}
+
+\section{Definizioni fondamentali}
+
+Sia 
+\[
+\mathrm{V} \text{ l'insieme dei simboli di variabili.}
+\]
+
+Uno \textbf{stato della memoria} è una funzione
+\[
+s : \mathrm{V} \longrightarrow \mathbb{Z},
+\]
+cioè ad ogni variabile assegna un valore intero.  
+Denoteremo con \(\Sigma\) l'insieme di tutti gli stati:
+\[
+\Sigma = \{\, s \mid s:\mathrm{V}\to\mathbb{Z}\,\} = \mathbb{Z}^{\mathrm{V}}.
+\]
+
+Sia ora \(\Pi\) l'insieme di tutte le formule nel linguaggio considerato.  
+Dati uno stato \(s \in \Sigma\) e una formula \(p \in \Pi\), definiamo la \textbf{relazione di soddisfacimento}:
+\[
+s \models p
+\]
+che si legge: ``la formula \(p\) è vera nello stato \(s\)''.  
+Formalmente, 
+\[
+\models : \Sigma \times \Pi \longrightarrow \{\text{vero},\text{falso}\}.
+\]
+
+\subsection{Operatore $t$ sugli stati}
+
+Dato un insieme di stati \(S \subseteq \Sigma\), definiamo:
+\[
+t(s) = \{ p \in \Pi \mid \forall s \in S,\, s \models p \}.
+\]
+In altre parole, \(t(S)\) è l'insieme di tutte le formule vere in tutti gli stati di \(S\).
+
+Allora, per un insieme di stati $S$:
+\[
+t(S) = \bigcap_{s \in S} t(s)
+\]
+
+\subsection{Operatore $m$ sulle formule}
+
+Analogamente, dato un insieme di formule \(B \subseteq \Pi\), definiamo:
+\[
+m(p) = \{ s \in \Sigma \mid \forall p \in B,\, s \models p \}.
+\]
+Se consideriamo una singola formula \(p \in \Pi\):
+\[
+m(B) = \{ s \in \Sigma \mid s \models p \}.
+\]
+Allora, per un insieme di formule \(B\):
+\[
+m(B) = \bigcap_{p \in B} m(p).
+\]
+
+In altre parole, \(t(B)\) è l'insieme di tutte gli stati in cui sono vere tutte le formule di \(B\).
+
+
+\begin{center}
+\begin{tikzpicture}[>=stealth, node distance=1.2cm, scale=0.8, transform shape]
+
+% Disegna Sigma
+\node[draw, ellipse, minimum width=4cm, minimum height=3cm, label=above:$\Sigma$] (Sigma) {};
+
+% Disegna sottoinsieme m(p) dentro Sigma
+\node[draw, ellipse, minimum width=2cm, minimum height=1.5cm, fill=blue!20, label=below:$m(B)$] (S) at (Sigma) {};
+\node at (S.center) {\small $s_1, s_2, s_3$};
+
+% Disegna Pi
+\node[draw, ellipse, right=4.5cm of Sigma, minimum width=3cm, minimum height=2.5cm, label=above:$\Pi$] (Pi) {};
+
+% Disegna sottoinsieme t(S) dentro Pi
+\node[draw, ellipse, minimum width=1.5cm, minimum height=1.2cm, fill=green!20, label=below:$t(S)$] (tS) at (Pi) {};
+\node at (tS.center) {\small $p_1, p_2, p_3$};
+
+\foreach \y in {-0.3,0,0.3} {
+    \draw[->, thick, red] (S.east |- 0,\y) .. controls +(.6,0.2) and +(-0.6,0.2) .. (Pi.west |- 0,\y);
+}
+\end{tikzpicture}
+\end{center}
+
+\subsection{Proprietà fondamentali}
+
+Per ogni insieme di stati \(S \subseteq \Sigma\) e ogni insieme di formule \(B \subseteq \Pi\), vale:
+
+\subsubsection{Relazione}
+\begin{equation}
+    S \subseteq m(t(S))
+\end{equation}
+
+\subsubsection{Dimostrazione}
+Sia $S \subseteq \Sigma, B \subseteq \Pi$:\\
+Siccome $t(s) = \{ p \in \Pi \mid \forall s \in S,\, s \models p \}$,
+e allora $t(S) = \bigcap_{s \in S} t(s)$, ciò
+si traduce come quell'insieme $\subseteq \Pi$ nel quale ci sono tutte quelle
+formule vere in tutti gli stati di S. Pertanto se t(S) mi comunica un insieme
+in $\Pi$, e $m(p) = \{ s \in \Sigma \mid \forall p \in B,\, s \models p \}.$ e allora 
+$m(B) = \bigcap_{p \in B} m(p)$ ciò mi comunica quell'insieme
+$\subseteq \Sigma$ che contiene tutti gli stati $s$ dove sono vere le formule
+di $B$. Allora se do in input a $m: \ t(S)$ quindi un $\subseteq \Pi$,
+per definizione di $m$ otterrò un insieme $\subseteq \Sigma$, e ne consegue
+che avrò come output un insieme grande almeno quanto $S$ oppure più grande, ciò
+conferma che $S\subseteq t(m(S))$.
+
+\subsubsection{Relazione}
+\begin{equation}
+    B \subseteq t(m(B)).
+\end{equation}
+
+\subsubsection{Dimostrazione}
+Sia $S \subseteq \Sigma, B \subseteq \Pi$:\\
+Siccome $m(p) = \{ s \in \Sigma \mid \forall p \in B,\, s \models p \}$ e allora
+$m(B) = \bigcap_{p \in B} m(p)$,
+ciò si traduce come quell'insieme $\subseteq \Sigma$ nel quale ci sono tutti quegli
+stati s nei quali sono vere le formule di B. Pertanto se m(B) mi comunica un insieme
+in $\Sigma$, e $t(s) = \{ p \in \Pi \mid \forall s \in S,\, s \models p \}$ ciò comunica quell'insieme
+$\subseteq \Pi$ che contiene tutte le formule $p$ le quali sono vere in tutti gli
+stati di $S$. Allora se do in input a $t: \ m(B)$ quindi un insieme $\subseteq \Sigma$,
+per definizione di $t$ otterrò un insieme $\subseteq \Pi$, e ne consegue che otterro
+un insieme grande almeno quanto $B$ oppure più grande, ciò conferma che     
+$B \subseteq (t(B))$.
+
+\subsubsection{Relazione}
+\begin{equation}
+    S, T \subseteq \Sigma: S \subseteq T \Rightarrow t(T) \subseteq t(S).
+\end{equation}
+
+\subsubsection{Dimostrazione}
+Siccome $t(s) = \{ p \in \Pi \mid \forall s \in S,\, s \models p \}$,
+e allora $t(S) = \bigcap_{s \in S} t(s)$, ciò
+si traduce come quell'insieme $\subseteq \Pi$ nel quale ci sono tutte quelle
+formule vere in tutti gli stati di $S$. $T$ contiene più stati di $S$, o al massimo gli stessi,
+ci sono quindi meno formule in $\Pi$ che sono vere in tutti gli stati $t \in T$ di quante ne siano vere
+in tutti gli stati $s \in S$. Allora genericamente $t(T) \subseteq t(S)$.
+\\\\\\
+In sintesi:
+\begin{itemize}
+    \item $t(S)$ raccoglie tutte le formule vere in tutti gli stati di $S$;m
+    \item $m(B)$ raccoglie tutti gli stati che soddisfano tutte le formule di $B$;
+    \item $m$ e $t$ formano una coppia duale.
+\end{itemize}
+
+\subsection{Regole per le formule logiche}
+
+Sia \(m: \Pi \to 2^{\Sigma}\) definito come
+\begin{equation}
+    m(\alpha) = \{ s \in \Sigma \mid s \models \alpha \}.
+\end{equation}
+
+Allora valgono le seguenti regole per le formule logiche:
+
+\begin{align}
+    \text{Negazione:} \quad & m(\neg \alpha) = \Sigma \backslash m(\alpha), \\
+    \text{Disgiunzione:} \quad & m(\alpha \vee \beta) = m(\alpha) \cup m(\beta), \\
+    \text{Congiunzione:} \quad & m(\alpha \wedge \beta) = m(\alpha) \cap m(\beta), \\
+    \text{Implicazione:} \quad & m(\alpha \rightarrow \beta) = m(\beta) \cup m(\neg \alpha) = m(\beta) \cup (\Sigma \backslash m(\alpha)), \\
+    & m(\alpha) \subseteq m(\beta), \nonumber \\
+    \text{Equivalenza logica:} \quad & \alpha \equiv_V \beta \quad \Longleftrightarrow \quad m(\alpha) = m(\beta), \\
+    \text{Equivalenza di stati:} \quad & s_1 \equiv s_2 \quad \Longleftrightarrow \quad t(s_1) = t(s_2), \\
+    \text{Distinzione di stati:} \quad & s_1 \neq s_2 \quad \Longrightarrow \quad \exists v \in \mathrm{V} : s_1(v) \neq s_2(v).
+\end{align}
+
+\subsection{Implicazione su insiemi di stati} 
+Se $p$ implica $q$, allora $m(p) \subseteq m(q)$ quindi q è più debole di p 
+
+\section{Regole di calcolo del WP}
+Sia $C\{q\}$, cerchiamo la precondizione più debole $p$ tale che: 
+ \begin{equation}
+        \models \{p\}\, C \, \{q\}
+    \end{equation}
+ossia $p$ corrisponde al più grande insieme di stati a partire dai quali l'esecuzione
+di $C$ porta a uno stato in $m(q)$.
+
+\subsection{Regola dell'assegnamento}
+
+Per un comando di assegnamento \(x := E\) e una postcondizione \(q\), la regola di Hoare è:
+\begin{equation}
+    \{ q[E \backslash x] \} \ x := E \ \{ q \}
+\end{equation}
+dove \(q[E \backslash x]\) indica la sostituzione di \(x\) con \(E\) nella formula \(q\).  
+
+Da questa regola segue che:
+\begin{equation}
+    wp(x := E, q) = q[E \backslash x]
+\end{equation}
+
+\subsection{Composizione sequenziale}
+
+Per due comandi sequenziali \(C_1; C_2\) e postcondizione \(q\), abbiamo:
+\begin{align}
+    \models \{ wp(C_2,q) \} C_2 \{ q \} \\
+    \models \{ wp(C_1, wp(C_2,q)) \} C_1 \{ wp(C_2,q) \}
+\end{align}
+
+Da cui segue:
+\begin{equation}
+    wp(C_1; C_2, q) = wp(C_1, wp(C_2, q))
+\end{equation}
+
+\subsection{Blocco condizionale}
+
+Per un comando condizionale del tipo
+\begin{equation}
+    \text{if } B \text{ then } C_1 \text{ else } C_2 \text{ endif } \{ q \}
+\end{equation}
+il weakest precondition è dato da:
+\begin{equation}
+    wp(\text{if } B \text{ then } C_1 \text{ else } C_2 \text{ endif}, q) 
+    = (B \wedge wp(C_1,q)) \vee (\neg B \wedge wp(C_2,q))
+\end{equation}
+ossia:
+\begin{itemize}
+    \item se \(B\) è vera, la precondizione richiesta è \(wp(C_1,q)\);
+    \item se \(B\) è falsa, la precondizione richiesta è \(wp(C_2,q)\);
+    \item quindi il WP complessivo è la disgiunzione delle due condizioni.
+\end{itemize}
+
+\section{Esempio di comando condizionale e Weakest Precondition}
+
+Consideriamo il comando:
+\[
+\begin{aligned}
+&\text{if } y==0 \text{ then} \\
+&\quad x := 0 \\
+&\text{else} \\
+&\quad x := x*y \\
+&\text{endif}
+\end{aligned}
+\]
+
+\subsection{Blocchi Hoare}
+
+\begin{itemize}
+    \item \(B:\ y == 0\)
+    \item \(C:\ x := 0\)
+    \item \(D:\ x := x*y\)
+    \item \(P:\) tutto il programma
+\end{itemize}
+
+\subsection{Calcolo della Weakest Precondition}
+
+Sia la postcondizione \( q: x = y \).
+
+\[
+wp(C, q) = q[x \leftarrow 0] = (0 = y)
+\]
+\[
+wp(D, q) = q[x \leftarrow x*y] = (x*y = y)
+\]
+
+Applicando la regola del condizionale:
+\[
+wp(P, q) = (B \wedge wp(C, q)) \vee (\neg B \wedge wp(D, q))
+\]
+
+\[
+wp(P, q) = (y=0 \wedge 0=y) \vee (y \ne 0 \wedge x*y = y)
+\]
+
+Semplificando:
+\[
+wp(P, q) \equiv (y = 0) \vee (y \ne 0 \wedge x = 1)
+\]
+
+\textbf{Interpretazione:} perché alla fine valga \(x=y\), è necessario che
+\(y=0\) oppure che \(y \ne 0\) e \(x=1\) all'inizio.
+
+\section{Esempio di comando itrativo o while e Weakest Precondition}
+
+Consideriamo il programma:
+\[
+\begin{aligned}
+W: \quad &\text{while } x > 0 \text{ do} \\
+&\quad x := x - 1 \\
+&\text{endwhile}
+\end{aligned}
+\]
+
+Vogliamo calcolare:
+\[
+wp(W,\, x = 0)
+\]
+
+\subsection{Formula generale}
+\[
+wp(W, q) = (\neg B \wedge q) \ \vee\ (B \wedge wp(C;W,q)) = (\neg B \wedge q) \ \vee\ (B \wedge wp(C,wp(W,q))) 
+\]
+
+\subsection{Applicazione}
+\[
+B: (x > 0), \quad C: (x := x - 1), \quad q: (x = 0)
+\]
+
+\[
+\neg B \wedge q \equiv (x \le 0) \wedge (x = 0) \equiv (x = 0)
+\]
+\[
+B \wedge wp(C;W,q) \equiv (x > 0) \wedge wp(W,q)[x - 1/x]
+\]
+
+Pertanto:
+\[
+wp(W,q) = (x = 0) \vee (x > 0 \wedge wp(W,q)[x - 1/x]) \equiv 
+\]
+
+\[
+    x>0 \wedge (x-1=0 \vee (x-1>0 \wedge wp(W,q)[x - 2/x])) \equiv
+\]
+
+\[
+    x>0 \wedge (x=1 \vee (x>1 \wedge \cdots))
+\]
+
+Sviluppando ricorsivamente:
+\[
+x = 0 \ \vee\ (x = 1) \ \vee\ (x = 2) \ \vee \dots
+\]
+
+\[
+\boxed{wp(W, x = 0) = (x \ge 0)}
+\]
+
+\textbf{Interpretazione:} il ciclo porta sempre \(x\) a zero se e solo se il suo valore iniziale è non negativo.
+
+
+\section{Implicazione fondamentale}
+
+Consideriamo l'implicazione:
+\begin{equation}
+    x < 0 \;\rightarrow\; x \le 0
+\end{equation}
+
+\subsection{Spiegazione}
+
+Questa implicazione è vera perché ogni valore di \(x\) che soddisfa \(x < 0\) soddisfa anche \(x \le 0\).  
+In generale, un'implicazione \(A \rightarrow B\) significa:
+\begin{itemize}
+    \item se \(A\) è vero, allora \(B\) deve essere vero;
+    \item se \(A\) è falso, l'implicazione è automaticamente vera.
+\end{itemize}
+
+\subsection{Applicazioni nella logica di Hoare}
+
+\textbf{Caso 1: \(q \to q'\)}  
+
+Se una postcondizione \(q\) implica un'altra postcondizione \(q'\), cioè
+\[
+q \rightarrow q',
+\]
+allora qualsiasi comando che garantisce \(q\) garantisce automaticamente \(q'\).  
+
+\textbf{Esempio:}  
+\[
+x < 0 \rightarrow x \le 0
+\]  
+significa che se il comando produce \(x<0\), allora produce anche \(x \le 0\).
+
+\textbf{Caso 2: \(p' \to p\)}  
+
+Se una precondizione più debole \(p'\) implica una precondizione più forte \(p\), cioè
+\[
+p' \rightarrow p,
+\]
+allora un comando che funziona sotto \(p\) funzionerà sicuramente anche sotto \(p'\), perché \(p'\) è meno restrittiva.  
+In altre parole:
+\[
+p' \subseteq p \quad \text{o, equivalentemente, } p' \to p
+\]
+
+\subsection{Sintesi}
+
+\begin{itemize}
+    \item \(q \to q'\) permette di \emph{rafforzare la postcondizione} senza invalidare la correttezza.  
+    \item \(p' \to p\) permette di \emph{indebolire la precondizione} mantenendo la correttezza.  
+\end{itemize}
+
+\textbf{Regola pratica in Hoare Logic:}  
+\[
+\frac{\models \{p\} C \{q\}, \quad q \rightarrow q'}{\models \{p\} C \{q'\}}
+\quad , \quad
+\frac{\models \{p\} C \{q\}, \quad p' \rightarrow p}{\models \{p'\} C \{q\}}
+\]
+

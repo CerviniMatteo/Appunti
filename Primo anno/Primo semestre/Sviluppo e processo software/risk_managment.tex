@@ -1,0 +1,206 @@
+\subsection{Gestione del Rischio ed Esempio di Fallimento}
+\subsubsection{Esempio di Fallimento di un Progetto}
+\begin{itemize}
+    \item L’unico sviluppatore che conosceva il modulo di rete ha lasciato l’azienda!
+    \item Il progetto è in forte ritardo! Perdita di opportunità di mercato!
+    \item Il progetto sta rallentando drasticamente!
+\end{itemize}
+
+\textbf{Sviluppo Software}  
+È possibile prevenire questo tipo di fallimenti?
+
+\subsubsection{Definizione di Gestione del Rischio}
+La \textbf{Gestione del Rischio} è la disciplina che ha l’obiettivo di identificare, affrontare ed eliminare i fattori di rischio prima che diventino minacce per il successo delle operazioni software o principali fonti di rielaborazione del codice (Boehm, 1991).
+
+\subsection{Cos’è un rischio?}
+\begin{itemize}
+    \item \textbf{Rischio} = possibilità di perdita o danno.
+    \item \textbf{Esposizione al rischio (RE)}:
+    \[
+    RE = P(UO) \times L(UO)
+    \]
+    \item $P(UO)$: probabilità di un esito insoddisfacente.
+    \item $L(UO)$: perdita per le parti interessate se l’esito è insoddisfacente.
+\end{itemize}
+
+\textbf{Quando un esito è insoddisfacente?}
+
+\subsubsection{Esiti Insoddisfacenti (UO)}
+\begin{itemize}
+    \item \textbf{Per gli sviluppatori:}
+    \begin{itemize}
+        \item Superamento del budget.
+        \item Ritardi nelle scadenze.
+    \end{itemize}
+    \item \textbf{Per gli utenti:}
+    \begin{itemize}
+        \item Funzionalità errate.
+        \item Interfaccia utente inadeguata.
+        \item Scarse prestazioni.
+        \item Bassa affidabilità.
+    \end{itemize}
+    \item \textbf{Per i manutentori:}
+    \begin{itemize}
+        \item Software di scarsa qualità.
+    \end{itemize}
+\end{itemize}
+
+\subsubsection{Causa di un rischio}
+\begin{itemize}
+    \item \textbf{Trigger di rischio}: eventi che rendono possibile il rischio.
+    \item Esempio di rischio: superamento dei costi del progetto.
+    \item Esempio di trigger: troppe funzionalità pianificate per la prima versione.
+\end{itemize}
+
+\textbf{Esempio di Catena Causale:}
+\begin{itemize}
+    \item Mario è l’unico sviluppatore che conosce il modulo di rete.
+    \item Mario è insoddisfatto del suo stipendio (trigger).
+    \item Mario si dimette dall’azienda.
+    \item Risultato: elevati costi di manutenzione sul modulo di rete → superamento dei costi del progetto.
+\end{itemize}
+
+\subsection{Due Principali Classi di Rischi}
+\begin{itemize}
+    \item \textbf{Rischi legati al processo}: hanno un impatto negativo sugli obiettivi di sviluppo.
+    \begin{itemize}
+        \item Conseguenze: ritardi di consegna, superamento dei costi.
+        \item Esempio: alto turnover del personale.
+    \end{itemize}
+    \item \textbf{Rischi legati al prodotto}: influenzano gli obiettivi funzionali o non funzionali del sistema.
+    \begin{itemize}
+        \item Conseguenze: fallimento nel fornire i servizi o la qualità prevista.
+        \item Esempio: vulnerabilità di sicurezza, problemi di sicurezza funzionale.
+    \end{itemize}
+\end{itemize}
+
+\subsection{Come gestire i rischi?}
+\subsubsection{Fasi della Gestione del Rischio}
+\begin{enumerate}
+    \item Identificazione dei rischi (elenco dei fattori di rischio).
+    \item Analisi dei rischi (valutazione di probabilità, impatto e trigger).
+    \item Prioritizzazione dei rischi (classifica dei rischi in base alla priorità).
+    \item Pianificazione della gestione del rischio.
+    \item Monitoraggio dei rischi.
+    \item Risoluzione dei rischi (attuazione dei piani di gestione e contingenza).
+\end{enumerate}
+
+\begin{itemize}
+    \item \textbf{Valutazione del rischio}: comprende identificazione, analisi e prioritizzazione.
+    \item \textbf{Controllo del rischio}: comprende pianificazione, monitoraggio e risoluzione.
+\end{itemize}
+
+\subsubsection{Identificazione del Rischio}
+\begin{itemize}
+    \item Come identificare i rischi?
+    \item Spesso si utilizzano checklist, che racchiudono esperienze pregresse.
+\end{itemize}
+
+\paragraph{I 10 Principali Rischi Software}
+\begin{enumerate}
+    \item Carenze di personale.
+    \item Pianificazioni e budget irrealistici.
+    \item Sviluppo di funzionalità o proprietà errate.
+    \item Interfaccia utente inadeguata.
+    \item “Oro colato” (funzionalità non necessarie).
+    \item Modifiche continue ai requisiti.
+    \item Componenti esterni inaffidabili.
+    \item Attività esterne con carenze qualitative.
+    \item Prestazioni in tempo reale insufficienti.
+    \item Limiti nelle capacità tecnico-scientifiche.
+\end{enumerate}
+
+\subsubsection{Analisi del Rischio}
+\begin{itemize}
+    \item Basata su modelli (di costo, prestazioni, qualità, ecc.).
+    \item Basata su prototipi e benchmark.
+    \item Basata su simulazioni.
+    \item Basata su analogie con altri progetti.
+    \item Basata su checklist.
+\end{itemize}
+L’analisi può portare a decisioni strategiche, ad esempio scegliere un approccio alternativo per ridurre l’esposizione al rischio.
+
+\paragraph{Alberi di Rischio}
+\begin{itemize}
+    \item Strutture ad albero per collegare cause, guasti e conseguenze.
+    \item Simili agli alberi di guasto (safety) o alberi di minaccia (security).
+    \item I nodi possono essere combinati tramite logica AND/OR.
+    \item \textbf{AND-node}: tutti i nodi figli devono verificarsi per generare il rischio.
+    \item \textbf{OR-node}: basta un solo evento figlio per generarlo.
+\end{itemize}
+\textbf{Cut set}: tutte le combinazioni di eventi che causano il rischio principale.
+
+\subsubsection{Prioritizzazione del Rischio}
+\begin{itemize}
+    \item Quali rischi affrontare per primi?
+    \item Si scala $P(UO)$ e $L(UO)$ su una scala 1–10.
+    \item Si calcolano e si ordinano i valori di esposizione $RE$.
+\end{itemize}
+
+\textbf{Esempio:}
+\begin{itemize}
+    \item Errore software che blocca un esperimento: $RE$ 30–50.
+    \item Errore che causa perdita di dati: $RE$ 24–40.
+    \item Funzionalità di tolleranza ai guasti che riduce le prestazioni: $RE$ 28–56.
+    \item Software di monitoraggio che segnala condizioni pericolose come sicure: $RE$ 45.
+    \item Interfaccia inefficiente: $RE$ 30.
+\end{itemize}
+
+\subsubsection{Pianificazione della Gestione del Rischio}
+Per ogni rischio, sviluppare un breve piano con:
+\begin{enumerate}
+    \item \textbf{Obiettivi} (perché)
+    \item \textbf{Risultati e scadenze} (cosa e quando)
+    \item \textbf{Responsabilità} (chi)
+    \item \textbf{Approccio} (come)
+    \item \textbf{Risorse} (quanto)
+\end{enumerate}
+
+\paragraph{Strategie di Gestione del Rischio}
+\begin{itemize}
+    \item Ridurre la probabilità del rischio.
+    \item Evitare il rischio.
+    \item Ridurre la probabilità delle conseguenze.
+    \item Evitare le conseguenze.
+    \item Mitigare le conseguenze.
+\end{itemize}
+
+\paragraph{Indice di Riduzione del Rischio (RRL)}
+\[
+RRL(r, cm) = \frac{RE(r) - RE(r|cm)}{Costo(cm)}
+\]
+\begin{itemize}
+    \item $RE(r)$: esposizione iniziale del rischio $r$.
+    \item $RE(r|cm)$: esposizione residua dopo l’applicazione della contromisura $cm$.
+    \item Si scelgono le contromisure con il valore di RRL più elevato.
+\end{itemize}
+
+\subsubsection{Monitoraggio e Risoluzione del Rischio}
+\paragraph{Piani di Gestione e Contingenza}
+\begin{itemize}
+    \item Il piano di gestione include azioni preventive per evitare il trigger del rischio.
+    \item Il piano di contingenza entra in azione se il trigger si verifica.
+    \item Entrambi includono strategie di monitoraggio e risoluzione.
+\end{itemize}
+
+\paragraph{Monitoraggio del Rischio}
+\begin{itemize}
+    \item Il monitoraggio è strettamente integrato con la risoluzione.
+    \item È importante monitorare tutti i rischi, ma non è possibile affrontarli tutti contemporaneamente.
+    \item Si utilizza una lista dei “Top 10 Rischi del Progetto”.
+\end{itemize}
+
+\paragraph{In Sintesi (per ogni rischio rilevante)}
+\begin{itemize}
+    \item \textbf{Trigger}: evento che innesca il rischio → esito insoddisfacente.
+    \item \textbf{Azioni dinamiche secondo il piano di gestione:}
+    \begin{itemize}
+        \item Ridurre la probabilità del rischio.
+        \item Evitare il rischio.
+        \item Ridurre la probabilità delle conseguenze.
+        \item Mitigare le conseguenze.
+        \item Evitare le conseguenze.
+    \end{itemize}
+    \item Monitorare il rischio secondo il piano di gestione.
+    \item Attuare il piano di contingenza se necessario.
+\end{itemize}

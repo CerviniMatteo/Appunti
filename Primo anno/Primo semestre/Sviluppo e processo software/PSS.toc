@@ -1,0 +1,201 @@
+\babel@toc {italian}{}\relax 
+\babel@toc {italian}{}\relax 
+\contentsline {section}{\numberline {1}CMM/CMMI, Ingegnerizzazione dei Requisiti, ORM, JPA, Clean Code e Clean Architecture}{6}{section.1}%
+\contentsline {subsection}{\numberline {1.1}CMM/CMMI (sintesi)}{6}{subsection.1.1}%
+\contentsline {subsection}{\numberline {1.2}Ingegnerizzazione dei Requisiti}{6}{subsection.1.2}%
+\contentsline {subsection}{\numberline {1.3}ORM (Object‑Relational Mapping)}{6}{subsection.1.3}%
+\contentsline {subsubsection}{\numberline {1.3.1}Concetti}{6}{subsubsection.1.3.1}%
+\contentsline {subsubsection}{\numberline {1.3.2}Rischi e mitigazioni}{7}{subsubsection.1.3.2}%
+\contentsline {subsection}{\numberline {1.4}JPA (Java Persistence API)}{7}{subsection.1.4}%
+\contentsline {subsection}{\numberline {1.5}Clean Code}{7}{subsection.1.5}%
+\contentsline {subsection}{\numberline {1.6}Clean Architecture}{8}{subsection.1.6}%
+\contentsline {subsubsection}{\numberline {1.6.1}Principi chiave}{8}{subsubsection.1.6.1}%
+\contentsline {subsubsection}{\numberline {1.6.2}Benefici pratici}{8}{subsubsection.1.6.2}%
+\contentsline {subsection}{\numberline {1.7}Integrazione: come tutto si collega al processo (CMMI)}{8}{subsection.1.7}%
+\contentsline {section}{\numberline {2}Requisiti}{9}{section.2}%
+\contentsline {subsection}{\numberline {2.1}System-as-is}{9}{subsection.2.1}%
+\contentsline {subsection}{\numberline {2.2}System-to-be}{9}{subsection.2.2}%
+\contentsline {subsection}{\numberline {2.3}Definizione}{9}{subsection.2.3}%
+\contentsline {subsubsection}{\numberline {2.3.1}Generica}{9}{subsubsection.2.3.1}%
+\contentsline {subsubsection}{\numberline {2.3.2}[Ross'77]}{9}{subsubsection.2.3.2}%
+\contentsline {subsubsection}{\numberline {2.3.3}[Zave'97]}{10}{subsubsection.2.3.3}%
+\contentsline {subsection}{\numberline {2.4}Requisiti software vs requisiti di sistema}{10}{subsection.2.4}%
+\contentsline {subsubsection}{\numberline {2.4.1}Requisiti software}{10}{subsubsection.2.4.1}%
+\contentsline {subsubsection}{\numberline {2.4.2}Requisiti di sistema}{10}{subsubsection.2.4.2}%
+\contentsline {subsection}{\numberline {2.5}Obbiettivo dell'ingegneria dei requisti}{10}{subsection.2.5}%
+\contentsline {subsubsection}{\numberline {2.5.1}Pecrchè}{10}{subsubsection.2.5.1}%
+\contentsline {subsubsection}{\numberline {2.5.2}Cosa}{11}{subsubsection.2.5.2}%
+\contentsline {subsubsection}{\numberline {2.5.3}Chì}{11}{subsubsection.2.5.3}%
+\contentsline {subsection}{\numberline {2.6}Tipi di dichiarazioni nel modello a 4 variabili [Parnas95]}{11}{subsection.2.6}%
+\contentsline {subsection}{\numberline {2.7}Mappare i requisiti di sistema verso i requisiti software coinvolge la soddisfazione degli argomenti}{13}{subsection.2.7}%
+\contentsline {subsection}{\numberline {2.8}Categorie di requisiti}{13}{subsection.2.8}%
+\contentsline {subsection}{\numberline {2.9}Documento dei requisiti (RD)}{13}{subsection.2.9}%
+\contentsline {subsection}{\numberline {2.10}Qualità dei requisiti}{13}{subsection.2.10}%
+\contentsline {subsection}{\numberline {2.11}Errori nei requisiti}{14}{subsection.2.11}%
+\contentsline {subsection}{\numberline {2.12}Difetti tipici dei requisiti in un RD}{15}{subsection.2.12}%
+\contentsline {subsection}{\numberline {2.13}Processo di ingegnerizzazione dei requisiti}{16}{subsection.2.13}%
+\contentsline {subsubsection}{\numberline {2.13.1}Comprensione del dominio}{16}{subsubsection.2.13.1}%
+\contentsline {subsubsection}{\numberline {2.13.2}Ellicitazione dei requisiti}{16}{subsubsection.2.13.2}%
+\contentsline {subsubsection}{\numberline {2.13.3}Valutazione e accordi}{17}{subsubsection.2.13.3}%
+\contentsline {subsubsection}{\numberline {2.13.4}Specifiche e documentazione}{17}{subsubsection.2.13.4}%
+\contentsline {subsubsection}{\numberline {2.13.5}Consolidazione dei requisiti}{17}{subsubsection.2.13.5}%
+\contentsline {section}{\numberline {3}Ingegnerizzazione dei requisiti}{18}{section.3}%
+\contentsline {subsection}{\numberline {3.1}Comprensione del dominio e elicitazione dei requisiti}{18}{subsection.3.1}%
+\contentsline {subsubsection}{\numberline {3.1.1}Selezione degli stakeholder}{18}{subsubsection.3.1.1}%
+\contentsline {subsubsection}{\numberline {3.1.2}Identificazione degli stakeholders}{18}{subsubsection.3.1.2}%
+\contentsline {subsubsection}{\numberline {3.1.3}Interazione con gli stakeholder}{18}{subsubsection.3.1.3}%
+\contentsline {subsubsection}{\numberline {3.1.4}Analisi degli stakeholder}{19}{subsubsection.3.1.4}%
+\contentsline {subsection}{\numberline {3.2}Tecniche di elicitazione guidate dagli artefatti}{19}{subsection.3.2}%
+\contentsline {subsubsection}{\numberline {3.2.1}Background study}{19}{subsubsection.3.2.1}%
+\contentsline {subsubsection}{\numberline {3.2.2}Questionari}{20}{subsubsection.3.2.2}%
+\contentsline {subsubsection}{\numberline {3.2.3}Storyboard}{21}{subsubsection.3.2.3}%
+\contentsline {subsubsection}{\numberline {3.2.4}Scenari}{21}{subsubsection.3.2.4}%
+\contentsline {subsubsection}{\numberline {3.2.5}Prototipi e mock-ups}{22}{subsubsection.3.2.5}%
+\contentsline {subsubsection}{\numberline {3.2.6}Riuso della conoscenza}{23}{subsubsection.3.2.6}%
+\contentsline {subsubsection}{\numberline {3.2.7}Riutilizzo della conoscenza indipendente dal dominio: Tassonomie dei requisiti e Specializzazione di dominio}{23}{subsubsection.3.2.7}%
+\contentsline {subsubsection}{\numberline {3.2.8}Riutilizzo della conoscenza specifica di dominio}{24}{subsubsection.3.2.8}%
+\contentsline {subsubsection}{\numberline {3.2.9}Card sort e raccolta dati}{25}{subsubsection.3.2.9}%
+\contentsline {subsection}{\numberline {3.3}Tecniche di elicitazione guidate dagli stakeholder}{25}{subsection.3.3}%
+\contentsline {subsubsection}{\numberline {3.3.1}Interviste}{25}{subsubsection.3.3.1}%
+\contentsline {subsubsection}{\numberline {3.3.2}Tipi di interviste}{26}{subsubsection.3.3.2}%
+\contentsline {subsubsection}{\numberline {3.3.3}Linee guida per interviste efficaci}{26}{subsubsection.3.3.3}%
+\contentsline {subsubsection}{\numberline {3.3.4}Osservazione, studi etnografici e sessioni di gruppo}{27}{subsubsection.3.3.4}%
+\contentsline {subsubsection}{\numberline {3.3.5}Sessioni di gruppo}{27}{subsubsection.3.3.5}%
+\contentsline {subsubsection}{\numberline {3.3.6}Tipi di sessioni di gruppo}{28}{subsubsection.3.3.6}%
+\contentsline {subsection}{\numberline {3.4}Analisi del dominio ed elicitazione dei requisiti: sintesi}{29}{subsection.3.4}%
+\contentsline {section}{\numberline {4}Valutazione dei requisiti}{29}{section.4}%
+\contentsline {subsection}{\numberline {4.1}Gestione delle inconsistenze}{29}{subsection.4.1}%
+\contentsline {subsubsection}{\numberline {4.1.1}Definzione}{29}{subsubsection.4.1.1}%
+\contentsline {subsubsection}{\numberline {4.1.2}Inter-viewpoints}{29}{subsubsection.4.1.2}%
+\contentsline {subsubsection}{\numberline {4.1.3}Intra-viewpoints}{30}{subsubsection.4.1.3}%
+\contentsline {subsubsection}{\numberline {4.1.4}Le inconsistenze vanno individuate e risolte}{30}{subsubsection.4.1.4}%
+\contentsline {subsection}{\numberline {4.2}Tipi di inconsistenze}{30}{subsection.4.2}%
+\contentsline {subsubsection}{\numberline {4.2.1}Conflitto terminologico}{30}{subsubsection.4.2.1}%
+\contentsline {subsubsection}{\numberline {4.2.2}Scontro tra designazioni}{30}{subsubsection.4.2.2}%
+\contentsline {subsubsection}{\numberline {4.2.3}Conflitto strutturale}{30}{subsubsection.4.2.3}%
+\contentsline {subsubsection}{\numberline {4.2.4}Conflitto forte}{30}{subsubsection.4.2.4}%
+\contentsline {subsubsection}{\numberline {4.2.5}Conflitto debole o divergenza}{30}{subsubsection.4.2.5}%
+\contentsline {subsection}{\numberline {4.3}Gestione dei conflitti nella terminologia, nella designazione e nella struttura}{30}{subsection.4.3}%
+\contentsline {subsubsection}{\numberline {4.3.1}Esempio di glossario dei termini}{31}{subsubsection.4.3.1}%
+\contentsline {subsection}{\numberline {4.4}Gestione dei conflitti: teoria}{31}{subsection.4.4}%
+\contentsline {subsection}{\numberline {4.5}Gestione dei conflitti: un processo sistematico}{31}{subsection.4.5}%
+\contentsline {subsubsection}{\numberline {4.5.1}Identificare dichiarazioni sovrapposte:}{31}{subsubsection.4.5.1}%
+\contentsline {subsubsection}{\numberline {4.5.2}Identificare dei conflitti:}{31}{subsubsection.4.5.2}%
+\contentsline {subsubsection}{\numberline {4.5.3}Generare risoluzioni per i confltti}{32}{subsubsection.4.5.3}%
+\contentsline {subsubsection}{\numberline {4.5.4}Valutare le risoluzioni dei conflitti e selezione dei preferiti}{32}{subsubsection.4.5.4}%
+\contentsline {subsection}{\numberline {4.6}Prioritizzazione dei requisiti}{33}{subsection.4.6}%
+\contentsline {subsubsection}{\numberline {4.6.1}Ai requisiti richiesti e valutati devono essere assegnate priorità}{33}{subsubsection.4.6.1}%
+\contentsline {subsubsection}{\numberline {4.6.2}Principi per una prioritizzazione dei requisiti efficaci}{33}{subsubsection.4.6.2}%
+\contentsline {paragraph}{Stima dei Contributi Relativi dei requisiti al valore e al costo del progetto}{33}{section*.2}%
+\contentsline {paragraph}{AHP, Passo 1: Confrontare i requisiti a coppie}{34}{section*.3}%
+\contentsline {paragraph}{AHP, Passo 2: Valutare come il criterio si distribuisce tra tutti i requisiti}{34}{section*.4}%
+\contentsline {section}{\numberline {5}Documentazione dei requisiti}{35}{section.5}%
+\contentsline {subsection}{\numberline {5.1}Il processo di Requirements Engineering}{35}{subsection.5.1}%
+\contentsline {subsubsection}{\numberline {5.1.1}Come Documentare i Requisiti}{35}{subsubsection.5.1.1}%
+\contentsline {paragraph}{Documentazione Libera in Linguaggio Naturale Senza Restrizioni}{35}{section*.5}%
+\contentsline {paragraph}{Linguaggio Naturale Strutturato}{36}{section*.6}%
+\contentsline {paragraph}{Template per Scrivere Dichiarazioni di Requisiti}{37}{table.4}%
+\contentsline {paragraph}{I Criteri di Adattamento Rendono le Dichiarazioni Misurabili}{37}{section*.8}%
+\contentsline {subsubsection}{\numberline {5.1.2}Standard IEEE 830 per Organizzare il Documento dei Requisiti}{37}{subsubsection.5.1.2}%
+\contentsline {paragraph}{Struttura del Documento}{37}{section*.9}%
+\contentsline {paragraph}{Variante: Template VOLERE}{38}{section*.10}%
+\contentsline {subsubsection}{\numberline {5.1.3}Prospettiva Agile}{38}{subsubsection.5.1.3}%
+\contentsline {paragraph}{Documentazione nella Pratica Agile}{38}{section*.11}%
+\contentsline {subsubsection}{\numberline {5.1.4}Notazioni Semi-Formali (Diagrammatiche)}{39}{subsubsection.5.1.4}%
+\contentsline {paragraph}{Uso di Notazioni Diagrammatiche}{39}{section*.12}%
+\contentsline {paragraph}{Ambito del Sistema: Diagrammi dei Problemi}{39}{section*.13}%
+\contentsline {paragraph}{Strutture Concettuali: Diagrammi Entità-Relazione}{39}{section*.14}%
+\contentsline {paragraph}{Attività e Dati: Diagrammi SADT}{39}{section*.15}%
+\contentsline {paragraph}{Dualità Dati-Attività}{40}{section*.16}%
+\contentsline {paragraph}{Operazioni del Sistema: Diagrammi dei Casi d’Uso}{40}{section*.17}%
+\contentsline {paragraph}{Scenari di Interazione: Diagrammi di Traccia di Eventi}{40}{section*.18}%
+\contentsline {paragraph}{Comportamenti del Sistema: Diagrammi a Macchina a Stati}{40}{section*.19}%
+\contentsline {paragraph}{Diagramma R-net}{40}{section*.20}%
+\contentsline {subsubsection}{\numberline {5.1.5}Notazioni Diagrammatiche: Pro e Contro}{41}{subsubsection.5.1.5}%
+\contentsline {paragraph}{Vantaggi}{41}{section*.21}%
+\contentsline {paragraph}{Svantaggi}{41}{section*.22}%
+\contentsline {subsubsection}{\numberline {5.1.6}Notazioni Formali}{41}{subsubsection.5.1.6}%
+\contentsline {paragraph}{Specifica Formale: Cosa e Perché}{41}{section*.23}%
+\contentsline {paragraph}{Conclusioni sulla Documentazione}{41}{section*.24}%
+\contentsline {subsubsection}{\numberline {5.1.7}Approcci alla Quality Assurance dei Requisiti}{41}{subsubsection.5.1.7}%
+\contentsline {paragraph}{Tecniche Principali}{41}{section*.25}%
+\contentsline {paragraph}{Ispezioni e Revisioni dei Requisiti}{41}{section*.26}%
+\contentsline {paragraph}{Linee Guida per l’Ispezione}{41}{section*.27}%
+\contentsline {paragraph}{Checklist per le Ispezioni}{42}{section*.28}%
+\contentsline {paragraph}{Esempi di Checklist Guidate dai Difetti}{42}{section*.29}%
+\contentsline {paragraph}{Evoluzione dei Requisiti}{42}{section*.30}%
+\contentsline {paragraph}{Gestione della Tracciabilità}{42}{section*.31}%
+\contentsline {paragraph}{Conclusioni}{42}{section*.32}%
+\contentsline {section}{\numberline {6}Garanzia di Qualità dei Requisiti (Requirements Quality Assurance)}{42}{section.6}%
+\contentsline {subsection}{\numberline {6.1}Importanza della Garanzia di Qualità}{42}{subsection.6.1}%
+\contentsline {subsection}{\numberline {6.2}Tipi di Difetti (Errors \& Flaws)}{43}{subsection.6.2}%
+\contentsline {subsection}{\numberline {6.3}Compiti della QA in RE}{43}{subsection.6.3}%
+\contentsline {subsection}{\numberline {6.4}Approcci alla Garanzia di Qualità dei Requisiti}{44}{subsection.6.4}%
+\contentsline {subsubsection}{\numberline {6.4.1}Ispezioni e Revisioni}{44}{subsubsection.6.4.1}%
+\contentsline {paragraph}{Idea Semplice}{44}{section*.33}%
+\contentsline {paragraph}{Forme di Ispezione}{44}{section*.34}%
+\contentsline {paragraph}{Checklist di Ispezione}{44}{section*.35}%
+\contentsline {subsubsection}{\numberline {6.4.2}Riepilogo delle Caratteristiche degli Approcci di QA}{45}{subsubsection.6.4.2}%
+\contentsline {subsubsection}{\numberline {6.4.3}Verifica Formale (Formal Checking)}{45}{subsubsection.6.4.3}%
+\contentsline {paragraph}{Verifica Algoritmica: Model Checking}{45}{section*.36}%
+\contentsline {paragraph}{Verifica Deduttiva: Theorem Proving}{46}{section*.37}%
+\contentsline {section}{\numberline {7}Evoluzione dei Requisiti (Requirements Evolution)}{46}{section.7}%
+\contentsline {subsection}{\numberline {7.1}Necessità di Gestione del Cambiamento}{46}{subsection.7.1}%
+\contentsline {paragraph}{Change Management}{46}{section*.38}%
+\contentsline {subsubsection}{\numberline {7.1.1}Prepararsi al Cambiamento (Preparing for Change)}{46}{subsubsection.7.1.1}%
+\contentsline {subsection}{\numberline {7.2}Gestione della Tracciabilità (Traceability Management - TM)}{47}{subsection.7.2}%
+\contentsline {subsubsection}{\numberline {7.2.1}Concetti di Tracciabilità}{47}{subsubsection.7.2.1}%
+\contentsline {paragraph}{Obiettivi di TM}{47}{section*.39}%
+\contentsline {paragraph}{Link di Tracciabilità}{47}{section*.40}%
+\contentsline {subsubsection}{\numberline {7.2.2}Tecniche di Gestione della Tracciabilità}{47}{subsubsection.7.2.2}%
+\contentsline {section}{\numberline {8}Risk managment}{48}{section.8}%
+\contentsline {subsection}{\numberline {8.1}Gestione del Rischio ed Esempio di Fallimento}{48}{subsection.8.1}%
+\contentsline {subsubsection}{\numberline {8.1.1}Esempio di Fallimento di un Progetto}{48}{subsubsection.8.1.1}%
+\contentsline {subsubsection}{\numberline {8.1.2}Definizione di Gestione del Rischio}{48}{subsubsection.8.1.2}%
+\contentsline {subsection}{\numberline {8.2}Cos’è un rischio?}{49}{subsection.8.2}%
+\contentsline {subsubsection}{\numberline {8.2.1}Esiti Insoddisfacenti (UO)}{49}{subsubsection.8.2.1}%
+\contentsline {subsubsection}{\numberline {8.2.2}Causa di un rischio}{49}{subsubsection.8.2.2}%
+\contentsline {subsection}{\numberline {8.3}Due Principali Classi di Rischi}{50}{subsection.8.3}%
+\contentsline {subsection}{\numberline {8.4}Come gestire i rischi?}{50}{subsection.8.4}%
+\contentsline {subsubsection}{\numberline {8.4.1}Fasi della Gestione del Rischio}{50}{subsubsection.8.4.1}%
+\contentsline {subsubsection}{\numberline {8.4.2}Identificazione del Rischio}{50}{subsubsection.8.4.2}%
+\contentsline {paragraph}{I 10 Principali Rischi Software}{51}{section*.41}%
+\contentsline {subsubsection}{\numberline {8.4.3}Analisi del Rischio}{51}{subsubsection.8.4.3}%
+\contentsline {paragraph}{Alberi di Rischio}{51}{section*.42}%
+\contentsline {subsubsection}{\numberline {8.4.4}Prioritizzazione del Rischio}{52}{subsubsection.8.4.4}%
+\contentsline {subsubsection}{\numberline {8.4.5}Pianificazione della Gestione del Rischio}{52}{subsubsection.8.4.5}%
+\contentsline {paragraph}{Strategie di Gestione del Rischio}{52}{section*.43}%
+\contentsline {paragraph}{Indice di Riduzione del Rischio (RRL)}{53}{section*.44}%
+\contentsline {subsubsection}{\numberline {8.4.6}Monitoraggio e Risoluzione del Rischio}{53}{subsubsection.8.4.6}%
+\contentsline {paragraph}{Piani di Gestione e Contingenza}{53}{section*.45}%
+\contentsline {paragraph}{Monitoraggio del Rischio}{53}{section*.46}%
+\contentsline {paragraph}{In Sintesi (per ogni rischio rilevante)}{53}{section*.47}%
+\contentsline {section}{\numberline {9}CMMI}{54}{section.9}%
+\contentsline {section}{\numberline {10}Contenuto Verbatim del File 02\_cmmi.pdf: CMMI (Capability Maturity Model Integration)}{54}{section.10}%
+\contentsline {subsection}{\numberline {10.1}Introduzione e Maturità del Processo}{54}{subsection.10.1}%
+\contentsline {subsubsection}{\numberline {10.1.1}CMMI}{54}{subsubsection.10.1.1}%
+\contentsline {subsubsection}{\numberline {10.1.2}Maturità del Processo}{54}{subsubsection.10.1.2}%
+\contentsline {paragraph}{Immature}{54}{section*.48}%
+\contentsline {paragraph}{Mature}{54}{section*.49}%
+\contentsline {subsubsection}{\numberline {10.1.3}Capability Maturity Model (CMM)}{54}{subsubsection.10.1.3}%
+\contentsline {subsection}{\numberline {10.2}Storia dei Modelli CMM}{54}{subsection.10.2}%
+\contentsline {subsection}{\numberline {10.3}Componenti del Modello CMMI}{55}{subsection.10.3}%
+\contentsline {subsubsection}{\numberline {10.3.1}Componenti Informative}{56}{subsubsection.10.3.1}%
+\contentsline {subsubsection}{\numberline {10.3.2}Obiettivi e Pratiche}{56}{subsubsection.10.3.2}%
+\contentsline {subsection}{\numberline {10.4}Esempio: Area di Processo di Gestione della Configurazione (CM)}{57}{subsection.10.4}%
+\contentsline {subsubsection}{\numberline {10.4.1}Scopo}{57}{subsubsection.10.4.1}%
+\contentsline {subsubsection}{\numberline {10.4.2}Note Introduttive (Attività di CM)}{57}{subsubsection.10.4.2}%
+\contentsline {paragraph}{Esempi di Prodotti sotto CM}{57}{section*.50}%
+\contentsline {paragraph}{CM in ambienti Agile}{58}{section*.51}%
+\contentsline {subsubsection}{\numberline {10.4.3}Aree di Processo Correlate}{58}{subsubsection.10.4.3}%
+\contentsline {subsubsection}{\numberline {10.4.4}Riepilogo di Obiettivi e Pratiche Specifiche di CM}{58}{subsubsection.10.4.4}%
+\contentsline {subsection}{\numberline {10.5}Percorsi e Livelli di Miglioramento}{59}{subsection.10.5}%
+\contentsline {subsubsection}{\numberline {10.5.1}Conformità a un’Area di Processo}{59}{subsubsection.10.5.1}%
+\contentsline {subsubsection}{\numberline {10.5.2}Percorsi di Miglioramento}{59}{subsubsection.10.5.2}%
+\contentsline {subsubsection}{\numberline {10.5.3}Livelli di Capacità e Maturità (Tabella Riepilogativa)}{59}{subsubsection.10.5.3}%
+\contentsline {subsubsection}{\numberline {10.5.4}Descrizione dei Livelli di Capacità}{60}{subsubsection.10.5.4}%
+\contentsline {subsubsection}{\numberline {10.5.5}Descrizione dei Livelli di Maturità}{60}{subsubsection.10.5.5}%
+\contentsline {subsubsection}{\numberline {10.5.6}Obiettivi e Pratiche Generiche}{60}{subsubsection.10.5.6}%
+\contentsline {subsection}{\numberline {10.6}CMMI e Agile}{61}{subsection.10.6}%
+\contentsline {subsubsection}{\numberline {10.6.1}Conflitto o Compatibilità?}{61}{subsubsection.10.6.1}%
+\contentsline {subsubsection}{\numberline {10.6.2}In Conclusione}{61}{subsubsection.10.6.2}%

@@ -1,0 +1,269 @@
+\subsection{Definizioni statistiche}
+Sia X una variaile aleatoria:
+\begin{itemize}
+    \item Probabilità su X: P(X)
+    \item Probabilità condizionata: $P(X_1|x_2),P(X_2|X_1)$
+    \item Probabilità congiunta: $\mathcal{X}=(X_1,X_2),P(\mathcal{X})=P(X_1,X_2))$
+    \item Indipendenza: $P(X_2|X_1)=P(X_2), P(X_1|X_2)=P(X_1),P(X_1,X_2)=P(X_1)P(X_2)$
+\end{itemize}
+Regola di Bayes:
+\begin{equation}
+    P(y|x)=\frac{P(x|y)P(y)}{P(x)}
+\end{equation}
+\subsection{Classificazione bayesana}
+\begin{itemize}
+    \item L'apprendimento supervisionato può essere visto come la computazione delle probabilità
+    \item Se abbiamo k attributi a valori discreti, la loro classe è y
+    \item Data un'istanza x con valori: $x, \cdots, x_k$, l'obbiettivo del modello è di computare la
+    
+    probabilità a posteriori della classe $y_i$=c tale che possiamo massimizzare:
+\end{itemize}
+\begin{equation}
+    \max P(y=c\mid x_1,\dots,x_k)
+\end{equation}
+allora posso scrievere il teorema di Bayes.
+\subsubsection{Teorema di Bayes}
+\begin{equation}
+    P(y=c\mid x_1,\dots,x_k) = \frac{P(x_1,\dots,x_k\mid y=c) \cdot P(y=c)}{P(x_1,\dots,x_k)}
+\end{equation}
+
+\noindent dove:
+\begin{itemize}
+    \item $P(x_1,\dots,x_k\mid y=c)$: Come si comporta la distribuzione di probabilità congiunta di variabili
+    \item $P(y=c)$: Probabilità della classe scelta
+    \item $P(x_1,\dots,x_k)$: Il denominatore è una probabilità di variabili indipendenti ed è indipendente dalla classe ed è quindi uguale per tutte le classi
+\end{itemize}
+
+\subsubsection{Distribuzione di probabilità congiunta}
+Tuttavia la distribuzione di probabilità congiunta è complessa da stimare:
+\begin{enumerate}
+    \item Ha una grossa dimensione:
+    
+    Se abbiamo k variabili, stimarla richiede stimare tutte le dipendenze
+    tra le variabili, e il numero di parametri cresce esponenzialmente con il 
+    numero di feature
+
+    Se abbiamo n variabili binarie sappiamo che il numero di combinazioni è
+    \begin{equation}
+        2^n
+    \end{equation}
+    se avessimo allora 10 variabili binarie avremmo: $2^{10}=1024$ combinazioni.
+    \item La forma della distribuzione non è conosciuta
+\end{enumerate}
+
+\subsection{Assunzione di indipendenza condizionale}
+\begin{itemize}
+    \item Tutti gli attributi di input sono condizionalmente indipendenti, 
+        data la classe dell'attributo
+    \item Data la chain rule:
+        \begin{equation}
+            P(x_1,\dots,x_k \mid y=c)
+            = P(x_1 \mid y=c)\cdot P(x_2 \mid x_1,y=c)\cdots P(x_k \mid x_1,\dots,x_{k-1},y=c)
+        \end{equation}
+    \item Ma l'assunzione dell'Indipendenza ci permette di dire:
+        \begin{equation}
+            P(x_1,\dots,x_k \mid y=c)
+            = P(x_1 \mid y=c)\cdot P(x_2 \mid y=c)\cdots P(x_k \mid y=c) = \prod_{i=1}^{k}P(x_i \mid y=c)
+        \end{equation}
+\end{itemize}
+
+Riscriviamo il teorema di bayes secondo le nostre assunzioni:
+\begin{equation}
+    P(y=c\mid x_1,\dots,x_k) = \frac{\prod_{i=1}^{k}P(x_i \mid y=c) \cdot P(y=c)}{P(x_1,\dots,x_k)}
+\end{equation}
+Ma le variabili sono indipendenti dalla classe e la probabilità  è
+uguale per tutte le classi, ma allora è eliminabile, non ha influenza:
+\begin{equation}
+    P(y=c\mid x_1,\dots,x_k) = \prod_{i=1}^{k}P(x_i \mid y=c) \cdot P(y=c)
+\end{equation}
+\subsection{Modello di una rete bayesana}
+
+Data:
+
+\[
+P(y=c\mid x_1,\dots,x_k)
+= 
+\prod_{i=1}^{k} P(x_i \mid y=c)\cdot P(y=c),\quad \forall c \in C
+\]
+
+La rete bayesana allora è schematizzabile secondo questo modello:
+
+\begin{equation}
+\begin{tikzpicture}[
+    >=stealth,
+    node distance=2cm
+]
+
+    % Nodo centrale (classe)
+    \node[state] (y) {$y$};
+    \node[above=0.5cm of y] (f0) {$\fcolorbox{purple}{white}{$P(y=c)$}$};
+
+    % Primo nodo x1 sotto y
+    \node[state, below=of y, xshift=-7.5cm] (x1) {$x_1$};
+    \node[below=0.5cm of x1] (f1) {$\fcolorbox{blue}{white}{$P(x_1 \mid y)$}$};
+
+    % Altri nodi x2,...,xk a destra di x1
+    \node[state, right=of x1] (x2) {$x_2$};
+    \node[below=0.5cm of x2] (f2) {$\fcolorbox{blue}{white}{$P(x_2 \mid y)$}$};
+
+    \node[state, right=of x2] (x3) {$x_3$};
+    \node[below=0.5cm of x3] (f3) {$\fcolorbox{blue}{white}{$P(x_3 \mid y)$}$};
+
+    \node[state, right=of x3] (x4) {$x_4$};
+    \node[below=0.5cm of x4] (f4) {$\fcolorbox{blue}{white}{$P(x_4 \mid y)$}$};
+
+    \node[state, right=of x4] (x5) {$x_5$};
+    \node[below=0.5cm of x5] (f5) {$\fcolorbox{blue}{white}{$P(x_5 \mid y)$}$};
+
+    \node[state, right=of x5] (xk) {$x_k$};
+    \node[below=0.5cm of xk] (fk) {$\fcolorbox{blue}{white}{$P(x_k \mid y)$}$};
+
+    % Archi
+    \path[->]
+        (y) edge (x1)
+        (y) edge (x2)
+        (y) edge (x3)
+        (y) edge (x4)
+        (y) edge (x5)
+        (y) edge (xk);
+
+\end{tikzpicture}
+\end{equation}
+
+
+\subsection{Allenare un classificate naive bayesano}
+La stima dei parametri è basato sul \text{\color{purple} Maximum Likelihood Estimation - MLE}
+\begin{itemize}
+    \item Cerca i parametri che massimizzano la probabilità dei dati osservati
+    \item Non usa informazioni aggiuntive
+\end{itemize}
+
+\subsection{Maximum Likelihood Estimation - MLE}
+\begin{itemize}
+    \item Si supponga di avere:
+        \begin{itemize}
+            \item Un modello statistico NB con parametri $\theta$ sconosciuti
+            \item Dati osservati $X=\{x_1,x_2,\cdots,x_n\}$
+        \end{itemize}
+    \item Il modello assegna una distribuzione di probabilità P(x|$\theta$), che per il classificatore NB, $\theta$ consiste in probabilità date e condizionate
+    \item L'obbiettivo è stiamre $\theta$
+        \begin{equation}
+            L(\theta) = P(X|\theta)
+        \end{equation}
+    \item Se i dati sono identicamente e indipendentemente distribuiti allora la probabilità si puo fattorizzare:
+        \begin{equation}
+            L(\theta)=\prod_{i=1}^nP(x_i|\theta)
+        \end{equation}
+    \item Questa funzione misura quanto un valore $\theta$ di un parametro
+        sia compatibile con i dati osservati
+    \item Siccome i prodotti di probabilittà sono spesso piccoli, di norma si massimizza la log-probabilità l:
+        \begin{equation}
+            l(\theta)=log(L(\theta)) = \sum_{i=1}^nlog(P(x_i|\theta))
+        \end{equation}
+    \item MLE sceglie i valori dei parametri che massimizzano la probabilità:
+        \begin{equation}
+            \hat{\theta}_{MLE} = arg \ \underset{\theta}{max} \ l(\theta)
+        \end{equation}
+    \item Quindi il miglior parametro $\theta$ è quello per il quale i dati osservati erano i più probabili
+\end{itemize}
+
+\subsubsection{Esempio}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1.3\textwidth]{esempio_com_rete_bayesana.png}
+    \caption{Esempio di Maximum Likelihood Estimation}
+    \label{fig:mle_example}
+\end{figure}
+
+\subsection{Inferenza}
+\begin{itemize}
+    \item Assegna x a c* se:
+        \begin{equation}
+            P(y=x* \mid x_1,\cdots,x_k) > P(y=c \mid x_1,\cdots,x_k) \quad \forall c \ne c*, \ c\in C
+        \end{equation}
+    \item Nella pratica stimiamo la probabilità a posteriori per ogni classe $c \in C$ e slezioniamo la classe c* con la probabilittà più alta
+\end{itemize}
+
+\subsubsection{Esempio}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1.2\textwidth]{esempio_inferenza.png}
+    \caption{Esempio di Inferenza}
+    \label{fig:inference_example}
+\end{figure}
+
+\subsection{Problemi aggiuntivi}
+
+\begin{itemize}
+    \item \textbf{\color{purple}Zero count:} 
+        un particolare valore di un attributo non compare mai 
+        assieme alla sua classe nel dataset di allenamento,
+        ma compare invece in quello di test.
+        Questo porta a:
+        \begin{equation}
+        P(x_i \mid y=c) = 0 \quad \Rightarrow \quad P(y=c \mid x_1,\dots,x_k) = 0         
+        \end{equation}
+        anche se la classe è probabilmente corretta.
+
+    \item \textbf{\color{purple}Smoothing:} 
+        Per risolvere questo problema, si applica il \textbf{Laplace smoothing} (o smoothing additivo):
+        si aggiunge un piccolo valore \(\lambda > 0\) ai contatori di frequenza.
+        La probabilità condizionata diventa:    
+        \begin{equation}
+        P(x_i = a \mid y=c) = \frac{N(x_i, y=c) + \lambda}{N(y=c) + \lambda \, |X_i|}         
+        \end{equation}
+        dove:
+        \begin{itemize}
+            \item \(N(x_i, y=c)\) è il numero di occorrenze del valore \(x_i\) = a nella classe \(y=c\)
+            \item \(N(y=c)\) è il numero totale di istanze nella classe \(y=c\)
+            \item \(|X_i|\) è il numero di possibili valori dell'attributo \(x_i\)
+            \item \(\lambda\) è tipicamente \(1\) (Laplace smoothing) o un piccolo valore positivo
+        \end{itemize}
+    \item \textbf{\color{purple}Digressione sui valori di \(\alpha\) (\(\lambda\))}: 
+        Il parametro di smoothing controlla quanto “uniforme” diventa la distribuzione condizionata:
+        \begin{itemize}
+            \item \(\lambda=1\) (Laplace classico): aggiunge un singolo conteggio ad ogni valore; risolve zero-count senza distorcere troppo i dati.
+            \item \(\lambda=2\): l’effetto è leggermente più uniforme, riduce il peso dei dati osservati.
+            \item \(\lambda=10\): il modello diventa più smussato, i valori mai osservati contano di più, ma la probabilità dei valori realmente osservati diminuisce.
+            \item \(\lambda=100\): quasi tutte le probabilità diventano simili, il modello perde molta informazione dal training.
+        \end{itemize}
+            In pratica, valori piccoli (\(1\)–\(2\)) sono di solito preferibili, mentre valori grandi portano a una distribuzione quasi uniforme, annullando la capacità discriminante del modello.
+    \item \textbf{\color{purple}Effetto sul modello:} 
+        Lo smoothing evita che una singola osservazione mai vista annulli l'intera probabilità condizionata, rendendo il modello più robusto su dati di test mai osservati.
+    \item \textbf{\color{purple}Attributi numerici:} l'apprendimento naive bayesano assume che tutti gli attributi siano categorici, poiche attrbuti numerici necessitano di essere discretizzati
+    \item In alternativa, possiamo rimanere su distribuzioi continue
+    \item \textbf{\color{purple}Distribuzione normale:} la sua probabilita condizionata è:
+        \begin{equation}
+            P(x_i \mid y=c) = \frac{1}{\sqrt{2\pi\sigma_{ic}}} exp(-\frac{(x_i-\mu_{ic}^2)}{2\sigma_{ic}})
+        \end{equation}
+\item \textbf{\color{purple}Fase di apprendimento:} 
+    Durante la fase di training, il modello stima le probabilità a partire dai dati:
+    \begin{itemize}
+        \item Per le probabilità condizionate \(P(x_i \mid y=c)\), si stima una **distribuzione per ciascun attributo** \(x_i\) in ogni classe \(c\). Se l’attributo è discreto, si conta la frequenza dei valori; se è continuo, si assume ad esempio una **distribuzione normale** parametrizzata da media e varianza:
+        \[
+        x_i \mid y=c \sim \mathcal{N}(\mu_{ic}, \sigma^2_{ic})
+        \]
+        \item Per la probabilità a priori della classe \(P(y=c)\), si stima la frequenza relativa di ogni classe \(c \in C\) nel dataset di training:
+        \[
+        P(y=c) = \frac{N(y=c)}{N_\text{tot}}
+        \]
+        dove \(N(y=c)\) è il numero di esempi appartenenti alla classe \(c\) e \(N_\text{tot}\) il numero totale di esempi.
+    \end{itemize}
+\end{itemize}
+\subsection{Tipi di classificatori bayesani}
+\subsubsection{Discriminatorio}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{bayes_discriminatorio.png}
+    \caption{Esempio di classificatore discriminatorio}
+    \label{fig:bayes_discriminatorio}
+\end{figure}
+
+\subsubsection{Generativo}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{bayes_generativo.png}
+    \caption{Esempio di classificatore generativo}
+    \label{fig:bayes_generativo}
+\end{figure}

@@ -1,0 +1,399 @@
+Il \textbf{percettrone}, introdotto da \textit{Frank Rosenblatt} nel 1958, rappresenta uno dei primi modelli di neurone artificiale e costituisce la base delle moderne reti neurali.\\
+Si tratta di un \textbf{classificatore lineare} in grado di separare due classi di dati mediante una \textbf{retta} in $\mathbb{R}^2$ o, più in generale, un \textbf{iperpiano} in $\mathbb{R}^n$.\\
+Il modello riceve in input un vettore di caratteristiche $\mathbf{x}$, calcola una combinazione lineare pesata attraverso un vettore di pesi $\mathbf{w}$, e aggiunge un termine additivo $b$, denominato \textbf{bias}.\\
+Il bias consente di traslare la frontiera di decisione rispetto all’origine, migliorando la capacità del modello di adattarsi ai dati.\\
+Formalmente, l’output del percettrone è espresso come:
+\begin{equation}
+    y = \mathbf{w} \cdot \mathbf{x} + b
+\end{equation}
+
+\subsection{Bias}
+Il termine di \textbf{bias} gioca un ruolo fondamentale nella definizione della frontiera di decisione.\\
+In assenza di bias, il percettrone può apprendere unicamente frontiere che attraversano l’origine del sistema di riferimento.\\
+Nel caso in cui la separazione ottimale tra le classi non passi per l’origine, il modello risulterebbe incapace di classificare correttamente i campioni.\\
+Analogamente all’intercetta in un modello lineare, il bias conferisce al percettrone una maggiore \textbf{flessibilità} nella rappresentazione dei dati, consentendo di spostare la soglia di attivazione del neurone.\\
+Il bias è solitamente associato a un peso unitario e introdotto come $x_0 = 1$ con peso $w_0 = b$.
+
+\subsection{Funzionamento del percettrone}
+Il percettrone riceve in input un vettore 
+\[
+\mathbf{x} = 
+\begin{bmatrix}
+x_1, x_2, \dots, x_n
+\end{bmatrix}
+\]
+e calcola una somma pesata delle sue componenti:
+\begin{equation}
+    z = \sum_{i=1}^{n} w_i x_i + b
+\end{equation}
+L’uscita del modello è determinata dall’applicazione di una funzione di attivazione \textit{a soglia}, che produce un valore discreto:
+\begin{equation}
+    f(\mathbf{x}, \mathbf{w}) = 
+    \underbrace{\operatorname{sign}\!\left( 
+        \sum_{i = 1}^{n} w_i x_i + b
+    \right)}_{\text{funzione segno (classificazione)}}
+    =
+    \underbrace{\operatorname{sign}}_{Attivazione}\!\left( 
+        \underbrace{\sum_{i = 1}^{n} w_i x_i + \underbrace{w_0 x_0}_{b}}_
+        {\text{Integrazione}} 
+    \right)
+    =
+    \begin{cases}
+        +1, & \text{se } \mathbf{w} \cdot \mathbf{x} + b \geq 0, \\[4pt]
+        -1, & \text{altrimenti.}
+    \end{cases}
+\end{equation}
+\[
+    \text{dove } 
+    x_0 = 1 \ (\text{termine di bias}) 
+    \quad \text{e} \quad 
+    w_0 = b.
+\]
+
+\noindent\textbf{Osservazione.}
+Se \( w_0 = b < 0 \), allora la combinazione pesata degli input deve produrre un valore
+positivo maggiore di \( |b| \) per superare la soglia di decisione \(0\).  
+In altre parole, il bias negativo sposta la frontiera di decisione,
+rendendo più difficile per l’input essere classificato come \(+1\).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{percettrone_bello.png}
+    \caption{Struttura di un percettrone}
+    \label{fig:percettrone}
+\end{figure}
+
+\subsection{Processo di apprendimento del percettrone}
+\begin{itemize}
+    \item Il processo di apprendimento consiste nell’aggiornamento iterativo dei pesi 
+        $\mathbf{w}$ in modo da minimizzare l’errore di classificazione sui dati di
+        addestramento
+    \item Si etichettano le classi positive e negative nel nostro sistema binario di
+        classificazione: 1 oppure -1.\\
+    \item Si vuole determinare il parametro ottimale $\theta = \{w_1, \cdots, w_n\}$
+        the porta a una combinazione lineare dei pesi e del vettore delle feature 
+        tale che il modello classifica perfettamente tutte le istanze di training.
+    \item Usa una Unit Step Function come funzione di attivazione f(w,x)
+        dove se f(w,x) è maggiore di un treshhold $\alpha$ definito a priori
+        allora l'istanza è classificata come positiva altrimenti come negativa.
+\end{itemize}
+
+\subsection{Unit step function}
+La funzione è da considerarsi come un classificatore base a treshold che 
+decide quando il neaurone debba o non debba attivarsi$\rightarrow$ il neurone
+quindi viene attivato se y=f(w,x) è sopra il treshold, e deattivato se sotto
+il treshold.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{USF.png}
+    \caption{Unit step function}
+    \label{fig:USF}
+\end{figure}
+
+Una volta effettuati più iterazioni, il percettrone riesce a 
+disegnare la retta che divide perfettamente le classi, compe
+nell'immagine \ref{fig:classificazione_percettrone}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{classificazione_percettrone.png}
+    \caption{Unit step function}
+    \label{fig:classificazione_percettrone}
+\end{figure}
+Dati:
+\begin{itemize}
+    \item Il vettore delle istanze \textbf{x} in input
+    \item Il vettore dei pesi \textbf{w} inizializzato randomicamente
+    \item Un bias \textbf{b}
+    \item Etichette di classificazione: $y \in \{+1,-1\}$
+\end{itemize}
+L'output del percettrone è:
+\begin{equation}
+    \hat{y} = \text{sign} (\textbf{w} \cdot \textbf{x} + b)
+\end{equation}
+Obbiettivo $\rightarrow$ aggiornare il vettore dei pesi \textbf{w}
+solo quando una misclassificazione è individuata: $y \ne \hat{y}$,
+la scelta è fatta secondo la \textbf{Regole dell'aggiornamento}.
+
+\subsection{Regola dell'aggiornamento}
+L'aggiornamento segue:
+\begin{equation}
+    \begin{cases}
+        \text{Nessun cambiamento}, & \text{se } \mathbf{w} \cdot \mathbf{x} + b > 0, \\[6pt]
+        \begin{aligned}
+            \mathbf{w}_{\text{new}} &= \mathbf{w}_{\text{old}} + y \mathbf{x}, \\
+            b_{\text{new}} &= b_{\text{old}} + y,
+        \end{aligned}
+        & \text{se } \mathbf{w} \cdot \mathbf{x} + b \leq 0.
+    \end{cases}
+\end{equation}
+\noindent\textbf{Osservazione.}
+Se il percettrone ha classificato in modo errato:
+\begin{itemize}
+    \item Se \( y = +1 \) ma la predizione è \( -1 \), allora i pesi vengono **incrementati**
+          nella direzione di \( \mathbf{x} \).  
+          In questo modo, il prodotto scalare \( \mathbf{w} \cdot \mathbf{x} \) aumenta
+          e la prossima volta sarà più probabile ottenere una classificazione positiva.
+    \item Se \( y = -1 \) ma la predizione è \( +1 \), allora i pesi vengono **ridotti**
+          (spostati nella direzione opposta a \( \mathbf{x} \)).  
+          Così \( \mathbf{w} \cdot \mathbf{x} \) diminuisce e il modello corregge l’errore.
+\end{itemize}
+
+\subsection{Limitazioni}
+\noindent
+La correzione dell'errore e l'aggiornamento dei pesi avviene con un valore
+fissato e determinato unicamente dal vettore di input $\mathbf{x}$ e dalla sua etichetta $y$.
+Tuttavia, questa regola presenta alcune limitazioni:
+
+\begin{itemize}
+    \item \textbf{Passo incontrollabile:}
+    \begin{itemize}
+        \item La dimensione dell'aggiornamento dipende direttamente dalla norma del vettore di input: $\|\mathbf{x}\|$.
+        \item Se l'input varia molto in scala, l'aggiornamento può risultare troppo grande o troppo piccolo.
+        \item Non esiste alcun meccanismo interno per controllare o normalizzare questo effetto.
+    \end{itemize}
+
+    \item \textbf{Oscillazioni vicino al decision boundary:}\\
+    Senza un fattore di apprendimento, il percettrone può oscillare
+    avanti e indietro attorno alla frontiera di decisione per punti
+    vicini alla superficie di separazione ma non linearmente separabili 
+    $\Rightarrow$ può divergere.
+
+    \item \textbf{Sensibilità alla scala delle feature:}\\
+    Se una feature ha valori molto più grandi rispetto al range delle altre,
+    dominerà l'aggiornamento dei pesi $\Rightarrow$ comportamento numericamente instabile.
+\end{itemize}
+
+\subsection{Learning rate}
+Viene introdotto il \textbf{learning rate} $\eta$: 
+\begin{equation}
+    \text{Più } \eta \text{ è grande, più l'apprendimento è veloce, 
+    ma si rischia che il percettrone superi la frontiera di decisione 
+    (overshooting) e oscilli avanti e indietro.}
+\end{equation}
+
+\begin{equation}
+    \text{Più } \eta \text{ è piccola, più gli aggiornamenti sono contenuti 
+    e l'apprendimento risulta più stabile.}
+\end{equation}
+Siano 
+\[
+y \in \{+1, -1\}, \quad 
+\mathbf{x} \text{ è l'input misclassificato}, \quad 
+\eta > 0 \text{ è uno scalare piccolo che controlla la norma di ogni aggiornamento.}
+\]
+
+\noindent
+La regola di aggiornamento con learning rate diventa:
+\begin{equation}
+    \begin{cases}
+        \mathbf{w}_{\text{new}} = \mathbf{w}_{\text{old}} + \eta\, y\, \mathbf{x}, \\[2pt]
+        b_{\text{new}} = b_{\text{old}} + \eta\, y.
+    \end{cases}
+\end{equation}
+\noindent
+Il learning rate $\eta$ può essere adattato durante l'apprendimento:
+\begin{itemize}
+    \item Si parte con un valore alto per consentire aggiornamenti rapidi nelle fasi iniziali.
+    \item Si decrementa gradualmente nel tempo per favorire la convergenza.
+\end{itemize}
+
+\noindent
+L'aggiornamento dei pesi può avvenire secondo due strategie principali:
+\begin{itemize}
+    \item \textbf{Online:} i pesi vengono aggiornati dopo ogni esempio (input) presentato $\rightarrow$ Disceda del gradiente stocastico
+    \item \textbf{Batch:} i pesi vengono aggiornati solo dopo aver elaborato l'intero insieme di dati.
+\end{itemize}
+
+\subsection{Teorema della convergenza del percettrone}
+Rosenblatt[1960]:
+\begin{itemize}
+    \item Se il dataset di all'allenamento è linearmente separabile l'algoritmo
+        di allenamento del percettrone converge sempre a una ipotesi consistente
+        dopo un numero finito di iterazioni per qualsiasi $\eta$
+    \item Al contrario se il dataset non è linearmente separabile dopo un certo
+        numero di iterazioni i pesi iniziano a oscillare
+\end{itemize}
+
+\subsection{Delta Rule}
+
+A differenza del percettrone classico, che aggiorna i pesi solo quando la
+classificazione è errata, la \textbf{Delta Rule} (o regola di Widrow–Hoff)
+aggiorna i pesi in proporzione alla norma dell'errore, ossia alla differenza
+tra l'output desiderato $y$ e la predizione $\hat{y}$.
+
+La regola è quindi definita come:
+\begin{equation}
+    \begin{cases}
+        \Delta \mathbf{w} = \eta\, (y - \hat{y})\, \mathbf{x}, \\[4pt]
+        \Delta b = \eta\, (y - \hat{y}).
+    \end{cases}
+\end{equation}
+
+Successivamente avviene l'aggiornamento:
+\begin{equation}
+    \begin{cases}
+        \mathbf{w}_{\text{new}} = \mathbf{w}_{\text{old}} + \Delta \mathbf{w}, \\[4pt]
+        b_{\text{new}} = b_{\text{old}} + \Delta b.
+    \end{cases}
+\end{equation}
+
+\noindent
+\textbf{Obiettivo:}
+\begin{itemize}
+    \item Vogliamo che il neurone produca un output $\hat{y}$ che si avvicini 
+          il più possibile al valore target $y$.
+    \item Definiamo allora una funzione di perdita per misurare quanto il modello sbaglia,
+          usando l'errore quadratico medio (MSE):
+          \begin{equation}
+              L = \frac{(y - \hat{y})^2}{2}
+          \end{equation}
+    \item L'obiettivo dell'apprendimento è minimizzare l'errore rispetto ai pesi e al bias.
+    \item Si calcola quanto l'errore $L$ cambia rispetto a ciascun peso $w_j$:
+          \begin{equation}
+            \frac{\partial L}{\partial w_j} = -(y - \hat{y})\, x_j
+          \end{equation}
+    \item e rispetto al bias:
+          \begin{equation}
+            \frac{\partial L}{\partial b} = -(y - \hat{y})
+          \end{equation}
+    \item Queste derivate indicano la direzione di crescita dell'errore.
+          Per ridurre l'errore, la \textbf{discesa del gradiente} aggiorna ogni parametro
+          nella direzione opposta al gradiente:
+          \begin{equation}
+            w_j \leftarrow w_j - \eta\, \frac{\partial L}{\partial w_j}
+          \end{equation}
+    \item Sostituendo la derivata, otteniamo:
+        \begin{equation}
+            w_j \leftarrow w_j + \eta\, (y - \hat{y})\, x_j
+        \end{equation}
+    \item e analogamente per il bias:
+        \begin{equation}
+            b \leftarrow b + \eta\, (y - \hat{y})
+        \end{equation}
+\end{itemize}
+
+\noindent
+\textbf{Spiegazione intuitiva:}
+\begin{itemize}
+    \item Se l'output $\hat{y}$ è troppo basso, allora $(y - \hat{y}) > 0$:
+          i pesi aumentano, portando a predizioni future più grandi.
+    \item Se l'output $\hat{y}$ è troppo alto, allora $(y - \hat{y}) < 0$:
+          i pesi diminuiscono, portando a predizioni future più piccole.
+\end{itemize}
+
+\subsection{Limitazioni dei Modelli Lineari}
+
+\paragraph{Il Problema XOR}
+
+La classe di ipotesi dei modelli lineari (e log-lineari) presenta severe limitazioni. Un esempio classico è l'impossibilità di rappresentare la funzione XOR (OR esclusivo), definita come:
+
+\begin{itemize}
+    \item $\text{XOR}(0,0) = 0$
+    \item $\text{XOR}(1,0) = 1$
+    \item $\text{XOR}(0,1) = 1$
+    \item $\text{XOR}(1,1) = 0$
+\end{itemize}
+
+Non esistono parametri $\mathbf{w} \in \mathbb{R}^2$ e $b \in \mathbb{R}$ tali che un modello lineare possa classificare correttamente tutti i punti:
+
+\begin{align*}
+    (0,0) &\rightarrow \mathbf{w} \cdot \mathbf{x} + b < 0 \\
+    (0,1) &\rightarrow \mathbf{w} \cdot \mathbf{x} + b \geq 0 \\
+    (1,0) &\rightarrow \mathbf{w} \cdot \mathbf{x} + b \geq 0 \\
+    (1,1) &\rightarrow \mathbf{w} \cdot \mathbf{x} + b < 0
+\end{align*}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.5\textwidth]{sample_non_classificabile.png}
+    \caption{Visualizzazione del problema XOR: nessuna retta può separare le due classi}
+    \label{fig:xor_problem}
+\end{figure}
+
+Come si può osservare dalla visualizzazione, \textbf{nessuna retta può separare le due classi}. I punti appartenenti alla classe positiva (1) e quelli della classe negativa (0) non sono linearmente separabili.
+
+\paragraph{Trasformazioni Non Lineari dell'Input}
+
+Una soluzione consiste nel trasformare i punti attraverso una \textbf{funzione non lineare} $\Phi$. Se applichiamo la trasformazione:
+
+\begin{equation}
+    \Phi(x_1, x_2) = (x_1 \cdot x_2, x_1 + x_2)
+\end{equation}
+
+il problema XOR diventa linearmente separabile nello spazio trasformato.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.\textwidth]{separazione_lineare.png}
+    \caption{Spazio trasformato dove il problema XOR diventa linearmente separabile}
+    \label{fig:xor_transformed}
+\end{figure}
+
+La funzione $\Phi$ mappa i dati in una rappresentazione più adatta per la classificazione lineare. Disponendo di tale trasformazione, possiamo facilmente addestrare un classificatore lineare per risolvere il problema XOR.
+
+\paragraph{Il Problema della Dimensionalità}
+
+In generale, è possibile addestrare un classificatore lineare su un dataset non linearmente separabile definendo una funzione che mappi i dati in uno spazio in cui diventino linearmente separabili. Tuttavia, nella maggior parte dei casi \textbf{la dimensione dello spazio delle feature è molto più alta rispetto allo spazio di input originale}.
+
+\paragraph{Metodi Kernel}
+
+I \textbf{Support Vector Machines (SVM)} affrontano questo problema definendo un insieme di mappature generiche, ciascuna delle quali mappa i dati in spazi ad altissima dimensionalità (talvolta anche infiniti). Uno degli esempi più comuni è il \textbf{mapping polinomiale}:
+
+\begin{equation}
+    \Phi(\mathbf{x}) = (\mathbf{x})^d
+\end{equation}
+
+Per $d = 2$, otteniamo:
+
+\begin{equation}
+    \Phi(x_1, x_2) = (x_1x_1, x_1x_2, x_2x_1, x_2x_2)
+\end{equation}
+
+Questo fornisce tutte le combinazioni delle due variabili.
+
+\paragraph{Esplosione dei Parametri}
+
+Sebbene ora siamo in grado di addestrare un classificatore lineare per il problema XOR, otteniamo un \textbf{aumento polinomiale del numero di parametri}. 
+
+Consideriamo un esempio concreto: un problema di classificazione con \textbf{784 variabili di input} (come le immagini MNIST $28 \times 28$ pixel). Con un semplice mapping polinomiale di grado 2, passiamo da uno spazio di input di dimensione 784 a uno spazio delle feature di dimensione \textbf{$784^2 = 614{,}656$}!
+
+Questa esplosione dimensionale:
+\begin{itemize}
+    \item Aumenta drasticamente il costo computazionale
+    \item Incrementa il rischio di overfitting
+    \item Rende il modello difficilmente gestibile per dataset di grandi dimensioni
+\end{itemize}
+
+\paragraph{Funzioni di Mapping Addestrabili}
+
+Un approccio differente consiste nel definire una \textbf{funzione di mapping non lineare addestrabile} e addestrarla congiuntamente con il classificatore lineare. In questo modo, trovare la rappresentazione appropriata diventa responsabilità dell'algoritmo di addestramento.
+
+La funzione di mapping può assumere la forma di un modello lineare parametrizzato, accoppiato con una \textbf{funzione di attivazione non lineare} $g$:
+
+\begin{equation}
+    \hat{y} = \Phi(\mathbf{x}) \cdot \mathbf{w} + b
+\end{equation}
+
+dove:
+
+\begin{equation}
+    \Phi(\mathbf{x}) = g(\mathbf{x} \cdot \mathbf{W'} + \mathbf{b'})
+\end{equation}
+
+L'intera espressione $g(\mathbf{x}\mathbf{W'} + \mathbf{b'})\mathbf{w} + b$ è differenziabile (sebbene non convessa), rendendo possibile l'applicazione di tecniche basate sul gradiente per l'addestramento del modello, \textbf{apprendendo simultaneamente} sia la funzione di rappresentazione che il classificatore lineare.
+
+\paragraph{Esempio Pratico per XOR}
+
+Prendendo:
+\begin{itemize}
+    \item $g(x) = \max(0, x)$ (funzione ReLU)
+    \item $\mathbf{W'} = \begin{bmatrix} 1 & 1 \\ 1 & -1 \end{bmatrix}$
+    \item $\mathbf{b'} = \begin{bmatrix} -1 \\ 0 \end{bmatrix}$
+\end{itemize}
+
+otteniamo una mappatura equivalente a $(x_1 \cdot x_2, x_1 + x_2)$ per i nostri punti di interesse, risolvendo con successo il problema XOR.
+
+Questa è \textbf{l'idea principale dietro il deep learning e le reti neurali}. L'equazione descritta rappresenta infatti un'architettura molto comune chiamata \textbf{Multi-Layer Perceptron (MLP)}.
+

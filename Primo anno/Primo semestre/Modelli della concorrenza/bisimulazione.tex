@@ -1,0 +1,1032 @@
+\section{Bisimulazione}
+\begin{itemize}
+    \item La \textbf{\color{purple} bisimulazine} è un
+         altro tentativo di definire l'uguaglianza in CCS
+    \item Definizione
+\begin{equation}
+\begin{aligned}
+\text{Siano } P \text{ e } Q \text{ due espressioni CCS. Diremo che } P \text{ e } Q 
+\text{ sono equivalenti} \\
+\text{se e solo se per ogni possibile transizione del tipo } 
+P \xrightarrow{\alpha} P' \\
+\text{esiste una transizione del tipo } 
+Q \xrightarrow{\alpha} Q' \text{ tale che } P' \text{ e } Q' 
+\text{ sono equivalenti, e viceversa.}
+\end{aligned}
+\end{equation}
+    \item Conosciamo due tipi di bisimulazioni:
+        \begin{itemize}
+            \item Forte: le $\tau$ transizioni sono considerate come tutte le altre
+            \item Debole: le $\tau$ transizioni sono ingorate
+        \end{itemize}
+\end{itemize} 
+
+\section{Bisimulazione forte}
+Una relazione binaria $R \subseteq$ Pccs $\times$ Pccs è una 
+\textbf{\color{purple} bisimulazione forte} $sse \ \forall (P,Q) \in R \ e \
+\forall \alpha \in Act $ sono soddisfatti i seguenti punti:
+\begin{equation}
+\begin{aligned}
+& 1.\ \text{Per ogni } P' \in \text{Pccs}, \text{ se } P \rightarrow P', \text{ allora esiste } Q' \in \text{Pccs} \\
+& \quad \text{tale che } Q \xrightarrow{\alpha} Q' \text{ e } (P',Q') \in R; \\
+& 2. \ \text{Per ogni } Q' \in \text{Pccs}, \text{ se } Q \rightarrow Q', \text{ allora esiste } P' \in \text{Pccs} \\
+& \quad \text{tale che } P \xrightarrow{\alpha} P' \text{ e } (P',Q') \in R.
+\end{aligned}
+\end{equation}
+
+
+\begin{itemize}
+    \item I due punti sono simmetrici ed intendono affermare che i due 
+        processi si simulano a vicenda passo passo
+    \item Affinche la relazione $R$ sia di bisimulazione il primo punto
+        afferma che comunque P faccia una transizione $\alpha$ per andare in
+        un processo P', il processo Q è in grado di fare la stessa transizione
+        $\alpha$, arrivando in un processo Q' ed inoltre P' e Q' sono a loro volta
+        processi che si simulano a vicenda passo-passo
+    \item Il primo punto della definizione vuole catturare il fatto che Q è in grado
+        di simulare P in un passo
+    \item Il secondo punto della definizione è totalmente speculare al primo  
+\end{itemize}
+
+\subsection{Processi fortemente bisimili}
+Siano P e Q due processi CCS. Diremo che P e Q sono 
+\textbf{\color{purple}fortemente bisimili} sse esiste una bisimulazione 
+forte tale che $(P,Q) \in R$ e si denota con $P \sim^{Bis} Q$ tale che :
+\begin{equation}
+\sim^{\mathrm{Bis}}
+    =
+    \bigcup \bigl\{ R \subseteq P_{\mathrm{ccs}} \times P_{\mathrm{ccs}}
+    \,\big|\,
+    R \text{ è una bisimulazione forte} \bigr\}
+\end{equation}
+La relazione $\sim^{Bis}$ è chiamata bisimularità forte
+
+\subsubsection{Relazione di equivalenza}
+Dimostrare che vale $P \sim^{Bis} Q$ dove:
+\begin{equation}
+    P =^{def} a.P_1 + a.P_2
+\end{equation}
+\begin{equation}
+    P_1 =^{def} b.P_2
+\end{equation}
+\begin{equation}
+    P_2 =^{def} b.P_2
+\end{equation}
+
+\begin{tikzpicture}[>=latex, auto, node distance=40mm, every state/.style={draw, rectangle, rounded corners=3mm, minimum height=10mm, minimum width=25mm, fill=purple!10, font=\small}]
+  \node[state] (P) {$P =^{def} a.P_1 + a.P_2$};
+  \node[state] (P1) [below of=P, xshift=-5mm] {$P_1 =^{def} b.P_2$};
+  \node[state] (P2) [right of=P1, xshift=30mm] {$P_2 =^{def} b.P_2$};
+
+  % Transizioni da P
+  \path[->] 
+    (P) edge node {$a$} (P1)
+    (P) edge node [swap] {$a$} (P2);
+
+  % P1 → P2
+  \path[->]
+    (P1) edge node {$b$} (P2);
+
+  % Loop su P2
+  \path[->]
+    (P2) edge[loop right] node {$b$} ();
+\end{tikzpicture}
+
+\begin{equation}
+    Q =^{def} a.Q_1
+\end{equation}
+\begin{equation}
+    Q_1 =^{def} b.Q_1
+\end{equation}
+
+\begin{tikzpicture}[>=latex, auto, node distance=50mm, every state/.style={draw, rectangle, rounded corners=3mm, minimum height=10mm, minimum width=25mm, fill=purple!10, font=\small}]
+  \node[state] (Q) {$Q =^{def} a.Q_1$};
+  \node[state] (Q1) [right of=Q] {$Q_1 =^{def} b.Q_1$};
+
+  % Transizione Q → Q1
+  \path[->]
+    (Q) edge node {$a$} (Q1);
+
+  % Loop su Q1
+  \path[->]
+    (Q1) edge[loop right] node {$b$} ();
+\end{tikzpicture}
+
+\begin{itemize}
+    \item Supponiamo che esista una relazione R di bisimulazione forte tale che
+        $(P,Q) \in R$.
+    \item Vale che:
+        \begin{enumerate}
+            \item Per la definizione di bisimulazione forte punto 1, dato che vale $P \xrightarrow{a} P_1$,
+                dobbiamo mostrare che esiste un processo H tale che $Q \xrightarrow{a} H \ e \ 
+                (P_1, H) \in R$.
+                
+                Segue che per la struttura di Q: $H = Q_1$
+
+                Se R è una relazione di bisimulazione forte punto 1 tale che $(P, Q)
+                \in R$ allora deve essere anche che $(P_1, Q_1) \in R$
+            \item  Per la definizione di bisimulazione, dato che vale $P \xrightarrow{a} P_2$,
+                dobbiamo mostrare che esiste un processo H' tale che $Q \xrightarrow{a} H' \ e \ 
+                (P_2, H') \in R$.
+                
+                Segue che per la struttura di Q: $H' = Q_1$
+
+                Se R è una relazione di bisimulazione forte tale che $(P, Q)
+                \in R$ allora deve essere anche che $(P_2, Q_1) \in R$
+
+                In base a quanto discusso deve essere che $\{(P,Q),(P_1,Q_1),(P_2,Q_1) \subseteq R\}$
+            \item  Per la definizione di bisimulazione forte punto 2 dato che 
+                $Q \xrightarrow{a} Q_1$, dobbiamo mostrare che esiste un processo
+                H tale che $P \xrightarrow{a} H \ e \ (H,Q_1) \in R$.
+
+                Per la struttura di P segue che $H = P_1$ oppure $H = P_2$ .
+
+                Ne segue che deve valere $(P_1, Q_1) \in R$ oppure $(P_2, Q_1) \in R$
+
+                Per lo sviluppo della dimostrazione nei punti precedente abbiamo stabilito
+                che se esiste una relazione di bisimulazione forte R tale che $(P,Q) \in R$, Allora
+                valgono $(P_1,Q_1) \in R \ e \ (P_2,Q_1) \in R$
+
+                Abbiamo quindi esaurito l'analisi per la coppia $(P,Q) \in R$.
+
+                Facciamo lo stesso per le coppie $(P_1, Q_1)$ e $(P_2, Q_2)$.
+            \item Dato che $(P_1, Q_1) \in R$ e $R$ è la relazione di bisimulazione forte,
+                per il punto 1 della definizione di bisimulazione forte deve valre che $P_2,Q_1$.
+            \item Dato che $(P_1, Q_1) \in R$  e per il fatto che assumiamo $R$ sia una relazione di 
+                bisimulazione forte, segue dalla definizione che $(P_2,Q_1) \in R$.
+        \end{enumerate}
+    \item 
+        Ne consegue che: 
+    \begin{equation}
+        R = \{(P,Q),(P_1,Q_1),(P_2,Q_2)\}
+    \end{equation}
+    \item Si osservi che nell'ultimo punto della costruzione di R vi è una sorta di loop:\\
+        $\quad$ se $R$ è una relazione di bisimulazione forte e $P_2,Q_1 \in R$ allora 
+        deve valere che $(P_2, Q_1) \in R$.
+    \item Di fatti i processi P e Q sono ciclici.
+    \item Per processi ciclici ci si deve aspettare una catena di implicazioni del tipo:\\
+        se $(A_1,B_1) \in R$:
+        \begin{equation}
+            \text{allora} (A_2,B_2) \in R
+        \end{equation}
+        \begin{equation}
+            \cdots
+        \end{equation}
+        \begin{equation}
+            \text{allora} (A_n,B_n) \in R
+        \end{equation}
+        \begin{equation}
+            \text{allora} (A_1,B_1) \in R
+        \end{equation}
+    \item La questione fondamentale è finita in quanto il numero di coppie in R è finito
+\end{itemize}
+
+Facciamo un altro esempio:
+\begin{equation} 
+\begin{tikzpicture}[>=latex, auto, node distance=10mm, 
+    every state/.style={draw, rectangle, rounded corners=3mm, minimum height=10mm, 
+    minimum width=25mm, fill=purple!10, font=\small}]
+
+  % Nodi dell'automa C con definizione
+  \node[state] (C) {$C =^{def} a.b.C' + a.C'$};
+  \node[state] (B) [below=of C] {$b.C'$};
+  \node[state] (Cp) [right=of B] {$C' =^{def} b.C'$};
+
+  % Transizioni automa C
+  \path[->] 
+    (C) edge [bend left] node {$a$} (Cp)
+        edge [bend left] node {$a$} (B)
+    (B) edge [bend left] node {$b$} (Cp)
+    (Cp) edge [loop right] node {$b$} (Cp);
+
+  % Nodi dell'automa D con definizione
+  \node[state, right=5cm of C] (D) {$D =^{def} a.D'$};
+  \node[state] (Dp) [below=of D] {$D' =^{def} b.D'$};
+
+  % Transizioni automa D
+  \path[->] 
+    (D) edge node {$a$} (Dp)
+    (Dp) edge [loop right] node {$b$} (Dp);
+
+  % Relazioni rosse tratteggiate
+  \path[dashed, red]
+    (C) edge[bend left] node[above] {$R$} (D)
+    (B) edge[bend left] node[above] {$R$} (Dp)
+    (Cp) edge[bend left] node[above] {$R$} (Dp);
+
+\end{tikzpicture}
+\end{equation}
+Il quale può essere riscritto come: 
+\begin{equation}
+    C =^{def} a.C' + a.C'
+\end{equation}
+
+\subsection{Distributori}
+Modelliamo in manier snella il distributori di lezioni e quello di caffe 
+\begin{equation} 
+\begin{tikzpicture}[>=latex, auto, node distance=15mm, 
+    every state/.style={draw, rectangle, rounded corners=3mm, minimum height=10mm, 
+    minimum width=25mm, fill=purple!10, font=\small}]
+
+  % Nodi dell'automa C
+  \node[state] (C) {$Q$};
+  \node[state] (Cp) [below=of C] {$Q_2$};
+  \node[state] (B) [right=of Cp] {$Q_1$};
+
+  % Transizioni automa C
+  \path[->] 
+    (C) edge [bend left] node {$\tau$} (Cp)
+        edge [bend left] node {$\tau$} (B)
+    (Cp) edge [bend left] node {$\tau$} (C);
+
+  % Nodi dell'automa D
+  \node[state, right=5cm of C] (D) {P};
+  \node[state] (Dp) [below=of D] {$P_1$};
+
+  % Transizioni automa D
+  \path[->] 
+    (D) edge [bend left] node {$\tau$} (Dp)
+    (Dp) edge [bend left] node {$\tau$} (D);
+
+\end{tikzpicture}
+\end{equation}
+\begin{itemize}
+    \item Sono fortemente bisimili?
+    \item In caso lo fossero deve esistere una relazione R di bisimulazione forte tale che
+        $(Q,R) \in R$
+    \item Assumiamo che esista una relazione di bisimulazione forte R tale che $(P,Q) \in R$.
+    \item Sfruttando i due punti della definizione di bisimulazione forte su $Q_1$:
+            Il punto'1 ci dice che:
+            \begin{equation}
+                \{(P,Q),(P_1,Q_1)\} \subseteq R 
+            \end{equation}
+            Invece per il punto 2 della definizione di bisimulazione forte, ci serve che per la
+            struttura dei processi valga: 
+            \begin{equation}
+                (P_1,Q_1) \in R e (P_1, Q_2) \in R
+            \end{equation}
+            Ma allora per la definizione di bisimulazione forte abbiamo che:
+            \begin{equation}
+                \{(P,Q),(P_1,Q_1),(P_1,Q_2)\} \subseteq R
+            \end{equation}
+    \item Sfruttando i due punti della definizione di bisimulazione forte su $Q_2$:
+            Il punto'1 ci dice che:
+            \begin{equation}
+                \{(P,Q),(P_1,Q_2)\} \subseteq R 
+            \end{equation}
+            Invece per il punto 2 della definizione di bisimulazione forte, ci serve che per la
+            struttura dei processi valga: 
+            \begin{equation}
+                (P_1,Q_2) \in R e (P_1, Q_1) \in R
+            \end{equation}
+            Ma allora per la definizione di bisimulazione forte abbiamo che:
+            \begin{equation}
+                \{(P,Q),(P_1,Q_2),(P_1,Q_1)\} \subseteq R
+            \end{equation}
+    \item Grazie alla semplicità dei processi i due casi coincidono 
+    \item Consideriamo $(P_1,Q_1) \in R$.\\
+            Per il punto 1 della definizione della bisimulazione forte, dato che $P_1 \xrightarrow{\tau} P$
+            deve esistere una transizione di tipo $Q_1 \xrightarrow{\tau} Q'$ tale che $(P,Q') \in R$.
+
+            Siccome $Q_1$ non ha transizioni marcate $\tau$ in uscita, un tale $Q'$ non esiste.
+    \item Quindi è assurda l'ipotesi che esista una relazione di bisimulazione forte R tale che $(P,Q) \in R$
+    
+\end{itemize}
+
+\subsection{Modelli $M_1, M_2 \ \text{e} \ L$}
+\subsubsection{Introduzione}
+\begin{itemize}
+    \item Torniamo ai processi $M_1 e M_2$ non sono fortemente bisimili, messi in parallelo con L
+            hanno prodotto due apparati che non sono fortemente bisimili
+    \item Vogliamo mostrare che $M_1$ e $M_2$ non sono fortemente bisimili:
+\end{itemize}
+            \begin{equation}
+\begin{tikzpicture}[>=latex, auto, node distance=25mm, 
+    every state/.style={draw, rectangle, rounded corners=3mm, minimum height=10mm, 
+    minimum width=25mm, fill=purple!10, font=\small}]
+
+% =====================
+%        M1
+% =====================
+
+\node[state] (M1) {$M_1 =^{def}\ \text{coin}.(\overline{\text{caffè}}.M_1 + \text{coin}.\overline{\text{tea}}.M_1)$};
+
+\node[state, below of=M1] (M1caff) {$\overline{\text{caffè}}.M_1 + \text{coin}.\overline{\text{tea}}.M_1$};
+
+\node[state, below of=M1caff] (M1tea) {$\overline{\text{tea}}.M_1$};
+
+% Transizioni M1 con direzioni
+\path[->] (M1) edge node[left] {coin} (M1caff);
+
+\path[->] (M1caff) edge[bend right] node[right] {$\overline{\text{caffè}}$} (M1);
+
+\path[->] (M1caff) edge node[right] {coin} (M1tea);
+
+\path[->] (M1tea) edge[bend left=40mm] node[left] {$\overline{\text{tea}}$} (M1);
+
+
+
+% =====================
+%        M2
+% =====================
+
+\node[state, below of=M1caff, yshift=-3cm] (M2) {$M_2 =^{def}\ \text{coin}.\overline{\text{caffè}}.M_2 + \text{coin.coin}.\overline{\text{tea}}.M_2$};
+
+\node[state, below of=M2, xshift=-4cm] (M2caff) {$\overline{\text{caffè}}.M_2$};
+
+\node[state, right of=M2caff, xshift=4cm] (M2coin) {$\text{coin}.\overline{\text{tea}}.M_2$};
+
+\node[state, below of=M2coin] (M2tea) {$\overline{\text{tea}}.M_2$};
+
+% Transizioni M2 con direzioni
+\path[->] (M2) edge node[left] {coin} (M2caff);
+
+\path[->] (M2) edge node[right] {coin} (M2coin);
+
+\path[->] (M2caff) edge[bend right] node[right] {$\overline{\text{caffè}}$} (M2);
+
+\path[->] (M2coin) edge node[left] {coin} (M2tea);
+
+\path[->] (M2tea) edge[bend left=-40mm] node[right] {$\overline{\text{tea}}$} (M2);
+
+\end{tikzpicture}
+\end{equation}
+Ora abbreviamo gli stati:
+\begin{equation}
+\begin{tikzpicture}[>=latex, auto, node distance=25mm, 
+    every state/.style={draw, rectangle, rounded corners=3mm, minimum height=10mm, 
+    minimum width=25mm, fill=purple!10, font=\small}]
+
+% =====================
+%        M1
+% =====================
+
+\node[state] (M1) {$P$};
+
+\node[state, below of=M1] (M1caff) {$P_1$};
+
+\node[state, below of=M1caff] (M1tea) {$P_2$};
+
+% Transizioni M1 con direzioni
+\path[->] (M1) edge[bend right] node[right] {coin} (M1caff);
+
+\path[->] (M1caff) edge[bend right] node[right] {$\overline{\text{caffè}}$} (M1);
+
+\path[->] (M1caff) edge node[right] {coin} (M1tea);
+
+\path[->] (M1tea) edge[bend left=40mm] node[left] {$\overline{\text{tea}}$} (M1);
+
+
+
+% =====================
+%        M2
+% =====================
+
+\node[state, below of=M1caff, yshift=-3cm] (M2) {$Q$};
+
+\node[state, below of=M2, xshift=-2cm] (M2caff) {$Q_1$};
+
+\node[state, right of=M2caff, xshift=2cm] (M2coin) {$Q_2$};
+
+\node[state, below of=M2coin] (M2tea) {$Q_3$};
+
+% Transizioni M2 con direzioni
+\path[->] (M2) edge[bend right] node[left] {coin} (M2caff);
+
+\path[->] (M2) edge[bend left] node[left] {coin} (M2coin);
+
+\path[->] (M2caff) edge[bend right] node[right] {$\overline{\text{caffè}}$} (M2);
+
+\path[->] (M2coin) edge[] node[left] {coin} (M2tea);
+
+\path[->] (M2tea) edge[bend right=40mm] node[below] {$\overline{\text{tea}}$} (M2);
+
+\end{tikzpicture}
+\end{equation}
+\subsubsection{Osservazioni perliminari}
+\begin{itemize}
+        \item $(P_1,Q_1)$ non sono fortemente bisimili  e quindi non posso appartenere 
+            ad alcuna relazioen R di bisimulazione forte
+        \item $(P_1,Q_2)$ non sono fortemente bisimili e quindi non possono appartenere 
+            ad alcuna relazione R di bisimulazione forte
+        \item $Q_1$ e $Q_2$ sono gli unici processi raggiungibili da Q1
+        \item $P_1$ è l'unico stato raggiungibile da P
+    \item Ne $Q_1$ ne $Q_2$ sono in grado di simulare $P_1$ e quindi Q non è in grado
+        di simulare P
+\end{itemize}
+\subsubsection{Formalmente}
+\begin{itemize}
+    \item Supponiamo che esiste una relazione di bisimulazione forte R tale che $(P,Q) \in R$
+    \item Teniamo conto che $P \xrightarrow{coin} P_1, Q \xrightarrow{coin} Q_1 \ \text{e} \
+        Q \xrightarrow{coin} Q_2$ sono tutte le possibili transizioni da P e Q
+    \item Dato ceh vi sono $Q \xrightarrow{coin} Q_1 \ \text{e} \ Q \xrightarrow{coin} Q_2$ vi sono
+        due modi di soddisfare il punto 1 della definizione di bisimuazione forte allora:
+        \begin{enumerate}
+            \item $\{(P,Q),(P_1,Q_1)\} \subseteq R$. Dato che vale $P_1 \xrightarrow{coin} P_2$, se R 
+                è una relazione di bisimulazione forte deve esistere uno stato Q' tale che
+                $Q_1 \xrightarrow{coin} Q'$. Ma $Q_1$ non ha una tale transizione, quindi
+                non può esistere alcuna relazione di bisimulazione forte contenente la 
+                coppia $(P_1, Q_1)$
+            \item     $\{(P,Q),(P_1,Q_2)\} \subseteq R$. Dato che vale $P_1 \xrightarrow{\overline{\text{caffè}}} P$, se R 
+                è una relazione di bisimulazione forte deve esistere uno stato Q' tale che
+                $Q_2 \xrightarrow{\overline{\text{caffè}}} Q'$. Ma $Q_2$ non ha una tale transizione, quindi
+                non può esistere alcuna relazione di bisimulazione forte contenente la 
+                coppia $(P_1, Q_2)$
+        \end{enumerate}
+    \item Se R è una relazione di bisimulazione forte tale che $(P,Q) \in R$, almeno una
+        tra $(P_1,Q_1)$ e $(P_1,Q_2)$ deve essere in R.
+\end{itemize}
+Per contraddizione non esiste una relazione di bisimulazione forte contente (P,Q) e quindi
+P e Q non sono fortementi bisimili.
+\subsection{Processi a Nil}
+Procediamo con un altro esempio:
+\begin{equation}
+    P =^{def} a.b.Nil + a.c.Nil
+\end{equation}
+\begin{equation}
+    Q =^{def} a.(b.Nil + c.Nil)
+\end{equation}
+Molto facile derivare il sistema di transizione:
+\begin{equation}
+\begin{tikzpicture}[>=latex, auto, node distance=25mm, 
+    every state/.style={draw, rectangle, rounded corners=3mm, minimum height=10mm, 
+    minimum width=25mm, fill=purple!10, font=\small}]
+\node[state] (P) {$P \overset{def}{=} a.b.Nil + a.c.Nil$};
+\node[state, below of=P, xshift=-2cm] (P1) {$b.Nil$};
+\node[state, right of=P1, xshift=2cm] (P2) {$c.Nil$};
+\node[state, below of=P, yshift=-2.2cm] (P3) {$Nil$};
+
+% Transizioni M1 con direzioni
+\path[->] (P) edge node[left] {a} (P1);
+\path[->] (P) edge node[right] {a} (P2);
+\path[->] (P1) edge node[left] {b} (P3);
+\path[->] (P2) edge node[right] {c} (P3);
+
+
+\node[state, right of= P, xshift=6cm] (Q) {$Q \overset{def}{=} a.(b.Nil + c.Nil)$};
+\node[state, below of=Q] (Q1) {$b.Nil + c.Nil$};
+\node[state, below of=Q1, yshift=-0.5cm] (Q2) {$Ni$};
+
+% Transizioni M1 con direzioni
+\path[->] (Q) edge node[left] {a} (Q1);
+\path[->] (Q1) edge[bend right] node[right] {b} (Q2);
+\path[->] (Q1) edge[bend left] node[left] {c} (Q2);
+
+\end{tikzpicture}
+\end{equation}
+\begin{itemize}
+    \item Valgono Tracce(P)=Tracce(Q) ma $P \overset{Bis}{\not\sim} Q$
+    \item P non può copiare Q perche ne b.Nil e ne C.Nil possono copiare quello che fa b.Nil+c.Nil
+    \item Dovremmo però mostrare formalmente che non esiste alcuna relazione di bisimulazione tra P e Q
+    \item Questo significa che nella definizioen di bisimulazione forte uno dei due punti è falso
+    \item Se fosse falso il primo allora esisterebbe un P' $\in$ Pccs tale che $P \xrightarrow{\alpha} P'$,
+        ma $\forall Q' \in$ Pccs tale che $Q \xrightarrow{\alpha} Q'$, abbiamo che (P', Q') $\not\in R$
+    \item Analogamente vale lo stesso per il punto 2
+    \item Procediamo per assurdo e supponiamo esista una relazione R di bisimulazione 
+        tale che (P,Q) $\in R$
+    \item Per il punto 2 dato che $Q\overset{def}{=}a.(b.Nil+c.Nil)$ e $a.(b.Nil+c.Nil) \xrightarrow{a}(b.Nil+c.Nil)$,
+        Q' è (b.Nil+c.Nil)
+    \item Dobbiamo mostrare che vale $P \xrightarrow{a} P'$ dove P' è bisimile a (b.Nil+c.Nil)
+    \item Per la struttura di P abbiamo due processi candidati ad instanziare P:
+        \begin{enumerate}
+            \item c.Nil
+            \item b.Nil
+        \end{enumerate}
+    \item Mostriamo che nessuno dei due è bisimile a (b.Nil+c.Nil)
+        \begin{enumerate}
+            \item Usando la definizine di bisimulazione forte b.Nil instanzia P e (b.Nil+c.Nil) instanzia Questa
+            \item Per il punto 2 della definizione, dato che vale b.Nil+c.Nil $\xrightarrow{c}$ Nil,
+                occorre mostrare che lo stato aggiunto da b.Nil dopo la transizione c è bisimile con Nil, 
+                che è lo stato raggiunto da (b.Nil+c.Nil) dopo la transizione c
+            \item Ma b.Nil non può fare la transzione c quindi (b.Nil+c.Nil) e b.Nil non sono bisimili
+            \item Ora applichiamo a c.Nil e (b.Nil+c.Nil), dove c.Nil instanzia P e (b.Nil+c.Nil) instanzia Q.
+            \item Lo sviluppo è analogo al precedente
+            \item Quindi abbiamo mosrtrato che esistre uno stato Q' raggiunto da Q via una transizizione a,
+                il  quale non è in alcuna releazione via bisimulazione forte con nessun processo P' raggiunto da P via a.
+            \item Quindi non esiste alcuna relazione di bisimulazione forte R: (P,Q) $\not\subseteq$ R
+        \end{enumerate}
+\end{itemize}
+
+
+\subsection{Buffer}
+Ricordiamo come modelliamo Buffer a dimensione:
+\begin{enumerate}
+    \item \begin{equation}
+        B_0^1\overset{def}{=} in.B_1^1
+    \end{equation}
+    \begin{equation}
+        B_1^1\overset{def}{=} \overline{\text{out}}.B_1^0
+    \end{equation}
+    \item \begin{equation}
+        B_0^2\overset{def}{=} in.B_1^1
+    \end{equation}
+    \begin{equation}
+        B_1^1\overset{def}{=} in.B_2^2 + \overline{\text{out}}.B_2^0
+    \end{equation}
+    \begin{equation}
+        B_2^2\overset{def}{=} \overline{\text{out}}.B_1^2
+    \end{equation}
+\end{enumerate}
+\begin{itemize}
+    \item  Ci chiediamo se possiamo usare due buffer a capacità uno per realizzare il comportamento
+        di un buffer a capacità due
+    \item In particolare possiamo realizzare $B_0^2$ mediante $(B_0^1 | B_0^1)$?
+    \item Vale quindi?
+        \begin{equation}
+            B_0^2 \overset{Bis}{\sim} B_0^1 | B_0^1
+        \end{equation}
+\end{itemize}
+\subsubsection{Disegniamo}
+
+\begin{equation}
+\begin{tikzpicture}[>=latex, auto, node distance=25mm, 
+    every state/.style={draw, rectangle, rounded corners=3mm, minimum height=10mm, 
+    minimum width=25mm, fill=purple!10, font=\small}]
+\node[state] (P) {$B_0^2$};
+\node[state, below of=P] (P1) {$B_1^2$};
+\node[state, below of=P1] (P2) {$B_2^2$};
+
+\path[->] (P) edge[bend left] node[left] {in} (P1);
+\path[->] (P1) edge[bend left] node[left] {$\overline{out}$} (P);
+\path[->] (P1) edge[bend left] node[left] {in} (P2);
+\path[->] (P2) edge[bend left] node[left] {$\overline{out}$} (P1);
+
+\node[state, right of=P, xshift=4cm] (Q) {$B_0^1 | B_0^1$};
+\node[state, below of=Q, xshift=-2cm] (Q1) {$B_1^1 | B_0^1$};
+\node[state, right of=Q1, xshift=2cm] (Q2) {$B_0^1 | B_1^1$};
+\node[state, below of=Q, yshift=-2.2cm] (Q3) {$B_1^1 | B_1^1$};
+
+\path[->] (Q) edge[bend right] node[left] {in} (Q1);
+\path[->] (Q1) edge[bend right] node[left] {in} (Q3);
+\path[->] (Q3) edge[bend right] node[right] {$\overline{out}$} (Q2);
+\path[->] (Q2) edge[bend right] node[right] {$\overline{out}$} (Q);
+\path[->] (Q1) edge[bend right] node[left] {$\overline{out}$} (Q);
+\path[->] (Q3) edge[bend right] node[left] {$\overline{out}$} (Q1);
+\path[->] (Q) edge[bend right] node[right] {in} (Q2);
+\path[->] (Q2) edge[bend right] node[right] {in} (Q3);
+\end{tikzpicture}
+\end{equation}
+
+\subsubsection{Dimostrazione}
+\begin{itemize}
+    \item Affinchè valga $B_0^2 \overset{Bis}{\sim} (B_0^1|B_0^1)$ deve esistere una relazione R
+        di bisimulazione forte tale che $(B_0^2, (B_0^1|B_0^1)) \in R$
+    \item Per la definizione di bisimularità forte deve valere:
+        \begin{enumerate}
+            \item Per il punto 1 della definizione, dato che $B_0^2 \xrightarrow{in} B_1^2$,
+                allora dato che $(B_0^1|B_0^1) \xrightarrow{in} (B_1^1|B_0^1)$ e 
+                $(B_0^1|B_0^1) \xrightarrow{in} (B_0^1|B_1^1)$ deve valere almeno uno tra:
+                \begin{enumerate}
+                    \item $(B_1^2,(B_1^1|B_0^1)) \in R$
+                    \item $(B_1^2,(B_0^1|B_1^1)) \in R$
+                \end{enumerate}
+            \item Per il puntp 2 della definizione, dato che $(B_0^1|B_0^1) \xrightarrow{in} (B_1^1|B_1^1)$
+                e $(B_0^1|B_0^1) \xrightarrow{in} (B_0^1|B_1^1)$, allora dato che $B_0^1 \xrightarrow{in} B_1^2$ 
+                è l'unica transizione in da $B_0^2$, necessariamente devono valere entrambi i punti:
+                \begin{enumerate}
+                    \item $(B_1^2,(B_1^1|B_0^1)) \in R$
+                    \item $(B_1^2,(B_0^1|B_1^1)) \in R$
+                \end{enumerate}
+        \end{enumerate}
+    \item Quindi per quanto detto sopra deve valere:
+        \begin{equation}
+            \{(B_0^2.(B_0^1|B_0^1)),(B_1^2,(B_1^1|B_0^1)),(B_1^2,(B_0^1|B_1^1))\} \subseteq R
+        \end{equation}
+    \item Adesso dobbiamo procedere separatamente sulle coppie di processi $(B_1^2,(B_1^1|B_0^1))$
+        e $(B_1^2,(B_0^1|B_1^1))$ per verificare che realmente soddisfino la definizione di relazione di bisimulazione forte:
+        \begin{itemize}
+            \item La coppia $(B_1^2,(B_1^1|B_1^1))$: affinchè questa coppia sia in R deve soddisfare i due punti
+                della definizione di bisimulazione forte, quindi per la struttura dei processi in questione
+                devono essere soddisfatti i seguenti punti:
+        \end{itemize}
+\end{itemize}
+
+\subsection{Proprietà della bisimulazione forte}
+Siano P e Q due processi CCS tali che $P \sim^{Bis} Q$.\\
+Vale:
+\begin{enumerate}
+    \item $\forall \text{ processo CCS } \alpha, \alpha.P \sim^{Bis} \alpha.Q$
+    \item $\forall \text{ processo CCS } R, P + Q \sim^{Bis} Q + P$
+    \item $\forall \text{ processo CCS } R, P | Q \sim^{Bis} Q | P $
+    \item $\forall \text{ insieme } L \subseteq Act, P \backslash L \sim^{Bis} Q \backslash L$
+    \item $\forall \text{ funzione di rietichettatura } f: Act \rightarrow Act, P[f] \sim^{Bif} Q[f]$
+\end{enumerate}
+Possiamo mostrare che la relazione $\sim^{Bis}$ è sensibile al deadlock:
+\subsubsection{Deadlock}
+Siano P e Q due processi CCS e $w \in Act*$, tale che $P \xrightarrow{w} Q \text{e} Q \not \rightarrow$. Allora Q è chiamato w-deadlock di P
+\subsubsection{Sensibilità al deadlock}
+Una relazione $R \subseteq Pccs \times Pccs$ è sensibile al deadlock sse $\forall P \in Pccs$ e
+$Q \in Pccs$ vale che $(P,Q) \in R$ implica che $\forall w \in Act$, P ha un w-deadlock sse Q ha un w-deadlock
+\subsubsection{Teorema}
+La relazione di bisimulazione forte $\sim^{Bis}$ è sensibile al deadlock
+\subsubsection{Teorema}
+Se $P \sim^{Bis} Q$ allora $P \sim^{T} Q$
+
+\section{Bisimulazione debole}
+\begin{itemize}
+    \item Il problema è che $\sim^{Bis}$ non distingue tra le azioni interne e quindi
+        inosservabili, denotate con $\tau$, e le azioni osservabili
+    \item Ricordiamo che:
+        \begin{itemize}
+            \item La sincronizzazione CCS è handshaking binario
+            \item Osservazione significa comunicazione con il processo
+            \item Dai due punti sopra segue che il risultato di qualsiasi comunicazione è inosservabile
+        \end{itemize}
+    \item La bisimulazione forte tratta a $\tau$ come una azione qualsisi
+    \item Attualmente ci troviamo nella situazione che:
+        \begin{itemize}
+            \item $P =^{def} a.Nil$
+            \item $Q =^{def} a.\tau.Nil$
+        \end{itemize}
+        non sono fortemente bisimili, nonostante:
+        \begin{enumerate}
+            \item $\tau$ rappresenti un'interazione interna a Q
+            \item $\tau$ non abbia a che fare con l'interazione con l'ambiente
+        \end{enumerate}
+    \item Si osservi che i due processi non sono equivalenti rispetto alle tracce
+    \item Lo scopo è quello di introdurre una nozione di bisimulazione che tratti lead
+        azioni $\tau$ come non osservabili
+\end{itemize}
+\subsection{Relazione di Transizione debole $\xRightarrow{a}$}
+
+Definiamo la transizione debole $\xRightarrow{a}$ come:
+
+\begin{equation}
+\xRightarrow{a} \ = \
+\begin{cases}
+(\xrightarrow{\tau})^* \cdot \xrightarrow{a} \cdot (\xrightarrow{\tau})^* & \text{se } a \ne \tau \\
+(\xrightarrow{\tau})^* & \text{se } a = \tau
+\end{cases}
+\end{equation}
+
+dove $(\xrightarrow{\tau})^*$ è la chiusura riflessiva e transitiva della transizione $\xrightarrow{\tau}$.
+
+\begin{itemize}
+\item Se $a \ne \tau$, allora diciamo che un processo $P$ può effettuare una transizione debole verso $P'$ se esistono stati intermedi $P_1$ e $P_2$ tali che:
+\begin{equation}
+P \xRightarrow{\alpha} Q= P  (\xrightarrow{\tau})^* P' \xrightarrow{\alpha} Q' (\xrightarrow{\tau})^* Q
+\end{equation}
+\item Che significa che da P il processo può raggiungere Q facendo:
+    \begin{enumerate}
+        \item Zero o più $\tau$ azioni che portano da P in $p'$, poi
+        \item L'azione $P' \xrightarrow{\alpha} Q'$ e infine
+        \item Zero o pià azioni $\tau$ che portano il processo Q' in Q
+    \end{enumerate}
+\item Se invece $\alpha = \tau$:
+    \begin{equation}
+        P \xRightarrow{\alpha} Q = P (\xrightarrow{\tau})^* Q
+    \end{equation}
+\item Che significa che il processo da P può raggiungere Q facendo zero o più azioni $\tau$
+\item In tal caso le azioni che portano a cambiamenti di stato interni al processo non sono visibili all'esterno
+\item Il sistema cambia stato per fattori interni, invisibili all'esterno
+\item $\forall P \in Pccs$, per la definizione della Stari di Kleene e per la definiione $\xRightarrow{\tau} = (\xrightarrow{\tau})^*$, vale che $P \xRightarrow{\tau} P$
+\item $a.\tau.Nil \xRightarrow{a} Nil$ e $a.\tau.Nil \xRightarrow{a} \tau.Nil$ 
+\end{itemize}
+
+\subsection{Relazione di bisimulazione debole}
+Una relazione binaria $R \subseteq Pccs \times Pccs$ è detta \emph{relazione di bisimulazione debole} se, per ogni $(P,Q) \in R$ e per ogni $\alpha \in Act$, valgono le seguenti condizioni:
+\begin{enumerate}
+\item Se $P \xrightarrow{\alpha} P'$, allora esiste $Q' \in Pccs$ tale che $Q \xRightarrow{\alpha} Q'$ e $(P',Q') \in R$.
+\item Se $Q \xrightarrow{\alpha} Q'$, allora esiste $P' \in Pccs$ tale che $P \xRightarrow{\alpha} P'$ e $(P',Q') \in R$.
+\end{enumerate}
+Si osservi che nelle due clausole sopra $\alpha$ può anche essere istanziato con $\tau$, il che implica:
+\begin{equation}
+\xRightarrow{\tau} = (\xrightarrow{\tau})^*,
+\end{equation}
+e quindi nei due punti sopra, è possibile che $Q' = Q$ e $P' = P$.
+
+\subsection{Relazione $\overset{Bis}{\approx}$ di bisimilarità debole}
+Siano $P$ e $Q$ due processi di $Pccs$. Diremo che $P$ e $Q$ sono \emph{debolmente bisimili}, e scriveremo:
+\begin{equation}
+P \overset{Bis}{\approx} Q
+\end{equation}
+se esiste una relazione $R$ di bisimulazione debole tale che $(P,Q) \in R$. Formalmente:
+\begin{equation}
+\overset{Bis}{\approx} = \bigcup { R \mid R \text{ è una bisimulazione debole} }.
+\end{equation}
+Questa relazione è anche detta \emph{equivalenza all'osservatore}.
+
+\paragraph{Esempio.} Consideriamo i processi:
+\begin{equation}
+\tau.a.Nil \quad \text{e} \quad a.Nil
+\end{equation}
+Vogliamo dimostrare che:
+\begin{equation}
+\tau.a.Nil \overset{Bis}{\approx} a.Nil
+\end{equation}
+La relazione di bisimulazione debole è:
+\begin{equation}
+R = { (\tau.a.Nil, a.Nil), (a.Nil, a.Nil), (Nil, Nil) }.
+\end{equation}
+
+\begin{equation}
+\begin{tikzpicture}[>=latex, auto, node distance=25mm,
+every state/.style={draw, rectangle, rounded corners=3mm, minimum height=10mm,
+minimum width=25mm, fill=purple!10, font=\small}]
+
+% =====================
+%        Processo 1
+% =====================
+\node[state] (M0) {$\tau.a.Nil$};
+\node[state, below of=M0] (M1) {$a.Nil$};
+\node[state, below of=M1] (M2) {$Nil$};
+
+% Transizioni
+\path[->] (M0) edge node[left] {$\tau$} (M1);
+\path[->] (M1) edge node[left] {$a$} (M2);
+
+% Separatore
+\node[state, right of=M0, fill=none, xshift=1cm] (M5) {$\overset{Bis}{\approx} $};
+
+% =====================
+%        Processo 2
+% =====================
+\node[state, right of=M5, xshift=1cm] (M3) {$a.Nil$};
+\node[state, below of=M3] (M4) {$Nil$};
+
+% Transizioni
+\path[->] (M3) edge node[left] {$a$} (M4);
+
+\end{tikzpicture}
+\end{equation}
+
+Allora:
+\begin{equation}
+(\tau.a.Nil, a.Nil) \in R
+\end{equation}
+e inoltre:
+\begin{equation}
+\tau.a.Nil \xrightarrow{\tau} a.Nil
+\end{equation}
+\begin{equation}
+a.Nil \xrightarrow{\tau} a.Nil
+\end{equation}
+
+Partendo dai processi iniziali:
+\begin{equation}
+\tau.a.Nil \xrightarrow{a} Nil
+\end{equation}
+\begin{equation}
+a.Nil \xrightarrow{a} Nil
+\end{equation}
+
+Pertanto, la relazione completa di bisimulazione debole è:
+\begin{equation}
+R = { (\tau.a.Nil, a.Nil), (a.Nil, a.Nil), (Nil, Nil) }
+\end{equation}
+
+\paragraph{Osservazioni.}
+\begin{equation}
+b.Nil \overset{Bis}{\approx} b.Nil
+\end{equation}
+Nonostante valgano:
+\begin{equation}
+\tau.a.Nil \overset{Bis}{\approx} a.Nil \quad \text{e} \quad b.Nil \overset{Bis}{\approx} b.Nil,
+\end{equation}
+abbiamo:
+\begin{equation}
+\tau.a.Nil + b.Nil \not \overset{Bis}{\approx} a.Nil + b.Nil
+\end{equation}
+
+\begin{equation}
+\begin{tikzpicture}[>=latex, auto, node distance=25mm,
+every state/.style={draw, rectangle, rounded corners=3mm, minimum height=10mm,
+minimum width=25mm, fill=purple!10, font=\small}]
+
+% =====================
+%        Processo 1
+% =====================
+\node[state] (M0) {$P = \tau.a.Nil + b.Nil$};
+\node[state, below of=M0] (M1) {$a.Nil$};
+\node[state, right of=M1, xshift=1.5cm] (M2) {$Nil$};
+
+% Transizioni
+\path[->] (M0) edge[bend right] node[left] {$\tau$} (M1);
+\path[->] (M0) edge[bend left] node[left] {$b$} (M2);
+\path[->] (M1) edge node[left] {$a$} (M2);
+
+% Separatore
+\node[state, right of=M0, fill=none, xshift=4cm] (M5) {$\not\overset{Bis}{\approx}$};
+
+% =====================
+%        Processo 2
+% =====================
+\node[state, right of=M5, xshift=1.5cm] (M3) {$Q = a.Nil + b.Nil$};
+\node[state, below of=M3] (M4) {$Nil$};
+
+% Transizioni
+\path[->] (M3) edge[bend right] node[left] {$a$} (M4);
+\path[->] (M3) edge[bend left] node[right] {$b$} (M4);
+
+\end{tikzpicture}
+\end{equation}
+Supponiamo per assurdo che esista una relazione R di bisimulazione debole tale che: $(p,Q) \in R$:
+\begin{enumerate}
+    \item \begin{equation}
+            P \xrightarrow{\tau} a.Nil \quad Q \xRightarrow{\tau}Q \quad \text{quindi} \ (a.Nil,Q) \in R
+        \end{equation}
+        \begin{equation}
+            P \xrightarrow{b} Nil \quad Q \xRightarrow{b} Nil \quad \text{quindi} \ (Nil,Nil) \in R
+        \end{equation}
+    \item \begin{equation}
+        Q \xrightarrow{a} Nil \quad P \xRightarrow{a}Q Nil
+    \end{equation}
+    \begin{equation}
+        Q \xrightarrow{b} Nil \quad P \xRightarrow{b} Nil 
+    \end{equation}
+\end{enumerate}
+
+Dato che $(a.Nil,Q) \in R$ allora correggiamo il punto 2:
+\begin{equation}
+        Q \xrightarrow{b} Nil \quad P \not\xRightarrow{b} \cdots
+    \end{equation}
+
+\subsection{Equivalenze di Milner}
+\begin{equation}
+    \alpha.\tau.P \overset{Bis}{\approx} \alpha.P
+\end{equation}
+\begin{equation}
+    P + \tau.P \overset{Bis}{\approx} \tau.P
+\end{equation}
+\begin{equation}
+    \alpha.(P+\tau.Q) \overset{Bis}{\approx} \alpha.(P+\tau.Q) + \alpha.Q
+\end{equation}
+
+\subsection{Distributori}
+\begin{equation}
+\begin{tikzpicture}[>=latex, auto, node distance=25mm,
+every state/.style={draw, rectangle, rounded corners=3mm, minimum height=10mm,
+minimum width=25mm, fill=purple!10, font=\small}]
+
+% =====================
+%        Processo 1
+% =====================
+\node[state] (P0) {$P_0$};
+\node[state, below of=P0] (P1) {$P_1$};
+\node[state, below of=P1] (P2) {$P_2$};
+
+% Transizioni Processo 1
+\path[->] (P0) edge[bend right] node[left] {$in$} (P1);
+\path[->] (P1) edge[bend right] node[left] {$\overline{out}$} (P0);
+\path[->] (P1) edge[bend right] node[left] {$in$} (P2);
+\path[->] (P2) edge[bend right] node[left] {$\overline{out}$} (P1);
+
+% =====================
+%        Processo 2
+% =====================
+\node[state, right=5cm of P0] (Q0) {$Q_0$};
+\node[state, below of=Q0, xshift=-2cm] (Q1) {$Q_1$};
+\node[state, below of=Q0, xshift=2cm] (Q2) {$Q_2$};
+\node[state, below of=Q0, yshift=-2.2cm] (Q3) {$Q_3$};
+
+% Transizioni Processo 2
+\path[->] (Q0) edge[bend right] node[left] {$in$} (Q1);
+\path[->] (Q1) edge node[left] {$\tau$} (Q2);
+\path[->] (Q2) edge[bend right] node[left] {$\overline{out}$} (Q0);
+\path[->] (Q2) edge[bend left] node[left] {$in$} (Q3);
+\path[->] (Q3) edge[bend left] node[left] {$\overline{out}$} (Q1);
+\end{tikzpicture}
+\end{equation}
+
+\paragraph{Definizione dei buffer}
+
+\noindent Processi Q:
+\begin{equation}
+TPB =^{def} (ib \mid ob) \backslash {com}
+\end{equation}
+\begin{equation}
+ib  =^{def} in.\overline{com}.b
+\end{equation}
+\begin{equation}
+ob  =^{def} com.\overline{out}.ob
+\end{equation}
+
+\noindent Processi P:
+\begin{equation}
+B_0^2  =^{def} in.B_1^2
+\end{equation}
+\begin{equation}
+B_1^2  =^{def} in.B_2^2 + \overline{out}.B_0^2
+\end{equation}
+\begin{equation}
+B_2^2  =^{def} \overline{out}.B_1^2
+\end{equation}
+
+Ci chiediamo se il buffer di capacità due sequenziale P è debolmente bisimile a Q
+\section{Gioco della bisimilarità debole}
+\begin{itemize}
+    \item Forniamo una diversa caraterizzazione della bisimilarità debole attraverso nozione di gioco
+    \item Questa è una tecnica che permette di dimostrare, a seconda dei casi che vale:
+        \begin{equation}
+            P \overset{Bis}{\approx} Q \ \text{o} \ P \overset{Bis}{\not\approx} Q
+        \end{equation}
+    \item Il gioco si svolge tra \textbf{\color{purple}attaccante e difensore}
+    \item Il gioco parte dalla configurazione $C_0 = (P,Q)$
+    \item Lo svolgimento del gioco costruisce una sequenza, eventualmente infinita,
+        di configurazioni $C_0, \cdots, C_n$ dove $C_i \in Pccs \times Pccs, \ ige 0$.
+    \item Nota che noi trattiamo processi a stati finiti, quindi l'insieme delle possibili 
+        configurazioni è finito e quindi una sequenza infinita ha configurazioni che si
+        ripetono un numero infinito di volte
+\end{itemize}
+
+\subsection{Regole del gioco}
+La configurazione $C_{n+1}, n \ge 0$, viene costruita dalla \textbf{\color{purple}configurazione
+attuale} $C_n=(T_0,T_1)$ come segue:
+\begin{enumerate}
+    \item Se possibile, l'attaccante sceglie $i \in \{0,1\}$ ed una transizione del tipo
+        $T_i \xrightarrow{\alpha} T_i'$, con $\alpha \in$ Act. Se una tale scelta non è possibile,
+        l'attaccante ha perso, ed il difensore ha vinto
+    \item Siano $i \in \{0,1\}$ e $\alpha \in$ Act le scelte fatte dall'attancete. Se possibile 
+        il difensore sceglie una transizione del tipo $T_{1-i} \xRightarrow{\alpha} T_{1-i}'$. 
+        Se tale scelta non è possibile, allora il difensore ha perso e l'attante ha vinto.
+\end{enumerate}
+$C_{n+1} = (T_0ì,T_1')$ è la nuova configurazione attuale da cui riparte il gioco
+\begin{itemize}
+    \item Si noti che l'attaccante sceglie su quale componente della coppia $C_n$ agire
+    \item Ciò equivale a scegliere il punto 1 o 2 della definizione ossia decidere quale processo debba essere simulato
+    \item Inoltre l'attaccante sceglie quale mossa del processo simulato, tra tutte le possibili
+        che esso può fare, debba essere simulata dal processo simulatore
+    \item Al difensore non resta che scegliere quali tra le possibili mosse lecite il processo
+        simulato debba fare
+    \item Il difensore usa la relazione devole $Rightarrow$
+\end{itemize}
+
+\subsection{Risultati del gioco}
+\begin{enumerate}
+    \item Se no dei giocatori non ha scelte ha perso, l'altro ha vinto
+    \item Se il gioco non può continuare all'infinito il difensore ha vinto e l'attaccante ha perso
+\end{enumerate}
+SIano P e Q due processi Pccs:
+\begin{enumerate}
+    \item $P \overset{Bis}{\approx} Q$ sse il difensore ha una \textbf{\color{purple}strategia universale}
+        per vincere partendo dalla configurazione (P,Q)
+    \item $P \overset{Bis}{\not\approx} Q$ sse l'atttaccante ha una \textbf{\color{purple}strategia universale}
+    per vincere partendo dalla configurazione (P,Q)
+\end{enumerate}
+dove un giocatore ha una \textbf{\color{purple}strategia universale} per vincere quando egli 
+può semore vincere indipendentemente dalle mosse dell'aversario
+\subsection{Processi nil}
+\begin{itemize}
+    \item Sappiamo gia che:
+        \begin{equation}
+            b.Nil \overset{Bis}{\approx} b.Nil \ \text{e} \ \tau.a.Nil \overset{Bis}{\approx}  a.Nil
+        \end{equation}
+    \item Ma abbiamo che:
+        \begin{equation}
+            \tau.a.Nil + b.Nil \overset{Bis}{\approx} a.Nil+ b.Nil
+        \end{equation}
+        che prova che $\overset{Bis}{\approx}$ non è congruenza rispetto ai combinatori CCS
+    \item Qui ci interessa mostrare che l'attaccante ha una strategia universale per vincere
+    \item La struttura degli LTS è:
+        \begin{equation}
+        \begin{tikzpicture}[>=latex, auto, node distance=25mm,
+        every state/.style={draw, rectangle, rounded corners=3mm, minimum height=10mm,
+        minimum width=25mm, fill=purple!10, font=\small}]
+
+        % =====================
+        %        Processo 1
+        % =====================
+        \node[state] (P0) {$\tau.a.Nil+b.Nil$};
+        \node[state, below of=P0, xshift=-2cm] (P1) {$a.Nil$};
+        \node[state, right of=P1, xshift=2cm] (P2) {$Nil$};
+
+        % Transizioni Processo 1
+        \path[->] (P0) edge[bend right] node[left] {$\tau$} (P1);
+        \path[->] (P1) edge node[right] {a} (P2);
+        \path[->] (P0) edge[bend left] node[left] {b} (P2);
+
+        % =====================
+        %        Processo 2
+        % =====================
+        \node[state, right=5cm of P0] (Q0) {$a.Nil+b.Nil$};
+        \node[state, below of=Q0] (Q1) {$Nil$};
+
+        % Transizioni Processo 2
+        \path[->] (Q0) edge[bend right] node[left] {a} (Q1);
+        \path[->] (Q0)[bend left] edge node[right] {b} (Q1);
+        \end{tikzpicture}
+    \end{equation}
+    \begin{equation}
+        C_0 = (\tau.a.Nil+b.Nil, a.Nil+b.Nil) \xrightarrow{\tau} (a.Nil,a.Nil+b.Nil)
+    \end{equation}
+    \begin{equation}
+        C_1 = (a.Nil,a.Nil+b.Nil) \xRightarrow{\tau} (a.Nil,a.Nil+b.Nil)
+    \end{equation}
+    \begin{equation}
+        (a.Nil,a.Nil+b.Nil) \xrightarrow{b} (a.Nil,Nil) \not\xRightarrow{\tau} \tau
+    \end{equation}
+\end{itemize}
+L'attaccante sceglie la mossa $\tau$ e poi b, il difensore non ha alternative alla mossa mostrata
+\subsection{Stragia universale}
+\textbf{\color{purple}Stragia universale} per un giocatore significa che:
+\begin{itemize}
+    \item Il giocatore può sempre vincere indipendentemente dalle mosse dell'avversario
+    \item Ma il giocatore non può vincere indipendentemente da come giochi
+    \item In questo esempio il giocatore può perdere:
+        \begin{equation}
+            (\tau.a.Nil+b.Nil,a.Nil+b.Nil) \xrightarrow{b} (Nil, a.Nil+b.Nil)
+        \end{equation}
+        \begin{equation}
+            (Nil,a.Nil+b.Nil) \xRightarrow{b} (Nil,Nil)
+        \end{equation}
+\end{itemize}

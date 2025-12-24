@@ -1,0 +1,359 @@
+Per essere sicuri che un certo software rispetti correttamente
+dei problemi del mondo reale, dobbiamo prima capire e definire
+completamente quali problemi necessitino di essere risolti
+nel mondo vero e il contesto nel quale tali problemi nascano.\\
+\textbf{Mondo}: parte problematica del mondo reale, fatto di
+componenti:
+\begin{enumerate}
+    \item Umane
+    \item Fisiche
+\end{enumerate}
+\textbf{Macchina}: cosa necessita di essere installato pre 
+risolvere il problema:
+\begin{enumerate}
+    \item Software che deve essere sviluppato e/o comprato
+    \item Piattaforme di implementazione HW/SW e dispositivi
+        I/O associati
+\end{enumerate}
+
+\noindent L'ingegnerizzazione dei requisiti è responabile:
+\begin{itemize}
+    \item Degli effetti desiderati della macchina sul mondo reale
+    \item Delle assunzioni e le rilevanti proprietà del mondo
+\end{itemize}
+
+\subsection{System-as-is}
+Il sistema prima che la macchina(software) venga costruito
+\subsection{System-to-be}
+Il sitema dopo che la macchina(software) sia completato e installato
+
+\subsection{Definizione}
+\subsubsection{Generica}
+Un insieme coordinato di attività basate su problemi nati dal 
+system-as-is e opportunità fornite da nuove tecnologie per esplorare,
+valutare, documentare, revisionare, consolidare e adattare gli obbiettivi,
+capacità, qualità, vincoli e assunzioni di un sistema software-intensive.
+
+\subsubsection{[Ross'77]}
+La definzione di requisiti e:
+\begin{itemize}
+    \item \textbf{Perchè} un nuovo sistema è necessario sulla base di
+        condizioni attuali o future
+    \item \textbf{Quali} features del sistema soddisferanno il contesto
+    \item \textbf{Come} il sistema deve essere costruito 
+\end{itemize}
+
+\subsubsection{[Zave'97]}
+I requisiti si interessano degli obbiettivi del mondo reale per le 
+funzioni dei vincoli del sistema software e il loro collegamento rispetto
+a specifiche precise del comportamento del software e l'evoluzione nel
+corso nel tempo e nelle famiglie.
+
+\subsection{Requisiti software vs requisiti di sistema}
+\subsubsection{Requisiti software}
+Cosa il software-to-be dovrebbe rispettare, formulato in termini di
+fenomeni nell'ambiente
+\subsubsection{Requisiti di sistema}
+Cosa il system-to-be dovrebbe rispettare da solo, formulato in termini di
+fenomeni condivisi dal sistema e l'ambiente
+
+\textbf{\color{purple}Sistema = software + ambiente}(persone, dispositivi,
+altri software)
+
+\subsection{Obbiettivo dell'ingegneria dei requisti}
+\textbf{\color{purple}La "dimensione" del perche, cosa e chi: System-as-is
+    (problemi, opportunià e conoscenza del sistema)$\rightarrow$ 
+    System-to-be: Perchè un nuovo sistema?  $\rightarrow$ Sosddisfare certi
+    requisiti, vincoli e assunzioni per quale servizio da modellare? 
+    $\rightarrow$ e quindi chi dovrà occuparsi di fare cosa?(sistemi 
+    informativi, sistemi informatici, tecnici, operatori del settore,
+    sviuluppatori, $\cdots$)
+    }
+
+\subsubsection{Pecrchè}
+Identificare, analizzare e rifinire gli obbiettivi del system-to-be:
+\begin{itemize}
+    \item Per affrontare le carenze analizzate nel system-as-is
+    \item Allinearsi con gli obbiettivi di buisiness
+    \item Prendere vantaggio delle opportunità tecnologiche 
+\end{itemize}
+
+\noindent Le difficoltà da affrontare sono:
+\begin{itemize}
+    \item Acquisire conoscenza di dominio
+    \item Valutare opzioni alternative
+    \item Accoppiare le opportunità con i problemi e valutarene le 
+        implicazioni e i rischi associati
+    \item Gestire conflitti tra gli obbiettivi
+\end{itemize}
+
+\subsubsection{Cosa}
+Identificare e definire i servizi funzionali del system-to-be:
+\begin{itemize}
+    \item Per soddisfare gli obbiettivi identificati
+    \item In accordo con i vincoli di qualità
+    \item Basato su assunzioni realistiche in accordo con l'ambiente
+\end{itemize} 
+
+\noindent Le difficoltà da affrontare sono:
+\begin{itemize}
+    \item Identificare il corretto insieme di features
+    \item Specificare precisamente le features per essere comprese
+        dalle parti
+    \item Assicurare tracciabilità dei precedenti obbietivi del sistema
+\end{itemize}
+
+\subsubsection{Chì}
+Assegnare le responsabilità per gli obbiettivi, servizi e vincoli tra 
+le componenti del system-to-be:
+\begin{itemize}
+    \item Basato sulle capacità delle componenti e sugli obbiettivi
+        del sistema
+    \item Producendo il confine dell'ambiente-sftware
+\end{itemize} 
+
+\noindent Le difficoltà da affrontare sono:
+\quad Valutare le opzioni alternative per decidere il giusto grado di 
+automazione
+
+\subsection{Tipi di dichiarazioni nel modello a 4 variabili [Parnas95]}
+Due tipi di dichiarazioni:
+\begin{itemize}
+    \item \textbf{Dichiarazioni descrittive}
+    \item \textbf{Dichiarazioni prescrittive}
+\end{itemize}
+
+\begin{figure}[h!]
+  \centering
+  \includegraphics[width=0.7\textwidth]{4_variable_model.png}
+  \caption{Modello a 4 variabili}
+  \label{fig:4varmodel}
+\end{figure}
+
+\noindent Tipi di dichiarazioni nei vari requisiti:
+\begin{itemize}
+    \item \textbf{Requisiti di sistema}: dichiarazioni 
+        prescrittive riferite a fenomeni dell'ambiente:
+            \begin{itemize}
+                \item Imposto dal system-to-be possibilmente
+                    insieme con altre componenti del sistema
+                \item Comprensibile da tutte le parti
+            \end{itemize}
+            Nel modello a 4 variabili: 
+            \begin{equation}
+                \textbf{\color{purple} SysReq $\subseteq$ M x C}
+            \end{equation}
+            dove M sono le variabili monitorate dall'ambiente e prontalmente modificate per essere usate
+            come input successivo, invece C sono le variabili di 
+            controllo modificate dai device di output e date in 
+            input all'ambienete.
+    \item \textbf{Requisiti software}: dichiarazioni 
+            prescrittive riferite a fenomeni condivisi:
+                \begin{itemize}
+                    \item Imposto dal system-to-be 
+                    \item Formulato rispetto al vocabolario dello
+                        sviluppo software
+                \end{itemize}
+                Nel modello a 4 variabili: 
+                \begin{equation}
+                    \textbf{\color{purple} SofReq $\subseteq$ I x O}
+                \end{equation}
+    \item \textbf{Proprietà di dominio}: dichiarazioni 
+            descrittive riguardo ai problemi dei fenomeni del mondo.\\
+            Nel modello a 4 variabili: 
+            \begin{equation}
+                \textbf{\color{purple} Dom $\subseteq$ M x C leggi 
+                che non possono essere violate}
+            \end{equation}
+    \item \textbf{Assunzioni}: dichiarazioni che devono essere 
+            soddisfatte dall'ambiente del software-to-be:
+            \begin{itemize}
+                \item Formulato in termini di fenomeni dell'ambiente
+                \item Genericamente prescrittive
+            \end{itemize}
+            Nel modello a 4 variabili: 
+            \begin{equation}
+                \textbf{\color{purple} Asm $\subseteq$ M x C U M
+                x I U C x O}
+            \end{equation}
+    \item \textbf{Definizione}: dichiarazioni che forniscono un preciso
+            significato dei concetti del sistema o termini ausiliari.\\
+            Nel modello a 4 variabili: 
+            \begin{equation}
+                \textbf{\color{purple}{SofReq = Map(SysReq, Dom, Asm)}}
+            \end{equation}
+            che traduce SysReq usando proprietà del dominio e assunzioni.
+        \end{itemize}
+\subsection{Mappare i requisiti di sistema verso i requisiti software 
+coinvolge la soddisfazione degli argomenti}
+\begin{equation}
+    \textbf{\color{purple} SofReq, Asm, Dom $\models$ SysReq}
+\end{equation}
+\noindent Se i requisiti software in \textbf{SofReq}, le assunzioni in
+\textbf{Asm} e il domibio delle proprietà nel \textbf{Dom} sono tutte 
+soddisfatte and constistenti, e allora i requisiti di sistema: 
+\textbf{SysRef} sono soddisfatti. \\\\
+\textbf{\color{purple} I requisiti di sisrema non possono essere 
+    soddisfatti solo dai requisiti software $\rightarrow$ ci serve 
+    ellicizzare, valutare, documentare, consolidare assunzioni e 
+    proprietà di dominio rilevanti.}
+    
+\subsection{Categorie di requisiti}
+Tipi di requisiti:
+\begin{itemize}
+    \item \textbf{Requisiti funzionali: }prescrivono quali servizi
+        software-to-be dovrebbe fornire
+    \item \textbf{Requisiti non funzionali: } vincolare come i servizi
+        dovrebbero essere forniti
+\end{itemize}
+
+\subsection{Documento dei requisiti (RD)}
+Un \textbf{RD} (\textit{Requirements Document}) è il documento che raccoglie tutti i requisiti di un sistema software-intensive.  
+Ogni \textbf{requisito} è un elemento del RD che descrive una caratteristica del mondo del problema, una funzione del sistema o una proprietà di qualità/assunzione.
+
+\subsection{Qualità dei requisiti}
+La qualità dei requisiti rappresenta l’obiettivo principale del processo di ingegneria dei requisiti.  
+Un RD di buona qualità deve contenere requisiti che rispettano le seguenti proprietà:
+
+\begin{itemize}
+    \item \textbf{Completezza}: tutti gli obiettivi, i requisiti e le assunzioni rilevanti sono dichiarati.
+    \item \textbf{Consistenza}: i requisiti non presentano contraddizioni tra loro.
+    \item \textbf{Adeguatezza}: i requisiti e le assunzioni descrivono in modo sufficiente e corretto il mondo del problema.
+    \item \textbf{Non ambiguità}: ogni requisito è interpretabile in un solo modo da tutte le parti coinvolte.
+    \item \textbf{Misurabilità}: i requisiti e le assunzioni sono formulati in modo da poter essere verificati e testati.
+    \item \textbf{Pertinenza}: i requisiti e le assunzioni sono rilevanti rispetto agli obiettivi del sistema.
+    \item \textbf{Fattibilità}: i requisiti possono essere implementati entro i limiti di tempo, costo e tecnologia disponibili.
+    \item \textbf{Comprensibilità}: i requisiti sono chiari e comprensibili per tutti gli stakeholder.
+    \item \textbf{Buona struttura}: i requisiti sono organizzati in modo coerente e leggibile.
+    \item \textbf{Modificabilità}: i requisiti possono essere aggiornati facilmente senza introdurre inconsistenze.
+    \item \textbf{Tracciabilità}: ogni requisito può essere collegato ai suoi obiettivi, assunzioni e origini nel processo di sviluppo.
+\end{itemize}
+
+\subsection{Errori nei requisiti}
+I requisiti presenti in un RD(Requirements document) possono contenere errori che ne compromettono la qualità e la validità.
+
+\begin{itemize}
+    \item \textbf{Omissione}: caratteristiche del mondo del problema non dichiarate in alcun requisito.
+    \item \textbf{Contraddizione}: requisiti che descrivono le caratteristiche del mondo del problema in modo incompatibile.
+    \item \textbf{Inadeguatezza}: un requisito non rappresenta in maniera sufficiente o corretta una caratteristica del mondo del problema.
+    \item \textbf{Ambiguità}: un requisito permette interpretazioni diverse della stessa caratteristica del mondo del problema.
+    \item \textbf{Non misurabilità}: un requisito è espresso in modo tale da impedire la verifica o la valutazione oggettiva tramite confronto o test.
+\end{itemize}
+
+\subsection{Difetti tipici dei requisiti in un RD}
+I requisiti di un RD possono presentare diversi tipi di difetti che ne compromettono la qualità o la comprensione:
+
+\begin{itemize}
+    \item \textbf{Rumore (Noise)}: requisito che non fornisce alcuna informazione utile riguardo a una caratteristica del mondo del problema.\\
+    \textit{Variante: ridondanza non controllata.}\\
+    \textbf{Esempio:} ``Devono essere affissi cartelli di divieto di fumo sui finestrini del treno.''
+
+    \item \textbf{Sovraspecificazione (Overspecification)}: requisito che descrive una caratteristica non appartenente al mondo del problema, ma alla soluzione implementativa (software o macchina).\\
+    \textbf{Esempio:} ``Il metodo \texttt{setAlarm} deve essere invocato alla ricezione di un messaggio di tipo \texttt{Alarm}.''
+
+    \item \textbf{Inattuabilità (Unfeasibility)}: requisito non realizzabile entro i vincoli di budget o pianificazione.\\
+    \textbf{Esempio:} ``I pannelli a bordo treno devono visualizzare tutti i voli in ritardo alla prossima fermata.''
+
+    \item \textbf{Incomprensibilità (Unintelligibility)}: requisito incomprensibile per gli stakeholder che devono utilizzarlo.\\
+    \textbf{Esempio:} ``Negli Stati Uniti, la nozione di NWO è diventata popolare dopo gli attacchi terroristici al WTC. Tuttavia, i funzionari della NATO e del WTO raramente si riferiscono a un NWO nei procedimenti relativi al GATT, e si può dire che l’MVTO, la clausola MFN e gli SRO abbiano poco a che fare con un NOW.'' (estratto da un comunicato stampa)
+
+    \item \textbf{Scarsa strutturazione (Poor structuring)}: requisito non organizzato secondo una regola di strutturazione chiara o coerente.\\
+    \textbf{Esempio:} intreccio tra problemi di controllo dell’accelerazione e di tracciamento del treno.
+
+    \item \textbf{Riferimento anticipato (Forward reference)}: requisito che utilizza caratteristiche del mondo del problema non ancora definite.\\
+    \textbf{Esempio:} uso ripetuto del concetto di \textit{distanza di arresto nel caso peggiore} prima che la sua definizione compaia nel documento.
+
+    \item \textbf{Rammarico (Remorse)}: requisito che introduce una caratteristica del mondo del problema in ritardo o solo incidentalmente.\\
+    \textbf{Esempio:} dopo molteplici usi del concetto non definito di \textit{distanza di arresto nel caso peggiore}, l’ultima occorrenza è seguita da una definizione incidentale tra parentesi.
+
+    \item \textbf{Scarsa modificabilità (Poor modifiability)}: requisito la cui modifica richiede aggiornamenti diffusi in più parti del RD.\\
+    \textbf{Esempio:} uso di valori numerici fissi per quantità soggette a variazione.
+
+    \item \textbf{Opacità (Opacity)}: requisito il cui razionale, autore o dipendenze non sono esplicitate né tracciabili.
+\end{itemize}
+
+\subsection{Processo di ingegnerizzazione dei requisiti}
+\subsubsection{Comprensione del dominio}
+\begin{enumerate}
+    \item Studiare il system-as-is:
+        \begin{itemize}
+            \item Organizzazione del buisiness
+            \item Applicazione di dominio
+            \item Debolezze e punti di forza del system-as-is
+        \end{itemize}
+    \item Identificare gli \textbf{stakeholders} del sistema
+    \item Risultato
+        \begin{itemize}
+            \item Sezione iniziale per un progetto preliminare di proposta
+            \item Glossario dei termini
+        \end{itemize}
+\end{enumerate}
+
+\subsubsection{Ellicitazione dei requisiti}
+Esplorare il mondo problematico:
+\begin{enumerate}
+    \item Analisi successive dei problemi con il system-as-is
+        \begin{itemize}
+            \item Sintomi
+            \item Cause 
+            \item Conseguenze
+        \end{itemize}
+    \item Identificazione di:
+        \begin{itemize}
+            \item Opportunità tecnologiche e condizione di marketing
+            \item Miglioramento degli obbietivi
+            \item Vincoli organizionali/tecnici del system-to-be 
+            \item Opzioni alternative per soddisfare gli obbiettivi pre 
+                assegnare le responsabilità
+            \item Scenari di ipotetiche interazioni software-ambienete
+            \item Requisiti sul software, assunzioni e ambienti 
+        \end{itemize}
+    \item Risultati: sezioni aggiuntive per un progetto preliminare di proposta
+\end{enumerate}
+
+\subsubsection{Valutazione e accordi}
+\begin{enumerate}
+    \item Negoziazioni basate sulle decisioni
+        \begin{itemize}
+            \item Identificazione e risoluzione di conflitti di interessi
+            \item Identificazione e risoluzione dei rischi del sistema 
+                proposto
+            \item Comparazione di opzioni alternative contro obbietivi e 
+                rischi, e selezione dei preferiti
+            \item Prioritizzazione dei requisiti: per risolvere conflitti,
+                assegnare costi, schedulare vincoli e suportare lo 
+                sviluppo incrementale
+        \end{itemize}
+    \item Risultato: sezione finale del progetto preliminare di proposta
+        documentando:
+        \begin{itemize}
+            \item Obbietivi selezionati/concordati
+            \item Requisiti
+            \item Assunzioni
+        \end{itemize} 
+\end{enumerate}
+
+\subsubsection{Specifiche e documentazione}
+\begin{enumerate}
+    \item Definizione precisa delle features del sistema concordato:
+        \begin{itemize}
+            \item Obbiettivi, concetti, proprietà rilevanti del dominio,
+                requisiti di sistema/software, assunzine e responsabilità
+            \item Di norma varianti e evoluzioni del sistema
+        \end{itemize}
+    \item Organizzazione di questi in strutture coerenti
+    \item Documen in una forma comprensibile a tutte le parti
+    \item Risultato: \textbf{\color{purple} Documento dei requisiti
+        $\rightarrow$ RD.}
+\end{enumerate}
+
+\subsubsection{Consolidazione dei requisiti}
+\begin{enumerate}
+    \item Attività di assicurazione della qualita degli RD:
+        \begin{itemize}
+            \item Valdazione: adequatezza degli elementi dell'RD 
+            \item Verifica: omissione, inconsistenze e more $\cdots$
+            \item Sistemare gli errori e il flusso
+        \end{itemize}
+    \item RD consolidato
+\end{enumerate}

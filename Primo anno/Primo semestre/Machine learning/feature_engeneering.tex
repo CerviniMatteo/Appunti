@@ -1,0 +1,709 @@
+\subsection{Tipi di feature}
+\subsubsection{Categoriche}
+\begin{itemize}
+    \item Un campo dati è di tipo \textbf{categorico} se può assumere un numero finito e discreto di valori:
+    \begin{equation} 
+        U = \{\alpha_1, \ldots, \alpha_k\}
+    \end{equation}
+    
+    \item Gli elementi $\alpha_i \in U$, con $i \in \{1, \ldots, k\}$, sono detti \textit{etichette di categoria}.
+    
+    \item Identifichiamo ora ogni elemento $\alpha_i$ con il suo indice $i$, ridefinendo quindi:
+    \begin{equation}
+        U = \{1, \ldots, k\}
+    \end{equation}
+    
+    \item Possiamo rappresentare tali categorie attraverso l'\textbf{\color{purple}one-hot embedding}:
+    \begin{equation}
+        \phi(i) = e_i \in \mathbb{R}^k
+    \end{equation}
+    dove $e_i$ è il vettore della base canonica di $\mathbb{R}^k$, con un solo valore $1$ nella posizione $i$ e tutti gli altri pari a $0$:
+    \begin{equation}
+        e_i = [0, \ldots, 0, \underset{i}{1}, 0, \ldots, 0]
+    \end{equation}
+    
+    \item In altri termini, ogni categoria viene rappresentata come un vettore binario distinto di dimensione $k$, tale che:
+    \begin{equation}
+        e_i \cdot e_j = 
+        \begin{cases}
+            1 & \text{se } i = j \\
+            0 & \text{se } i \neq j
+        \end{cases}
+    \end{equation}
+    
+    \item Esempi di feature categoriche e loro rappresentazioni one-hot:
+    \begin{itemize}
+        \item \textbf{Variabile booleana (True/False)}
+        \begin{itemize}
+            \item Insieme delle categorie: \(U = \{\text{False}, \text{True}\}\)
+            \item Numero di categorie: \(k = 2\)
+            \item Mappatura one-hot:
+            \[
+                \text{False} \rightarrow [1, 0]
+            \]
+            \[
+                \text{True} \rightarrow [0, 1]
+            \]
+        \end{itemize}
+
+        \item \textbf{Frutti: mela, arancia, banana}
+        \begin{itemize}
+            \item \(U = \{\text{mela}, \text{arancia}, \text{banana}\}\)
+            \item \(k = 3\)
+            \item Mappatura one-hot:
+            \[
+                \text{mela} \rightarrow [1, 0, 0]
+            \]
+            \[
+                \text{arancia} \rightarrow [0, 1, 0]
+            \]
+            \[
+                \text{banana} \rightarrow [0, 0, 1]
+            \]
+        \end{itemize}
+
+        \item \textbf{Giorni della settimana}
+        \begin{itemize}
+            \item \(U = \{\text{lunedì}, \text{martedì}, \ldots, \text{domenica}\}\)
+            \item \(k = 7\)
+            \item Mappatura one-hot:
+            \[
+                \text{lunedì} \rightarrow [1, 0, 0, 0, 0, 0, 0]
+            \]
+            \[
+                \text{martedì} \rightarrow [0, 1, 0, 0, 0, 0, 0]
+            \]
+            \[
+                \ldots
+            \]
+            \[
+                \text{domenica} \rightarrow [0, 0, 0, 0, 0, 0, 1]
+            \]
+        \end{itemize}
+
+        \item \textbf{Paesi}
+        \begin{itemize}
+            \item \(U = \{\text{Italia}, \text{Francia}, \text{Spagna}, \text{Germania}\}\)
+            \item \(k = 4\)
+            \item Mappatura one-hot:
+            \[
+                \text{Italia} \rightarrow [1, 0, 0, 0]
+            \]
+            \[
+                \text{Francia} \rightarrow [0, 1, 0, 0]
+            \]
+            \[
+                \text{Spagna} \rightarrow [0, 0, 1, 0]
+            \]
+            \[
+                \text{Germania} \rightarrow [0, 0, 0, 1]
+            \]
+        \end{itemize}
+
+        \item \textbf{Codici postali (ZIP)}
+        \begin{itemize}
+            \item \(U = \{20100, 10100, 50100\}\)
+            \item \(k = 3\)
+            \item Mappatura one-hot:
+            \[
+                20100 \rightarrow [1, 0, 0]
+            \]
+            \[
+                10100 \rightarrow [0, 1, 0]
+            \]
+            \[
+                50100 \rightarrow [0, 0, 1]
+            \]
+        \end{itemize}
+
+        \item \textbf{Lingue}
+        \begin{itemize}
+            \item \(U = \{\text{Italiano}, \text{Inglese}, \text{Francese}, \text{Spagnolo}\}\)
+            \item \(k = 4\)
+            \item Mappatura one-hot:
+            \[
+                \text{Italiano} \rightarrow [1, 0, 0, 0]
+            \]
+            \[
+                \text{Inglese} \rightarrow [0, 1, 0, 0]
+            \]
+            \[
+                \text{Francese} \rightarrow [0, 0, 1, 0]
+            \]
+            \[
+                \text{Spagnolo} \rightarrow [0, 0, 0, 1]
+            \]
+        \end{itemize}
+    \end{itemize}
+    
+    In generale, per una feature categorica con $k$ possibili valori distinti, l'embedding one-hot consente di rappresentare ogni categoria in modo univoco in $\mathbb{R}^k$, mantenendo le distanze euclide tra le classi.
+\end{itemize}
+
+\subsubsection{Ordinali}
+\begin{itemize}
+    \item Una feature è detta \textbf{ordinale} quando i valori che può assumere
+    appartengono a un insieme finito e \textit{ordinato}, ovvero dove esiste una relazione di ordine tra le categorie:
+    \begin{equation}
+        U = \{\alpha_1 < \alpha_2 < \ldots < \alpha_k\}
+    \end{equation}
+    
+    \item A differenza delle feature categoriche, le feature ordinali rappresentano livelli o gradi di una stessa grandezza, ma non necessariamente in modo quantitativo (le distanze tra i livelli non sono note o costanti).
+    
+    \item Esempi di feature ordinali:
+    \begin{itemize}
+        \item \textbf{Taglia di vestiti}
+        \begin{itemize}
+            \item \(U = \{\text{S}, \text{M}, \text{L}, \text{XL}\}\)
+            \item L’ordine naturale è: \( \text{S} < \text{M} < \text{L} < \text{XL} \)
+            \item Possiamo rappresentarli numericamente come:
+            \[
+                \text{S} \rightarrow 1, \quad
+                \text{M} \rightarrow 2, \quad
+                \text{L} \rightarrow 3, \quad
+                \text{XL} \rightarrow 4
+            \]
+        \end{itemize}
+
+        \item \textbf{Livello di istruzione}
+        \begin{itemize}
+            \item \(U = \{\text{elementare}, \text{media}, \text{superiore}, \text{laurea}, \text{master}\}\)
+            \item Ordine naturale: \(\text{elementare} < \text{media} < \text{superiore} < \text{laurea} < \text{master}\)
+            \item Rappresentazione numerica:
+            \[
+                \text{elementare} \rightarrow 1, \quad
+                \text{media} \rightarrow 2, \quad
+                \text{superiore} \rightarrow 3, \quad
+                \text{laurea} \rightarrow 4, \quad
+                \text{master} \rightarrow 5
+            \]
+        \end{itemize}
+
+        \item \textbf{Valutazione di soddisfazione}
+        \begin{itemize}
+            \item \(U = \{\text{molto insoddisfatto}, \text{insoddisfatto}, \text{neutro}, \text{soddisfatto}, \text{molto soddisfatto}\}\)
+            \item Ordine naturale: crescente da “molto insoddisfatto” a “molto soddisfatto”
+            \item Rappresentazione numerica:
+            \[
+                \text{molto insoddisfatto} \rightarrow 1, \quad
+                \text{insoddisfatto} \rightarrow 2, \quad
+                \text{neutro} \rightarrow 3, \quad
+                \text{soddisfatto} \rightarrow 4, \quad
+                \text{molto soddisfatto} \rightarrow 5
+            \]
+        \end{itemize}
+    \end{itemize}
+
+    \item Questa rappresentazione preserva l’ordine tra i valori, ma non assume che la distanza tra i livelli sia costante (cioè \(3 - 2\) non deve necessariamente valere quanto \(5 - 4\)).
+    
+    \item Quando si usano modelli numerici, le feature ordinali possono essere codificate:
+    \begin{itemize}
+        \item come interi progressivi (ordinal encoding): Se i valori non 
+            sono mai di distanza unitaria oppure hanno valori negativi 
+            per permettere confronti e calcoli immediati, usiamo
+             un'enumerazione intera
+        \item Se l’ordine deve essere preservato ma le distanze 
+        non sono note, tramite tecniche di \textit{embedding ordinali} 
+        o \textit{ranking-based encoding}: utiliziamo vettori in $R^k$.
+    \end{itemize}
+\end{itemize}
+\subsection{Tipi di trasformazioni delle feature}
+
+\subsubsection{Modificare le singole feature}
+\label{subsubsection:single_feature}
+In alcune situazioni, una feature iniziale \(x_i\) può essere sostituita da una nuova versione trasformata \(x_i^{new}\).  
+Un esempio classico è la **standardizzazione**:
+\begin{equation}
+    x_i^{new} = \frac{x_i - \mu_i}{\sigma_i}
+\end{equation}
+dove \(\mu_i\) e \(\sigma_i\) sono rispettivamente la media e la deviazione standard della feature \(x_i\).  
+---
+
+\subsubsection{Creare nuove feature multiple dalla stessa feature}
+\label{subsubsection:polinomial_feature}
+Possiamo generare feature polinomiali elevando la feature originale a potenze diverse:
+\begin{equation}
+    x_i^{new} = (x_i, x_i^2, \ldots, x_i^q)
+\end{equation}
+Queste trasformazioni sono utili, ad esempio, per rappresentare **interazioni non lineari** all’interno della stessa feature.
+
+---
+
+\subsubsection{Creare nuove feature multiple combinando feature diverse}
+\label{subsubsection:product_feature}
+Un’altra tecnica consiste nel combinare due feature per ottenere nuove feature che rappresentano **interazioni tra feature**.  
+Per due feature \(x_i\) e \(x_j\) possiamo definire il prodotto:
+\begin{equation}
+    x_{(i,j)}^{new} = x_i \cdot x_j
+\end{equation}
+Questa operazione è particolarmente utile per feature binarie \(x_i \in \{0,1\}\), perché la nuova feature è attiva (\(=1\)) solo se entrambe le feature originali sono attive.  
+
+Se abbiamo \(d\) feature binarie, possiamo generare tutte le combinazioni di prodotti a due a due con \(i < j\), ottenendo:
+\begin{equation}
+    \mathbf{x}^{new} = \{ x_i \cdot x_j \mid 1 \le i < j \le d \}
+\end{equation}
+Il numero totale di nuove feature generate è:
+\begin{equation}
+    \frac{d(d-1)}{2}
+\end{equation}
+
+Queste nuove feature possono essere utilizzate, ad esempio, nei modelli lineari per catturare **interazioni tra variabili binarie** senza introdurre non linearità troppo complesse.
+
+Allora la formula genrica diventa:
+    \begin{equation}
+y = \theta_0 
+    + \sum_{i=1}^{d} \theta_i x_i 
+    + \sum_{1 \le i < j \le d} \theta_{ij} x_i x_j
+    + \epsilon
+\end{equation}
+
+\subsection{Maledizione della dimensionalità}
+Le tasformazioni del tipo \ref{subsubsection:polinomial_feature} e
+\ref{subsubsection:product_feature} espolodono esponenzialmente se applicate
+queste trasformazioni a campioni con molti elementi.\\
+Si usa allora la \textbf{\color{purple} feature reduction}.
+
+\subsection{Feature reduction}
+\subsubsection{Perchè?}
+\begin{itemize}
+    \item In domini con molte feature la distribuzione i propabilità
+        può essere molto complessa e difficile da stimare
+    \item Le feature irrilevanti e ridondanti possono confondere il modello
+    \item Campioni di allenamento limitati
+    \item Risorse computazionali limitate
+    \item Maledizione della dimensionalità
+\end{itemize}
+\subsubsection{Approcci generali}
+\begin{itemize}
+    \item Feature selection
+    \item Feature extraction
+\end{itemize}
+\subsubsection{Feature Selection}
+La \textbf{feature selection} consiste nel ridurre il numero di feature selezionando quelle più rilevanti o informative, trasformando lo spazio originale:
+\[
+\mathbb{R}^n \longrightarrow \mathbb{R}^m, \quad n > m
+\]
+
+\begin{itemize}
+    \item Obiettivo: diminuire la dimensionalità del dataset eliminando le feature ridondanti o non informative.
+    \item Esempi di metodi:
+    \begin{itemize}
+        \item Selezione basata su correlazione
+        \item Selezione basata su importanza del modello (feature importance)
+        \item Metodi di tipo wrapper o embedded (es. Lasso)
+    \end{itemize}
+\end{itemize}
+
+% Disegno schematico
+\begin{center}
+\begin{tikzpicture}[>=stealth, node distance=5cm]
+    % Vettore originale colonna
+    \node (X) {$
+        \mathbf{X} =
+        \begin{bmatrix}
+            x_1 \\ x_2 \\ \vdots \\ x_n
+        \end{bmatrix}
+    $};
+
+    % Vettore ridotto colonna
+    \node[right=of X] (Xr) {$
+        \mathbf{X}' =
+        \begin{bmatrix}
+            x'_1 \\ x'_2 \\ \vdots \\ x'_m
+        \end{bmatrix}
+    $};
+
+    % Freccia con etichetta
+    \draw[->, thick] (X) -- (Xr) node[midway, above] {Feature Selection};
+
+    % Label sopra
+    \node[above=0.5cm of X] {\textbf{Feature Selection}};
+\end{tikzpicture}
+\end{center}
+
+\subsubsection{Feature Extraction}
+La \textbf{feature extraction} consiste nel creare nuove feature a partire dalle feature originali tramite trasformazioni o combinazioni, senza selezionare semplicemente un sottoinsieme:
+
+\begin{itemize}
+    \item Obiettivo: rappresentare le informazioni originali in uno spazio più compatto o più utile per il modello.
+    \item Esempi:
+    \begin{itemize}
+        \item Principal Component Analysis (PCA)
+        \item Linear Discriminant Analysis (LDA)
+        \item Embedding o trasformazioni polinomiali
+    \end{itemize}
+\end{itemize}
+
+% Disegno schematico
+\begin{center}
+\begin{tikzpicture}[>=stealth, node distance=6cm]
+    % Vettore originale orizzontale
+    \node (X) {$
+        \mathbf{X} = 
+        \begin{bmatrix} x_1 \\ x_2 \\ \vdots \\ x_n \end{bmatrix}
+    $};
+
+    % Vettore risultante orizzontale con funzione che mostra tutto il vettore come input
+    \node[right=of X] (Y) {$
+        \mathbf{Y} = 
+        \begin{bmatrix} y_1 \\ y_2 \\ \vdots \\ y_m \end{bmatrix} 
+        = f\Big(
+        \begin{bmatrix} x_1 \\ x_2 \\ \vdots \\ x_n \end{bmatrix}
+        \Big)
+    $};
+
+    % Freccia con etichetta
+    \draw[->, thick] (X) -- (Y) node[midway, above] {Feature Extraction};
+
+    % Label sopra
+    \node[above=0.5cm of X] {\textbf{Feature Extraction}};
+\end{tikzpicture}
+\end{center}
+
+\begin{itemize}
+
+    \item Dato allora un insieme delle feature $\mathcal{A} = \{\alpha_i | i \in 
+        \{1, \cdots, n\}\}$ si cerca allora un mapping $\hat{\mathcal{A}} = 
+        f(\mathcal{A}): R^n \rightarrow R^m$ con m < n, tale che il vettore 
+        delle feature trasformato $\hat{\mathcal{A}}$ preserva la maggior parte 
+        delle informazioni che $\mathcal{A}$ aveva in $R^n$.
+    \item Un mapping $\hat{\mathcal{A}}$ ottimale è tale se e solo se
+        non si avrà come risultato un vettore che ha la propabilità minima
+        di errore maggiore del vettore iniziale
+    \item Le traformazioni lineari sono dette: \textbf{\color{purple} 
+        Principal Component Analysis - PCA}
+\end{itemize}
+\subsection{Principal Component Analysis}
+
+\subsubsection{Introduzione}
+\begin{itemize}
+    \item \textbf{Idea principale}: ogni punto dati in uno spazio ad alta dimensione può essere proiettato in uno spazio di dimensione inferiore, cercando di preservare la massima varianza possibile.
+    \item Si selezionano $r$ nuove componenti principali che catturano la maggior parte della varianza dei dati, costruendo così un sottospazio ottimale per la rappresentazione ridotta.
+    \item La nuova dimensione del sottospazio è $r$ detto \textbf{\color{purple} rank di riduzione}, con $r < d$, dove $d$ è la dimensione originale dello spazio dei dati.
+\end{itemize}
+
+\subsubsection{Definizione formale}
+\begin{itemize}
+    \item Siano $\phi_1, \phi_2, \ldots, \phi_r \in \mathbb{R}^d$ vettori linearmente indipendenti.
+    
+    \item Si definisce la matrice
+    \begin{equation}
+        \Phi = 
+        \begin{bmatrix}
+            \phi_1 & \phi_2 & \cdots & \phi_r
+        \end{bmatrix}
+        \in \mathbb{R}^{d \times r},
+    \end{equation}
+    dove ogni colonna rappresenta una direzione principale (componente principale). Per esplicitarlo:
+    \begin{equation}
+        \Phi = 
+        \begin{bmatrix}
+            \begin{pmatrix} \phi_{1,1} \\ \phi_{2,1} \\ \vdots \\ \phi_{d,1} \end{pmatrix} &
+            \begin{pmatrix} \phi_{1,2} \\ \phi_{2,2} \\ \vdots \\ \phi_{d,2} \end{pmatrix} &
+            \cdots &
+            \begin{pmatrix} \phi_{1,r} \\ \phi_{2,r} \\ \vdots \\ \phi_{d,r} \end{pmatrix}
+        \end{bmatrix}.
+    \end{equation}
+    
+    \item Il sottospazio vettoriale generato da queste componenti è
+    \begin{equation}
+        S = \{ \Phi \alpha \mid \alpha \in \mathbb{R}^r \} \subseteq \mathbb{R}^d,
+    \end{equation}
+    con 
+    \begin{equation}
+        \alpha =
+        \begin{pmatrix}
+            \alpha_1 \\ \alpha_2 \\ \vdots \\ \alpha_r
+        \end{pmatrix}.
+    \end{equation}
+
+    \item Esplicitando il prodotto $\Phi \alpha$, otteniamo:
+    \begin{equation}
+        \Phi \alpha =
+        \begin{pmatrix}
+            \phi_{1,1} \alpha_1 + \phi_{1,2} \alpha_2 + \cdots + \phi_{1,r} \alpha_r \\
+            \phi_{2,1} \alpha_1 + \phi_{2,2} \alpha_2 + \cdots + \phi_{2,r} \alpha_r \\
+            \vdots \\
+            \phi_{d,1} \alpha_1 + \phi_{d,2} \alpha_2 + \cdots + \phi_{d,r} \alpha_r
+        \end{pmatrix} =
+        \begin{pmatrix}
+            s_1 \\ s_2 \\ \vdots \\ s_d
+        \end{pmatrix}.
+    \end{equation}
+
+    \item La distanza di un punto $x \in \mathbb{R}^d$ dal sottospazio $S$ è definita come
+    \begin{equation}
+        \mathrm{dist}(x, S) = \min_{\alpha \in \mathbb{R}^r} \| x - \Phi \alpha \|_2.
+    \end{equation}
+\end{itemize}
+
+\subsubsection{Proiezione ortogonale}
+    Per ogni punto $x \in \mathbb{R}^d$, possiamo cercare il punto nel sottospazio $S$ che sia \emph{più vicino} a $x$. Questo punto si chiama \emph{proiezione ortogonale} di $x$ sul sottospazio e lo indichiamo con $\hat{x}$. La proiezione ortogonale è definita dalla formula:
+    \begin{equation}
+        \hat{x} = \Phi (\Phi^{T} \Phi)^{-1} \Phi^{T} x.
+    \end{equation}
+    La matrice $(\Phi^T \Phi)^{-1}$ serve a correggere eventuali sovrapposizioni o non ortogonalità tra le colonne di $\Phi$, ottenendo così una proiezione corretta lungo le direzioni principali definite da $\Phi$. Se le colonne fossero ortonormali, la formula si semplificherebbe in $\hat{x} = \Phi \Phi^T x$.\\
+    \textbf{Interpretazione geometrica}: Immaginiamo il sottospazio $S$ come un piano (o iperpiano) nello spazio originale $\mathbb{R}^d$. Un punto $x$ che non appartiene al piano ha come proiezione ortogonale $\hat{x}$ il punto “direttamente sotto” di $x$ lungo la direzione perpendicolare al sottospazio. La distanza tra $x$ e $\hat{x}$, calcolata come
+    \begin{equation}
+        \| x - \hat{x} \|_2,
+    \end{equation}
+    rappresenta la minima distanza possibile tra $x$ e qualsiasi punto del sottospazio. Questa interpretazione geometrica mostra come la riduzione dimensionale preservi le caratteristiche più importanti dei dati.\\
+    \textbf{Collegamento con PCA}: In PCA, le colonne di $\Phi$ rappresentano le prime $r$ componenti principali dei dati, scelte per catturare la massima varianza possibile. La proiezione di un punto $x$ sul sottospazio $S$ fornisce una rappresentazione a dimensione ridotta, preservando quanto più possibile le caratteristiche “importanti” dei dati originali. Matematicamente, questa proiezione minimizza l’errore quadratico
+    \begin{equation}
+        \min_{\alpha \in \mathbb{R}^r} \| x - \Phi \alpha \|_2^2.
+    \end{equation}
+    Scegliendo opportunamente $r$, manteniamo la maggior parte dell’informazione dei dati originali pur riducendo la dimensione dello spazio.
+    La dimensione del sottospazio ridotto $r$ viene scelta in modo da preservare la massima varianza possibile dei dati.\\
+    L'immagine \ref{image:proiezione_x_su_s} mostra late proiezione $\hat{x}$ si $x$ su $S$.
+
+    \begin{figure}[!h]
+        \centering
+        \includegraphics[width=0.5\textwidth]{proiezione_x_su_s.png}
+        \caption{Immagine che mostra la proiezion ortogonale
+            $\hat{x}$ di $x$ su $S$}
+        \label{image:proiezione_x_su_s}
+    \end{figure}
+
+\subsubsection{Funzioni di perdita associate}
+    Ogni osservazione $x$ si assume sia vicina a una 
+    combinazione lineare di $\Phi$, le allora
+    funzioni di perdita asociate sono:
+    \begin{equation}
+        l_\Phi(x) = dist(x, S)^2
+    \end{equation}
+    \begin{equation}
+        l_\Phi(x) = \frac{||x-\hat{x}||_2^2}{n}
+    \end{equation}
+
+\subsubsection{Autovalori e autovettori della matrice di covarianza}
+
+Sia $\Sigma \in \mathbb{R}^{d \times d}$ la matrice di covarianza. Un vettore $v \in \mathbb{R}^d$, $v \neq 0$, è un \emph{autovettore} se esiste $\lambda \in \mathbb{R}$ tale che
+\begin{equation}
+    \Sigma v = \lambda v.
+\end{equation}
+
+Gli autovalori si ottengono risolvendo il \emph{polinomio caratteristico}:
+\begin{equation}
+    \det(\Sigma - \lambda I) = 0.
+\end{equation}
+
+Per ciascun autovalore $\lambda_i$, l’autovettore corrispondente $v_i$ soddisfa
+\begin{equation}
+    (\Sigma - \lambda_i I) v_i = 0.
+\end{equation}
+
+\subsubsection{Relazione con PCA}
+
+\begin{itemize}
+    \item Gli autovettori $v_i$ definiscono le direzioni 
+        principali di varianza dei dati.
+    \item Gli autovalori $\lambda_i$ misurano la varianza 
+        lungo ciascuna direzione principale.
+    \item Ordinando gli autovalori in ordine decrescente, 
+        otteniamo le componenti principali.
+    \item Autovalori maggiori di 1 indicano che i PC
+    spiegano una varianza maggiore di quella rappresentata 
+    da una delle variabili originali nei dati 
+    standardizzati.
+        
+\end{itemize}
+
+\subsubsection{Calcolo pratico: esempio numerico in 2D}
+
+Sia
+\begin{equation}
+    \Sigma = 
+    \begin{pmatrix}
+        3 & 1 \\
+        1 & 2
+    \end{pmatrix}.
+\end{equation}
+
+\paragraph{Polinomio caratteristico}
+\begin{equation}
+    \det(\Sigma - \lambda I) = \lambda^2 -5\lambda +5 = 0
+\end{equation}
+\begin{equation}
+    \lambda_1 = \frac{5 + \sqrt{5}}{2}, \quad
+    \lambda_2 = \frac{5 - \sqrt{5}}{2}.
+\end{equation}
+
+\paragraph{Autovettori}
+\begin{equation}
+    v_1 = 
+    \begin{pmatrix} 1 \\ \frac{\sqrt{5}-1}{2} \end{pmatrix}, \quad
+    v_2 =
+    \begin{pmatrix} 1 \\ -\frac{\sqrt{5}+1}{2} \end{pmatrix}.
+\end{equation}
+
+\paragraph{Trasformazione lineare (rotazione del sistema di coordinate)}
+\begin{equation}
+    V = [v_1 \ v_2], \quad
+    \begin{pmatrix} x' \\ y' \end{pmatrix} = V^T \begin{pmatrix} x \\ y \end{pmatrix}.
+\end{equation}
+
+\subsubsection{Matrice di covarianza post-PCA e varianze}
+
+Dopo PCA, la matrice di covarianza nel nuovo sistema di coordinate è
+\begin{equation}
+    \Sigma_{\text{PCA}} = V^T \Sigma V =
+    \begin{pmatrix}
+        \sigma_1^2 & 0 \\
+        0 & \sigma_2^2
+    \end{pmatrix}.
+\end{equation}
+
+\begin{itemize}
+    \item $\sigma_i^2$ rappresenta la varianza lungo la componente principale $i$.
+    \item Gli elementi fuori diagonale sono nulli perché le componenti principali sono perfettamente non correlate.
+    \item La diagonale contiene le varianze massime, ordinate decrescentemente (\(\sigma_1^2 \ge \sigma_2^2\)).
+\end{itemize}
+
+\paragraph{Perché la matrice è diagonale} 
+Le componenti principali $y_i = v_i^T x$ soddisfano:
+\begin{equation}
+    \text{Cov}(y_i, y_j) = v_i^T \Sigma v_j = 0, \quad i \neq j,
+\end{equation}
+garantendo variabili non correlate e massima varianza lungo ciascuna direzione.
+
+\paragraph{Diagonalità}
+In PCA, la matrice di covarianza post-PCA è sempre diagonale.\\
+La diagonalizzazione completa tramite autovettori ortonormali è 
+ciò che permette la riduzione dimensionale ottimale.
+
+\paragraph{Visione su grafico}
+Quando si applica la PCA, il nuovo sistema di coordinate è definito 
+dagli autovettori della matrice di covarianza, che sono chiamati 
+componenti principali.\\
+PC1 è la direzione di massima varianza. Tutti i dati proiettati su PC1 
+si distribuiscono lungo quest'asse nel modo più "allungato" possibile.\\\\
+Quindi, dopo la PCA:
+\begin{itemize}
+    \item Le variabili originali vengono "ruotate"
+        nel nuovo sistema di coordinate.
+    \item Le nuove variabili$ (PC1, PC2, \ldots)$ sono combinazioni 
+        lineari delle variabili originali.
+    \item Tutti i punti del dataset vengono rappresentati come 
+        coordinate lungo questi assi.
+\end{itemize}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.7\textwidth]{PCA_cambio_assi.png}
+    \caption{Rappresentazione grafica del cambio di base nella PCA}
+    \label{fig:pca_cambio_basi}
+\end{figure}
+\noindent L'asse X originale è stato ruotato verso la direzione di PC1.\\
+L'asse Y originale è stato ruotato verso la direzione di PC2.\\
+I dati "allineati" lungo PC1 e PC2 mostrano che le componenti principali 
+sono non correlate e ogni asse rappresenta una nuova variabile.\\
+In pratica dopo la PCA, tutte le informazioni dei dati si "spostano" 
+nel nuovo sistema di coordinate definito dalle PC. 
+Non tutte le variabili originali per forza si proiettano lungo X':
+piuttosto, ciascun punto dati ha nuove coordinate $(x', y')$ 
+lungo gli assi delle PC. Quindi il grafico mostra la distribuzione 
+dei dati in questo nuovo sistema, non le singole variabili originarie.
+
+\subsubsection{Un riassunto dei vari componenti di una PCA}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{Xp{3cm}X}
+\toprule
+\textbf{Nome} & \textbf{Simbolo} & \textbf{Descrizione} \\
+\midrule
+Matrice di covarianza & $\Sigma = \frac{X^TX}{n}$ & Descrive la 
+    variabilità della variabili\\
+Autovettori & $\phi_i$ & Direzione principale\\
+Autovalore & $\lambda_i$ & Varianza espressa lungo $\phi_i$\\
+Matrice dei componenti & $\Phi=[\phi_i,\cdots,\phi_r]$ & Base dello spazio
+    ridotto\\
+Proiezione & $\hat{x} = \Phi \Phi^T x$ & Punto proiettato sul nuovo 
+    sottospazio\\
+\bottomrule
+\end{tabularx}
+\caption{Confronto tra apprendimento induttivo e deduttivo}
+\end{table}
+
+\subsubsection{Riassunto tecnico}
+\begin{itemize}
+    \item La \textbf{PCA} (Principal Component Analysis) è una \textbf{trasformazione lineare} che proietta il dataset in un nuovo sistema di coordinate tale da massimizzare la varianza:
+        \begin{itemize}
+            \item La direzione della massima varianza corrisponde alla prima componente principale (PC1);
+            \item Ogni componente successiva è ortogonale alla precedente e rappresenta una varianza minore.
+        \end{itemize}
+
+    \item In pratica, la \textbf{PCA} trasforma un insieme di $x$ variabili correlate in un insieme di $p$ \textbf{componenti principali} tra loro scorrelate.
+
+    \item Gli \textbf{step principali della PCA} sono:
+        \begin{itemize}
+            \item Si costruisce la matrice dei dati $\Phi^{d \times r}$ contenente i campioni;
+            \item Si normalizzano i dati di $\phi$
+            \item Si calcola la matrice di covarianza $\Sigma$ basata su $\Phi$;
+            \item Si risolve l’equazione agli autovalori $\Sigma e = \lambda e$ per ottenere:
+                \begin{itemize}
+                    \item gli \textbf{autovettori} $e$, che definiscono le direzioni principali (assi del nuovo spazio);
+                    \item gli \textbf{autovalori} $\lambda$, che rappresentano la quantità di varianza spiegata da ciascuna direzione.
+                \end{itemize}
+            \item Si scelgono quegli autovettori che hanno gli autovalori associati maggiori di 1
+            \item Si calcola $S = \Phi \cdot e$ per ottenere le \textbf{componenti principali}.\\
+                Si ottiene quindi la matrice ridotta $S \subset \Phi$ ossia la proiezione dei dati originali sul nuovo sistema di coordinate.
+        \end{itemize}
+
+    \item Dal punto di vista \textbf{tecnico}:
+        \begin{itemize}
+            \item La quantità di varianza spiegata da ciascuna componente principale è proporzionale al corrispondente autovalore;
+            \item La PCA è particolarmente utile quando le variabili del dataset di partenza sono altamente correlate;
+            \item L’elevata correlazione indica la presenza di ridondanza nei dati: in questi casi la PCA permette di ridurre le variabili originali a un numero minore di componenti principali, che mantengono la maggior parte della varianza totale.
+        \end{itemize}
+    \item Gli \textbf{autovalori}:
+        \begin{itemize}
+            \item Gli autovalori ossono essere usati per determinare il
+                numero di componenti principali da tenere 
+                dopo la PCA[Kaiser 1961]
+            \item Gli autovalori di 1 indicano che i PC
+                spiegano una varianza maggiore di quella 
+                rappresentata da una delle variabili 
+                originali nei dati standardizzati
+            \item Possiamo anche limitare il numero di 
+                di componenti a un numero che spiega a una
+                certa frazione della varianza totale
+            \item Le prime tre componenti principali
+                spiegano il 72\% della varianza
+            \item un metodo alternativo per detrminare il 
+                numero principale di componenti è di guardare 
+                a un diagrama istrografico per vedere come sono
+                ordinati gli autovalori dal più grande al più
+                piccolo.\\
+                L'immagine \ref{fig:isogramma_autovalori} mostra
+                come si comportano gli autovalori e la coda del grafico
+                \begin{figure}[H]
+                    \centering
+                    \includegraphics[width=0.8\textwidth]{istogramma_autovalori.png}
+                    \caption{Esempio di ridondanza tra variabili.}
+                \label{fig:isogramma_autovalori}
+    \end{figure}
+        \end{itemize}
+    \item La figura \ref{fig:ridondanza_PCA} mostra la differenza tra un caso ad alta e a bassa ridondanza.
+
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{ridondanza_PCA.png}
+        \caption{Esempio di ridondanza tra variabili.}
+        \label{fig:ridondanza_PCA}
+    \end{figure}
+
+    \item La figura \ref{fig:automa_PCA} illustra il processo della PCA.
+
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.9\textwidth]{automa_PCA.png}
+        \caption{Diagramma del processo della PCA.}
+        \label{fig:automa_PCA}
+    \end{figure}
+\end{itemize}
+
+
+
+
+

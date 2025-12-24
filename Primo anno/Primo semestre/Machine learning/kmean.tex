@@ -1,0 +1,176 @@
+L'algoritmo K-means è uno dei metodi di clustering più noti e utilizzati. La procedura iterativa può essere descritta come segue:
+\begin{algorithm}
+\caption{Clustering K-means}
+\begin{algorithmic}[1]
+
+\State \textbf{Input:} Dataset $X$ con $n$ punti, numero di cluster desiderati $K$
+\State \textbf{Output:} Centroidi finali e assegnazioni dei cluster
+
+\State Imposta $K$ come il numero desiderato di cluster
+\State Seleziona casualmente $K$ elementi rappresentativi, detti centroidi
+
+\Repeat
+    \State Assegna tutti i punti del dataset al centroide più vicino
+    \State Aggiorna ciascun centroide come la media dei punti assegnati al cluster corrispondente
+\Until{tutti i punti restano assegnati agli stessi cluster rispetto all'iterazione precedente}
+
+\State \textbf{Restituisci:} centroidi finali e assegnazioni dei cluster
+
+\end{algorithmic}
+\end{algorithm}
+
+\noindent
+\textbf{Spiegazione dei passi:}
+\begin{enumerate}
+    \item Si sceglie un numero $K$ di cluster desiderati.
+    \item Si selezionano $K$ centroidi iniziali casuali.
+    \item Ogni punto viene assegnato al centroide più vicino secondo una misura di distanza (ad esempio, la distanza euclidea).
+    \item I centroidi vengono aggiornati come media dei punti assegnati a ciascun cluster.
+    \item Si verifica la condizione di convergenza: se nessun punto cambia cluster rispetto all'iterazione precedente, l'algoritmo termina; altrimenti si ripete il processo di assegnazione.
+\end{enumerate}
+
+\subsection{Complessità computazionale}
+Abbiamo:
+\begin{itemize}
+    \item \textbf{n: }numero dei punti nel dataset
+    \item \textbf{k: }numero dei cluster
+    \item \textbf{d: }dimensione del sottospazio
+\end{itemize}
+Ogni iterazione ha complessità:
+\begin{equation}
+    O(n \cdot k \cdot d)
+\end{equation}
+Avendo: \textbf{i: }iterazioni, allora ottieniamo un tempo totale di:
+\begin{equation}
+    O(n \cdot k \cdot d \cdot i)
+\end{equation}
+
+\subsection{Limiti del k-mean}
+\subsubsection{Dimensioni dei cluster diverse}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{dimensione_kmean.png}
+\caption{Problema della dimensione del cluster}
+\end{figure}
+\begin{itemize}
+    \item Il k-mean assume che i cluster sono circa uguali in dimensione, densità e sfericità
+    \item L'algoritmo per colpa di questa assunzione fatica quando i cluster hanno dimensioni naturali molto diverse
+    \item Se un cluster è largo e si espande, e un altro cluster è piccolo e compatto, il k-mean cercherà di forzarli entrambi in gruppi di dimensione uguale perchè la funzione obbiettivo non differenzia le scale dei cluster
+    \item Cluster grandi possono essere divisi in più cluster di dimensione ridotta
+    \item Cluster piccoli ptrebbero essere assorbiti da quelli piu grandi e vicini
+    \item I centroidi potrebbero essere assorbiti da cluster più grandi
+\end{itemize}
+
+\subsubsection{Differenze nelle densità}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{densita_kmean.png}
+\caption{Problema della densità del cluster}
+\end{figure}
+
+\begin{itemize}
+    \item Se le densità dei cluster sono diverse il k-mean performa male perche la funzione obbiettivo sposta i centroidi verso regioni a più alta densità
+    \item Cluster densi potrebbero splittare in cluster più piccoli
+    \item Cluster molto sparsi potrebbero essere forzati a mergiarsi con altri cluster più densi
+    \item Il k-mean potrebbe posizionare i centroidi in posizioni che non riflettono la vera struttura del cluster
+    \item Succede perche il k-means usa la distanza euclidea e la minimizazione della varianza, che non si adatta a cluster con compattezze diverse
+\end{itemize}
+
+\subsubsection{Differenze nelle forme}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{shape_kmean.png}
+\caption{Problema della forma del cluster}
+\end{figure}
+
+\begin{itemize}
+    \item Il k-means funziona bene se i cluster sono compatti e di forma sferica
+    \item Se un cluster non ha forma sferica il k-means fallisce nel delinearne i confini
+    \item Quindi è obbligat a spezzarli in piò gruppi di forma sferica artificiali
+    \item I centroidi non possono rappresentare forme complesse: un centroidi riassume un cluster con un singolo punto, non ne cattura la gemetria, la curvatura o la struttura di un cluster con forma complessa
+    \item La distanza euclidea crea regioni sempre convesse, siccome due punti nel cluster saranno collegati da un segmento che è posizionato dentro il cluster
+\end{itemize}
+
+\subsection{Vantaggi contro svantaggi del K-means}
+
+\begin{table}[H]
+\centering
+\caption{Vantaggi e svantaggi del K-means}
+\begin{tabular}{p{0.5\textwidth}p{0.5\textwidth}}
+\toprule
+\textbf{Vantaggi} & \textbf{Svantaggi} \\
+\midrule
+Funziona bene in molte situazioni pratiche, specialmente quando i cluster sono compatti e approssimativamente sferici. &
+Può convergere a minimi locali, che possono essere significativamente diversi dall'ottimo globale. \\
+Buona efficienza computazionale, con complessità temporale approssimativamente lineare, rendendolo adatto al clustering di dataset su larga scala. &
+Altamente sensibile alla selezione iniziale dei centroidi dei cluster, il che può influenzare il risultato finale. \\e
+& La scelta di $K$ (numero di cluster) influisce fortemente sui risultati, richiedendo una selezione attenta per determinare un valore appropriato. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Varianti del K-Means}
+
+Il K-Means presenta alcuni svantaggi importanti, tra cui la sensibilità agli outlier e la dipendenza dal numero di cluster $K$. Per ovviare a questi limiti, sono state sviluppate alcune varianti, tra cui \textbf{K-Medoids}, \textbf{K-Medians} e \textbf{K-Modes}.
+
+\subsubsection{K-Medoids}
+\begin{itemize}
+    \item K-Medoids utilizza elementi reali del dataset come rappresentanti dei cluster, chiamati \textit{medoids}, invece dei centroidi calcolati come media.
+    \item Questo rende K-Medoids più robusto agli outlier rispetto al K-Means.
+\end{itemize}
+
+\noindent
+La procedura iterativa di K-Medoids può essere descritta come segue:
+
+\begin{algorithm}[h!]
+\caption{K-Medoids clustering}
+\begin{algorithmic}[1]
+\State \textbf{Input:} Dataset $X$ con $n$ punti, numero di cluster $K$
+\State \textbf{Output:} Medoids finali e assegnazioni dei cluster
+
+\State Seleziona $K$ punti iniziali come oggetti rappresentativi (medoids)
+\Repeat
+    \State Assegna ogni punto al medoid più vicino
+    \State Seleziona casualmente un oggetto non medoid $x_i$
+    \State Calcola il costo totale $S$ dello scambio tra il medoid corrente $m$ e $x_i$
+    \If{$S < 0$}
+        \State Esegui lo scambio, aggiornando il set di medoids
+    \EndIf
+\Until{criterio di convergenza soddisfatto}
+
+\State \textbf{Restituisci:} medoids finali e assegnazioni dei cluster
+\end{algorithmic}
+\end{algorithm}
+
+\noindent
+Il costo totale $S$ è definito come:
+\begin{equation}
+    S = \text{Costo dopo lo scambio} - \text{Costo prima dello scambio}
+\end{equation}
+
+dove il costo è la somma delle distanze di ciascun punto al medoid più vicino.
+
+\paragraph{Esempio di K-Medoids ($K=2$)}
+\begin{itemize}
+    \item Si scelgono due medoids iniziali arbitrari.
+    \item Si assegnano tutti gli altri punti al medoid più vicino.
+    \item Si seleziona un punto non medoid e si calcola il costo dello scambio.
+    \item Se la qualità migliora (costo totale diminuisce), si effettua lo scambio.
+    \item Il processo viene ripetuto fino a che non ci sono ulteriori miglioramenti.
+\end{itemize}
+
+\subsubsection{K-Medians}
+\begin{itemize}
+    \item K-Medians calcola i centroidi come mediana dei punti appartenenti al cluster, invece della media.
+    \item La distanza tra un punto e il centroide è solitamente calcolata con la norma $L_1$ (distanza di Manhattan).
+    \item La mediana risulta più robusta rispetto agli outlier rispetto alla media.
+\end{itemize}
+
+\subsubsection{K-Modes}
+\begin{itemize}
+    \item K-Means non può gestire dati categoriali.
+    \item K-Modes risolve questo problema calcolando i centroidi come \textit{mode} di ciascuna feature.
+    \item La distanza tra un punto e il centroide è calcolata contando il numero di discrepanze (mismatches) tra le feature.
+\end{itemize}

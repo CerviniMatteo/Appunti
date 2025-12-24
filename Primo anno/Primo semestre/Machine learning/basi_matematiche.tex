@@ -1,0 +1,288 @@
+\subsubsection{Vettori e matrici}
+    \begin{itemize}
+        \item Si denota con
+        \[
+            \begin{pmatrix}
+            a & b & c
+            \end{pmatrix}
+        \]
+        un vettore riga, e con la seguente notazione un vettore colonna:
+        \[
+            \begin{bmatrix}
+            a \\
+            b \\
+            c
+            \end{bmatrix}
+        \]
+        \item Una matrice viene denotata con \(X\) e un suo singolo elemento con \(x_{ij}\) dove \(i\) è l'indice di riga e \(j\) quello di colonna.
+        \item Ad esempio, la seguente è una rappresentazione grafica di una matrice \(2 \times 2\):
+        \[
+            \begin{bmatrix}
+            1 & 2 \\
+            3 & \color{green!30}{4}
+            \end{bmatrix}
+        \]
+        Oppure, si può visualizzare un vettore nello spazio usando un grafico:
+        \begin{center}
+            \begin{tabular}{|c|c|}
+                \hline
+                $x$ & $y$ \\
+                \hline
+                2 & 3 \\
+                4 & \cellcolor{green!30} 5 \\
+                \hline
+            \end{tabular}\\
+            L'elemento colorato di verde è l'elemento \(x_{2,2}\)
+        \end{center}
+    \end{itemize}
+\subsubsection{Insiemi}
+    Un elenco di insiemi di base sono:
+        \begin{enumerate}
+            \item Un numero \( a \in \mathbb{R} \) è detto scalare.
+            \item Un vettore \( x \in \mathbb{R}^n \) è un vettore con \( n \) elementi.
+            \item Una matrice \( Z \in \mathbb{R}^{p \times q} \) è una matrice con \( p \) righe e \( q \) colonne.
+        \end{enumerate}
+\subsubsection{Norme}
+    \begin{itemize}
+        \item Di seguito si definiscono alcuni tipi di norme su vettori \(x\):
+        \begin{enumerate}
+            \item \textbf{Norma \( \| x \|_1 \) (norma 1):} è la somma dei valori assoluti degli elementi:
+           \begin{equation}
+                \| x \|_1 = \sum_{i=1}^{n} |x_i|
+            \end{equation}
+            \textit{Significato pratico:} misura la "distanza a tassì" (o distanza Manhattan).\\
+            \textbf{Esempio:}
+            \[
+                x = \begin{bmatrix} 2 \\ -3 \end{bmatrix} \implies \|x\|_1 = |2| + |-3| = 5
+            \]
+            \item \textbf{Norma \( \| x \|_2 \) (norma 2):} è la radice quadrata della somma dei quadrati degli elementi:
+            \begin{equation}
+                \| x \|_2 = \sqrt{\sum_{i=1}^{n} x_i^2}
+            \end{equation}
+            \textit{Significato pratico:} misura la distanza euclidea dal punto all'origine.\\
+            \textbf{Esempio:}
+            \[
+                x = \begin{bmatrix} 2 \\ -3 \end{bmatrix} \implies \|x\|_2 = \sqrt{2^2 + (-3)^2} = \sqrt{13}
+            \]
+            \item \textbf{Norma \( \| x \|_\infty \) (norma infinito):} è il valore assoluto massimo degli elementi:
+            \begin{equation}
+                \| x \|_\infty = \max_{i=1,\ldots,n} |x_i|
+            \end{equation}
+            \textit{Significato pratico:} misura il valore massimo in modulo tra gli elementi.\\
+            \textbf{Esempio:}
+            \[
+                x = \begin{bmatrix} 2 \\ -3 \end{bmatrix} \implies \|x\|_\infty = 3
+            \]
+        \end{enumerate}
+        \begin{center}
+            \rowcolors{2}{green!30}{white}
+            \begin{tabular}{|c|c|c|}
+                \hline
+                $x_1$ & $x_2$ & \cellcolor{green!30}Norme \\
+                \hline
+                2 & -3 & 
+                \begin{tabular}{@{}l@{}}
+                    $\|x\|_1 = 5$ \\
+                    $\|x\|_2 = \sqrt{13}$ \\
+                    $\|x\|_\infty = 3$
+                \end{tabular} \\
+                \hline
+            \end{tabular}
+        \end{center}
+
+        \item Di seguito si definiscono alcuni tipi di norme su matrici \(X\):
+        \begin{enumerate}
+            \item \textbf{Norma 1:} somma dei valori assoluti degli elementi (può riferirsi anche alla somma massima per colonna):
+            \begin{equation}
+                \| X \|_1 = \max_{1 \leq j \leq n} \sum_{i=1}^{m} |x_{ij}|
+            \end{equation}
+            \textit{Significato pratico:} misura quanto "grande" è la colonna più grande in modulo.
+            \item \textbf{Norma di Frobenius \( \| X \|_F \):} è la radice quadrata della somma dei quadrati di tutti gli elementi della matrice:
+            \begin{equation}
+                \| X \|_F = \sqrt{\sum_{i=1}^{m} \sum_{j=1}^{n} |x_{ij}|^2}
+            \end{equation}
+            \textit{Significato pratico:} la norma di Frobenius misura la "dimensione complessiva" della matrice, estendendo la norma 2 dei vettori alle matrici. È utile per quantificare la distanza tra matrici o la loro "energia totale".
+            \item \textbf{Norma 2 (spettrale) \( \| X \|_2 \):} è il massimo valore singolare della matrice, ovvero la radice quadrata del massimo autovalore di \( X^T X \):
+            \begin{equation}
+                \| X \|_2 = \max_{\|x\|_2 = 1} \| X x \|_2
+            \end{equation}
+            \textit{Significato pratico:} la norma 2 di una matrice rappresenta il massimo fattore di amplificazione che la matrice può applicare a un vettore in termini di norma 2. È diversa dalla norma di Frobenius, che tiene conto di tutti gli elementi, mentre la norma 2 si concentra sull'effetto massimo su un vettore.
+        \end{enumerate}
+        \textbf{Esempio:}
+        \[
+            X = \begin{bmatrix}
+            1 & -2 \\
+            3 & \cellcolor{green!30}4
+            \end{bmatrix}
+        \]
+        \begin{itemize}
+            \item $\|X\|_1 = \max(|1|+|3|, |-2|+|4|) = \max(4,6) = 6$
+            \item $\|X\|_F = \sqrt{1^2 + (-2)^2 + 3^2 + 4^2} = \sqrt{30}$
+            \item $\|X\|_2 = \text{massimo valore singolare di } X \approx 5.47$
+        \end{itemize}
+    \end{itemize}
+\subsection{Features}
+    \begin{itemize}
+        \item \(u\) è la variabile indipendente (input, predittore, caratteristica)
+        \item \(v\) è la variabile dipendente (output, target, etichetta)
+        \item \(x=\phi(u)\) :
+        \begin{enumerate}
+            \item \(x\) è il vettore delle features in \(R^n\)
+            \item \(\phi\) è la funzione di mappaggio delle features
+        \end{enumerate}
+        \item \(y=\psi(v)\) :
+        \begin{enumerate}
+            \item \(y\) è il vettore target in \(R^m\)
+            \item \(\psi\) è la funzione di output che mappa le feature
+        \end{enumerate}
+        \item Di norma si sceglie una \textbf{feature costante}: \(\phi({u})_1 \ = \ x_1  \ = \ 1\). 
+    \end{itemize}
+\subsection{Dataset}
+    \begin{itemize}
+        \item \(x^1, x^2, \ldots, x^n\) e \(y^1, y^2, \ldots, y^n\) è un dataset di \(n\) campioni
+        \item \(x^i, y^i\) è il \(i\)-esimo campione
+        \item \(n\) è il numero di campioni
+        \item Le matrici associate sono:
+            \[ 
+                X = \begin{bmatrix}
+                    (x^1)^T \\
+                    \cdot \\
+                    \cdot \\
+                    \cdot \\
+                    (x^n)^T
+                \end{bmatrix} \in \mathbb{R}^{n \times d}
+                \qquad
+                Y = \begin{bmatrix}
+                    (y^1)^T \\
+                    \cdot \\
+                    \cdot \\
+                    \cdot \\
+                    (y^m)^T
+                \end{bmatrix} \in \mathbb{R}^{n \times m}
+            \]
+        Preso quindi un insieme di vettori di input che riportano d features generiche \(f_1, f_2, f_3\)
+        \[
+            x^i = 
+            \begin{bmatrix}
+                e_1 \\
+                e_2 \\
+                \cdots \\
+                e_d
+            \end{bmatrix}
+            \quad \longleftrightarrow \quad
+            \begin{array}{|c|c|c|c|}
+                \hline
+                f_1 & f_2 & \cdots & f_d \\
+                \hline
+                e_1 & e_2 & \cdots& e_d \\
+                \hline
+            \end{array}
+        \]
+        E se allora $\mathtt{R^d}$ viene mappato in  $\mathtt{R^m}$ ottengo allora un generico
+        vettore colonna con m features risultanti allora:
+
+        \[
+            y^i = 
+            \begin{bmatrix}
+                e_1 \\
+                \cdots \\   
+                e_m
+            \end{bmatrix}
+            \quad \longleftrightarrow \quad
+            \begin{array}{|c|c|c|}
+                \hline
+                f_1 & \cdots & f_m \\
+                \hline
+                e_1 & \cdots& e_m \\
+                \hline
+            \end{array}
+        \]
+
+        Allora posso scrivere \(X\) e \(Y\) nella seguente forma generica intuitiva:
+
+        \[ 
+            X = \begin{bmatrix}
+                \left(e_1\ \ e_2\ \cdots \ e_d\right)^{1} \\
+                \cdot \quad \cdot \quad \cdots \quad \cdot \\
+                \cdot \quad \cdot \quad \cdots \quad \cdot \\
+                \cdot \quad \cdot \quad \cdots \quad \cdot \\
+                \left(e_1\ \ e_2\ \cdots \ e_d\right)^{n} \\
+            \end{bmatrix} \in \mathbb{R}^{n \times d}
+            \qquad
+            Y = \begin{bmatrix}
+                    \left(e_1\ \ e_2\ \cdots \ e_m\right)^{1} \\
+                \cdot \quad \cdot \quad \cdot \quad \cdot \\
+                \cdot \quad \cdot \quad \cdot \quad \cdot \\
+                \cdot \quad \cdot \quad \cdot \quad \cdot \\
+                \left(e_1\ \ e_2\ \cdots \ e_m\right)^{n} \\
+            \end{bmatrix} \in \mathbb{R}^{n \times m}
+        \]
+\subsection{predittori}
+        \begin{itemize}
+            \item \( g_{\theta}  : \mathtt{R^d \rightarrow R^m} \) è un predittore
+            \item \(\hat{y} = g_{\theta}(x)\) è la predizione di y partendo da x
+            effettuata dal modello
+            \item \(\theta \in \mathtt{R^p}\) è un vettore di p parametri nel predittore 
+            \item \(\hat{v} \ = \ \psi^{-1}(g(\phi(u)))\) è il predittore in termini di dati grezzi 
+            \item \(\hat{y}^i \approx y^i\) significa che il predittore performa bene sulla \(i\)-esima coppia del campione
+            \item Il nostro obbiettivo è che \(\hat{y} \approx y\) valga per ogni coppia \((x, y)\) che non conosciamo.
+            \item \(\hat{y} = g(x, \theta)\) è la stessa scrittura di \(\hat{y} = g_{\theta}(x)\) 
+            \item Un algoritmo di allenamento è una ricetta per scegliere \(\theta\) sui dati forniti
+            \item Esempi di predittori:
+                \begin{itemize} 
+                    \item Nearest-neighbor
+                    \item Tree
+                    \item Lineare
+                    \item Reti neurali
+                    \item \(\cdots\)
+                \end{itemize}
+        \end{itemize}
+    \end{itemize}
+    Allora scegliere \(\theta\) sulla base dei dati in input per predire 
+    l'output, ossia trovare quella \(\hat{y}\) che più si avvicina alla
+    \(y\) nel dataset è detto apprendimento, fitting o training del modello
+
+\subsection{Loss - Rischio Aspettato - Rischio Empirico}
+    Quando si allena un modello di machine learning \(g_\theta\), l'obiettivo non è solo ottenere buone prestazioni sul dataset di addestramento, ma anche garantire che il modello sia in grado di generalizzare, ovvero performare bene su dati nuovi e mai visti prima. Questo concetto è noto come \textbf{generalizzazione}.
+
+    Per valutare quanto un modello generalizza, si introduce il concetto di \textbf{\color{purple} rischio atteso} (o expected risk), che rappresenta la \textbf{perdita media} che ci si aspetta rispetto alla vera distribuzione dei dati, indicata con \(P(x, y)\), che però non è nota nella pratica.
+
+    Supponiamo di avere un dataset di \(n\) campioni \((x^i, y^i)\). Si definisce una generica \textbf{\color{purple} funzione di perdita} \(L(g_\theta(x), y)\), che misura l'errore commesso dal modello \(g_\theta\) nel predire \(y\) a partire da \(x\). La scelta della funzione di perdita dipende dal problema (ad esempio, errore quadratico medio per regressione, entropia incrociata per classificazione, ecc.).
+
+    Il \textbf{\color{purple} rischio atteso} è quindi definito come il valore atteso della funzione di perdita rispetto alla distribuzione congiunta dei dati:
+    \begin{equation}
+        R(g_\theta) = \mathbb{E}_{(x, y) \sim P}[L(g_\theta(x), y)]
+    \end{equation}
+    Tuttavia, nella pratica, la distribuzione \(P(x, y)\) non è nota e non è possibile calcolare esattamente il rischio atteso, perché il dataset a disposizione rappresenta solo un piccolo campione della popolazione reale. E inoltre richiederebbe una integrazione o somma di tutti i possibili campioni, ma come già detto disponiamo solo di un \textbf{dataset finito}, talvolta con del \textbf{rumore, errori di misurazione e bias}, ne possiamo allora solo approssimare un vaore sulla base del \textbf{\color{purple} rischio empirico}. 
+
+    Per ovviare a questo problema, si introduce il concetto di \textbf{\color{purple} rischio empirico}, che è la media delle perdite calcolate sui dati osservati:
+    \begin{equation}
+        \hat{R}(g_\theta) = \frac{1}{n} \sum_{i=1}^n L(g_\theta(x^i), y^i)
+    \end{equation}
+    Il rischio empirico è una stima e minimizzazione del rischio atteso basata sul dataset disponibile. L'apprendimento automatico consiste quindi nel trovare i parametri \(\theta\) che minimizzano il rischio empirico, nella speranza che ciò porti anche a un basso rischio atteso (buona generalizzazione).
+
+    In sintesi:
+    \begin{itemize}
+        \item \textbf{Rischio atteso} (\(R(g_\theta)\)): perdita media rispetto alla vera distribuzione dei dati (non calcolabile direttamente).
+        \item \textbf{Rischio empirico} (\(\hat{R}(g_\theta)\)): perdita media calcolata sul dataset di addestramento (calcolabile).
+        \item \textbf{Obiettivo}: minimizzare il rischio empirico per ottenere un modello che generalizzi bene, ovvero abbia anche un rischio atteso basso.
+    \end{itemize}
+    Infatti la maggior parte dei modelli di ML tentano di minimizzare il rischio empirico:
+    \begin{center}
+        \begin{equation}
+            g^* = \arg\min_{g_{\theta}\in G} \hat{R}(g_{\theta})
+        \end{equation}
+    \end{center} 
+    dove \(\arg\min\) indica l'insieme dei parametri che minimizzano la funzione, e \(G\) è l'insieme dei modelli possibili (lo spazio delle funzioni ammissibili).\\
+    Ossia si deve trovare un \(\theta\) per minimizzare la funzione di perdita.
+\subsubsection{Esempi di funzioni di perdita}
+    \begin{itemize}
+        \item Perdita quadratica(L2 loss, MSE):
+        \begin{center}
+            \(L(g_{\theta}(x),y) \ = \ (g_{\theta}(x) - y)^2\)
+        \end{center}
+        \item Perdita assoluta (L1 loss):
+        \begin{center}
+            \(L(g_{\theta}(x),y) \ = \ |g_{\theta}(x) - y|\)
+        \end{center}
+    \end{itemize}

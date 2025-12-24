@@ -1,0 +1,791 @@
+\subsection{Introduction}
+\begin{itemize}
+    \item I decision trees sono alcuni dei metodi più pratici e usati
+        per \textbf{l'inferenza induttiva}.
+    \item \textbf{Obbiettivo:} imparare ad approssimare funzioni a valori
+        discreti per poter modellare espressioni disgiuntive a allo stesso
+        tempo essere robusti rispetto al rumore dei dati:
+        \begin{itemize}
+            \item La funzione di decisone è rappresentata da un 
+                \textbf{decision tree}
+            \item Gli alberi collezionati si possono rappresentare
+                come insiemi di if-then-rules per migliorare la lettura
+                per gli umani
+        \end{itemize}
+    \item  
+\end{itemize}
+
+\subsection{Funziona di approssimazione}
+\begin{itemize}
+    \item \textbf{X}: insieme delle instanze
+    \item \textbf{Y}: set delle etichette
+    \item \textbf{$f: \ X\rightarrow Y$}: funzione target sconosciuta
+    \item \textbf{Input}: campioni di allenamento della funzione 
+        target $f$ sconosciua:
+        \begin{equation}
+            \{<x^{(i)}, y^{(i)}>\}^n_{i=1} \ = \ \{<x^{(1)}, y^{(1)}, \cdots <x^{(n)}, y^{(n)}>\}
+        \end{equation}
+    \item \textbf{Output}: Ipotesi $g$ che meglio aprrossima $f$
+\end{itemize}
+
+\subsection{Funziona di approssimazione nell'apprendimento
+    dei decision trees}
+\begin{itemize}
+    \item Ogni istanza $X$ è un feature vector:
+        \begin{equation}
+            <\text{Humidity=low, Wind=weak, Outlook=rain, Temp=hot}>
+        \end{equation}
+    \item $Y$ è a valori discreti
+    \item $G$: è un insieme di ipotesi tale che:
+        \begin{equation}
+            G = \{g: X \rightarrow Y\}
+        \end{equation}
+        dove:
+        \begin{itemize}
+            \item Ogni ipotesi $g$ è un decision tree
+            \item Ogni albero decisionale classifica 
+                un'istanza $x$ facendola scorrere dai nodi 
+                interni fino a una foglia, e la 
+                foglia assegna il valore di output $y$
+        \end{itemize}
+\end{itemize}
+Ogni sistema classifica le istanze partendo dalla radice fino alle foglie. Viene testato l’attributo specificato dal nodo corrente, e poi si procede lungo il ramo corrispondente al valore dell’attributo.
+In base all’informazione contenuta nelle foglie, l’istanza viene quindi classificata.
+
+\subsection{Esempi di alberi di decisione}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{decisional_tree_1.png}
+    \caption{Esempio di albero decisionale}
+    \label{fig:albero_decisionale_1}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1.2\textwidth]{decisional_tree_2.png}
+    \caption{Componenti di un albero decisionale}
+    \label{fig:albero_decisionale_2}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1.1\textwidth]{decisional_tree_3.png}
+    \caption{Esempio di congiunzione di un albero decisionale}
+    \label{fig:albero_decisionale_3}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1.1\textwidth]{decisional_tree_4.png}
+    \caption{Esempio di disgiunzione di un albero decisionale}
+    \label{fig:albero_decisionale_4}
+\end{figure}
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1.1\textwidth]{decisional_tree_5.png}
+    \caption{Esempio di disgiunzioni di di un albero decisionale}
+    \label{fig:albero_decisionale_5}
+\end{figure}
+
+\subsection{Limiti di decisione}
+\begin{itemize}
+    \item Gli alberi decisionali dividono lo spazio
+        delle feature in rettangoli (iper)paralleli 
+        agli assi
+    \item Ogni regione rettangolare è etichettata con un'etichetta
+        oppure una distrubuzione di probailità delle etichette
+\end{itemize}
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1.1\textwidth]{decision_boundary.png}
+    \caption{Esempio di limite di decisone di un albero decisionale}
+    \label{fig:lim_bound}
+\end{figure}
+
+\subsection{Epressività dei decision trees}
+\begin{itemize}
+    \item Un decision tree può esprimere qualsiasi funzione
+        degli attributi in input
+    \item Esiste un albero decisionale coerente per 
+        qualsiasi set di addestramento con un percorso verso
+        una foglia per ogni esempio, ma probabilmente non 
+        sarà generalizzabile a nuovi esempi. 
+    \item All'aumentare dei nodi o della profondità
+        dell'albero, lo spazio delle ipotesi cresce
+    \item Un ottimo attributo divide il campione in 
+        sotto insiemi che sono idealmente tutti positivi
+        e tutti negativi
+    \item Dato un albero che lavora con valori booleani, allora
+        se ho N attriuti booleani $\Rightarrow$ ho un numero
+        di funzioni booleane di n argomenti $\Rightarrow$ ho
+        un numero di tabelle di verità distinte con $2^n$ attrrighe
+        $\Rightarrow$ abbiamo $2^{2^n}$ tabelle di verità
+    \item Se avessimo per esempio 6 valori booleani $\rightarrow
+        2^{2^6} \ \Rightarrow \ 2^64 \ = \ 18.446.744.073.709.551.616$
+        possibili funzioni/alberi
+    \item
+\[
+2^{64} = 18\,446\,744\,073\,709\,551\,616 \approx 1.8447 \times 10^{19}.
+\]
+
+\begin{itemize}
+    \item In termini di memoria: $2^{64}$ byte $= 16$ EiB (exbibyte), perché
+    \[
+    \frac{2^{64}}{2^{60}} = 2^4 = 16.
+    \]
+    \item Notazione compatta: circa $18,4$ quintilioni.
+\end{itemize}
+
+\subsection*{Confronti con quantità note}
+
+\begin{itemize}
+    \item \textbf{Popolazione mondiale} ($\approx 8 \times 10^9$):  
+    \[
+    \frac{2^{64}}{8 \times 10^9} \approx 2.3 \times 10^9
+    \]
+    cioè circa 2,3 miliardi di volte la popolazione terrestre.
+
+    \item \textbf{Secondi dall'inizio dell'universo} ($\approx 13.8$ miliardi di anni $\approx 4.35 \times 10^{17}\,\text{s}$):  
+    \[
+    \frac{2^{64}}{4.35 \times 10^{17}} \approx 42
+    \]
+
+    \item \textbf{Stelle nella Via Lattea} ($\approx 10^{11}$):  
+    \[
+    \frac{2^{64}}{10^{11}} \approx 1.84 \times 10^8
+    \]
+
+    \item \textbf{Stelle nell'universo osservabile} ($\approx 10^{22}$):  
+    \[
+    \frac{2^{64}}{10^{22}} \approx 0.00184 \approx 0.18\%
+    \]
+
+    \item \textbf{Granelli di sabbia sulla Terra} ($\approx 10^{18}$--$10^{20}$):  
+    \[
+    \frac{2^{64}}{10^{18}} \approx 18.45 \quad\text{(più grande)}
+    \]
+    \[
+    \frac{2^{64}}{10^{20}} \approx 0.184 \quad\text{(meno del 20\%)}
+    \]
+
+    \item \textbf{Atomi in un corpo umano} ($\approx 7 \times 10^{27}$):  
+    \[
+    \frac{2^{64}}{7 \times 10^{27}} \approx 2.63 \times 10^{-9}
+    \]
+
+    \item \textbf{Atomi nella Terra} ($\approx 10^{50}$) e \textbf{atomi nell'universo osservabile} ($\approx 10^{80}$):  
+    \[
+    \frac{2^{64}}{10^{50}} \approx 1.84 \times 10^{-31}, \quad
+    \frac{2^{64}}{10^{80}} \approx 1.84 \times 10^{-61}
+    \]
+\end{itemize}
+
+\subsection*{Sintesi}
+\begin{itemize}
+    \item $2^{64} \approx 1.8447 \times 10^{19}$.
+    \item Molto più grande dei secondi dall'inizio dell'universo e della popolazione terrestre.
+    \item Molto più piccolo del numero di atomi in un corpo umano, della Terra o dell'universo.
+    \item Rispetto a quantità intermedie (granelli di sabbia, numero totale di stelle nell'universo) il confronto dipende dalla stima.
+\end{itemize}
+
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1.1\textwidth]{split_esempio.png}
+    \caption{Esempio di divisione degli attributi}
+    \label{fig:split_atrr}
+\end{figure}
+
+\subsection{Apprendimento negli alberi di decisione}
+Gli alberi di decisione performa la ERM: Minimizazione
+Empririca del Rischio, con diverse funzioni di perdita 
+dipendenti dalle task.
+
+\subsubsection{Alberi di classificazione}
+\begin{itemize}
+    \item ERM: minimizza l'errore di classificazione
+        empirico - (0-1) loss
+        \begin{equation}
+            R_{emp}(g) = \frac{\sum_{i=1}^n{1(y_i \ne g(x_i))}}{n} 
+        \end{equation}
+    \item La perdita 0-1 è:
+        \begin{equation}
+            L(y,g(x)) = 
+            \begin{cases}
+                    0, \quad if \ y = g(x) \\
+                    19, \quad if \ y \ne g(x)
+                \end{cases}
+        \end{equation}
+    \item La Figura \ref{fig:loss_0_1} mostra un esempio di funzione di perdita
+        0-1. Ma ha un problema: non è differenziabile, in 
+        quanto non continua, e quindi non ha minimo
+    \item Allora ERM attua un workaround usando funzioni di 
+        perdita surrogate:
+        \begin{itemize}
+            \item Più facili da computare
+            \item Differenziabili o più regolari in termini
+                di probabilità di classe
+            \item Correla bene con perdite 0-1
+        \end{itemize}
+    \item Queste approssimazioni misurano quanto un nodo
+        è sporco, ossia quanto le etichette delle classi sono
+        mischiate
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{loss01.png}
+    \caption{Esempio di funzione di perdita 0-1}
+    \label{fig:loss_0_1}
+\end{figure}
+
+\subsubsection{Alberi di regressione}
+\begin{itemize}
+    \item ERM: minimizza l'errore medio quadratico MSE
+         \begin{equation}
+            R_{emp}(g) = \frac{\sum_{i=1}^n{(y_i - g(x_i))^2}}{n} 
+        \end{equation}
+    \item La funzione di perdita quadratica è mostrata
+        nella Figura \ref{fig:loss_squared}
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{loss_squared.png}
+    \caption{Esempio di funzione di perdita quadratica}
+    \label{fig:loss_squared}
+\end{figure}
+
+\subsection{Apprendere alberi di decisione semplici è NP-Difficile}
+
+L'apprendimento dell'albero di decisione più semplice (più piccolo) è un problema \textbf{NP-completo}.  
+
+\subsubsection{Approccio euristico top-down}
+\begin{itemize}
+    \item Si parte da un albero di decisione vuoto.
+    \item Si seleziona il prossimo attributo (feature) migliore per lo split.
+    \item Si procede ricorsivamente.
+\end{itemize}
+Si interrompe la crescita top-down dell'albero di decisione al punto in cui l'albero raggiunge la dimensione minima accettabile. \textbf{Perché?}  
+
+\subsubsection{Rasoio di Occam}
+Preferire l'ipotesi più semplice che si adatti ai dati.
+\begin{center}
+\textit{Non sunt multiplicanda entia praeter necessitatem.}
+\end{center}
+
+\subsection{Overfitting e Underfitting}
+\subsubsection{Modello vuoto}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{modello_vuoto.png}
+    \caption{Modello vuoto}
+    \label{fig:modello_vuoto}
+\end{figure}
+
+\subsubsection{Modello di regressione lineare}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{modello_regressione.png}
+    \caption{Modello di regressione lineare}
+    \label{fig:modello_reg_lin}
+\end{figure}
+
+
+\subsubsection{Modello polinomiale}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{modello_polinomiale.png}
+    \caption{Modello polinomiale}
+    \label{fig:modello_pol}
+\end{figure}
+
+\subsubsection{Effetti del bad fitting}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{bad_fitting.png}
+    \caption{Bad fitting}
+    \label{fig:bad_fitting}
+\end{figure}
+
+\subsubsection{Overfitting}
+\begin{itemize}
+    \item Per evitare l'overfitting:
+        \begin{itemize}
+            \item Fermare la crescita dell'albero quando
+                la divisione dei dati non è significativa
+            \item Crescita completa dell'albero, seguita da
+                post-potatura
+        \end{itemize}
+    \item Come selezionare il miglior albero:
+        \begin{itemize}
+            \item Misurare le performance sul dataset
+                di allenamento
+            \item Misurare le performance su un set di dati
+                di convalida autonomo
+        \end{itemize}
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{overfitting.png}
+    \caption{Overfitting}
+    \label{fig:overfitting}
+\end{figure}
+
+\subsection{Algoritmo base per l'allenamento dei decision tree}
+
+\begin{algorithm}[H]
+\caption{Costruzione di un Albero Decisionale}
+\begin{algorithmic}[1]
+\State nodo $\gets$ radice dell'albero
+\Procedure{BuildTree}{nodo, Esempi, Attributi}
+    \If{tutti gli esempi hanno la stessa classe}
+        \State nodo.classe $\gets$ classe comune
+        \State \Return
+    \EndIf
+    \If{Attributi è vuoto}
+        \State nodo.classe $\gets$ classe più frequente negli esempi
+        \State \Return
+    \EndIf
+    \State A $\gets$ seleziona l'attributo "migliore" tra Attributi
+    \State nodo.attributo $\gets$ A
+    \For{ogni valore v di A (o intervallo se continuo)}
+        \State Esempi\_v $\gets$ esempi con A = v
+        \State crea un nodo figlio per Esempi\_v
+        \State \Call{BuildTree}{nodo figlio, Esempi\_v, Attributi senza A}
+    \EndFor
+\EndProcedure
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Costruzione dei decision tree dai dati}
+
+\begin{itemize}
+    \item Abbiamo visto che un albero decisionale corrisponde a una formula logica
+    \item Quindi, invece di apprendere formule, possiamo apprendere alberi decisionali
+    \item Ma come possiamo apprendere alberi decisionali?
+    \item Cioè, data la tabella con gli esempi, come possiamo creare automaticamente un albero decisionale?
+    \item Dovrebbe essere consistente con gli esempi
+    \item E cerchiamo anche di costruire un albero piccolo
+\end{itemize}
+
+\subsection{CART - 1984}
+CART è un algoritmo ricorsivo che divide i dati in maniera dicotomica: 
+\textbf{recursive binary splitting}.
+\begin{itemize}
+    \item Ad ogni nodo CART cerca per la migliore divisione tra tutte le possibili
+        feature e treshholds, creando ad ogni split due nodi
+    \item Lo split migliore è scelto sulla base del: \textbf{Gini(impurity) Index}, 
+        un tipo di Splitting Criteria.
+\end{itemize} 
+
+\subsubsection{Gini Index}
+È una misurazione di quanto sia puro o impuro un nodo in un albero di classificazione.
+Misura quindi, a livello dei nodi, la distribuzione di probabilità associata alle classi.\\
+L'obiettivo è capire quanto bene un certo attributo $A$ separi una classe.\\[6pt]
+
+Sia:
+\begin{itemize}
+    \item $A$ un attributo sul quale stiamo eseguendo il calcolo dell'indice;
+    \item $J$ il numero totale delle classi nel dataset;
+    \item $p_i$ la proporzione di elementi della classe $i$ nel nodo considerato,
+          ossia il numero di elementi della classe $i$ diviso per il numero totale di elementi;
+    \item $p_k$ la proporzione di elementi delle classi che non sono la classe $i$,
+          ossia tutte le classi $k \ne i$ nel nodo considerato.
+\end{itemize}
+
+\begin{equation}
+\text{Gini}(A) = \sum_{i=1}^{J} \Big( p_i \sum_{k \neq i} p_k \Big)
+\end{equation}
+
+Per ogni classe $i$, prendiamo la probabilità di appartenere a quella classe ($p_i$)
+e la moltiplichiamo per la probabilità di appartenere a una classe diversa 
+$\left(\sum_{k \neq i} p_k\right)$. 
+
+\begin{equation}
+\text{Gini}(A) = \sum_{i=1}^{J} \big( p_i (1 - p_i) \big)
+\end{equation}
+
+Poiché la somma di tutte le probabilità è 1, la probabilità di \emph{non essere} nella classe $i$ 
+è $(1 - p_i)$. 
+Questa espressione misura la probabilità che due elementi scelti a caso appartengano a classi diverse.
+
+\begin{equation}
+\text{Gini}(A) = \sum_{i=1}^{J} (p_i - p_i^2)
+\end{equation}
+
+Espandiamo la parentesi: ogni termine $(p_i - p_i^2)$ rappresenta la “parte impura” dovuta alla classe $i$.
+
+\begin{equation}
+\text{Gini}(A) = \sum_{i=1}^{J} p_i - \sum_{i=1}^{J} p_i^2
+\end{equation}
+
+Separiamo la somma in due parti: la prima somma $\sum p_i$ vale sempre 1,
+mentre la seconda $\sum p_i^2$ misura quanto la distribuzione delle classi è concentrata.
+
+\begin{equation}
+\text{Gini}(A) = 1 - \sum_{i=1}^{J} p_i^2
+\end{equation}
+
+Forma finale: l’indice di Gini è $1$ meno la somma dei quadrati delle probabilità delle classi. \\[4pt]
+Se una sola classe domina, $\sum p_i^2 \approx 1 \Rightarrow$ Gini basso (nodo puro).\\
+Se le classi sono distribuite in modo uniforme, $\sum p_i^2$ è più piccolo $\Rightarrow$ Gini alto (nodo impuro).\\
+
+\subsubsection{Studio delle impurità}
+\begin{itemize}
+    \item La massima impurità è: 0
+    \item La massima impurità è: (m-1)/m con m classi
+    \item CART gestisce dati numerici bene ma non funziona bene con attriubuti categorici
+        con più di 2 valori 
+    \item Se avessimo attributi categorici con k distinti valori:
+        \begin{itemize}
+            \item Il numero di possibili divisioni sono $2^{k-1}-1$
+            \item Se avessimo k=5 avremmo $2^4-1=15$ potenziali divisioni
+            \item Se avessimo k=10 avremmo $2^9-1=511$ potenziali divisioni
+        \end{itemize}
+\end{itemize}
+
+\subsection{ID3 - Iterative Dichotomiser 3 (1986)}
+\begin{itemize}
+    \item Algoritmo con approccio \textbf{top-down} per la costruzione di un \emph{multi-way decision tree}.
+    \item Ad ogni step sceglie la feature che massimizza la riduzione dell’entropia del sistema.
+    \item Si basa sulla \textbf{teoria dell’informazione} di Shannon.
+\end{itemize}
+
+\subsubsection{Entropia}
+L’\emph{entropia} misura l’incertezza o la quantità media di informazione necessaria per identificare la classe di un elemento scelto casualmente da un insieme $S$.
+
+\begin{itemize}
+    \item Se tutti gli elementi appartengono alla stessa classe, l’entropia è $0$ (nessuna incertezza).
+    \item Se le classi sono equamente distribuite, l’entropia è massima (massima incertezza).
+\end{itemize}
+
+\begin{itemize}
+    \item L’entropia rappresenta il numero medio minimo di bit necessari per identificare in modo univoco la classe di un elemento in $S$, usando una codifica binaria ottimale (Shannon-Fano, Huffman, ecc.).
+    \item Se una classe è molto più frequente delle altre, la codifica ottimale assegnerà a essa una rappresentazione più corta in bit.
+    \item Ad esempio, se nel 90\% dei casi la classe è positiva $(+)$ e nel 10\% negativa $(-)$:
+    \begin{itemize}
+        \item Si può codificare la classe $+$ con un singolo bit $0$.
+        \item La classe $-$ con due bit, ad esempio $10$.
+        \item In media, serviranno $L = 0.9 \cdot 1 + 0.1 \cdot 2 = 1.1$ bit.
+    \end{itemize}
+    \item Questo concetto è detto \textbf{shortest-length encoding}, introdotto da Shannon.
+\end{itemize}
+\subsubsection{Entropia di shannon}
+
+\begin{equation}
+    \text{Entropy}(S) = -p_{\oplus}\log_2 p_{\oplus} - p_{\ominus}\log_2 p_{\ominus}
+\end{equation}
+
+\begin{itemize}
+    \item Secondo la teoria dell’informazione di Shannon, l’informazione associata a un evento con probabilità $p$ è:
+    \begin{equation}
+        I(p) = -\log_2(p)
+    \end{equation}
+    che rappresenta il numero medio minimo di bit necessari per codificarlo.
+\end{itemize}
+
+\subsubsection{Entropia condizionata e information gain}
+
+\begin{equation}
+    \text{Information-gain}(S;A)= \text{Entropy}(S) - \text{Entropy}(S | A)
+\end{equation}
+
+\subsubsection{Obiettivo dell’algoritmo:}
+\begin{itemize}
+    \item Ridurre progressivamente l’entropia scegliendo gli attributi che producono sottoinsiemi sempre più “puri”.
+    \item Ridurre il numero medio di bit necessari per codificare la classe mantenendo il massimo delle informazioni utili.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1.2\textwidth]{tabella_classi.png}
+    \caption{Esempio di una tabella di classi}
+    \label{fig:tabella_classi}
+\end{figure}
+
+\paragraph{Esempio pratico:}
+\begin{itemize}
+    \item Abbiamo 4 esempi con classe \texttt{yes} e 6 con classe \texttt{no}.
+    \begin{itemize}
+        \item $p_{yes} = \frac{4}{10} = 0.4$
+        \item $p_{no} = \frac{6}{10} = 0.6$
+        \item $H(S) = -[0.4 \log_2 0.4 + 0.6 \log_2 0.6] \approx 0.97$ bit
+    \end{itemize}
+    \item Serve quindi in media $\approx 0.97$ bit per codificare la classe: \textbf{alta incertezza}.
+    \item La radice dell’albero deve quindi ridurre al massimo questa incertezza.
+\end{itemize}
+
+\paragraph{Primo split: attributo “età”}
+\begin{itemize}
+    \item \textbf{Young:} 2 yes, 2 no
+    \begin{itemize}
+        \item $p_{yes} = 0.5$, $p_{no} = 0.5$
+        \item $H(S_{young}) = 1$ bit
+    \end{itemize}
+    \item \textbf{Adult:} 3 yes, 0 no
+    \begin{itemize}
+        \item $H(S_{adult}) = 0$ bit
+    \end{itemize}
+    \item \textbf{Elderly:} 0 yes, 3 no
+    \begin{itemize}
+        \item $H(S_{elderly}) = 0$ bit
+    \end{itemize}
+    \item Entropia dopo lo split:
+    \[
+        H(S)_{\text{first-split}} = \frac{4}{10} \cdot 1 + \frac{3}{10} \cdot 0 + \frac{3}{10} \cdot 0 = 0.4 \text{ bit}
+    \]
+    \item Guadagno di informazione:
+    \[
+        \text{Information-gain(età)} = H(S) - H(S|)_{\text{first-split}} = 0.97 - 0.4 = 0.57 \text{ bit}
+    \]
+\end{itemize}
+La Figura \ref{fig:best_split} mostra l'entropia che otterremmo scegliendo 
+un attributo rispetto a un altro per effettuare la divisione del nodo.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{best_split.png}
+    \caption{Confronto dell'entropia per diverse scelte di split}
+    \label{fig:best_split}
+\end{figure}
+
+Dalla Figura \ref{fig:best_split} si osserva che:
+\begin{itemize}
+    \item Lo split su \textit{Humidity} produce un information gain di 0.151
+    \item Lo split su \textit{Wind} produce un information gain di 0.048
+    \item Pertanto, \textit{Humidity} è la scelta migliore per la divisione
+\end{itemize}
+
+La Figura \ref{fig:split_mult} mostra un esempio di split multipli su diversi 
+attributi, dove uno degli split produce nodi puri (entropia = 0).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{split_multiplo.png}
+    \caption{Esempio di split multipli con calcolo dell'information gain}
+    \label{fig:split_mult}
+\end{figure}
+
+In questo scenario, lo split su \textit{Humidity} produce entropia nulla 
+(solo classi positive), mentre gli altri attributi producono entropia maggiore. 
+La Figura \ref{fig:calcolo_entropia} mostra il calcolo dettagliato 
+dell'information gain per ciascun attributo.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{calcolo_entropia.png}
+    \caption{Calcolo dettagliato dell'information gain per attributo}
+    \label{fig:calcolo_entropia}
+\end{figure}
+
+Dall'analisi emerge che \textit{Wind} ha l'information gain più basso (0.019), 
+mentre \textit{Humidity} ha il valore massimo (0.970), risultando quindi 
+l'attributo ottimale per la divisione.
+
+\subsubsection{Variance Impurity}
+
+La \textit{Variance Impurity} è una misura di impurità utilizzabile per problemi 
+di classificazione binaria (due classi). Si calcola come il prodotto delle 
+probabilità delle due classi:
+
+\begin{equation}
+VI(S) = P(C_1) \cdot P(C_2)
+\end{equation}
+
+dove $P(C_1)$ e $P(C_2)$ sono le probabilità delle due classi nell'insieme $S$.
+
+\subsubsection{Proprietà della Variance Impurity}
+
+\begin{itemize}
+    \item \textbf{Valore massimo}: $VI(S) = 0.25$ quando la distribuzione è 
+          perfettamente bilanciata ($P(C_1) = P(C_2) = 0.5$)
+    \item \textbf{Valore minimo}: $VI(S) = 0.0$ quando il nodo è puro 
+          ($P(C_1) = 1.0, P(C_2) = 0.0$ oppure viceversa)
+    \item \textbf{Range}: $VI(S) \in [0, 0.25]$
+\end{itemize}
+
+\subsubsection{Esempi di calcolo}
+
+\begin{enumerate}
+    \item \textbf{Distribuzione bilanciata}: 
+          \[VI(S) = 0.5 \times 0.5 = 0.25\]
+          (massima impurità)
+    
+    \item \textbf{Nodo puro}: 
+          \[VI(S) = 1.0 \times 0.0 = 0.0\]
+          (minima impurità, tutte le istanze appartengono a una sola classe)
+    
+    \item \textbf{Distribuzione sbilanciata}: 
+          \[VI(S) = 0.8 \times 0.2 = 0.16\]
+          (impurità intermedia)
+\end{enumerate}
+
+\subsubsection{Confronto con altre misure di impurità}A causa del calcolo del logaritmo (che può essere costoso o complicato), si utilizza una serie di Taylor per approssimarlo.
+
+La Variance Impurity è computazionalmente più semplice rispetto all'entropia, 
+non richiedendo calcoli logaritmici. Tuttavia, è applicabile solo a problemi 
+binari, mentre l'entropia e l'indice di Gini funzionano con un numero arbitrario 
+di classi.
+
+\subsubsection{Problemi di ID3}
+\begin{itemize}
+    \item L'entropia è teoricamente solida ma costosa $\rightarrow$ a causa del calcolo del logaritmo 
+        (che può essere costoso o complicato), si utilizza una serie di Taylor per approssimarlo.
+    \item L'information-gain è sensibile alle classi sbilanciate
+    \item I baias verso attributi a più valori: l'information-gain preferisce attributi con tanti
+        valori distinti
+\end{itemize}
+
+\subsection{C4.5 - 1993}
+Le principali caratteristiche di C4.5 sono:
+\begin{itemize}
+    \item Gain Ratio
+    \item Gestione di feature continue
+    \item Gestione dei valori mancanti
+    \item Potatura dell’albero (pruning)
+\end{itemize}
+
+\subsubsection{Gain Ratio}
+Il \textbf{Gain Ratio} corregge l'\textit{information gain} dividendo per una quantità detta \textit{Split Information}:
+\begin{equation}
+    \text{Gain-ratio}(S,A) = \frac{\text{Information-gain}(S,A)}{\text{Split-info}(S,A)} = \frac{Entropia(S) - Entropia(S | A)}{-Entropia(S | A)}
+\end{equation} 
+Dividere l'information-gain per la split-info penalizza gli attributi che creano troppe partizioni, evitando di favorire attributi con molti valori distinti.
+
+\subsubsection{Split Information}
+La \textit{Split Information} misura quanto un attributo divide i dati in partizioni.  
+Si calcola considerando ogni valore \(v\) dell’attributo \(A\):
+\begin{equation}
+    \text{Split-info}(S,A) = - Entropy(S | A) = - \sum_{v \in \text{Values}(A)} \frac{|S_v|}{|S|} \log_2\left(\frac{|S_v|}{|S|}\right)
+\end{equation}
+
+\begin{itemize}
+    \item Se l'attributo \(A\) divide i dati in modo equilibrato, il valore di split-info è alto, perché i dati sono distribuiti uniformemente tra i rami.
+    \item Se l'attributo crea partizioni molto sbilanciate, lo split-info è basso, perché la divisione praticamente non distribuisce i dati.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{split-info.png}
+    \caption{Esempi di valori di split-info in diverse partizioni}
+    \label{fig:split_info}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{split_info_vs_info_gain.png} 
+    \caption{Differenze tra Information Gain e Split Information}
+    \label{fig:Si_vs_ig}
+\end{figure}
+
+\subsubsection{Continuous features}
+\begin{algorithm}[H]
+\caption{Selezione della soglia per feature continua}
+\begin{algorithmic}[1]
+\Procedure{BestThreshold}{Feature, Esempi}
+    \State ordina gli esempi in base ai valori di Feature
+    \State soglie $\gets$ insieme vuoto
+    \For{ogni coppia di valori consecutivi $(v_i, v_{i+1})$}
+        \If{classe($v_i$) $\neq$ classe($v_{i+1}$)}
+            \State aggiungi soglia $(v_i + v_{i+1})/2$ a soglie
+        \EndIf
+    \EndFor
+    \State bestIG $\gets$ -$\infty$
+    \State bestThreshold $\gets$ None
+    \For{ogni soglia t in soglie}
+        \State dividi gli esempi in due gruppi: $\leq t$ e $> t$
+        \State calcola IG o Gain Ratio della divisione
+        \If{IG/GR > bestIG}
+            \State bestIG $\gets$ IG/GR
+            \State bestThreshold $\gets$ t
+        \EndIf
+    \EndFor
+    \State \Return bestThreshold
+\EndProcedure
+\end{algorithmic}
+\end{algorithm}
+
+\subsubsection{Limitazioni del Gain Ratio}
+\begin{itemize}
+    \item Il Gain Ratio corregge il bias dell'Information Gain verso attributi con molti valori, ma introduce un nuovo bias verso attributi che dividono poco (split-info basso).
+    \item Se uno split separa un singolo valore raro lasciando quasi tutti gli altri dati in un unico gruppo, il Gain Ratio diventa artificiosamente alto.
+    \item Questo può portare a scegliere divisioni sbilanciate e poco informative, peggiorando la generalizzazione del modello.
+\end{itemize}
+
+\subsubsection{Soluzione di C4.5 al problema del Gain Ratio}
+\begin{itemize}
+    \item C4.5 non seleziona direttamente l'attributo con il gain-ratio più alto.
+    \item Prima filtra gli attributi con information-gain molto basso.
+    \item Tra quelli rimanenti, seleziona l'attributo con il gain-ratio più alto.
+    \item In questo modo si riduce il rischio di scegliere attributi con split-info minimo che producono split poco informativi.
+\end{itemize}
+
+\subsubsection{Gestione dei valori mancanti}
+
+\paragraph{Durante il training:}
+\begin{itemize}
+    \item Le istanze con valori mancanti non vengono scartate.
+    \item C4.5 stima la probabilità di ciascun valore possibile dell'attributo mancante basandosi sui valori noti del dataset.
+    \item Nel calcolo di information-gain o gain-ratio, l'istanza contribuisce frazionalmente a ciascun ramo, pesata dalle probabilità stimate.
+    \item Esempio: attributo Color = \{Red, Blue, Green\}, istanza con Color mancante. Se 50\% degli altri esempi sono Red, 30\% Blue, 20\% Green, l'istanza contribuisce 0.5 a Red, 0.3 a Blue, 0.2 a Green.
+\end{itemize}
+
+\paragraph{Durante l'inferenza:}
+\begin{itemize}
+    \item Se un test instance ha un valore mancante per l'attributo del nodo corrente:
+        \begin{itemize}
+            \item L'istanza viene inviata lungo tutti i rami del nodo, pesata dalle probabilità dei rami.
+            \item La classe finale è calcolata come voto pesato su tutti i rami.
+        \end{itemize}
+    \item Esempio:
+    \begin{itemize}
+        \item Split nodo su Color: Red 60\%, Blue 30\%, Green 10\%.
+        \item Branch Class: Red (0.8 A, 0.2 B), Blue (0.4 A, 0.6 B), Green (0.5 A, 0.5 B)
+        \item P(y347=A) = 0.6*0.8 + 0.3*0.4 + 0.1*0.5 = 0.65
+        \item P(y347=B) = 0.35
+    \end{itemize}
+\end{itemize}
+
+\subsubsection{Potatura (Pruning) in C4.5}
+\begin{itemize}
+    \item Gli alberi possono diventare molto complessi e overfittare i dati di training.
+    \item \textbf{Subtree replacement}:
+    \begin{algorithm}[H]
+\caption{Pruning di un Albero Decisionale in C4.5}
+\begin{algorithmic}[1]
+\Procedure{PruneTree}{Nodo}
+    \If{Nodo è foglia}
+        \State \Return
+    \EndIf
+    \For{ogni figlio F di Nodo}
+        \State \Call{PruneTree}{F} \Comment{Pruning ricorsivo sui discendenti}
+    \EndFor
+
+    \State erroreSubtree $\gets$ calcola l'errore del sottoalbero su training
+    \State erroreLeaf $\gets$ calcola l'errore se sostituiamo Nodo con foglia (classe maggioritaria)
+    
+    \If{erroreLeaf $\leq$ erroreSubtree}
+        \State sostituisci Nodo con foglia di classe maggioritaria
+    \EndIf
+\EndProcedure
+\end{algorithmic}
+\end{algorithm}
+\end{itemize}
+
+\subsection{Algoritmi dei decision tree - riassunto}
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1.1\textwidth]{riassunto_DT.png}
+    \caption{Tabella dei vari algoritmi per i decision tree}
+    \label{fig:tab:DT}
+\end{figure}

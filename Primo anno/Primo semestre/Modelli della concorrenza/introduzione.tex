@@ -1,0 +1,80 @@
+\section{Concorrenza}
+La computazione può essere \textbf{modellata} in più modi:
+    \begin{itemize}
+        \item Una cellula - \textbf{concorenza asincrona}
+        \item Orchestra, ochestrata da un orchestratora
+         - \textbf{concorenza sincrona}
+        \item Processo multicore
+        \item Squadra antincendio
+    \end{itemize}
+
+\textbf{Caratteristiche} della concorrenza:
+    \begin{enumerate}
+        \item Competizione per l'accesso a risorse condivise
+        \item Cooperazione per un fine comune
+        \item Coordinamento di attività diverse
+        \item Sincronia/asincronia
+    \end{enumerate}
+
+\section{Obbiettivo e invariante di ciclo}
+\textbf{\color{purple} Dato un programma imperativo $\rightarrow$ dimostrare che sia corretto}
+
+\begin{lstlisting}[language=Java, frame=none]
+int f(int v[], int n) {
+    int x = v[0], h = 1;
+    while (h < n) {
+        if (x < v[h]) {
+            x = v[h];
+        }
+        h = h + 1;
+    }
+    return x;
+}
+\end{lstlisting}
+Definiamo formalmente cosa fa il programma $\forall$ elemento dell'array :\\
+\[
+\forall i \in \{0,\dots,n+1\}: x \le v[i] \wedge \exists k \in \{0,\dots,n-1\}: x = v[k]
+\]
+Definiamo formalmente ora cosa fa il programma $\forall$ elemento esattamente
+alla fine di ogni iterazione del ciclo :\\
+\[
+\forall i \in \{0,\dots,n-1\}: x \in Z \wedge \forall k \in \{0,\dots,i-1\}: 
+x \le v[k] \wedge \exists k \in \{0,\cdots,i-1\}: x = v[k]
+\]
+Siccome la formula è vera al termine di ogni iterazione allora si può dire 
+che tale formula è una  $\rightarrow$ \textbf{\color{purple} invariante di ciclo}
+
+\subsection{Esempio che calcola la somma dei primi k+1 numeri dispari}
+
+\begin{lstlisting}[frame=none]
+int f(int k) {
+    int n:=0, x:=1, s:=x;
+    while n < k do 
+        x:=x+2;
+        s:=s+x;
+        n:=n+1;
+    end while;
+}
+\end{lstlisting}
+Siccome:
+\[
+\begin{array}{c|c|c}
+n & x & s \\
+\hline
+0 & 1 & 1 \\
+1 & 3 & 4 \\
+2 & 5 & 9 \\
+3 & 7 & 16 \\
+4 & 9 & 25 \\
+5 & 11 & 36
+\end{array}
+\]
+Allora:
+\begin{equation}\label{eq:esempio-di-invariante}
+    s = (k+1)^2
+\end{equation}
+Ma allora vale anche per ogni numero intermedio prima della fine del ciclo:
+\begin{equation}
+    s = (n+1)^2
+\end{equation}
+Allora la formula \eqref{eq:esempio-di-invariante} è una \textbf{\color{purple} invariante di ciclo}.

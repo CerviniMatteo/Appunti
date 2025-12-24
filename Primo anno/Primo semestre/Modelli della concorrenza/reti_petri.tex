@@ -1,0 +1,2451 @@
+\section{Cos'è una rete di petri?}
+\begin{figure}[H]
+    \begin{center}
+        \includegraphics[width=0.7\textwidth]{rdp1.png}
+    \end{center}
+\end{figure}
+\includepdf[pages=3-]{rdp.pdf}
+\section{Configurazione di una rete di petri o Sistema di transizioni etichettate}
+In una configurazione o stato globale ogni posto
+è uno stato locale.
+Lo stato globale è l'insieme dei posti occupati:
+\begin{figure}[H]
+\centering
+\begin{minipage}{0.35\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{esempio_rete_petri.png}
+    \caption*{Rete di Petri di esempio}
+\end{minipage}
+\hfill
+\begin{minipage}{0.60\textwidth}
+    \centering
+    \resizebox{\textwidth}{!}{
+        \begin{tikzpicture}[>=latex, auto, node distance=40mm,
+        every state/.style={draw, rectangle, rounded corners=3mm, minimum height=10mm,
+        minimum width=25mm, fill=purple!10}]
+            \node[state] (C0) {\{p,q\}};
+            \node[state, above of=C0] (C1) {\{p,u\}};
+            \node[state, right of=C0] (C2) {\{s,q\}};
+            \node[state, left of=C0] (C3) {\{r,q\}};
+            \node[state, below of=C0] (C4) {\{p,v\}};
+            \node[state, left of=C1] (C5) {\{r,u\}};
+            \node[state, left of=C3] (C6) {\{z\}};
+            \node[state, right of=C1] (C7) {\{s,u\}};
+            \node[state, left of=C4] (C8) {\{s,v\}};
+
+            % Transizioni
+            \path[->] (C0) edge node {c} (C1);
+            \path[->] (C0) edge node {b} (C2);
+            \path[->] (C0) edge node {a} (C3);
+            \path[->] (C0) edge node {d} (C4);
+            \path[->] (C1) edge node {a} (C5);
+            \path[->] (C3) edge node {c} (C5);
+            \path[->] (C5) edge node {e} (C6);
+            \path[->] (C1) edge node {b} (C7);
+            \path[->] (C4) edge node {b} (C8);
+            \path[->] (C8) edge node {f} (C6);
+        \end{tikzpicture}
+    }
+    \caption*{Sistema di transizioni dalla coppia di posti \((p,q)\)}
+\end{minipage}
+\end{figure}
+
+% Testo sotto le minipage
+Un sistema di transizioni partendo dalla coppia di posti \((p,q)\) nel caso in cui siano abilitati entrambi è mostrato nella figura sopra.
+
+
+\subsection{Esempi}
+\subsubsection{Fork-Join}
+
+\begin{equation}
+\resizebox{0.65\linewidth}{!}{
+\begin{tikzpicture}[->, >=stealth, node distance=1.2cm, auto]
+
+    %---------------------------
+    % Automa di FORK
+    %---------------------------
+    \node[state] (F0) {$\bullet$};
+
+    \node[state, rectangle] (F1) [right=of F0] {};
+    \node at ($(F1)+(0,0.8)$) {\textbf{a}};
+
+    \node[state] (F2) [above=of F1, xshift=2cm] {};
+    \node[state] (F3) [below=of F1, xshift=2cm] {};
+
+    \node[state, rectangle] (F4) [right=of F2] {};
+    \node at ($(F4)+(0,0.8)$) {\textbf{b}};
+
+    \node[state, rectangle] (F5) [right=of F3] {};
+    \node at ($(F5)+(0,0.8)$) {\textbf{c}};
+
+    \node[state] (F6) [right=of F4] {};
+    \node[state] (F7) [right=of F5] {};
+
+    \node[state, rectangle] (F8) [right=of F0, xshift=8cm] {};
+    \node at ($(F8)+(0,0.8)$) {\textbf{d}};
+
+    \node[state] (F9) [right=of F8] {};
+
+    % Archi
+    \path (F0) edge node{\textbf{\color{purple}Fork}} (F1);
+    \path (F1) edge node{} (F2);
+    \path (F1) edge node{} (F3);
+    \path (F2) edge node{} (F4);
+    \path (F3) edge node{} (F5);
+    \path (F4) edge node{} (F6);
+    \path (F5) edge node{} (F7);
+    \path (F6) edge node{\textbf{\color{purple}Join}} (F8);
+    \path (F7) edge node[right]{\textbf{\color{purple}Join}} (F8);
+    \path (F8) edge node{} (F9);
+
+\end{tikzpicture}
+}
+\end{equation}
+Si noti che b e c siano indipendenti, ma possono essere eseguiti concorrentemente?
+
+\subsubsection{Produttore e consumatore}
+
+\begin{equation}
+\resizebox{0.75\linewidth}{!}{
+\begin{tikzpicture}[->, >=stealth, node distance=1.2cm, auto]
+
+    \node[state,rectangle] (F0) {};
+    \node[state] (F1) [above=of F0, xshift=2cm] {};
+    \node[state] (F2) [below=of F0, xshift=2cm] {};
+    \node[state,rectangle] (F3) [right=of F0, xshift=2cm] {};
+    \node[state] (F4) [right=of F1, xshift=2cm] {};
+    \node at ($(F4)+(0,0.8)$) {\textbf{pieno}};
+    \node[state] (F5) [right=of F2, xshift=2cm] {$\bullet$};
+    \node at ($(F5)+(0,0.8)$) {\textbf{vuoto}};
+    \node[state,rectangle] (F6) [right=of F3, xshift=2cm] {};
+    \node[state] (F7) [above=of F6, xshift=2cm] {$\bullet$};
+    \node[state] (F8) [below=of F6, xshift=2cm] {};
+    \node[state,rectangle] (F9) [right=of F6, xshift=2cm] {};
+
+    % Archi
+    \path (F1) edge node[left]{\textbf{\color{purple}produce}} (F0);
+    \path (F0) edge node{} (F2);
+    \path (F2) edge node{} (F3);
+    \path (F3) edge node[right]{\textbf{\color{purple}deposita}}  (F1);
+    \path (F3) edge node{} (F4);
+    \path (F5) edge node{} (F3);
+    \path (F7) edge node[left]{\textbf{\color{purple}preleva}} (F6);
+    \path (F4) edge node{} (F6);
+    \path (F6) edge node{} (F5);
+    \path (F8) edge node[right]{\textbf{\color{purple}consuma}}  (F9);
+    \path (F9) edge node{} (F7);
+    \path (F6) edge node{} (F8);
+\end{tikzpicture}
+}
+\end{equation}
+Questo modello è uguale alla pipeline che modellava il problema dei pompieri ma ha solo 2 step
+\subsubsection{Mutua esclusione}
+\begin{equation}
+\resizebox{0.75\linewidth}{!}{
+\begin{tikzpicture}[->, >=stealth, node distance=1.2cm, auto]
+
+    \node[state,rectangle] (F0) {};
+    \node at ($(F0)+(0,0.8)$) {$a_1$};
+    \node[state] (F1) [above=of F0, xshift=2cm] {$\bullet$};
+    \node at ($(F1)+(0,0.8)$) {$snc_1$};
+    \node[state] (F2) [below=of F0, xshift=2cm] {};
+    \node at ($(F2)+(0,-0.8)$) {$sc_1$};
+    \node[state,rectangle] (F3) [right=of F0, xshift=2cm] {};
+    \node at ($(F3)+(0,0.8)$) {$b_1$};
+    \node[state] (F4) [right=of F1, xshift=2cm] {$\bullet$};
+    \node at ($(F4)+(0,0.8)$) {\textbf{libera}};
+    \node[state,rectangle] (F6) [right=of F3, xshift=2cm] {};
+    \node at ($(F6)+(0,0.8)$) {$a_2$};
+    \node[state] (F7) [above=of F6, xshift=2cm] {$\bullet$};
+    \node at ($(F7)+(0,0.8)$) {$snc_2$};
+    \node[state] (F8) [below=of F6, xshift=2cm] {};
+    \node at ($(F8)+(0,-0.8)$) {$sc_2$};
+    \node[state,rectangle] (F9) [right=of F6, xshift=2cm] {};
+    \node at ($(F9)+(0,0.8)$) {$b_2$};
+
+    % Archi
+    \path (F1) edge node[left]{}(F0);
+    \path (F0) edge node{} (F2);
+    \path (F2) edge node{} (F3);
+    \path (F3) edge node[right]{}  (F1);
+    \path (F4) edge node{} (F3);
+    \path (F7) edge node[left]{}(F6);
+    \path (F4) edge node{} (F6);
+    \path (F8) edge node[right]{}(F9);
+    \path (F9) edge node{} (F7);
+    \path (F6) edge node{} (F8);
+    \path (F0) edge node{} (F4);
+    \path (F9) edge node{} (F4);
+\end{tikzpicture}
+}
+\end{equation}
+Scriviamo il suo sistema di transizioni etichettato:
+\begin{equation}
+    \begin{tikzpicture}[>=latex, auto, node distance=40mm,
+    every state/.style={draw, rectangle, rounded corners=3mm, minimum height=10mm,
+    minimum width=25mm, fill=purple!10}]
+        \node[state] (C0) {$\{snc_1,snc_2,libera\}$};
+        \node[state, below of=C0,xshift=-2cm] (C1) {$\{sc1_,snc_2\}$};
+        \node[state, right of=C1,xshift=1cm] (C2) {$\{snc_1,sc_2\}$};
+
+        % Transizioni Processo 1
+        \path[->] (C0) edge[bend left] node[left] {$b_1$} (C1);
+        \path[->] (C1) edge[bend left] node[left] {$a_1$} (C0);
+        \path[->] (C0) edge[bend left] node[right] {$a_2$} (C2);
+        \path[->] (C2) edge[bend left] node[right] {$b_2$} (C0);
+    \end{tikzpicture}
+\end{equation}
+
+In nessun caso i due processi sono eseguiti contemporaneamente.
+Abbiamo un PROBLEMA $\rightarrow$ \textbf{\color{purple}starvation}\\\\
+Apportiamo delle modifiche:
+\begin{equation}
+\resizebox{0.75\linewidth}{!}{
+\begin{tikzpicture}[->, >=stealth, node distance=1.2cm, auto]
+
+    \node[state,rectangle] (F0) {};
+    \node at ($(F0)+(0,0.8)$) {$a_1$};
+    \node[state] (F1) [above=of F0, xshift=2cm] {$\bullet$};
+    \node at ($(F1)+(0,0.8)$) {$snc_1$};
+    \node[state] (F2) [below=of F0, xshift=2cm] {};
+    \node at ($(F2)+(0,-0.8)$) {$sc_1$};
+    \node[state,rectangle] (F3) [right=of F0, xshift=2cm] {};
+    \node at ($(F3)+(0,0.8)$) {$b_1$};
+    \node[state] (F4) [right=of F1, xshift=2cm] {$\bullet$};
+    \node at ($(F4)+(0,0.8)$) {\textbf{libera}};
+    \node[state] (F5) [right=of F2, xshift=2cm] {$\bullet$};
+    \node at ($(F5)+(0,-0.8)$) {\textbf{occupata}};
+    \node[state,rectangle] (F6) [right=of F3, xshift=2cm] {};
+    \node at ($(F6)+(0,0.8)$) {$a_2$};
+    \node[state] (F7) [above=of F6, xshift=2cm] {$\bullet$};
+    \node at ($(F7)+(0,0.8)$) {$snc_2$};
+    \node[state] (F8) [below=of F6, xshift=2cm] {};
+    \node at ($(F8)+(0,-0.8)$) {$sc_2$};
+    \node[state,rectangle] (F9) [right=of F6, xshift=2cm] {};
+    \node at ($(F9)+(0,0.8)$) {$b_2$};
+
+    % Archi
+    \path (F1) edge node[left]{}(F0);
+    \path (F0) edge node{} (F2);
+    \path (F2) edge node{} (F3);
+    \path (F3) edge node[right]{}  (F1);
+    \path (F4) edge node{} (F3);
+    \path (F7) edge node[left]{}(F6);
+    \path (F4) edge node{} (F6);
+    \path (F6) edge node{} (F5);
+    \path (F8) edge node[right]{}(F9);
+    \path (F9) edge node{} (F7);
+    \path (F6) edge node{} (F8);
+    \path (F3) edge node{} (F5);
+    \path (F0) edge node{} (F4);
+    \path (F9) edge node{} (F4);
+    \path (F5) edge node{} (F0);
+    \path (F5) edge node{} (F9);
+\end{tikzpicture}
+}
+\end{equation}
+Il sistema di transizione ora evita ora lo starvation?
+
+Che lo faccia o non lo faccia, è isomorfo a quello precedente
+
+\subsubsection{Produttore e consumatore con buffer di dimenione 2}
+\begin{equation}
+\resizebox{0.80\linewidth}{!}{
+    \begin{tikzpicture}[->, >=stealth, auto]
+
+    \node[state,rectangle] (F0) {};
+    \node at ($(F0)+(-0.8,0)$) {\textbf{p}};
+    \node[state] (F1) [above=of F0, xshift=2cm] {};
+    \node[state] (F2) [below=of F0, xshift=2cm]{};
+    \node[state,rectangle] (F3) [right=of F0,xshift=2cm] {};
+    \node at ($(F3)+(-0.8,0)$) {\textbf{d}};
+    \node[state] (F4) [right=of F3] {};
+    \node[state,rectangle] (F6) [right=of F4] {};
+    \node[state] (F5) [right=of F6] {};
+    \node[state, rectangle] (F10) [right=of F5] {};
+    \node at ($(F10)+(-0.2  ,0.8)$) {\textbf{preleva}};
+    \node[state] (F7) [above=of F10,, xshift=2cm] {};
+    \node[state] (F8) [below=of F10,, xshift=2cm] {};
+    \node[state,rectangle,xshift=2cm] (F9) [right=of F10] {};
+    \node at ($(F9)+(-0.2,0.8)$) {\textbf{consuma}};
+
+    % Archi
+    \path (F0) edge node{} (F1);
+    \path (F1) edge node{} (F3);
+    \path (F3) edge node{} (F2);
+    \path (F2) edge node{}(F0);
+    \path (F3) edge node{} (F4);
+    \path (F4) edge node{} (F6);
+    \path (F6) edge node{} (F5);
+    \path (F5) edge node{} (F10);
+    \path (F7) edge node{} (F10);
+    \path (F10) edge node{} (F8);
+    \path (F9) edge node{} (F7);
+    \path (F8) edge node{} (F9);
+\end{tikzpicture}
+}
+\end{equation}
+Però il buffer deve "scorrere".
+
+Ne scriviamo una nuova versione;
+\begin{equation}
+\resizebox{0.75\linewidth}{!}{
+\begin{tikzpicture}[->, >=stealth, auto]
+
+    \node[state,rectangle] (F0) {};
+    \node at ($(F0)+(-0.8,0)$) {\textbf{p}};
+    \node[state] (F1) [above=of F0, xshift=2cm] {};
+    \node[state] (F2) [below=of F0, xshift=2cm]{};
+    \node[state,rectangle] (F3) [right=of F0,xshift=2cm] {};
+    \node at ($(F3)+(-0.8,0)$) {$\textbf{d}_1$};
+    \node[state] (F4) [right=of F2, xshift=1cm] {};
+    \node[state,rectangle] (F6) [right=of F1,xshift=1cm] {};
+    \node at ($(F6)+(0,0.8)$) {$\textbf{d}_2$};
+    \node[state] (F5) [right=of F6] {};
+    \node[state, rectangle] (F10) [right=of F3, xshift=3cm] {};
+    \node at ($(F10)+(-1.4,0)$) {$\textbf{preleva}_\textbf{1}$};
+    \node[state] (F7) [above=of F10,, xshift=2cm] {};
+    \node[state] (F8) [below=of F10,, xshift=2cm] {};
+    \node[state,rectangle,xshift=2cm] (F9) [right=of F10] {};
+    \node[state,rectangle] (F11) [right=of F4] {};
+    \node at ($(F9)+(-0.4,0.8)$) {\textbf{consuma}};
+    \node at ($(F11)+(0,-0.8)$) {$\textbf{preleva}_\textbf{2}$};
+
+    % Archi
+    \path (F0) edge node{} (F1);
+    \path (F1) edge node{} (F3);
+    \path (F3) edge node{} (F2);
+    \path (F2) edge node{}(F0);
+    \path (F3) edge node{} (F4);
+    \path (F6) edge node{} (F5);
+    \path (F6) edge[bend left] node{} (F2);
+    \path (F1) edge node{} (F6);
+    \path (F4) edge node{} (F11);
+    \path (F5) edge node{} (F10);
+    \path (F7) edge node{} (F10);
+    \path (F10) edge node{} (F8);
+    \path (F9) edge node{} (F7);
+    \path (F8) edge node{} (F9);
+    \path (F11) edge node{} (F8);
+    \path (F7) edge[bend left] node{} (F11);
+    
+\end{tikzpicture}
+}
+\end{equation}
+
+\subsubsection{Processi comunicanti}
+\begin{equation}
+\resizebox{0.5\textwidth}{!}{
+\begin{tikzpicture}[->, >=stealth, node distance=1.2cm, auto]
+
+    % Nodi principali
+    \node[state] (F0) {};
+    \node[state] (F1) [right=of F0, xshift=4cm] {};
+    \node[state, rectangle] (F2) [below=of F0] {};
+    \node[state, rectangle] (F3) [below=of F1] {};
+    \node[state] (F4) [below=of F2] {};
+    \node[state] (F5) [below=of F3] {};
+    \node[state, rectangle] (F6) [below=of F4] {};
+    \node[state, rectangle] (F7) [below=of F5] {};
+    \node[state] (F8) [right=of F6, xshift=1cm] {};
+    \node[state] (F9) [below=of F6] {};
+    \node[state] (F10) [below=of F7] {};
+    \node[state, rectangle] (F11) [below=of F9] {};
+    \node[state, rectangle] (F12) [below=of F10] {};
+    \node[state] (F15) [right=of F11, xshift=1cm] {};
+    \node[state] (F13) [below=of F11] {};
+    \node[state] (F14) [below=of F12] {};
+
+    % Etichette di testo senza cerchio
+    \node at ($(F6)+(-1.2,0)$) {\textbf{invio}};
+    \node at ($(F7)+(1.6,0)$) {\textbf{ricezione}};
+    \node at ($(F8)+(0,-0.8)$) {\textbf{canale}};
+    \node at ($(F15)+(0,-0.8)$) {\textbf{ack}};
+
+    % Archi
+    \path (F0) edge (F2);
+    \path (F1) edge (F3);
+    \path (F2) edge (F4);
+    \path (F3) edge (F5);
+    \path (F4) edge (F6);
+    \path (F5) edge (F7);
+    \path (F6) edge (F8);
+    \path (F8) edge (F7);
+    \path (F6) edge (F9);
+    \path (F7) edge (F10);
+    \path (F9) edge (F11);
+    \path (F10) edge (F12);
+    \path (F11) edge (F13);
+    \path (F12) edge (F14); 
+    \path (F12) edge (F15);
+    \path (F15) edge (F11); 
+
+\end{tikzpicture}
+}
+\end{equation}
+
+\section{Conflitto strutturale}
+
+\begin{equation}
+\resizebox{0.75\linewidth}{!}{
+\begin{tikzpicture}[->, >=stealth, node distance=1.2cm, auto]
+
+    \node[state] (F0) {$\bullet$};
+    \node[state] (F1) [below=of F0] {$\bullet$};
+    \node[state] (F2) [below=of F1] {$\bullet$};
+    \node[state,rectangle] (F3) [right=of F0, yshift=-1cm] {};
+    \node at ($(F3)+(0,0.8)$) {\textbf{a}};
+    \node[state, rectangle] (F4) [right=of F1, yshift=-1cm] {};
+    \node at ($(F4)+(0,0.8)$) {\textbf{b}};
+    \node[] (F10) [below = of F2] {a e b sono in conflitto};
+
+    \path (F0) edge (F3);
+    \path (F1) edge (F3);
+    \path (F1) edge (F4);
+    \path (F2) edge (F4);
+
+    % Secondo grafo
+    \node[state] (F5) [right=of F0, xshift=4cm] {$\bullet$};
+    \node[state] (F6) [below=of F5] {$\bullet$};
+    \node[state] (F7) [below=of F6] {};
+    \node[state,rectangle] (F8) [right=of F5, yshift=-1cm] {};
+    \node at ($(F8)+(0,0.8)$) {\textbf{a}};
+    \node[state, rectangle] (F9) [right=of F6, yshift=-1cm] {};
+    \node at ($(F9)+(0,0.8)$) {\textbf{b}};
+    \node[] (F11) [below = of F7] {a e b non sono in conflitto};
+
+    \path (F5) edge (F8);
+    \path (F6) edge (F8);
+    \path (F6) edge (F9);
+    \path (F7) edge (F9);
+
+\end{tikzpicture}
+}
+\end{equation}
+
+La relazione di conflitto dipende dalla configurazione. Le transizioni a e b sono in \textbf{\color{purple}conflitto strutturale}.
+
+\section{Transizioni indipendenti}
+
+\noindent
+\begin{minipage}{0.65\textwidth}
+\begin{equation}
+\resizebox{0.45\linewidth}{!}{
+\begin{tikzpicture}[state/.style={->,draw,circle,minimum size=10mm},>=latex, auto, node distance=10mm]
+
+    \node[state] (F0) {};
+    \node[state,rectangle] (F1) [below=of F0] {};
+    \node[state] (F2) [below=of F1, xshift=-2cm] {};
+    \node[state] (F3) [below=of F1, xshift=2cm] {};
+    \node[state, rectangle] (F4) [below=of F2] {};
+    \node[state, rectangle] (F5) [below=of F3] {};
+    \node[state] (F6) [below=of F4] {};
+    \node[state] (F7) [below=of F5] {};
+
+    \node at ($(F0)+(-0.8,0)$) {\textbf{1}};
+    \node at ($(F1)+(-0.8,0)$) {\textbf{a}};
+    \node at ($(F2)+(-0.8,0)$) {\textbf{2}};
+    \node at ($(F3)+(0.8,0)$) {\textbf{3}};
+    \node at ($(F4)+(-0.8,0)$) {\textbf{b}};
+    \node at ($(F5)+(0.8,0)$) {\textbf{c}};
+    \node at ($(F6)+(-0.8,0)$) {\textbf{4}};
+    \node at ($(F7)+(0.8,0)$) {\textbf{5}};
+
+    \path[->] (F0) edge (F1);
+    \path[->] (F1) edge (F2);   
+    \path[->] (F1) edge (F3);
+    \path[->] (F2) edge (F4);
+    \path[->] (F3) edge (F5);
+    \path[->] (F4) edge (F6);
+    \path[->] (F5) edge (F7);
+
+\end{tikzpicture}
+}
+\end{equation}
+\end{minipage}
+%
+\hfill
+%
+\begin{minipage}{0.48\textwidth}
+\begin{equation}
+\resizebox{0.70\linewidth}{!}{
+\begin{tikzpicture}[Gstate/.style={->,draw, rectangle, rounded corners=3mm, minimum height=10mm, minimum width=25mm, fill=purple!10}, >=latex, auto, node distance=10mm]
+
+    \node[Gstate] (G0) {\{1\}};
+    \node[Gstate] (G1) [below=of G0] {\{2,3\}};
+    \node[Gstate] (G2) [below=of G1, xshift=-2cm] {\{4,3\}};
+    \node[Gstate] (G3) [below=of G1, xshift=2cm] {\{2,5\}};
+    \node[Gstate] (G4) [below=of G1, yshift=-2cm] {\{4,5\}};
+
+    \path[->] (G0) edge node {a} (G1);
+    \path[->] (G1) edge node {b} (G2);
+    \path[->] (G1) edge node {c} (G3);
+    \path[->] (G2) edge node {d} (G4);
+    \path[->] (G3) edge node {$b$} (G4);
+    \path[draw=purple,->,double] (G1) edge node {\color{purple}$\sigma$} (G4);
+
+\end{tikzpicture}
+}
+\end{equation}
+\end{minipage}
+
+b e c sono indipendenti, quindi concorrenti. Poiché arrivano allo stesso stato \{4,5\} ma non posso sapere quale delle due è avvenuta prima, si introduce una transizione fantasma $\sigma$.
+
+Effettiuamo una estensione del grafo e vediamo come cambia il grafo delle transizioni.
+
+\noindent
+\begin{minipage}{0.48\textwidth}
+\begin{equation}
+\resizebox{0.65\linewidth}{!}{
+\begin{tikzpicture}[state/.style={->,draw,circle,minimum size=10mm},>=latex, auto, node distance=10mm]
+
+    \node[state] (F0) {};
+    \node[state,rectangle] (F1) [below=of F0] {};
+    \node[state] (F2) [below=of F1] {};
+    \node[state] (F3) [right=of F2] {};
+    \node[state, rectangle] (F4) [below=of F2] {};
+    \node[state, rectangle] (F5) [below=of F3] {};
+    \node[state] (F6) [below=of F4] {};
+    \node[state] (F7) [below=of F5] {};
+    \node[state] (F8) [left=of F2] {};
+    \node[state, rectangle] (F9) [below=of F8] {};
+    \node[state] (F10) [below=of F9] {};
+
+    \node at ($(F0)+(-0.8,0)$) {\textbf{1}};
+    \node at ($(F1)+(-0.8,0)$) {\textbf{a}};
+    \node at ($(F2)+(-0.8,0)$) {\textbf{2}};
+    \node at ($(F3)+(0.8,0)$) {\textbf{3}};
+    \node at ($(F4)+(-0.8,0)$) {\textbf{b}};
+    \node at ($(F5)+(0.8,0)$) {\textbf{c}};
+    \node at ($(F6)+(-0.8,0)$) {\textbf{4}};
+    \node at ($(F7)+(0.8,0)$) {\textbf{5}};
+    \node at ($(F8)+(-0.8,0)$) {\textbf{6}};
+    \node at ($(F9)+(-0.8,0)$) {\textbf{d}};
+    \node at ($(F10)+(-0.8,0)$) {\textbf{7}};
+
+    \path[->] (F0) edge (F1);
+    \path[->] (F1) edge (F2);   
+    \path[->] (F1) edge (F3);
+    \path[->] (F2) edge (F4);
+    \path[->] (F3) edge (F5);
+    \path[->] (F4) edge (F6);
+    \path[->] (F5) edge (F7);
+    \path[->] (F1) edge (F8);
+    \path[->] (F8) edge (F9);
+    \path[->] (F9) edge (F10);
+
+\end{tikzpicture}
+}
+\end{equation}
+\end{minipage}
+%
+\hfill
+%
+\begin{minipage}{0.48\textwidth}
+\begin{equation}
+\resizebox{0.95\linewidth}{!}{
+\begin{tikzpicture}[Gstate/.style={->,draw, rectangle, rounded corners=3mm, minimum height=10mm, minimum width=25mm, fill=purple!10}, >=latex, auto, node distance=10mm]
+
+    \node[Gstate] (G0) {\{1\}};
+    \node[Gstate] (G1) [below=of G0] {\{6,2,3\}};
+    \node[Gstate] (G2) [below=of G1] {\{6,3,4\}};
+    \node[Gstate] (G3) [below=of G1] {\{6,4,3\}};
+    \node[Gstate] (G4) [right=of G2] {\{6,2,5\}};
+    \node[Gstate] (G5) [left=of G2] {\{7,2,3\}};
+    \node[Gstate] (G6) [below=of G4] {\{6,4,5\}};
+    \node[Gstate] (G7) [below=of G5] {\{7,4,3\}};
+    \node[Gstate] (G8) [below=of G3, yshift=-2cm] {\{7,4,5\}};
+
+    \path[->] (G0) edge node {a} (G1);
+    \path[->] (G1) edge node {b} (G2);
+    \path[->] (G1) edge node {c} (G4);
+    \path[->] (G2) edge node {c} (G6);
+    \path[->] (G1) edge node {d} (G5);
+    \path[->] (G4) edge node {b} (G6);
+    \path[->] (G5) edge node {b} (G7);
+    \path[->] (G3) edge node {d} (G7);
+    \path[->] (G7) edge node {c} (G8);
+    \path[->] (G6) edge node[above] {d} (G8);
+    \path[draw=purple,->,double] (G1) edge node {\text{\color{purple}$\sigma$}} (G8);
+
+\end{tikzpicture}
+}
+\end{equation}
+\end{minipage}
+
+Questi grafi sono bipartiti, e possono essere rappresentati in modo più efficiente
+usando delle matrici di adiacenza.
+
+\section{Matrici di adiacenza per grafi bipartiti}
+\begin{equation}
+\begin{minipage}{0.55\textwidth}
+\centering
+\begin{tabular}{c|cccc}
+    & $t_1$ & $t_2$ & $t_4$ & $\cdots$ \\
+\hline
+$p_1$ &  0 &  0 &  1 & 0 \\
+$\vdots$ & $\vdots$ & $\vdots$ & $\vdots$ & $\vdots$ \\
+$p_n$ &  0 &  0 & -1 & 0 \\
+\end{tabular}
+\end{minipage}
+\hfill
+\begin{minipage}{0.40\textwidth}
+\centering
+\begin{tikzpicture}[>=latex, auto, node distance=15mm]
+
+    \node[state] (P1) {$p_1$};
+    \node [state,rectangle] (T3) [right=of P1] {$t_3$};
+    \node[state] (Pn) [right=of T3] {$p_n$};
+
+    \path[->] (T3) edge node {1} (P1);
+    \path[->] (Pn) edge node {-1} (T3);
+
+\end{tikzpicture}
+\end{minipage}
+\end{equation}
+Matrice di adiacenza bipartita: -1 entrata, 1 uscita, 0 nessun collegamento.
+
+\section{Situazione di contatto}
+Una situazione di contatto si presenta quando una transizione ha tutti i posti d'entrata occupati
+abilitati, ma ha almeno un posto di uscita occupato:
+\begin{equation}
+\resizebox{0.25\linewidth}{!}{
+\begin{tikzpicture}[state/.style={->,draw,circle,minimum size=10mm},>=latex, auto, node distance=10mm]
+
+    \node[state] (F0) {$\bullet$};
+    \node[state] (F1) [right=of F0] {$\bullet$};
+    \node[state] (F2) [right=of F1] {$\bullet$};
+    \node[state, rectangle] (F3) [below=of F1] {};
+    \node[state] (F4) [below=of F3, xshift=-2cm] {};
+    \node[state] (F5) [below=of F3, xshift=2cm] {$\bullet$};
+
+    \path[->] (F0) edge (F3);
+    \path[->] (F1) edge (F3);   
+    \path[->] (F2) edge (F3);
+    \path[->] (F3) edge (F4);
+    \path[->] (F3) edge (F5);
+
+\end{tikzpicture}
+}
+\end{equation}
+\subsection{Esempio -Ferrovia}
+Modelliamo un tratto circolare ferroviario, un sensore rileva quando il treno passa,
+un tratto è occupabile da un solo treno e un treno occupa un solo tratto. 
+
+Tornando alle reti, un treno non può occupare un posto sia di entrata che di uscita
+\begin{equation}
+\resizebox{0.9\linewidth}{!}{
+\begin{tikzpicture}[state/.style={->,draw,circle,minimum size=10mm}, 
+                     rect/.style={->,draw,rectangle,minimum size=10mm}, 
+                     contact/.style={draw=purple, thick, rounded corners, inner sep=5mm},
+                     >=latex, auto, node distance=20mm]
+
+% Definizione dei nodi in circolo
+\node[state] (S1) {};
+\node[rect] (R1) [right=of S1] {};
+\node[state] (S2) [right=of R1] {$\bullet$};
+\node[rect] (R2) [right=of S2] {};
+\node[state] (S3) [right=of R2] {$\bullet$};
+\node[rect] (R3) [right=of S3] {};
+\node[state] (S4) [below=of R3] {};
+\node[rect] (R4) [left=of S4] {};
+\node[state] (S5) [left=of R4] {$\bullet$};
+\node[rect] (R5) [left=of S5] {};
+\node[state] (S6) [left=of R5] {$\bullet$};
+\node[rect] (R6) [left=of S6] {};
+
+% Semaforo
+\node at ($(R6)+(-0.8,-0.8)$) {\color{purple} Semaforo, se rosso mi fermo};
+
+% Evidenziare le situazioni di contatto
+\node[contact, fit=(S2)(S3), label=above:{\color{purple} Situazione di contatto}] {};
+\node[contact, fit=(S5)(S6), label=below:{\color{purple} Situazione di contatto}] {};
+
+% Connessioni circolari
+\path[->] (S1) edge (R1);
+\path[->] (R1) edge (S2);
+\path[->] (S2) edge (R2);
+\path[->] (R2) edge (S3);
+\path[->] (S3) edge (R3);
+\path[->] (R3) edge (S4);
+\path[->] (S4) edge (R4);
+\path[->] (R4) edge (S5);
+\path[->] (S5) edge (R5);
+\path[->] (R5) edge (S6);
+\path[->] (S6) edge (R6);
+\path[->] (R6) edge (S1);
+
+\end{tikzpicture}
+}
+\end{equation}
+
+Per ovviare alle situazioni di contatto dobbiamo aggiungere i \textbf{\color{purple} posti complementari}.
+
+\section{Posti complementari}
+Aggiungere un posto complementare in un modello elementare, NON cambia il modello.
+Se delle transizioni sono indipendenti nel modello originale, rimarrano tali anche al modello originale.
+
+Per OGNI RETE aggiungo un posto complementare.\\
+\begin{equation}
+\resizebox{0.9\linewidth}{!}{
+\begin{tikzpicture}[state/.style={->,draw,circle,minimum size=10mm}, 
+                     rect/.style={->,draw,rectangle,minimum size=10mm}, 
+                     contact/.style={draw=purple, thick, rounded corners, inner sep=5mm},
+                     >=latex, auto, node distance=20mm]
+
+% Definizione dei nodi in circolo
+\node[state] (S1) {};
+\node[rect] (R1) [right=of S1, yshift=1cm] {};
+\node[state] (S2) [right=of R1] {};
+\node[rect] (R2) [right=of S2] {};
+\node[state] (S3) [right=of R2] {};
+\node[rect] (R3) [right=of S3, yshift=-1.5cm] {};
+\node[state] (S4) [below=of R3, yshift=-1.5cm] {};
+\node[rect] (R4) [left=of S4, yshift=-1cm] {};
+\node[state] (S5) [left=of R4] {};
+\node[rect] (R5) [left=of S5] {};
+\node[state] (S6) [left=of R5] {};
+\node[rect] (R6) [left=of S6, yshift=1.5cm] {};
+
+\node[state] (S8) [below= of R1, yshift=1cm, xshift=1.1cm]{};
+\node[state] (S9) [right= of S8, xshift=0.1cm]{};
+\node[state] (S10) [right= of S9, xshift=0.2cm]{};
+\node[state] (S11) [below= of S10, yshift=1cm]{};
+\node[state] (S12) [left= of S11, xshift=-0.1cm]{};
+\node[state] (S13) [left= of S12, xshift=-0.2cm]{};
+
+\path[->] (S1) edge (R1);
+\path[->] (R1) edge (S2);
+\path[->] (S2) edge (R2);
+\path[->] (R2) edge (S3);
+\path[->] (S3) edge (R3);
+\path[->] (R3) edge (S4);
+\path[->] (S4) edge (R4);
+\path[->] (R4) edge (S5);
+\path[->] (S5) edge (R5);
+\path[->] (R5) edge (S6);
+\path[->] (S6) edge (R6);
+\path[->] (R6) edge (S1);
+
+\path[->] (R6) edge (S8);
+\path[->] (S8) edge (R1);
+\path[->] (R1) edge (S9);
+\path[->] (S9) edge (R2);
+\path[->] (R2) edge (S10);
+\path[->] (S10) edge (R3);
+\path[->] (R3) edge (S11);
+\path[->] (S11) edge (R4);
+\path[->] (R4) edge (S12);
+\path[->] (S12) edge (R5);
+\path[->] (R5) edge (S13);
+\path[->] (S13) edge (R6);
+
+\end{tikzpicture}
+}
+\end{equation}
+
+\section{Confusione}
+Si crea una confusione in un grafo etichettato delle transizioni quando
+nella rete di petri un posto entra in due diverse transizioni.
+
+Questo comporta che dato solo lo stato finale, non posso oggettivamente capire
+come sia stato raggiunto.
+
+Se due transizioni sono strutturalmente in conflitto non implica confusione.\\
+Ho due tipo di confusione:
+\subsection{Asimmetrice}
+\noindent
+\begin{minipage}{0.8\textwidth}
+\begin{equation}
+\resizebox{0.6\linewidth}{!}{
+\begin{tikzpicture}[state/.style={->,draw,circle,minimum size=10mm},>=latex, auto, node distance=10mm]
+
+    \node[state] (F0) {};
+    \node[state,rectangle] (F1) [below=of F0] {};
+    \node[state] (F2) [below=of F1] {};
+    \node[state] (F3) [below=of F1, xshift=4cm] {};
+    \node[state, rectangle] (F4) [below=of F2, xshift=2cm] {};
+    \node[state, rectangle] (F5) [below=of F3, xshift=2cm] {};
+    \node[state] (F6) [below=of F4] {};
+    \node[state] (F7) [below=of F5] {};
+
+    \node at ($(F0)+(-0.8,0)$) {\textbf{1}};
+    \node at ($(F1)+(-0.8,0)$) {\textbf{a}};
+    \node at ($(F2)+(-0.8,0)$) {\textbf{2}};
+    \node at ($(F3)+(0.8,0)$) {\textbf{3}};
+    \node at ($(F4)+(-0.8,0)$) {\textbf{b}};
+    \node at ($(F5)+(0.8,0)$) {\textbf{c}};
+    \node at ($(F6)+(-0.8,0)$) {\textbf{4}};
+    \node at ($(F7)+(0.8,0)$) {\textbf{5}};
+
+    \path[->] (F0) edge (F1);
+    \path[->] (F1) edge (F2); 
+    \path[->] (F2) edge (F4);
+    \path[->] (F3) edge (F4);
+    \path[->] (F3) edge (F5);
+    \path[->] (F4) edge (F6);
+    \path[->] (F5) edge (F7);
+
+\end{tikzpicture}
+}
+\end{equation}
+\end{minipage}
+%
+\hfill
+%
+\begin{minipage}{0.65\textwidth}
+\begin{equation}
+\resizebox{0.70\linewidth}{!}{
+\begin{tikzpicture}[Gstate/.style={->,draw, rectangle, rounded corners=3mm, minimum height=10mm, minimum width=25mm, fill=purple!10}, >=latex, auto, node distance=10mm]
+
+    \node[Gstate] (G0) {\{1,3\}};
+    \node[Gstate] (G1) [right=of G0] {\{1,5\}};
+    \node[Gstate] (G2) [below=of G1] {\{2,5\}};
+    \node[Gstate] (G3) [below=of G0] {\{2,3\}};
+    \node[Gstate] (G4) [below=of G3] {\{4\}};
+
+    \path[->] (G0) edge node {c} (G1);
+    \path[->] (G0) edge node {a} (G3);
+    \path[->] (G1) edge node {a} (G2);
+    \path[->] (G3) edge node {$b$} (G4);
+    \path[->] (G3) edge node {$c$} (G2);
+
+\end{tikzpicture}
+}
+\end{equation}
+\end{minipage}
+
+\subsection{Simmetrice}
+\noindent
+\begin{minipage}{0.75\textwidth}
+\begin{equation}
+\resizebox{0.75\linewidth}{!}{
+\begin{tikzpicture}[state/.style={->,draw,circle,minimum size=10mm},>=latex, auto, node distance=10mm]
+
+    \node[state] (F0) {};
+    \node[state,rectangle] (F1) [below=of F0, xshift=-2cm] {};
+    \node[state] (F2) [right=of F0, xshift=2cm] {};
+    \node[state] (F3) [below=of F1] {};
+    \node[state, rectangle] (F4) [below=of F0, xshift=2cm] {};
+    \node[state, rectangle] (F5) [below=of F2,xshift=2cm] {};
+    \node[state] (F6) [below=of F4] {};
+    \node[state] (F7) [below=of F5] {};
+    \node[state] (F8) [below=of F5] {};
+
+    \node at ($(F0)+(-0.8,0)$) {\textbf{1}};
+    \node at ($(F1)+(-0.8,0)$) {\textbf{a}};
+    \node at ($(F2)+(-0.8,0)$) {\textbf{2}};
+    \node at ($(F3)+(0.8,0)$) {\textbf{3}};
+    \node at ($(F4)+(-0.8,0)$) {\textbf{b}};
+    \node at ($(F5)+(0.8,0)$) {\textbf{c}};
+    \node at ($(F6)+(-0.8,0)$) {\textbf{4}};
+    \node at ($(F7)+(0.8,0)$) {\textbf{5}};
+
+    \path[->] (F0) edge node {} (F1);
+    \path[->] (F0) edge node {} (F4);
+    \path[->] (F2) edge node {} (F4);
+    \path[->] (F2) edge node {} (F5);
+    \path[->] (F1) edge node {} (F3);
+    \path[->] (F4) edge node {} (F6);
+    \path[->] (F5) edge node {} (F7);
+
+\end{tikzpicture}
+}
+\end{equation}
+\end{minipage}
+%
+\hfill
+%
+\begin{minipage}{0.65\textwidth}
+\begin{equation}
+\resizebox{0.8\linewidth}{!}{
+\begin{tikzpicture}[Gstate/.style={->,draw, rectangle, rounded corners=3mm, minimum height=10mm, minimum width=25mm, fill=purple!10}, >=latex, auto, node distance=10mm]
+
+    \node[Gstate] (G0) {\{1,2\}};
+    \node[Gstate] (G1) [below=of G0, xshift=-3cm] {\{3,2\}};
+    \node[Gstate] (G2) [below=of G0] {\{4\}};
+    \node[Gstate] (G3) [below=of G0,xshift=3cm] {\{1,5\}};
+    \node[Gstate] (G4) [below=of G2] {\{3,5\}};
+
+    \path[->] (G0) edge node {a} (G1);
+    \path[->] (G0) edge node {b} (G2);
+    \path[->] (G0) edge node {c} (G3);
+    \path[->] (G3) edge node {a} (G4);
+    \path[->] (G1) edge node {c} (G4);
+
+\end{tikzpicture}
+}
+\end{equation}
+\end{minipage}
+
+\section{Reti di posti e transizioni - (PT,P/T)}
+\subsubsection{Modelliamo un buffer di grandezza arbitraria}
+\begin{equation}
+\resizebox{0.75\linewidth}{!}{
+\begin{tikzpicture}[->, >=stealth, node distance=1.2cm, auto]
+
+    \node[state,rectangle] (F0) {};
+    \node[state] (F1) [above=of F0, xshift=2cm] {};
+    \node[state] (F2) [below=of F0, xshift=2cm] {$\bullet$};
+    \node[state,rectangle] (F3) [right=of F0, xshift=2cm] {};
+    \node[state] (F4) [right=of F3] {};
+    \node[state,rectangle] (F6) [right=of F3, xshift=2cm] {};
+    \node[state] (F7) [above=of F6, xshift=2cm] {$\bullet$};
+    \node[state] (F8) [below=of F6, xshift=2cm] {};
+    \node[state,rectangle] (F9) [right=of F6, xshift=2cm] {};
+
+    % Archi
+    \path[->] (F0) edge node[]{}(F1);
+    \path[->] (F1) edge node{} (F3);
+    \path[->] (F3) edge node{} (F2);
+    \path[->] (F2) edge node[]{}  (F0);
+    \path[->] (F3) edge node{} (F4);
+    \path[->] (F4) edge node{} (F6);
+    \path[->] (F6) edge node{} (F7);
+    \path[->] (F7) edge node{} (F9);
+    \path[->] (F9) edge node{} (F8);
+    \path[->] (F8) edge node{} (F6);
+\end{tikzpicture}
+}
+\end{equation}
+I posti possono contenere più token.
+
+Chiamamiamo ogni configurazione \textbf{\color{purple} marcatura}, tale che:
+\begin{equation}
+    m: P \to \mathbb{N}
+\end{equation}
+\begin{equation}
+    m[t\rangle \text{ sse } \forall p \in {}^{\bullet}t:\ m(p) > 0
+\end{equation}
+$m[t\rangle m' \text{ sse }$\\
+\begin{equation}
+    \begin{aligned}
+        \bullet\; m'(p) = m(p) - 1, & \text{ se } p \in {}^{\bullet}t,\\[4pt]
+        \bullet\; m'(p) = m(p) + 1, & \text{ se } p \in t^{\bullet},\\[4pt]
+        \bullet\; m'(p) = m(p),     & \text{ se } p \in O \setminus ({}^{\bullet}t \cup t^{\bullet}).
+    \end{aligned}
+\end{equation}
+Il seguente modello tuttavia rende il buffer infinito(una Macchina di Turing).
+
+Aggiungo una funzione che $\forall p \in P$ indica la capacità massima di P.
+
+Ridefinisco la una Rete di Petri usando una quadrupla:
+\begin{equation}
+    N = (P,T,F,k)
+\end{equation}
+con k:
+\begin{equation}
+    k:P \rightarrow \mathbb{N}^+
+\end{equation}Q
+Questa modifica tuttavia non è obbligatoriamente necessari, posso imporre il vincolo
+direttamente nella struttura della rete, aggiungendo opportunamente dei posti
+complementari:
+\begin{equation}
+\resizebox{0.75\linewidth}{!}{
+\begin{tikzpicture}[->, >=stealth, node distance=1.2cm, auto]
+
+    \node[state,rectangle] (F0) {};
+    \node[state] (F1) [above=of F0, xshift=2cm] {};
+    \node[state] (F2) [below=of F0, xshift=2cm] {$\bullet$};
+    \node[state,rectangle] (F3) [right=of F0, xshift=2cm] {};
+    \node[state] (F4) [right=of F3, yshift=2cm] {};
+    \node[state] (F5) [right=of F3, yshift=-2cm] {$\bullet\bullet\bullet$};
+    \node[state,rectangle] (F6) [right=of F3, xshift=2cm] {};
+    \node[state] (F7) [above=of F6, xshift=2cm] {$\bullet$};
+    \node[state] (F8) [below=of F6, xshift=2cm] {};
+    \node[state,rectangle] (F9) [right=of F6, xshift=2cm] {};
+
+
+    \node at ($(F4)+(0,0.8)$) {\textbf{posti occupati}};
+    \node at ($(F5)+(0,-1)$) {\textbf{posti liberi}};
+
+    % Archi
+    \path[->] (F0) edge node[]{}(F1);
+    \path[->] (F1) edge node{} (F3);
+    \path[->] (F3) edge node{} (F2);
+    \path[->] (F2) edge node[]{}  (F0);
+    \path[->] (F3) edge node{} (F4);
+    \path[->] (F4) edge node{} (F6);
+    \path[->] (F6) edge node{} (F7);
+    \path[->] (F7) edge node{} (F9);
+    \path[->] (F9) edge node{} (F8);
+    \path[->] (F8) edge node{} (F6);
+    \path[->] (F6) edge node{3} (F5);
+    \path[->] (F5) edge node{3} (F3);
+\end{tikzpicture}
+}
+\end{equation}
+La somma dei token in posti complementari è invariante!
+
+Assegno un peso agli archi per indicare il numero di token prodotti/consumati
+in uno scatto.
+
+Procedo a ridefinire la Rete in altri termini usando sempre una quadrupla:
+\begin{equation}
+    N = (P,T,F,W) \ t.c \quad W:F \rightarrow \mathbb{N}^+
+\end{equation}
+
+oppure lo modello usando una tripla:
+\begin{equation}
+    N = (P,T,W) \ t.c \quad W:P \times T \rightarrow \mathbb{Z}
+\end{equation}
+per entrambi allora:
+\begin{equation}
+    \forall p \in {}^{\bullet}t: \ m(p) \ge W(p,t)
+\end{equation}
+\subsection{Situazione di contatto}
+Se in una rete elementare una transizione è sempre NON abilitata, ho una situazione di contatto:
+\begin{equation}
+\resizebox{0.3\textwidth}{!}{
+\begin{tikzpicture}[->, >=stealth, node distance=1.2cm, auto]
+
+    % Nodi principali
+    \node[state] (F0) {};
+    \node[state, rectangle] (F1) [below=of F0] {};
+    \node[state] (F2) [right=of F1] {$\bullet$};
+    \node[state, rectangle] (F3) [below=of F2] {};
+    \node[state] (F4) [below=of F1] {$\bullet$};
+    \node[state,rectangle] (F5) [below=of F4] {};
+    \node[state] (F6) [below=of F5] {};
+    \node[state] (F7) [below=of F3] {};
+
+    \node at ($(F0)+(-0.8,0)$) {\textbf{1}};
+    \node at ($(F1)+(-0.8,0)$) {\textbf{a}};
+     \node at ($(F2)+(0.8,0)$) {\textbf{z}};
+    \node at ($(F3)+(0.8,0)$) {\textbf{c}};
+    \node at ($(F4)+(-0.8,0)$) {\textbf{3}};
+    \node at ($(F5)+(-0.8,0)$) {\textbf{b}};
+    \node at ($(F6)+(-0.8,0)$) {\textbf{5}};
+    \node at ($(F7)+(0.8,0)$) {\textbf{4}};
+
+    \node at ($(F4)+(1.1,-0.8)$) {\textbf{\color{purple}    cappio}};
+
+    % Archi
+    \path (F0) edge (F1);
+    \path (F2) edge (F3);
+    \path (F1) edge (F4);
+    \path (F4) edge (F5);
+    \path (F5) edge (F6);
+    \path (F3) edge (F7);
+    \path (F3) edge[bend right] (F4);
+    \path (F4) edge[bend right] (F3);
+
+
+\end{tikzpicture}
+}
+\end{equation}
+
+Allora aggiungo questo caso nella regola di scatto:
+
+ricordiamo:
+\begin{equation}
+    m:P \rightarrow \mathbb{N}
+\end{equation}
+
+inoltre:
+\begin{equation}
+    \forall p \in {}^\bullet t \ : \ m(p) \ge W(p,t)
+\end{equation}
+
+quindi, $m[t\rangle m'$ sse:
+\begin{equation}
+    \begin{aligned}
+        \bullet \ p \in {}^\bullet t \backslash t^{\bullet}:\ m'(p) = m(p) - W(p,t)\\
+        \bullet \  p \in t^{\bullet} \backslash {}^\bullet t :\ m'(p) = m(p) + W(p,t)\\
+        \bullet \  p \in t^{\bullet} \vee {}^\bullet t :\ m'(p) = m(p)\\
+        \bullet \ p \in {}^\bullet t \wedge t^\bullet: \ m'(p) = m(p) - W(p,t) + w(t,p)
+    \end{aligned}
+\end{equation}
+
+\subsection{Matrice d'adiacenza ed equazioni di stato}
+Riportiamo una matrice di adiacenza per un rete di petri, e ci accorgiamo che non siamo 
+in grado di riportare la presenza di un cappio:
+\begin{equation}
+    \begin{array}{c|c|cc} 
+        t_1 & t_2 & \cdots & t_n\\
+        \hline
+        p_1 & & &\\
+        p_2 & & &\\
+        \vdots & \cdots & \cdots & \cdots  \\
+        p_k & & &\\
+        \hline
+    \end{array}
+\end{equation}
+La tabella contiene:
+\begin{itemize}
+    \item 0: \ $p_i \not\rightleftarrows t_i$
+    \item $n_1$: \ $p_i \rightarrow t_i$
+    \item -$n_2$: \ $t_i \rightarrow p_i$ 
+\end{itemize}
+Ma abiamo un problema: i cappi.
+
+Sia una rete di Petri
+\begin{equation}
+   \Sigma = (P, T, F, W, m_0) 
+\end{equation}
+
+
+Ogni colonna di \(M_\Sigma\) rappresenta l’effetto dello scatto della corrispondente transizione.
+
+---
+
+\subsection{Dinamica tramite vettore delle occorrenze}
+
+Sia
+\begin{equation}
+\underline{v} =
+\begin{bmatrix}
+n_1 \\ n_2 \\ \vdots \\ n_k
+\end{bmatrix}
+\qquad\text{con } k = |T|
+\end{equation}
+
+La marcatura finale risulta essere
+\begin{equation}
+m = m_0 + M_\Sigma \cdot \underline{v}
+\end{equation}
+
+Se \(\underline{v} = e_i\), cioè un vettore con un solo 1 in posizione \(i\), allora
+\begin{equation}
+m = m_0 + M_\Sigma \cdot e_i
+\end{equation}
+che corrisponde allo scatto della sola transizione \(t_i\).
+
+Se ad esempio
+\begin{equation}
+\underline{v} = 
+\begin{bmatrix}
+0 \\ 1 \\ 1 \\ \vdots \\ 0
+\end{bmatrix}
+\end{equation}
+significa che sono scattate le transizioni \(t_2\) e \(t_3\).
+
+Una marcatura è valida solo se non contiene componenti negative.
+
+---
+
+\subsection{Vettore di Parikh}
+
+Consideriamo la sequenza:
+\begin{equation}
+m_0 [\, t_1\, t_3\, t_1\, t_2\, t_5 \,\rangle m
+\end{equation}
+Il relativo vettore di Parikh è
+\begin{equation}
+\underline{v} =
+\begin{bmatrix}
+2 \\ 1 \\ 1 \\ 0 \\ 1 \\ 0
+\end{bmatrix}
+\end{equation}
+
+Esso indica quante volte ogni transizione compare nella sequenza, indipendentemente dall’ordine.
+
+La relazione tra marcatura iniziale e finale è:
+\begin{equation}
+m - m_0 = M_\Sigma \cdot \underline{v}
+\end{equation}
+
+\subsection{Raggiungibilità}
+
+Dato un target \(m\), la condizione necessaria di raggiungibilità è la risoluzione del sistema:
+\begin{equation}
+M_\Sigma \cdot \underline{v} = m - m_0
+\end{equation}
+
+\subsubsection{Vlutazione delle soluzioni}
+\begin{itemize}
+    \item \textbf{Nessuna soluzione:} la marcatura target \(m\) \textbf{non è raggiungibile} a partire da \(m_0\).
+    \item \textbf{Una soluzione:} il sistema lineare ammette una soluzione, quindi la condizione necessaria di raggiungibilità è soddisfatta, \textbf{ma non garantisce che esista una sequenza realmente eseguibile}, perché non si verifica se le transizioni sono abilitate al momento giusto.
+    \item \textbf{Più soluzioni:} esistono più vettori di Parikh possibili che soddisfano il sistema, \textbf{ma ciò rimane solo una condizione necessaria}; la raggiungibilità effettiva dipende dall’abilitazione delle transizioni.
+\end{itemize}
+
+
+\section{Sottoreti}
+Sfruttando solo reti elementari, definisco N come:
+\begin{equation}
+    N(P,T,F)
+\end{equation}
+Sia N la rete sotto:
+\begin{equation}
+\resizebox{0.75\linewidth}{!}{
+\begin{tikzpicture}[->, >=stealth, node distance=1.2cm, auto]
+
+    \node[state,rectangle] (a) {};
+    \node[state] (1) [right=of a] {$\bullet$};
+    \node[state, rectangle] (b) [right=of 1] {};
+    \node[state] (2) [right=of b] {};
+    \node[state,rectangle] (f) [below=of b] {};
+    \node[state] (4) [right=of f] {};
+    \node[state,rectangle] (c) [below=of 4] {};
+    \node[state,rectangle] (7) [below=of 1] {};    
+    \node[state] (s) [left=of c] {$\bullet$};
+    \node[state,rectangle] (d) [below=of s] {};
+    \node[state] (3) [below=of a] {};
+    \node[state] (g) [below=of 7] {};
+    \node[state,rectangle] (e) [left=of g] {};
+    \node[state] (6) [below=of e] {};
+
+    % BOX VIOLA: contiene c, g, s, d, e
+    \node[draw, thick, rounded corners,
+          fit=(c)(g)(s)(d),
+          inner sep=8pt,
+          color=purple] (boxV) {};
+
+    % BOX AZZURRO: contiene c, e, s
+    \node[draw, thick, rounded corners,
+          fit=(c)(s),
+          inner sep=6pt,
+          color=cyan] (boxA) {};
+
+    % Labels
+    \node at ($(a)+(0,0.8)$) {\textbf{a}};
+    \node at ($(1)+(0,0.8)$) {\textbf{1}};
+    \node at ($(b)+(0,0.8)$) {\textbf{b}};
+    \node at ($(2)+(0.8,0)$) {\textbf{2}};
+    \node at ($(f)+(0,0.8)$) {\textbf{f}};
+    \node at ($(4)+(0,0.8)$) {\textbf{4}};
+    \node at ($(c)+(0,0.8)$) {\textbf{c}};
+    \node at ($(s)+(0,0.8)$) {\textbf{s}};
+    \node at ($(d)+(0.8,0)$) {\textbf{d}};
+    \node at ($(6)+(0,-0.85)$) {\textbf{6}};
+    \node at ($(g)+(0,-0.8)$) {\textbf{g}};
+    \node at ($(e)+(-0.8,0)$) {\textbf{e}};
+    \node at ($(7)+(0,0.8)$) {\textbf{7}};
+    \node at ($(3)+(-0.8,0)$) {\textbf{3}};
+
+    % Arrows
+    \path[->] (a) edge (1);
+    \path[->] (1) edge (b);
+    \path[->] (1) edge (g);
+    \path[->] (b) edge (2);
+    \path[->] (2) edge (f);
+    \path[->] (a) edge (3);
+    \path[->] (3) edge (e);
+    \path[->] (6) edge (e);
+    \path[->] (d) edge (6);
+    \path[->] (s) edge (d);
+    \path[->] (s) edge (c);
+    \path[->] (7) edge (g);
+    \path[->] (g) edge (s);
+    \path[->] (4) edge (f);
+    \path[->] (f) edge (7);
+    \path[->] (c) edge (4);
+    \path[->] (e) edge (7);
+\end{tikzpicture}
+}
+\end{equation}
+
+
+\subsection{Sottorete di N}
+Una sottorete di N è N' tale che:
+\begin{equation}
+    N'(P',T',F') \quad \text{t.c.} \quad P' \subseteq P,\ T' \subseteq T \ e \ F' \subseteq F \cap ((P' \times T')\cup(T' \times P'))
+\end{equation}
+In poche parole la sottorete azzurra nella rete N.
+
+\subsection{Sottorete di N generata da posti}
+Una sottorete di N generata da posti è N' tale che:
+\begin{equation}
+    N'(P',T',F') \quad \text{t.c.} \quad P' \subseteq P,\ T' = {}^\bullet T^\bullet \ \text{t.c.} \ {}^\bullet P^\bullet = \{t \in T \mid \exists p \in P':(p,t) \in F \ \text{o} \ (t,p)\in F\}
+\end{equation}
+In poche parole la sottorete fucsia nella rete N.
+
+\section{SM-net}
+Una SM-net N, è una rete  in cui le transizioni sono bilanciate:
+\begin{equation}
+    N=(P,T,F) \ \text{t.c.} \ \forall t \in T: \mid {}^\bullet t = 1 \mid \wedge \mid t^\bullet \mid = 1
+\end{equation}
+
+La seguente rete N è una SM-net:
+\begin{equation}
+\resizebox{\linewidth}{!}{
+\begin{tikzpicture}[->, >=stealth, node distance=1.4cm, auto]
+
+% ===== FIRST AUTOMATON (LEFT) =====
+    \node[state] (1) {$\bullet$};
+    \node[state, rectangle] (a) [above=of 1, xshift=2cm] {};
+    \node[state, rectangle] (b) [below=of 1, xshift=2cm] {};
+    \node[state] (2) [right=of 1, xshift=1.5cm] {};
+    \node[state,rectangle] (c) [right=of 2] {};
+    \node[state] (3) [right=of c] {};
+
+    % Labels
+    \node at ($(1)+(-0.8,0)$) {\textbf{1}};
+    \node at ($(a)+(0,0.8)$) {\textbf{a}};
+    \node at ($(b)+(0,-0.8)$) {\textbf{b}};
+    \node at ($(2)+(-0.8,0)$) {\textbf{2}};
+    \node at ($(c)+(0,0.8)$) {\textbf{c}};
+    \node at ($(3)+(0,0.8)$) {\textbf{3}};
+
+    % Arrows
+    \path (1) edge[bend left] (a);
+    \path (1) edge[bend right] (b);
+    \path (a) edge[bend left] (2);
+    \path (b) edge[bend right] (2);
+    \path (2) edge (c);
+    \path (c) edge (3);
+
+% ===== SECOND AUTOMATON (RIGHT) =====
+    \node[state, initial] (1b) [right=2cm of 3] {};
+    \node[state] (2b) [right=of 1b] {};
+    \node[state] (3b) [right=of 2b] {};
+
+    \path (1b) edge[bend left] node[above] {a} (2b);
+    \path (1b) edge[bend right] node[below] {b} (2b);
+    \path (2b) edge node[above] {c} (3b);
+
+\end{tikzpicture}
+}
+\end{equation}
+
+Posto $\Sigma$ tale che:
+\begin{equation}
+    \Sigma = (P, T, F, \{1\})
+\end{equation}
+La SM-net $\Sigma$ ha un totale di token pari a 1, ossia in generale una SM-net
+il numero di token è invariante.
+
+In questo caso un solo token non permette che nella rete N ci sia concorrenza.
+
+La SM-net e l'automa sono fortemente bisimili.
+
+\subsection{Algoritmo di costruzione di sottoreti SM}
+\begin{algorithm}[H]
+\DontPrintSemicolon
+\caption{Costruzione del sotto–automa raggiungibile da una marcatura iniziale}
+
+\KwIn{Rete di Petri $N=(P,T,F)$, marcatura iniziale $M_0$}
+\KwOut{Sotto–automa generato oppure fallimento}
+
+\BlankLine
+
+$A \leftarrow \emptyset$ \tcp*{insieme dei posti e transizioni aggiunti}
+$WorkList \leftarrow$ posti tali che $M_0(p) > 0$ \tcp*{posti marcati inizialmente}
+
+\BlankLine
+
+\While{$WorkList \neq \emptyset$}{
+    Seleziona e rimuovi un posto $p$ da $WorkList$\;
+
+    \If{$p \notin A$}{
+        aggiungi $p$ ad $A$\;
+    }
+
+    \BlankLine
+    \tcp{2. Riporto le transizioni collegate}
+    $T_p \leftarrow \{ t \in T \mid p \in {}^\bullet t \lor p \in t^\bullet \}$\;
+
+    \ForEach{$t \in T_p$}{
+        \If{$t \notin A$}{
+            aggiungi $t$ ad $A$\;
+        }
+
+        \BlankLine
+        \tcp{3. Aggiungo posti di ingresso/uscita non complementari}
+        \ForEach{$p' \in {}^\bullet t \cup t^\bullet$}{
+            \If{$p' \notin A$}{
+                aggiungi $p'$ ad $A$ e aggiungi $p'$ a $WorkList$\;
+            }
+        }
+    }
+
+    \BlankLine
+    \tcp{4. Se un posto non ha transizioni di uscita le aggiungo}
+    \If{$p^\bullet = \emptyset$}{
+        segnala FALLIMENTO: il posto non ha transizioni di uscita\;
+        \Return \textbf{fail}\;
+    }
+}
+\BlankLine
+
+\Return $A$ \tcp*{sotto–automa generato}
+\end{algorithm}
+
+\subsection{SM-net}
+Sia l'esempio iniziale di rete N a sinistra e la sottorete SM-net N' a destra:
+\begin{equation}
+\resizebox{0.45\linewidth}{!}{%
+\begin{tikzpicture}[->, >=stealth, node distance=1.2cm, auto]
+% ===== RETE N (più piccola) =====
+    \node[state,rectangle] (a) {};
+    \node[state] (1) [right=of a] {$\bullet$};
+    \node[state, rectangle] (b) [right=of 1] {};
+    \node[state] (2) [right=of b] {};
+    \node[state,rectangle] (f) [below=of b] {};
+    \node[state] (4) [right=of f] {};
+    \node[state,rectangle] (c) [below=of 4] {};
+    \node[state,rectangle] (7) [below=of 1] {};    
+    \node[state] (s) [left=of c] {$\bullet$};
+    \node[state,rectangle] (d) [below=of s] {};
+    \node[state] (3) [below=of a] {};
+    \node[state] (g) [below=of 7] {};
+    \node[state,rectangle] (e) [left=of g] {};
+    \node[state] (6) [below=of e] {};
+
+    \node at ($(a)+(0,0.8)$) {\textbf{a}};
+    \node at ($(1)+(0,0.8)$) {\textbf{1}};
+    \node at ($(b)+(0,0.8)$) {\textbf{b}};
+    \node at ($(2)+(0.8,0)$) {\textbf{2}};
+    \node at ($(f)+(0,0.8)$) {\textbf{f}};
+    \node at ($(4)+(0,0.8)$) {\textbf{4}};
+    \node at ($(c)+(0,0.8)$) {\textbf{c}};
+    \node at ($(s)+(0,0.8)$) {\textbf{s}};
+    \node at ($(d)+(0.8,0)$) {\textbf{d}};
+    \node at ($(6)+(0,-0.85)$) {\textbf{6}};
+    \node at ($(g)+(0,-0.8)$) {\textbf{g}};
+    \node at ($(e)+(-0.8,0)$) {\textbf{e}};
+    \node at ($(7)+(0,0.8)$) {\textbf{7}};
+    \node at ($(3)+(-0.8,0)$) {\textbf{3}};
+
+    % Arrows
+    \path[->] (a) edge (1);
+    \path[->] (1) edge (b);
+    \path[->] (1) edge (g);
+    \path[->] (b) edge (2);
+    \path[->] (2) edge (f);
+    \path[->] (a) edge (3);
+    \path[->] (3) edge (e);
+    \path[->] (6) edge (e);
+    \path[->] (d) edge (6);
+    \path[->] (s) edge (d);
+    \path[->] (s) edge (c);
+    \path[->] (7) edge (g);
+    \path[->] (g) edge (s);
+    \path[->] (4) edge (f);
+    \path[->] (f) edge (7);
+    \path[->] (c) edge (4);
+    \path[->] (e) edge (7);
+\end{tikzpicture}%
+}
+\resizebox{0.75\linewidth}{!}{%
+\begin{tikzpicture}[->, >=stealth, node distance=1.2cm, auto]
+% ===== SM-NET =====
+    \node[state,rectangle] (f) {};
+    \node[state] (4) [right=of f] {};
+    \node[state,rectangle] (c) [right=of 4] {};
+    \node[state,rectangle] (7) [below=of f] {};    
+    \node[state] (s) [below=of c] {$\bullet$};
+    \node[state,rectangle] (d) [below=of s] {};
+    \node[state] (g) [left=of s] {};
+    \node[state,rectangle] (e) [below=of 7] {};
+    \node[state] (6) [left=of d] {};
+
+    \node at ($(f)+(0,0.8)$) {\textbf{f}};
+    \node at ($(4)+(0,0.8)$) {\textbf{4}};
+    \node at ($(c)+(0,0.8)$) {\textbf{c}};
+    \node at ($(s)+(0,0.8)$) {\textbf{s}};
+    \node at ($(d)+(0.8,0)$) {\textbf{d}};
+    \node at ($(6)+(0,0.8)$) {\textbf{6}};
+    \node at ($(g)+(0,-0.8)$) {\textbf{g}};
+    \node at ($(e)+(-0.8,0)$) {\textbf{e}};
+    \node at ($(7)+(-0.8,0)$) {\textbf{7}};
+    \node at ($(e)+(0,-0.8)$) {\textbf{\color{purple} Componente sequenziale della rete originale}};
+
+    % Arrows
+    \path[->] (6) edge (e);
+    \path[->] (d) edge (6);
+    \path[->] (s) edge (d);
+    \path[->] (s) edge (c);
+    \path[->] (7) edge (g);.
+    \path[->] (g) edge (s);
+    \path[->] (4) edge (f);
+    \path[->] (f) edge (7);
+    \path[->] (c) edge (4);
+    \path[->] (e) edge (7);
+\end{tikzpicture}%
+}
+\end{equation}
+Una rete concorrente ha più componenti sequenziali connesse.
+
+Esistono reti elementari che NON hanno componenti sequenziali.
+
+Esistono reti NON scomponibili?
+
+\subsection{Sincronizzazione di reti e SM-net}
+Osservimamo le seguenti reti sconnesse
+\begin{equation}
+\resizebox{0.2\linewidth}{!}{%
+\begin{tikzpicture}[->, >=stealth, node distance=1.5cm, auto]
+
+% ===== RETE 1 =====
+\node[state] (r1_p1) {$\bullet$};
+\node[state, rectangle] (r1_t1) [below=of r1_p1] {};
+\node[state] (r1_p2) [below=of r1_t1] {};
+\node[state, rectangle] (r1_t2) [below=of r1_p2] {};
+\node[state] (r1_p3) [below=of r1_t2] {};
+\node[state, rectangle] (r1_t3) [below=of r1_p3] {};
+\node[state] (r1_p4) [below=of r1_t3] {};
+
+% Frecce rete 1
+\path[->] (r1_p1) edge (r1_t1);
+\path[->] (r1_t1) edge (r1_p2);
+\path[->] (r1_p2) edge (r1_t2);
+\path[->] (r1_t2) edge (r1_p3);
+\path[->] (r1_p3) edge (r1_t3);
+\path[->] (r1_t3) edge (r1_p4);
+
+% ===== RETE 2 =====
+\node[state] (r2_p1) [right=5cm of r1_p1] {$\bullet$};
+\node[state, rectangle] (r2_t1) [below=of r2_p1] {};
+\node[state] (r2_p2) [below=of r2_t1] {};
+\node[state, rectangle] (r2_t2) [below=of r2_p2] {};
+\node[state] (r2_p3) [below=of r2_t2] {};
+\node[state, rectangle] (r2_t3) [below=of r2_p3] {};
+\node[state] (r2_p4) [below=of r2_t3] {};
+
+% Frecce rete 2
+\path[->] (r2_p1) edge (r2_t1);
+\path[->] (r2_t1) edge (r2_p2);
+\path[->] (r2_p2) edge (r2_t2);
+\path[->] (r2_t2) edge (r2_p3);
+\path[->] (r2_p3) edge (r2_t3);
+\path[->] (r2_t3) edge (r2_p4);
+
+\end{tikzpicture}%
+}
+\end{equation}
+
+Possiamo "sincronizzarle" per permettere di effettuare tra di loro un "handshake"
+
+\begin{equation}
+\resizebox{0.2\linewidth}{!}{%
+\begin{tikzpicture}[->, >=stealth, node distance=1.5cm, auto]
+
+% ===== RETE 1 =====
+\node[state] (r1_p1) {$\bullet$};
+\node[state, rectangle] (r1_t1) [below=of r1_p1] {};
+\node[state] (r1_p2) [below=of r1_t1] {};
+
+% ===== RETE 2 =====
+\node[state] (r2_p1) [right=4cm of r1_p1] {$\bullet$};
+\node[state, rectangle] (r2_t1) [below=of r2_p1] {};
+\node[state] (r2_p2) [below=of r2_t1] {};
+
+% ===== RETTANGOLO SHARED / HANDSHAKE =====
+\node[state, rectangle] (t_handshake) [below=2cm of r1_p2, xshift=2.5cm] {$\blacksquare$};
+
+% ===== Continuazione RETE 1 =====
+\node[state] (r1_p3) [below=of r1_p2, yshift=-3cm] {};
+\node[state, rectangle] (r1_t3) [below=of r1_p3] {};
+\node[state] (r1_p4) [below=of r1_t3] {};
+
+% ===== Continuazione RETE 2 =====
+\node[state] (r2_p3) [below=of r2_p2, yshift=-3cm] {};
+\node[state, rectangle] (r2_t3) [below=of r2_p3] {};
+\node[state] (r2_p4) [below=of r2_t3] {};
+
+% ===== Frecce RETE 1 =====
+\path[->] (r1_p1) edge (r1_t1);
+\path[->] (r1_t1) edge (r1_p2);
+\path[->] (r1_p2) edge (t_handshake);
+\path[->] (t_handshake) edge (r1_p3);
+\path[->] (r1_p3) edge (r1_t3);
+\path[->] (r1_t3) edge (r1_p4);
+
+% ===== Frecce RETE 2 =====
+\path[->] (r2_p1) edge (r2_t1);
+\path[->] (r2_t1) edge (r2_p2);
+\path[->] (r2_p2) edge (t_handshake);
+\path[->] (t_handshake) edge (r2_p3);
+\path[->] (r2_p3) edge (r2_t3);
+\path[->] (r2_t3) edge (r2_p4);
+
+\end{tikzpicture}%
+}
+\end{equation}
+Con l'algorimo di scomposizione otterrei 4 possibili SM-net tutte uguali.
+
+Osservando ora questa rete:
+\begin{equation}
+\resizebox{0.4\linewidth}{!}{%
+\begin{tikzpicture}[->, >=stealth, node distance=1.5cm, auto]
+
+% ===== RETE 1 =====
+\node[state] (r1_p1) {$\bullet$};
+\node[state, rectangle] (r1_t1) [below=of r1_p1] {};
+\node[state] (r1_p2) [below=of r1_t1] {};
+
+% ===== RETE 2 =====
+\node[state] (r2_p1) [right=4cm of r1_p1] {$\bullet$};
+\node[state, rectangle] (r2_t1) [below=of r2_p1] {};
+\node[state] (r2_p2) [below=of r2_t1] {};
+
+% ===== RETTANGOLO SHARED / HANDSHAKE =====
+\node[state, rectangle] (t_handshake) [below=2cm of r1_p2, xshift=2.5cm] {};
+\node[state, rectangle] (t_handshake_2) [left= of t_handshake, xshift=-2cm] {};
+\node[state, rectangle] (t_handshake_3) [right= of t_handshake, xshift=2cm] {};
+
+% ===== Continuazione RETE 1 =====
+\node[state] (r1_p3) [below=of r1_p2, yshift=-3cm] {};
+\node[state, rectangle] (r1_t3) [below=of r1_p3] {};
+\node[state] (r1_p4) [below=of r1_t3] {};
+
+% ===== Continuazione RETE 2 =====
+\node[state] (r2_p3) [below=of r2_p2, yshift=-3cm] {};
+\node[state, rectangle] (r2_t3) [below=of r2_p3] {};
+\node[state] (r2_p4) [below=of r2_t3] {};
+
+% ===== Frecce RETE 1 =====
+\path[->] (r1_p1) edge (r1_t1);
+\path[->] (r1_t1) edge (r1_p2);
+\path[->] (r1_p2) edge (t_handshake);
+\path[->] (t_handshake) edge (r1_p3);
+\path[->] (r1_p3) edge (r1_t3);
+\path[->] (r1_t3) edge (r1_p4);
+
+% ===== Frecce RETE 2 =====
+\path[->] (r2_p1) edge (r2_t1);
+\path[->] (r2_t1) edge (r2_p2);
+\path[->] (r2_p2) edge (t_handshake);
+\path[->] (t_handshake) edge (r2_p3);
+\path[->] (r2_p3) edge (r2_t3);
+\path[->] (r2_t3) edge (r2_p4);
+
+\path[->] (r1_p4) [bend left] edge (t_handshake_2);
+\path[->] (r2_p4) [bend right] edge (t_handshake_3);
+\path[->] (t_handshake_2) [bend left] edge (r1_p1);
+\path[->] (t_handshake_3) [bend right] edge (r2_p1);
+
+\end{tikzpicture}%
+}
+\end{equation}
+Cosa succede se applico l'agoritmo di scomposizione in SM-net?
+
+\section{S-Invariante}
+
+\begin{equation}
+\resizebox{1.1\linewidth}{!}{%
+\begin{tikzpicture}[->, >=stealth, node distance=1.5cm, auto]
+
+% ===== Sottocomponente 1 =====
+\node[state, rectangle] (a) {};
+\node[state] (1) [above=of a, xshift=2cm] {$\bullet$};
+\node[state, rectangle] (b) [right=of a, xshift=2cm] {};
+\node[state] (2) [above=of b, xshift=2cm] {};
+\node[state, rectangle] (c) [right=of b, xshift=2cm] {};
+\node[state] (3) [above=of c, xshift=2cm] {$\bullet$};
+\node[state, rectangle] (d) [right=of c, xshift=2cm] {};
+\node[state] (4) [above=of d, xshift=2cm] {$\bullet$};
+\node[state, rectangle] (e) [right=of d, xshift=2cm] {};
+\node[state] (5) [below=of d, xshift=2cm] {};
+\node[state] (6) [below=of c, xshift=2cm] {};
+\node[state] (7) [below=of b, xshift=2cm] {$\bullet$};
+\node[state] (8) [below=of a, xshift=2cm] {};
+
+\node at ($(a)+(-0.8,0)$) {\textbf{A}};
+\node at ($(1)+(0,0.8)$) {\textbf{1}};
+\node at ($(b)+(0,0.8)$) {\textbf{B}};
+\node at ($(2)+(0,0.8)$) {\textbf{2}};
+\node at ($(c)+(0,0.8)$) {\textbf{C}};
+\node at ($(3)+(0,0.8)$) {\textbf{3}};
+\node at ($(d)+(0,0.8)$) {\textbf{D}};
+\node at ($(4)+(0,0.8)$) {\textbf{4}};
+\node at ($(e)+(0.8,0)$) {\textbf{E}};
+\node at ($(5)+(0,0.8)$) {\textbf{5}};
+\node at ($(6)+(0,0.8)$) {\textbf{6}};
+\node at ($(7)+(0,0.8)$) {\textbf{7}};
+\node at ($(8)+(0,0.8)$) {\textbf{8}};
+
+\node at ($(6)+(0,-1.2)$) {\textcolor{purple}{\textbf{SM-net numero 1}}};
+\node at ($(5)+(0,-1.2)$) {\textcolor{cyan}{\textbf{SM-net numero 2}}};
+
+    \node[draw, thick, rounded corners,
+          fit=(c)(3)(d)(6),
+          inner sep=8pt,
+          color=purple] (boxV) {};
+
+    \node[draw, thick, rounded corners,
+          fit=(d)(4)(e)(5),
+          inner sep=6pt,
+          color=cyan] (boxA) {};
+
+
+\path[->] (1) edge (a);
+\path[->] (b) edge (1);
+\path[->] (2) edge (b);
+\path[->] (c) edge (2);
+\path[->] (3) edge (c);
+\path[->] (d) edge (3);
+\path[->] (d) edge (4);
+\path[->] (4) edge (e);
+\path[->] (e) edge (5);
+\path[->] (5) edge (d);
+\path[->] (c) edge (6);
+\path[->] (6) edge (d);
+\path[->] (b) edge (7);
+\path[->] (7) edge (c);
+\path[->] (a) edge (8);
+\path[->] (8) edge (b);
+\end{tikzpicture}
+}
+\end{equation}
+
+Allora elenchiamo posti e transizioni dall'alto verso il basso in 
+base alle scelte che effettuiamo e come si muovono lr pedine.
+
+Otteniamo una rete di petri finita ma che potenzialmente può essere creata iterativamente
+all'infinito:
+\begin{equation}
+\resizebox{0.6\linewidth}{!}{%
+\begin{tikzpicture}[->, >=stealth, node distance=1.5cm, auto]
+
+% ===== Top layer =====
+\node[state] (1) {};
+\node[state] (7) [right=of 1] {};
+\node[state] (3) [right=of 7] {};
+\node[state] (4) [right=of 3] {};
+
+% ===== Middle layer rectangles =====
+\node[state, rectangle] (a) [below=of 1] {};
+\node[state, rectangle] (c) [below=of 7, xshift=1.5cm] {};
+
+% ===== Middle layer circles =====
+\node[state] (8) [below=of a] {};
+\node[state] (2) [below=of c, xshift=-1.5cm] {};
+\node[state] (6) [below=of c, xshift=1.5cm] {};
+
+% ===== Bottom layer circles =====
+\node[state] (b) [below=of 8, xshift=1.5cm] {};
+\node[state] (d) [below=of 6, xshift=1.5cm] {};
+\node[state] (1_2) [below=of b, xshift=-1.5cm] {};
+\node[state] (7_2) [below=of b, xshift=1.5cm] {};
+\node[state] (3_2) [below=of d, xshift=-1.5cm] {};
+\node[state] (5_2) [below=of d, xshift=1.5cm] {};
+
+% ===== Labels =====
+\node at ($(1)+(0,0.8)$) {\textbf{1}};
+\node at ($(7)+(0,0.8)$) {\textbf{7}};
+\node at ($(3)+(0,0.8)$) {\textbf{3}};
+\node at ($(4)+(0,0.8)$) {\textbf{4}};
+\node at ($(a)+(-0.8,0)$) {\textbf{A}};
+\node at ($(c)+(-0.8,0)$) {\textbf{C}};
+\node at ($(8)+(-0.8,0)$) {\textbf{8}};
+\node at ($(2)+(0,0.8)$) {\textbf{2}};
+\node at ($(6)+(0,0.8)$) {\textbf{6}};
+\node at ($(b)+(0,0.8)$) {\textbf{B}};
+\node at ($(d)+(0.8,0)$) {\textbf{D}};
+\node at ($(1_2)+(0,0.8)$) {\textbf{1}};
+\node at ($(7_2)+(0,0.8)$) {\textbf{7}};
+\node at ($(3_2)+(0,0.8)$) {\textbf{3}};
+\node at ($(5_2)+(0,0.8)$) {\textbf{5}};
+
+% ===== Arrows =====
+\path[->] (1) edge (a);
+\path[->] (7) edge (c);
+\path[->] (3) edge (c);
+\path[->] (a) edge (8);
+\path[->] (c) edge (2);
+\path[->] (c) edge (6);
+\path[->] (8) edge (b);
+\path[->] (6) edge (d);
+\path[->] (2) edge (b);
+\path[->] (b) edge (1_2);
+\path[->] (b) edge (7_2);
+\path[->] (d) edge (3_2);
+\path[->] (d) edge (5_2);
+\path[->] (4) edge (d);
+
+\end{tikzpicture}
+}
+\end{equation}
+
+E' una rete di petri che  NON contiene cicli, NON si creeranno mai ciclici.
+
+\section{Reti casuali}
+Une rete è detta casuale se non ha cicli e conflitti.
+
+La rete a sinistra sotto riportata ha conflitti, come fatto precedentemente osserviamo
+quello che succede nella rete in base agli scatti effettuati costruendo cosi la rete
+N' di sinistra:
+
+\begin{equation}
+\resizebox{0.55\linewidth}{!}{%
+\begin{tikzpicture}[->, >=stealth, node distance=1.2cm, auto]
+% ===== RETE N (più piccola) =====
+    \node[state,rectangle] (a) {};
+    \node[state] (1) [right=of a] {$\bullet$};
+    \node[state, rectangle] (b) [right=of 1] {};
+    \node[state] (2) [right=of b] {};
+    \node[state,rectangle] (f) [below=of b] {};
+    \node[state] (4) [right=of f] {};
+    \node[state,rectangle] (c) [below=of 4] {};
+    \node[state,rectangle] (7) [below=of 1] {};    
+    \node[state] (s) [left=of c] {$\bullet$};
+    \node[state,rectangle] (d) [below=of s] {};
+    \node[state] (3) [below=of a] {};
+    \node[state] (g) [below=of 7] {};
+    \node[state,rectangle] (e) [left=of g] {};
+    \node[state] (6) [below=of e] {};
+
+    \node at ($(a)+(0,0.8)$) {\textbf{a}};
+    \node at ($(1)+(0,0.8)$) {\textbf{1}};
+    \node at ($(b)+(0,0.8)$) {\textbf{b}};
+    \node at ($(2)+(0.8,0)$) {\textbf{2}};
+    \node at ($(f)+(0,0.8)$) {\textbf{f}};
+    \node at ($(4)+(0,0.8)$) {\textbf{4}};
+    \node at ($(c)+(0,0.8)$) {\textbf{c}};
+    \node at ($(s)+(0,0.8)$) {\textbf{s}};
+    \node at ($(d)+(0.8,0)$) {\textbf{d}};
+    \node at ($(6)+(0,-0.85)$) {\textbf{6}};
+    \node at ($(g)+(0,-0.8)$) {\textbf{g}};
+    \node at ($(e)+(-0.8,0)$) {\textbf{e}};
+    \node at ($(7)+(0,0.8)$) {\textbf{7}};
+    \node at ($(3)+(-0.8,0)$) {\textbf{3}};
+
+    % Arrows
+    \path[->] (a) edge (1);
+    \path[->] (1) edge (b);
+    \path[->] (1) edge (g);
+    \path[->] (b) edge (2);
+    \path[->] (2) edge (f);
+    \path[->] (a) edge (3);
+    \path[->] (3) edge (e);
+    \path[->] (6) edge (e);
+    \path[->] (d) edge (6);
+    \path[->] (s) edge (d);
+    \path[->] (s) edge (c);
+    \path[->] (7) edge (g);
+    \path[->] (g) edge (s);
+    \path[->] (4) edge (f);
+    \path[->] (f) edge (7);
+    \path[->] (c) edge (4);
+    \path[->] (e) edge (7);
+\end{tikzpicture}%
+}
+\hspace{0.5cm}
+\resizebox{0.25\linewidth}{!}{%
+\begin{tikzpicture}[->, >=stealth, node distance=1.2cm, auto]
+
+    \node[state] (1) {};
+    \node[state] (5) [right=of 1] {};
+    \node[state,rectangle] (a) [below=of 1] {};
+    \node[state,rectangle] (d) [below=of 5] {};    
+    \node[state] (3) [below=of a] {};
+    \node[state] (6) [below=of d] {};
+    \node[state,rectangle] (e) [below=of 3,xshift=1cm] {};
+    \node[state] (7) [below=of e] {};
+    \node[state] (g) [below=of 7] {};
+    \node[state] (1_2) [below=of g, xshift=-1.5cm] {};
+    \node[state] (5_2) [below=of g, xshift=1.5cm] {};
+    \node[state,rectangle] (a_2) [below=of 1_2] {};
+    \node[state,rectangle] (c_2) [below=of 5_2] {};    
+    \node[state] (3_2) [below=of a_2] {};
+    \node[state] (4_2) [below=of c_2] {};
+
+    \node at ($(1)+(0,0.8)$) {\textbf{1}};
+    \node at ($(5)+(0,0.8)$) {\textbf{5}};
+    \node at ($(a)+(-0.8,0)$) {\textbf{a}};
+    \node at ($(d)+(0.8,0)$) {\textbf{d}};
+    \node at ($(3)+(-0.8,0)$) {\textbf{3}};
+    \node at ($(6)+(0.8,0)$) {\textbf{6}};
+    \node at ($(e)+(0,0.8)$) {\textbf{e}};
+    \node at ($(7)+(-0.8,0)$) {\textbf{7}};
+    \node at ($(g)+(-0.8,0)$) {\textbf{g}};
+    \node at ($(1_2)+(0,0.8)$) {\textbf{1}};
+    \node at ($(5_2)+(0,0.8)$) {\textbf{5}};
+    \node at ($(a_2)+(0,0.8)$) {\textbf{a}};
+    \node at ($(c_2)+(0,0.8)$) {\textbf{c}};
+    \node at ($(3_2)+(0.8,0)$) {\textbf{3}};
+    \node at ($(4_2)+(0,0.8)$) {\textbf{4}};
+ 
+    % Arrows
+    \path[->] (1) edge (a);
+    \path[->] (5) edge (d);
+    \path[->] (a) edge (3);
+    \path[->] (d) edge (6);
+    \path[->] (3) edge (e);
+    \path[->] (6) edge (e);
+    \path[->] (e) edge (7);
+    \path[->] (7) edge (g);
+    \path[->] (g) edge (1_2);
+    \path[->] (g) edge (5_2);
+    \path[->] (1_2) edge (a_2);
+    \path[->] (5_2) edge (c_2);
+    \path[->] (a_2) edge (3_2);
+    \path[->] (c_2) edge (4_2);
+\end{tikzpicture}%
+}
+\end{equation}
+La rete a sinistra infatti non può avere conflitti.\\
+\subsection{Ordine parziale}
+Possiamo definire una relazione di ordine parziale degli elementi della rete, se tra due
+elementi NON esiste un cammino allora sono concorrenti:
+\begin{itemize}
+    \item \begin{equation}
+        \le \ \subseteq A \times A 
+    \end{equation}
+    \item \begin{equation}
+        \forall x \in A: \ x \le x 
+    \end{equation}
+    \item \begin{equation}
+        \forall x,y \in A: \ x \le y \wedge y \le x \Rightarrow x = y
+    \end{equation}
+    \item \begin{equation}
+        \forall x,y,z \in A \ x le y \wedge y le z \Rightarrow x \le z 
+    \end{equation}
+\end{itemize}  
+
+\begin{equation}
+\resizebox{0.8\linewidth}{!}{%
+\begin{tikzpicture}[->, >=stealth, node distance=2cm, auto]
+
+% Nodi
+\node[state] (n5) {$\bullet$};
+\node[state, rectangle] (n4) [above=of n5, xshift=2.5cm] {};
+\node[state, rectangle] (n3) [below=of n5, xshift=2.5cm] {};
+\node[state] (n1) [right=of n5, xshift=2cm] {};
+\node[state, rectangle] (n1_2) [right=of n1] {};
+\node[state] (n2) [above=of n1_2, xshift=2.5cm] {};
+\node[state, rectangle] (n2_2) [below=of n2, xshift=2.5cm] {};
+\node[state] (n3_2) [below=of n1_2, xshift=2.5cm] {};
+\node[state] (n4_2) [right=of n2_2] {};
+
+% Etichette
+\node at ($(n5)+(-0.8,0)$) {\textbf{5}};
+\node at ($(n4)+(0,0.8)$) {\textbf{4}};
+\node at ($(n1)+(0,-0.8)$) {\textbf{1}};
+\node at ($(n1_2)+(0,-0.8)$) {\textbf{1}};
+\node at ($(n3)+(-0.8,0)$) {\textbf{3}};
+\node at ($(n2)+(0,0.8)$) {\textbf{2}};
+\node at ($(n2_2)+(0,0.8)$) {\textbf{2}};
+\node at ($(n3_2)+(0,-0.8)$) {\textbf{3}};
+\node at ($(n4_2)+(0.8,0)$) {\textbf{4}};
+
+% Archi
+\path[->] (n5) edge (n4);
+\path[->] (n4) edge (n1);
+\path[->] (n5) edge (n3);
+\path[->] (n2) edge (n2_2);
+\path[->] (n3) edge (n1);
+\path[->] (n1) edge (n1_2);
+\path[->] (n3_2) edge (n1_2);
+\path[->] (n2) edge (n2_2);
+\path[->] (n1_2) edge (n2);
+\path[->] (n2) edge (n2_2);
+\path[->] (n2_2) edge (n3_2);
+\path[->] (n2_2) edge (n4_2);
+\path[->] (n3) edge (n3_2);
+
+\end{tikzpicture}
+}
+\end{equation}
+Sia:
+\begin{equation}
+    A : \ R \subseteq A \times A
+\end{equation}
+Scriveremo:
+\begin{equation}
+    (b,c) \in R\rightarrow \ b,c \in A \ \text{oppure} \  bRC
+\end{equation}
+$R^+$ è una chisura transitiva.
+
+Per $R^+$ cerco coppie di coppie che abbiamo un elemento in comune, pongo un arco tra
+quelli non in comune, proseguo ricorsivamente.
+
+
+$R^*$ è una chiusura rilfessi e transitiva.
+
+\subsubsection{Le reti causali}
+Una rete causale è definita come:
+\begin{equation}
+    N = (B, E, F), \quad F \subseteq (B \times E) \cup (E \times B)
+\end{equation}
+
+Le proprietà principali sono:
+
+\begin{enumerate}
+    \item \textbf{Assenza di conflitti:}
+    \begin{equation}
+        \forall b \in B: \ |{}^\bullet b| \le 1, \quad |b^\bullet| \le 1
+    \end{equation}
+    
+    \item \textbf{Assenza di cicli:}
+    \begin{equation}
+        \forall x, y \in B \cup E: \ x F^+ y \Rightarrow \not (y F^+ x)
+    \end{equation}
+    
+    \item \textbf{Cause finite:} gli elementi minimali e il loro passsato sono finiti
+    \begin{equation}
+        \forall e \in E: \ |\{x \in B \cup E \mid x F^+ e \}| < \infty
+        \quad \Rightarrow \quad \operatorname{Min}(N) \text{ è finito}
+    \end{equation}
+    
+    Dove $(Q, \le)$ è un insieme parzialmente ordinato tale che:
+    \begin{equation}
+        \operatorname{Min}(Q, \le) = \{ q \in Q \mid \not\exists x \in Q: x \le q \}
+    \end{equation}
+    
+    \item \textbf{Elementi minimali:} dato: $(Q, \le) : \ (Min(Q, \le))$: ottengo elementi minimali $\rightarrow$
+\begin{equation}
+\resizebox{0.3\linewidth}{!}{%
+\begin{tikzpicture}[->, >=stealth, node distance=2cm, auto]
+
+% Nodi
+\node[state] (n1) {};
+\node[state] (n2) [right=of n1] {};
+\node[state] (n3) [right=of n2]{};
+\node[state] (n4) [below=of n1, xshift=2cm] {};
+\node[state] (n5) [right=of n4] {};
+\node[state] (n6) [below=of n4, xshift=-2cm] {};
+\node[state] (n7) [below=of n4, xshift=2cm] {};
+\node[state] (n8) [below=of n5, xshift=2cm] {};
+
+% Rettangolo viola intorno a n1, n2, n3
+\node[draw=purple, thick, rounded corners, fit=(n1) (n2) (n3), inner sep=0.5cm] {};
+
+
+% Archi
+\path[->] (n1) edge (n4);
+\path[->] (n2) edge (n4);
+\path[->] (n2) edge (n5);
+\path[->] (n3) edge (n5);
+\path[->] (n4) edge (n6);
+\path[->] (n4) edge (n7);
+\path[->] (n5) edge (n8);
+
+
+\end{tikzpicture}
+}
+\end{equation}
+Inolte:
+\begin{equation}
+    Min(N) \subseteq B \Rightarrow M(N) \ \text{è finito}
+\end{equation}
+\end{enumerate}
+
+\subsection{Proprietà}
+\begin{equation}
+    (B \cup E, F^*) \quad \textbf{è un ordine parziale.}
+\end{equation}
+
+\subsection{Li-set}
+Data la relazione \textbf{li}:
+\begin{equation}
+    li \subseteq (B \times E) \cup (E \times B): \ xliy \ sse \ x \le y \vee y \le x 
+\end{equation}
+\textbf{E' riflessiva}.\\
+Un insieme è detto \textbf{li} quando:
+\begin{equation}
+    \textbf{Insieme nel quale gli elementi sono a due a due in una relazione li}
+\end{equation}
+\subsection{Co-set}
+Data la relazione \textbf{co}:
+\begin{equation}
+    co \subseteq (B \times E) \cup (E \times B): \ xcoy \ sse \ x \not\le y \wedge y \not\le x 
+\end{equation}
+\textbf{E' antiriflessiva, ho elementi concorrenti}.\\
+Un insieme è detto \textbf{co} quando:
+\begin{equation}
+    \textbf{Insieme nel quale gli elementi sono a due a due in una relazione co}
+\end{equation}
+
+\subsubsection{Applichiamo le nozioni di li e co relazione}
+
+\begin{minipage}{0.30\linewidth} % larghezza del diagramma
+\begin{equation}
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[->, >=stealth, node distance=2cm, auto]
+
+% Nodi
+\node[state] (n1) {};
+\node[state] (n2) [right=of n1] {};
+\node[state] (n3) [below=of n1, xshift=1.5cm]{};
+
+% Etichette nodi
+\node at ($(n1)+(-0.8,0)$) {\textbf{a}};
+\node at ($(n2)+(0.8,0)$) {\textbf{b}};
+\node at ($(n3)+(0,0.8)$) {\textbf{c}};
+
+% Archi
+\path[->] (n1) edge (n3);
+\path[->] (n2) edge (n3);
+
+\end{tikzpicture}%
+}
+\end{equation}
+\end{minipage}%
+\hfill
+\begin{minipage}{0.45\linewidth} % larghezza annotazioni
+\begin{itemize}
+    \item a li a
+    \item a li b
+    \item b li b
+    \item b li a
+    \item a co c
+    \item b co c
+\end{itemize}
+\end{minipage}
+
+\subsubsection{Applichiamo le nozioni di li e co set}
+\begin{equation}
+\begin{minipage}{0.5\linewidth}  % larghezza del disegno
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[->, >=stealth, node distance=1.2cm, auto]
+
+    % ==== NODI ====
+    \node[state] (n1) {};
+    \node[state] (n2) [right=of n1] {};
+    \node[state] (n3) [right=of n2] {};
+    \node[state] (n4) [right=of n3] {};
+    \node[state, rectangle] (n5) [below=of n1, xshift=1.5cm] {};
+    \node[state, rectangle] (n6) [below=of n3, xshift=1.5cm] {};
+    \node[state] (n7) [below=of n5, xshift=-1.5cm]{};
+    \node[state] (n8) [right=of n7] {};
+    \node[state] (n9) [right=of n8] {};
+    \node[state] (n10) [right=of n9] {};
+    \node[state, rectangle] (n11) [below=of n7] {};
+    \node[state, rectangle] (n12) [below=of n8, xshift=1.5cm] {};
+    \node[state] (n13) [below=of n11] {};
+    \node[state] (n14) [below=of n12] {};
+
+    % ==== ARCHI ====
+    \path[->] (n1) edge (n5);
+    \path[->] (n2) edge (n5);
+    \path[->] (n3) edge (n6);
+    \path[->] (n4) edge (n6);
+    \path[->] (n5) edge (n7);
+    \path[->] (n5) edge (n8);
+    \path[->] (n6) edge (n9);
+    \path[->] (n6) edge (n10);
+    \path[->] (n7) edge (n11);
+    \path[->] (n8) edge (n12);
+    \path[->] (n9) edge (n12);
+    \path[->] (n11) edge (n13);
+    \path[->] (n12) edge (n14);
+
+    % ==== SALSICCIOTTI / CAMMINI ====
+    \tikzset{highlight/.style={
+        line width=10pt, opacity=0.35, rounded corners=12pt
+    }}
+    \draw[red, highlight] ([xshift=4pt,yshift=4pt]n4.center) -- ([xshift=4pt,yshift=4pt]n6.center);
+    \draw[purple, highlight] ([xshift=4pt,yshift=4pt]n4.center) -- ([xshift=4pt,yshift=4pt]n6.center) -- ([xshift=4pt,yshift=4pt]n9.center) -- ([xshift=4pt,yshift=4pt]n12.center) -- ([xshift=4pt,yshift=4pt]n14.center);
+    \draw[green!70!black, highlight] ([xshift=-6pt,yshift=4pt]n4.center) -- ([xshift=-6pt,yshift=4pt]n6.center) -- ([xshift=-6pt,yshift=4pt]n10.center);
+    \draw[cyan, highlight] ([xshift=-6pt]n7.center) to[out=-20, in=200, looseness=1.3] ([xshift=-6pt]n12.center);
+    \draw[orange, highlight] ([xshift=6pt,yshift=-4pt]n7.center) -- ([xshift=6pt,yshift=-4pt]n12.center) -- ([xshift=6pt,yshift=-4pt]n10.center);
+
+\end{tikzpicture}%
+}
+\end{minipage}%
+\hfill
+\begin{minipage}{0.35\linewidth}  % larghezza della parte scrivibile
+- \textbf{\color{red}Li-set}  \\
+- \textbf{\color{purple}Linea}: un li-set massimale $\rightarrow$ catena sequenziale\\
+- \textbf{\color{green!70!black} Linea NON massima}: un li-set massimale, ma non è il massimo $\rightarrow$ il massimo è unico\\
+- \textbf{\color{cyan}Co-set}: componente concorrente\\
+- \textbf{\color{orange}B-taglio}: un co-set massimale, un'istantanea della rete, detta anche componente concorrente\\ 
+\end{minipage}
+\end{equation}
+Ci interessano i B-tagli(fatti solo da condizioni), invece le Linee sono sequenze di 
+condizioni e eventi.
+
+\subsection{K-densità}
+Nella K-densità ogni taglio interseca ogni linea
+\begin{equation}
+\begin{tikzpicture}[thick]
+
+% Ovale azzurro
+\draw[cyan, line width=2pt, fill=cyan!20] (0,0) ellipse (2cm and 1.5cm);
+
+% Asse verticale (Linea) con label in alto
+\draw[purple, line width=2pt] (0,-1.5) -- (0,1.5) node[midway, above left, purple] {\textbf{Linea}};
+
+% Asse orizzontale (Taglio) con label in basso a destra
+\draw[orange, line width=2pt] (-2,0) -- (2,0) node[midway, below right, orange] {\textbf{Taglio}};
+
+% Nodi di riferimento (opzionali)
+\node at (0,0) {};
+\end{tikzpicture}
+\end{equation}
+
+Esistono reti causali infinite non k-dense
+
+\subsection{Processo di una rete}
+Presa una rete di Petri creo un processo che mostra come evolvono le posizioni della 
+pedina dopo i vari scatti, e metto in risalto.\\
+Sia sigma la rete a sinistra
+
+\begin{equation}
+\begin{minipage}{0.45\linewidth}
+\centering
+\resizebox{1.2\linewidth}{!}{%
+\begin{tikzpicture}[->, >=stealth, node distance=1.7cm, auto]
+
+% Primo automa (grande)
+\node[state] (n1) {$\bullet$};
+\node[state, rectangle] (na) [below=of n1] {};
+\node[state] (n2) [below=of na] {};
+\node[state] (n3) [right=of n1, xshift=1.8cm] {$\bullet$};
+\node[state, rectangle] (nb) [right=of na] {};
+
+\node[state, rectangle] (nc) [below=of n3] {};
+\node[state] (n4) [below=of nc] {};
+\node[state, rectangle] (nd) [right=of nc] {};
+\node[state, rectangle] (ne) [below=of nd] {};
+\node[state] (n5) [right=of ne] {};
+
+\node at ($(n1)+(-0.8,0)$) {\textbf{1}};
+\node at ($(na)+(-0.8,0)$) {\textbf{A}};
+\node at ($(n2)+(-0.8,0)$) {\textbf{2}};
+\node at ($(nb)+(-0.8,0)$) {\textbf{B}};
+\node at ($(n3)+(0,0.8)$) {\textbf{3}};
+\node at ($(nc)+(-0.8,0)$) {\textbf{C}};
+\node at ($(n4)+(-0.8,0)$) {\textbf{4}};
+\node at ($(nd)+(0.8,0)$) {\textbf{D}};
+\node at ($(ne)+(0,0.8)$) {\textbf{E}};
+\node at ($(n5)+(0.8,0)$) {\textbf{5}};
+\node at ($(n4)+(0,-1.2)$) {\textbf{Rete $\Sigma$}};
+
+\path[->] (n1) edge (na);
+\path[->] (na) edge (n2);
+\path[->] (n2) edge (nb);
+\path[->] (nb) edge (n1);
+\path[->] (nb) edge (n3);
+\path[->] (n3) edge (nc);
+\path[->] (nc) edge (n4);
+\path[->] (n4) edge (nb);
+\path[->] (n4) edge (ne);
+\path[->] (ne) edge (n5);
+\path[->] (n4) edge (nd);
+\path[->] (nd) edge (n3);
+
+\end{tikzpicture}%
+}
+\end{minipage}
+\hspace{1cm} % spazio tra i due automi
+\begin{minipage}{0.45\linewidth}
+\centering
+\resizebox{0.7\linewidth}{!}{%
+\begin{tikzpicture}[->, >=stealth, node distance=1.7cm, auto]
+
+% Secondo automa (con tagli tratteggiati)
+\node[state] (n1) {$\bullet$};
+\node[state] (n3) [right=of n1] {$\bullet$};
+\node[state, rectangle] (na) [below=of n1] {};
+\node[state, rectangle] (nc) [below=of n3] {};
+\node[state] (n2) [below=of na] {};
+\node[state, fill=purple!70] (n4) [below=of nc] {};
+\node[state, rectangle] (nd) [right=of n4] {};
+\node[state] (n3_2) [below=of nd] {};
+\node[state, rectangle] (nc_2) [below=of n3_2] {};
+\node[state, fill=purple!70] (n4_2) [below=of nc_2] {};
+\node[state, rectangle] (nb) [left=of n4_2, xshift=-2.5cm] {};
+\node[state] (n1_2) [below=of nb, xshift=-1.2cm] {};
+\node[state] (n3_3) [below=of nb, xshift=1.2cm] {};
+
+% Etichette nodi
+\node at ($(n1)+(0,0.8)$) {\textbf{1}};
+\node at ($(n3)+(0,0.8)$) {\textbf{3}};
+\node at ($(na)+(-0.8,0)$) {\textbf{A}};
+\node at ($(nc)+(0.8,0)$) {\textbf{C}};
+\node at ($(n2)+(-0.8,0)$) {\textbf{2}};
+\node at ($(n4)+(0,-0.8)$) {\textbf{4}};
+\node at ($(nd)+(0.8,0)$) {\textbf{D}};
+\node at ($(n3_2)+(0.8,0)$) {\textbf{3}};
+\node at ($(nc_2)+(0.8,0)$) {\textbf{C}};
+\node at ($(n4_2)+(0.8,0)$) {\textbf{4}};
+\node at ($(nb)+(-0.8,0)$) {\textbf{B}};
+\node at ($(n1_2)+(0.8,0)$) {\textbf{1}};
+\node at ($(n3_3)+(0.8,0)$) {\textbf{3}};
+\node at ($(n3_3)+(0,-1.2)$) {\textbf{Rete N}};
+
+% Archi originali
+\path[->] (n1) edge (na);
+\path[->] (n3) edge (nc);
+\path[->] (na) edge (n2);
+\path[->] (nc) edge (n4);
+\path[->] (n2) edge (nb);
+\path[->] (n4) edge (nd);
+\path[->] (nd) edge (n3_2);
+\path[->] (n3_2) edge (nc_2);
+\path[->] (nc_2) edge (n4_2);
+\path[->] (n4_2) edge (nb);
+\path[->] (nb) edge (n1_2);
+\path[->] (nb) edge (n3_3);
+
+% Tagli tratteggiati con etichette leggibili
+\draw[dashed, thick] (n1) -- (n3) 
+    node[midway, above=6pt] {\textbf{Taglio 1}};
+\draw[dashed, thick] (n3) -- (na) 
+    node[midway, right=36pt] {\textbf{Taglio 2}};
+\draw[dashed, thick] (n2) -- (n4) 
+    node[midway, above =6pt] {\textbf{Taglio 3}}; 
+\draw[dashed, thick] (n2) -- (n3_2) 
+    node[midway, below=24pt] {\textbf{Taglio 4}};
+
+\end{tikzpicture}%
+}
+\end{minipage}
+\end{equation}
+Definiamo $\Sigma$:
+\begin{equation}
+    \Sigma = (P,T,F,C_0) \quad \rightarrow \text{Rete elementare}
+\end{equation}
+Definiamo N:
+\begin{equation}
+    N = (B,E,F,\Phi), \ \Phi: B \cup E \rightarrow P \cup T \quad  \rightarrow \text{con $\Phi$ insieme delle etichette}
+\end{equation}
+Ma allora N è un processo non sequenziale di $\Sigma$ se:
+\begin{equation}
+    \begin{aligned}
+        \bullet \ \Phi(B) \subseteq P \\
+        \bullet \ \Phi(E) \subseteq T \\
+        \bullet \ \forall e \in E: \ \Phi({}^\bullet e) = {}^\bullet \Phi(e) \\
+        \bullet \ \forall e \in E: \ \Phi(e^\bullet) = \Phi(e)^\bullet \\
+        \bullet \ \Phi(Min(N)) = co \\
+        \bullet \ \forall x,y: \ \Phi(x)=\Phi(y) \Rightarrow xliy \ \rightarrow \\
+        \quad (\text{Un esempio sono i nodi di N} \\
+            \text{colorati di viola con etichetta 4})
+    \end{aligned}
+\end{equation}
+Possiamo penasre che a semantica di un sistema dia l'insieme dei suoi processi non sequenziali.\\
+Fissato $\Phi$ possiamo generare  più processi non sequenziali, posso allora risolvere
+i conflitti scegliendo più nodi diversi:
+\begin{equation}
+\noindent
+\begin{minipage}{0.4\linewidth}
+\centering
+\resizebox{1.2\linewidth}{!}{%
+\begin{tikzpicture}[->, >=stealth, node distance=1.7cm, auto]
+
+% Primo automa (grande)
+\node[state] (n1) {$\bullet$};
+\node[state, rectangle] (na) [below=of n1] {};
+\node[state] (n2) [below=of na] {};
+\node[state] (n3) [right=of n1, xshift=1.8cm] {$\bullet$};
+\node[state, rectangle] (nb) [right=of na] {};
+
+\node[state, rectangle] (nc) [below=of n3] {};
+\node[state] (n4) [below=of nc] {};
+\node[state, rectangle] (nd) [right=of nc] {};
+\node[state, rectangle] (ne) [below=of nd] {};
+\node[state] (n5) [right=of ne] {};
+
+\node at ($(n1)+(-0.8,0)$) {\textbf{1}};
+\node at ($(na)+(-0.8,0)$) {\textbf{A}};
+\node at ($(n2)+(-0.8,0)$) {\textbf{2}};
+\node at ($(nb)+(-0.8,0)$) {\textbf{B}};
+\node at ($(n3)+(0,0.8)$) {\textbf{3}};
+\node at ($(nc)+(-0.8,0)$) {\textbf{C}};
+\node at ($(n4)+(-0.8,0)$) {\textbf{4}};
+\node at ($(nd)+(0.8,0)$) {\textbf{D}};
+\node at ($(ne)+(0,0.8)$) {\textbf{E}};
+\node at ($(n5)+(0.8,0)$) {\textbf{5}};
+\node at ($(n4)+(0,-1.2)$) {\textbf{Rete $\Sigma$}};
+
+\path[->] (n1) edge (na);
+\path[->] (na) edge (n2);
+\path[->] (n2) edge (nb);
+\path[->] (nb) edge (n1);
+\path[->] (nb) edge (n3);
+\path[->] (n3) edge (nc);
+\path[->] (nc) edge (n4);
+\path[->] (n4) edge (nb);
+\path[->] (n4) edge (ne);
+\path[->] (ne) edge (n5);
+\path[->] (n4) edge (nd);
+\path[->] (nd) edge (n3);
+
+\end{tikzpicture}%
+}
+\end{minipage}
+\hspace{2cm} % spazio tra i due automi
+\begin{minipage}{0.5\linewidth}
+\resizebox{0.9\linewidth}{!}{%
+\begin{tikzpicture}[->, >=stealth, node distance=1.7cm, auto]
+
+% Secondo automa (con patatoide)
+\node[state] (n1) {$\bullet$};
+\node[state] (n3) [right=of n1] {$\bullet$};
+\node[state, rectangle] (nc) [below=of n3] {};
+\node[state] (n4) [below=of nc] {};
+\node[state, rectangle] (ne) [below=of n4] {};
+\node[state] (n5) [below=of ne] {};
+\node[state, rectangle] (nb) [left=of n4] {};
+\node[state] (n1_2) [below=of nb, xshift=-1.5cm] {};
+\node[state] (n3_2) [below=of nb, xshift=1.5cm] {};
+\node[state, rectangle] (na) [below=of n1_2] {};
+\node[state, rectangle] (nc_2) [below=of n3_2] {};
+\node[state] (n2) [below=of na] {};
+\node[state] (n4_2) [below=of nc_2] {};
+\node[state] (nb_2) [below=of n2, xshift=1.5cm] {};
+\node[state] (ne_2) [below=of n4_2, xshift=1.5cm] {};
+\node[state] (n5_2) [right=of ne_2] {};
+
+% Etichette nodi
+\node at ($(n1)+(0,0.8)$) {\textbf{2}};
+\node at ($(n3)+(0,0.8)$) {\textbf{3}};
+\node at ($(nc)+(0.8,0)$) {\textbf{C}};
+\node at ($(n4)+(0.8,0)$) {\textbf{4}};
+\node at ($(ne)+(0.8,0)$) {\textbf{E}};
+\node at ($(n5)+(0.8,0)$) {\textbf{5}};
+\node at ($(nb)+(-0.8,0)$) {\textbf{B}};
+\node at ($(n1_2)+(0.8,0)$) {\textbf{1}};
+\node at ($(n3_2)+(-0.8,0)$) {\textbf{3}};
+\node at ($(na)+(0.8,0)$) {\textbf{A}};
+\node at ($(nc_2)+(-0.8,0)$) {\textbf{C}};
+\node at ($(n2)+(0.8,0)$) {\textbf{2}};
+\node at ($(n4_2)+(0.8,0)$) {\textbf{4}};
+\node at ($(nb_2)+(0,-0.8)$) {\textbf{B}};
+\node at ($(ne_2)+(0,-0.8)$) {\textbf{E}};
+\node at ($(n5_2)+(0,-0.8)$) {\textbf{5}};
+\node at ($(nb_2)+(0,-1.2)$) {\textbf{Rete di occorrenze}};
+
+% Archi originali
+\path[->] (n1) edge (nb);
+\path[->] (n3) edge (nc);
+\path[->] (nc) edge (n4);
+\path[->] (n4) edge (ne);
+\path[->] (n4) edge (nb);
+\path[->] (ne) edge (n5);
+\path[->] (nb) edge (n1_2);
+\path[->] (n1_2) edge (na);
+\path[->] (na) edge (n2);
+\path[->] (nb) edge (n3_2);
+\path[->] (n3_2) edge (nc_2);
+\path[->] (nc_2) edge (n4_2);
+\path[->] (n2) edge (nb_2);
+\path[->] (n4_2) edge (nb_2);
+\path[->] (n4_2) edge (ne_2);
+\path[->] (ne_2) edge (n5_2);
+
+% Patatoide viola intorno ai nodi n1,n3,n4,ne,n5
+\path[draw=purple, thick, rounded corners=12pt]
+  ($(n1.north west)+(0,0)$)
+  .. controls ($(n1.north west)+(-0.6,0.8)$) and ($(n3.north east)+(0.6,0.8)$) ..
+  ($(n3.north east)+(0.3,0.3)$)
+  .. controls ($(n4.north east)+(0.6,0.3)$) and ($(ne.north east)+(0.6,0.3)$) ..
+  ($(n5.north east)+(0.3,0.5)$)
+  .. controls ($(n5.south east)+(0.3,-0.5)$) and ($(n5.south west)+(-0.3,-0.5)$) ..
+  ($(n5.north west)+(-0.3,0.5)$)
+  .. controls ($(ne.south west)+(-0.3,-0.3)$) and ($(n4.south west)+(-0.3,-0.3)$) ..
+  ($(n3.south west)+(-0.3,-0.3)$)
+  .. controls ($(n1.south west)+(-0.3,-0.3)$) and ($(n1.north west)+(-0.3,0.3)$) ..
+  ($(n1.north west)+(0,0)$)
+  -- cycle;
+
+% Scritta Rete causale vicino alla patatoide
+\node[anchor=west, text=purple!80!black, font=\bfseries] at ($(n5.east)+(0.5,0)$) {Rete causale, pssibile};
+\node[anchor=west, text=purple!80!black, font=\bfseries] at ($(n5.east)+(0.5,-0.5)$) {componente sequenziale};
+\end{tikzpicture}%
+}
+\end{minipage}
+\end{equation}
+Costruisco simultaneamente più processi.\\
+E' detta \textbf{rete di occorrenze} una rete causale che è un unione 
+di processi, nella quale vieto che accada il seguente:
+\begin{equation}
+\resizebox{0.1\linewidth}{!}{%
+\begin{tikzpicture}[->, >=stealth, node distance=1.7cm, auto]
+
+% Secondo automa (con tagli tratteggiati)
+\node[state,rectangle] (n1) {};
+\node[state,rectangle] (n2) [right=of n1] {};
+\node[state] (n3) [below=of n2, xshift=-1.5cm] {};
+
+
+% Archi originali
+\path[->] (n1) edge (n3);
+\path[->] (n2) edge (n3);
+\end{tikzpicture}%
+}
+\end{equation}

@@ -1,0 +1,184 @@
+\section{Linguaggio}
+
+\section{Semantica}
+La semantica è il significato logico di una proposizione.
+
+\subsection{Funzione di valutazione}
+\begin{equation}
+    V: PA \rightarrow \{0, 1\}
+\end{equation}
+
+\subsection{Estensione induttiva di V a $F_p$}
+\begin{equation}\label{eq:valore_di_verita_F_p}
+    I_V: F_p \rightarrow \{0, 1\}
+\end{equation}
+\eqref{eq:valore_di_verita_F_p} è una funzione che assegna il valore di verità di una FBF $\in F_p$. Valgono i seguenti:
+
+\subsubsection{$I_V(\bot)=0$}
+\subsubsection{$I_V(\top)=1$}
+\subsubsection{$\forall p_i \in F_p: \ I_v(p_i)=v(p_i)$}
+
+\subsubsection{Definizioni sui connettivi logici}
+\paragraph{Negazione}
+\begin{equation}
+    I_V(\neg A) = 1 - I_v(A)
+\end{equation}
+
+\paragraph{Disgiunzione}
+\begin{equation}
+    I_v(A \vee B) = I_v(A) + I_v(B)
+\end{equation}
+
+\paragraph{Congiunzione}
+\begin{equation}
+    I_v(A \wedge B) = I_v(A) * I_v(B)
+\end{equation}
+
+\paragraph{Implicazione}
+\begin{equation}
+    I_v(A \rightarrow B) = I_V(\neg A) \vee I_v(B) = 1 - I_v(A) + I_v(B)
+\end{equation}
+
+\paragraph{Doppia implicazione}
+\begin{equation}
+    I_v(A \Leftrightarrow B) = (I_v(A) \Rightarrow I_v(B)) \vee (I_v(B) \Rightarrow I_v(A))
+\end{equation}
+\begin{equation}
+    = (1 - I_v(A) + I_v(B)) \wedge (1 - I_v(B) + I_v(A))
+\end{equation}
+
+\subsubsection{Soddisfacibilità e modelli}
+\paragraph{Soddisfazione}
+A è soddisfatta da $I_v$ se $I_v(A) = 1$
+
+\paragraph{Soddisfacibilità}
+A è soddisfacibile se $\exists I_v: I_v(A) = 1$
+
+\paragraph{Tautologia}
+A è una tautologia se $I_v(A) = 1 \ \forall I_v$
+
+\paragraph{Contraddizione}
+A è una contraddizione se $I_v(A) = 0 \ \forall I_v$
+
+\paragraph{Equivalenza logica}
+$A \equiv B$ sse $I_v(A) = I_v(B) \ \forall I_v$
+
+\subsection{Modello}
+\begin{equation}
+    M \subset PA
+\end{equation}
+\begin{equation}
+    I_M : F_p \rightarrow \{0, 1\}
+\end{equation}
+\begin{equation}
+    I_M(p_i) = 1 \ sse \ p_i \in M
+\end{equation}
+Si dice che $M$ modella $A$ se $A$ è soddisfatta in $M$:
+\begin{equation}
+    M \models A
+\end{equation}
+
+\section{Sintassi}
+
+\subsection{Proposizioni atomiche}
+\begin{equation}
+    PA = \{p_1, p_2, \cdots\}
+\end{equation}
+
+\subsection{Costanti logiche}
+\begin{itemize}
+    \item $\top$
+    \item $\bot$
+\end{itemize}
+
+\subsection{Connettori}
+\begin{itemize}
+    \item $\neg$
+    \item $\vee$
+    \item $\wedge$
+    \item $\rightarrow$
+    \item $\Leftrightarrow$
+\end{itemize}
+
+\subsection{Delimitatori}
+\begin{itemize}
+    \item $( \ )$
+\end{itemize}
+
+\subsection{Formule ben formate (FBF)}
+Una \textbf{Formula ben formata, FBF} è un elemento facente parte di $F_p$.
+
+Definiamo allora induttivamente l'insieme delle FBF $F_p$ come:
+\begin{enumerate}
+    \item $\top, \bot \in F_p$
+    \item $\forall p_i \in F_p$
+    \item Se $A,B \in F_p \rightarrow (\neg A), (A \wedge B), (A \vee B), (A \rightarrow B), (A \leftrightarrow B) \in F_p$
+\end{enumerate}
+
+Esempio:
+\begin{equation}
+    (x < 0) \wedge (\neg(Y \ge Z))
+\end{equation}
+
+\section{Apparato deduttivo}
+Definiamo \textbf{AP, apparato deduttivo}, come l’insieme delle proposizioni atomiche, ossia \(x > 0\) oppure \(y \neq x\).
+
+\subsection{Regola di inferenza generale}
+\begin{equation}
+    \frac{A_1, \dots, A_n}{B}
+\end{equation}
+dove $A_i \in F_p$ è detta premessa e $B \in F_p$ è detta conclusione.
+
+\subsection{Calcolo della deduzione naturale}
+
+\subsubsection{And-Introduction}
+\begin{equation}
+    \frac{A_1 \quad A_2}{A_1 \wedge A_2}
+\end{equation}
+
+\subsubsection{And-Elimination (1)}
+\begin{equation}
+    \frac{A_1 \wedge A_2}{A_1}
+\end{equation}
+
+\subsubsection{And-Elimination (2)}
+\begin{equation}
+    \frac{A_1 \wedge A_2}{A_2}
+\end{equation}
+
+\subsubsection{Modus Ponens}
+\begin{equation}
+    \frac{A \quad (A \Rightarrow B)}{B}
+\end{equation}
+
+\subsubsection{Modus Tollens}
+\begin{equation}
+    \frac{\neg B \quad (A \Rightarrow B)}{\neg A}
+\end{equation}
+
+\subsubsection{Or-Introduction}
+\begin{equation}
+    \frac{A}{A \vee B}
+\end{equation}
+
+\subsubsection{Hypothetical Syllogism}
+\begin{equation}
+    \frac{A \Rightarrow B \quad B \Rightarrow C}{A \Rightarrow C}
+\end{equation}
+
+\subsection{Dimostrazione}
+Una dimostrazione equivale ad applicare una catena di regole tale che:
+\begin{equation}
+    A_1, \cdots, A_n \vdash B
+\end{equation}
+che si legge: deduco $B$ dalle premesse $\{A_1, \cdots, A_n\}$.
+
+\subsection{Teorema della validità o correttezza}
+\begin{equation}
+    \text{Se} \ A_1, \cdots, A_n \vdash B \ \rightarrow \ A_1, \cdots, A_n \models B
+\end{equation}
+
+\subsection{Teorema della completezza}
+\begin{equation}
+    \text{Se} \ A_1, \cdots, A_n \models B \ \rightarrow \ A_1, \cdots, A_n \vdash B
+\end{equation}

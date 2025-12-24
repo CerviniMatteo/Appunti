@@ -1,0 +1,292 @@
+\begin{itemize}
+    \item Gestione inconsistente dei requisiti:
+        \begin{itemize}
+            \item Tipi di inconsistenze
+            \item Gestione delle inconsistenze
+            \item Gestire i conflitti $\rightarrow$ 
+                un processo sistematico
+        \end{itemize} 
+    \item Si valutano opzioni alternative per il processo
+        di decisione
+    \item Prioritizzazione dei requisiti
+\end{itemize}
+
+\subsection{Gestione delle inconsistenze}
+\subsubsection{Definzione}
+\begin{equation}
+    \begin{aligned}
+        \textbf{\color{purple}Inconsistenza $\rightarrow$ violazione delle regole} \\
+        \textbf{\color{purple}di consistenza tra elementi del RD}
+    \end{aligned}
+\end{equation}
+\subsubsection{Inter-viewpoints}
+Ogni stakeholder ha il suo focus e interesse
+\subsubsection{Intra-viewpoints}
+Conflitti nella qualità dei Requisiti
+\subsubsection{Le inconsistenze vanno individuate e risolte}
+Quando?
+\begin{itemize}
+    \item \textbf{Non troppo presto:} per permettere future 
+        elicitazioni senza un punto di vista
+    \item \textbf{Non troppo tardi:} per permettere lo
+        sviluppo software
+\end{itemize}
+
+\subsection{Tipi di inconsistenze}
+\subsubsection{Conflitto terminologico}
+Stesso concetto nominato in diverse maniere in diverse
+dichiarazioni
+\subsubsection{Scontro tra designazioni}
+Stesso nome per concetti diversi in dichiarazioni
+diverse
+\subsubsection{Conflitto strutturale}
+Stesso concetto strutturato diversamente in dichiarazioni
+diverse
+\subsubsection{Conflitto forte}
+Dichiarazioni non sono soddisfacibili contemporaneamente
+$\rightarrow$ S, $\neg$S
+\subsubsection{Conflitto debole o divergenza}
+Dichiarazioni non soddisfacibili insieme sotto alcune
+condizioni di confine
+
+\subsection{Gestione dei conflitti nella terminologia, nella designazione e nella struttura}
+\begin{itemize}
+    \item Gestiti tramite un \textbf{glossario concordato dei termini} da rispettare
+    \begin{itemize}
+        \item Per alcuni termini, se necessario: sinonimi accettati
+        \item Da costruire durante la fase di elicitazione (raccolta dei requisiti)
+    \end{itemize}
+\end{itemize}
+
+\subsubsection{Esempio di glossario dei termini}
+\begin{itemize}
+    \item \textbf{Carta con funzione di credito:} vedi \emph{carta di credito}.
+    \item \textbf{Carta con funzione di debito:} vedi \emph{carta di debito}.
+    \item \textbf{Carta di contante:} una carta che ha solo la funzione di contante. Vedi anche \emph{carta con funzione di contante}.
+    \item \textbf{Distributore automatico di contante:} dispositivo elettromeccanico che permette agli utenti autorizzati di prelevare banconote, tipicamente utilizzando carte di plastica leggibili da macchina. Vedi anche \emph{sportello automatico}.
+    \item \textbf{Agente di regolamento contante:} l’entità i cui beni o passività vengono utilizzati per regolare gli obblighi di pagamento derivanti dai sistemi di trasferimento fondi o dai trasferimenti di titoli all’interno di un deposito centrale di titoli (CSD). Banche commerciali e banche centrali sono agenti di regolamento tipici.
+    \item \textbf{CCBM:} vedi \emph{modello di banca centrale corrispondente}.
+\end{itemize}
+
+\subsection{Gestione dei conflitti: teoria}
+\begin{itemize}
+    \item \textbf{Conflitti deboli e forti:} più difficili, cause più profonde
+    \begin{itemize}
+        \item \textbf{Obiettivi personali dei diversi stakeholder in conflitto:} 
+              $\rightarrow$ da gestire alla radice e propagare a livello di requisiti
+        \item \textbf{Inerenti ad alcune preoccupazioni non funzionali:} 
+              (ad es., prestazioni vs. sicurezza, riservatezza vs. consapevolezza, \ldots) 
+              $\rightarrow$ esplorazione dei compromessi preferiti
+    \end{itemize}
+\end{itemize}
+
+\subsection{Gestione dei conflitti: un processo sistematico}
+\subsubsection{Identificare dichiarazioni sovrapposte:}
+        Riferimento a termini o fenomeni comuni $\rightarrow$
+        prerequisito per affermazioni contrastanti
+\subsubsection{Identificare dei conflitti:}
+        \begin{itemize}
+            \item \textbf{Informalmente:} leggendo e discutendo con gli stakeholder
+            \item Usando euristiche su categorie di requisiti in conflitto
+            \item \textbf{Formalmente:} usando modelli logici o tool di tracciabilità per trovare inconsistenze
+            \item \textbf{I conflitti individuati devono essere documentati:}
+                \begin{itemize}
+                    \item Per futurure risoluzioni e per avere un impatto sulle
+                        analisi
+                    \item Tools per l'ingegnerizzazione dei requisiti supportano
+                        il tracciamento dei conflitti
+                \end{itemize}  
+        \end{itemize}
+\subsubsection{Generare risoluzioni per i confltti}
+Per una risoluzione ottimale è meglio:
+\begin{itemize}
+    \item \textbf{Esplorare:} prima muolteplici risoluzioni candidate 
+    \item \textbf{Confrontare, selezionare e concordare} sul prossimo candidato
+        favorito
+\end{itemize}
+Per generare risoluzioni candidate:
+\begin{itemize}
+    \item \textbf{Tecniche di elicitazione} 
+    \item \textbf{Applicare tattiche di risoluzione:} riportate
+    nella tabella \ref{tab:tattiche_risoluzione_conflitti}
+\end{itemize}
+
+\begin{table}[h!]
+\centering
+\renewcommand{\arraystretch}{1.3}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{p{2.5cm}p{15cm}}
+\toprule
+\textbf{Tattica} & \textbf{Descrizione ed Esempio pratico} \\ 
+\midrule
+\textbf{Evitare} & Rimuovere le condizioni che causano il conflitto, ridefinendo il contesto o i vincoli. Evitare di promettere “accesso offline totale” se entra in conflitto con “dati sempre aggiornati”. \\ 
+\midrule
+\textbf{Restaurare} & Rendere compatibili i requisiti introducendo vincoli o regole aggiuntive. “Aggiornamento automatico ogni 24h” per ristabilire coerenza tra accesso offline e dati aggiornati. \\ 
+\midrule
+\textbf{Indebolire} & Ridurre la rigidità di uno dei requisiti in conflitto per favorire la compatibilità. “Il sistema deve rispondere in 1s” $\rightarrow$ “Il sistema deve rispondere \emph{in media} entro 1s”. \\ 
+\midrule
+\textbf{Eliminare} & Eliminare un requisito o una parte di esso se ha bassa priorità o scarso valore. Rimuovere “interfaccia touch” se non essenziale nella release iniziale. \\ 
+\midrule
+\textbf{Specializzare} & Suddividere il requisito o il contesto per consentire la coesistenza di più versioni. “Tutti gli utenti devono avere accesso completo” $\rightarrow$ “Gli amministratori hanno accesso completo, gli utenti standard accesso limitato”. \\ 
+\midrule
+\textbf{Conclusione:} & I conflitti tra requisiti devono essere analizzati e trasformati in modo costruttivo, ridefinendo le dichiarazioni o gli obiettivi coinvolti, oppure introducendo nuovi requisiti che garantiscano la coerenza complessiva del sistema. \\ 
+\bottomrule
+\end{tabular}%
+}
+\caption{Tattiche di risoluzione dei conflitti nei requisiti}
+\label{tab:tattiche_risoluzione_conflitti}
+\end{table}
+
+\subsubsection{Valutare le risoluzioni dei conflitti e selezione 
+    dei preferiti}
+Valutazione dei criteri per scegliere le risoluzioni preferite:
+\begin{itemize}
+    \item Contributo ai requisiti critici non funzionali
+    \item Contributo alla risoluzione di altri conflitti e rischi
+    \item Applicazione dei principi di analisi del rischio
+\end{itemize}
+
+\subsection{Prioritizzazione dei requisiti}
+\subsubsection{Ai requisiti richiesti e valutati devono essere assegnate priorità}
+\begin{itemize}
+    \item Risoluzione dei conflitti
+    \item Risorse limitate 
+    \item Sviluppo incrementale
+    \item Replanning dovuto a problemi inaspettati
+\end{itemize}
+
+\subsubsection{Principi per una prioritizzazione dei requisiti efficaci}
+
+\begin{itemize}
+    \item Tecnica sistematica, soddisfa i principi (1) - (3)
+    \vspace{0.3cm}
+    \item Tre passi:
+    \begin{enumerate}
+        \item Stimare il contributo relativo di ogni requisito al valore del progetto
+        \item Stimare il contributo relativo di ogni requisito al costo del progetto
+        \item Tracciare il diagramma valore-costo
+    \end{enumerate}
+\end{itemize}
+
+\vspace{0.5cm}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+    % Assi
+    \draw[->] (0,0) -- (6,0) node[right] {Percentuale costo};
+    \draw[->] (0,0) -- (0,6) node[above] {Percentuale valore};
+    
+    % Linee griglia
+    \foreach \x in {1,2,3,4,5}
+        \draw[gray!30] (\x,0) -- (\x,6);
+    \foreach \y in {1,2,3,4,5}
+        \draw[gray!30] (0,\y) -- (6,\y);
+    
+    % Etichette
+    \foreach \x/\label in {1/10, 2/20, 3/30, 4/40, 5/50}
+        \node[below] at (\x,0) {\small \label};
+    \foreach \y/\label in {1/10, 2/20, 3/30, 4/40, 5/50}
+        \node[left] at (0,\y) {\small \label};
+    
+    % Zone di priorità
+    \draw[dashed] (0,4) -- (6,4);
+    \draw[dashed] (0,2) -- (6,2);
+    \draw[dashed] (2,0) -- (2,6);
+    \draw[dashed] (4,0) -- (4,6);
+    
+    \node at (1,5) {\small Alta priorità};
+    \node at (3,3) {\small Media priorità};
+    \node at (5,1) {\small Bassa priorità};
+    
+    % Punti requisiti
+    \node[circle,fill=blue,inner sep=2pt,label=above:POD] at (1.2,4.8) {};
+    \node[circle,fill=blue,inner sep=2pt,label=right:HPL] at (2.8,2.8) {};
+    \node[circle,fill=blue,inner sep=2pt,label=above:PCR] at (1.3,1.3) {};
+    \node[circle,fill=blue,inner sep=2pt,label=below:MLC] at (0.3,0.3) {};
+    \node[circle,fill=blue,inner sep=2pt,label=right:MA] at (0.7,0.7) {};
+\end{tikzpicture}
+\end{center}
+
+% Slide 21
+\paragraph{Stima dei Contributi Relativi dei requisiti al valore e al costo del progetto}
+
+\begin{itemize}
+    \item \textbf{Tecnica AHP} dalla Teoria delle Decisioni\\
+    ("Analytic Hierarchy Process", [Saati, 1980])
+    \vspace{0.3cm}
+    \item Determina in quale proporzione ogni req $R_1, \ldots, R_N$ contribuisce al criterio \textit{Crit}
+    \vspace{0.3cm}
+    \item Applicata due volte: $Crit = valore$, $Crit = costo$
+    \vspace{0.3cm}
+    \item Due passi:
+    \begin{enumerate}
+        \item Costruire la matrice di confronto:\\
+        stima come il contributo di $R_i$ a \textit{Crit} si confronta con quello di $R_j$
+        \item Determinare come \textit{Crit} si distribuisce tra tutti gli $R_i$
+    \end{enumerate}
+\end{itemize}
+
+% Slide 22
+\paragraph{AHP, Passo 1: Confrontare i requisiti a coppie}
+
+\begin{itemize}
+    \item Scala per confrontare il contributo di $R_i$ a \textit{Crit} con quello di $R_j$:
+    \begin{itemize}
+        \item 1: contribuisce in modo uguale
+        \item 3: contribuisce leggermente di più
+        \item 5: contribuisce fortemente di più
+        \item 7: contribuisce molto fortemente di più
+        \item 9: contribuisce estremamente di più
+    \end{itemize}
+    \vspace{0.2cm}
+    \item Nella matrice di confronto, $R_{ji} = 1 / R_{ij}$ \quad $(1 \leq i, j \leq N)$
+\end{itemize}
+
+\vspace{0.3cm}
+\noindent\textit{Crit: valore}
+
+\begin{center}
+\small
+\begin{tabular}{lccccc}
+\toprule
+& \textbf{POD} & \textbf{HPL} & \textbf{PCR} & \textbf{MLC} & \textbf{MA} \\
+\midrule
+\textbf{Produrre data ottimale} & 1 & 3 & 5 & 9 & 7 \\
+\textbf{Gestire posizioni preferite} & 1/3 & 1 & 3 & 7 & 7 \\
+\textbf{Parametrizzare risoluzione conflitti} & 1/5 & 1/3 & 1 & 5 & 3 \\
+\textbf{Comunicazione multilingua} & 1/9 & 1/7 & 1/5 & 1 & 1/3 \\
+\textbf{Assistente riunioni} & 1/7 & 1/7 & 1/3 & 3 & 1 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% Slide 23
+\paragraph{AHP, Passo 2: Valutare come il criterio si distribuisce tra tutti i requisiti}
+
+\begin{itemize}
+    \item Distribuzione del criterio = autovalori della matrice di confronto
+    \vspace{0.2cm}
+    \begin{enumerate}
+        \item[2.a] Normalizzare le colonne: $R'_{ij} := R_{ij} / \sum_i R_{ij}$
+        \item[2.b] Mediare sulle righe: $Contrib(R_i, Crit) = \sum_j R'_{ij} / N$
+    \end{enumerate}
+\end{itemize}
+
+\vspace{0.3cm}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{lcccccc}
+\toprule
+& \textbf{POD} & \textbf{HPL} & \textbf{PCR} & \textbf{MLC} & \textbf{MA} & \textbf{Valore relativo} \\
+\midrule
+\textbf{Produrre data ottimale} & 0.56 & 0.65 & 0.52 & 0.36 & 0.38 & \textbf{0.49} \\
+\textbf{Gestire posizioni preferite} & 0.19 & 0.22 & 0.31 & 0.28 & 0.38 & \textbf{0.28} \\
+\textbf{Param. risoluzione conflitti} & 0.11 & 0.07 & 0.10 & 0.20 & 0.16 & \textbf{0.13} \\
+\textbf{Comunicazione multilingua} & 0.06 & 0.03 & 0.02 & 0.04 & 0.02 & \textbf{0.03} \\
+\textbf{Assistente riunioni} & 0.08 & 0.03 & 0.03 & 0.12 & 0.05 & \textbf{0.07} \\
+\bottomrule
+\end{tabular}
+\caption{AHP ha regole per garantire stime e rapporti coerenti}
+\end{table}

@@ -1,0 +1,307 @@
+\subsection{Il processo di Requirements Engineering}
+Il processo di Requirements Engineering include:
+\begin{itemize}
+    \item Tecniche di elicitazione
+    \item Tecniche di valutazione
+    \item Risoluzione di conflitti e rischi
+    \item Prioritizzazione
+    \item Tecniche di specifica e documentazione
+    \item Tecniche di quality assurance
+\end{itemize}
+
+\subsubsection{Come Documentare i Requisiti}
+
+\paragraph{Documentazione Libera in Linguaggio Naturale Senza Restrizioni}
+\textbf{Caratteristiche}
+\begin{itemize}
+    \item Scrittura in prosa senza vincoli in linguaggio naturale
+    \item \textbf{Pro}: Espressività e comunicabilità illimitate, nessuna formazione necessaria
+    \item \textbf{Contro}: Soggetto a molti degli errori e dei difetti delle specifiche
+    \item Le ambiguità sono intrinseche al linguaggio naturale
+\end{itemize}
+
+\textbf{Esempio di Ambiguità}  
+\textit{"Full braking shall be activated by any train that receives an outdated acceleration command or that enters a station block at speed higher than X m.p.h. and for which the preceding train is closer than Y yards."}
+
+Domanda: Se viene ricevuto un comando di accelerazione obsoleto ma il treno precedente non è più vicino di Y yards, è necessario attivare la frenata completa?
+
+Possibili interpretazioni:
+\begin{itemize}
+    \item \texttt{acc OR (highSpeed AND CloseTrain)}
+    \item \texttt{(acc OR highSpeed) AND CloseTrain}
+\end{itemize}
+
+\paragraph{Linguaggio Naturale Strutturato}
+\textbf{Regole}
+\begin{itemize}
+    \item \textbf{Regole locali}: Sulla scrittura delle dichiarazioni
+    \item \textbf{Regole globali}: Sull'organizzazione del documento dei requisiti
+\end{itemize}
+
+\textbf{Regole Stilistiche per Buone Specifiche in Linguaggio Naturale}
+\begin{enumerate}
+    \item Identificare chi leggerà il documento; scrivere di conseguenza
+    \item Dichiarare cosa si sta per fare prima di farlo
+    \item Motivare prima, riassumere dopo
+    \item Assicurarsi che ogni concetto sia definito prima dell'uso
+    \item Continuare a chiedersi: "È comprensibile? È sufficiente? È rilevante?"
+    \item Mai più di un requisito, assunzione o proprietà del dominio in una singola frase. Mantenere le frasi brevi
+    \item Usare "shall" per prescrizioni obbligatorie, "should" per quelle desiderabili
+    \item Evitare gergo e acronimi non necessari
+    \item Usare esempi suggestivi per chiarire dichiarazioni astratte
+    \item Fornire diagrammi per relazioni complesse tra elementi
+\end{enumerate}
+
+\textit{Nota: La maggior parte di questi consigli si applica anche alla tesi (e a qualsiasi documento tecnico)!}
+
+\paragraph{Template per Scrivere Dichiarazioni di Requisiti}
+\begin{table}[H]
+\centering
+\caption{Struttura di una dichiarazione di requisito}
+\label{tab:struttura-requisito}
+\begin{tabular}{p{5cm}p{7cm}}
+\textbf{Campo} & \textbf{Descrizione} \\ \hline
+\textbf{Identificatore} & Suggestivo; gerarchico se dichiarazione composta \\
+\textbf{Categoria} & Requisito funzionale o di qualità, assunzione, proprietà del dominio, definizione, scenario di esempio, ecc. \\
+\textbf{Specifica} & Formulazione della dichiarazione secondo regole stilistiche \\
+\textbf{Criterio di adattamento} & Per la misurabilità \\
+\textbf{Fonte} & Per la tracciabilità alle fonti di elicitazione \\
+\textbf{Razionale} & Per una migliore comprensione e tracciabilità \\
+\textbf{Interazione} & Contributo a, conflitto con altre dichiarazioni \\
+\textbf{Livello di priorità} & Per confronto e prioritizzazione \\
+\textbf{Livelli di stabilità e comunalità} & Per la gestione dei cambiamenti \\
+\hline
+\end{tabular}
+\end{table}
+
+\textit{Vedere la Definition of Ready nei metodi Agile}
+
+\paragraph{I Criteri di Adattamento Rendono le Dichiarazioni Misurabili}
+\textbf{Esempio 1}
+
+\textbf{Specifica}: I display informativi all'interno dei treni devono essere informativi e comprensibili  
+\textbf{Criterio di adattamento}: Un sondaggio dopo 3 mesi di utilizzo dovrebbe rivelare che almeno il 75\% dei viaggiatori ha trovato i display informativi sui treni utili per trovare la propria coincidenza  
+
+\textbf{Esempio 2}
+
+\textbf{Specifica}: Le date delle riunioni programmate devono essere convenienti per i partecipanti  
+\textbf{Criterio di adattamento}: Le date programmate dovrebbero adattarsi ai vincoli di calendario di almeno il 90\% dei partecipanti invitati in almeno l'80\% dei casi
+
+\subsubsection{Standard IEEE 830 per Organizzare il Documento dei Requisiti}
+\paragraph{Struttura del Documento}
+
+\textbf{1. Introduzione}
+\begin{itemize}
+    \item 1.1 Scopo del documento dei requisiti
+    \item 1.2 Ambito del prodotto
+    \item 1.3 Definizioni, acronimi, abbreviazioni
+    \item 1.4 Riferimenti
+    \item 1.5 Panoramica
+\end{itemize}
+
+\textbf{2. Descrizione Generale}
+\begin{itemize}
+    \item 2.1 Prospettiva del prodotto: confine software-ambiente
+    \item 2.2 Funzioni del prodotto
+    \item 2.3 Caratteristiche dell'utente
+    \item 2.4 Vincoli generali
+    \item 2.5 Assunzioni e dipendenze
+    \item 2.6 Ripartizione dei requisiti
+\end{itemize}
+
+\textbf{3. Requisiti Specifici}
+\begin{itemize}
+    \item 3.1 Requisiti funzionali
+    \item 3.2 Requisiti di interfaccia esterna
+    \item 3.3 Requisiti di prestazione
+    \item 3.4 Vincoli di progettazione
+    \item 3.5 Attributi di qualità del software
+    \item 3.6 Altri requisiti
+\end{itemize}
+
+\textbf{Appendici e Indice}  
+Template alternativi per tipi specifici di sistema  
+
+\paragraph{Variante: Template VOLERE}
+\begin{itemize}
+    \item Sezioni esplicite per proprietà del dominio, costi, rischi, piano di lavoro di sviluppo, ecc.
+\end{itemize}
+
+\subsubsection{Prospettiva Agile}
+\paragraph{Documentazione nella Pratica Agile}
+\begin{itemize}
+    \item Documentazione del repository: readme, wiki, ecc.
+    \item Trello Board, task list, stories, ecc.
+\end{itemize}
+
+\subsubsection{Notazioni Semi-Formali (Diagrammatiche)}
+\paragraph{Uso di Notazioni Diagrammatiche}
+\begin{itemize}
+    \item Complementano o sostituiscono la prosa
+    \item Dedicate ad aspetti specifici del sistema
+    \item Grafiche per facilitare la comunicazione
+    \item Semi-formali: elementi formali + proprietà informali
+\end{itemize}
+
+\paragraph{Ambito del Sistema: Diagrammi dei Problemi}
+\textbf{Esempio: Sistema di Controllo del Freno a Mano}
+\begin{itemize}
+    \item Driver
+    \item Car
+    \item Handbrake Controller
+\end{itemize}
+
+Fenomeni:
+\begin{itemize}
+    \item HC ! handbrake.Sw
+    \item C ! motor.Regime
+    \item DR ! \{pedalPushed, buttonPressed\}
+\end{itemize}
+
+Requisito: Il freno a mano deve essere attivato se viene premuto il pulsante del freno, rilasciato se viene premuto il pedale dell'accelerazione
+
+\paragraph{Strutture Concettuali: Diagrammi Entità-Relazione}
+\textbf{Esempio: Sistema di Gestione Riunioni}
+\begin{itemize}
+    \item Participant (1..*) invites (0..*) Meeting
+    \item Initiator (specializzazione di Participant)
+    \item Normal Participant, Important Participant
+    \item Invitation, Date, Location
+\end{itemize}
+
+\textit{Una riunione invita almeno 1 partecipante}
+
+\paragraph{Attività e Dati: Diagrammi SADT}
+\textbf{Scopo}: catturare attività e dati del sistema
+\begin{itemize}
+    \item Est → input
+    \item Ovest ← output
+    \item Nord ↓ controllo
+    \item Sud ↑ processore
+\end{itemize}
+
+\paragraph{Dualità Dati-Attività}
+\begin{itemize}
+    \item Dati nell’actigramma devono apparire nel datagramma
+    \item Ogni attività deve avere input e output
+\end{itemize}
+
+\paragraph{Operazioni del Sistema: Diagrammi dei Casi d’Uso}
+\textbf{Esempio: Sistema di Gestione Riunioni}
+\begin{itemize}
+    \item Request Meeting
+    \item Collect Constraints $<<$include$>>$ Ask Constraints
+    \item Determine Schedule
+    \item Resolve Conflicts
+    \item Attori: Initiator, Participant, Scheduler
+\end{itemize}
+
+\paragraph{Scenari di Interazione: Diagrammi di Traccia di Eventi}
+\textbf{Esempio: Richiesta di Riunione}
+\begin{enumerate}
+    \item Initiator → Scheduler: meetingRequest(dateRange, withWhom)
+    \item Scheduler → Initiator: OK-request
+    \item Scheduler → Participant: ? constraints(dateRange)
+    \item Participant → Scheduler: ! constraints
+    \item Scheduler → notification(date, location)
+\end{enumerate}
+
+\paragraph{Comportamenti del Sistema: Diagrammi a Macchina a Stati}
+\textbf{Esempio: Scheduler di Riunioni}
+\begin{itemize}
+    \item Stati: iniziale, planning, resolving, meetingScheduled
+    \item Transizioni: meetingRequest, OK-request, notification
+\end{itemize}
+
+\paragraph{Diagramma R-net}
+\textbf{Esempio: Processo di Richiesta Riunione}
+\begin{enumerate}
+    \item begin
+    \item Check initiator authorized
+    \item meetingRequest
+    \item Authorized / Unauthorized
+    \item Ask revised meeting data
+    \item Ask constraints
+    \item OK → end
+\end{enumerate}
+
+\subsubsection{Notazioni Diagrammatiche: Pro e Contro}
+\paragraph{Vantaggi}
+\begin{itemize}
+    \item Panoramica, comunicabilità, analisi automatica superficiale
+\end{itemize}
+
+\paragraph{Svantaggi}
+\begin{itemize}
+    \item Semantica vaga, analisi limitata, solo aspetti funzionali
+\end{itemize}
+
+\subsubsection{Notazioni Formali}
+\paragraph{Specifica Formale: Cosa e Perché}
+\begin{itemize}
+    \item Formalizza elementi critici, basata su logica o teoria degli insiemi
+\end{itemize}
+
+\textbf{Esempio:}
+$$\text{trainStopped} \land \text{Emergency} \rightarrow \text{doorsOpen}$$
+
+\paragraph{Conclusioni sulla Documentazione}
+\begin{itemize}
+    \item Linguaggio naturale strutturato come opzione principale
+    \item Diagrammi come complemento essenziale
+    \item Notazioni formali solo per aspetti critici
+\end{itemize}
+
+\subsubsection{Approcci alla Quality Assurance dei Requisiti}
+\paragraph{Tecniche Principali}
+\begin{itemize}
+    \item Ispezioni manuali
+    \item Query su database di specifiche
+    \item Animazione delle specifiche
+    \item Controllo formale e model checking
+\end{itemize}
+
+\paragraph{Ispezioni e Revisioni dei Requisiti}
+\begin{enumerate}
+    \item Revisione individuale
+    \item Riunione per concordare i problemi
+\end{enumerate}
+
+\paragraph{Linee Guida per l’Ispezione}
+\begin{itemize}
+    \item Revisori indipendenti e rappresentativi
+    \item Ispezioni né troppo precoci né tardive
+\end{itemize}
+
+\paragraph{Checklist per le Ispezioni}
+\begin{itemize}
+    \item Guidate dai difetti
+    \item Specifiche per qualità, dominio o linguaggio
+\end{itemize}
+
+\paragraph{Esempi di Checklist Guidate dai Difetti}
+\begin{itemize}
+    \item Omissioni
+    \item Contraddizioni
+    \item Ambiguità
+    \item Non Misurabilità
+\end{itemize}
+
+\paragraph{Evoluzione dei Requisiti}
+\begin{itemize}
+    \item Cambiamenti inevitabili
+    \item Necessità di tracciabilità e gestione delle modifiche
+\end{itemize}
+
+\paragraph{Gestione della Tracciabilità}
+\begin{itemize}
+    \item Forward e backward traceability
+    \item Link orizzontali e verticali
+    \item Matrici e diagrammi di tracciabilità
+\end{itemize}
+
+\paragraph{Conclusioni}
+\begin{itemize}
+    \item L’intero ciclo di vita dei requisiti deve essere gestito
+    \item Documentazione strutturata e tracciabilità sono fondamentali
+\end{itemize}

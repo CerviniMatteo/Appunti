@@ -1,0 +1,95 @@
+\documentclass[a4paper,12pt]{book}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage[table]{xcolor}
+\usepackage{listings}
+\usepackage{mathpartir}
+\usepackage{pdfpages}
+\usepackage{mathtools}
+\usepackage{tikz}
+\usepackage{ulem}
+\usepackage{cancel}
+\usepackage{tikz}
+\usepackage{float}
+\usepackage{tikz}
+\usepackage{caption}
+\usepackage[ruled,vlined,linesnumbered]{algorithm2e}
+\usetikzlibrary{arrows.meta, positioning, shapes.geometric, fit, calc, automata,backgrounds}
+\newcommand{\bigfrac}[2]{\displaystyle\frac{\displaystyle #1}{\displaystyle #2}}
+
+\lstset{
+  basicstyle=\ttfamily\small,
+  numbers=left,
+  numberstyle=\tiny\color{gray},
+  keywordstyle=\color{blue}\bfseries,
+  commentstyle=\color{gray},
+  stringstyle=\color{red},
+  frame=single,
+  breaklines=true,
+  tabsize=4,
+  showstringspaces=false
+}
+
+
+\title{Modelli della concorrenza}
+\author{Cervini Matteo}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\newpage
+
+\tableofcontents
+
+\newpage
+
+\chapter{Introduzione}
+\input{introduzione.tex}
+
+\chapter{Ripasso di logica}
+\input{logica.tex}
+
+\chapter{Logica di Hoare}
+\input{logica_hoare.tex}
+
+\chapter{Coppie di Hoare}
+\input{coppie_hoare.tex}
+
+\chapter{Weakest precondition - wp}
+\input{weakest_preconditon.tex}
+
+\chapter{Design by contract}
+\input{design_by_contract.tex}
+
+\chapter{Calculus of Communicating Systems - CCS}
+\input{CCS.tex}
+\input{bisimulazione.tex}
+
+\chapter{Reti di petri}
+\input{reti_petri.tex}
+
+\chapter{Logiche temporali}
+\input{logiche_temporali.tex}
+\includepdf[
+  pages={2,3,5,7-10,12-17,19-21,24,28,31,33-34,
+  38-43},
+  nup=1x2,
+  frame=true
+]{ipo.pdf}
+\includepdf[
+  pages={4-11,16-20,22-24},
+  nup=1x2,
+  frame=true
+]{mch-l6.pdf}
+\end{document}
+

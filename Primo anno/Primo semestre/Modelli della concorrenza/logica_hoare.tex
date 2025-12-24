@@ -1,0 +1,461 @@
+\section{Semantica}
+
+Sia \textbf{\color{purple} $\sigma$} lo \textbf{\color{purple} stato della memoria}:
+\begin{equation}
+    \sigma: V \rightarrow \mathbb{Z}
+\end{equation}
+
+Definiamo allora una tripla di Hoare del tipo:
+\begin{equation}
+    \{\alpha\} \; P \; \{\beta\}
+\end{equation}
+dove:
+\begin{itemize}
+    \item $\alpha$ è la \textbf{precondizione};
+    \item $P$ è il \textbf{programma};
+    \item $\beta$ è la \textbf{postcondizione}.
+\end{itemize}
+
+\noindent Tale tripla deve essere letta come:
+
+\begin{equation}
+    \begin{aligned}
+        &\textbf{\color{purple}{Se eseguo $P$ sapendo che nello stato della memoria $\sigma$}} \\
+        &\textbf{\color{purple}{vale $\alpha$, allora quando $P$ termina, nello stato della memoria vale $\beta$.}}
+    \end{aligned}
+\end{equation}
+
+
+\section{Linguaggio}
+
+\subsection{Componenti del linguaggio}
+
+\subsubsection{Insieme dei programmi}
+\begin{equation}
+    \zeta = \text{insieme di tutti i programmi}
+\end{equation}
+
+\subsubsection{Comando vuoto (skip)}
+\begin{equation}
+    skip \in \zeta
+\end{equation}
+Il comando \textbf{skip} rappresenta un’istruzione nulla: non modifica lo stato della memoria, ma il \textit{program counter} viene incrementato per puntare all’istruzione successiva (ad esempio \textit{PC + 4} su architettura a 32 bit).
+
+\subsubsection{Assegnamento}
+Siano:
+\begin{itemize}
+    \item $v$: una variabile;
+    \item $e$: un’espressione aritmetica.
+\end{itemize}
+Allora:
+\begin{equation}
+    v := e \in \zeta
+\end{equation}
+
+\subsubsection{Istruzione condizionale}
+\begin{equation}
+    \text{if } B \text{ then } C \text{ else } D \text{ end if} \in \zeta
+\end{equation}
+
+\subsubsection{Istruzione iterativa}
+\begin{equation}
+    \text{while } B \text{ do } C \text{ end while} \in \zeta
+\end{equation}
+
+\subsubsection{Composizione sequenziale}
+\begin{equation}
+    C; D \in \zeta
+\end{equation}
+che significa: eseguo prima $C$, poi $D$.
+
+
+\section{Regole di derivazione}
+
+\subsection{Struttura generale di una regola di inferenza}
+
+Le premesse possono essere triple di Hoare o formule ben formate (FBF):
+\begin{equation}
+    \frac{T_1, \dots, T_n, \alpha_1, \dots, \alpha_m}{T}
+\end{equation}
+
+\subsection{Composizione sequenziale}
+\begin{equation}
+    \frac{
+        \{\alpha\} \; C \; \{\beta\}
+        \quad
+        \{\beta\} \; D \; \{\gamma\}
+    }{
+        \{\alpha\} \; C; D \; \{\gamma\}
+    }
+\end{equation}
+
+\subsection{Istruzione nulla (skip)}
+\begin{equation}
+    \frac{}{\{\alpha\} \; skip \; \{\alpha\}}
+\end{equation}
+La precondizione e la postcondizione coincidono poiché \textbf{skip} non altera lo stato della memoria.
+
+\subsection{Regola di assegnamento (Hoare)}
+\begin{equation}
+    \frac{}{\{\beta[e/v]\} \; v := e \; \{\beta\}}
+\end{equation}
+\noindent Significa che per ottenere la precondizione basta sostituire in $\beta$ ogni occorrenza della variabile $v$ con l’espressione $e$.
+
+\subsubsection{Esempio}
+
+Siano:
+\begin{itemize}
+    \item il programma $P$: $x := y + 2$
+    \item la tripla da verificare: $\{y \ge -2\} \; x := y + 2 \; \{x \ge 0\}$
+\end{itemize}
+
+\noindent La postcondizione è:
+\begin{equation}
+    \beta \equiv x \ge 0
+\end{equation}
+
+\noindent Applicando la regola di assegnamento, sostituiamo $x$ con $y + 2$:
+\begin{equation}
+    \alpha \equiv y + 2 \ge 0
+\end{equation}
+
+\noindent Quindi la tripla risulta:
+\begin{equation}
+    \{\color{purple}{y + 2 \ge 0}\} \; x := y + 2 \; \{x \ge 0\}
+\end{equation}
+
+\noindent La precondizione garantisce che, dopo l’esecuzione dell’assegnamento, la postcondizione risulti vera.
+
+\subsection{Regola della scelta (condizionale)}
+Per dimostrare una tripla del tipo $\{\alpha\} \; F \; \{\beta\}$ si procede come segue:
+\begin{equation}
+    \frac{
+        \{\alpha \wedge B\} \; C_1 \; \{\beta\}
+        \quad
+        \{\alpha \wedge (\neg B)\} \; C_2 \; \{\beta\}
+    }{
+        \{\alpha\} \; \textit{if } B \text{ then } C_1 \text{ else } C_2 \text{ end if} \; \{\beta\}
+    }
+\end{equation}
+\noindent In altre parole:
+\begin{itemize}
+    \item se $B$ è vera, eseguo $C_1$ e ottengo $\beta$;
+    \item se $B$ è falsa, eseguo $C_2$ e ottengo comunque $\beta$.
+\end{itemize}
+
+\subsection{Regola dell’implicazione}
+\begin{equation}
+    \frac{
+        \alpha \rightarrow \alpha' \quad
+        \{\alpha'\} \; C \; \{\beta'\} \quad
+        \beta' \rightarrow \beta
+    }{
+        \{\alpha\} \; C \; \{\beta\}
+    }
+\end{equation}
+\noindent Serve per \textbf{rafforzare la precondizione} o \textbf{indebolire la postcondizione} mantenendo la correttezza logica della tripla.
+
+\subsection{Regola dell'iterazione: correttezza parziale}
+
+La \textbf{regola dell’iterazione per la correttezza parziale} si basa
+sul concetto di \textbf{invariante di ciclo}, ossia una formula logica $P$
+che rimane vera:
+\begin{itemize}
+    \item Prima dell’inizio del ciclo;
+    \item Dopo ogni esecuzione del corpo del ciclo;
+    \item E continua a valere fino a quando la condizione $B$ è vera.
+\end{itemize}
+
+\noindent Formalmente, la regola è:
+
+\begin{equation}
+    \frac{
+       \{P \wedge B\} \; C \; \{P\}
+    }{
+        \{P\} \; \textit{while } B \textit{ do } C \textit{ end while} \; \{P \wedge \neg B\}
+    }
+\end{equation}
+
+\noindent In parole semplici:
+\begin{itemize}
+    \item $P$ è un \textbf{invariante del ciclo};
+    \item $B$ è la \textbf{condizione di guardia};
+    \item $C$ è il \textbf{corpo del ciclo}.
+\end{itemize}
+
+\paragraph{Interpretazione}  
+Se, assumendo che $P$ valga nello stato della memoria
+prima di un’iterazione e $B$ sia vera, dopo l’esecuzione del corpo 
+$C$, $P$ continua a valere nello stato dlla memoria, allora $P$ sarà
+vero:
+\begin{itemize}
+    \item Prima dell’esecuzione del ciclo;
+    \item Dopo ogni iterazione del ciclo;
+    \item E, quando $B$ diventa falsa, all’uscita del ciclo avremo $P \wedge \neg B$.
+\end{itemize}
+
+\paragraph{Nota}  
+La regola di correttezza parziale non garantisce la terminazione del ciclo,
+ma solo che se termina, lo fa in uno stato coerente con l’invariante $P$.
+
+
+\subsection{Regola dell'iterazione: correttezza totale}
+
+Per garantire non solo la correttezza ma anche la \textbf{terminazione} del ciclo,
+occorre introdurre una funzione detta \textbf{funzione di discesa} o
+\textbf{funzione variante}, indicata con $E$.
+
+\paragraph{Funzione variante $E$}
+\begin{itemize}
+    \item E' un’espressione numerica non negativa che decresce ad ogni iterazione;
+    \item Ha un valore iniziale $E_0$;
+    \item E rispetta una proprietà d’ordine $O$, ad esempio l’ordine $\le$ sui numeri interi.
+\end{itemize}
+
+\noindent In tal caso, la regola della correttezza totale si esprime come:
+
+\begin{equation}
+    \frac{
+       \{P \wedge B \wedge O \le E = E_0\} \; C \; \{P \wedge O \le E < E_0\}
+    }{
+        \{P \wedge O \le E\} \; \textit{while } B \textit{ do } C \textit{ end while} \; \{P \wedge \neg B\}
+    }
+\end{equation}
+
+\paragraph{Interpretazione}  
+Se si esegue W a partire da uno stato della memoria dove vale $P$, 
+l'esequzione termina e nello stato della memoria valr $P$.\\
+Affinché la correttezza totale sia dimostrata:
+\begin{enumerate}
+    \item $P$ deve essere un invariante del ciclo (come nella correttezza parziale);
+    \item $E$ deve diminuire ad ogni iterazione, cioè $E < E_0$;
+    \item $E$ non può diminuire all’infinito, ma ha un limite inferiore (tipicamente 0);
+    \item Quando $B$ diventa falsa, il ciclo termina e $P \wedge \neg B$ vale.
+\end{enumerate}
+
+\paragraph{In sintesi}
+\begin{itemize}
+    \item La \textbf{correttezza parziale} assicura che, se il ciclo termina, l’invariante è mantenuto:
+        \begin{equation}
+            \vdash_{parz} \{p\} C \{q\}
+        \end{equation}
+    \item La \textbf{correttezza totale} aggiunge la garanzia di \textbf{terminazione} grazie alla funzione variante.
+        \begin{equation}
+        \vdash_{tot} \{p\} C \{q\}
+    \end{equation}
+\end{itemize}
+
+\begin{equation}
+        \models \{p\} C \{q\}
+    \end{equation}
+
+\subsection{Tecnica di dimostrazione della correttezza totale}
+Supponiamo che $E$ sia un'espressione aritmetica nella quale compaiono
+variabili del programma, costanti numeriche e operazioni aritmetiche, 
+e che \textbf{\color{purple} inv} sia un invariante di ciclo per $W$, 
+scelti in modo che:
+\begin{enumerate}
+    \item \textit{Inv:} $E \ge 0$
+    \item $\vdash_{tot} \; \{ \textit{inv} \wedge B \wedge E = k > 0 \} \;
+        C \;
+        \{ \textit{Inv} \wedge E < k \}$
+\end{enumerate}
+Allora:
+    \begin{equation}
+        \vdash_{tot} \{ \textit{inv} \} \ C \ \{ \textit{inv} \wedge \neg B \} 
+    \end{equation}
+\begin{itemize}
+    \item $E$ non è una formula logica
+    \item $E \ge 0$ è una formula logica
+    \item Lo 0 in $E \ge 0$ può essere sostituito da un qualsiasi numero
+\end{itemize}
+
+\section{Conversione dei vari cicli in cicli while}
+
+\subsection{Ciclo \texttt{while negato}}
+
+Il ciclo \texttt{repeat ... until} può essere riscritto come un \texttt{while} con condizione negata.
+
+\begin{lstlisting}[language=Pascal, basicstyle=\ttfamily, frame=none]
+repeat
+    C
+until B
+\end{lstlisting}
+
+In logica di Hoare diventa:
+
+\begin{lstlisting}[language=Pascal, basicstyle=\ttfamily, frame=none]
+C;
+while not B do
+    C
+end while
+\end{lstlisting}
+
+
+\subsection{Ciclo \texttt{while}}
+
+Il ciclo \texttt{while} è definito come:
+
+\begin{lstlisting}[language=Pascal, basicstyle=\ttfamily, frame=none]
+while B do
+    C
+end while
+\end{lstlisting}
+
+In logica di Hoare può essere rappresentato come:
+
+\begin{lstlisting}[language=Pascal, basicstyle=\ttfamily, frame=none]
+while B do
+    C
+end while
+\end{lstlisting}
+
+
+\subsection{Ciclo \texttt{for}}
+
+Il ciclo \texttt{for} nella sua forma generale è:
+
+\begin{lstlisting}[language=Pascal, basicstyle=\ttfamily, frame=none]
+for (C1; B; C2) do
+    C
+end for
+\end{lstlisting}
+
+In logica di Hoare diventa:
+
+\begin{lstlisting}[language=Pascal, basicstyle=\ttfamily, frame=none]
+C1;
+while B do
+    C;
+    C2;
+end while
+\end{lstlisting}
+
+
+\includepdf[pages=-]{e_cps.pdf}
+
+\begin{center}
+    Esercizo
+\end{center}
+
+Consideriamo il seguente programma che effettua un ciclo decrementando una variabile:
+
+\begin{lstlisting}[language={pascal},basicstyle=\ttfamily,mathescape=true, frame=none]
+while x > 5 do
+    x := x - 1;
+end while
+\end{lstlisting}
+
+
+\begin{center}
+    Riscrittura del programma con la logica di Hoare
+\end{center}
+    \begin{equation}
+        \{x > 5\} \ P \{x = 5\}
+    \end{equation}          
+
+\begin{center}
+    Scelta dell'invariante
+\end{center}
+Dobbiam scegleire un invariante $E$, cioè un'espressione il cui valore 
+decresce a ogni esecuzione del corpo dell'iterazione, e un invariante $i$
+che garantisca che l'espressione ha sempre valore maggiore o uguale a 0:
+    \begin{equation}
+            i \rightarrow E \ge 0
+    \end{equation}
+allora posso scrivere la condizione iniziale per sfruttare la regola
+dell'iterazione totale:
+    \begin{equation}
+       \{ i \wedge B \wedge E = E_0 \} \ C \ \{i \wedge E \le E_0 \}
+\end{equation}
+
+\begin{center}
+    Soluzione
+\end{center}
+Se 
+    \begin{equation}
+        x \ge 5 
+    \end{equation}
+allora:
+    \begin{equation}
+        x - 5 \ge 0 
+    \end{equation}
+perciò $E$ vale:
+    \begin{equation}
+       E: \ x - 5 
+    \end{equation}
+allora l'invariante i è:
+    \begin{equation}
+        i: \ x \ge 5 
+    \end{equation}
+
+\begin{center}
+    Poniamo
+\end{center}
+    \begin{equation}
+        i: \ x \ge 5 \quad B: \ x > 5 \quad E: x - 5
+    \end{equation}
+Si osserva che $i \rightarrow E \ge 0$, dobbiamo allora dimostrare la 
+seguente tripla:
+    \begin{equation}
+        \{ i \wedge B \wedge x - 5 = E_0 \} \ x:= x - 1 \ \{i \wedge x - 5 < E_0 \}
+    \end{equation}
+
+Applicando allora la regola dell'assegnamento:
+    \begin{itemize}
+        \item Sia $x \ge 5$
+        \item Sia $E: \ x > 5$
+        \item Sia la post-condizione: $x - 5 < E_0$
+    \end{itemize}
+allora:
+    \begin{equation}
+        x - 1 \ge 5 \wedge x - 1 - 5 < E_0
+    \end{equation}
+la quale diventa:
+    \begin{equation}
+        x \ge 6 \wedge x - 6 < E_0
+    \end{equation}
+siccome $B$ non è più presente , ossia ottengo:
+    \begin{equation}
+        (i \wedge B \wedge x - 5 < E_0) \rightarrow (x \ge 6 \wedge x - 6 < E_0)
+    \end{equation}
+allora si può applicare la regola di derivazione della conseguenza 
+e derivare la tripla richiesta
+
+\begin{center}
+    Esercizio
+\end{center}
+Consideriamo il seguente programma che calcola la somma tra due numeri:
+
+\begin{lstlisting}[language={pascal},basicstyle=\ttfamily,mathescape=true, frame=none]
+sum := x;
+if y > 0 then 
+    n:= y;
+    while n > 0 do 
+        sum := sum + 1;
+        n := n - 1;
+    endwhile
+else
+    n := y;
+    while n > 0 do 
+        sum := sum - 1;
+        n := n - 1;
+    endwhile
+endif
+\end{lstlisting}
+Derviare la tripla:
+\begin{equation}
+    \{ \text{true} \} \ P \ \{ \text{sum} = x + y \}
+\end{equation}
+Incominciamo con il ramo else:\\
+    n:   5 4 3 2 1 0\\ 
+    sum: 5 6 7 8 9 10
+E' evidente che: n + sum è costante:
+\begin{equation}
+    n + \text{sum} = k
+\end{equation}
+ 
+\includepdf[pages=-]{mcd.pdf}
+\includepdf[pages=-]{es_correttezza_moltipl_russa.pdf}
+
+

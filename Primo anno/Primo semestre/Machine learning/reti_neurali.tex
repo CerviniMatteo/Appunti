@@ -1,0 +1,612 @@
+\subsection{Funzioni parametriche}
+Una comune classe di ipotesi in uno spazio multi-dimensionale è 
+rappresentata da una funzione lineare:
+\begin{equation}
+    f(x) = x \dot W + b
+\end{equation}
+con 
+\[
+\underbrace{x \in \mathbb{R}^{d_{in}}}_{\text{Input vector}}, \quad 
+\underbrace{W \in \mathbb{R}^{d_{in} \times d_{out}}, \; b \in \mathbb{R}^{d_{out}}}_{\text{Parametri } \theta}
+\]
+
+L'obbiettivo del modello di apprendimento è di trovare i valori dei 
+parametri W e b tale che la funzione lavori come ci si aspetti su 
+una collezione di instanze di input $x_1, \cdots, x_k$ e le
+corrispondenti etichette di output $y_1, \cdots, y_k$.
+
+\subsubsection{Classificazione binaria}
+\begin{equation}
+    f(x) = x \cdot w + b
+\end{equation}
+con $f : [-\infty; +\infty] \rightarrow [-1;+1]$
+allora la funzione segno diventa:
+\begin{equation}
+    \hat{y} = \text{sign}f(x) = sign(x \cdot w + b)
+\end{equation}
+
+\subsubsection{Esempio}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{es_modello_lineare.png}
+    \caption{Esempio di modello lineare}
+    \label{fig:es_mod_lin}
+\end{figure}
+
+Dato il modello sopra scriviamo la funzione come segue:
+\begin{equation}
+    \hat{y} = \text{sign}f(x) = \text{sign}f(x \cdot w + b ) = \text{sign}(size \times w_1 + price \times w_2 + b)
+\end{equation}
+le nostre predizioni sono:
+\begin{itemize}
+    \item \textbf{Fairfax}: $\hat(y) \ge 0$
+    \item \textbf{Dupont circle}: $\hat{y} \le 0$ 
+\end{itemize}
+
+\subsection{Limitazione dei modelli lineari}
+\begin{itemize}
+    \item In generale, alleniamo un classificatore lineare su dataset
+        che non sono linearmente separabili definendo una funzione che 
+        linearizza i dati
+    \item Tuttavia, in molti caso la dimensone dello spazio delle feature
+        è più grande dello spazio iniziale d'Input $\rightarrow$ dobbiamo
+        definire una funzione di mapping $\Phi$
+    \item La \textbf{Support Vector Machines} approccia questo problema
+        definendo un insieme di funzioni di mapping $\rightarrow$ ogniuno delle quali
+        mappa i dati verso spazi di dimensione molto alta
+    \item Prendiamo $\Phi(x) = (d)^d \rightarrow$ per d = 2: 
+                \begin{equation}
+                    \Phi(x_1,x_2) = (x_1^2,x_1\cdot x_2, x_2\cdot x_1, x_2^2)
+                \end{equation}
+    \item Se avessimo 784 variabili di input, con questa $\Phi$ abbiamo
+        un incremento polinomiale nel numero dei parametri: $784^2 = 614,656$
+\end{itemize}
+
+\subsection{Trainable non-linear mapping}
+Usiamo un approcco diverso definendo una trainable non-linear mapping
+accoppiata a una non-linear activation function g:
+\begin{equation}
+    \hat{y} = \Phi(x) \cdot W+b
+\end{equation}
+\begin{equation}
+    \Phi(x) = g(x\cdot W' + b')
+\end{equation}
+
+\subsection{Artificial Neural Network - ANNs}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{ANNs.png}
+    \caption{Esempio di modello ANNs}
+    \label{fig:ANNs}
+\end{figure}
+
+La struttura di un nodo è:
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.4\textwidth]{nodo_ANNs.png}
+    \caption{Struttura nodo di un ANNs}
+    \label{fig:nodo_ANNs}
+\end{figure}
+
+\subsubsection{Funzione di attivazione}
+La funzione di attivazione che limita l'output del nodo è:
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.3\textwidth]{lim_fn.png}
+    \caption{Funzione di limitazione dell'output di un nodo}
+    \label{fig:lim_fn}
+\end{figure}
+Il suo scopo è quello di introdurre non-linearità nella rete:
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{lin_vs_non_in.png}
+    \caption{Linear activation contro non-linear activation}
+    \label{fig:lin_vs_non_lin}
+\end{figure}
+
+\subsection{Allenamento di una ANN - Backpropagation Algorith}
+\begin{itemize}
+    \item Backpropagation: la propagazione all'indietro degli errori
+        è il cuore dell'algoritmo usato per allenare reti neurali
+    \item Obbiettivo: imparare aggiustando i pesi per minimizzare la funzione
+        di perdita
+    \item Quando una rete neurale effettua una previsione:
+        \begin{enumerate}
+            \item L'input viene trasmesso in avanti attraverso la rete per produrre un 
+                output (il passaggio in avanti).
+            \item L'output viene confrontato con l'etichetta vera utilizzando una 
+                funzione di perdita (ad esempio, errore quadratico medio,
+                entropia incrociata).
+            \item L'algoritmo calcola quindi quanto ciascun peso ha contribuito 
+                all'errore totale.
+            \item L'algoritmo propaga l'errore all'indietro attraverso la rete 
+                (il passaggio all'indietro).
+            \item I pesi vengono aggiornati per ridurre questo errore utilizzando la
+                discesa del gradiente.
+        \end{enumerate}
+\end{itemize}
+
+\subsubsection{Chain rule of calculus}
+E' il cuore dela backpropagation.\\
+Siano due funzoni $y=f(u)$ e $u=g(x)$ applico la composizione di funzioni come segue:
+\begin{equation}
+    y=(f(g(x)))
+\end{equation}
+Allora posso capire come y cambi con x usando le derivate:
+\begin{equation}
+    \frac{dy}{dx} = \underbrace{\frac{dy}{du}}_{\text{Come y cambia rispetto a u}} \cdot
+    \underbrace{\frac{du}{dx}}_{\text{Come u cambia rispetto a x}}
+\end{equation}
+\\\\
+Si supponga di avere L layers:
+\subsubsection{Forward pass}
+\begin{enumerate}
+    \item Si calcola la combinazione lineare:
+        \begin{equation}
+            z^{(l)} = W \cdot a^{(l-1)} + b^{l}
+        \end{equation}
+     \item Si applica la funzione di attivazione:
+        \begin{equation}
+            a^{(l)} = \sigma^{(l)}(z^{(l)})
+        \end{equation}
+\end{enumerate}
+dove $a^{(0)} = x$ è l'input iniziale.
+\subsubsection{Backward pass}
+
+Il \textbf{backward pass} (o retropropagazione) è la fase in cui la rete neurale calcola i \textit{gradienti} necessari per aggiornare i pesi $W^{(l)}$ e i bias $b^{(l)}$ di ciascun layer, in base all'errore commesso nella fase di \textit{forward pass}.  
+Lo scopo è determinare come la funzione di perdita $\mathcal{L}$ varia rispetto ai parametri della rete.
+
+\begin{enumerate}
+    \item \textbf{Calcolo del gradiente della perdita rispetto all'output finale.}
+
+    Si parte dallo strato di uscita $L$, dove è possibile calcolare direttamente l'errore tra la predizione della rete $a^{(L)}$ e il target $y$.  
+    \begin{equation}
+        \delta^{(L)} = \nabla_a \mathcal{L} \odot \sigma^{\prime(L)}(z^{(L)})
+    \end{equation}
+    
+    \begin{itemize}
+        \item $\nabla_a \mathcal{L}$ è il gradiente della funzione di perdita rispetto alle attivazioni di output $a^{(L)}$.  
+        Ad esempio, se $\mathcal{L}$ è una perdita quadratica $\frac{1}{2}\|y - a^{(L)}\|^2$, allora:
+        \begin{equation}
+            \nabla_a \mathcal{L} = a^{(L)} - y
+        \end{equation}        
+        \item $\sigma^{\prime(L)}(z^{(L)})$ è la derivata della funzione di attivazione dell’ultimo layer rispetto al suo input lineare $z^{(L)} = W^{(L)} a^{(L-1)} + b^{(L)}$.  
+        \item L’operatore $\odot$ indica il \textbf{prodotto elemento per elemento} (Hadamard product), usato perché ogni neurone ha la propria derivata locale.
+    \end{itemize}
+    
+    Il termine $\delta^{(L)}$ rappresenta quindi l’\textbf{errore retropropagato} all’ultimo layer: indica quanto ogni neurone di uscita ha contribuito all’errore complessivo.
+
+    \item \textbf{Propagazione del gradiente ai layer precedenti.}
+
+    Una volta noto $\delta^{(L)}$, possiamo calcolare gli errori per i layer precedenti, iterativamente per $l = L-1, L-2, \dots, 2, 1$:
+    \begin{equation}
+        \delta^{(l)} = (W^{(l+1)})^T \delta^{(l+1)} \odot \sigma^{\prime(l)}(z^{(l)})
+    \end{equation}
+    
+    \begin{itemize}
+        \item $(W^{(l+1)})^T \delta^{(l+1)}$ propaga all’indietro l’errore dal layer $(l+1)$ al layer $l$, utilizzando la trasposta della matrice dei pesi, perché stiamo passando dal dominio dell’output al dominio dell’input.
+        \item $\sigma^{\prime(l)}(z^{(l)})$ calcola la sensibilità dell’attivazione rispetto all’input lineare del layer $l$.
+        \item L’operatore $\odot$ serve di nuovo per combinare la derivata dell’attivazione con l’errore proveniente dal layer successivo, elemento per elemento.
+    \end{itemize}
+\item Il risultato $\delta^{(l)}$ rappresenta quindi il 
+\textbf{gradiente dell’errore rispetto all’input del layer $l$}.  
+Questo termine è fondamentale perché ci permette di calcolare come la funzione di perdita $\mathcal{L}$ varia rispetto ai parametri del layer, ossia ai pesi $W^{(l)}$ e ai bias $b^{(l)}$.
+
+\medskip
+\textbf{Calcolo dei gradienti per i parametri:}
+\begin{equation}
+    \frac{\partial \mathcal{L}}{\partial W^{(l)}} = \delta^{(l)} (a^{(l-1)})^T
+    \qquad \text{e} \qquad
+    \frac{\partial \mathcal{L}}{\partial b^{(l)}} = \delta^{(l)}
+\end{equation}
+
+\begin{itemize}
+    \item $\frac{\partial \mathcal{L}}{\partial W^{(l)}}$ misura come la perdita cambia rispetto a ciascun peso del layer $l$.  
+    È dato dal prodotto tra l’errore $\delta^{(l)}$ (cioè quanto ogni neurone del layer $l$ ha contribuito all’errore) e le attivazioni del layer precedente $a^{(l-1)}$, trasposte per ottenere la corretta forma di matrice.
+    
+    \item $\frac{\partial \mathcal{L}}{\partial b^{(l)}} = \delta^{(l)}$ poiché il bias di ciascun neurone influisce direttamente sulla sua uscita prima della funzione di attivazione; la derivata della perdita rispetto a ciascun bias è quindi semplicemente l’errore associato a quel neurone.
+    
+    \item In forma intuitiva, $\delta^{(l)}$ ci dice “quanto” cambiare i pesi e bias del layer $l$, mentre $a^{(l-1)}$ ci dice “in che direzione” farlo in base agli input ricevuti.
+\end{itemize}
+
+\item \textbf{Aggiornamento dei pesi e dei bias.}
+
+Una volta calcolati i gradienti, si effettua l’aggiornamento dei parametri per ridurre la funzione di perdita.  
+Questo passaggio avviene mediante l’algoritmo di \textbf{discesa del gradiente (Gradient Descent)}:
+
+\begin{equation}
+    W^{(l)} := W^{(l)} - \eta \frac{\partial\mathcal{L}}{\partial W^{(l)}}
+    \qquad \text{e} \qquad
+    b^{(l)} := b^{(l)} - \eta \frac{\partial\mathcal{L}}{\partial b^{(l)}}
+\end{equation}
+
+\begin{itemize}
+    \item $\eta$ è il \textbf{learning rate}, un iperparametro positivo che controlla la dimensione del passo di aggiornamento.  
+    Valori troppo grandi possono rendere l’apprendimento instabile, mentre valori troppo piccoli lo rendono molto lento.
+    \item Il segno meno indica che ci si muove nella direzione opposta al gradiente, poiché il gradiente punta verso l’aumento della perdita: per ridurla bisogna andare nella direzione contraria.
+    \item Dopo l’aggiornamento, i nuovi pesi e bias vengono usati nella successiva iterazione del training (nuovo \textit{forward pass} seguito da un nuovo \textit{backward pass}).
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{es_back_prop.png}
+    \caption{Esempio di backpropagation}
+    \label{fig:backprop}
+\end{figure}
+
+\paragraph{In sintesi:}
+\begin{itemize}
+    \item $\delta^{(l)}$ rappresenta l’\textbf{errore retropropagato} nel layer $l$, ovvero quanto l’uscita di ciascun neurone di quel layer ha contribuito all’errore complessivo della rete.
+    \item I gradienti $\frac{\partial \mathcal{L}}{\partial W^{(l)}}$ e $\frac{\partial \mathcal{L}}{\partial b^{(l)}}$ indicano \textbf{come e in che direzione} modificare i pesi e i bias per ridurre la perdita.
+    \item Gli aggiornamenti dei parametri con passo $\eta$ (learning rate) muovono la rete nella \textbf{direzione opposta al gradiente}, diminuendo gradualmente la funzione di perdita $\mathcal{L}$.
+\end{itemize}
+
+\end{enumerate}
+
+\paragraph{Riassunto generale del processo di apprendimento:}
+\begin{itemize}
+    \item \textbf{Forward pass:}  
+    Gli input vengono propagati in avanti attraverso la rete.  
+    Ad ogni layer si calcola:
+    \[
+        z^{(l)} = W^{(l)} a^{(l-1)} + b^{(l)}, \qquad
+        a^{(l)} = \sigma^{(l)}(z^{(l)})
+    \]
+    L’uscita finale $a^{(L)}$ viene confrontata con il valore target $y$ per calcolare la perdita $\mathcal{L}(a^{(L)}, y)$.
+
+    \item \textbf{Backward pass:}  
+    L’errore viene propagato all’indietro, calcolando per ogni layer il termine di errore:
+    \[
+        \delta^{(l)} = (W^{(l+1)})^T \delta^{(l+1)} \odot \sigma^{\prime(l)}(z^{(l)})
+    \]
+    Questi termini servono per determinare i gradienti dei pesi e dei bias.
+
+    \item \textbf{Aggiornamento dei parametri:}  
+    Usando i gradienti calcolati, si aggiornano i pesi e i bias per ridurre la perdita:
+    \[
+        W^{(l)} := W^{(l)} - \eta \frac{\partial \mathcal{L}}{\partial W^{(l)}}, 
+        \qquad 
+        b^{(l)} := b^{(l)} - \eta \frac{\partial \mathcal{L}}{\partial b^{(l)}}
+    \]
+    Questo passaggio implementa la \textbf{discesa del gradiente}, il meccanismo principale di apprendimento.
+
+    \item Dopo l’aggiornamento, il ciclo \textit{forward → backward → update} viene ripetuto per molte epoche (iterazioni) finché la perdita non scende sotto una soglia o si raggiunge la convergenza.
+\end{itemize}
+
+\paragraph{In altre parole:}  
+Durante l’addestramento, la rete neurale:
+\begin{enumerate}
+    \item Calcola un’uscita e misura quanto è sbagliata (forward pass),
+    \item Capisce da dove viene l’errore e come distribuirlo nei layer (backward pass),
+    \item Corregge i propri pesi per ridurre quell’errore (update dei parametri).
+\end{enumerate}
+
+\subsection{Stochastic Gradient Descent - SDG}
+\begin{itemize}
+    \item È un generico algoritmo di ottimizzazione.
+    \item Riceve in input una funzione $f$ parametrizzata da $\Theta$,
+          una funzione di perdita $\mathcal{L}$ e una coppia di insiemi di dati $(x_{1:n}, y_{1:n})$.
+    \item L'obiettivo principale è impostare i parametri $\Theta$ in modo tale che
+          la perdita cumulativa di $f$ sui dati di allenamento
+          sia minima:
+          \begin{equation}
+              \mathcal{L}(\Theta) = \sum_{i=1}^{n} L(f(x_i; \Theta), y_i)
+          \end{equation}
+\end{itemize}
+
+
+\begin{algorithm}[H]
+\caption{Online Stochastic Gradient Descent Training}
+\label{alg:sgd}
+\begin{algorithmic}[1]
+
+\Require 
+\begin{flushleft}
+  \textbf{Input:}
+  \begin{enumerate}[label=\roman*.]
+      \item Funzione $f(x; \Theta)$ parametrizzata dai parametri $\Theta$;
+      \item Insieme di addestramento $(x_1, \dots, x_n)$ e corrispondenti etichette $(y_1, \dots, y_n)$;
+      \item Funzione di perdita $\mathcal{L}$.
+  \end{enumerate}
+\end{flushleft}
+
+\Ensure \textbf{Output:} Parametri ottimizzati $\Theta$.
+
+\While{criterio di arresto non soddisfatto}
+    \State \textbf{Campiona} un esempio $(x_i, y_i)$
+    \Comment{\purplecomment{Seleziona casualmente un singolo esempio di training}}
+    
+    \State Calcola la loss $L(f(x_i; \Theta), y_i)$
+    \Comment{\purplecomment{Calcola la perdita sul singolo esempio}}
+    
+    \State $\hat{g} \gets \nabla_{\Theta} L(f(x_i; \Theta), y_i)$
+    \Comment{\purplecomment{Calcola il gradiente della loss rispetto ai parametri. Gli input e le predizioni si assumono fissati, e la loss è trattata come funzione di $\Theta$.}}
+    
+    \Statex \hspace{\algorithmicindent}\redcomment{L'errore è basato su un singolo esempio di allenamento. È una stima rozza della perdita complessiva sul dataset, che può portare a gradienti inaccurati.}
+    
+    \State $\Theta \gets \Theta - \eta_t \, \hat{g}$
+    \Comment{\purplecomment{Aggiornamento dei parametri $\Theta$ nella direzione opposta al gradiente, scalato per il learning rate $\eta_t$.}}
+\EndWhile
+
+\State \Return $\Theta$
+
+\end{algorithmic}
+\end{algorithm}
+
+\subsubsection{Mini-Batch Stochastic Gradient Descent (SGD)}
+\label{subsubsec:mini_batch_sgd}
+
+Il \textbf{Mini-Batch Stochastic Gradient Descent (SGD)} è una variante del metodo di discesa del gradiente che bilancia l'efficienza computazionale del batch completo con la rapidità dell'apprendimento stocastico.  
+Invece di aggiornare i parametri dopo ogni singolo esempio (SGD classico) o dopo l’intero dataset (Batch Gradient Descent), Mini-Batch SGD calcola il gradiente su piccoli sottoinsiemi del dataset, detti \emph{mini-batch}.  
+Questo approccio riduce la varianza dell’aggiornamento del gradiente, migliora la stabilità della convergenza e sfrutta l’elaborazione parallela dei moderni acceleratori hardware (GPU, TPU).
+
+\begin{algorithm}[H]
+\caption{Mini-Batch Stochastic Gradient Descent}
+\label{alg:minibatch_sgd}
+\begin{algorithmic}[1]
+
+\Require 
+\begin{flushleft}
+  \textbf{Input:}
+  \begin{enumerate}[label=\roman*.]
+      \item Funzione $f(x; \Theta)$ parametrizzata dai parametri $\Theta$;
+      \item Dataset di addestramento $\mathcal{D} = \{(x_i, y_i)\}_{i=1}^N$;
+      \item Funzione di perdita $\mathcal{L}$;
+      \item Dimensione del mini-batch $m$;
+      \item Learning rate $\eta_t$.
+  \end{enumerate}
+\end{flushleft}
+
+\Ensure \textbf{Output:} Parametri ottimizzati $\Theta$.
+
+\While{criterio di arresto non soddisfatto}
+    \State Suddividi $\mathcal{D}$ in mini-batch $\{B_1, \dots, B_K\}$ di dimensione $m$
+    \Comment{\purplecomment{La suddivisione consente di calcolare il gradiente su piccoli sottoinsiemi di dati.}}
+    
+    \For{ogni mini-batch $B_k = \{(x_j, y_j)\}_{j=1}^{m}$}
+        \State Calcola la loss media $L_{B_k} = \frac{1}{m} \sum_{j=1}^m \mathcal{L}(f(x_j; \Theta), y_j)$
+        \Comment{\purplecomment{La loss è la media delle perdite sui campioni del mini-batch. Gli input sono fissati, la loss dipende da $\Theta$.}}
+        
+        \State Calcola il gradiente medio $\hat{g}_{B_k} = \frac{1}{m} \sum_{j=1}^m \nabla_{\Theta}\mathcal{L}(f(x_j; \Theta), y_j)$
+        \Comment{\purplecomment{Il gradiente stima la direzione di discesa dell’errore per il mini-batch.}}
+        
+        \State Aggiorna i parametri $\Theta \gets \Theta - \eta_t \, \hat{g}_{B_k}$
+        \Comment{\purplecomment{Aggiorna i parametri nella direzione opposta al gradiente, scalato per il learning rate.}}
+    \EndFor
+\EndWhile
+
+\State \Return $\Theta$
+
+\end{algorithmic}
+\end{algorithm}
+
+Il Mini-Batch SGD riduce l’oscillazione rumorosa tipica dello SGD puro e accelera la convergenza rispetto al batch completo.  
+Una scelta comune per la dimensione del mini-batch è nell’intervallo $[16, 512]$, in base alla capacità della GPU e alla natura del problema.
+
+\subsection{Funzioni di attivazione}
+Una funzione di attivazione è estremamente importante in una rete neurale:
+\begin{itemize}
+    \item Ci dicono se un neurone è attivato o no
+    \item Rappresentano una trasformazione non-lineare
+    \item Una Funzone di Attivazione - AF deve essere:
+        \begin{enumerate}
+            \item AF dovrebbe realizzare la non-linearità
+            \item AF deve essere differenziabile
+            \item AF può evitare i problemi del gradiente inutili
+        \end{enumerate}
+    \item Esempi di AF:
+        \begin{enumerate}
+            \item Linear
+            \item Binary Step function
+            \item Sigmoid
+            \item Tanh
+            \item ReLU
+            \item Leaky ReLU
+        \end{enumerate}
+\end{itemize}
+
+\subsubsection{Sigmoid Function - $\sigma$}
+\begin{itemize}
+    \item E' una funzione a forma di S che mappa ogni valore di x in un intervallo [0,1]:
+        \begin{equation}
+            \frac{1}{(1+e^x)}
+        \end{equation}
+    \item E' una funzione continua e differenziabile
+    \item Il vantaggio piu grande rispetto alla Step Linear Function è che è non-linear
+        $\rightarrow$ quando si hanno multipli neuroni avere una sigmoide come funzione
+        di attivazione rende l'output non-lineare
+    \item Il gradiente è molto alto tra i valori [-3,+3] ma si comporta in maniera più piatta
+        in altre regioni
+    \item La sigmoide dipende da x:
+        \begin{itemize}
+            \item Significa che durante la backpropagation possiamo facilmente usare questa funzione
+            \item Perciò l'errore puo essere backpropagato e i pessi possono essere aggiornati di conseguenza
+        \end{itemize}
+    \begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{sigmoide.png}
+    \caption{Esempio di sigmoide}
+    \label{fig:sigmoide}
+\end{figure}
+\end{itemize}
+
+\subsubsection{Rectified Linear Unit (ReLU)}
+\begin{itemize}
+    \item È la funzione di attivazione più usata:
+        \begin{itemize}
+            \item È non-lineare.
+            \item Permette di backpropagare facilmente l’errore e avere multipli layer di neuroni attivati da ReLU.
+        \end{itemize}
+    \item Il principale vantaggio rispetto ad altre funzioni è che ReLU non attiva tutti i neuroni contemporaneamente.
+    \item Se l’input è negativo, viene convertito a zero e il neurone non viene attivato.
+    \item Ciò significa che solo pochi neuroni vengono attivati alla volta, rendendo la rete sparsa, efficiente e facile da elaborare.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{ReLU.png}
+    \caption{Esempio di funzione di attivazione ReLU.}
+    \label{fig:ReLU}
+\end{figure}
+
+\begin{itemize}
+    \item Se analizziamo il gradiente:
+        \begin{itemize}
+            \item Anche ReLU soffre del problema dei gradienti che tendono a zero.
+            \item Il gradiente è nullo per $x < 0$, quindi i pesi non vengono aggiornati durante la retropropagazione.
+        \end{itemize}
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{ReLu_gradiente.png}
+    \caption{Esempio di gradiente per la funzione ReLU.}
+    \label{fig:ReLU_gradiente}
+\end{figure}
+
+% -------------------------------------------------------
+\subsubsection{Altre funzioni di attivazione}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.4}
+\setlength{\tabcolsep}{10pt}
+\begin{tabular}{p{0.3\textwidth}l}
+\hline
+\textbf{Nome} & \textbf{Formula} \\
+\hline
+
+\textbf{Leaky ReLU} &
+$
+f(x) =
+\begin{cases}
+    \alpha x, & \text{se } x < 0 \\
+    x, & \text{se } x \ge 0
+\end{cases}
+$ \\
+
+\textbf{ELU (Exponential Linear Unit)} &
+$
+f(x) =
+\begin{cases}
+    \alpha (e^{x} - 1), & \text{se } x < 0 \\
+    x, & \text{se } x \ge 0
+\end{cases}
+$ \\
+
+\textbf{SELU (Scaled ELU)} &
+$
+f(x) = \lambda
+\begin{cases}
+    \alpha (e^{x} - 1), & \text{se } x < 0 \\
+    x, & \text{se } x \ge 0
+\end{cases},
+\quad \alpha, \lambda > 0
+$ \\
+
+\textbf{Parametric ReLU (PReLU)} &
+$
+f(x) =
+\begin{cases}
+    \alpha x, & \text{se } x < 0 \\
+    x, & \text{se } x \ge 0
+\end{cases},
+\quad \alpha \text{\ appreso durante l’allenamento}
+$ \\
+
+\textbf{Softplus} & $f(x) = \ln(1 + e^{x})$ \\
+
+\textbf{Swish} & $f(x) = \dfrac{x}{1 + e^{-x}}$ \\
+
+\textbf{Hard Sigmoid} &
+$
+f(x) =
+\begin{cases}
+    0, & \text{se } x \le -2.5 \\
+    0.2x + 0.5, & \text{se } -2.5 < x < 2.5 \\
+    1, & \text{se } x \ge 2.5
+\end{cases}
+$ \\
+
+\textbf{Hard Tanh} &
+$
+f(x) =
+\begin{cases}
+    -1, & \text{se } x < -1 \\
+    x, & \text{se } -1 \le x \le 1 \\
+    1, & \text{se } x > 1
+\end{cases}
+$ \\
+
+\textbf{Tanh} & $f(x) = \tanh(x)$ \\
+
+\textbf{Scaled Tanh} &
+$f(x) = \tanh(\lambda^{+})(x - \lambda^{+}) + \tanh(\lambda^{+}), \quad x \ge \lambda^{+}$ \\
+
+\textbf{Mish} & $f(x) = x \tanh(\ln(1 + e^{x}))$ \\
+
+\textbf{Soft Exponential} &
+$
+f(x) =
+\begin{cases}
+    -\dfrac{e^{-\alpha x} - 1}{\alpha}, & \text{se } \alpha < 0 \\
+    x, & \text{se } \alpha = 0 \\
+    \dfrac{e^{\alpha x} - 1}{\alpha}, & \text{se } \alpha > 0
+\end{cases}
+$ \\
+
+\hline
+\end{tabular}
+\caption{Principali funzioni di attivazione utilizzate nelle reti neurali.}
+\label{tab:activation_functions}
+\end{table}
+
+\subsection{Funzioni di perdita}
+
+\begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.4}
+    \setlength{\tabcolsep}{8pt}
+    \begin{tabular}{p{0.25\textwidth} p{0.55\textwidth} p{0.2\textwidth}}
+        \toprule
+        \textbf{Nome della funzione} & \textbf{Funzione di perdita} & \textbf{Uso tipico} \\
+        \midrule
+        \textbf{Binary Cross-Entropy (BCE)} & 
+        $L = -\big[y \log(\hat{y}) + (1 - y)\log(1 - \hat{y})\big]$ & 
+        Classificazione binaria \\[5pt]
+        
+        \textbf{Categorical Cross-Entropy (CCE)} & 
+        $L = -\sum_{i=1}^{C} y_i \log(\hat{y}_i)$ & 
+        Classificazione multi-classe \\[5pt]
+        
+        \textbf{Binary Cross-Entropy (per etichetta)} & 
+        $L = -\frac{1}{N}\sum_{i=1}^{N}\big[y_i \log(\hat{y}_i) + (1 - y_i)\log(1 - \hat{y}_i)\big]$ & 
+        Classificazione multi-label \\[5pt]
+        
+        \textbf{Mean Squared Error (MSE)} &
+        $L = \frac{1}{N}\sum_{i=1}^{N}(y_i - \hat{y}_i)^2$ &
+        Regressione \\[5pt]
+        
+        \textbf{Mean Absolute Error (MAE)} &
+        $L = \frac{1}{N}\sum_{i=1}^{N}|y_i - \hat{y}_i|$ &
+        Regressione robusta \\[5pt]
+        
+        \textbf{Huber Loss} &
+        $L =
+        \begin{cases}
+            \frac{1}{2}(y - \hat{y})^2, & \text{se } |y - \hat{y}| \le \delta \\
+            \delta \big(|y - \hat{y}| - \frac{\delta}{2}\big), & \text{altrimenti}
+        \end{cases}$ &
+        Regressione con outlier \\[10pt]
+        
+        \textbf{Kullback–Leibler Divergence (KL-Div)} &
+        $L = \sum_{i=1}^{C} y_i \log\!\left(\frac{y_i}{\hat{y}_i}\right)$ &
+        Modelli probabilistici / VAE \\[5pt]
+        
+        \bottomrule
+    \end{tabular}
+    \caption{Principali funzioni di perdita utilizzate nel deep learning.}
+    \label{tab:loss_functions}
+\end{table}
+

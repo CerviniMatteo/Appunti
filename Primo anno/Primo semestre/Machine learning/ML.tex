@@ -1,0 +1,77 @@
+\documentclass[a4paper,12pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[italian]{babel}
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{float}
+\usepackage[table]{xcolor}
+\usepackage{tikz}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{amsthm}
+\usepackage{tikz}
+\usetikzlibrary{automata, positioning,arrows}
+\newcommand{\purplecomment}[1]{\textcolor{purple}{\footnotesize\textit{#1}}}
+\newcommand{\redcomment}[1]{\textcolor{red}{\footnotesize\textit{#1}}}
+
+\title{Machine Learning}
+\author{Cervini Matteo}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\newpage
+
+\tableofcontents
+
+\newpage
+
+\section{Introduzione}
+\subsection{Basi matematiche}
+\input{basi_matematiche.tex}
+
+
+\section{Concept learning}
+\input{concept_learning.tex}
+
+\section{Feature engeneering}
+\input{feature_engeneering.tex}
+
+\section{Decision trees}
+\input{decision_trees.tex}
+
+\section{Percettrone - Rosenblatt [1958]}
+\input{percettrone.tex}
+
+\section{Reti neurali}\
+\input{reti_neurali.tex}
+
+\section{Support Vector Machines}
+\input{svm.tex}
+
+\section{Naive bayes}
+\input{bayes.tex}
+
+\section{Clustering}
+\input{clustering.tex}
+
+\section{K-Means}
+\input{kmean.tex}
+
+\section{Deep Learning}
+\input{deep_learning.tex}
+
+\section{Performance evaluation}
+\input{performance_evaluation.tex}
+
+\end{document}

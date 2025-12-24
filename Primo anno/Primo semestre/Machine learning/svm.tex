@@ -1,0 +1,418 @@
+\subsection{Margine di un classificatore lineare}
+\textbf{\color{purple} Definizione} 
+\begin{equation}
+    \text{Distanza tra il boundary(l'iperiano 
+        di divisione) e i dati più vicini ad esso di ogni classe}
+\end{equation}
+
+\begin{itemize}
+    \item Tale distanza viene identificata dalla lettera greaca: 
+        \text{\color{purple} $\rho$}
+    \item Tale separatore è equidistante dagli esempi piu vicini ad esso
+        di ogni classe, e quindi il margine è quel valore che ci indica
+        quela specifica distanza uguale per tutti questi esempi specifici 
+        
+    \item Gli esempi più vicini all'iperiano sono detti: \textbf{\color{purple}
+        Support Vector}
+    \item La distanza dei Support Vector $x_i$ dal separatore è:
+        \begin{equation}
+            r = \frac{w^Tx_i+b}{||w||}
+        \end{equation}
+    \item Allora il margine $\rho$ è dato dalla distanza massima tra i Support Vector
+    \item Massimizzare il margine è corretto in accordo con l'intuizione
+        e al \textbf{\color{purple} Teorema della Corretta Approssimazione della Propababilità}
+    \item Solo i Support Vector sono imporanti, gli altri esempi sono scartati
+\end{itemize}
+
+\subsection{Support Vectore Machine Binarie}
+\begin{itemize}
+\item Avendo un dataset di training ${(x_i, y_i) \in \mathbb{R}^d}$ con
+$y_i \in {1, -1}$, se il dataset può essere separato da un iperpiano con margine $\rho$, allora per ogni esempio di training vale:
+\begin{equation}
+    \begin{cases}
+        w^\top x_i + b \le -\frac{\rho}{2} & \text{se } y_i = -1\\
+        w^\top x_i + b \ge \frac{\rho}{2} & \text{se } y_i = 1
+        \end{cases} \quad \Leftrightarrow y_i(w^Tx_i+b) \ge \rho/2 
+\end{equation}
+\item Per ogni Support Vector $x_s$ la non eguaglinza sopra indicata diventa 
+un'equaglianza.
+
+Dopo il rescaling w e b di un fattore $\rho/2$ nell'ugualianza, otteniamo
+quella distanza tra ogni $x_s$ e l'iperpiano, calcolata come segue:
+\begin{equation}
+    r = \frac{y_s(w^Tx_s+b)}{||w||} = \frac{1}{||w||}
+\end{equation}
+
+\item Allora il margine riscalato può essere espresso attraverso w e b come:
+\begin{equation}
+    \rho =  2r = \frac{2}{||w||}
+\end{equation}
+\end{itemize}
+
+Allora posso scrivere: 
+\begin{equation}
+    y_i(w^Tx_i+b) \ge \rho/2
+\end{equation}
+Ma allora i Support Vector rispettano il seguente:
+\begin{equation}
+    y_i(w^Tx_i+b) = \rho/2
+\end{equation}
+\subsubsection{Rescaling di w e b}
+La funzione di decisione di un SVM (ma non solo) non cambia se moltiplichiamo tutte le
+quantità w, b, e il margine per una costante positiva.\\
+Quidi se sfruttiamo questa proprietà:
+\begin{equation}
+    w' = \frac{2}{\rho}w, \quad b'=\frac{2}{\rho}b
+\end{equation}
+riscrivo la condizione:
+\begin{equation}
+    y_i(w^{'T}x_i+b') \ge 1
+\end{equation}
+ma allora i Support Vector rispettano:
+\begin{equation}
+    y_i(w^{'T}x_i+b') = 1
+\end{equation}
+Otteniamo la \textbf{\color{purple} Forma Standard della SVM a Margine Massimo}
+
+\subsubsection{Distanza geometrica di un punto x dall'iperpiano}
+La distanza (perpendicolare) r di un punto x dall’iperpiano è:
+\begin{equation}
+    r = \frac{|w^{'T}x_i+b'|}{||w||}
+\end{equation}
+per un Support Vector $x_s$ si ha:
+\begin{equation}
+    y_s(w^{'T}x_s+b') = 1
+\end{equation}
+dato che $y_s = \underline{+}1$, allora si ha sempre:
+\begin{equation}
+     w^{'T}x_s+b' = \underbar{+}1
+\end{equation}  
+la distanza quindi è:
+\begin{equation}
+    r = \frac{|\underline{+}1}{||w'||} = \frac{1}{||w'||}
+\end{equation}
+Dopo il rescaling allora i Support Vector si trovano esattamente a distanza:
+\begin{equation}
+    \frac{1}{||w'||}
+\end{equation}
+dall'iperpiano.
+
+\newpage
+\begin{itemize}
+    \item Possiamo ora formulare il \textbf{\color{purple} Problema dell'Ottimizzazione Quadratica:}\\
+    \fcolorbox{purple}{purple!10}{\parbox{0.9\textwidth}{
+        Cerca w e b tale che:
+        \begin{equation}
+            \rho = \frac{2}{||w||\ } \text{è massimizzato}
+        \end{equation}
+        e $\forall (x_i,y_i) \in \{1, \cdots, n\}:\ y_i(x^Tw_i+b) \ge 1$
+    }}\\
+    Il quale può essere riformulato come segue:\\\\
+     \fcolorbox{purple}{purple!10}{\parbox{0.9\textwidth}{
+        Cerca w e b tale che:
+        \begin{equation}
+            ||w||^2=w^tw \ \text{è massimizzato}
+        \end{equation}
+        e $\forall (x_i,y_i) \in \{1, \cdots, n\}:\ y_i(x^Tw_i+b) \ge 1$
+    }}
+\end{itemize}
+
+\subsubsection{Massimizzare il margine}
+Un margine grande vuol dire avere la norma dei pesi piccola: ||w|| $<<$.\\
+In una SVM il margine ricordiamo essere: 
+\begin{equation}
+    \rho = \frac{1}{||w||}
+\end{equation}
+Ma allora massimizzare il margine vuol dire minimizzare i pesi,
+allora minimizziamo:
+\begin{equation}
+    \Phi(w) = ||w||^2=w^Tw
+\end{equation}
+e possiamo farlo in quanto un polinomio di secondo grado è una funzione convessa e 
+differenziabile, che implica sia derivabile che implica sia continua che 
+permette allora il calcolo del minimo: permette l'ottimizzazione quadratica.\\
+Ne consegue logicamente che la minimizzazione di $||w||^2$ è uguale a 
+minimizzare ||w|| che semplicimente ne contiene la radice.\\
+Minimizzare una parabola è computazionalmente più facile che minimizzare una radice.
+
+\subsection{Risolvere il problema dell'ottimizzazione}
+\fcolorbox{purple}{purple!10}{\parbox{0.9\textwidth}{
+        Cerca w e b tale che:
+        \begin{equation}
+            ||w||^2=w^tw \ \text{è massimizzato}
+        \end{equation}
+        e $\forall (x_i,y_i) \in \{1, \cdots, n\}:\ y_i(x^Tw_i+b) \ge 1$
+    }}
+\begin{itemize}
+    \item Serve ottimizzare la funzione quadratica soggetta a vincoli lineari: minimo unico
+    \item La soluzione coinvolge nella costruzione del problema duale con i Moltiplicatori di Lagrange
+    \item Dove un Moltiplicatore di Lagrange $a_i$ è associato con ogni 
+    limite di non uguaglianza nel problema primale originale:
+    \begin{equation}
+        \fcolorbox{purple}{purple!10}{\parbox{0.9\textwidth}{
+        Cerca w e b tale che:
+        \begin{equation}
+           Q(a) = \sum_i {a_i - \frac{1}{2}\sum_i\sum_j{a_ia_j \cdot y_iy_j \cdot x_i^Tx_j}} \ \text{è massimizzato}
+        \end{equation}
+        \begin{enumerate}
+            \item $\sum_ia_iy_i=0$
+            \item $a_i \ge 0 \forall a_i$
+        \end{enumerate}
+    }}
+    \end{equation}
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{SVM_example.png}
+    \caption{Esempio di una SVM}
+    \label{fig:svm_example}
+\end{figure}
+
+\subsubsection{Soft Margin Classification}
+\begin{itemize}
+    \item Trattiamo il caso che il dataset non sia linearmente separabile
+    \item Aggiungiamo le {$\color{purple} \text{Variabili Slack} \ \xi_i$}: 
+        le aggiungiamo per permettere errori di classificazioni di esempi
+        difficili o con rumore risultando in un margine chiamato 
+        \textbf{$\color{purple} soft$}
+\end{itemize}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{esempio_soft_margin.png}
+    \caption{Esempio di un soft margin}
+    \label{fig:svm_soft_margin}
+\end{figure}
+
+\begin{itemize}
+    \item \textbf{Hard Margin SVM:}\\
+    \fcolorbox{green}{green!10}{\parbox{0.9\textwidth}{
+        Cerca w e b tale che:
+        \begin{equation}
+            ||w||^2=w^tw \ \text{è massimizzato}
+        \end{equation}
+        e $\forall (x_i,y_i) \in \{1, \cdots, n\}:\ y_i(x^Tw_i+b) \ge 1$
+    }}
+    \item \textbf{Soft Margin SVM:}\\
+    \fcolorbox{blue}{blue!10}{\parbox{0.9\textwidth}{
+        Cerca w e b tale che:
+        \begin{equation}
+            w^Tw + C \sum_i{\xi_i} \ \text{è massimizzato}
+        \end{equation}
+        e $\forall (x_i,y_i) \in \{1, \cdots, n\}:\ y_i(x^Tw_i+b) \ge 1 - \xi_i,\ x_i \ge 0\\$
+        \textbf{\color{blue} Iper-parametro Complesso C:} compromesso tra 
+        l'errore di classificazione e la larghezza del margine\\
+        \textbf{\color{blue} Variabile slack $\xi_i$:} introdotta per permettere
+        a certe istanze
+    }}
+    \item Il problema di ottimizzazione diventa:
+    \begin{equation}
+        \text{min}_{w \in \mathcal{R}^d,\xi_i\in\mathcal{R}^+}{||w||^2+C\sum_i^N{\xi_i}}
+    \end{equation}
+    \item Soggetto a:
+    \begin{equation}
+        y_i(w^Tx_i+b) \ge 1-\xi_i \text{per} i \in 1\cdots N 
+    \end{equation}
+    \item Ogni constraint può essere soddisfatto se $xi_i$ è sufficentemente grande
+    \item C è un parametro regolatore:
+        \begin{itemize}
+            \item C piccoli permettono ai constraint di essere facilmente ignorati: margine largo
+            \item C grandi permettono ai constraint di essere difficilmente ignorati: margine vicino
+            \item C = $\inf$ richiede a tutti i contraint di essere soddisfatti: margine duro
+        \end{itemize}
+    \item Stiamo comunque lavorando con un problema di ottimizazione quadratica e c'è un minimo unico
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1.2\textwidth]{slack_var_example.png}
+    \caption{Esempio di variabili slack}
+    \label{fig:slack_var_example}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{hard_vs_soft_margin.png}
+    \caption{Esempio margine hard e soft}
+    \label{fig:hard_vs_soft}
+\end{figure}
+
+\subsection{Support Vector Machines non Lineari}
+\subsubsection{Spazio delle feature}
+Lo spazio delle feature originale può sempre essere mappato
+verso un qualche spazio a dimensione magiore dove il dataset
+di trainin è separabile:
+\begin{equation}
+    \Phi: x \rightarrow \Phi(x)
+\end{equation}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{new_feature_space.png}
+    \caption{Cambio dello spazio delle feature}
+    \label{fig:feature_space_change}
+\end{figure}
+
+\subsubsection{Il trucco del Kernel}
+\begin{itemize}
+
+    \item Una funzione kernel è una funzione che è l'equivalente
+          di un prodotto interno in un certo spazio delle feature.
+
+    \item Sia per esempio un vettore in 2 dimensioni: $x = [x_1, x_2]$
+          e sia $K(x_i, x_j) = (1 + x^T x')^2$.
+
+    \item Mostriamo che $K(x, x') = \Phi(x)^T \Phi(xì)$:
+
+    \begin{equation}
+        x = (x_1, x_2), \qquad x' = (x'_1, x'_2).
+    \end{equation}
+
+    Consideriamo il kernel:
+    \begin{equation}
+        K(x, x') = (1 + x^\top x')^2.
+    \end{equation}
+
+    \bigskip
+    \noindent\textbf{1. Primo sviluppo usando la formula del quadrato di un binomio}
+    \begin{align*}
+        K(x, x') &= (1 + x^\top x')^2 \\
+                 &= 1 + 2\,x^\top x' + (x^\top x')^2.
+    \end{align*}
+
+    \bigskip
+    \noindent\textbf{2. Espressione di $x^\top x'$ per componenti}
+    \begin{equation}
+        x^\top x' = x_1 x'_1 + x_2 x'_2.
+    \end{equation}
+
+    Sostituendo nella precedente:
+    \begin{align*}
+        K(x, x') &= 1 + 2\,(x_1 x'_1 + x_2 x'_2)
+        + (x_1 x'_1 + x_2 x'_2)^2.
+    \end{align*}
+
+    \bigskip
+    \noindent\textbf{3. Svolgimento del quadrato $(x_1 x'_1 + x_2 x'_2)^2$}
+    \begin{align*}
+        (x_1 x'_1 + x_2 x'_2)^2
+        &= (x_1 x'_1)^2 + 2(x_1 x'_1)(x_2 x'_2) + (x_2 x'_2)^2 \\
+        &= x_1^2 x_1'^2 + 2 x_1 x_2 x'_1 x'_2 + x_2^2 x_2'^2.
+    \end{align*}
+
+    \bigskip
+    \noindent\textbf{4. Kernel completo dopo lo sviluppo}
+    \begin{align*}
+        K(x, x') &= 1 + 2(x_1 x'_1 + x_2 x'_2) \\
+                 &\quad + x_1^2 x_1'^2 + 2 x_1 x_2 x'_1 x'_2
+                 + x_2^2 x_2'^2.
+    \end{align*}
+
+    Per comodità raccogliamo i termini nello stesso ordine:
+    \begin{equation}
+        \boxed{
+        K(x, x') = 1
+        + 2 x_1 x'_1
+        + 2 x_2 x'_2
+        + x_1^2 x_1'^2
+        + 2 x_1 x_2 x'_1 x'_2
+        + x_2^2 x_2'^2
+        }
+    \end{equation}
+
+    \bigskip
+    \noindent\textbf{5. Trovare la mappa delle feature $\phi(x)$}
+
+    \begin{equation}
+        K(x, x') = \langle \phi(x), \phi(x') \rangle.
+    \end{equation}
+
+    La mappa scelta è:
+    \begin{equation}
+        \phi(x) =
+        \begin{bmatrix}
+            1 \\[6pt]
+            \sqrt{2}\,x_1 \\[6pt]
+            \sqrt{2}\,x_2 \\[6pt]
+            x_1^2 \\[6pt]
+            \sqrt{2}\,x_1 x_2 \\[6pt]
+            x_2^2
+        \end{bmatrix}.
+    \end{equation}
+
+    \bigskip
+    \noindent\textbf{6. Verifica}
+    \begin{align*}
+        \langle \phi(x), \phi(x') \rangle
+        &= 1\cdot 1
+        + (\sqrt{2}\,x_1)(\sqrt{2}\,x'_1)
+        + (\sqrt{2}\,x_2)(\sqrt{2}\,x'_2) \\
+        &\quad + (x_1^2)(x_1'^2)
+        + (\sqrt{2}\,x_1 x_2)(\sqrt{2}\,x'_1 x'_2)
+        + (x_2^2)(x_2'^2) \\
+        &= 1 + 2x_1 x'_1 + 2x_2 x'_2
+        + x_1^2 x_1'^2 + 2 x_1 x_2 x'_1 x'_2
+        + x_2^2 x_2'^2.
+    \end{align*}
+
+    \bigskip
+    \noindent\textbf{7. Conclusione}
+    \begin{equation}
+        \boxed{
+        K(x, x') = (1 + x^\top x')^2
+        = 1 + 2(x_1 x'_1 + x_2 x'_2)
+        + x_1^2 x_1'^2 + 2 x_1 x_2 x'_1 x'_2 + x_2^2 x_2'^2
+        }
+    \end{equation}
+
+    e la mappa delle feature è:
+    \begin{equation}
+        \boxed{
+        \phi(x) =
+        \begin{bmatrix}
+            1 \\[4pt]
+            \sqrt{2}\,x_1 \\[4pt]
+            \sqrt{2}\,x_2 \\[4pt]
+            x_1^2 \\[4pt]
+            \sqrt{2}\,x_1 x_2 \\[4pt]
+            x_2^2
+        \end{bmatrix}
+        }
+    \end{equation}
+
+\end{itemize}
+
+\subsubsection{Esempi di Funzioni Kernel}
+\begin{itemize}
+    \item \textbf{Lineare:} misura la similarità facendo il prodoto scalare di due vettori:
+    \begin{equation}
+        K(x,y) = x^Ty
+    \end{equation}
+    \item \textbf{Polinomiale:} misura la similarità guardando come due punti interagiscono attraverso la funzione polinomiale:
+    \begin{equation}
+        K(x,y) = (x^Ty+c)^d
+    \end{equation}
+    \item \textbf{Gaussiana:} funzione a base radiale $\rightarrow$ misura quanto sono simili due punti, punti che sono vicini prendono un valore alto, sulla punta della campana, altrimenti sono sulle code e hanno valore basso:
+    \begin{equation}
+        K(x,y)=exp(-\frac{||x-y||^2}{2\sigma^2})
+    \end{equation}
+\end{itemize}
+
+\subsection{Classificazione multiclasse}
+
+Le SVM tradizionali possono gestire unicamente output binari.  
+Per estenderle a problemi con più classi, si utilizzano diverse strategie.
+
+\subsubsection{One-vs-all}
+
+In questa strategia, se dobbiamo classificare $N$ classi, 
+si allena una SVM per ciascuna classe contro tutte le altre.  
+L'output finale viene determinato scegliendo la classe con la decisione più forte (ad esempio la distanza massima dall'iperpiano).
+
+\subsubsection{Pairwise Coupling (One-vs-One)}
+
+In alternativa, si può utilizzare la strategia \emph{pairwise coupling} (One-vs-One).  
+Qui si allena una SVM per ogni coppia di classi.  
+Per $N$ classi si hanno quindi $\frac{N(N-1)}{2}$ classificatori binari.  
+La classificazione finale si ottiene combinando i risultati dei vari classificatori, ad esempio tramite votazione.
+\cleardoublepage

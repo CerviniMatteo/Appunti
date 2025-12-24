@@ -1,0 +1,198 @@
+\subsection{Importanza della Garanzia di Qualità}
+La Garanzia di Qualità in fase di Requirements Engineering (RE) è fondamentale per trovare difetti (errori e vizi) nei documenti dei requisiti (RD).
+\begin{itemize}
+    \item I difetti nei requisiti sono:
+    \begin{itemize}
+        \item I più costosi
+        \item I più numerosi
+        \item I più persistenti
+        \item I più pericolosi
+    \end{itemize}
+\end{itemize}
+
+\subsection{Tipi di Difetti (Errors \& Flaws)}
+I difetti in un documento di requisiti possono essere di diverso tipo:
+\begin{itemize}
+    \item \textbf{Omissione}
+    \item \textbf{Contraddizione}
+    \item \textbf{Inadeguatezza}
+    \item \textbf{Ambiguità}
+    \item \textbf{Non-misurabilità (Unmeasurability)}
+    \item \textbf{Rumore (Noise)}
+    \item \textbf{Eccessiva specificazione (Overspecification)}
+    \item \textbf{Strutturazione scadente (Poor structuring)}
+    \item \textbf{Inadeguatezza}
+    \item \textbf{Ambiguità}
+    \item \textbf{Non-misurabilità (Unmeasurability)}
+    \item \textbf{Rumore (Noise)}
+    \item \textbf{Eccessiva specificazione (Overspecification)}
+    \item \textbf{Strutturazione scadente (Poor structuring)}
+    \item \textbf{Opacità (Opacity)}
+\end{itemize}
+
+\subsection{Compiti della QA in RE}
+\begin{enumerate}
+    \item \textbf{Trovare} quanti più difetti possibile nel RD tramite:
+    \begin{itemize}
+        \item \textbf{Validazione}: Verificare l'adeguatezza degli elementi del RD rispetto ai bisogni reali.
+        \item \textbf{Verifica}: Controllare la completezza e la coerenza degli elementi del RD.
+        \item \textbf{Controlli} per altre qualità target (es. non-ambiguità, misurabilità, fattibilità, buona struttura, ...).
+    \end{itemize}
+    \item \textbf{Segnalare} i difetti, analizzarne le cause e risolverli (fix them).
+\end{enumerate}
+
+\subsection{Approcci alla Garanzia di Qualità dei Requisiti}
+\begin{enumerate}
+    \item \textbf{Ispezioni e Revisioni dei Requisiti (Requirements inspections and reviews)}
+    \item \textbf{Interrogazioni su un Database di Specifiche (Queries on a specification database)}
+    \item \textbf{Validazione dei Requisiti tramite Animazione delle Specifiche (Specification animation)}
+    \item \textbf{Verifica Formale (Formal checking)}
+\end{enumerate}
+
+\subsubsection{Ispezioni e Revisioni}
+\paragraph{Idea Semplice}
+\begin{itemize}
+    \item Chiedere a persone selezionate di ispezionare individualmente l'RD.
+    \item Incontrarsi per concordare un elenco di problemi da risolvere.
+\end{itemize}
+
+\paragraph{Forme di Ispezione}
+\begin{itemize}
+    \item \textbf{Walkthroughs}: Ispezione interna da parte dei membri del progetto.
+    \item \textbf{Più strutturate}: Coinvolgono revisori esterni, incontri ben preparati, rapporti di ispezione.
+\end{itemize}
+
+\paragraph{Checklist di Ispezione}
+Le checklist sono utilizzate per guidare la ricerca di difetti verso problemi specifici.
+\begin{itemize}
+    \item \textbf{Defect-driven}: Elenco di domande generiche strutturate per tipo di difetto.
+    \item \textbf{Quality-specific}: Specializzano le domande a specifiche categorie NFR (es. sicurezza, prestazioni, usabilità).
+    \item \textbf{Domain-specific}: Ulteriore specializzazione ai concetti e operazioni del dominio.
+    \item \textbf{Language-based}: Specializzano le checklist alle costruzioni del linguaggio di specifica, a volte parzialmente automatizzate.
+\end{itemize}
+
+\subsubsection{Riepilogo delle Caratteristiche degli Approcci di QA}
+\begin{itemize}
+    \item \textbf{Ispezioni e Revisioni}: Manuali e dispendiose in termini di tempo, ma quasi sempre applicabili (\textit{always applicable}).
+    \item \textbf{Interrogazioni su Database}: Controlli automatici per problemi superficiali, devono essere complementate (\textit{partial, automatic for surface checks}).
+    \item \textbf{Animazione delle Specifiche}: Richiede specifiche formali "eseguibili", buono per trovare bug, adatto ai non esperti di linguaggi formali (\textit{partial, require "executable" specs, good for finding bugs, suitable for non-experts}).
+    \item \textbf{Verifica Formale}: Può rivelare bug sottili, richiede specifiche formali e competenze esperte (\textit{require formal specs, require experts, can reveal subtle bugs}).
+\end{itemize}
+
+\subsubsection{Verifica Formale (Formal Checking)}
+Le tecniche di QA potenti e automatizzate richiedono specifiche formali.
+
+\paragraph{Verifica Algoritmica: Model Checking}
+Consiste nella ricerca esaustiva all'interno di un modello di comportamento per una violazione della proprietà.
+\begin{itemize}
+    \item \textbf{Input}: Modello di comportamento e Proprietà ($P \Rightarrow \Diamond Q$).
+    \item \textbf{Output}: \textbf{SÌ} o \textbf{NO} + controesempio (\textit{violating trace}) che porta alla violazione.
+    \item \textbf{Proprietà verificabili}: Raggiungibilità (\textit{Reachability}), Sicurezza (\textit{Safety}) e Vivenza (\textit{Liveness}).
+    \item \textbf{Punti di Forza (Strengths)}:
+    \begin{itemize}
+        \item Controlli completamente automatizzati.
+        \item Ricerca esaustiva.
+        \item Controesempi utili.
+    \end{itemize}
+    \item \textbf{Limitazioni (Limitations)}:
+    \begin{itemize}
+        \item Esplosione combinatoria dello stato (\textit{state-space explosion}), che lo rende inutilizzabile per sistemi molto grandi.
+        \item Il controesempio può essere complesso.
+    \end{itemize}
+\end{itemize}
+
+\paragraph{Verifica Deduttiva: Theorem Proving}
+\begin{itemize}
+    \item \textbf{Punti di Forza (Strengths)}:
+    \begin{itemize}
+        \item Correttezza (\textit{Soundness}) e completezza (\textit{completeness}) del sistema formale utilizzato (ogni conclusione è corretta, ogni conclusione corretta è derivabile).
+        \item Utilizzabile per mostrare specifiche incoerenti o conseguenze inadeguate.
+        \item Può essere applicato a sistemi molto grandi (spazi di stato infiniti gestiti tramite induzione).
+        \item Le dimostrazioni che falliscono possono rivelare le cause del problema.
+    \end{itemize}
+    \item \textbf{Limitazioni (Limitations)}:
+    \begin{itemize}
+        \item Difficile da usare (richiede alta competenza).
+        \item Non produce controesempi.
+    \end{itemize}
+\end{itemize}
+
+\section{Evoluzione dei Requisiti (Requirements Evolution)}
+
+\subsection{Necessità di Gestione del Cambiamento}
+\begin{itemize}
+    \item I requisiti cambiano continuamente.
+    \item Il mondo del problema continua a mutare: cambiamenti organizzativi, nuove normative, nuove opportunità, tecnologie alternative, ecc.
+\end{itemize}
+
+\paragraph{Change Management}
+Il \textbf{Requirements (change) management} è il processo di anticipare, valutare, concordare e propagare i cambiamenti negli elementi del documento dei requisiti (RD).
+
+\subsubsection{Prepararsi al Cambiamento (Preparing for Change)}
+È fondamentale identificare i probabili cambiamenti e valutarne la probabilità, documentandoli per:
+\begin{itemize}
+    \item Anticipare una risposta adeguata quando il cambiamento si verificherà.
+    \item Progettare un'architettura che rimanga stabile nonostante i cambiamenti.
+\end{itemize}
+
+Questo si ottiene associando \textbf{livelli di stabilità} a gruppi di dichiarazioni:
+\begin{itemize}
+    \item \textbf{Massima Stabilità}: Aspetti Intenzionali e Operazionali (concettuali).
+    \item \textbf{Stabilità Media}: Aspetti Funzionali e Non-Funzionali.
+    \item \textbf{Minore Stabilità (Lowest Stability)}: Scelte tra opzioni alternative (che possono essere basate su conoscenza incompleta o ipotesi volatili).
+\end{itemize}
+
+\subsection{Gestione della Tracciabilità (Traceability Management - TM)}
+
+Il supporto all'evoluzione richiede la gestione della tracciabilità.
+
+\subsubsection{Concetti di Tracciabilità}
+Un elemento è \textbf{tracciabile} se si può capire completamente:
+\begin{itemize}
+    \item Da dove proviene.
+    \item Perché è lì.
+    \item Per cosa verrà utilizzato.
+    \item Come verrà utilizzato.
+\end{itemize}
+
+\paragraph{Obiettivi di TM}
+\begin{itemize}
+    \item Valutare l'impatto dei cambiamenti proposti.
+    \item Propagare facilmente i cambiamenti per mantenere la coerenza.
+\end{itemize}
+
+\paragraph{Link di Tracciabilità}
+Devono essere identificati, registrati e recuperati. Sono \textbf{bidirezionali}:
+\begin{itemize}
+    \item \textbf{Forward traceability} (dalla sorgente al target): Risponde alle domande "Dove viene preso in considerazione questo? Quali sono le implicazioni di questo?".
+    \item \textbf{Backward traceability} (dal target alla sorgente): Risponde alle domande "Perché è qui? Da dove viene?".
+\end{itemize}
+
+\subsubsection{Tecniche di Gestione della Tracciabilità}
+\begin{enumerate}
+    \item \textbf{Riferimenti Incrociati (Cross referencing)}
+    \begin{itemize}
+        \item \textbf{Tecnica}: Selezione di elementi da tracciare, assegnazione di un nome univoco, definizione di uno schema di indicizzazione/tagging per il collegamento lessicale.
+        \item \textbf{Pro (J)}: Leggero (\textit{lightweight}), prontamente disponibile, qualsiasi livello di granularità.
+        \item \textbf{Contro (L)}: Tipo di link singolo, senza semantica (riferimento lessicale), informazione di tracciabilità nascosta, costo di mantenimento dello schema di indicizzazione, controllo e analisi limitati.
+    \end{itemize}
+
+    \item \textbf{Matrici di Tracciabilità (Traceability matrices)}
+    \begin{itemize}
+        \item \textbf{Tecnica}: Rappresentazione matriciale di un grafo di tracciabilità a relazione singola (es. grafo di dipendenza).
+        \item \textbf{Navigazione}:
+        \begin{itemize}
+            \item Attraverso la riga: recupero in avanti (\textit{forward retrieval}) degli elementi che dipendono dall'elemento $T_i$.
+            \item Lungo la colonna: recupero all'indietro (\textit{backward retrieval}) degli elementi da cui $T_i$ dipende.
+        \end{itemize}
+        \item \textbf{Pro (J)}: Navigazione forward e backward, forme semplici di analisi (es. rilevamento di cicli, es. $T1 \rightarrow T4 \rightarrow T3 \rightarrow T1$).
+        \item \textbf{Contro (L)}: Ingestibile e soggetto a errori per grafi di grandi dimensioni, supporta solo una singola relazione.
+    \end{itemize}
+
+    \item \textbf{Diagrammi delle Caratteristiche (Feature diagrams)}
+    \begin{itemize}
+        \item \textbf{Tecnica}: Rappresentazione grafica di somiglianze e variazioni in una famiglia di sistemi (utilizzata specificamente per il tipo di link \textit{Variant}).
+        \item \textbf{Pro (J)}: Rappresentazione compatta di un gran numero di varianti.
+    \end{itemize}
+\end{enumerate}
+

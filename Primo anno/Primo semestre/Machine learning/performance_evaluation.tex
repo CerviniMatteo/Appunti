@@ -1,0 +1,382 @@
+\subsection{Evaluation Issues}
+
+\begin{itemize}
+    \item Quanto è predittivo il modello che abbiamo allenato?
+    \item La perdita sui dati di training non è un buon indicatore della performance sui dati futuri
+    \item Overfitting
+    \item Underfitting
+    \item Il modello deve essere bilanciato tra complessità e accuratezza
+\end{itemize}
+
+\subsection{Metriche per l'evaluation di classificatori binari}
+
+\subsubsection{Error Rate (natural performance)}
+Proporzione di errori effettuati sull'intero insieme di istanze.
+\begin{equation}
+    \text{Error Rate} = \frac{FP + FN}{TP + TN + FP + FN}
+\end{equation}
+
+\subsubsection{Accuracy (natural performance)}
+Proporzione di istanze classificate correttamente sull'intero insieme di istanze.
+\begin{equation}
+    \text{Accuracy} = \frac{TP + TN}{TP + TN + FP + FN}
+\end{equation}
+
+\subsubsection{Veri positivi, veri negativi, falsi positivi, falsi negativi}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{c|cc}
+ & \multicolumn{2}{c}{\textbf{Predicted class}} \\
+\textbf{Actual class} & Yes & No \\ \hline
+Yes & TP & FN \\
+No  & FP & TN
+\end{tabular}
+\caption{Confusion Matrix}
+\end{table}
+
+\begin{itemize}
+    \item I metodi di machine learning cercano generalmente di minimizzare il numero totale di errori: $FP + FN$
+    \item Nella pratica, i costi di falsi positivi e falsi negativi possono essere diversi
+\end{itemize}
+
+\subsubsection{Accuracy}
+\begin{equation}
+    \text{Accuracy} = \frac{TP + TN}{TP + TN + FP + FN}
+\end{equation}
+
+\subsubsection{Precision, Recall e F-measure}
+
+\paragraph{Precision}
+Misura quanto sono affidabili le predizioni positive.
+\begin{equation}
+    \text{Precision} = \frac{TP}{TP + FP}
+\end{equation}
+
+\paragraph{Recall}
+Misura la capacità del modello di individuare tutte le istanze positive.
+\begin{equation}
+    \text{Recall} = \frac{TP}{TP + FN}
+\end{equation}
+
+\paragraph{F-measure (F1-score)}
+Media armonica tra precision e recall.
+\begin{equation}
+    F_1 = 2 \cdot \frac{\text{Precision} \cdot \text{Recall}}{\text{Precision} + \text{Recall}}
+\end{equation}
+
+\subsection{Metriche per classificazione multi-classe}
+
+Sia $L$ l'insieme delle etichette. Per ogni etichetta $l \in L$ si definiscono:
+
+\paragraph{Precision per etichetta}
+\begin{equation}
+    p(l) = \frac{TP_l}{TP_l + FP_l}
+\end{equation}
+
+\paragraph{Recall per etichetta}
+\begin{equation}
+    r(l) = \frac{TP_l}{TP_l + FN_l}
+\end{equation}
+
+\paragraph{F-measure per etichetta}
+\begin{equation}
+    F_1(l) = 2 \cdot \frac{p(l)\, r(l)}{p(l) + r(l)}
+\end{equation}
+
+\subsection{Macro e Micro Averaging}
+
+\subsubsection{Macro-average}
+La media viene calcolata indipendentemente per ciascuna classe, dando lo stesso peso a tutte le etichette.
+\begin{equation}
+    \text{Macro-Precision} = \frac{1}{|L|} \sum_{l \in L} p(l)
+\end{equation}
+\begin{equation}
+    \text{Macro-Recall} = \frac{1}{|L|} \sum_{l \in L} r(l)
+\end{equation}
+\begin{equation}
+    \text{Macro-}F_1 = \frac{1}{|L|} \sum_{l \in L} F_1(l)
+\end{equation}
+
+\subsubsection{Micro-average}
+La media viene calcolata sommando i contributi di tutte le classi.
+\begin{equation}
+    \text{Micro-Precision} = \frac{\sum_{l} TP_l}{\sum_{l} (TP_l + FP_l)}
+\end{equation}
+\begin{equation}
+    \text{Micro-Recall} = \frac{\sum_{l} TP_l}{\sum_{l} (TP_l + FN_l)}
+\end{equation}
+
+Nel caso multi-classe a etichetta singola vale:
+\begin{equation}
+    \text{Micro-Precision} = \text{Micro-Recall} = \text{Micro-}F_1
+\end{equation}
+
+\subsection{ROC Curve (Receiver Operating Characteristic)}
+
+La \textbf{ROC Curve} è uno strumento grafico utilizzato per valutare le 
+performance di un classificatore binario. Mostra il compromesso tra 
+\textbf{True Positive Rate (TPR)} e \textbf{False Positive Rate (FPR)} 
+al variare della soglia di classificazione.\\
+La soglia, threshold o probabilità sono sinonimi:
+\begin{figure}[H]
+        \includegraphics[width=1\textwidth]{ROC_prob.png}
+\end{figure}
+
+\subsubsection{Threshold}
+Che effetto può avere modificare il threshold:
+\begin{itemize}
+    \item \textbf{Threshold alto (es. 0.95):} il modello è più conservativo, 
+    assegna l'etichetta positiva solo quando è molto confidente. Questo 
+    aumenta la precisione ma riduce la recall (TPR diminuisce, FPR diminuisce).
+    \item \textbf{Threshold basso (es. 0.5):} il modello è meno conservativo, 
+    assegna l'etichetta positiva più frequentemente. Questo aumenta la 
+    recall ma diminuisce la precisione (TPR aumenta, FPR aumenta).
+\end{itemize}
+
+\begin{figure}[H]
+        \includegraphics[width=1.1\textwidth]{treshhold_spam.png}
+\end{figure}
+\begin{figure}[H]
+        \includegraphics[width=0.9\textwidth]{roc_spam.png}
+\end{figure}
+
+\textbf{Esempio pratico:} Nel rilevamento spam con threshold 0.5 abbiamo 
+TPR=0.89 e FPR=0.06, mentre con threshold 0.95 abbiamo TPR=0.22 e FPR=0.001. 
+Il threshold alto riduce i falsi positivi ma lascia passare più spam.
+
+\subsubsection{Definizioni}
+
+\begin{itemize}
+    \item \textbf{True Positive Rate (TPR) o Sensitivity o Recall}:
+    \begin{equation}
+        TPR = \frac{TP}{TP + FN}
+    \end{equation}
+    Misura la proporzione di positivi reali correttamente identificati.
+    
+    \item \textbf{False Positive Rate (FPR)}:
+    \begin{equation}
+        FPR = \frac{FP}{FP + TN}
+    \end{equation}
+    Misura la proporzione di negativi reali erroneamente classificati come positivi.
+    
+    \item \textbf{Specificity (Specificità)}:
+    \begin{equation}
+        Specificity = 1 - FPR = \frac{TN}{TN + FP}
+    \end{equation}
+    Misura la capacità del modello di identificare correttamente i negativi.
+\end{itemize}
+
+\subsubsection{Costruzione della Curva ROC}
+
+Per costruire una curva ROC:
+\begin{enumerate}
+    \item Il classificatore produce probabilità o score per ogni campione
+    \item Si variano diversi threshold da 0 a 1
+    \item Per ogni threshold si calcola la coppia (FPR, TPR)
+    \item Si traccia il grafico con FPR sull'asse x e TPR sull'asse y
+\end{enumerate}
+
+\subsubsection{Interpretazione}
+
+\begin{itemize}
+    \item Ogni punto della curva ROC rappresenta una specifica soglia di 
+    classificazione.
+    \item Una curva ROC ideale tende verso l'angolo in alto a sinistra 
+    (0,1), indicando TPR=1 e FPR=0 (classificatore perfetto).
+    \item Una curva vicino alla diagonale (linea tratteggiata) indica un 
+    classificatore casuale (AUC $\approx$ 0.5).
+    \item Una curva sotto la diagonale indica un classificatore peggiore 
+    del caso (AUC < 0.5).
+    \item Più la curva si avvicina all'angolo superiore sinistro, migliore 
+    è il classificatore.
+\end{itemize}
+
+\subsubsection{Area Under the Curve (AUC)}
+
+L'\textbf{AUC} misura la qualità complessiva del classificatore 
+indipendentemente dalla soglia:
+
+\begin{equation}
+    \text{AUC} = \int_{0}^{1} TPR(FPR) \, dFPR
+\end{equation}
+
+\textbf{Interpretazione dell'AUC:}
+\begin{itemize}
+    \item $\text{AUC} = 0.5$ indica un classificatore casuale (come lanciare 
+    una moneta)
+    \item $\text{AUC} = 1.0$ indica un classificatore perfetto (separa 
+    completamente le classi)
+    \item $0.7 \leq \text{AUC} < 0.8$ indica performance accettabili
+    \item $0.8 \leq \text{AUC} < 0.9$ indica buone performance
+    \item $\text{AUC} \geq 0.9$ indica performance eccellenti
+\end{itemize}
+
+\textbf{Significato probabilistico:} L'AUC rappresenta la probabilità che 
+il classificatore assegni uno score più alto a un campione positivo scelto 
+casualmente rispetto a un campione negativo scelto casualmente.
+
+\begin{figure}[H]
+        \includegraphics[width=0.8\textwidth]{roc_class.png}
+\end{figure}
+\subsubsection{Vantaggi della ROC Curve}
+
+\begin{itemize}
+    \item \textbf{Invariante rispetto alla distribuzione delle classi:} 
+    Rimane valida anche con dataset fortemente sbilanciati
+    \item \textbf{Indipendente dalla soglia:} Valuta le performance 
+    complessive del modello
+    \item \textbf{Permette di scegliere la soglia ottimale:} In base al 
+    compromesso tra sensibilità e specificità secondo le necessità applicative
+    \item \textbf{Confronto tra modelli:} Facilita il confronto tra diversi 
+    classificatori
+    \item \textbf{Visualizzazione intuitiva:} Rappresentazione grafica chiara 
+    del trade-off tra TPR e FPR
+    \item \textbf{Paragoni multipili:} Durante l'allenamento del modello, aiuta
+    a paragonare più modelli l'uno con l'altro
+\end{itemize}
+
+\subsubsection{Limitazioni}
+
+\begin{itemize}
+    \item Non fornisce informazioni sulla calibrazione delle probabilità
+    \item Con dataset molto sbilanciati, la curva Precision-Recall può essere 
+    più informativa
+    \item Non indica quale threshold scegliere (dipende dal contesto applicativo)
+\end{itemize}
+
+\subsubsection{Selezione del Threshold Ottimale}
+
+La scelta del threshold dipende dal contesto:
+\begin{itemize}
+    \item \textbf{Massimizzare l'indice di Youden:} $J = TPR - FPR$ 
+    (punto più lontano dalla diagonale)
+    \item \textbf{Minimizzare i costi:} Se i falsi positivi e falsi negativi 
+    hanno costi diversi
+    \item \textbf{Requisiti specifici:} Ad esempio, in diagnosi mediche si 
+    preferisce alta sensibilità (pochi falsi negativi) anche a costo di più 
+    falsi positivi
+\end{itemize}
+
+\subsection{Learning Curve}
+
+La \textbf{Learning Curve} (curva di apprendimento) è uno strumento diagnostico 
+che mostra come le performance del modello variano al crescere della dimensione 
+del training set.
+
+\subsubsection{Caratteristiche}
+
+\begin{itemize}
+    \item La curva d'apprendimento mostra come l'accuracy (o altra metrica) 
+    cambia al variare della dimensione del dataset di training
+    \item Serve effettuare un sampling del dataset per creare la learning curve: 
+    si addestra il modello su sottoinsiemi crescenti dei dati (es. 10\%, 20\%, 
+    ..., 100\%)
+    \item Si tracciano due curve:
+    \begin{itemize}
+        \item \textbf{Training score}: performance sui dati di training
+        \item \textbf{Validation score}: performance sui dati di validation
+    \end{itemize}
+    \item Il Bias e la Varianza sono stimati dal comportamento delle curve
+\end{itemize}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.8\textwidth]{learning_curve.png}
+    \caption{Esempio di Learning Curve}
+\end{figure}
+
+\subsubsection{Interpretazione}
+
+\textbf{Comportamento tipico:}
+\begin{itemize}
+    \item \textbf{Training score}: inizia alto (con pochi dati il modello 
+    memorizza facilmente), poi decresce leggermente
+    \item \textbf{Validation score}: inizia basso, poi aumenta convergendo 
+    verso il training score
+\end{itemize}
+
+\textbf{Diagnosi dei problemi:}
+\begin{itemize}
+    \item \textbf{High Bias (Underfitting)}: le curve convergono rapidamente 
+    a un livello basso. Aggiungere più dati non aiuta
+    \item \textbf{High Variance (Overfitting)}: ampio gap persistente tra 
+    le due curve. Aggiungere più dati può aiutare
+\end{itemize}
+
+\subsection{Evaluation su grandi dati}
+\begin{itemize}
+    \item Se ci sono troppi esempi disponibili per classe, come si valutano i classificatori?
+    \item Un esempio facile è dividere casualmente i dati tra training e testing set
+    \item Si crea un classificatore usando il training set e poi si valuta usando il testin set
+    \item Una volta completata l'evaluation, tutti i dati sono usati per costruire il 
+    classificatore finale
+    \item Generalmente,più grande è il training set:
+        \begin{itemize}
+            \item Più il classificatore è buono
+            \item Più la stima dell'errore è accurata
+        \end{itemize}
+    \item E' importante che il dataset di test non sia usato per creare il classificatore
+    \item Il dataset di test può essere usato come parametro di tuning
+    \item Procedure apposite usano tre set, uno di training, uno di validation e uno per i test
+\end{itemize}
+\begin{figure}[H]
+        \includegraphics[width=0.8\textwidth]{split_eval.png}
+\end{figure}
+
+\subsection{Evaluation su pochi dati}
+\begin{itemize}
+    \item Se abbiamo pochi dati ti training, questi non saranno rappresentativi
+    \item Uno dei metodi è quello di ripetere il processo con diversi subsamples:
+        \begin{itemize}
+            \item Ad ogni iterazione, una certa proporzione è scelta casualmente per l'allenamento
+            \item Il ratio di errore sulle diverse iterazioni sono mediamente portate verso un error rate medio
+            \item Evitiamo l'overlapping
+        \end{itemize}
+\end{itemize}
+
+\subsubsection{Cross-validation}
+\begin{itemize}
+    \item La cross-validation evita l'overlapping dell'insieme di test:
+        \begin{enumerate}
+            \item I dati sono divisi in k sottoinsiemi di dimensione uguale
+            \item La parte non usata per ogni iterazione è usata come training set
+        \end{enumerate}
+    \item Questo è detto k-folding
+    \item Normalmente i sottoinsiemi sono stratificati prima che la cross-validation sia performata
+\end{itemize}
+\begin{figure}[H]
+        \includegraphics[width=0.9\textwidth]{k-fold.png}
+\end{figure}
+\begin{itemize}
+    \item Il metodo standard è lo: \text{\color{purple}stratified ten-fold corss-validation}
+    \item Esperimenti dicono che 10 strati siano la scelta ottimale
+    \item Stratificare riduce la varianza stimata
+    \item Ancora meglio è performare delle stratified-cross-validation ripetute: sono performate
+        per esempio 10-fold corss-validation ripetute per 10 volte e ai risultati è applicata la media
+\end{itemize}
+
+\subsubsection{Leave-one-out}
+\begin{itemize}
+    \item Una forma particolare di cross-validation dove una sola istanza è lasciata come insieme di test
+    \item Usa nella maniera migliore il dataset di allenamento
+    \item Non richiede sampling casualmente
+    \item Computazionalmente oneroso
+\end{itemize}
+\begin{figure}[H]
+        \includegraphics[width=0.8\textwidth]{leave-on-out.png}
+\end{figure}
+
+\subsection{Test significativo}
+\begin{itemize}
+    \item Il \textbf{\color{purple}test significativo} ci comunica quanto possiamo essere confidenti
+        che ci siano delle effettive differenze rispetto a due modelli A e B 
+    \item A outperforma B?
+        \begin{itemize}
+            \item Ipotesi nulla: non ci sono differenze realistiche
+            \item Ipotesi non nulla: c'è differenza
+        \end{itemize}
+    \item Il test della \textbf{\color{purple}t di student} ci comunica quando le medie tra due esempi sono significativamente diverse 
+    \item Prende campioni individuali dall'insieme di tutte le possibili stime di cross-validation
+    \item Utilizzare un \textbf{\color{purple}test t accoppiato} perché i singoli campioni sono accoppiati.
+\end{itemize}

@@ -1,0 +1,246 @@
+\babel@toc {italian}{}\relax 
+\babel@toc {italian}{}\relax 
+\contentsline {section}{\numberline {1}Introduzione}{8}{section.1}%
+\contentsline {subsection}{\numberline {1.1}Basi matematiche}{8}{subsection.1.1}%
+\contentsline {subsubsection}{\numberline {1.1.1}Vettori e matrici}{8}{subsubsection.1.1.1}%
+\contentsline {subsubsection}{\numberline {1.1.2}Insiemi}{8}{subsubsection.1.1.2}%
+\contentsline {subsubsection}{\numberline {1.1.3}Norme}{9}{subsubsection.1.1.3}%
+\contentsline {subsection}{\numberline {1.2}Features}{11}{subsection.1.2}%
+\contentsline {subsection}{\numberline {1.3}Dataset}{11}{subsection.1.3}%
+\contentsline {subsection}{\numberline {1.4}predittori}{12}{subsection.1.4}%
+\contentsline {subsection}{\numberline {1.5}Loss - Rischio Aspettato - Rischio Empirico}{13}{subsection.1.5}%
+\contentsline {subsubsection}{\numberline {1.5.1}Esempi di funzioni di perdita}{14}{subsubsection.1.5.1}%
+\contentsline {section}{\numberline {2}Concept learning}{14}{section.2}%
+\contentsline {subsubsection}{\numberline {2.0.1}Generare un file piatto}{16}{subsubsection.2.0.1}%
+\contentsline {paragraph}{Esempio di proposizionalizzazione}{17}{section*.2}%
+\contentsline {subsubsection}{\numberline {2.0.2}Attributi}{17}{subsubsection.2.0.2}%
+\contentsline {subsection}{\numberline {2.1}Allenamento deduttivo}{18}{subsection.2.1}%
+\contentsline {subsubsection}{\numberline {2.1.1}Idee core}{18}{subsubsection.2.1.1}%
+\contentsline {subsection}{\numberline {2.2}Allenamento induttivo}{18}{subsection.2.2}%
+\contentsline {subsubsection}{\numberline {2.2.1}Idee core}{18}{subsubsection.2.2.1}%
+\contentsline {subsubsection}{\numberline {2.2.2}Definizione di concetto}{18}{subsubsection.2.2.2}%
+\contentsline {subsubsection}{\numberline {2.2.3}Rappresentazione delle ipotesi}{19}{subsubsection.2.2.3}%
+\contentsline {subsubsection}{\numberline {2.2.4}Classificazione e ipotesi limite}{19}{subsubsection.2.2.4}%
+\contentsline {subsubsection}{\numberline {2.2.5}Obiettivi dell'apprendimento}{19}{subsubsection.2.2.5}%
+\contentsline {subsubsection}{\numberline {2.2.6}Ipotesi di apprendimento induttivo}{20}{subsubsection.2.2.6}%
+\contentsline {subsubsection}{\numberline {2.2.7}Esempio pratico: calcolo dello spazio delle ipotesi}{20}{subsubsection.2.2.7}%
+\contentsline {paragraph}{Istanze distinte}{20}{section*.3}%
+\contentsline {paragraph}{Ipotesi sintatticamente distinte}{20}{section*.4}%
+\contentsline {paragraph}{Ipotesi semanticamente distinte}{21}{section*.5}%
+\contentsline {paragraph}{Formula generale}{21}{section*.6}%
+\contentsline {subsubsection}{\numberline {2.2.8}Confronto tra apprendimento induttivo e deduttivo}{23}{subsubsection.2.2.8}%
+\contentsline {section}{\numberline {3}Feature engeneering}{23}{section.3}%
+\contentsline {subsection}{\numberline {3.1}Tipi di feature}{23}{subsection.3.1}%
+\contentsline {subsubsection}{\numberline {3.1.1}Categoriche}{23}{subsubsection.3.1.1}%
+\contentsline {subsubsection}{\numberline {3.1.2}Ordinali}{26}{subsubsection.3.1.2}%
+\contentsline {subsection}{\numberline {3.2}Tipi di trasformazioni delle feature}{27}{subsection.3.2}%
+\contentsline {subsubsection}{\numberline {3.2.1}Modificare le singole feature}{27}{subsubsection.3.2.1}%
+\contentsline {subsubsection}{\numberline {3.2.2}Creare nuove feature multiple dalla stessa feature}{27}{subsubsection.3.2.2}%
+\contentsline {subsubsection}{\numberline {3.2.3}Creare nuove feature multiple combinando feature diverse}{27}{subsubsection.3.2.3}%
+\contentsline {subsection}{\numberline {3.3}Maledizione della dimensionalità}{28}{subsection.3.3}%
+\contentsline {subsection}{\numberline {3.4}Feature reduction}{28}{subsection.3.4}%
+\contentsline {subsubsection}{\numberline {3.4.1}Perchè?}{28}{subsubsection.3.4.1}%
+\contentsline {subsubsection}{\numberline {3.4.2}Approcci generali}{28}{subsubsection.3.4.2}%
+\contentsline {subsubsection}{\numberline {3.4.3}Feature Selection}{29}{subsubsection.3.4.3}%
+\contentsline {subsubsection}{\numberline {3.4.4}Feature Extraction}{29}{subsubsection.3.4.4}%
+\contentsline {subsection}{\numberline {3.5}Principal Component Analysis}{30}{subsection.3.5}%
+\contentsline {subsubsection}{\numberline {3.5.1}Introduzione}{30}{subsubsection.3.5.1}%
+\contentsline {subsubsection}{\numberline {3.5.2}Definizione formale}{30}{subsubsection.3.5.2}%
+\contentsline {subsubsection}{\numberline {3.5.3}Proiezione ortogonale}{31}{subsubsection.3.5.3}%
+\contentsline {subsubsection}{\numberline {3.5.4}Funzioni di perdita associate}{33}{subsubsection.3.5.4}%
+\contentsline {subsubsection}{\numberline {3.5.5}Autovalori e autovettori della matrice di covarianza}{33}{subsubsection.3.5.5}%
+\contentsline {subsubsection}{\numberline {3.5.6}Relazione con PCA}{33}{subsubsection.3.5.6}%
+\contentsline {subsubsection}{\numberline {3.5.7}Calcolo pratico: esempio numerico in 2D}{33}{subsubsection.3.5.7}%
+\contentsline {paragraph}{Polinomio caratteristico}{34}{section*.7}%
+\contentsline {paragraph}{Autovettori}{34}{section*.8}%
+\contentsline {paragraph}{Trasformazione lineare (rotazione del sistema di coordinate)}{34}{section*.9}%
+\contentsline {subsubsection}{\numberline {3.5.8}Matrice di covarianza post-PCA e varianze}{34}{subsubsection.3.5.8}%
+\contentsline {paragraph}{Perché la matrice è diagonale}{34}{section*.10}%
+\contentsline {paragraph}{Diagonalità}{34}{section*.11}%
+\contentsline {paragraph}{Visione su grafico}{35}{section*.12}%
+\contentsline {subsubsection}{\numberline {3.5.9}Un riassunto dei vari componenti di una PCA}{36}{subsubsection.3.5.9}%
+\contentsline {subsubsection}{\numberline {3.5.10}Riassunto tecnico}{36}{subsubsection.3.5.10}%
+\contentsline {section}{\numberline {4}Decision trees}{39}{section.4}%
+\contentsline {subsection}{\numberline {4.1}Introduction}{39}{subsection.4.1}%
+\contentsline {subsection}{\numberline {4.2}Funziona di approssimazione}{39}{subsection.4.2}%
+\contentsline {subsection}{\numberline {4.3}Funziona di approssimazione nell'apprendimento dei decision trees}{40}{subsection.4.3}%
+\contentsline {subsection}{\numberline {4.4}Esempi di alberi di decisione}{41}{subsection.4.4}%
+\contentsline {subsection}{\numberline {4.5}Limiti di decisione}{44}{subsection.4.5}%
+\contentsline {subsection}{\numberline {4.6}Epressività dei decision trees}{45}{subsection.4.6}%
+\contentsline {subsection}{\numberline {4.7}Apprendimento negli alberi di decisione}{47}{subsection.4.7}%
+\contentsline {subsubsection}{\numberline {4.7.1}Alberi di classificazione}{47}{subsubsection.4.7.1}%
+\contentsline {subsubsection}{\numberline {4.7.2}Alberi di regressione}{48}{subsubsection.4.7.2}%
+\contentsline {subsection}{\numberline {4.8}Apprendere alberi di decisione semplici è NP-Difficile}{49}{subsection.4.8}%
+\contentsline {subsubsection}{\numberline {4.8.1}Approccio euristico top-down}{49}{subsubsection.4.8.1}%
+\contentsline {subsubsection}{\numberline {4.8.2}Rasoio di Occam}{49}{subsubsection.4.8.2}%
+\contentsline {subsection}{\numberline {4.9}Overfitting e Underfitting}{50}{subsection.4.9}%
+\contentsline {subsubsection}{\numberline {4.9.1}Modello vuoto}{50}{subsubsection.4.9.1}%
+\contentsline {subsubsection}{\numberline {4.9.2}Modello di regressione lineare}{50}{subsubsection.4.9.2}%
+\contentsline {subsubsection}{\numberline {4.9.3}Modello polinomiale}{51}{subsubsection.4.9.3}%
+\contentsline {subsubsection}{\numberline {4.9.4}Effetti del bad fitting}{51}{subsubsection.4.9.4}%
+\contentsline {subsubsection}{\numberline {4.9.5}Overfitting}{51}{subsubsection.4.9.5}%
+\contentsline {subsection}{\numberline {4.10}Algoritmo base per l'allenamento dei decision tree}{53}{subsection.4.10}%
+\contentsline {subsection}{\numberline {4.11}Costruzione dei decision tree dai dati}{53}{subsection.4.11}%
+\contentsline {subsection}{\numberline {4.12}CART - 1984}{54}{subsection.4.12}%
+\contentsline {subsubsection}{\numberline {4.12.1}Gini Index}{54}{subsubsection.4.12.1}%
+\contentsline {subsubsection}{\numberline {4.12.2}Studio delle impurità}{55}{subsubsection.4.12.2}%
+\contentsline {subsection}{\numberline {4.13}ID3 - Iterative Dichotomiser 3 (1986)}{56}{subsection.4.13}%
+\contentsline {subsubsection}{\numberline {4.13.1}Entropia}{56}{subsubsection.4.13.1}%
+\contentsline {subsubsection}{\numberline {4.13.2}Entropia di shannon}{56}{subsubsection.4.13.2}%
+\contentsline {subsubsection}{\numberline {4.13.3}Entropia condizionata e information gain}{57}{subsubsection.4.13.3}%
+\contentsline {subsubsection}{\numberline {4.13.4}Obiettivo dell’algoritmo:}{57}{subsubsection.4.13.4}%
+\contentsline {paragraph}{Esempio pratico:}{57}{section*.15}%
+\contentsline {paragraph}{Primo split: attributo “età”}{58}{section*.16}%
+\contentsline {subsubsection}{\numberline {4.13.5}Variance Impurity}{60}{subsubsection.4.13.5}%
+\contentsline {subsubsection}{\numberline {4.13.6}Proprietà della Variance Impurity}{60}{subsubsection.4.13.6}%
+\contentsline {subsubsection}{\numberline {4.13.7}Esempi di calcolo}{60}{subsubsection.4.13.7}%
+\contentsline {subsubsection}{\numberline {4.13.8}Confronto con altre misure di impurità}{61}{subsubsection.4.13.8}%
+\contentsline {subsubsection}{\numberline {4.13.9}Problemi di ID3}{61}{subsubsection.4.13.9}%
+\contentsline {subsection}{\numberline {4.14}C4.5 - 1993}{61}{subsection.4.14}%
+\contentsline {subsubsection}{\numberline {4.14.1}Gain Ratio}{61}{subsubsection.4.14.1}%
+\contentsline {subsubsection}{\numberline {4.14.2}Split Information}{62}{subsubsection.4.14.2}%
+\contentsline {subsubsection}{\numberline {4.14.3}Continuous features}{63}{subsubsection.4.14.3}%
+\contentsline {subsubsection}{\numberline {4.14.4}Limitazioni del Gain Ratio}{63}{subsubsection.4.14.4}%
+\contentsline {subsubsection}{\numberline {4.14.5}Soluzione di C4.5 al problema del Gain Ratio}{63}{subsubsection.4.14.5}%
+\contentsline {subsubsection}{\numberline {4.14.6}Gestione dei valori mancanti}{64}{subsubsection.4.14.6}%
+\contentsline {paragraph}{Durante il training:}{64}{section*.17}%
+\contentsline {paragraph}{Durante l'inferenza:}{64}{section*.18}%
+\contentsline {subsubsection}{\numberline {4.14.7}Potatura (Pruning) in C4.5}{65}{subsubsection.4.14.7}%
+\contentsline {subsection}{\numberline {4.15}Algoritmi dei decision tree - riassunto}{65}{subsection.4.15}%
+\contentsline {section}{\numberline {5}Percettrone - Rosenblatt [1958]}{66}{section.5}%
+\contentsline {subsection}{\numberline {5.1}Bias}{66}{subsection.5.1}%
+\contentsline {subsection}{\numberline {5.2}Funzionamento del percettrone}{66}{subsection.5.2}%
+\contentsline {subsection}{\numberline {5.3}Processo di apprendimento del percettrone}{67}{subsection.5.3}%
+\contentsline {subsection}{\numberline {5.4}Unit step function}{68}{subsection.5.4}%
+\contentsline {subsection}{\numberline {5.5}Regola dell'aggiornamento}{70}{subsection.5.5}%
+\contentsline {subsection}{\numberline {5.6}Limitazioni}{70}{subsection.5.6}%
+\contentsline {subsection}{\numberline {5.7}Learning rate}{71}{subsection.5.7}%
+\contentsline {subsection}{\numberline {5.8}Teorema della convergenza del percettrone}{71}{subsection.5.8}%
+\contentsline {subsection}{\numberline {5.9}Delta Rule}{72}{subsection.5.9}%
+\contentsline {subsection}{\numberline {5.10}Limitazioni dei Modelli Lineari}{73}{subsection.5.10}%
+\contentsline {paragraph}{Il Problema XOR}{73}{section*.19}%
+\contentsline {paragraph}{Trasformazioni Non Lineari dell'Input}{74}{section*.20}%
+\contentsline {paragraph}{Il Problema della Dimensionalità}{74}{section*.21}%
+\contentsline {paragraph}{Metodi Kernel}{74}{section*.22}%
+\contentsline {paragraph}{Esplosione dei Parametri}{75}{section*.23}%
+\contentsline {paragraph}{Funzioni di Mapping Addestrabili}{75}{section*.24}%
+\contentsline {paragraph}{Esempio Pratico per XOR}{76}{section*.25}%
+\contentsline {section}{\numberline {6}Reti neurali}{76}{section.6}%
+\contentsline {subsection}{\numberline {6.1}Funzioni parametriche}{76}{subsection.6.1}%
+\contentsline {subsubsection}{\numberline {6.1.1}Classificazione binaria}{76}{subsubsection.6.1.1}%
+\contentsline {subsubsection}{\numberline {6.1.2}Esempio}{77}{subsubsection.6.1.2}%
+\contentsline {subsection}{\numberline {6.2}Limitazione dei modelli lineari}{77}{subsection.6.2}%
+\contentsline {subsection}{\numberline {6.3}Trainable non-linear mapping}{78}{subsection.6.3}%
+\contentsline {subsection}{\numberline {6.4}Artificial Neural Network - ANNs}{78}{subsection.6.4}%
+\contentsline {subsubsection}{\numberline {6.4.1}Funzione di attivazione}{79}{subsubsection.6.4.1}%
+\contentsline {subsection}{\numberline {6.5}Allenamento di una ANN - Backpropagation Algorith}{80}{subsection.6.5}%
+\contentsline {subsubsection}{\numberline {6.5.1}Chain rule of calculus}{80}{subsubsection.6.5.1}%
+\contentsline {subsubsection}{\numberline {6.5.2}Forward pass}{81}{subsubsection.6.5.2}%
+\contentsline {subsubsection}{\numberline {6.5.3}Backward pass}{81}{subsubsection.6.5.3}%
+\contentsline {paragraph}{In sintesi:}{83}{section*.26}%
+\contentsline {paragraph}{Riassunto generale del processo di apprendimento:}{83}{section*.27}%
+\contentsline {paragraph}{In altre parole:}{84}{section*.28}%
+\contentsline {subsection}{\numberline {6.6}Stochastic Gradient Descent - SDG}{84}{subsection.6.6}%
+\contentsline {subsubsection}{\numberline {6.6.1}Mini-Batch Stochastic Gradient Descent (SGD)}{85}{subsubsection.6.6.1}%
+\contentsline {subsection}{\numberline {6.7}Funzioni di attivazione}{86}{subsection.6.7}%
+\contentsline {subsubsection}{\numberline {6.7.1}Sigmoid Function - $\sigma $}{87}{subsubsection.6.7.1}%
+\contentsline {subsubsection}{\numberline {6.7.2}Rectified Linear Unit (ReLU)}{88}{subsubsection.6.7.2}%
+\contentsline {subsubsection}{\numberline {6.7.3}Altre funzioni di attivazione}{91}{subsubsection.6.7.3}%
+\contentsline {subsection}{\numberline {6.8}Funzioni di perdita}{92}{subsection.6.8}%
+\contentsline {section}{\numberline {7}Support Vector Machines}{92}{section.7}%
+\contentsline {subsection}{\numberline {7.1}Margine di un classificatore lineare}{92}{subsection.7.1}%
+\contentsline {subsection}{\numberline {7.2}Support Vectore Machine Binarie}{93}{subsection.7.2}%
+\contentsline {subsubsection}{\numberline {7.2.1}Rescaling di w e b}{94}{subsubsection.7.2.1}%
+\contentsline {subsubsection}{\numberline {7.2.2}Distanza geometrica di un punto x dall'iperpiano}{94}{subsubsection.7.2.2}%
+\contentsline {subsubsection}{\numberline {7.2.3}Massimizzare il margine}{95}{subsubsection.7.2.3}%
+\contentsline {subsection}{\numberline {7.3}Risolvere il problema dell'ottimizzazione}{95}{subsection.7.3}%
+\contentsline {subsubsection}{\numberline {7.3.1}Soft Margin Classification}{96}{subsubsection.7.3.1}%
+\contentsline {subsection}{\numberline {7.4}Support Vector Machines non Lineari}{99}{subsection.7.4}%
+\contentsline {subsubsection}{\numberline {7.4.1}Spazio delle feature}{99}{subsubsection.7.4.1}%
+\contentsline {subsubsection}{\numberline {7.4.2}Il trucco del Kernel}{100}{subsubsection.7.4.2}%
+\contentsline {subsubsection}{\numberline {7.4.3}Esempi di Funzioni Kernel}{102}{subsubsection.7.4.3}%
+\contentsline {subsection}{\numberline {7.5}Classificazione multiclasse}{102}{subsection.7.5}%
+\contentsline {subsubsection}{\numberline {7.5.1}One-vs-all}{102}{subsubsection.7.5.1}%
+\contentsline {subsubsection}{\numberline {7.5.2}Pairwise Coupling (One-vs-One)}{102}{subsubsection.7.5.2}%
+\contentsline {section}{\numberline {8}Naive bayes}{103}{section.8}%
+\contentsline {subsection}{\numberline {8.1}Definizioni statistiche}{103}{subsection.8.1}%
+\contentsline {subsection}{\numberline {8.2}Classificazione bayesana}{103}{subsection.8.2}%
+\contentsline {subsubsection}{\numberline {8.2.1}Teorema di Bayes}{103}{subsubsection.8.2.1}%
+\contentsline {subsubsection}{\numberline {8.2.2}Distribuzione di probabilità congiunta}{104}{subsubsection.8.2.2}%
+\contentsline {subsection}{\numberline {8.3}Assunzione di indipendenza condizionale}{104}{subsection.8.3}%
+\contentsline {subsection}{\numberline {8.4}Modello di una rete bayesana}{105}{subsection.8.4}%
+\contentsline {subsection}{\numberline {8.5}Allenare un classificate naive bayesano}{105}{subsection.8.5}%
+\contentsline {subsection}{\numberline {8.6}Maximum Likelihood Estimation - MLE}{106}{subsection.8.6}%
+\contentsline {subsubsection}{\numberline {8.6.1}Esempio}{107}{subsubsection.8.6.1}%
+\contentsline {subsection}{\numberline {8.7}Inferenza}{107}{subsection.8.7}%
+\contentsline {subsubsection}{\numberline {8.7.1}Esempio}{108}{subsubsection.8.7.1}%
+\contentsline {subsection}{\numberline {8.8}Problemi aggiuntivi}{108}{subsection.8.8}%
+\contentsline {subsection}{\numberline {8.9}Tipi di classificatori bayesani}{110}{subsection.8.9}%
+\contentsline {subsubsection}{\numberline {8.9.1}Discriminatorio}{110}{subsubsection.8.9.1}%
+\contentsline {subsubsection}{\numberline {8.9.2}Generativo}{111}{subsubsection.8.9.2}%
+\contentsline {section}{\numberline {9}Clustering}{111}{section.9}%
+\contentsline {subsection}{\numberline {9.1}Il cluster}{112}{subsection.9.1}%
+\contentsline {subsubsection}{\numberline {9.1.1}Similarità intra-cluster}{112}{subsubsection.9.1.1}%
+\contentsline {subsubsection}{\numberline {9.1.2}Similarità inter-cluster}{112}{subsubsection.9.1.2}%
+\contentsline {subsection}{\numberline {9.2}Clustering come Problema di Ottimizzazione}{113}{subsection.9.2}%
+\contentsline {subsubsection}{\numberline {9.2.1}Modello Matematico}{113}{subsubsection.9.2.1}%
+\contentsline {subsubsection}{\numberline {9.2.2}Variabili di Selezione}{113}{subsubsection.9.2.2}%
+\contentsline {subsubsection}{\numberline {9.2.3}Formulazione dell'Algoritmo}{114}{subsubsection.9.2.3}%
+\contentsline {subsection}{\numberline {9.3}Considerazioni Finali}{114}{subsection.9.3}%
+\contentsline {subsection}{\numberline {9.4}Misurazione della distanza}{115}{subsection.9.4}%
+\contentsline {subsubsection}{\numberline {9.4.1}Definizione}{115}{subsubsection.9.4.1}%
+\contentsline {subsubsection}{\numberline {9.4.2}Misurazione della distanza per Variabili Continue}{115}{subsubsection.9.4.2}%
+\contentsline {subsubsection}{\numberline {9.4.3}Misurazione della similarità per Variabili Continue}{116}{subsubsection.9.4.3}%
+\contentsline {subsubsection}{\numberline {9.4.4}Misurazione della distanza per variabili binarie usando la distanza di Jaccard}{116}{subsubsection.9.4.4}%
+\contentsline {subsubsection}{\numberline {9.4.5}Misurazione della distanza per feature ordinali}{117}{subsubsection.9.4.5}%
+\contentsline {subsection}{\numberline {9.5}Tecniche di clustering}{118}{subsection.9.5}%
+\contentsline {subsubsection}{\numberline {9.5.1}Clustering di partizionamento}{118}{subsubsection.9.5.1}%
+\contentsline {subsubsection}{\numberline {9.5.2}Funzione costo}{119}{subsubsection.9.5.2}%
+\contentsline {section}{\numberline {10}K-Means}{120}{section.10}%
+\contentsline {subsection}{\numberline {10.1}Complessità computazionale}{121}{subsection.10.1}%
+\contentsline {subsection}{\numberline {10.2}Limiti del k-mean}{121}{subsection.10.2}%
+\contentsline {subsubsection}{\numberline {10.2.1}Dimensioni dei cluster diverse}{121}{subsubsection.10.2.1}%
+\contentsline {subsubsection}{\numberline {10.2.2}Differenze nelle densità}{122}{subsubsection.10.2.2}%
+\contentsline {subsubsection}{\numberline {10.2.3}Differenze nelle forme}{123}{subsubsection.10.2.3}%
+\contentsline {subsection}{\numberline {10.3}Vantaggi contro svantaggi del K-means}{124}{subsection.10.3}%
+\contentsline {subsection}{\numberline {10.4}Varianti del K-Means}{124}{subsection.10.4}%
+\contentsline {subsubsection}{\numberline {10.4.1}K-Medoids}{124}{subsubsection.10.4.1}%
+\contentsline {paragraph}{Esempio di K-Medoids ($K=2$)}{125}{section*.29}%
+\contentsline {subsubsection}{\numberline {10.4.2}K-Medians}{125}{subsubsection.10.4.2}%
+\contentsline {subsubsection}{\numberline {10.4.3}K-Modes}{125}{subsubsection.10.4.3}%
+\contentsline {section}{\numberline {11}Deep Learning}{126}{section.11}%
+\contentsline {section}{\numberline {12}Performance evaluation}{126}{section.12}%
+\contentsline {subsection}{\numberline {12.1}Evaluation Issues}{126}{subsection.12.1}%
+\contentsline {subsection}{\numberline {12.2}Metriche per l'evaluation di classificatori binari}{126}{subsection.12.2}%
+\contentsline {subsubsection}{\numberline {12.2.1}Error Rate (natural performance)}{126}{subsubsection.12.2.1}%
+\contentsline {subsubsection}{\numberline {12.2.2}Accuracy (natural performance)}{126}{subsubsection.12.2.2}%
+\contentsline {subsubsection}{\numberline {12.2.3}Veri positivi, veri negativi, falsi positivi, falsi negativi}{127}{subsubsection.12.2.3}%
+\contentsline {subsubsection}{\numberline {12.2.4}Accuracy}{127}{subsubsection.12.2.4}%
+\contentsline {subsubsection}{\numberline {12.2.5}Precision, Recall e F-measure}{127}{subsubsection.12.2.5}%
+\contentsline {paragraph}{Precision}{127}{section*.30}%
+\contentsline {paragraph}{Recall}{127}{section*.31}%
+\contentsline {paragraph}{F-measure (F1-score)}{127}{section*.32}%
+\contentsline {subsection}{\numberline {12.3}Metriche per classificazione multi-classe}{127}{subsection.12.3}%
+\contentsline {paragraph}{Precision per etichetta}{127}{section*.33}%
+\contentsline {paragraph}{Recall per etichetta}{128}{section*.34}%
+\contentsline {paragraph}{F-measure per etichetta}{128}{section*.35}%
+\contentsline {subsection}{\numberline {12.4}Macro e Micro Averaging}{128}{subsection.12.4}%
+\contentsline {subsubsection}{\numberline {12.4.1}Macro-average}{128}{subsubsection.12.4.1}%
+\contentsline {subsubsection}{\numberline {12.4.2}Micro-average}{128}{subsubsection.12.4.2}%
+\contentsline {subsection}{\numberline {12.5}ROC Curve (Receiver Operating Characteristic)}{129}{subsection.12.5}%
+\contentsline {subsubsection}{\numberline {12.5.1}Threshold}{129}{subsubsection.12.5.1}%
+\contentsline {subsubsection}{\numberline {12.5.2}Definizioni}{130}{subsubsection.12.5.2}%
+\contentsline {subsubsection}{\numberline {12.5.3}Costruzione della Curva ROC}{131}{subsubsection.12.5.3}%
+\contentsline {subsubsection}{\numberline {12.5.4}Interpretazione}{131}{subsubsection.12.5.4}%
+\contentsline {subsubsection}{\numberline {12.5.5}Area Under the Curve (AUC)}{132}{subsubsection.12.5.5}%
+\contentsline {subsubsection}{\numberline {12.5.6}Vantaggi della ROC Curve}{133}{subsubsection.12.5.6}%
+\contentsline {subsubsection}{\numberline {12.5.7}Limitazioni}{133}{subsubsection.12.5.7}%
+\contentsline {subsubsection}{\numberline {12.5.8}Selezione del Threshold Ottimale}{133}{subsubsection.12.5.8}%
+\contentsline {subsection}{\numberline {12.6}Learning Curve}{133}{subsection.12.6}%
+\contentsline {subsubsection}{\numberline {12.6.1}Caratteristiche}{134}{subsubsection.12.6.1}%
+\contentsline {subsubsection}{\numberline {12.6.2}Interpretazione}{134}{subsubsection.12.6.2}%
+\contentsline {subsection}{\numberline {12.7}Evaluation su grandi dati}{135}{subsection.12.7}%
+\contentsline {subsection}{\numberline {12.8}Evaluation su pochi dati}{136}{subsection.12.8}%
+\contentsline {subsubsection}{\numberline {12.8.1}Cross-validation}{136}{subsubsection.12.8.1}%
+\contentsline {subsubsection}{\numberline {12.8.2}Leave-one-out}{137}{subsubsection.12.8.2}%
+\contentsline {subsection}{\numberline {12.9}Test significativo}{138}{subsection.12.9}%

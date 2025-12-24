@@ -1,0 +1,117 @@
+\section{Programming by contract}
+Un contratto è:
+\begin{equation}
+    \{p\} C \{q\}
+\end{equation}
+
+\begin{itemize}
+    \item \textbf{p}: obbligazione del cliente
+    \item \textbf{C}: modulo(funzione,metodo,$\cdots$)
+    \item \textbf{q}: obbligazione del fornitore
+\end{itemize}
+
+\subsection{Principi fondamentali}
+Il \textit{programming by contract} si basa su tre elementi principali:
+
+\begin{itemize}
+    \item \textbf{Precondizioni}: condizioni che devono essere vere prima dell'esecuzione
+    \item \textbf{Postcondizioni}: condizioni che devono essere vere dopo l'esecuzione
+    \item \textbf{Invarianti}: condizioni che devono rimanere vere durante tutta la vita dell'oggetto
+\end{itemize}
+
+\subsection{Eiffel}
+
+\begin{flushleft}
+\texttt{routine\_name(arguments) is:}\\
+\hspace*{1em}\textcolor{red}{require}\\
+\hspace*{2em}precondition\\
+\hspace*{1em}\textcolor{red}{do}\\
+\hspace*{2em}body\\
+\hspace*{1em}\textcolor{red}{ensure}\\
+\hspace*{2em}postcondition\\
+\hspace*{1em}\textcolor{red}{end}
+
+\vspace{1em}
+
+\texttt{class class\_name} \textcolor{red}{feature}\\
+\hspace*{2em}\dots declarations \dots\\
+\textcolor{red}{invariant}\\
+\hspace*{2em}\dots invariant expressions \dots\\
+\textcolor{red}{end}
+\end{flushleft}
+
+\subsection{Esempio pratico}
+
+\begin{flushleft}
+\texttt{push(x: ELEMENT) is}\\
+\hspace*{1em}\textcolor{red}{require}\\
+\hspace*{2em}not is\_full\\
+\hspace*{1em}\textcolor{red}{do}\\
+\hspace*{2em}-- implementazione della push\\
+\hspace*{1em}\textcolor{red}{ensure}\\
+\hspace*{2em}not is\_empty\\
+\hspace*{2em}top = x\\
+\hspace*{1em}\textcolor{red}{end}
+\end{flushleft}
+
+\subsection{Vantaggi}
+
+\begin{itemize}
+    \item \textbf{Documentazione}: i contratti documentano il comportamento del codice
+    \item \textbf{Debugging}: facilitano l'individuazione degli errori
+    \item \textbf{Testing}: forniscono una base per il testing automatico
+    \item \textbf{Correttezza}: aumentano la fiducia nella correttezza del software
+\end{itemize}
+
+\subsection{Regole di ereditarietà}
+
+Quando si eredita una classe, valgono le seguenti regole:
+\begin{itemize}
+    \item Le \textbf{precondizioni} possono essere \textit{indebolite} (regola di controvarianza)
+    \item Le \textbf{postcondizioni} possono essere \textit{rafforzate} (regola di covarianza)
+    \item Gli \textbf{invarianti} devono essere \textit{mantenuti} nelle sottoclassi
+\end{itemize}
+
+Questo garantisce il \textbf{principio di sostituibilità di Liskov}: un oggetto di una sottoclasse può essere usato ovunque sia richiesto un oggetto della superclasse.
+
+\section{Java Modeling Language - JML}
+
+\begin{lstlisting}[language=Java]
+// Precondizione: x deve essere maggiore o uguale a 0
+//@ requires x >= 0.0
+
+/* Postcondizione: il risultato deve essere approssimativamente la radice quadrata di x */
+ /*@ ensures JMLDouble.approximatelyEqualTo(
+  @     x, \result * \result, eps
+  @ );
+  @*/  
+public static double sqrt(double x){
+    ...
+}
+
+public class P {
+    ...
+    /*@ public invariant
+      @     w >= 0;
+      @*/ 
+}
+\end{lstlisting}
+
+\section{La logica di Hoare e la sinstassi dei programmi iterativi}
+\subsubsection{Problema}
+Calcolare la radice e quadrata intera di un numero k 
+\begin{enumerate}
+    \item Stabiliamo il criterio di correttezza:
+    \begin{equation}
+        \{ K \ge 0 \} \; P \; \{ 0 \le x^2 \le K < (x+1)^2 \}
+    \end{equation}
+    \item Ipotesi di soluzione: calcoliamo il valore richiesto per approssimazioni
+        successive $\rightarrow$ iterazione fino a quando il valore calcolato soddisfa
+        la postcondizone
+\end{enumerate}
+
+x := E(K); \quad \text{// preparazione di x} \\
+
+\textcolor{red}{while}\; B(x,K) \;\textcolor{red}{do} \\
+\quad x := F(x,K); \\
+\textcolor{red}{endwhile}
