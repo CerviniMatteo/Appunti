@@ -1,8 +1,8 @@
-PWD /home/teo/Documents/Modelli della concorrenza
+PWD /home/teo/Documents/Magistrale/Primo anno/Primo semestre/Modelli della concorrenza
 INPUT /usr/share/texlive/texmf-dist/web2c/texmf.cnf
 INPUT /usr/share/texlive/texmf-dist/web2c/texmf.cnf
 INPUT /var/lib/texmf/web2c/pdftex/pdflatex.fmt
-INPUT /home/teo/Documents/Modelli della concorrenza/MC.tex
+INPUT /home/teo/Documents/Magistrale/Primo anno/Primo semestre/Modelli della concorrenza/MC.tex
 OUTPUT MC.log
 INPUT /usr/share/texlive/texmf-dist/tex/latex/base/book.cls
 INPUT /usr/share/texlive/texmf-dist/tex/latex/base/book.cls

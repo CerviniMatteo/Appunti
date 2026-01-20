@@ -1,6 +1,6 @@
 # Fdb version 4
-["pdflatex"] 1766507326.42218 "/home/teo/Documents/Modelli della concorrenza/MC.tex" "MC.pdf" "MC" 1766507340.68898 0
-  "/home/teo/Documents/Modelli della concorrenza/MC.tex" 1766507300.06932 1866 35930bfa35b9e7da8b94a4cfd1c17e8c ""
+["pdflatex"] 1768212401.79996 "/home/teo/Documents/Magistrale/Primo anno/Primo semestre/Modelli della concorrenza/MC.tex" "MC.pdf" "MC" 1768212414.37663 0
+  "/home/teo/Documents/Magistrale/Primo anno/Primo semestre/Modelli della concorrenza/MC.tex" 1766507300.06932 1866 35930bfa35b9e7da8b94a4cfd1c17e8c ""
   "/usr/share/texlive/texmf-dist/fonts/enc/dvips/cm-super/cm-super-t1.enc" 1136849721 2971 def0b6c1f0b107b3b936def894055589 ""
   "/usr/share/texlive/texmf-dist/fonts/enc/dvips/cm-super/cm-super-ts1.enc" 1136849721 2900 1537cc8184ad1792082cd229ecc269f4 ""
   "/usr/share/texlive/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
@@ -267,10 +267,10 @@
   "/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map" 1765274567.38617 4547224 5cf1c14d6ee63f23cc6525ae387ed2c9 ""
   "/var/lib/texmf/web2c/pdftex/pdflatex.fmt" 1765273803 7759949 52835cfee206dba50b1fd58ba3e66624 ""
   "CCS.tex" 1763919657.42365 48988 8811e624d422a1c2eacb8b528b15345c ""
-  "MC.aux" 1766507340.09858 38914 e1072833e455daaf9ef619b22c77b516 "pdflatex"
-  "MC.out" 1766507340.10658 29285 dcdd9158e76bbe961ff8c545e1995d5a "pdflatex"
+  "MC.aux" 1768212413.80766 38914 e1072833e455daaf9ef619b22c77b516 "pdflatex"
+  "MC.out" 1768212413.81368 29285 dcdd9158e76bbe961ff8c545e1995d5a "pdflatex"
   "MC.tex" 1766507300.06932 1866 35930bfa35b9e7da8b94a4cfd1c17e8c ""
-  "MC.toc" 1766507340.10758 23876 9b7e1e476194fe462b919912fa8287f5 "pdflatex"
+  "MC.toc" 1768212413.81467 23876 9b7e1e476194fe462b919912fa8287f5 "pdflatex"
   "bisimulazione.tex" 1763927541.60388 42939 d17dcffbd505b0022738bcae243b50f9 ""
   "coppie_hoare.tex" 1761041725.24252 739 d433494bd120312f111cc27fc744aab3 ""
   "design_by_contract.tex" 1761062337.04707 3713 3c1924cf43eb31f5f7211ed976ec95ec ""
@@ -287,7 +287,7 @@
   "mch-l6.pdf" 1766505675.96201 387528 32928a276dddbc462df0e2d1caeda021 ""
   "rdp.pdf" 1763996379.87886 538646 1722d5909bb0bda40313b73071cf32ff ""
   "rdp1.png" 1763996419.78211 128034 74e7a985c93d3e20d2762b9dac1fefbf ""
-  "reti_petri.tex" 1765150930.13409 82514 6cdf3e94fde121ea2948ce4ee0cf0e02 ""
+  "reti_petri.tex" 1768212288.7419 82510 e26756cb5b6b400c1acd13dc8ee9cf93 ""
   "weakest_preconditon.tex" 1761148847.43018 12733 c9504f61db18f758dbd054dcb682c127 ""
   (generated)
   "MC.aux"
