@@ -55,4 +55,30 @@ Abbiamo cachato:
     Qui ci sono problemi con la creazone delle FK keys di Team che possiede employee come lista, ma anche supervisor come oggetto, ma supervisor eredita tutto di employee e questo crea problemi. Separando employye e supverisor sotto worker, uno ha la lista, l'altro l'oggetto ma uno non può avere entrambi e questo non crerebbe problemi.
 
     Allo stesso modo avremmo potuto a sto punto gestire separatemente i ruoli di employee e supervisor, quindi avremmo potuto gestire in worker un interfaccia enum comune e poi avremmo usato le implementazioni specifiche con injection per employee e supervisor.
-- Potrebbero lamentarsi del diagramma dell'architettura. La nostra architettura è rilassata, cosa vuol dire? La nostra architettura è one way, ma inoltre non è rigida, ossia posso solo passare da un layer all'altro senza poterli passare. E' possibile che il service salti un livello, e al posto di passare da repository passi dalle entità, ossia non solo semplicemente riceve dalle API di repository gli oggetti POJO, ma ci comunica direttamente senza passare da repository. Avremmo dovuto modellare anche questa freccia, cosa che mi sono dimenticato di fare...... Ma lo sappiamo e se chiede rispondiamo.
+- Tutte le query custom di task vengono utilizzate per dashboard amministrative e per la supervisione dei flussi di lavoro:
+
+    - Monitoraggio e Reportistica dello Stato:
+        - **`findByTaskState(TaskState taskState)`**
+            - **Caso d'uso:** Elencare tutti i task in una specifica fase (es. visualizzare tutti i task "DONE" per un report mensile o quelli "STARTED" per monitorare il lavoro attivo).
+        - **`countByTaskState(TaskState taskState)`**
+            * **Caso d'uso:** Generare statistiche rapide per i manager, come calcolare il rapporto tra task completati e task ancora da iniziare ("TO_BE_STARTED").
+    - Gestione del Carico di Lavoro Individuale, query dedicate all'analisi dell'impegno dei singoli dipendenti:
+        - **`findTasksByEmployee(Employee employee)`**
+            * **Caso d'uso:** Visualizzare la "To-Do list" personale di un dipendente nel suo profilo o permettere a un manager di valutare quante attività sono attualmente assegnate a una risorsa specifica.
+    - Allocazione delle Risorse e Ottimizzazione
+        Aiutano a identificare falle organizzative o task che richiedono attenzione immediata.
+        - **`findTasksWithoutEmployee()`**
+            - **Caso d'uso:** Identificare "colli di bottiglia" trovando task creati ma non ancora assegnati a nessun dipendente, garantendo che nessuna attività venga trascurata.
+        - **`findTasksByStateWithEmployees(TaskState taskState)`**
+            - **Caso d'uso:** Filtrare task operativi (es. in stato "STARTED") che hanno già personale assegnato per verificare l'effettivo avanzamento dei lavori in tempo reale.
+        - **`findTasksByStateAndEmployeesCount(TaskState taskState, int numEmployees)`**
+            -**Caso d'uso:** Audit e controllo qualità. Ad esempio, trovare task completati che avevano esattamente un solo dipendente assegnato per valutarne la performance individuale.
+
+    - Analisi della Complessità e Gestione Team, Query per la gestione macro del progetto e delle strutture di squadra:
+
+        - **`findTasksWithMoreThanNEmployees(int minEmployees)`**
+            - **Caso d'uso:** Identificazione di "Complex Tasks". Se un task supera una certa soglia di assegnamenti (es. > 3 dipendenti), viene segnalato come critico e potrebbe richiedere una supervisione più stretta da parte di un `Supervisor` o di un `Manager`.
+        - **`findTasksByTeamId(Long teamId)`**
+            - **Caso d'uso:** Visualizzazione a livello di Team. Permette a un supervisore di vedere tutti i task associati alla sua squadra (`Team`), fornendo una visione d'insieme della produttività del gruppo indipendentemente dalle assegnazioni singole.
+
+    - Potrebbero lamentarsi del diagramma dell'architettura. La nostra architettura è rilassata, cosa vuol dire? La nostra architettura è one way, ma inoltre non è rigida, ossia posso solo passare da un layer all'altro senza poterli passare. E' possibile che il service salti un livello, e al posto di passare da repository passi dalle entità, ossia non solo semplicemente riceve dalle API di repository gli oggetti POJO, ma ci comunica direttamente senza passare da repository. Avremmo dovuto modellare anche questa freccia, cosa che mi sono dimenticato di fare...... Ma lo sappiamo e se chiede rispondiamo.
