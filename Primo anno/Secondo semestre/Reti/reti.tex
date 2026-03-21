@@ -1,0 +1,371 @@
+\documentclass{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\usetikzlibrary{arrows.meta, positioning, calc}
+
+\title{Reti}
+\author{Cervini Matteo}
+\date{}
+
+\begin{document}
+\maketitle
+\section{Mezzi di trasmissione}
+\begin{itemize}
+    \item Vedremo cos'è un canale di trasmissione, come è modellato secondo la teoria della comunicazione,
+        e come viene usato al meglio grazie alla modulazione digitale.
+    \item Come la trasmissione può essere usata per trasmettere dati da sorgenti multiple grazie al multiplexing, commutazione e tecniche di accesso multiplo.
+    \item Quali sono i mezzi di trasmissione fisici sui quali il canale di trasmissione è creato.
+\end{itemize}
+\subsection{Un modello di comunicazione}
+\begin{center}
+    \includegraphics[scale=0.4]{images/transmission_medium.png}
+\end{center}
+\begin{itemize}
+    \item Nell'immagine sopra il Segnale d'ingresso nel Canale di trasmissione quasi sicuramente non combacerà col Segnale Ricevuto.
+    \item Il canale di trasmissione è un sistema che trasforma il segnale d'ingresso in un segnale d'uscita, e questa trasformazione è modellata da una funzione di trasferimento.
+    \item Il modello riceve dall'esterno del rumore in quanto il canale di trasmissione non è perfetto, e questo rumore si somma al segnale d'uscita.
+\end{itemize}
+\subsection{Canale di trasmissione}
+\begin{itemize}
+    \item Per permettere la trasmissione su un mezzo comunicativo, le informazioni sotto forma di bit devono essere codificate in un segnale che possa essere trasmesso attraverso il canale e questo processo è chiamato modulazione digitale.
+    \item Per permettere la trasmissione su un mezzo comunicativo, l'informazione sotto forma di bit deve essere convertita (encode) in un segnale che possa essere trasmesso attraverso il canale e questo processo è chiamato modulazione digitale.
+    \item Il canale di trasmissione è una astrazzione che modella insieme il mezzo di trasmissione e il possibile rumore, distorsione di segnale e attenuazione che si verificano durante la trasmissione.
+\end{itemize}
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.8\linewidth]{images/canale_trasmissione.png}
+\end{figure}
+\subsection{Funzione di trasferimento}
+Il canale trasforma il segnale d'ingresso secondo una funzione di trasferimento:
+\begin{equation}
+    h_c(t)
+\end{equation}
+L'attenuazione è la riduzione dell'ampiezza del segnale durante la trasmissione, mentre la distorsione è la modifica della forma del segnale.
+Entrambe sono modelate dalla funzione di trasmisione, invece il rumore è modellato dalal funzione:
+\begin{equation}
+    n(t)
+\end{equation}
+\subsection{La trasformata di Fourier}
+La trasformata di Fourier è uno strumento matematico fondamentale per analizzare i segnali nel dominio della frequenza. Essa consente di decomporre un segnale temporale in una somma di sinusoidi, ognuna caratterizzata da una certa frequenza e ampiezza.
+
+La trasformata di Fourier di un segnale \( x(t) \) è definita come:
+\begin{equation}
+    X(f) = \int_{-\infty}^{\infty} x(t) e^{-j 2 \pi f t} dt
+\end{equation}
+Dove:
+\begin{itemize}
+    \item \( X(f) \) è la rappresentazione del segnale nel dominio della frequenza.
+    \item \( f \) è la frequenza.
+    \item \( j \) è l'unità immaginaria.
+\end{itemize}
+La trasformata di Fourier ha numerose applicazioni, tra cui:
+\begin{itemize}
+    \item Analisi spettrale: consente di identificare le frequenze presenti in un segnale.
+    \item Filtraggio: permette di isolare o attenuare determinate frequenze.
+    \item Compressione: utilizzata in algoritmi di compressione audio e video.
+\end{itemize}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{images/fourier_transform.png}
+\end{figure}
+Un segnale $s(t)$ o la funzione di trasferimento $h_c(t)$ possono essere viste come la combinazione 
+di sinusoidi infinite con diverse frequenze, ampiezze e fasi. 
+
+La trasformata di Fourier ci 
+permette di analizzare queste componenti in modo efficiente. 
+
+La trasformata di Fourier indica l'ampiezza e la fase di ognuna di queste sinusoidi
+a frequenze diverse, 
+e questo è fondamentale per comprendere come il canale di trasmissione modifica il 
+segnale durante la trasmissione.
+
+\subsection{Banda passante}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{images/banda.png}
+\end{figure}
+
+\textbf{Banda passante(bandwidth)} è l'intervallo di frequenze in cui un canale di trasmissione può trasmettere segnali senza attenuazione significativa.
+
+In termini di segnali, è l'estensione massima delle componenti di una frequenza
+non nulle.
+
+\textbf{Capacità del canale} è la massima velocità(\textbf{bit rate}) di trasmissione dati che un canale 
+può supportare senza errori, ed è influenzata dalla banda passante e dal rapporto
+segnale-rumore.
+
+\textbf{Affidabile: } il bit rate che può essere raggiunto ha un tasso di errore
+ accettabile, tenendo conto del rumore e delle distorsioni del canale.
+
+\textbf{Teorema di Shannon} stabilisce la \textbf{capacità} massima per un canale 
+senza rumore:
+\begin{equation}
+    C = B \log_2(1 + \frac{S}{N}) \quad [\frac{bit}{s}]
+\end{equation}
+Dove:
+\begin{itemize}
+    \item \( C \) è la capacità del canale in bit per secondo.
+    \item \( B \) è la banda passante del canale in hertz.
+    \item \( S \) è la potenza del segnale, in watt:
+        \begin{equation}
+            S = \lim_{T \to \infty} \frac{1}{T} \int_{\frac{T}{2}}^{\frac{T}{2}} |s(t)|^2 dt
+        \end{equation}
+        E dipende da cosa stiamo trasmettendo, e da come stiamo modulando il segnale.
+    \item \( N \) è la potenza del rumore, in watt:
+        \begin{equation}
+            N = \lim_{T \to \infty} \frac{1}{T} \int_{\frac{T}{2}}^{\frac{T}{2}} |n(t)|^2 dt
+        \end{equation}
+        E dipende sia dal mezzo di trasmissione che da cosa stiamo trasmettendo.
+    \item \( \frac{S}{N} \) è il rapporto segnale-rumore (SNR).
+\end{itemize}
+Una volta che B è fissato, l'SNR definisce un limite che non può essere superato.
+
+\subsection{Modulazione analogica}
+La modulazione analogica:
+\begin{itemize}
+    \item Conversione ad alte frequenze di un segnale modulante 
+    \item Avviene modificato ampiezza, fase o frequenza di un'onda portante.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{images/modulazione_analogica.png}
+\end{figure}
+
+\subsection{Modulazione digitale}
+\begin{itemize}
+    \item Assegnamento di onde portanti a bit o gruppi di bit, con 
+    l'obiettivo di trasmettere dati digitali tramite un segnale robusto su un canale
+    di trasmissione
+    \item Ogni onda è detta simbolo e dura per un intervallo di tempo fisso, 
+    e rappresenta un certo numero di bit al secondo detto \textbf{baud rate}
+    \item Schemi di modulazione con tanti bit per simbolo(4-12) sono più efficienti
+    in termini di banda passante, ma più suscettibili al rumore e alla distorsione
+\end{itemize}
+\begin{figure}
+    \centering
+    \includegraphics[width=0.8\linewidth]{images/modulazione_digitale.png}
+\end{figure}
+\begin{figure}[h]
+    \centering
+    \begin{minipage}[c]{0.4\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{images/levels_error.png}
+    \end{minipage}\hfill
+    \begin{minipage}[c]{0.6\textwidth}
+        Una modulazione a 4 livelli può rappresentare 2 bit per simbolo, mentre una modulazione
+        a 16 livelli può rappresentare 4 bit per simbolo. Tuttavia, all'aumentare del numero di
+        livelli aumenta anche la suscettibilità al rumore, poiché i simboli diventano più
+        vicini nello spazio dei segnali, rendendo più difficile distinguerli in presenza di rumore.
+    \end{minipage}
+\end{figure}
+Un esempio su una modulazione a 4 livelli è:
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\linewidth]{images/4levels.png}
+\end{figure}
+\subsection{Coding}
+\begin{itemize}
+    \item Mappaggio di bit a simboli, e viceversa, è detto coding.
+    \item Il coding è importante per massimizzare l'efficienza della
+    trasmissione
+    \item Due tipi di coding:
+        \begin{itemize}
+            \item \textbf{Source coding:} riduce la ridondanza nei dati,
+            migliorando l'efficienza della trasmissione del segnale
+            originale:
+            \begin{itemize}
+                \item Compressione senza perdita: riduce la dimensione dei dati senza perdere informazioni, usando algoritmi come Huffman, Lempel-Ziv, Deflate.
+                \item Compressione con perdita: riduce la dimensione dei dati sacrificando alcune informazioni, usando algoritmi come JPEG, MP3, H.264.
+            \end{itemize}
+            \item \textbf{Channel coding:} aggiunge ridondanza ai dati per permettere 
+            la rilevazione e correzione degli errori durante la trasmissione,
+            usando error detection e codici corrrettori come Hamming, Reed-Solomon, LDPC, Turbo codes.
+        \end{itemize}
+\end{itemize}
+
+\section{Multiplexing e accesso multiplo}
+\subsection{Multiplexing}
+\textbf{Multiplexing}: tecnica che permette di combinare più segnali in un unico segnale composto, che può essere trasmesso su un canale di trasmissione condiviso. La capacità del canale di trasmissione viene condivisa e viene assegnata a ciascuna sorgente una frequenza, tempo o codice. Il multiplexing è gerarchico. Esistono diversi tipi di multiplexing: 
+\begin{itemize}
+    \item \textbf{Frequency division:} analogica/digitale, usata nella fibra ottica, nelle comunicazioni radio, nei cavi coassiali:
+        \begin{itemize}
+            \item \textbf{Frequency Division Multiplexing (FDM):} i segnali vengono trasmessi contemporaneamente su diverse frequenze, utilizzando filtri per separare i segnali.
+            \item \textbf{Wavelength Division Multiplexing (WDM):} i segnali vengono trasmessi contemporaneamente su diverse lunghezze d'onda, utilizzando filtri ottici per separare i segnali.
+        \end{itemize}
+    \item \textbf{Time division:} digitale, usata nelle comunicazioni radio, nei cavi coassiali:
+        \begin{itemize}
+            \item \textbf{Sincrono}, a commutazione di circuito: \ \textbf{Time Division Multiplexing (TDM):} i segnali vengono trasmessi in sequenza temporale, suddividendo il tempo disponibile in slot temporali.
+            \item \textbf{Asincrono, } a commutazione di pacchetto:
+            \begin{itemize}
+                \item \textbf{Slotted:} i segnali vengono trasmessi in modo dinamico, ATM, assegnando slot temporali in base alla domanda.
+                \item \textbf{Unslotted:} i segnali vengono trasmessi in modo statico, IP; assegnando slot temporali in base alla domanda, ma con una sincronizzazione approssimativa tra le sorgenti.
+            \end{itemize}
+        \end{itemize}
+    \item \textbf{Code Division Multiplexing (CDM):} digitale: i segnali vengono trasmessi contemporaneamente utilizzando codici univoci per ogni segnale, permettendo di separarli all'arrivo.
+\end{itemize}
+
+\subsection{Frequency Division Multiplexing (FDM)}
+Porto i segnali in banda passsante, dividendo i vari segnali in frequenza tra i vari canali diversi:
+
+\begin{figure}[H]
+\begin{tikzpicture}[
+    block/.style={draw, rectangle, minimum width=1.3cm, minimum height=0.9cm},
+    arrow/.style={->, thick}
+]
+
+\newcommand{\channel}[2]{
+    \begin{scope}[shift={#1}]
+        \draw[->] (0,0) -- (0,1.2);
+        \draw[->] (0,0) -- (1.8,0) node[right] {};
+        \node[below] at (1.5, 0) {$f$};
+
+        \filldraw[fill=yellow!40]
+            (0.3,0) .. controls (0.4,1) and (0.9,1) .. (1.0,0)
+            -- cycle;
+
+        \node at (0.65,0.5) {#2};
+        \node[below] at (1.0,0) {$f_c$};
+    \end{scope}
+}
+
+% LEFT CHANNELS
+\channel{(-1,0)}{1}
+\channel{(-1,-2.2)}{2}
+\channel{(-1,-4.4)}{3}
+
+\node[] (empty1) at (3.5,-2.2) {};
+
+% MUX (più a destra)
+\node[block] (MUX) at (4.2,-2.2) {MUX};
+
+% frecce verso MUX
+\draw[arrow] (1.1,0) --    (empty1.west |- -1, -2.0);
+\draw[arrow] (1.1,-2.2) -- (empty1.west);
+\draw[arrow] (1.1,-4.4) -- (empty1.west |- -1,-2.4);
+
+% uscita MUX
+\draw[arrow] (MUX.east) -- ++(1,0);
+
+% banda aggregata (più distante)
+\begin{scope}[shift={(6.5,-2.2)}]     
+    % Assi più lunghi     
+    \draw[->] (0,0) -- (6.0,0) node[right] {};     
+    \draw[->] (0,0) -- (0,2.0) node[above] {Amplitude};     
+    \node[below] at (6.2, 0) {$f$};      
+
+    % Rettangolo rosso (altezza maggiore)     
+    \filldraw[fill=red!40, draw=black] (0.1,0) rectangle (5.5,1.5);      
+
+    % Definizione f0 e fc     
+    \def\fzero{0.3}     
+    \def\fc{1.0}      
+
+    % 1° bump: f0 a fc     
+    \filldraw[fill=yellow!40]             
+        (0.3,0) .. controls (0.7,1.5) and (1.7,1.5) .. (2.0,0) -- cycle;          
+    \node at (1.35,0.8) {1};         
+    \node[below] at (0.3,0) {$f_0$};      
+
+    % 2° bump: f0+fc a 2fc     
+    \filldraw[fill=yellow!40]             
+        (2.3,0) .. controls (2.7,1.5) and (3.7,1.5) .. (4.0,0) -- cycle;          
+    \node at (3.15,0.8) {2};         
+    \node[below] at (2.3,0) {$f_0+f_c$};         
+    \node[below] at (4.5,0) {$f_0+2f_c$};               
+
+    % 3° bump: 2fc a f0+3fc     
+    \filldraw[fill=yellow!40]             
+        (4.3,0) .. controls (4.7,1.5) and (5.3,1.5) .. (5.5,0) -- cycle;          
+    \node at (4.9,0.8) {3};         
+    \node[below] at (5.5,0) {$f_0+3f_c$};      
+
+    % Titolo spostato più in alto     
+    \node at (3.0,2.1) {Channel bandwidth}; 
+\end{scope} 
+
+% DEMUX (più a destra)
+\node[block] (DEMUX) at (13.5,-2.2) {DEMUX};
+
+\draw[arrow] (12.3,-2.2) -- (DEMUX.west);
+
+% RIGHT CHANNELS (più distanti)
+\channel{(17,0)}{1}
+\channel{(17,-2.2)}{2}
+\channel{(17,-4.4)}{3}
+
+% frecce DEMUX
+\draw[arrow] (DEMUX.east) -- (17,0);
+\draw[arrow] (DEMUX.east) -- (17,-2.2);
+\draw[arrow] (DEMUX.east) -- (17,-4.4);
+
+\end{tikzpicture}
+\end{figure}
+
+\begin{itemize}
+    \item Ogni segnale viene modulato su una frequenza portante diversa, e i segnali vengono combinati in un unico segnale composto che occupa una banda più ampia.
+    \item Il demultiplezing invece è performato usando un filtro passa basso per ogni canale, che permette di separare i segnali in base alla loro frequenza portante.
+    \item WDM è una variante di FDM usata nelle comunicazioni ottiche, dove i segnali vengono modulati su diverse lunghezze d'onda della luce invece che su frequenze radio.
+\end{itemize}
+
+\section{Reti di accesso a banda larga}
+\begin{itemize}
+    \item Nascono grazie ai doppini in rame gia utilizzati per le reti telefoniche
+    \item \textbf{Reti ad accesso fisso:} si cabla fino a casa dell'utente, e si usano tecnologie come DSL, fibra ottica, cavo coassiale, cavo ibrido fibra-rame.
+    
+    Mobilità dell'utente non è considerata.
+    \item \textbf{Reti wireless ad accesso fisso(FWA):} si cabla in fibra fino a un Punto di Presenza(PoP) vicino all'utente, poi si usa la comunicazione radio per raggiungere l'utente, usando tecnologie come WiMAX, LTE, 5G.
+    
+    Mobilità dell'utente non è considerata.
+    \item \textbf{Reti ad accesso satellitare:} si cabla in fibra fino a un gateway terrestre, poi si usa la comunicazione satellitare per raggiungere l'utente, usando tecnologie come GEO, MEO, LEO.
+    
+    Mobilità dell'utente è considerata, ma con limitazioni a causa della latenza elevata.
+    \item \textbf{Reti ad accesso radio mobile:} si cabla in fibra oppure in radio link fino a una stazione radio base, poi si usa la comunicazione radio per raggiungere l'utente, usando tecnologie come GSM, UMTS, LTE, 5G.
+
+    Mobilità dell'utente è considerata, con supporto per handover tra celle.
+\end{itemize}
+
+\section{Reti ad accesso fisso}
+\subsection{Infrastrutture per reti ad accesso fisso in rame}
+\begin{itemize}
+    \item \textbf{Permutatore(Main Distribution Frame, MDF):} posto nella centrale telefonica, è il punto di terminazione dei cavi in rame provenienti dagli utenti finali, e da cui partono i cavi verso la rete di trasporto.
+    \item \textbf{Primary Access Network:} connette la centrale telefonica alla zona di distribuzione, usando doppini in rame.
+    \item \textbf{Ripetitore:} un permutatore che distribuisce il segnale ai vari utenti finali, utilizzando cavi in rame o fibra ottica.
+    
+        \begin{itemize}
+            \item I ripetitori sono due: il \textbf{Primary Cross-Connect (PXC)} e il \textbf{Secondary Cross-Connect (SXC)}.
+            
+            \item Il PXC è un armadio stradale che collega i cavi provenienti dalla centrale telefonica (1200–2400 doppini in rame) con quelli diretti verso la rete di accesso.
+            
+            \item Il SXC è un armadio stradale che collega i cavi provenienti dal PXC (200–400 doppini) con quelli diretti agli utenti finali.
+            
+            \item PXC e SXC sono collegati tra loro tramite cavi in rame o fibra ottica; le connessioni verso gli utenti finali partono dal SXC.
+            
+            \item I ripetitori vengono installati una sola volta, predisponendo un numero di cavi sufficiente per le future richieste.
+            
+            \item Ogni ripetitore utilizza pannelli di connessione collegati tramite cavallotti, che permettono un mapping diretto (1:1) tra le linee.
+        \end{itemize}
+    \item \textbf{Secondary Access Network:} connette il ripetitore agli utenti finali, usando doppini in rame.
+    \item \textbf{Punto di distribuzione:} posto nell'abitazione o nell'edificio lavorativo dell'utente, è il punto di terminazione del doppino in rame che arriva dal ripetitore, e da cui partono i cavi interni dell'edificio.
+    \item \textbf{DSLAM (Digital Subscriber Line Access Multiplexer):} dispositivo che si trova nella centrale telefonica e aggrega le connessioni DSL provenienti dagli utenti, collegandole alla rete di trasporto. Essenziale per la rete di commutazione di pacchetto a banda larga, permette di gestire le connessioni DSL e di instradare il traffico verso la rete core. Seleziona una porzione della banda dedicata alla comunicazione dati(packet switching) e la instrada al router IP. Performa modulazione e demodulazione usando un array di moduli. L'utente necesseita di avere un modem. I primi 4KHz della banda sono usati per la telefonia, e il resto è usato per la comunicazione dati.
+    \item \textbf{Modem:} dispositivo che si trova presso l'utente finale e permette di modulare e demodulare il segnale DSL, consentendo la comunicazione con il DSLAM. Il modem converte i segnali digitali del computer in segnali analogici che possono essere trasmessi attraverso il doppino in rame, e viceversa.
+    \item \textbf{Splitter(S):} quando sono usate frequenze basse per lo switching sui circuiti telefonici, viene usato allora un POTS (Plain Old Telephone Service) Splitter. Un dispositivo che si trova presso l'utente finale e separa il segnale telefonico dal segnale dati, permettendo l'uso simultaneo del telefono e della connessione DSL. Lo splitter divide il segnale in due parti: una per la voce (telefonia) e una per i dati (DSL), garantendo che le due comunicazioni non interferiscano tra loro. I primi 4KHz della banda sono filtrati dallo splitter e usati per la telefonia, mentre il resto della banda è lasciato passare al modem per la comunicazione dati. Questa soluzione tuttavia non è più necessaria con le tecnologie DSL più recenti, che utilizzano l'intera banda per la comunicazione dati, rendendo lo splitter obsoleto, in quanto si usano protocolli VoIP (Voice over IP) che trasmettono la voce come dati digitali, eliminando la necessità di separare i segnali telefonici e dati.
+    \item La distanza tra l'utente finale e la centrale telefonica è un fattore critico per la qualità della connessione DSL, poiché l'attenuazione del segnale aumenta con la distanza. In generale, la velocità di trasmissione diminuisce all'aumentare della distanza, e oltre una certa soglia (circa 5 km) la connessione DSL potrebbe diventare instabile o non funzionare affatto. L'italia ha una tra le più corte reti ad accesso fisso in rame, con una distanza media tra l'utente finale e la centrale telefonica di circa 1 km, il che contribuisce a garantire una buona qualità della connessione DSL per la maggior parte degli utenti.
+\end{itemize}
+\subsection{xDSL technology}
+\begin{itemize}
+    \item L'idea è fornire la maggior parte della banda disponibile sui doppini in rame già piazzati. 
+    \item \textbf{xDSL:} famiglia di tecnologie DSL che utilizzano diverse tecniche di modulazione per aumentare la velocità di trasmissione sui doppini in rame. Le varianti più comuni includono ADSL (Asymmetric Digital Subscriber Line), SDSL (Symmetric Digital Subscriber Line) e VDSL (Very-high-bit-rate Digital Subscriber Line). 
+    \item Nelle reti tradizionali, la banda era limitata a 3.4KHz da parte dei filtri nella centrale
+    \item C'è un tradeoff tra banda disponibile e lunghezza del doppino
+\end{itemize}
+
+\end{document}

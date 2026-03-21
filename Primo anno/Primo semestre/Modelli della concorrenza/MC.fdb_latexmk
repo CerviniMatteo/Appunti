@@ -1,5 +1,5 @@
 # Fdb version 4
-["pdflatex"] 1768212401.79996 "/home/teo/Documents/Magistrale/Primo anno/Primo semestre/Modelli della concorrenza/MC.tex" "MC.pdf" "MC" 1768212414.37663 0
+["pdflatex"] 1769089502.29534 "/home/teo/Documents/Magistrale/Primo anno/Primo semestre/Modelli della concorrenza/MC.tex" "MC.pdf" "MC" 1769089516.71391 0
   "/home/teo/Documents/Magistrale/Primo anno/Primo semestre/Modelli della concorrenza/MC.tex" 1766507300.06932 1866 35930bfa35b9e7da8b94a4cfd1c17e8c ""
   "/usr/share/texlive/texmf-dist/fonts/enc/dvips/cm-super/cm-super-t1.enc" 1136849721 2971 def0b6c1f0b107b3b936def894055589 ""
   "/usr/share/texlive/texmf-dist/fonts/enc/dvips/cm-super/cm-super-ts1.enc" 1136849721 2900 1537cc8184ad1792082cd229ecc269f4 ""
@@ -267,10 +267,10 @@
   "/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map" 1765274567.38617 4547224 5cf1c14d6ee63f23cc6525ae387ed2c9 ""
   "/var/lib/texmf/web2c/pdftex/pdflatex.fmt" 1765273803 7759949 52835cfee206dba50b1fd58ba3e66624 ""
   "CCS.tex" 1763919657.42365 48988 8811e624d422a1c2eacb8b528b15345c ""
-  "MC.aux" 1768212413.80766 38914 e1072833e455daaf9ef619b22c77b516 "pdflatex"
-  "MC.out" 1768212413.81368 29285 dcdd9158e76bbe961ff8c545e1995d5a "pdflatex"
+  "MC.aux" 1769089516.04096 38914 e1072833e455daaf9ef619b22c77b516 "pdflatex"
+  "MC.out" 1769089516.04778 29285 dcdd9158e76bbe961ff8c545e1995d5a "pdflatex"
   "MC.tex" 1766507300.06932 1866 35930bfa35b9e7da8b94a4cfd1c17e8c ""
-  "MC.toc" 1768212413.81467 23876 9b7e1e476194fe462b919912fa8287f5 "pdflatex"
+  "MC.toc" 1769089516.04913 23876 9b7e1e476194fe462b919912fa8287f5 "pdflatex"
   "bisimulazione.tex" 1763927541.60388 42939 d17dcffbd505b0022738bcae243b50f9 ""
   "coppie_hoare.tex" 1761041725.24252 739 d433494bd120312f111cc27fc744aab3 ""
   "design_by_contract.tex" 1761062337.04707 3713 3c1924cf43eb31f5f7211ed976ec95ec ""
@@ -281,7 +281,7 @@
   "introduzione.tex" 1760361074.19153 2295 12a78622f4f8c6d2f7c218f8aaeda8e5 ""
   "ipo.pdf" 1766505024.52181 459555 82850b011f11a201d592f3ef040fb17e ""
   "logica.tex" 1761036892.22965 4638 277adff1ea16a8b3a275ca36aa620a4c ""
-  "logica_hoare.tex" 1761744523.69421 13106 2fdaca528eb0e3b75ec3d2307b6d09b8 ""
+  "logica_hoare.tex" 1769089501.72365 13105 87f7b2ba3137cb59782aadd59ff344d4 ""
   "logiche_temporali.tex" 1766504920.68811 25954 afcae8f925018e8ac64188b33f74be7e ""
   "mcd.pdf" 1760368418.07413 120052 385176025a1283146149a7bdaab562ff ""
   "mch-l6.pdf" 1766505675.96201 387528 32928a276dddbc462df0e2d1caeda021 ""
