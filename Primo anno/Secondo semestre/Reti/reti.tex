@@ -217,101 +217,101 @@ Un esempio su una modulazione a 4 livelli è:
 Porto i segnali in banda passsante, dividendo i vari segnali in frequenza tra i vari canali diversi:
 
 \begin{figure}[H]
+    \centering
 \begin{tikzpicture}[
-    block/.style={draw, rectangle, minimum width=1.3cm, minimum height=0.9cm},
+    block/.style={draw, rectangle, minimum width=1.1cm, minimum height=0.75cm, font=\small},
     arrow/.style={->, thick}
 ]
 
 \newcommand{\channel}[2]{
     \begin{scope}[shift={#1}]
-        \draw[->] (0,0) -- (0,1.2);
-        \draw[->] (0,0) -- (1.8,0) node[right] {};
-        \node[below] at (1.5, 0) {$f$};
+        \draw[->] (0,0) -- (0,0.9);
+        \draw[->] (0,0) -- (1.4,0);
+        \node[below] at (1.2, 0) {$f$};
 
         \filldraw[fill=yellow!40]
-            (0.3,0) .. controls (0.4,1) and (0.9,1) .. (1.0,0)
+            (0.25,0) .. controls (0.32,0.75) and (0.7,0.75) .. (0.8,0)
             -- cycle;
 
-        \node at (0.65,0.5) {#2};
-        \node[below] at (1.0,0) {$f_c$};
+        \node at (0.52,0.35) {\tiny #2};
+        \node[below] at (0.8,0) {$f_c$};
     \end{scope}
 }
 
 % LEFT CHANNELS
-\channel{(-1,0)}{1}
-\channel{(-1,-2.2)}{2}
-\channel{(-1,-4.4)}{3}
+\channel{(-0.8,0)}{1}
+\channel{(-0.8,-1.7)}{2}
+\channel{(-0.8,-3.4)}{3}
 
-\node[] (empty1) at (3.5,-2.2) {};
+\node[] (empty1) at (1.8,-1.7) {};
 
-% MUX (più a destra)
-\node[block] (MUX) at (4.2,-2.2) {MUX};
+% MUX
+\node[block] (MUX) at (2.6,-1.7) {MUX};
 
 % frecce verso MUX
-\draw[arrow] (1.1,0) --    (empty1.west |- -1, -2.0);
-\draw[arrow] (1.1,-2.2) -- (empty1.west);
-\draw[arrow] (1.1,-4.4) -- (empty1.west |- -1,-2.4);
+\draw[arrow] (0.85,0) -- (empty1.west |- -0.8, -1.5);
+\draw[arrow] (0.85,-1.7) -- (empty1.west);
+\draw[arrow] (0.85,-3.4) -- (empty1.west |- -0.8,-1.9);
 
 % uscita MUX
-\draw[arrow] (MUX.east) -- ++(1,0);
+\draw[arrow] (MUX.east) -- ++(0.7,0);
 
-% banda aggregata (più distante)
-\begin{scope}[shift={(6.5,-2.2)}]     
-    % Assi più lunghi     
-    \draw[->] (0,0) -- (6.0,0) node[right] {};     
-    \draw[->] (0,0) -- (0,2.0) node[above] {Amplitude};     
-    \node[below] at (6.2, 0) {$f$};      
+% banda aggregata
+\begin{scope}[shift={(4.0,-1.7)}]     
+    \draw[->] (0,0) -- (5,0);     
+    \draw[->] (0,0) -- (0,1.7) node[above] {\small Amplitude};     
+    \node[below] at (5,0) {$f$};      
 
-    % Rettangolo rosso (altezza maggiore)     
-    \filldraw[fill=red!40, draw=black] (0.1,0) rectangle (5.5,1.5);      
+    \filldraw[fill=red!40, draw=black] (0.3,0) rectangle (4.2,1.1);      
 
-    % Definizione f0 e fc     
-    \def\fzero{0.3}     
-    \def\fc{1.0}      
+          % 1° bump
+          \filldraw[fill=yellow!40]    
+                (0.55,0) .. controls (0.62,0.85) and (1.2,0.85) .. (1.3,0)
+                -- cycle;
+          \node at (0.92,0.45) {\tiny 1};       
+          \node[below, font=\tiny] at (0.55,-0.25) {$f_0$};      
 
-    % 1° bump: f0 a fc     
-    \filldraw[fill=yellow!40]             
-        (0.3,0) .. controls (0.7,1.5) and (1.7,1.5) .. (2.0,0) -- cycle;          
-    \node at (1.35,0.8) {1};         
-    \node[below] at (0.3,0) {$f_0$};      
+          % 2° bump
+          \filldraw[fill=yellow!40]             
+                (1.75,0) .. controls (1.82,0.85) and (2.4,0.85) .. (2.5,0)
+                -- cycle;        
+          \node at (2.12,0.45) {\tiny 2}; 
+          \node[below, font=\tiny] at (1.75,-0.25) {$f_0+f_c$};         
 
-    % 2° bump: f0+fc a 2fc     
-    \filldraw[fill=yellow!40]             
-        (2.3,0) .. controls (2.7,1.5) and (3.7,1.5) .. (4.0,0) -- cycle;          
-    \node at (3.15,0.8) {2};         
-    \node[below] at (2.3,0) {$f_0+f_c$};         
-    \node[below] at (4.5,0) {$f_0+2f_c$};               
+          % 3° bump
+          \filldraw[fill=yellow!40]             
+                (2.95,0) .. controls (3.02,0.85) and (3.6,0.85) .. (3.7,0)
+                -- cycle;
+          \node at (3.32,0.45) {\tiny 3};          
+          \node[below, font=\tiny] at (2.95,-0.25) {$f_0+2f_c$};
+          \node[below, font=\tiny] at (4.2,-0.25) {$f_0+3f_c$};
 
-    % 3° bump: 2fc a f0+3fc     
-    \filldraw[fill=yellow!40]             
-        (4.3,0) .. controls (4.7,1.5) and (5.3,1.5) .. (5.5,0) -- cycle;          
-    \node at (4.9,0.8) {3};         
-    \node[below] at (5.5,0) {$f_0+3f_c$};      
-
-    % Titolo spostato più in alto     
-    \node at (3.0,2.1) {Channel bandwidth}; 
+     \node[font=\small] at (2.25,1.5) {Channel bandwidth}; 
 \end{scope} 
 
-% DEMUX (più a destra)
-\node[block] (DEMUX) at (13.5,-2.2) {DEMUX};
+% DEMUX
+\node[block] (DEMUX) at (11,-1.7) {DEMUX};
+\node (empty2) at (12.3,-1.7) {};
 
-\draw[arrow] (12.3,-2.2) -- (DEMUX.west);
-
-% RIGHT CHANNELS (più distanti)
-\channel{(17,0)}{1}
-\channel{(17,-2.2)}{2}
-\channel{(17,-4.4)}{3}
+\draw[arrow] (9.5,-1.7) -- (DEMUX.west);
 
 % frecce DEMUX
-\draw[arrow] (DEMUX.east) -- (17,0);
-\draw[arrow] (DEMUX.east) -- (17,-2.2);
-\draw[arrow] (DEMUX.east) -- (17,-4.4);
+\draw[arrow] (empty2.east) -- (13.3,0);
+\draw[arrow] (empty2.east) -- (13.3,-1.7);
+\draw[arrow] (empty2.east) -- (13.3,-3.4);
+
+% RIGHT CHANNELS
+\channel{(13.8,0)}{1}
+\channel{(13.8,-1.7)}{2}
+\channel{(13.8,-3.4)}{3}
 
 \end{tikzpicture}
 \end{figure}
 
+
 \begin{itemize}
     \item Ogni segnale viene modulato su una frequenza portante diversa, e i segnali vengono combinati in un unico segnale composto che occupa una banda più ampia.
+    \item Una volta modulati e combinati, i segnali vengono trasmessi attraverso il canale di trasmissione condiviso. Tra un segnale e l'altro viene lasciato un intervallo di guardia per evitare interferenze.
     \item Il demultiplezing invece è performato usando un filtro passa basso per ogni canale, che permette di separare i segnali in base alla loro frequenza portante.
     \item WDM è una variante di FDM usata nelle comunicazioni ottiche, dove i segnali vengono modulati su diverse lunghezze d'onda della luce invece che su frequenze radio.
 \end{itemize}
