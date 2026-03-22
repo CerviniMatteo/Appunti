@@ -425,7 +425,10 @@ INPUT .\images\duplexin.png
 INPUT .\images\duplexin.png
 INPUT .\images\duplexin.png
 INPUT .\images\duplexin.png
+INPUT C:\Users\matte\AppData\Local\Programs\MiKTeX\fonts\tfm\jknappen\ec\ecbx0500.tfm
 INPUT reti.aux
+INPUT C:\Users\matte\AppData\Local\MiKTeX\fonts\pk\ljfour\jknappen\ec\dpi600\ecbx0500.pk
+INPUT C:\Users\matte\AppData\Local\MiKTeX\fonts\pk\ljfour\jknappen\ec\dpi600\ecbx0500.pk
 INPUT C:\Users\matte\AppData\Local\MiKTeX\fonts\pk\ljfour\jknappen\ec\dpi600\ecti1000.pk
 INPUT C:\Users\matte\AppData\Local\MiKTeX\fonts\pk\ljfour\jknappen\ec\dpi600\ecti1000.pk
 INPUT C:\Users\matte\AppData\Local\MiKTeX\fonts\pk\ljfour\jknappen\ec\dpi600\ecrm0700.pk

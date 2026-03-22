@@ -1,6 +1,7 @@
 # Fdb version 4
-["pdflatex"] 1774205095.50337 "c:/Users/matte/Documents/Magistrale/Primo anno/Secondo semestre/Reti/reti.tex" "reti.pdf" "reti" 1774205098.92057 0
+["pdflatex"] 1774212470.38324 "c:/Users/matte/Documents/Magistrale/Primo anno/Secondo semestre/Reti/reti.tex" "reti.pdf" "reti" 1774212473.79166 0
   "C:/Users/matte/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map" 1774201750 81088 29d6fa367ac022d1b69251d68c0742e6 ""
+  "C:/Users/matte/AppData/Local/MiKTeX/fonts/pk/ljfour/jknappen/ec/dpi600/ecbx0500.pk" 1752752350 12628 0336341121150bf691191e3b1227268f ""
   "C:/Users/matte/AppData/Local/MiKTeX/fonts/pk/ljfour/jknappen/ec/dpi600/ecbx0900.pk" 1752752331 22504 361ab4bf38e3e0d6616971faddb8e393 ""
   "C:/Users/matte/AppData/Local/MiKTeX/fonts/pk/ljfour/jknappen/ec/dpi600/ecbx1000.pk" 1752752388 25420 de24d37f9b426506030220c06370d9cf ""
   "C:/Users/matte/AppData/Local/MiKTeX/fonts/pk/ljfour/jknappen/ec/dpi600/ecbx1200.pk" 1752752383 31952 6ce2ef602aa706024d5cb4daca9c9d18 ""
@@ -14,6 +15,7 @@
   "C:/Users/matte/AppData/Local/MiKTeX/fonts/pk/ljfour/jknappen/ec/dpi600/ecti1000.pk" 1752752372 31892 593b7592cf3044868ecf88f6565b5aeb ""
   "C:/Users/matte/AppData/Local/MiKTeX/fonts/pk/ljfour/jknappen/ec/dpi600/tcrm1000.pk" 1752752352 11548 6fcd012f09f762924b051cec2a5eb236 ""
   "C:/Users/matte/AppData/Local/MiKTeX/miktex/data/le/pdftex/pdflatex.fmt" 1752752102 24225046 982de92463176ed292f1a2bfd7e2637b ""
+  "C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/tfm/jknappen/ec/ecbx0500.tfm" 993061946 3212 70507fcf14da26e9fa78c7f84562ff74 ""
   "C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/tfm/jknappen/ec/ecbx0900.tfm" 993061954 3200 f959f56c26f697d341ba38dba18fe1f8 ""
   "C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/tfm/jknappen/ec/ecbx1000.tfm" 993061956 3200 328792ff19833a39406f06fa0555a6dc ""
   "C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/tfm/jknappen/ec/ecbx1200.tfm" 993061958 3200 b8d69bc738e5ef3e08cefeef3109ff56 ""
@@ -211,7 +213,7 @@
   "C:/Users/matte/AppData/Local/Programs/MiKTeX/tex/latex/translations/dicts/translations-basic-dictionary-english.trsl" 1644048522 5588 0c1628daf15f4411ff1f463114c634a3 ""
   "C:/Users/matte/AppData/Local/Programs/MiKTeX/tex/latex/translations/translations.sty" 1644048522 44247 2188b95d0ee74e31eca4d316263c58a7 ""
   "C:/Users/matte/AppData/Local/Programs/MiKTeX/tex/latex/xcolor/xcolor.sty" 1700127522 55487 80a65caedd3722f4c20a14a69e785d8f ""
-  "c:/Users/matte/Documents/Magistrale/Primo anno/Secondo semestre/Reti/reti.tex" 1774205091 86527 42f37b4aaf3d8686f819cfaf974a0b09 ""
+  "c:/Users/matte/Documents/Magistrale/Primo anno/Secondo semestre/Reti/reti.tex" 1774212469 90087 9b9f67dcb338449af14ed639adac655d ""
   "images/4levels.png" 1774103363 45236 e79f3e8d1d41645592e3af3dbc768c57 ""
   "images/antenna_direzionale.png" 1774202564 93311 aa788ba5580fbfc8299e786b4d79bbcc ""
   "images/antenna_omnidirezionale.png" 1774202532 88088 9042dffd302f985ca97d9cb9645e7b9d ""
@@ -229,8 +231,8 @@
   "images/radiatore_isotropico.png" 1774202416 84186 6dc4d3edb6d73fcf753a6199fadc12e3 ""
   "images/spettro_luce.png" 1774201421 52543 b4368122782b5b66ee0075bab2005d3e ""
   "images/transmission_medium.png" 1774103363 45170 0ed6a1db4fa14f9772e46a291185220a ""
-  "reti.aux" 1774205098 7951 687b11710d3c1d60ce87f1cf73c21e83 "pdflatex"
-  "reti.tex" 1774205091 86527 42f37b4aaf3d8686f819cfaf974a0b09 ""
+  "reti.aux" 1774212473 7951 687b11710d3c1d60ce87f1cf73c21e83 "pdflatex"
+  "reti.tex" 1774212469 90087 9b9f67dcb338449af14ed639adac655d ""
   (generated)
   "reti.aux"
   "reti.log"

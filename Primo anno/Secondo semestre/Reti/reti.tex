@@ -13,6 +13,12 @@
 \usepackage{pgfplots}
 \usepackage{booktabs}
 \usepackage[table]{xcolor}
+\definecolor{potsGray}{RGB}{180,180,180}
+\definecolor{upYellow}{RGB}{255,220,0}
+\definecolor{downGreen}{RGB}{0,160,60}
+\definecolor{fddGreen}{RGB}{100,200,120}
+\definecolor{tddGradStart}{RGB}{180,210,180}
+\definecolor{tddGradEnd}{RGB}{0,160,60}
 
 % mostra e numera fino a livello subsubsection
 \setcounter{secnumdepth}{3}
@@ -1712,5 +1718,95 @@ I sistemi di antenne \textbf{MIMO} sfruttano il multiplexing spaziale per ottene
     \item Nelle reti tradizionali, la banda era limitata a 3.4KHz da parte dei filtri nella centrale
     \item C'è un tradeoff tra banda disponibile e lunghezza del doppino
 \end{itemize}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[font=\small, >=stealth]
+
+%% ─── ROW 1: ADSL2+ ───────────────────────────────────────────────────────────
+\def\rowA{0}
+
+% POTS (0–4kHz mapped to 0–0.5)
+\fill[fill=potsGray, rounded corners=3pt]
+  (0,\rowA) rectangle (0.5, \rowA+0.5);
+\node at (0.25, \rowA+0.25) {\tiny POTS};
+
+% UP (26kHz–138kHz mapped to 0.8–2.0)
+\fill[fill=upYellow, rounded corners=3pt]
+  (0.8, \rowA) rectangle (2.0, \rowA+0.5);
+\node at (1.4, \rowA+0.25) {\tiny UP};
+
+% DOWN (138kHz–2.3MHz mapped to 2.0–5.5)
+\fill[fill=downGreen, rounded corners=3pt]
+  (2.0, \rowA) rectangle (5.5, \rowA+0.5);
+\node[white] at (3.75, \rowA+0.25) {\tiny DOWN};
+
+% Axis arrow
+\draw[->] (0, \rowA-0.05) -- (8.5, \rowA-0.05);
+
+% Tick labels
+\node[below, font=\tiny] at (0,   \rowA-0.05) {4kHz};
+\node[below, font=\tiny] at (0.8, \rowA-0.05) {26kHz};
+\node[below, font=\tiny] at (2.0, \rowA-0.05) {138kHz};
+\node[below, font=\tiny] at (5.5, \rowA-0.05) {2.3 MHz};
+
+% Label
+\node[right, font=\small] at (8.5, \rowA+0.25) {ADSL2+};
+
+%% ─── ROW 2: VDSL2 ────────────────────────────────────────────────────────────
+\def\rowB{-1.5}
+
+% POTS
+\fill[fill=potsGray, rounded corners=3pt]
+  (0, \rowB) rectangle (0.5, \rowB+0.5);
+\node at (0.25, \rowB+0.25) {\tiny POTS};
+
+% UP
+\fill[fill=upYellow, rounded corners=3pt]
+  (0.8, \rowB) rectangle (2.0, \rowB+0.5);
+\node at (1.4, \rowB+0.25) {\tiny UP};
+
+% UP/DOWN FDD (138kHz–35MHz mapped to 2.0–7.5)
+\fill[fill=fddGreen, rounded corners=3pt]
+  (2.0, \rowB) rectangle (7.5, \rowB+0.5);
+\node at (4.75, \rowB+0.25) {\tiny UP/DOWN FDD};
+
+% Axis arrow
+\draw[->] (0, \rowB-0.05) -- (8.5, \rowB-0.05);
+
+% Tick labels
+\node[below, font=\tiny] at (0,   \rowB-0.05) {4kHz};
+\node[below, font=\tiny] at (0.8, \rowB-0.05) {26kHz};
+\node[below, font=\tiny] at (2.0, \rowB-0.05) {138kHz};
+\node[below, font=\tiny] at (7.5, \rowB-0.05) {35 MHz};
+
+% Label
+\node[right, font=\small] at (8.5, \rowB+0.25) {VDSL2 (G.993.2 35b)};
+
+%% ─── ROW 3: G.Fast ───────────────────────────────────────────────────────────
+\def\rowC{-3.0}
+
+% Left blank/gray region (138kHz–2.3MHz)
+\fill[fill=potsGray!40, rounded corners=3pt]
+  (2.0, \rowC) rectangle (5.5, \rowC+0.5);
+
+% TDD block with gradient (2.3MHz–212MHz mapped to 5.5–8.0)
+\shade[left color=tddGradStart, right color=tddGradEnd, rounded corners=3pt]
+  (5.5, \rowC) rectangle (8.0, \rowC+0.5);
+\node[white, font=\tiny\bfseries] at (6.75, \rowC+0.25) {TDD};
+
+% Axis arrow
+\draw[->] (0, \rowC-0.05) -- (8.5, \rowC-0.05);
+
+% Tick labels
+\node[below, font=\tiny] at (2.0, \rowC-0.05) {138kHz};
+\node[below, font=\tiny] at (5.5, \rowC-0.05) {2.3 MHz};
+\node[below, font=\tiny] at (7.5, \rowC-0.05) {35 MHz};
+\node[below, font=\tiny] at (8.0, \rowC-0.05) {212 MHz};
+
+% Label
+\node[right, font=\small] at (8.5, \rowC+0.25) {G.Fast};
+\end{tikzpicture}
+\end{figure}
 
 \end{document}
