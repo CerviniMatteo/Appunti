@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (MiKTeX 24.1) (preloaded format=pdflatex 2025.7.17)  22 MAR 2026 18:55
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (MiKTeX 24.1) (preloaded format=pdflatex 2025.7.17)  22 MAR 2026 19:44
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -628,24 +628,72 @@ File: images/spettro_luce.png Graphic file (type png)
 <use images/spettro_luce.png>
 Package pdftex.def Info: images/spettro_luce.png  used on input line 1317.
 (pdftex.def)             Requested size: 393.71997pt x 82.05635pt.
- [17 <./images/spettro_luce.png>] [18] (reti.aux)
+ [17 <./images/spettro_luce.png>]
+<images/radiatore_isotropico.png, id=102, 177.66376pt x 176.91093pt>
+File: images/radiatore_isotropico.png Graphic file (type png)
+<use images/radiatore_isotropico.png>
+Package pdftex.def Info: images/radiatore_isotropico.png  used on input line 1380.
+(pdftex.def)             Requested size: 88.83165pt x 88.45525pt.
+<images/antenna_omnidirezionale.png, id=103, 213.04594pt x 154.32657pt>
+File: images/antenna_omnidirezionale.png Graphic file (type png)
+<use images/antenna_omnidirezionale.png>
+Package pdftex.def Info: images/antenna_omnidirezionale.png  used on input line 1388.
+(pdftex.def)             Requested size: 106.5227pt x 77.16309pt.
+<images/antenna_direzionale.png, id=104, 289.08pt x 191.9672pt>
+File: images/antenna_direzionale.png Graphic file (type png)
+<use images/antenna_direzionale.png>
+Package pdftex.def Info: images/antenna_direzionale.png  used on input line 1394.
+(pdftex.def)             Requested size: 144.53964pt x 95.98335pt.
+<images/antenne_direzionali.png, id=105, 1079.53313pt x 185.94469pt>
+File: images/antenne_direzionali.png Graphic file (type png)
+<use images/antenne_direzionali.png>
+Package pdftex.def Info: images/antenne_direzionali.png  used on input line 1403.
+(pdftex.def)             Requested size: 539.76524pt x 92.9721pt.
+
+Overfull \hbox (10.82849pt too wide) in paragraph at lines 1403--1404
+ [][] 
+ []
+
+[18 <./images/radiatore_isotropico.png> <./images/antenna_omnidirezionale.png> <./images/antenna_direzionale.png> <./images/antenne_direzionali.png>]
+<images/broadcast.png, id=113, 767.86874pt x 299.61937pt>
+File: images/broadcast.png Graphic file (type png)
+<use images/broadcast.png>
+Package pdftex.def Info: images/broadcast.png  used on input line 1436.
+(pdftex.def)             Requested size: 230.3624pt x 89.8865pt.
+<images/interferenze.png, id=114, 1541.76pt x 1027.84pt>
+File: images/interferenze.png Graphic file (type png)
+<use images/interferenze.png>
+Package pdftex.def Info: images/interferenze.png  used on input line 1478.
+(pdftex.def)             Requested size: 308.34654pt x 205.56436pt.
+ [19 <./images/broadcast.png>] [20 <./images/interferenze.png (PNG copy)>]
+<images/multiplexing_type.png, id=123, 1044.15094pt x 252.945pt>
+File: images/multiplexing_type.png Graphic file (type png)
+<use images/multiplexing_type.png>
+Package pdftex.def Info: images/multiplexing_type.png  used on input line 1553.
+(pdftex.def)             Requested size: 313.2477pt x 75.88408pt.
+<images/duplexin.png, id=124, 427.5975pt x 302.63063pt>
+File: images/duplexin.png Graphic file (type png)
+<use images/duplexin.png>
+Package pdftex.def Info: images/duplexin.png  used on input line 1567.
+(pdftex.def)             Requested size: 128.28023pt x 90.78989pt.
+ [21 <./images/multiplexing_type.png> <./images/duplexin.png>] [22] [23] (reti.aux)
  ***********
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-01-04>
  ***********
  ) 
 Here is how much of TeX's memory you used:
- 29846 strings out of 474486
- 780850 string characters out of 5743755
+ 29990 strings out of 474486
+ 784145 string characters out of 5743755
  1948542 words of memory out of 5000000
- 51698 multiletter control sequences out of 15000+600000
+ 51842 multiletter control sequences out of 15000+600000
  575444 words of font info for 81 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  84i,12n,93p,1110b,826s stack positions out of 10000i,1000n,20000p,200000b,200000s
  <C:\Users\matte\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecti1000.pk> <C:\Users\matte\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecrm0700.pk> <C:\Users\matte\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecbx0900.pk> <C:\Users\matte\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecrm0900.pk> <C:\Users\matte\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecrm0500.pk> <C:\Users\matte\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecbx1000.pk> <C:\Users\matte\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecbx1200.pk> <C:\Users\matte\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecrm1000.pk> <C:\Users\matte\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\tcrm1000.pk> <C:\Users\matte\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecbx1440.pk> <C:\Users\matte\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecrm1200.pk> <C:\Users\matte\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecrm1728.pk><C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmex10.pfb><C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi10.pfb><C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi5.pfb><C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi7.pfb><C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi9.pfb><C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr10.pfb><C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr5.pfb><C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr7.pfb><C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr9.pfb><C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy10.pfb><C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy7.pfb><C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy9.pfb><C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/symbols/msam10.pfb>
-Output written on reti.pdf (18 pages, 611664 bytes).
+Output written on reti.pdf (23 pages, 1438660 bytes).
 PDF statistics:
- 548 PDF objects out of 1000 (max. 8388607)
+ 587 PDF objects out of 1000 (max. 8388607)
  0 named destinations out of 1000 (max. 500000)
- 58 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 98 words of extra memory for PDF output out of 10000 (max. 10000000)
 

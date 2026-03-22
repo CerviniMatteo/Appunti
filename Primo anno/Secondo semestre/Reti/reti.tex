@@ -1361,6 +1361,323 @@ Onde radio:
     \item Ampia larghezza di banda disponibile, ma forte attenuazione dovuta a effetti meteorologici (pioggia, nebbia, ecc.)
 \end{itemize}
 
+\subsection{Antenne}
+Le antenne sono conduttori che possono:
+\begin{itemize}
+    \item Irradiare energia elettromagnetica nello spazio (trasmissione)
+    \item Catturare energia elettromagnetica dallo spazio (ricezione)
+\end{itemize}
+
+\noindent La stessa antenna può essere utilizzata sia per trasmissione che per ricezione.
+
+\subsection{Tipi di irradiazione di un'antenna}
+
+Un'antenna può irradiare energia:
+\begin{itemize}
+    \item Uniformemente in tutte le direzioni (\textbf{radiatore isotropico})
+    \begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.5]{images/radiatore_isotropico.png}
+    \end{figure}
+    Usato puramente a scopo teorico, non esiste un'antenna reale che possa irradiare energia in modo perfettamente uniforme in tutte le direzioni. Tuttavia, il concetto di radiatore isotropico è utile come riferimento per misurare la potenza irradiata da un'antenna reale e per calcolare il guadagno dell'antenna.
+    \item Concentrata in alcune direzioni:
+    \begin{itemize}
+        \item Antenne \textbf{omnidirezionali}
+        \begin{figure}[H]
+        \centering
+        \includegraphics[scale=0.5]{images/antenna_omnidirezionale.png}
+        \end{figure}
+        E' ortogoannale alla direzione di propagazione del segnale(asse Y), e irradia energia in tutte le direzioni perpendicolari a essa. Viene comunemente utilizzata nelle reti Wi-Fi, nei telefoni cellulari e nelle stazioni base per fornire copertura in un'area circostante.
+        \item Antenne \textbf{direzionali}
+        \begin{figure}[H]
+        \centering
+        \includegraphics[scale=0.5]{images/antenna_direzionale.png}
+        \end{figure}
+        I lobi laterali sono molto più piccoli rispetto al lobo principale, irradiano perpendicolarmente all'asse di propagazione, e l'energia è concentrata in una direzione specifica. Viene utilizzata in applicazioni come le comunicazioni satellitari, i radar e le reti point-to-point, dove è necessario trasmettere o ricevere segnali in una direzione specifica per migliorare la qualità del segnale e ridurre le interferenze.
+    \end{itemize}
+\end{itemize}
+
+\subsection{Antenne direzionali}
+\begin{figure}[H]
+        \centering
+        \includegraphics[scale=0.5]{images/antenne_direzionali.png}
+        \end{figure}
+\begin{itemize}
+    \item I terminali mobili utilizzano tipicamente antenne omnidirezionali.
+    
+    \item Le stazioni base delle reti radiomobili utilizzano antenne direzionali.
+    
+    \item Le antenne direzionali sono progettate per trasmettere e ricevere in settori specifici, 
+    coprendo tipicamente angoli di 45$^\circ$, 60$^\circ$, 90$^\circ$ o 120$^\circ$ sul piano orizzontale.
+    
+    \item Per questo motivo, tali antenne sono anche chiamate \textbf{antenne settoriali}.
+    
+    \item I collegamenti punto-punto e le stazioni terrestri satellitari utilizzano antenne paraboliche, 
+    progettate per trasmettere e ricevere in una sola direzione, ovvero in un settore molto stretto.
+\end{itemize}
+
+\subsubsection{Informazioni aggiuntive}
+
+\subsection{Canale broadcast}
+\begin{itemize}
+    \item Il mezzo di trasmissione radio (wireless) è per sua natura di tipo broadcast.
+    
+    \item Le risorse radio sono condivise tra più utenti.
+    
+    \item Per la comunicazione viene solitamente adottata un'architettura centralizzata.
+    
+    \item I dispositivi possono comunicare solo con un nodo di accesso wireless (coordinatore) 
+    e non direttamente tra di loro.
+    \item Non esiste una comuniazione peer-to-peer tra i dispositivi, ma solo comunicazione tra i dispositivi e il nodo coordinatore.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.3]{images/broadcast.png}
+    \label{fig:architettura-centralizzata}
+\end{figure}
+
+\subsection{Degradazioni del Mezzo di Trasmissione Radio}
+
+I segnali che si propagano nel mezzo wireless sono soggetti a diverse degradazioni:
+
+\begin{enumerate}
+    \item Attenuazione dovuta alla distanza
+    \item Variazioni delle caratteristiche del canale nel tempo
+\end{enumerate}
+
+\subsubsection{Attenuazione in Spazio Libero (Path Loss)}
+
+\begin{equation}
+P_r = P_t \left( \frac{\lambda}{4\pi d} \right)^2
+\end{equation}
+
+\begin{itemize}
+    \item $P_r$: potenza ricevuta
+    \item $P_t$: potenza trasmessa
+    \item $d$: distanza tra trasmettitore e ricevitore
+    \item $\lambda = \frac{c}{f}$: lunghezza d'onda del segnale
+\end{itemize}
+
+L’attenuazione è dovuta alla distanza e alla lunghezza d’onda nello spazio libero. Ulteriori attenuazioni possono essere causate da condizioni atmosferiche (dipendenti dalla frequenza) o da ostacoli, come:
+
+\begin{itemize}
+    \item Nebbia, pioggia, ecc.
+    \item Riflessioni
+    \item Ombreggiamento (shadowing)
+    \item Diffrazione
+    \item Ostacoli (edifici, alberi, ecc.)
+    \item Scattering (dispersione del segnale a causa di particelle o irregolarità nell'atmosfera)
+\end{itemize}
+
+\subsubsection{Effetti di Propagazione}
+
+Questi fattori portano a due fenomeni principali:
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.2]{images/interferenze.png}
+\end{figure}
+
+\paragraph{Fading da Multipercorso (Multipath Fading)}
+
+Durante la propagazione tra trasmettitore e ricevitore, il segnale può seguire percorsi multipli a causa di riflessioni totali o parziali su piccoli ostacoli.
+
+\begin{itemize}
+    \item Il segnale può essere attenuato o amplificato
+    \item Possono verificarsi interferenze costruttive o distruttive
+    \item Di conseguenza, la qualità del segnale può variare rapidamente nel tempo
+\end{itemize}
+
+\paragraph{Fading da Ombreggiamento (Shadow Fading)}
+
+Un fenomeno di fading lento che si verifica quando oggetti di grandi dimensioni modificano le componenti del segnale.
+
+\subsubsection{Contromisure}
+
+Per mitigare questi effetti si utilizzano tecniche di trasmissione come:
+
+\begin{itemize}
+    \item Controllo della potenza
+    \item Modulazione e codifica adattiva
+\end{itemize}
+
+\subsection{Propagazione del segnale: copertura e frequenze}
+
+A causa dei vari problemi di propagazione, esiste una relazione inversa tra il raggio di copertura e la frequenza.
+
+\begin{itemize}
+    \item Pertanto, sono necessarie più antenne per coprire la stessa area se la frequenza è più alta.
+\end{itemize}
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}
+
+% Ellissi concentriche (copertura)
+\fill[yellow!30] (0,0) ellipse (6 and 2.5);
+\fill[yellow!60] (0,0) ellipse (5 and 2);
+\fill[orange!60] (0,0) ellipse (4 and 1.6);
+\fill[orange!80] (0,0) ellipse (3 and 1.2);
+\fill[red!70] (0,0) ellipse (2 and 0.8);
+\fill[red!90] (0,0) ellipse (1.2 and 0.5);
+
+% Antenna (torre stilizzata)
+\draw[thick] (0,0) -- (-0.3,1.5) -- (0.3,1.5) -- cycle;
+\draw[thick] (-0.15,0.75) -- (0.15,0.75);
+\draw[thick] (0,1.5) -- (0,1.8);
+
+% Linee e etichette frequenze
+\draw[->] (0,1.8) -- (-1.5,2.5) node[left] {3.5 GHz};
+\draw[->] (0,1.5) -- (1.5,2.3) node[right] {2.5 GHz};
+\draw[->] (0,1.2) -- (3,2.1) node[right] {2.1 GHz};
+\draw[->] (0,0.8) -- (4.5,1.8) node[right] {1.8 GHz};
+\draw[->] (0,0.5) -- (5.5,1.2) node[right] {850 MHz};
+\draw[->] (0,0.2) -- (6,0.6) node[right] {700 MHz};
+
+\end{tikzpicture}
+\end{figure}
+
+\subsection{Multiplexing e accesso multiplo nelle trasmissioni radio}
+
+Il \textbf{multiplexing} è utilizzato nella direzione downlink:
+\begin{itemize}
+    \item Una stazione trasmittente (il nodo di accesso o la stazione base) e molteplici ricevitori (i terminali mobili)
+\end{itemize}
+
+L'\textbf{accesso multiplo} è utilizzato nella direzione uplink:
+\begin{itemize}
+    \item Molteplici stazioni trasmittenti (i terminali mobili) e un ricevitore (il nodo di accesso o la stazione base)
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.3]{images/multiplexing_type.png}
+\end{figure}
+
+\subsection{Duplexing}
+
+\textbf{Duplexing}: separazione delle trasmissioni downlink e uplink sullo stesso mezzo
+
+\begin{itemize}
+    \item \textbf{Time-Division Duplexing (TDD)}: applicazione del TDM per separare i segnali di andata e ritorno
+    \item \textbf{Frequency-Division Duplexing (FDD)}: utilizzo di frequenze diverse per i segnali di andata e ritorno
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.3]{images/duplexin.png}
+\end{figure}
+
+\subsection{Multiple Input Multiple Output (MIMO)}
+
+I sistemi di antenne \textbf{MIMO} sfruttano il multiplexing spaziale per ottenere:
+
+\begin{itemize}
+    \item Trasmissioni a velocità molto elevate oppure
+    \item Grande immunità al rumore e al multipath fading
+\end{itemize}
+
+\begin{itemize}
+    \item Lo stesso flusso di dati viene trasmesso da più antenne
+    \item \textbf{Massive MIMO} è una tecnologia estrema basata su MIMO adottata nelle reti 5G
+    \item Ne parleremo più avanti...
+\end{itemize}
+
+\begin{figure}[H]
+    \centering\begin{tikzpicture}[
+  >=Stealth,
+  antenna/.style={thick},
+  box/.style={draw, thick, minimum width=1.2cm, minimum height=2.5cm},
+]
+
+% --- TX box ---
+\node[box] (TX) at (0,0) {\textbf{TX}};
+
+% --- RX box ---
+\node[box] (RX) at (8,0) {\textbf{RX}};
+
+% --- TX Antenna 1 (top) ---
+\coordinate (TX1) at (1.2, 0.6);
+\draw[antenna] (TX.north east |- 0,0.6) -- (TX1);
+\draw[antenna] (TX1) -- ++(0, 0.8) coordinate (TX1base);
+\draw[antenna] (TX1base) +(-0.2,0) -- ++(0.2,0.5) -- ++(0,-0.5);
+
+% --- TX Antenna 2 (bottom) ---
+\coordinate (TX2) at (1.2, -0.6);
+\draw[antenna] (TX.south east |- 0,-0.6) -- (TX2);
+\draw[antenna] (TX2) -- ++(0, 0.8) coordinate (TX2base);
+\draw[antenna] (TX2base) +(-0.2,0) -- ++(0.2,0.5) -- ++(0,-0.5);
+
+% --- RX Antenna 1 (top) ---
+\coordinate (RX1) at (6.8, 0.6);
+\draw[antenna] (RX.north west |- 0,0.6) -- (RX1);
+\draw[antenna] (RX1) -- ++(0, 0.8) coordinate (RX1base);
+\draw[antenna] (RX1base) +(-0.2,0) -- ++(0.2,0.5) -- ++(0,-0.5);
+
+% --- RX Antenna 2 (bottom) ---
+\coordinate (RX2) at (6.8, -0.6);
+\draw[antenna] (RX.south west |- 0,-0.6) -- (RX2);
+\draw[antenna] (RX2) -- ++(0, 0.8) coordinate (RX2base);
+\draw[antenna] (RX2base) +(-0.2,0) -- ++(0.2,0.5) -- ++(0,-0.5);
+
+% --- Paths ---
+% TX1 -> RX1 (direct, red)
+\draw[->, red, thick] (TX1) -- (RX1);
+
+% TX1 -> RX2 (cross, red)
+\draw[->, red, thick] (TX1) -- (RX2);
+
+% TX2 -> RX1 (cross, blue)
+\draw[->, blue, thick] (TX2) -- (RX1);
+
+% TX2 -> RX2 (direct, blue)
+\draw[->, blue, thick] (TX2) -- (RX2);
+
+% --- Ground line ---
+\draw[thick] (-0.6,-1.8) -- (8.6,-1.8);
+
+\end{tikzpicture}
+\end{figure}
+
+\subsection{Informazioni aggiuntive}
+\begin{itemize}
+    \item Le antenne omnidirezionali irradiano il segnale in tutte le direzioni sul piano orizzontale, 
+    rendendole ideali per dispositivi mobili che cambiano frequentemente posizione e orientamento.
+    
+    \item Le antenne direzionali permettono di concentrare la potenza del segnale in una direzione specifica, 
+    aumentando il guadagno e migliorando l'efficienza della comunicazione.
+    
+    \item Le antenne settoriali sono ampiamente utilizzate nelle reti cellulari (ad esempio 4G e 5G) 
+    per suddividere una cella in più settori e aumentare la capacità della rete.
+    
+    \item Le antenne paraboliche utilizzano un riflettore a forma di parabola per focalizzare le onde 
+    elettromagnetiche, garantendo elevato guadagno e grande direttività.
+    
+    \item Il guadagno di un'antenna è una misura della sua capacità di concentrare energia in una direzione 
+    specifica ed è spesso espresso in dBi.
+    
+    \item Un compromesso importante nella progettazione delle antenne è tra direttività e copertura: 
+    maggiore è la direttività, minore è l'area coperta.
+    \item La natura broadcast implica che un segnale trasmesso può essere ricevuto da più dispositivi 
+    contemporaneamente, il che introduce problematiche di interferenza e sicurezza.
+    
+    \item La condivisione delle risorse radio richiede l'uso di tecniche di accesso multiplo, 
+    come TDMA (Time Division Multiple Access), FDMA (Frequency Division Multiple Access) e 
+    CDMA (Code Division Multiple Access).
+    
+    \item Nelle reti moderne (come 4G e 5G) si utilizzano anche tecniche avanzate come OFDMA 
+    (Orthogonal Frequency Division Multiple Access) per migliorare l'efficienza spettrale.
+    
+    \item L'architettura centralizzata semplifica la gestione della rete, permettendo al nodo 
+    coordinatore di controllare l'accesso al mezzo, allocare risorse e gestire la mobilità.
+    
+    \item Esempi di nodi coordinatori includono le stazioni base nelle reti cellulari e gli access point 
+    nelle reti Wi-Fi.
+    
+    \item Esistono anche architetture alternative, come le reti ad-hoc, in cui i dispositivi possono 
+    comunicare direttamente tra loro senza un coordinatore centrale.
+\end{itemize}
+
+
 \section{Reti ad accesso fisso}
 \subsection{Infrastrutture per reti ad accesso fisso in rame}
 \begin{itemize}
