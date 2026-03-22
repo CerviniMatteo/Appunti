@@ -7,9 +7,12 @@
 \usepackage{amsmath}
 \usepackage{amsfonts}
 \usepackage{amssymb}
+\usepackage{siunitx}
 \usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
 \usepackage{pgfplots}
-\usetikzlibrary{arrows.meta, positioning, calc}
+\usepackage{booktabs}
+\usepackage[table]{xcolor}
 
 \title{Reti}
 \author{Cervini Matteo}
@@ -17,7 +20,7 @@
 
 \begin{document}
 \maketitle
-\section{Mezzi di trasmissione}
+\section{Introduzione alla trasmissione}
 \begin{itemize}
     \item Vedremo cos'è un canale di trasmissione, come è modellato secondo la teoria della comunicazione,
         e come viene usato al meglio grazie alla modulazione digitale.
@@ -316,21 +319,1042 @@ Porto i segnali in banda passsante, dividendo i vari segnali in frequenza tra i 
     \item WDM è una variante di FDM usata nelle comunicazioni ottiche, dove i segnali vengono modulati su diverse lunghezze d'onda della luce invece che su frequenze radio.
 \end{itemize}
 
-\section{Reti di accesso a banda larga}
+\subsection{Ortogonal Frequency Division Multiplexing (OFDM)}
 \begin{itemize}
-    \item Nascono grazie ai doppini in rame gia utilizzati per le reti telefoniche
-    \item \textbf{Reti ad accesso fisso:} si cabla fino a casa dell'utente, e si usano tecnologie come DSL, fibra ottica, cavo coassiale, cavo ibrido fibra-rame.
-    
-    Mobilità dell'utente non è considerata.
-    \item \textbf{Reti wireless ad accesso fisso(FWA):} si cabla in fibra fino a un Punto di Presenza(PoP) vicino all'utente, poi si usa la comunicazione radio per raggiungere l'utente, usando tecnologie come WiMAX, LTE, 5G.
-    
-    Mobilità dell'utente non è considerata.
-    \item \textbf{Reti ad accesso satellitare:} si cabla in fibra fino a un gateway terrestre, poi si usa la comunicazione satellitare per raggiungere l'utente, usando tecnologie come GEO, MEO, LEO.
-    
-    Mobilità dell'utente è considerata, ma con limitazioni a causa della latenza elevata.
-    \item \textbf{Reti ad accesso radio mobile:} si cabla in fibra oppure in radio link fino a una stazione radio base, poi si usa la comunicazione radio per raggiungere l'utente, usando tecnologie come GSM, UMTS, LTE, 5G.
+    \item Tecnica di multiplexing digitale che divide la banda disponibile in molte sottocarriere ortogonali, ognuna modulata con un segnale a bassa velocità.
+    \item Ogni sottocanale trasmette una porzione dei dati, e l'ortogonalità tra le sottocarriere permette di evitare interferenze tra di esse, migliorando l'efficienza spettrale.
+    \item Nel caso in cui le sottocarriere abbiano un altro rapporto segnale-rumore, è possibile assegnare più bit alle sottocarriere con SNR più alto, e meno bit a quelle con SNR più basso, ottimizzando ulteriormente la trasmissione.
+    \item OFDM è ampiamente utilizzato nelle comunicazioni wireless, come Wi-Fi, LTE e 5G, grazie alla sua capacità di gestire canali con multipath fading e interferenze.
+    \item E' anche chiamata Discrete Multitone Modulation (DMT) quando usata nelle comunicazioni su cavi, come DSL.
+\end{itemize}
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[scale=0.9]
+        % Assi e etichette per il dominio della frequenza
+        \begin{scope}[shift={(0,0)}]
+            \draw[->] (0,0) -- (8,0) node[right] {$f$};
+            \draw[->] (0,0) -- (0,3) node[above] {Amplitude};
+            \node[below] at (4,-0.5) {Frequency Domain};
+            
+            % Sottocarriere OFDM non ortogonali (esempio sbagliato)
+            \draw[dashed, gray] (1,0) -- (1,2.5);
+            \draw[dashed, gray] (2,0) -- (2,2.5);
+            \draw[dashed, gray] (3,0) -- (3,2.5);
+            \draw[dashed, gray] (4,0) -- (4,2.5);
+            \draw[dashed, gray] (5,0) -- (5,2.5);
+            \draw[dashed, gray] (6,0) -- (6,2.5);
+            \draw[dashed, gray] (7,0) -- (7,2.5);
+            
+            % Sottocarriere ortogonali
+            \foreach \x in {1,2,3,4,5,6,7} {
+                \draw[thick, blue] (\x, 0) -- (\x, 1.8);
+            }
+            
+            \node[font=\small] at (4, 2.8) {OFDM: Orthogonal Subcarriers};
+        \end{scope}
+        
+        % Segnale nel dominio del tempo
+        \begin{scope}[shift={(0,-4)}]
+            \draw[->] (0,0) -- (8,0) node[right] {$t$};
+            \draw[->] (0,0) -- (0,2.5) node[above] {Amplitude};
+            \node[below] at (4,-0.5) {Time Domain};
+            
+            % Segnale combinato (sinusoide ad alta frequenza modulata)
+            \draw[thick, red, domain=0:7.8, samples=300] 
+                plot (\x, {1.2 + 0.8*sin(3*\x)*sin(30*\x)});
+            
+            \node[font=\small] at (4, 2.8) {Combined Signal (IFFT)};
+        \end{scope}
+        
+        % Diagramma a blocchi
+        \begin{scope}[shift={(9.5, -1.5)}]
+            \node[draw, rectangle, minimum width=1.2cm, minimum height=0.6cm] (src) at (0, 2) {Data};
+            \node[draw, rectangle, minimum width=1.2cm, minimum height=0.6cm] (ifft) at (0, 0.5) {IFFT};
+            \node[draw, rectangle, minimum width=1.2cm, minimum height=0.6cm] (tx) at (0, -1) {TX};
+            \node[draw, rectangle, minimum width=1.2cm, minimum height=0.6cm] (rx) at (2.5, -1) {RX};
+            \node[draw, rectangle, minimum width=1.2cm, minimum height=0.6cm] (fft) at (2.5, 0.5) {FFT};
+            \node[draw, rectangle, minimum width=1.2cm, minimum height=0.6cm] (out) at (2.5, 2) {Output};
+            
+            \draw[->] (src) -- (ifft);
+            \draw[->] (ifft) -- (tx);
+            \draw[->] (tx) -- (rx);
+            \draw[->] (rx) -- (fft);
+            \draw[->] (fft) -- (out);
+            
+            \node[font=\small] at (1.25, -2.2) {OFDM System};
+        \end{scope}
+    \end{tikzpicture}
+\end{figure}
+\subsubsection{Sottocarriere ortogonali}
+Le \textbf{sottocarriere ortogonali} sono componenti fondamentali di OFDM:
 
-    Mobilità dell'utente è considerata, con supporto per handover tra celle.
+\begin{itemize}
+    \item \textbf{Ortogonalità:} due sottocarriere sono ortogonali quando la loro correlazione è nulla. Questo significa che l'energia di una sottocarriera non interferisce con le altre, permettendo di recuperare completamente i dati anche quando le bande si sovrappongono parzialmente in frequenza.
+    
+    \item \textbf{Spacing:} le sottocarriere sono distanziate in frequenza in modo preciso. Se una sottocarriera ha frequenza $f_i$, la successiva avrà frequenza $f_i + \Delta f$, dove $\Delta f$ è lo spacing tra le sottocarriere.
+    
+    \item \textbf{Numero di sottocarriere:} OFDM divide la banda disponibile in centinaia o migliaia di sottocarriere, ognuna a bassa velocità di trasmissione, ma insieme raggiungono un'alta velocità complessiva.
+    
+    \item \textbf{Implementazione:} le sottocarriere vengono generate e combinate usando la \textbf{Inverse Fast Fourier Transform (IFFT)} al trasmettitore, e separate usando la \textbf{Fast Fourier Transform (FFT)} al ricevitore.
+    
+    \item \textbf{Vantaggi dell'ortogonalità:} permette di utilizzare la banda più efficientemente rispetto a FDM tradizionale, riducendo gli spazi di guardia e aumentando la capacità del canale.
+\end{itemize}
+\subsubsection{Spaziatura delle carry}
+La spaziatura tra le sottocarriere è un parametro critico in OFDM che influenza l'efficienza spettrale e la robustezza del sistema.
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[scale=0.85]
+        % SPAZIATURA AMPIA
+        \begin{scope}[shift={(0,0)}]
+            \draw[->] (0,0) -- (8,0) node[right] {$f$};
+            \draw[->] (0,0) -- (0,3) node[above] {Amplitude};
+            \node[below] at (4,-0.7) {Spaziatura Ampia: $\Delta f$ grande};
+            
+            % Sottocarriere con spazi ampi
+            \foreach \x in {1,2.5,4,5.5,7} {
+                \draw[thick, blue] (\x, 0) -- (\x, 1.8);
+                \filldraw[fill=blue!20, opacity=0.5] (\x-0.4, 0) -- (\x-0.4, 1.8) -- (\x+0.4, 1.8) -- (\x+0.4, 0) -- cycle;
+            }
+            
+            % Spazi vuoti evidenziati
+            \draw[dashed, red, thin] (1.4, -0.3) -- (1.4, 2.2);
+            \draw[dashed, red, thin] (2.1, -0.3) -- (2.1, 2.2);
+            \node[red, font=\tiny] at (1.75, 2.5) {Spreco di banda};
+        \end{scope}
+        
+        % SPAZIATURA STRETTA
+        \begin{scope}[shift={(0,-4)}]
+            \draw[->] (0,0) -- (8,0) node[right] {$f$};
+            \draw[->] (0,0) -- (0,3) node[above] {Amplitude};
+            \node[below] at (4,-0.7) {Spaziatura Stretta: $\Delta f$ piccolo (Ortogonale)};
+            
+            % Sottocarriere con spazi ridotti (quasi adiacenti)
+            \foreach \x in {1,1.5,2,2.5,3,3.5,4,4.5,5,5.5,6,6.5,7} {
+                \draw[thick, blue] (\x, 0) -- (\x, 1.8);
+                \filldraw[fill=blue!20, opacity=0.5] (\x-0.2, 0) -- (\x-0.2, 1.8) -- (\x+0.2, 1.8) -- (\x+0.2, 0) -- cycle;
+            }
+            
+            % Evidenziazione dell'efficienza
+            \node[green!60!black, font=\tiny] at (4, 2.5) {Utilizzo efficiente della banda};
+        \end{scope}
+        
+        % TABELLA COMPARATIVA
+        \begin{scope}[shift={(9, -1.5)}]
+            \node[anchor=north west, font=\small, align=left] at (0, 1.5) {
+                \textbf{Vantaggi spaziatura stretta:}\\[3pt]
+                $\bullet$ Maggiore efficienza\\
+                \quad spettrale\\[3pt]
+                $\bullet$ Più sottocarriere\\
+                \quad nella stessa banda\\[3pt]
+                $\bullet$ Bitrate complessivo\\
+                \quad più elevato\\[3pt]
+                $\bullet$ Ortogonalità\\
+                \quad garantita
+            };
+        \end{scope}
+    \end{tikzpicture}
+\end{figure}
+
+Quando le sottocarriere sono distanziate con uno spacing $\Delta f$ sufficientemente piccolo, la loro ortogonalità è garantita dal fatto che il lobo principale di una sottocarriera coincide con il primo zero del lobo principale delle sottocarriere adiacenti. Questo permette di:
+
+\begin{itemize}
+    \item Utilizzare la banda disponibile in modo molto più efficiente rispetto a FDM tradizionale, dove è necessario uno spazio di guardia significativo tra i canali.
+    \item Aumentare il numero di sottocarriere nella stessa banda, incrementando la capacità complessiva del canale.
+    \item Evitare interferenze inter-carrier (ICI) grazie all'ortogonalità matematica delle sottocarriere.
+\end{itemize}
+
+
+
+\subsubsection{Fast Fourier Transform (FFT)}
+La \textbf{Fast Fourier Transform (FFT)} è un algoritmo efficiente per calcolare la trasformata di Fourier discreta (DFT) di una sequenza di $N$ campioni:
+\begin{equation}
+    X[k] = \sum_{n=0}^{N-1} x[n] e^{-j 2\pi k n / N}
+\end{equation}
+dove $k = 0, 1, \ldots, N-1$ rappresenta le componenti di frequenza.
+
+La complessità computazionale della FFT è $O(N \log N)$ rispetto a $O(N^2)$ della DFT diretta, rendendola essenziale per applicazioni in tempo reale. La FFT divide il problema in sottoproblemi più piccoli usando l'algoritmo di Cooley-Tukey.
+
+\subsubsection{Inverse Fast Fourier Transform (IFFT)}
+La \textbf{Inverse Fast Fourier Transform (IFFT)} è l'algoritmo inverso della FFT, che converte i dati dal dominio della frequenza al dominio del tempo:
+\begin{equation}
+    x[n] = \frac{1}{N} \sum_{k=0}^{N-1} X[k] e^{j 2\pi k n / N}
+\end{equation}
+
+L'IFFT ha la stessa complessità $O(N \log N)$ della FFT e permette di ricostruire il segnale originale dalle sue componenti di frequenza.
+
+\textbf{Applicazione in OFDM:} al trasmettitore, l'IFFT combina i dati modulati su ogni sottocarriera in un unico segnale nel dominio del tempo; al ricevitore, la FFT separa le sottocarriere dal segnale ricevuto, estraendo i dati originali. Questa coppia FFT/IFFT è il cuore dei sistemi OFDM moderni.
+
+\clearpage
+\subsection{Synchronous Time Division Multiplexing (TDM)}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.9]
+
+% Parametri
+\def\w{0.6}
+\def\h{1}
+
+% --- PRIMO FRAME ---
+\draw[fill=red!60] (0.3,0) rectangle ++(\w,\h);
+\node at (0.6,0.5) {\small 0};
+
+\draw[fill=orange!60] (0.9,0) rectangle ++(\w,\h);
+\node at (1.2,0.5) {\small 1};
+
+\draw[fill=yellow!60] (1.5,0) rectangle ++(\w,\h);
+\node at (1.8,0.5) {\small 2};
+
+\node at (2.7,0.5) {$\cdots$};
+
+\draw[fill=green!60] (3.3,0) rectangle ++(\w,\h);
+\node at (3.6,0.5) {\small 29};
+
+\draw[fill=blue!60] (3.9,0) rectangle ++(\w,\h);
+\node at (4.2,0.5) {\small 30};
+
+% --- SECONDO FRAME (duplicato) ---
+\draw[fill=red!60] (4.5,0) rectangle ++(\w,\h);
+\node at (4.8,0.5) {\small 0};
+
+\draw[fill=orange!60] (5.1,0) rectangle ++(\w,\h);
+\node at (5.4,0.5) {\small 1};
+
+\draw[fill=yellow!60] (5.7,0) rectangle ++(\w,\h);
+\node at (6.0,0.5) {\small 2};
+
+\node at (6.8,0.5) {$\cdots$};
+
+\draw[fill=green!60] (7.3,0) rectangle ++(\w,\h);
+\node at (7.6,0.5) {\small 29};
+
+\draw[fill=blue!60] (7.9,0) rectangle ++(\w,\h);
+\node at (8.2,0.5) {\small 30};
+
+% Linea del tempo
+\draw[->] (0,0) -- (11,0) node[right] {$t$};
+
+% Etichetta frame
+\draw[<->] (0.3,-0.9) -- (4.5,-0.9);
+\node at (2.4,-0.4) {Trama (125 $\mu$s)};
+
+\draw[<->] (4.5,-0.9) -- (8.5,-0.9);
+\node at (6.6,-0.4) {Trama (125 $\mu$s)};
+
+\end{tikzpicture}
+\end{figure}
+
+\begin{itemize}
+    \item Tecnica di multiplexing digitale che divide il tempo disponibile in slot temporali fissi, assegnando a ciascuna sorgente uno slot temporale specifico.
+    \item Viene suddiviso il tempo tra le sorgenti in modo sincrono, con ogni sorgente che trasmette i suoi dati solo durante il suo slot temporale, e rimane inattiva durante gli altri slot.
+    \item La sincronizzazione tra le sorgenti è essenziale per garantire che i dati vengano trasmessi nei momenti giusti, evitando collisioni e perdite di dati.
+    \item Il primo slot temporale di ogni trama è riservato per la sincronizzazione, e le trame vengono trasmesse a intervalli regolari (ad esempio, ogni 125 microsecondi).
+    \item E' possibile con qualche difficoltà di multiplezzare più sorgenti con slot temporali di lunghezza diversa, ma in generale si preferisce mantenere slot di lunghezza fissa per semplificare la gestione del multiplexing.   
+    \item TDM è ampiamente utilizzato nelle reti di telecomunicazione tradizionali, come le reti telefoniche, dove ogni chiamata viene assegnata a uno slot temporale specifico su un canale condiviso.
+    \begin{itemize}
+        \item E' comoda per reti a commutazione di circuito, dove la capacità del canale è dedicata a una singola comunicazione per tutta la durata della connessione.
+        \item Non è adatta per reti a commutazione di pacchetto, dove la capacità del canale viene condivisa dinamicamente tra più comunicazioni, e i dati vengono trasmessi in pacchetti di dimensione variabile. In questo caso, tecniche di multiplexing asincrono come il packet switching sono più efficienti.
+    \end{itemize}
+    \item Lo standard usa un bit rate fisso di 2.048 Mbps, con 32 canali da 64 Kbps ciascuno (30 per i dati, 1 per la sincronizzazione, 1 per la segnalazione).
+\end{itemize}
+
+\subsection{Asyncronous Time Division Multiplexing (ATDM)}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.9]
+
+% Altezza dei rettangoli
+\def\h{1}
+
+% --- Rettangolo blu di evidenza attorno al pacchetto 0 ---
+\draw[fill=blue!30, opacity=0.3, rounded corners] (0.1, -0.2) rectangle ++(2.6,1.4);
+\node at (0.75,1.5) {\small Pacchetto};
+
+% --- Pacchetti ATDM con dimensione diversa ---
+\draw[fill=red!60] (0.3,0) rectangle ++(0.8,\h);
+\node at (0.7,0.5) {\small 0};
+\draw[fill=yellow!60] (1.1,0) rectangle ++(1.4,\h);
+
+\draw[fill=orange!60] (3,0) rectangle ++(0.8,\h);
+\node at (3.4,0.5) {\small 1};
+\draw[fill=yellow!60] (3.8, 0) rectangle ++(0.5,\h);
+
+\draw[fill=yellow] (5,0) rectangle ++(0.8,\h);
+\node at (5.3,0.5) {\small 2};
+\draw[fill=yellow!60] (5.8,0) rectangle ++(2.5,\h);
+
+\draw[fill=green!60] (9,0) rectangle ++(0.8,\h);
+\node at (9.4,0.5) {\small 3};
+\draw[fill=yellow!60] (9.8,0) rectangle ++(1,\h);
+
+\draw[fill=blue!60] (10.8,0) rectangle ++(0.8,\h);
+\node at (11.2,0.5) {\small 4};
+\draw[fill=yellow!60] (11.6,0) rectangle ++(1.2,\h);
+
+\draw[fill=purple!60] (13.5,0) rectangle ++(0.8,\h);
+\node at (13.9,0.5) {\small 5};
+\draw[fill=yellow!60] (14.3,0) rectangle ++(0.3,\h);
+
+% Linea del tempo
+\draw[->] (0,0) -- (15,0) node[right] {$t$};
+
+% Etichetta generale
+\node at (7.5,-0.5) {Pacchetti ATDM con dimensione variabile};
+
+\end{tikzpicture}
+\end{figure}
+
+\begin{itemize}
+\item Tecnica di multiplexing digitale che divide il tempo disponibile in slot temporali dinamici, assegnando a ciascuna sorgente uno slot in base alla domanda.
+\item La suddivisione del tempo tra le sorgenti avviene in modo asincrono: ogni sorgente trasmette i propri dati solo quando ne ha, rimanendo inattiva altrimenti.
+\item I pacchetti contengono negli header informazioni come sorgente, destinazione e lunghezza del pacchetto, permettendo al demultiplexer di separare correttamente i dati.
+\item La sincronizzazione tra le sorgenti è meno critica rispetto al TDM tradizionale, poiché i dati vengono trasmessi in pacchetti di dimensione variabile e la gestione del multiplexing è più flessibile.
+\item Il formato a pacchetti permette di identificare chiaramente l’inizio di ciascun pacchetto, garantendo la sincronizzazione logica tra trasmittente e ricevente.
+\item I pacchetti possono avere dimensione:
+\begin{itemize}
+\item Fissa (ATM): tutti i pacchetti hanno la stessa dimensione, semplificando la gestione del multiplexing, ma potenzialmente sprecando banda se i dati sono inferiori alla dimensione del pacchetto.
+\item Variabile (IP): i pacchetti hanno dimensione diversa in base alla quantità di dati da trasmettere, ottimizzando l’uso della banda, ma richiedendo una gestione più complessa.
+\end{itemize}
+\item L’ATDM è adatto a reti a commutazione di pacchetto, dove la capacità del canale viene condivisa dinamicamente tra più comunicazioni, e i dati vengono trasmessi in pacchetti di dimensione variabile.
+\item Esempi di ATDM includono:
+\begin{itemize}
+\item \textbf{Dimensione fissa (ATM):} Tecniche di packet switching utilizzate nelle reti ATM .
+\item \textbf{Dimensione variabile (IP):} Tecniche di packet switching utilizzate nelle reti IP .
+\item \textbf{Dimensione variabile (Slotted ALOHA):} Tecnica di accesso multiple utilizzata nelle reti wireless.
+\end{itemize}
+\item Sorgenti a diversi bit rate possono essere facilmente multiplexate insieme, con pacchetti di dimensione variabile che permettono di adattare la trasmissione alla quantità di dati da inviare, migliorando l’efficienza complessiva del sistema.
+\end{itemize}
+
+\subsection{Statistical Multiplexing}
+\begin{itemize}
+    \item Tecnica di multiplexing digitale che condivide la capacità del canale tra più sorgenti in modo dinamico, basandosi sulla statistica del traffico generato dalle sorgenti stesse.
+    \item La suddivisione del tempo tra le sorgenti avviene in modo asincrono, con ogni sorgente che trasmette i propri dati solo quando ne ha, e la capacità del canale viene allocata dinamicamente in base alla domanda.
+    \item Usato quando le sorgenti generano traffico in modo imprevedibile nel tempo, e la domanda di banda varia nel tempo, come nelle reti a commutazione di pacchetto.
+    \item Si può lavorare a diversi livelli di granularità, a seconda della strategia di allocazione della capacità del canale.
+    \item Si possono realizzare diversi gradi di multiplexing statistico.
+\end{itemize}
+
+\subsubsection{Esempio}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1]
+
+% Assi
+\draw[->] (0,0) -- (7,0) node[right] {$t$};
+\draw[->] (0,0) -- (0,3) node[above] {Mbit/s};
+
+% Curva del traffico
+\draw[thick, smooth, domain=0:6.5, samples=150] 
+    plot (\x,{1+0.7*sin(3*\x r) + 0.3*cos(1.8*\x r)});
+
+% Linee tratteggiate per Peak e Average rate
+\draw[dashed] (0,2) -- (7,2) node[right] {Peak rate};
+\draw[dashed] (0,1) -- (7,1) node[right] {Average rate};
+
+% Etichette punti di riferimento (opzionali)
+\node at (0,1) [left] {1};
+\node at (0,2) [left] {2};
+
+\end{tikzpicture}
+\end{figure}
+
+\begin{itemize}
+    \item Sorgenti multiple con 2 Mbit/s di picco e 1 Mbit/s di media possono essere multiplexate insieme su un canale a 100 MBit/s, con la capacità del canale allocata dinamicamente in base alla domanda.
+    \item In questo caso avremmo un massimo di 100 sorgenti, avremmo quindi un alto grado di multiplexing statistico $\rightarrow$ Alta perdita ma il canale è di media utilizzato al 100\% della sua capacità, Ma in pratica il numero di sorgenti che possono essere multiplexate insieme dipende dalla statistica del traffico generato dalle sorgenti stesse, e dalla capacità del canale disponibile. 
+    \item Di media però potremmo anche avere 50 sorgenti, non avremmo quindi un multiplexing statisco $\rightarrow$ Bassa perdita o nulla, ma il canale è di media utilizzato al 50\% della sua capacità.
+\end{itemize}
+
+\subsection{Code Division Multiplexing}
+
+\begin{figure}[H]
+    \centering
+\begin{tikzpicture}[>=Stealth, thick]
+
+% --- Signal Si ---
+\draw[->] (0,-0.5) -- (6,-0.5) node[right] {};
+
+\draw (0,0) -- (0,1) -- (2,1) -- (2,0) -- (4,0) -- (4,1);
+\node at (1,1.4) {1};
+\node at (3,0.4) {0};
+\node at (2,-1) {Signal $S_i$};
+
+% --- Multiplier ---
+\coordinate (mul) at (6.5,-0.5);
+\draw (mul) circle (0.5);
+% X centrata
+\draw ($(mul)+(-0.35,-0.35)$) -- ($(mul)+(0.35,0.35)$);
+\draw ($(mul)+(-0.35,0.35)$) -- ($(mul)+(0.35,-0.35)$);
+
+% --- Code Ci ---
+\draw[->] (6.5,-1.7) -- (6.5,-1);
+% --- Code Ci ---
+\draw (4.5,-3) -- (8.5,-3) node[right] {Code $C_i$};
+
+% onda non omogenea con chip di lunghezza variabile
+\draw 
+(4,-2) -- (4.3,-2) -- (4.3,-3) -- (4.9,-3) -- (4.9,-2)
+-- (5.3,-2) -- (5.3,-3) -- (6.1,-3) -- (6.1,-2)
+-- (6.5,-2) -- (6.5,-3) -- (7.0,-3) -- (7.0,-2)
+-- (7.8,-2) -- (7.8,-3) -- (8.0,-3) -- (8.0,-2);
+
+\draw[dashed] (4.5,-1.8) -- (4.5,-3.2);
+\draw[dashed] (5.1,-1.8) -- (5.1,-3.2);
+\draw[dashed] (5.5,-1.8) -- (5.5,-3.2);
+\draw[dashed] (6.3,-1.8) -- (6.3,-3.2);
+\draw[dashed] (6.7,-1.8) -- (6.7,-3.2);
+\draw[dashed] (7.2,-1.8) -- (7.2,-3.2);
+\draw[dashed] (8.0,-1.8) -- (8.0,-3.2);
+\draw[dashed] (8.2,-1.8) -- (8.2,-3.2);
+
+\draw[fill=purple!20, rounded corners] (3.8,-3.6) rectangle (8.2,-4);
+\node at (6,-3.8) {\small Univoco};
+
+% livelli +1 e -1 spostati a sinistra
+\node at (3.8,-1.8) {$+1$};
+\node at (,-3.2) {$-1$};
+
+% --- Output signal ---
+\draw[->] (7, -0.5) -- (13, -0.5) node[right] {Transmitted Sequence};
+
+\draw (12,1) -- (12.5,1) -- (12.5,0) -- (13,0) -- (13,1)
+      -- (13.5,1) -- (13.5,0) -- (14,0) -- (14,1) -- (14.5,1);
+
+\end{tikzpicture}
+\end{figure}
+\begin{itemize}
+    \item È principalmente utilizzato nei sistemi di comunicazione wireless:
+    \begin{itemize}
+        \item Una stazione trasmittente invia dati a più stazioni riceventi, e si desidera multiplexare i segnali provenienti da diverse sorgenti su un unico canale condiviso.
+        \item Le condizioni del canale possono variare rapidamente e la richiesta di banda è spesso dinamica e imprevedibile.
+    \end{itemize}
+    \item Il funzionamento si basa sull'ortogonalità dei codici.
+\end{itemize}
+
+\subsubsection{Codice}
+Un codice $C_i$ è una sequenza di chip (bit) che rappresenta un identificatore univoco per la sorgente $i$. I codici sono progettati in modo che siano ortogonali tra loro, il che significa che la correlazione tra due codici diversi è zero. Questo permette al ricevitore di distinguere i segnali provenienti da diverse sorgenti anche quando vengono trasmessi simultaneamente sullo stesso canale.
+I chip sono creati, per esempio, usando una modulazione a 2 livelli, la quale crea i chip.\\\\
+\textbf{Chip:} Una sequenza di bit che rappresenta un codice. La lunghezza del chip è la durata di ogni bit nel codice, e la lunghezza del codice è il numero totale di chip che compongono il codice. La lunghezza del codice determina il numero di codici univoci disponibili e la capacità del sistema di multiplexing.
+
+Il segnale da trasmettere $S_i$ viene moltiplicato per il codice $C_i$ della sorgente $i$, creando una sequenza di chip che viene trasmessa sul canale condiviso. Al ricevitore, la correlazione tra il segnale ricevuto e i codici conosciuti permette di estrarre i dati originali da ciascuna sorgente, anche in presenza di interferenze da altre sorgenti. Questo è permesso perchè essendo i codici ortogonali tra di loro, il loro prodotto scalare: $C_i \ * \ C_j \ = \ 0, \quad$ se $i \neq j$. 
+\\
+\begin{itemize}
+    \item Tutti i segnali trasmessi vengono combinati insieme creando un segnale aggregato, e il ricevitore utilizza la correlazione con i codici per separare i segnali provenienti da diverse sorgenti.
+    \item Quando uno dei ricevitori vuole estrarre i dati della sorgente $i$, calcola la correlazione tra il segnale ricevuto e il codice $C_i$. Se la correlazione è alta, significa che il segnale contiene dati dalla sorgente $i$, altrimenti no.
+    \item Moltiplica allora il segnale ricevuto per il codice $C_i$ e integra il risultato per estrarre i dati della sorgente $i$.
+\end{itemize}
+
+\subsubsection{Esempio}
+\textbf{Codici ortogonali (esempio con 4 sorgenti):}
+
+Si consideri un sistema con 4 sorgenti (A, B, C, D) e codici di lunghezza 8 chip. Ogni codice viene generato convertendo i bit in valori $+1$ e $-1$:
+
+\begin{equation*}
+\begin{aligned}
+C_A = 00011011 \quad &\Rightarrow \quad C_A = [-1, -1, -1, 1, 1, -1, 1, 1] \\
+C_B = 00101110 \quad &\Rightarrow \quad C_B = [-1, -1, 1, -1, 1, 1, 1, -1] \\
+C_C = 01011100 \quad &\Rightarrow \quad C_C = [-1, 1, -1, 1, 1, 1, -1, -1] \\
+C_D = 01000010 \quad &\Rightarrow \quad C_D = [-1, 1, -1, -1, -1, -1, 1, -1]
+\end{aligned}
+\end{equation*}
+
+dove il bit 0 viene mappato a $-1$ e il bit 1 viene mappato a $+1$.
+
+\textbf{Verifica dell'ortogonalità:}
+
+L'ortogonalità tra i codici viene verificata calcolando il prodotto scalare normalizzato. Due codici sono ortogonali se il loro prodotto scalare è zero:
+
+\begin{equation}
+\langle C_i, C_j \rangle = \sum_{k=1}^{N} C_i[k] \cdot C_j[k] = 0 \quad \text{per } i \neq j
+\end{equation}
+
+Calcoliamo alcuni prodotti scalari:
+
+\begin{equation*}
+\begin{aligned}
+\langle C_A, C_B \rangle &= (-1)(-1) + (-1)(-1) + (-1)(1) + (1)(-1) + (1)(1) \\
+&\quad + (-1)(1) + (1)(1) + (1)(-1) \\
+&= 1 + 1 - 1 - 1 + 1 - 1 + 1 - 1 = 0 \quad \checkmark
+\end{aligned}
+\end{equation*}
+
+\begin{equation*}
+\begin{aligned}
+\langle C_A, C_C \rangle &= (-1)(-1) + (-1)(1) + (-1)(-1) + (1)(1) + (1)(1) \\
+&\quad + (-1)(1) + (1)(-1) + (1)(-1) \\
+&= 1 - 1 + 1 + 1 + 1 - 1 - 1 - 1 = 0 \quad \checkmark
+\end{aligned}
+\end{equation*}
+
+\begin{equation*}
+\begin{aligned}
+\langle C_B, C_D \rangle &= (-1)(-1) + (-1)(1) + (1)(-1) + (-1)(-1) + (1)(-1) \\
+&\quad + (1)(-1) + (1)(1) + (-1)(-1) \\
+&= 1 - 1 - 1 + 1 - 1 - 1 + 1 + 1 = 0 \quad \checkmark
+\end{aligned}
+\end{equation*}
+\\
+\textbf{Autocorrelazione:} \\
+L'autocorrelazione di un codice (prodotto scalare con se stesso) deve essere pari alla lunghezza del codice:
+
+\begin{equation*}
+\langle C_A, C_A \rangle = (-1)^2 + (-1)^2 + (-1)^2 + (1)^2 + (1)^2 + (-1)^2 + (1)^2 + (1)^2 = 8 \quad \checkmark
+\end{equation*}
+
+Questa proprietà garantisce che il ricevitore possa estrarre correttamente il segnale della sorgente desiderata dalla trasmissione aggregata.
+
+\subsubsection{Esempio di trasmissione}
+
+    Supponiamo che le sorgenti trasmettano simultaneamente:
+    \begin{itemize}
+        \item Sorgente A trasmette 0 (modulato come $-1$)
+        \item Sorgente B trasmette 1 (modulato come $1$)
+        \item Sorgente C trasmette 1 (modulato come $1$)
+        \item Sorgente D non trasmette (modulato come $0$)
+    \end{itemize}
+
+\begin{equation}
+S_{\text{ricevuto}} = (-1) \cdot C_A + (1) \cdot C_B + (1) \cdot C_C + (0) \cdot C_D
+\end{equation}
+
+Il segnale si somma in aria:
+
+\begin{equation*}
+\begin{array}{c|cccccccc}
+ & 1 & 1 & 1 & -1 & -1 & 1 & -1 & -1 \\
++ & -1 & -1 & 1 & -1 & 1 & 1 & 1 & -1 \\
++ & -1 & 1 & -1 & 1 & 1 & 1 & -1 & -1 \\
+\hline
+ & -1 & 1 & 1 & -1 & 1 & 3 & -1 & -3
+\end{array}
+\quad \text{Segnale ricevuto } R
+\end{equation*}
+
+\noindent dove:
+\begin{itemize}
+    \item Riga 1: Sequenza trasmessa da A ($-1 \cdot C_A$)
+    \item Riga 2: Sequenza trasmessa da B ($1 \cdot C_B$)
+    \item Riga 3: Sequenza trasmessa da C ($1 \cdot C_C$)
+    \item Riga 4: Somma risultante
+\end{itemize}
+
+Questo mi permette di filtrare il segnale solo a carti destinatari, usando la correlazione con i codici per estrarre i dati originali di ciascuna sorgente, anche in presenza di interferenze da altre sorgenti.
+
+Piu destinatari ci sono, più i codici sono lunghi e meno trhoughput si ha, ma più è robusto contro il rumore.
+Per estrarre il segnale di A, il ricevitore calcola la correlazione con $C_A$:
+
+\begin{equation}
+\langle S_{\text{ricevuto}}, C_A \rangle = (-1) \cdot 8 + (1) \cdot 0 + (1) \cdot 0 + (0) \cdot 0 = -8
+\end{equation}
+
+Il risultato negativo indica che A ha trasmesso il bit 0. 
+
+\begin{equation}
+\langle S_{\text{ricevuto}}, C_B \rangle = (-1) \cdot 0 + (1) \cdot 8 + (1) \cdot 0 + (0) \cdot 0 = 8
+\end{equation}
+
+Il risultato positivo indica che B ha trasmesso il bit 1.
+
+\begin{equation}
+\langle S_{\text{ricevuto}}, C_C \rangle = (-1) \cdot 0 + (1) \cdot 0 + (1) \cdot 8 + (0) \cdot 0 = 8
+\end{equation}
+
+Il risultato positivo indica che C ha trasmesso il bit 1.
+
+\begin{equation}
+\langle S_{\text{ricevuto}}, C_D \rangle = (-1) \cdot 0 + (1) \cdot 0 + (1) \cdot 0 + (0) \cdot 8 = 0
+\end{equation}
+
+Il risultato zero indica che D non ha trasmesso (bit 0). Grazie all'ortogonalità, i segnali delle altre sorgenti non interferiscono.
+
+
+\begin{equation*}
+\langle C_A, C_A \rangle = (-1)^2 + (-1)^2 + (-1)^2 + (1)^2 + (1)^2 + (-1)^2 + (1)^2 + (1)^2 = 8 \quad \checkmark
+\end{equation*}
+
+Questa proprietà garantisce che il ricevitore possa estrarre correttamente il segnale della sorgente desiderata dalla trasmissione aggregata.
+
+\textbf{Concludendo:}
+\begin{itemize}
+    \item Tutti i segnali trasmessi vengono combinati insieme creando un segnale aggregato, e il ricevitore utilizza la correlazione con i codici per separare i segnali provenienti da diverse sorgenti.
+    \item Quando uno dei ricevitori vuole estrarre i dati della sorgente $i$, calcola la correlazione tra il segnale ricevuto e il codice $C_i$. Se la correlazione è alta, significa che il segnale contiene dati dalla sorgente $i$, altrimenti no.
+    \item Moltiplica allora il segnale ricevuto per il codice $C_i$ e integra il risultato per estrarre i dati della sorgente $i$.
+\end{itemize}
+
+\subsection{Accesso multiplo}
+\begin{itemize}
+    \item Viene condivisa la capacità del canale tra più sorgenti che vogliono accedere al canale contemporaneamente.
+    \item Più sorgenti connesse allo stesso mezzo di comunicazione condiviso possono trasmettere i loro dati, e il sistema di accesso multiplo gestisce le collisioni e garantisce che i dati vengano trasmessi in modo efficiente.
+    \item Questo tipo di multiplexing è particolarmente importante nelle reti wireless, dove più dispositivi possono tentare di trasmettere contemporaneamente su un canale condiviso. 
+    \item Il canale radio è un mezzo condiviso, e senza un meccanismo di accesso multiplo per natura, le trasmissioni di diversi dispositivi potrebbero interferire tra loro, causando collisioni e perdita di dati.
+\end{itemize}
+
+\subsubsection{Classificazione dei protocolli di accesso multiplo}
+
+\begin{itemize}
+    \item \textbf{Accesso multiplo}
+    \begin{itemize}
+        \item \textbf{Channelization} (Accesso pianificato)
+        \begin{itemize}
+            \item \textbf{Frequency Division Multiple Access (FDMA):} ogni sorgente trasmette su una frequenza diversa.
+            \item \textbf{Time Division Multiple Access (TDMA):} ogni sorgente trasmette in uno slot temporale diverso.
+            \item \textbf{Code Division Multiple Access (CDMA):} ogni sorgente trasmette con un codice ortogonale diverso.
+        \end{itemize}
+        
+        \item \textbf{Random Access} (Accesso casuale)
+        \begin{itemize}
+            \item \textbf{Famiglia Aloha:}
+            \begin{itemize}
+                \item \textbf{Aloha (Non sincronizzato):} le sorgenti trasmettono quando hanno dati, senza sincronizzazione.
+                \item \textbf{Aloha con slot:} le sorgenti trasmettono all'inizio di uno slot temporale sincronizzato.
+            \end{itemize}
+            \item \textbf{Famiglia CSMA (Accesso multiplo con rilevamento della portante):}
+            \begin{itemize}
+                \item \textbf{CSMA:} le sorgenti ascoltano il canale prima di trasmettere, per evitare collisioni.
+                \item \textbf{CSMA/CD (Rilevamento di collisione):} se si verifica una collisione, la trasmissione viene interrotta e riprovata.
+                \item \textbf{CSMA/CA (Prevenzione di collisione):} prima di trasmettere, si invia un pacchetto di controllo per riservare il canale.
+            \end{itemize}
+        \end{itemize}
+        
+        \item \textbf{Controlled Access} (Accesso controllato)
+        \begin{itemize}
+            \item \textbf{Prenotazione:} le sorgenti richiedono uno slot temporale alla stazione centrale, che assegna il canale.
+            \item \textbf{Polling:} la stazione centrale interroga ciascuna sorgente per verificare se ha dati da trasmettere.
+            \item \textbf{Token Passing:} un token circola tra le sorgenti, permettendo la trasmissione solo a chi possiede il token.
+        \end{itemize}
+    \end{itemize}
+\end{itemize}
+
+\section{Mezzi di trasporto}
+\subsection{Mezzi di trasporto guidati e non guidati}
+\begin{itemize}
+    \item \textbf{Mezzi di trasporto guidati:} i segnali viaggiano lungo un percorso fisico definito, come cavi in rame, fibra ottica o cavi coassiali. Questi mezzi offrono una maggiore protezione contro le interferenze e una maggiore sicurezza, ma sono limitati dalla distanza e dalla capacità del mezzo:
+    \begin{itemize}
+        \item \textbf{Cavo coassiale:} struttura cilindrica progettata per trasmettere segnali ad alta frequenza con minima attenuazione e interferenza.
+                    \begin{enumerate}
+                            \item \textbf{Filo in rame (conduttore interno):} trasporta il segnale principale.
+                            \item \textbf{Isolante dielettrico:} separa il conduttore interno dalla schermatura.
+                            \item \textbf{Schermatura in rame (conduttore esterno):} protegge da interferenze esterne e riduce le radiazioni.
+                            \item \textbf{Guaina isolante esterna:} protegge il cavo da danni meccanici e ambientali.
+                    \end{enumerate}
+                    
+                    \begin{figure}[H]
+                                      \centering
+                                      \begin{tikzpicture}[scale=1.2]
+                                            % Sezione trasversale del cavo coassiale
+                                            \draw[->] (0,0) -- (5,0) node[right] {};
+                                            \draw[->] (0,0) -- (0,5) node[above] {Distance};
+                                            
+                                            % Guaina esterna (isolante esterno)
+                                            \filldraw[fill=gray!40, draw=black, line width=1.5pt] 
+                                                (2.5,2.5) circle (2.3);
+                                            \node[font=\small, anchor=west] at (5.2,3.5) {Guaina esterna};
+                                            
+                                            % Schermatura in rame (conduttore esterno)
+                                            \draw[fill=orange!60, draw=black, line width=1.5pt] 
+                                                (2.5,2.5) circle (2);
+                                            \node[font=\small, font=\bfseries, anchor=west] at (5.2,2.5) {Schermatura Cu};
+                                            
+                                            % Isolante dielettrico
+                                            \filldraw[fill=blue!30, draw=black, line width=1pt] 
+                                                (2.5,2.5) circle (1.2);
+                                            \node[font=\small, anchor=west] at (5.2,1.3) {Isolante};
+                                            
+                                            % Conduttore interno (filo in rame)
+                                            \filldraw[fill=orange!80, draw=black, line width=1.5pt] 
+                                                (2.5,2.5) circle (0.4);
+                                            \node[font=\small, font=\bfseries, text=white] at (2.5,2.5) {Cu};
+                                    
+                                      \end{tikzpicture}
+                                \end{figure}
+                    \noindent \textbf{Caratteristiche:}
+                    \begin{itemize}
+                            \item Impedenza caratteristica: tipicamente 50 \si{\ohm} o 75 \si{\ohm}
+                            \item Banda passante: fino a GHz (a seconda della qualità)
+                            \item Attenuazione: bassa rispetto ai doppini in rame
+                            \item Applicazioni: reti cable TV, reti Ethernet (10BASE5), reti telefoniche a lunga distanza
+                            \item Vantaggi: schermatura eccellente, bassa diafonia, elevata larghezza di banda
+                            \item Svantaggi: costo più elevato, minore flessibilità, difficoltà di installazione
+                    \end{itemize}
+        \item Doppino in rame   
+        \item Fibra ottica 
+        \item Cavo elettrico 
+    \end{itemize}
+    \item \textbf{Mezzi di trasporto non guidati:} i segnali viaggiano attraverso l'aria o lo spazio senza un percorso fisico definito, come nelle comunicazioni wireless (radio, microonde, infrarossi). Questi mezzi offrono una maggiore flessibilità e mobilità, ma sono più suscettibili alle interferenze e alla perdita di segnale.
+    \item La scelta del mezzo di trasporto dipende da vari fattori, tra cui la distanza da coprire, la quantità di dati da trasmettere, il costo, la sicurezza e l'ambiente in cui si opera.
+    \item Le reti ad accesso fisso utilizzano principalmente mezzi di trasporto guidati, come cavi in rame o fibra ottica, per connettere gli utenti finali alla rete di trasporto. Le reti wireless, invece, utilizzano mezzi di trasporto non guidati per fornire connettività senza fili agli utenti.
+\end{itemize}
+
+\section{Trasmissioni guidate}
+\subsection{Doppini in rame}
+\begin{itemize}
+    \item Un doppino in rame è fatto da due fili di rame isolati, intrecciati insieme per ridurre le interferenze elettromagnetiche. Viene comunemente utilizzato nelle reti telefoniche e nelle reti DSL per la trasmissione di dati a banda larga.
+    \item Un paio di doppini in parallelo fungono da antenne per trasmettere e ricevere segnali elettrici, e la loro configurazione a coppia intrecciata aiuta a ridurre le interferenze elettromagnetiche e la diafonia tra i fili.    
+    \item Intrecciare i fili in questo modo permette di bilanciare le interferenze, poiché le interferenze che colpiscono un filo tendono a essere compensate dalle interferenze che colpiscono l'altro filo, migliorando la qualità del segnale trasmesso.
+    \item In un fascio di doppini, i fili sono organizzati in coppie, e ogni coppia è intrecciata insieme. Questo aiuta a ridurre le interferenze tra le coppie adiacenti, migliorando ulteriormente la qualità del segnale. 
+    \item I doppini in rame sono classificati in base alla loro capacità di trasmissione e alla distanza massima supportata, con categorie che vanno da Cat 1 (per telefonia) a Cat 8 (per reti ad alta velocità):
+    \begin{itemize}
+        \item \textbf{Cat 6:} 250MHz, fino a 10 Gbps(1000BASE-T, Gigabit ethernet) su distanze fino a 55 metri.
+        \item \textbf{Cat 6a:} 500MHz, fino a 10 Gbps(10GBASE-T, 10 Gigabit ethernet) su distanze fino a 100 metri.
+        \item \textbf{Cat 7:} 600MHz, fino a 10 Gbps(10GBASE-T, 10 Gigabit ethernet) su distanze fino a 100 metri, con schermatura migliorata per ridurre ulteriormente le interferenze. 
+        \item \textbf{Cat 7a:} 1000MHz, fino a 10 Gbps(10GBASE-T, 10 Gigabit ethernet) su distanze fino a 100 metri, con schermatura migliorata per ridurre ulteriormente le interferenze.
+        \item \textbf{Cat 8:} 2000MHz, fino a 25 Gbps o 40 Gbps(25GBASE-T, 40GBASE-T) su distanze fino a 30 metri, progettato per data center e applicazioni ad alta velocità.
+    \end{itemize}
+        \item I doppini in rame formano la base delle reti di accesso telefonico e ADSL/VDSL, come vedremo più avanti
+        \item Questo cablaggio, spesso molto vecchio, non può essere classificato secondo le categorie di cablaggio viste nella diapositiva precedente (standard di alta qualità)
+        \item La qualità dell'ambiente di trasmissione è molto variabile
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[
+    box/.style={draw, minimum width=2.5cm, minimum height=2.5cm},
+    smallbox/.style={draw, minimum width=1.2cm, minimum height=2cm},
+    line/.style={thick}
+]
+
+% Ground line
+\draw[line] (0,0) -- (14,0);
+
+% Home
+\node[box] (home) at (1.5,1.5) {};
+\node at (1.5,3.2) {Home};
+
+% Street cabinets
+\node[smallbox] (cab1) at (6,1.2) {};
+\node[smallbox] (cab2) at (9,1.2) {};
+\node at (7.5,3.2) {Street Cabinets};
+
+% Central Office
+\node[box] (co) at (13,1.5) {};
+\node at (13,3.2) {Central Office};
+
+% Connections
+\draw[line] (home.south) -- (home.south |- 0,0) -- (cab1.south |- 0,0);
+\draw[line] (cab1.south) -- (cab1.south |- 0,0) -- (cab2.south |- 0,0);
+\draw[line] (cab2.south) -- (cab2.south |- 0,0) -- (co.south |- 0,0);
+
+% Labels for pairs
+\node at (3.5,-0.7) {10--100 Pairs};
+\node at (7.5,-0.7) {400 Pairs};
+\node at (11,-0.7) {1200--2400 Pairs};
+
+\end{tikzpicture}
+\end{figure}
+
+\subsection{Fibra ottica}
+\begin{itemize}
+    \item Una fibra ottica è una fibra molto sottile, generalmente fatta di silice (vetro).
+    \item Può propagare luce nel vicino infrarosso con un'attenuazione eccezionalmente bassa.
+    \item Il principio di propagazione si basa sulla riflessione interna totale.
+    \item Nucleo di vetro piccolo circondato da uno strato di vetro di rivestimento con un indice di rifrazione inferiore.
+    \item La larghezza di banda teorica del mezzo è estremamente elevata (> 100 GHz).
+    \item Le fibre ottiche dominano la comunicazione nelle reti di trasporto (backbone).
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[scale=1.5]
+        % Sezione trasversale della fibra ottica
+        \draw[->] (0,0) -- (5,0) node[right] {};
+        \draw[->] (0,0) -- (0,5) node[above] {Distance};
+        
+        % Rivestimento esterno (cladding)
+        \filldraw[fill=gray!30, draw=black, line width=1.5pt] 
+            (2.5,2.5) circle (2.2);
+        \node[font=\small, anchor=west] at (4.9,3.5) {Cladding};
+        
+        % Nucleo (core)
+        \filldraw[fill=yellow!60, draw=black, line width=1.5pt] 
+            (2.5,2.5) circle (1.2);
+        \node[font=\small, font=\bfseries, anchor=west] at (4.9,2.5) {Core};
+    \end{tikzpicture}
+\end{figure}
+
+\subsubsection{Fibre ottiche monomodali e multimodali}
+
+\textbf{Fibre ottiche multimodali:}
+\begin{itemize}
+    \item Nucleo di 50\,$\mu$m di diametro.
+    \item Permettono molteplici modalità di propagazione della luce,
+          ognuna con velocità di propagazione diversa.
+    \item La dispersione modale risultante limita il prodotto banda-distanza.
+    \item Applicazioni: reti locali a breve distanza (LAN).
+    \item \textit{Vantaggio:} costo inferiore rispetto alle fibre monomodali.
+    \item \textit{Svantaggio:} limitazione sulla distanza massima di trasmissione.
+\end{itemize}
+
+\textbf{Fibre ottiche monomodali:}
+\begin{itemize}
+    \item Nucleo di 8--10\,$\mu$m di diametro.
+    \item Permettono una sola modalità di propagazione della luce,
+          evitando la dispersione modale.
+    \item Consentono prodotti banda-distanza molto più elevati rispetto
+          alle fibre multimodali.
+    \item Applicazioni: reti di trasporto a lunga distanza, backbone,
+          comunicazioni terrestri e sottomarine.
+    \item \textit{Vantaggio:} elevata capacità di trasmissione e distanza
+          massima molto maggiore.
+    \item \textit{Svantaggio:} costo più elevato; richiedono sorgenti luminose
+          più precise (laser).
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[scale=1, font=\small]
+
+    %% ----------------------------------------------------------
+    %%  Costanti comuni
+    %% ----------------------------------------------------------
+    \def\L{9.0}      % lunghezza cilindro (più lungo per mostrare i rimbalzi)
+    \def\Rcl{2.5}    % raggio cladding (125 µm)
+    \def\ex{0.3}     % semi-asse orizzontale ellisse
+
+    %% ==========================================================
+    %%  FIBRA MULTIMODALE  (50 / 125 µm)
+    %% ==========================================================
+    \def\Rco{1.0}    % raggio core (50 µm → 50/125 × 2.5 = 1.0)
+
+    % -- Corpo cladding --
+    \fill[gray!15] (0,-\Rcl) rectangle (\L,\Rcl);
+    \draw[black, line width=0.8pt]
+        (0,-\Rcl) -- (\L,-\Rcl)
+        (0, \Rcl) -- (\L, \Rcl);
+
+    % -- Corpo core --
+    \fill[white] (0,-\Rco) rectangle (\L,\Rco);
+    \draw[black, line width=0.8pt]
+        (0,-\Rco) -- (\L,-\Rco)
+        (0, \Rco) -- (\L, \Rco);
+
+    % -- Raggi di luce (riflessione totale interna) --
+    % Raggio 1: zigzag ampio (modo di ordine alto)
+    \draw[red, line width=0.9pt, ->, >=latex]
+        (0.5,  0.0) --
+        (2.0,  0.9) --
+        (3.5, -0.9) --
+        (5.0,  0.9) --
+        (6.5, -0.9) --
+        (8.0,  0.9);
+
+    % Raggio 2: zigzag stretto (modo di ordine basso)
+    \draw[blue, line width=0.9pt, ->, >=latex]
+        (0.5,  0.0) --
+        (2.5,  0.5) --
+        (4.5, -0.5) --
+        (6.5,  0.5) --
+        (8.5, -0.5);
+
+    % Raggio 3: quasi assiale (modo fondamentale)
+    \draw[green!60!black, line width=0.9pt, ->, >=latex]
+        (0.5, 0.0) -- (8.5, 0.15);
+
+    % -- Legenda raggi (multimodale) --
+    \node[red,   right=2pt, font=\scriptsize] at (9.5,  0.9)
+        {modo alto};
+    \node[blue,  right=2pt, font=\scriptsize] at (9.5, -0.5)
+        {modo basso};
+    \node[green!60!black, right=2pt, font=\scriptsize] at (9.5, 0.15)
+        {modo fond.};
+
+    % -- Faccia posteriore (destra) --
+    \draw[fill=gray!15, draw=black, line width=0.8pt]
+        (\L,0) ellipse ({\ex} and {\Rcl});
+    \draw[fill=white, draw=black, line width=0.8pt]
+        (\L,0) ellipse ({\ex} and {\Rco});
+
+    % -- Faccia anteriore (sinistra) --
+    \draw[fill=gray!15, draw=black, line width=0.8pt]
+        (0,0) ellipse ({\ex} and {\Rcl});
+    \draw[fill=white, draw=black, line width=0.8pt]
+        (0,0) ellipse ({\ex} and {\Rco});
+
+    % -- Quote --
+        \draw[dashed, gray!50, thin]
+            (\L,  \Rcl) -- (\L+2.4,  \Rcl)
+            (\L, -\Rcl) -- (\L+2.4, -\Rcl);
+        \draw[<->, >=latex, thin]
+            (\L+2.3, \Rcl) -- (\L+2.3, -\Rcl)
+            node[midway, right=2pt] {$125\,\mu\mathrm{m}$};
+
+        \draw[dashed, gray!50, thin]
+            (\L,  \Rco) -- (\L+4,  \Rco)
+            (\L, -\Rco) -- (\L+4, -\Rco);
+        \draw[<->, >=latex, thin]
+            (\L+4.1, \Rco) -- (\L+4.1, -\Rco)
+            node[midway, right=2pt] {$50\,\mu\mathrm{m}$};
+
+        % -- Etichette Core / Cladding --
+        \node[left=6pt] at (-\ex,  \Rcl*0.68) {Cladding};
+        \node[left=6pt] at (-\ex,  \Rco*0.55) {Core};
+
+        % -- Titolo --
+        \node[above=4pt, font=\normalsize\bfseries] at (\L/2, \Rcl)
+            {Fibra multimodale — riflessione totale interna};
+
+
+    %% ==========================================================
+    %%  FIBRA MONOMODALE  (8 / 125 µm) — traslata in basso
+    %% ==========================================================
+    \def\Rcos{0.16}   % raggio core (8/125 × 2.5 ≈ 0.16)
+    \def\oy{-7.0}     % offset verticale
+
+    % -- Corpo cladding --
+    \fill[gray!15] (0,{\oy-\Rcl}) rectangle (\L,{\oy+\Rcl});
+    \draw[black, line width=0.8pt]
+        (0,{\oy-\Rcl}) -- (\L,{\oy-\Rcl})
+        (0,{\oy+\Rcl}) -- (\L,{\oy+\Rcl});
+
+    % -- Corpo core --
+    \fill[white] (0,{\oy-\Rcos}) rectangle (\L,{\oy+\Rcos});
+    \draw[black, line width=1.0pt]
+        (0,{\oy-\Rcos}) -- (\L,{\oy-\Rcos})
+        (0,{\oy+\Rcos}) -- (\L,{\oy+\Rcos});
+
+    % -- Raggio di luce (unico modo, perfettamente assiale) --
+    \draw[red, line width=1.0pt, ->, >=latex]
+        (0.5, \oy) -- (8.5, \oy);
+
+    % -- Etichetta raggio --
+    \node[red, above=3pt, font=\scriptsize] at (\L/2, \oy)
+        {unico modo — propagazione assiale};
+
+    % -- Faccia posteriore (destra) --
+    \draw[fill=gray!15, draw=black, line width=0.8pt]
+        (\L,\oy) ellipse ({\ex} and {\Rcl});
+    \draw[fill=white, draw=black, line width=1.0pt]
+        (\L,\oy) ellipse ({\ex} and {\Rcos});
+
+    % -- Faccia anteriore (sinistra) --
+    \draw[fill=gray!15, draw=black, line width=0.8pt]
+        (0,\oy) ellipse ({\ex} and {\Rcl});
+    \draw[fill=white, draw=black, line width=1.0pt]
+        (0,\oy) ellipse ({\ex} and {\Rcos});
+
+    % -- Quote cladding 125 µm --
+    \draw[dashed, gray!50, thin]
+        (\L, {\oy+\Rcl}) -- (\L+0.7, {\oy+\Rcl})
+        (\L, {\oy-\Rcl}) -- (\L+0.7, {\oy-\Rcl});
+    \draw[<->, >=latex, thin]
+        (\L+0.6, {\oy+\Rcl}) -- (\L+0.6, {\oy-\Rcl})
+        node[midway, right=2pt] {$125\,\mu\mathrm{m}$};
+
+    % -- Quota core 8 µm (due frecce dal centro) --
+    \draw[dashed, gray!50, thin]
+        (\L, {\oy+\Rcos}) -- (\L+2.1, {\oy+\Rcos})
+        (\L, {\oy-\Rcos}) -- (\L+2.1, {\oy-\Rcos});
+    \draw[->, >=latex, thin]
+        (\L+2.0, \oy) -- (\L+2.0, {\oy+\Rcos});
+    \draw[->, >=latex, thin]
+        (\L+2.0, \oy) -- (\L+2.0, {\oy-\Rcos});
+    \node[right=2pt] at (\L+2.0, \oy) {$8\,\mu\mathrm{m}$};
+
+    % -- Etichette Core / Cladding --
+    \node[left=6pt] at (-\ex, {\oy+\Rcl*0.68})  {Cladding};
+    \node[left=6pt] at (-\ex, {\oy+\Rcos+0.30}) {Core};
+
+    % -- Titolo --
+    \node[above=4pt, font=\normalsize\bfseries] at (\L/2, {\oy+\Rcl})
+        {Fibra monomodale — propagazione diretta};
+
+    \end{tikzpicture}
+    \caption{Propagazione della luce nelle fibre ottiche: riflessione totale
+             interna con modi multipli (multimodale) e propagazione assiale
+             diretta (monomodale).}
+    \label{fig:fibre-propagazione}
+\end{figure}
+
+\begin{table}[H]
+    \centering
+    \caption{Confronto tra fibre ottiche multimodali e monomodali.}
+    \label{tab:fibre-ottiche}
+    \begin{tabular}{l c c}
+        \toprule
+        \textbf{Caratteristica}      & \textbf{Multimodale} & \textbf{Monomodale} \\
+        \midrule
+        Diametro nucleo              & 50\,$\mu$m           & 8--10\,$\mu$m       \\
+        Modalità di propagazione     & Molteplici           & Singola             \\
+        Dispersione                  & Alta (modale)        & Bassa               \\
+        Prodotto banda-distanza      & Basso                & Molto alto          \\
+        Distanza massima             & Fino a 2\,km         & Oltre 100\,km       \\
+        Costo                        & Inferiore            & Superiore           \\
+        Sorgente luminosa            & LED                  & Laser               \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsection{Trasmissione radio}
+\subsubsection{Spettro radio}
+Onde radio:
+\begin{itemize}
+    \item Lunghezza d'onda: 
+        \begin{equation}
+            \lambda = \frac{c}{f}(m)
+        \end{equation}
+        da 1 mm a 100 km
+    \item Frequenza:
+        \begin{equation}
+                        f(Hz)
+        \end{equation}
+        da 3 kHz a 300 GHz
+    \item Velocità di propagazione: 
+        \begin{equation}
+                        v = f \cdot \lambda (m/s)
+        \end{equation}
+        circa quella della luce: $3 \times 10^8$ m/s
+    \item Onda:
+        \begin{equation}
+                        s(t) = A \cdot \cos(2\pi f + \phi)
+        \end{equation}
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.5]{images/spettro_luce.png}
+        \caption{Spettro elettrromagnetico.}
+        \label{fig:spettro-luce}
+\end{figure}
+
+\begin{table}[H]
+    \centering
+    \caption{Classificazione delle bande di frequenza radio e relative applicazioni.}
+    \label{tab:spettro-radio}
+\begin{tabular}{l c c l}
+    \toprule
+    \textbf{Banda} & \textbf{Frequenza} & \textbf{Lunghezza d'onda} & \textbf{Applicazioni} \\
+    \midrule
+    ELF (Extremely Low Frequency) & 3--30 Hz & 100--10 km & Comunicazioni sottomarine \\
+    SLF (Super Low Frequency) & 30--300 Hz & 10--1 km & Comunicazioni militari \\
+    ULF (Ultra Low Frequency) & 300--3000 Hz & 1 km--100 m & Geofisica \\
+    VLF (Very Low Frequency) & 3--30 kHz & 100--10 km & Navigazione marina \\
+    LF (Low Frequency) & 30--300 kHz & 10--1 km & Radio AM lungo d'onda, beacon \\
+    MF (Medium Frequency) & 300 kHz--3 MHz & 1 km--100 m & Radio AM, radio mari \\ 
+    HF (High Frequency) & 3--30 MHz & 100--10 m & Radio amatoriale, short wave \\
+    VHF (Very High Frequency) & 30--300 MHz & 10--1 m & Radio FM, TV, aviazione \\
+    \rowcolor{purple!30} UHF (Ultra High Frequency) & 300 MHz--3 GHz & 1 m--100 mm & TV, GSM, WiFi, radar \\
+    \rowcolor{purple!30} SHF (Super High Frequency) & 3--30 GHz & 100--10 mm & Satellite, microonde \\
+    EHF (Extremely High Frequency) & 30--300 GHz & 10--1 mm & Comunicazioni millimetriche, 5G \\
+    \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsubsection{Reti Wireless Local Area (WLAN) e Fixed Wireless Access (FWA)}
+\begin{itemize}
+    \item 2,4 GHz – 5 GHz (banda non licenziata, SHF)
+    \item Interferenze con altri sistemi (forni a microonde, telecomandi, ecc.)
+    \item Nella banda dei 5 GHz attenuazione dovuta a pioggia e nebbia
+\end{itemize}
+
+\subsubsection{Reti di telefonia mobile (2G, 3G, 4G, 5G)}
+\begin{itemize}
+    \item 700 MHz – 2,6 GHz (UHF)
+    \item Con basse potenze emesse è possibile coprire fino a pochi chilometri e penetrare le pareti degli edifici
+\end{itemize}
+
+\subsubsection{Reti satellitari e reti mobili 5G (onde millimetriche per frequenze superiori a 25 GHz)}
+\begin{itemize}
+    \item 3 – 30 GHz (SHF)
+    \item Ampia larghezza di banda disponibile, ma forte attenuazione dovuta a effetti meteorologici (pioggia, nebbia, ecc.)
 \end{itemize}
 
 \section{Reti ad accesso fisso}
