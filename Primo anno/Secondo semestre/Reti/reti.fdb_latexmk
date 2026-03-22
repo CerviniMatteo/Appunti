@@ -1,5 +1,5 @@
 # Fdb version 4
-["pdflatex"] 1774202039.07999 "c:/Users/matte/Documents/Magistrale/Primo anno/Secondo semestre/Reti/reti.tex" "reti.pdf" "reti" 1774202041.87702 0
+["pdflatex"] 1774202110.23611 "c:/Users/matte/Documents/Magistrale/Primo anno/Secondo semestre/Reti/reti.tex" "reti.pdf" "reti" 1774202113.41586 0
   "C:/Users/matte/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map" 1774201750 81088 29d6fa367ac022d1b69251d68c0742e6 ""
   "C:/Users/matte/AppData/Local/MiKTeX/fonts/pk/ljfour/jknappen/ec/dpi600/ecbx0900.pk" 1752752331 22504 361ab4bf38e3e0d6616971faddb8e393 ""
   "C:/Users/matte/AppData/Local/MiKTeX/fonts/pk/ljfour/jknappen/ec/dpi600/ecbx1000.pk" 1752752388 25420 de24d37f9b426506030220c06370d9cf ""
@@ -211,7 +211,7 @@
   "C:/Users/matte/AppData/Local/Programs/MiKTeX/tex/latex/translations/dicts/translations-basic-dictionary-english.trsl" 1644048522 5588 0c1628daf15f4411ff1f463114c634a3 ""
   "C:/Users/matte/AppData/Local/Programs/MiKTeX/tex/latex/translations/translations.sty" 1644048522 44247 2188b95d0ee74e31eca4d316263c58a7 ""
   "C:/Users/matte/AppData/Local/Programs/MiKTeX/tex/latex/xcolor/xcolor.sty" 1700127522 55487 80a65caedd3722f4c20a14a69e785d8f ""
-  "c:/Users/matte/Documents/Magistrale/Primo anno/Secondo semestre/Reti/reti.tex" 1774202035 73474 07c872cfd44d1d89b35b86d39d9f07cb ""
+  "c:/Users/matte/Documents/Magistrale/Primo anno/Secondo semestre/Reti/reti.tex" 1774202109 73579 2c2c22cf5f8ef7b17c2001976796dd7c ""
   "images/4levels.png" 1774103363 45236 e79f3e8d1d41645592e3af3dbc768c57 ""
   "images/banda.png" 1774103363 10366 5223df0b4628f48a5b059d631d70d272 ""
   "images/canale_trasmissione.png" 1774103363 13727 9aea269c49209291717ba0f208357b6b ""
@@ -221,8 +221,8 @@
   "images/modulazione_digitale.png" 1774103363 17555 12e8f58cc023c5939e67695f47d453c7 ""
   "images/spettro_luce.png" 1774201421 52543 b4368122782b5b66ee0075bab2005d3e ""
   "images/transmission_medium.png" 1774103363 45170 0ed6a1db4fa14f9772e46a291185220a ""
-  "reti.aux" 1774202041 5927 1824814db163be4b0a55b1ad6e15d7ef "pdflatex"
-  "reti.tex" 1774202035 73474 07c872cfd44d1d89b35b86d39d9f07cb ""
+  "reti.aux" 1774202113 5927 1824814db163be4b0a55b1ad6e15d7ef "pdflatex"
+  "reti.tex" 1774202109 73579 2c2c22cf5f8ef7b17c2001976796dd7c ""
   (generated)
   "reti.aux"
   "reti.log"

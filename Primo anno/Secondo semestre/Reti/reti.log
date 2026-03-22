@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (MiKTeX 24.1) (preloaded format=pdflatex 2025.7.17)  22 MAR 2026 18:53
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (MiKTeX 24.1) (preloaded format=pdflatex 2025.7.17)  22 MAR 2026 18:55
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -470,7 +470,7 @@ Package: colortbl 2024/10/29 v1.0k Color table columns (DPC)
 \minrowclearance=\skip55
 \rownum=\count324
 )
-Package translations Info: No language package found. I am going to use `english' as default language. on input line 21.
+Package translations Info: No language package found. I am going to use `english' as default language. on input line 25.
  (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/latex/l3backend\l3backend-pdftex.def
 File: l3backend-pdftex.def 2024-01-04 L3 backend support: PDF output (pdfTeX)
 \l__color_backend_stack_int=\count325
@@ -478,20 +478,20 @@ File: l3backend-pdftex.def 2024-01-04 L3 backend support: PDF output (pdfTeX)
 ) (reti.aux)
 \openout1 = `reti.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 21.
-LaTeX Font Info:    ... okay on input line 21.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 21.
-LaTeX Font Info:    ... okay on input line 21.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 21.
-LaTeX Font Info:    ... okay on input line 21.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 21.
-LaTeX Font Info:    ... okay on input line 21.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 21.
-LaTeX Font Info:    ... okay on input line 21.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 21.
-LaTeX Font Info:    ... okay on input line 21.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 21.
-LaTeX Font Info:    ... okay on input line 21.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 25.
+LaTeX Font Info:    ... okay on input line 25.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 25.
+LaTeX Font Info:    ... okay on input line 25.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 25.
+LaTeX Font Info:    ... okay on input line 25.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 25.
+LaTeX Font Info:    ... okay on input line 25.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 25.
+LaTeX Font Info:    ... okay on input line 25.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 25.
+LaTeX Font Info:    ... okay on input line 25.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 25.
+LaTeX Font Info:    ... okay on input line 25.
 
 *geometry* driver: auto-detecting
 *geometry* detected driver: pdftex
@@ -548,29 +548,29 @@ File: epstopdf-sys.cfg 2021/03/18 v2.0 Configuration of epstopdf for MiKTeX
 )) (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/latex/translations/dicts\translations-basic-dictionary-english.trsl
 File: translations-basic-dictionary-english.trsl (english translation file `translations-basic-dictionary')
 )
-Package translations Info: loading dictionary `translations-basic-dictionary' for `english'. on input line 21.
+Package translations Info: loading dictionary `translations-basic-dictionary' for `english'. on input line 25.
 
 
 Package pgfplots Warning: running in backwards compatibility mode (unsuitable tick labels; missing features). Consider writing \pgfplotsset{compat=1.18} into your preamble.
- on input line 21.
+ on input line 25.
 
-LaTeX Font Info:    Trying to load font information for U+msa on input line 22.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 26.
 (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 22.
+LaTeX Font Info:    Trying to load font information for U+msb on input line 26.
  (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 )
 <images/transmission_medium.png, id=4, 885.3075pt x 295.1025pt>
 File: images/transmission_medium.png Graphic file (type png)
 <use images/transmission_medium.png>
-Package pdftex.def Info: images/transmission_medium.png  used on input line 32.
+Package pdftex.def Info: images/transmission_medium.png  used on input line 36.
 (pdftex.def)             Requested size: 354.11671pt x 118.0389pt.
 <images/canale_trasmissione.png, id=6, 618.31pt x 118.4425pt>
 File: images/canale_trasmissione.png Graphic file (type png)
 <use images/canale_trasmissione.png>
-Package pdftex.def Info: images/canale_trasmissione.png  used on input line 47.
+Package pdftex.def Info: images/canale_trasmissione.png  used on input line 51.
 (pdftex.def)             Requested size: 423.151pt x 81.06032pt.
  [1
 
@@ -578,28 +578,28 @@ Package pdftex.def Info: images/canale_trasmissione.png  used on input line 47.
 <images/fourier_transform.png, id=19, 682.55pt x 192.72pt>
 File: images/fourier_transform.png Graphic file (type png)
 <use images/fourier_transform.png>
-Package pdftex.def Info: images/fourier_transform.png  used on input line 80.
+Package pdftex.def Info: images/fourier_transform.png  used on input line 84.
 (pdftex.def)             Requested size: 423.151pt x 119.47926pt.
 <images/banda.png, id=20, 370.38374pt x 164.615pt>
 File: images/banda.png Graphic file (type png)
 <use images/banda.png>
-Package pdftex.def Info: images/banda.png  used on input line 96.
+Package pdftex.def Info: images/banda.png  used on input line 100.
 (pdftex.def)             Requested size: 264.46837pt x 117.54309pt.
  [2 <./images/fourier_transform.png> <./images/banda.png>]
 <images/modulazione_analogica.png, id=32, 719.68875pt x 193.72375pt>
 File: images/modulazione_analogica.png Graphic file (type png)
 <use images/modulazione_analogica.png>
-Package pdftex.def Info: images/modulazione_analogica.png  used on input line 143.
+Package pdftex.def Info: images/modulazione_analogica.png  used on input line 147.
 (pdftex.def)             Requested size: 423.151pt x 113.90582pt.
 <images/modulazione_digitale.png, id=33, 731.73375pt x 153.57375pt>
 File: images/modulazione_digitale.png Graphic file (type png)
 <use images/modulazione_digitale.png>
-Package pdftex.def Info: images/modulazione_digitale.png  used on input line 158.
+Package pdftex.def Info: images/modulazione_digitale.png  used on input line 162.
 (pdftex.def)             Requested size: 423.151pt x 88.81036pt.
 <images/levels_error.png, id=34, 750.805pt x 654.445pt>
 File: images/levels_error.png Graphic file (type png)
 <use images/levels_error.png>
-Package pdftex.def Info: images/levels_error.png  used on input line 164.
+Package pdftex.def Info: images/levels_error.png  used on input line 168.
 (pdftex.def)             Requested size: 211.57147pt x 184.41171pt.
 
 
@@ -608,17 +608,17 @@ LaTeX Warning: `h' float specifier changed to `ht'.
 <images/4levels.png, id=35, 1059.96pt x 506.89375pt>
 File: images/4levels.png Graphic file (type png)
 <use images/4levels.png>
-Package pdftex.def Info: images/4levels.png  used on input line 176.
+Package pdftex.def Info: images/4levels.png  used on input line 180.
 (pdftex.def)             Requested size: 317.36526pt x 151.76764pt.
 [3 <./images/modulazione_analogica.png>] [4 <./images/modulazione_digitale.png> <./images/levels_error.png> <./images/4levels.png>] [5] [6] [7] [8
 
 ] [9]
-Underfull \hbox (badness 10000) in paragraph at lines 735--738
+Underfull \hbox (badness 10000) in paragraph at lines 739--742
 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 739--741
+Underfull \hbox (badness 10000) in paragraph at lines 743--745
 
  []
 
@@ -626,7 +626,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 739--741
 <images/spettro_luce.png, id=97, 787.44188pt x 164.11313pt>
 File: images/spettro_luce.png Graphic file (type png)
 <use images/spettro_luce.png>
-Package pdftex.def Info: images/spettro_luce.png  used on input line 1313.
+Package pdftex.def Info: images/spettro_luce.png  used on input line 1317.
 (pdftex.def)             Requested size: 393.71997pt x 82.05635pt.
  [17 <./images/spettro_luce.png>] [18] (reti.aux)
  ***********
