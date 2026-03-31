@@ -1,0 +1,70 @@
+\begin{figure}[H]
+\centering
+\resizebox*{0.9\textwidth}{!}{
+\begin{tikzpicture}[
+    scale=0.5,
+    every node/.style={font=\small},
+    >=Stealth
+]
+
+% ==================
+% EDIFICIO
+% ==================
+\node[draw, thick, fill=yellow!20, minimum width=4cm, minimum height=5cm] (user) at (-0.5,2.5) {};
+
+\coordinate (A) at (-4.5,7.5);
+\coordinate (B) at (3.5,7.5);
+\coordinate (C) at (-0.5,10);
+
+\fill[green!20] (A) -- (B) -- (C) -- cycle;
+\draw (A) -- (B) -- (C) -- (A);
+
+% linee orizzontali
+\draw (-4.5, 5) -- (2, 5);
+\draw (-4.5, 3) -- (2, 3);
+\draw (-4.5, 1) -- (2, 1);
+\draw (2, 7.5) -- (2, 1);
+\draw (-0.5, 6.2) -- (2.8, 6.2);
+\draw (2.8, 6.2) -- (2.8, -0.7);
+\draw (1, -0.7) -- (2.8, -0.7);
+
+% MODEM
+\node[draw, fill=blue!70, minimum width=2cm, minimum height=0.5cm]
+(modem) at (-1.2,6.2) {Modem DSL};
+
+% PD
+\node[draw, fill=brown!50, text width=2cm, minimum height=1cm, align=center] (pd) at (-0.5,-0.7) {Punto di\par distribuzione};
+
+\draw[thick] (2.8, -0.7) -- (12, -0.7);
+
+\node[above, align=center] at (4.5, -5) {Secondary network - 500 m};
+\node[align=center] at (6.1, 0) {\color{red} Copper};
+\node[align=center] at (2, 4) {\color{red} Copper};
+\draw[<->,thick] (-1, -5) -- (10, -5);
+
+% =========================
+% CENTRALE
+% =========================
+\node[draw, fill=red!15, minimum width=3cm, minimum height=2.5cm] (central) at (29,0) {};
+
+\draw[fill=red!70, draw=black, thick]
+(12,2) -- (15, 1) -- (15,-1) -- (12,-2) -- cycle;
+\draw[fill=black, draw=black, thick] (15,0.1) rectangle (30,-0.1);
+
+\begin{scope}[shift={(-3,0)}]    
+    \input{router.tex}
+\end{scope}
+
+\node[minimum width=0.5cm, minimum height=2.5cm, align=center] at (20,1) {\color{red}Fibra(point-to-point)};
+\node[minimum width=0.5cm, minimum height=2.5cm, align=center] at (13.5,0) {Nodo};
+\node[minimum width=0.5cm, minimum height=2.5cm, align=center] at (14,3) {Nodo di accesso multiservizio (MSAN)(con Mini DSLAM)\\(dispositivo attivo)};
+\node[above, align=center] at (20, -5) {Primary network};
+\draw[<->,thick] (10.5, -5) -- (30, -5);
+\node[anchor=south, inner sep=0] at (14,5.2) {\includegraphics[scale=0.5]{images/MSAN.png}};
+\node[minimum width=0.5cm, minimum height=2.5cm, align=center] at (0,-3) {Edificio dell'utente};
+\node[minimum width=0.5cm, minimum height=2.5cm, align=center] at (29,-3) {Centrale telefonica};
+
+
+\end{tikzpicture}
+}
+\end{figure}

@@ -1,24 +1,40 @@
 \documentclass{article}
+
+% Ensure xcolor gets the "table" option before any package (e.g. tikz) loads xcolor
+\PassOptionsToPackage{table}{xcolor}
+
+% Encoding & fonts
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
+
+% Page layout
 \usepackage[margin=1.5cm]{geometry}
+
+% Math & symbols
+\usepackage{amsmath, amsfonts, amssymb}
+\usepackage{siunitx}
+
+% Graphics
 \usepackage{graphicx}
 \usepackage{float}
-\usepackage{amsmath}
-\usepackage{amsfonts}
-\usepackage{amssymb}
-\usepackage{siunitx}
+
+% TikZ & PGFPlots
 \usepackage{tikz}
-\usetikzlibrary{arrows.meta,calc}
+\usetikzlibrary{arrows.meta, calc, positioning, shapes.geometric}
 \usepackage{pgfplots}
+\pgfplotsset{compat=1.18}  % Avoid backwards-compat warnings
+
+% Tables & colors
+\usepackage[table]{xcolor}  % Includes \rowcolor
 \usepackage{booktabs}
-\usepackage[table]{xcolor}
+
+% Custom colors
 \definecolor{potsGray}{RGB}{180,180,180}
-\definecolor{upYellow}{RGB}{255,220,0}
-\definecolor{downGreen}{RGB}{0,160,60}
-\definecolor{fddGreen}{RGB}{100,200,120}
-\definecolor{tddGradStart}{RGB}{180,210,180}
-\definecolor{tddGradEnd}{RGB}{0,160,60}
+\definecolor{upYellow}{RGB}{255,210,80}
+\definecolor{downGreen}{RGB}{120,200,120}
+\definecolor{fddGreen}{RGB}{100,180,140}
+\definecolor{tddGradStart}{RGB}{0,120,200}
+\definecolor{tddGradEnd}{RGB}{0,200,160}
 
 % mostra e numera fino a livello subsubsection
 \setcounter{secnumdepth}{3}
@@ -28,8 +44,11 @@
 \author{Cervini Matteo}
 \date{}
 
+
 \begin{document}
 \maketitle
+\tableofcontents
+\clearpage
 \section{Introduzione alla trasmissione}
 \begin{itemize}
     \item Vedremo cos'è un canale di trasmissione, come è modellato secondo la teoria della comunicazione,
@@ -679,6 +698,7 @@ L'IFFT ha la stessa complessità $O(N \log N)$ della FFT e permette di ricostrui
 
 \begin{figure}[H]
     \centering
+\resizebox{0.7\textwidth}{!}{
 \begin{tikzpicture}[>=Stealth, thick]
 
 % --- Signal Si ---
@@ -731,6 +751,7 @@ L'IFFT ha la stessa complessità $O(N \log N)$ della FFT e permette di ricostrui
       -- (13.5,1) -- (13.5,0) -- (14,0) -- (14,1) -- (14.5,1);
 
 \end{tikzpicture}
+}
 \end{figure}
 \begin{itemize}
     \item È principalmente utilizzato nei sistemi di comunicazione wireless:
@@ -935,10 +956,9 @@ Questa proprietà garantisce che il ricevitore possa estrarre correttamente il s
     \end{itemize}
 \end{itemize}
 
-\section{Mezzi di trasporto}
-\subsection{Mezzi di trasporto guidati e non guidati}
-\begin{itemize}
-    \item \textbf{Mezzi di trasporto guidati:} i segnali viaggiano lungo un percorso fisico definito, come cavi in rame, fibra ottica o cavi coassiali. Questi mezzi offrono una maggiore protezione contro le interferenze e una maggiore sicurezza, ma sono limitati dalla distanza e dalla capacità del mezzo:
+\section{Mezzi di trasporto guidati e non guidati}
+\subsection{Mezzi di trasporto guidati}
+I segnali viaggiano lungo un percorso fisico definito, come cavi in rame, fibra ottica o cavi coassiali. Questi mezzi offrono una maggiore protezione contro le interferenze e una maggiore sicurezza, ma sono limitati dalla distanza e dalla capacità del mezzo:
     \begin{itemize}
         \item \textbf{Cavo coassiale:} struttura cilindrica progettata per trasmettere segnali ad alta frequenza con minima attenuazione e interferenza.
                     \begin{enumerate}
@@ -950,7 +970,7 @@ Questa proprietà garantisce che il ricevitore possa estrarre correttamente il s
                     
                     \begin{figure}[H]
                                       \centering
-                                      \begin{tikzpicture}[scale=1.2]
+                                      \begin{tikzpicture}[scale=0.7]
                                             % Sezione trasversale del cavo coassiale
                                             \draw[->] (0,0) -- (5,0) node[right] {};
                                             \draw[->] (0,0) -- (0,5) node[above] {Distance};
@@ -990,10 +1010,12 @@ Questa proprietà garantisce che il ricevitore possa estrarre correttamente il s
         \item Fibra ottica 
         \item Cavo elettrico 
     \end{itemize}
-    \item \textbf{Mezzi di trasporto non guidati:} i segnali viaggiano attraverso l'aria o lo spazio senza un percorso fisico definito, come nelle comunicazioni wireless (radio, microonde, infrarossi). Questi mezzi offrono una maggiore flessibilità e mobilità, ma sono più suscettibili alle interferenze e alla perdita di segnale.
-    \item La scelta del mezzo di trasporto dipende da vari fattori, tra cui la distanza da coprire, la quantità di dati da trasmettere, il costo, la sicurezza e l'ambiente in cui si opera.
-    \item Le reti ad accesso fisso utilizzano principalmente mezzi di trasporto guidati, come cavi in rame o fibra ottica, per connettere gli utenti finali alla rete di trasporto. Le reti wireless, invece, utilizzano mezzi di trasporto non guidati per fornire connettività senza fili agli utenti.
-\end{itemize}
+\subsection{Mezzi di trasporto non guidati}
+I segnali viaggiano attraverso l'aria o lo spazio senza un percorso fisico definito, come nelle comunicazioni wireless (radio, microonde, infrarossi). Questi mezzi offrono una maggiore flessibilità e mobilità, ma sono più suscettibili alle interferenze e alla perdita di segnale.
+    \begin{itemize}
+        \item La scelta del mezzo di trasporto dipende da vari fattori, tra cui la distanza da coprire, la quantità di dati da trasmettere, il costo, la sicurezza e l'ambiente in cui si opera.
+        \item Le reti ad accesso fisso utilizzano principalmente mezzi di trasporto guidati, come cavi in rame o fibra ottica, per connettere gli utenti finali alla rete di trasporto. Le reti wireless, invece, utilizzano mezzi di trasporto non guidati per fornire connettività senza fili agli utenti.
+    \end{itemize}
 
 \section{Trasmissioni guidate}
 \subsection{Doppini in rame}
@@ -1017,39 +1039,41 @@ Questa proprietà garantisce che il ricevitore possa estrarre correttamente il s
 
 \begin{figure}[H]
     \centering
+    \resizebox{0.6\textwidth}{!}{%
     \begin{tikzpicture}[
     box/.style={draw, minimum width=2.5cm, minimum height=2.5cm},
     smallbox/.style={draw, minimum width=1.2cm, minimum height=2cm},
     line/.style={thick}
-]
+    ]
 
-% Ground line
-\draw[line] (0,0) -- (14,0);
+    % Ground line
+    \draw[line] (0,0) -- (14,0);
 
-% Home
-\node[box] (home) at (1.5,1.5) {};
-\node at (1.5,3.2) {Home};
+    % Home
+    \node[box] (home) at (1.5,1.5) {};
+    \node at (1.5,3.2) {Home};
 
-% Street cabinets
-\node[smallbox] (cab1) at (6,1.2) {};
-\node[smallbox] (cab2) at (9,1.2) {};
-\node at (7.5,3.2) {Street Cabinets};
+    % Street cabinets
+    \node[smallbox] (cab1) at (6,1.2) {};
+    \node[smallbox] (cab2) at (9,1.2) {};
+    \node at (7.5,3.2) {Street Cabinets};
 
-% Central Office
-\node[box] (co) at (13,1.5) {};
-\node at (13,3.2) {Central Office};
+    % Central Office
+    \node[box] (co) at (13,1.5) {};
+    \node at (13,3.2) {Central Office};
 
-% Connections
-\draw[line] (home.south) -- (home.south |- 0,0) -- (cab1.south |- 0,0);
-\draw[line] (cab1.south) -- (cab1.south |- 0,0) -- (cab2.south |- 0,0);
-\draw[line] (cab2.south) -- (cab2.south |- 0,0) -- (co.south |- 0,0);
+    % Connections
+    \draw[line] (home.south) -- (home.south |- 0,0) -- (cab1.south |- 0,0);
+    \draw[line] (cab1.south) -- (cab1.south |- 0,0) -- (cab2.south |- 0,0);
+    \draw[line] (cab2.south) -- (cab2.south |- 0,0) -- (co.south |- 0,0);
 
-% Labels for pairs
-\node at (3.5,-0.7) {10--100 Pairs};
-\node at (7.5,-0.7) {400 Pairs};
-\node at (11,-0.7) {1200--2400 Pairs};
+    % Labels for pairs
+    \node at (3.5,-0.7) {10--100 Pairs};
+    \node at (7.5,-0.7) {400 Pairs};
+    \node at (11,-0.7) {1200--2400 Pairs};
 
-\end{tikzpicture}
+    \end{tikzpicture}%
+    }
 \end{figure}
 
 \subsection{Fibra ottica}
@@ -1064,7 +1088,7 @@ Questa proprietà garantisce che il ricevitore possa estrarre correttamente il s
 
 \begin{figure}[H]
     \centering
-    \begin{tikzpicture}[scale=1.5]
+    \begin{tikzpicture}[scale=0.7]
         % Sezione trasversale della fibra ottica
         \draw[->] (0,0) -- (5,0) node[right] {};
         \draw[->] (0,0) -- (0,5) node[above] {Distance};
@@ -1111,7 +1135,8 @@ Questa proprietà garantisce che il ricevitore possa estrarre correttamente il s
 
 \begin{figure}[H]
     \centering
-    \begin{tikzpicture}[scale=1, font=\small]
+    \resizebox{0.6\textwidth}{!}{%
+    \begin{tikzpicture}[scale=0.7, font=\small]
 
     %% ----------------------------------------------------------
     %%  Costanti comuni
@@ -1181,18 +1206,18 @@ Questa proprietà garantisce che il ricevitore possa estrarre correttamente il s
 
     % -- Quote --
         \draw[dashed, gray!50, thin]
-            (\L,  \Rcl) -- (\L+2.4,  \Rcl)
-            (\L, -\Rcl) -- (\L+2.4, -\Rcl);
+            (\L,  \Rcl) -- (\L+5.4,  \Rcl)
+            (\L, -\Rcl) -- (\L+5.4, -\Rcl);
         \draw[<->, >=latex, thin]
-            (\L+2.3, \Rcl) -- (\L+2.3, -\Rcl)
-            node[midway, right=2pt] {$125\,\mu\mathrm{m}$};
+            (\L+5.3, \Rcl) -- (\L+5.3, -\Rcl)
+            node[midway, right=3pt] {$125\,\mu\mathrm{m}$};
 
         \draw[dashed, gray!50, thin]
-            (\L,  \Rco) -- (\L+4,  \Rco)
-            (\L, -\Rco) -- (\L+4, -\Rco);
+            (\L,  \Rco) -- (\L+3.5,  \Rco)
+            (\L, -\Rco) -- (\L+3.5, -\Rco);
         \draw[<->, >=latex, thin]
-            (\L+4.1, \Rco) -- (\L+4.1, -\Rco)
-            node[midway, right=2pt] {$50\,\mu\mathrm{m}$};
+            (\L+3.4, \Rco) -- (\L+3.4, -\Rco)
+            node[midway, right=3pt] {$50\,\mu\mathrm{m}$};
 
         % -- Etichette Core / Cladding --
         \node[left=6pt] at (-\ex,  \Rcl*0.68) {Cladding};
@@ -1243,21 +1268,21 @@ Questa proprietà garantisce che il ricevitore possa estrarre correttamente il s
 
     % -- Quote cladding 125 µm --
     \draw[dashed, gray!50, thin]
-        (\L, {\oy+\Rcl}) -- (\L+0.7, {\oy+\Rcl})
-        (\L, {\oy-\Rcl}) -- (\L+0.7, {\oy-\Rcl});
+        (\L, {\oy+\Rcl}) -- (\L+3.4, {\oy+\Rcl})
+        (\L, {\oy-\Rcl}) -- (\L+3.4, {\oy-\Rcl});
     \draw[<->, >=latex, thin]
-        (\L+0.6, {\oy+\Rcl}) -- (\L+0.6, {\oy-\Rcl})
-        node[midway, right=2pt] {$125\,\mu\mathrm{m}$};
+        (\L+3.3, {\oy+\Rcl}) -- (\L+3.3, {\oy-\Rcl})
+        node[midway, right=3pt] {$125\,\mu\mathrm{m}$};
 
     % -- Quota core 8 µm (due frecce dal centro) --
     \draw[dashed, gray!50, thin]
-        (\L, {\oy+\Rcos}) -- (\L+2.1, {\oy+\Rcos})
-        (\L, {\oy-\Rcos}) -- (\L+2.1, {\oy-\Rcos});
+        (\L, {\oy+\Rcos}) -- (\L+0.7, {\oy+\Rcos})
+        (\L, {\oy-\Rcos}) -- (\L+0.7, {\oy-\Rcos});
     \draw[->, >=latex, thin]
-        (\L+2.0, \oy) -- (\L+2.0, {\oy+\Rcos});
+        (\L+0.8, \oy) -- (\L+0.8, {\oy+\Rcos});
     \draw[->, >=latex, thin]
-        (\L+2.0, \oy) -- (\L+2.0, {\oy-\Rcos});
-    \node[right=2pt] at (\L+2.0, \oy) {$8\,\mu\mathrm{m}$};
+        (\L+0.8, \oy) -- (\L+0.8, {\oy-\Rcos});
+    \node[right=2pt] at (\L+0.8, \oy) {$8\,\mu\mathrm{m}$};
 
     % -- Etichette Core / Cladding --
     \node[left=6pt] at (-\ex, {\oy+\Rcl*0.68})  {Cladding};
@@ -1267,7 +1292,8 @@ Questa proprietà garantisce che il ricevitore possa estrarre correttamente il s
     \node[above=4pt, font=\normalsize\bfseries] at (\L/2, {\oy+\Rcl})
         {Fibra monomodale — propagazione diretta};
 
-    \end{tikzpicture}
+    \end{tikzpicture}%
+    }
     \caption{Propagazione della luce nelle fibre ottiche: riflessione totale
              interna con modi multipli (multimodale) e propagazione assiale
              diretta (monomodale).}
@@ -1320,7 +1346,7 @@ Onde radio:
 
 \begin{figure}[H]
     \centering
-    \includegraphics[scale=0.5]{images/spettro_luce.png}
+    \includegraphics[scale=0.3]{images/spettro_luce.png}
         \caption{Spettro elettrromagnetico.}
         \label{fig:spettro-luce}
 \end{figure}
@@ -1481,7 +1507,7 @@ L’attenuazione è dovuta alla distanza e alla lunghezza d’onda nello spazio 
 Questi fattori portano a due fenomeni principali:
 \begin{figure}[H]
     \centering
-    \includegraphics[scale=0.2]{images/interferenze.png}
+    \includegraphics[scale=0.15]{images/interferenze.png}
 \end{figure}
 
 \paragraph{Fading da Multipercorso (Multipath Fading)}
@@ -1516,15 +1542,15 @@ A causa dei vari problemi di propagazione, esiste una relazione inversa tra il r
 \end{itemize}
 \begin{figure}[H]
     \centering
-    \begin{tikzpicture}
+    \begin{tikzpicture}[scale=0.6]
 
 % Ellissi concentriche (copertura)
-\fill[yellow!30] (0,0) ellipse (6 and 2.5);
-\fill[yellow!60] (0,0) ellipse (5 and 2);
-\fill[orange!60] (0,0) ellipse (4 and 1.6);
-\fill[orange!80] (0,0) ellipse (3 and 1.2);
-\fill[red!70] (0,0) ellipse (2 and 0.8);
-\fill[red!90] (0,0) ellipse (1.2 and 0.5);
+\fill[blue!50] (0,0) ellipse (6 and 2.5);
+\fill[green!50] (0,0) ellipse (5 and 2);
+\fill[yellow] (0,0) ellipse (4 and 1.6);
+\fill[orange!50] (0,0) ellipse (3 and 1.2);
+\fill[red!50] (0,0) ellipse (2 and 0.8);
+\fill[purple!50] (0,0) ellipse (1.2 and 0.5);
 
 % Antenna (torre stilizzata)
 \draw[thick] (0,0) -- (-0.3,1.5) -- (0.3,1.5) -- cycle;
@@ -1589,59 +1615,61 @@ I sistemi di antenne \textbf{MIMO} sfruttano il multiplexing spaziale per ottene
 \end{itemize}
 
 \begin{figure}[H]
-    \centering\begin{tikzpicture}[
-  >=Stealth,
-  antenna/.style={thick},
-  box/.style={draw, thick, minimum width=1.2cm, minimum height=2.5cm},
-]
-
-% --- TX box ---
-\node[box] (TX) at (0,0) {\textbf{TX}};
-
-% --- RX box ---
-\node[box] (RX) at (8,0) {\textbf{RX}};
-
-% --- TX Antenna 1 (top) ---
-\coordinate (TX1) at (1.2, 0.6);
-\draw[antenna] (TX.north east |- 0,0.6) -- (TX1);
-\draw[antenna] (TX1) -- ++(0, 0.8) coordinate (TX1base);
-\draw[antenna] (TX1base) +(-0.2,0) -- ++(0.2,0.5) -- ++(0,-0.5);
-
-% --- TX Antenna 2 (bottom) ---
-\coordinate (TX2) at (1.2, -0.6);
-\draw[antenna] (TX.south east |- 0,-0.6) -- (TX2);
-\draw[antenna] (TX2) -- ++(0, 0.8) coordinate (TX2base);
-\draw[antenna] (TX2base) +(-0.2,0) -- ++(0.2,0.5) -- ++(0,-0.5);
-
-% --- RX Antenna 1 (top) ---
-\coordinate (RX1) at (6.8, 0.6);
-\draw[antenna] (RX.north west |- 0,0.6) -- (RX1);
-\draw[antenna] (RX1) -- ++(0, 0.8) coordinate (RX1base);
-\draw[antenna] (RX1base) +(-0.2,0) -- ++(0.2,0.5) -- ++(0,-0.5);
-
-% --- RX Antenna 2 (bottom) ---
-\coordinate (RX2) at (6.8, -0.6);
-\draw[antenna] (RX.south west |- 0,-0.6) -- (RX2);
-\draw[antenna] (RX2) -- ++(0, 0.8) coordinate (RX2base);
-\draw[antenna] (RX2base) +(-0.2,0) -- ++(0.2,0.5) -- ++(0,-0.5);
-
-% --- Paths ---
-% TX1 -> RX1 (direct, red)
-\draw[->, red, thick] (TX1) -- (RX1);
-
-% TX1 -> RX2 (cross, red)
-\draw[->, red, thick] (TX1) -- (RX2);
-
-% TX2 -> RX1 (cross, blue)
-\draw[->, blue, thick] (TX2) -- (RX1);
-
-% TX2 -> RX2 (direct, blue)
-\draw[->, blue, thick] (TX2) -- (RX2);
-
-% --- Ground line ---
-\draw[thick] (-0.6,-1.8) -- (8.6,-1.8);
-
-\end{tikzpicture}
+    \centering
+    \def\sc{0.7}%
+    \begin{tikzpicture}[scale=\sc, transform shape,
+      >=Stealth,
+      antenna/.style={thick},
+      box/.style={draw, thick, minimum width=1.2cm, minimum height=2.5cm},
+    ]
+    
+    % --- TX box ---
+    \node[box] (TX) at (0,0) {\textbf{TX}};
+    
+    % --- RX box ---
+    \node[box] (RX) at (8,0) {\textbf{RX}};
+    
+    % --- TX Antenna 1 (top) ---
+    \coordinate (TX1) at (1.2, 0.6);
+    \draw[antenna] (TX.north east |- 0,0.6) -- (TX1);
+    \draw[antenna] (TX1) -- ++(0, 0.8) coordinate (TX1base);
+    \draw[antenna] (TX1base) +(-0.2,0) -- ++(0.2,0.5) -- ++(0,-0.5);
+    
+    % --- TX Antenna 2 (bottom) ---
+    \coordinate (TX2) at (1.2, -0.6);
+    \draw[antenna] (TX.south east |- 0,-0.6) -- (TX2);
+    \draw[antenna] (TX2) -- ++(0, 0.8) coordinate (TX2base);
+    \draw[antenna] (TX2base) +(-0.2,0) -- ++(0.2,0.5) -- ++(0,-0.5);
+    
+    % --- RX Antenna 1 (top) ---
+    \coordinate (RX1) at (6.8, 0.6);
+    \draw[antenna] (RX.north west |- 0,0.6) -- (RX1);
+    \draw[antenna] (RX1) -- ++(0, 0.8) coordinate (RX1base);
+    \draw[antenna] (RX1base) +(-0.2,0) -- ++(0.2,0.5) -- ++(0,-0.5);
+    
+    % --- RX Antenna 2 (bottom) ---
+    \coordinate (RX2) at (6.8, -0.6);
+    \draw[antenna] (RX.south west |- 0,-0.6) -- (RX2);
+    \draw[antenna] (RX2) -- ++(0, 0.8) coordinate (RX2base);
+    \draw[antenna] (RX2base) +(-0.2,0) -- ++(0.2,0.5) -- ++(0,-0.5);
+    
+    % --- Paths ---
+    % TX1 -> RX1 (direct, red)
+    \draw[->, red, thick] (TX1) -- (RX1);
+    
+    % TX1 -> RX2 (cross, red)
+    \draw[->, red, thick] (TX1) -- (RX2);
+    
+    % TX2 -> RX1 (cross, blue)
+    \draw[->, blue, thick] (TX2) -- (RX1);
+    
+    % TX2 -> RX2 (direct, blue)
+    \draw[->, blue, thick] (TX2) -- (RX2);
+    
+    % --- Ground line ---
+    \draw[thick] (-0.6,-1.8) -- (8.6,-1.8);
+    
+    \end{tikzpicture}
 \end{figure}
 
 \subsection{Informazioni aggiuntive}
@@ -1686,9 +1714,11 @@ I sistemi di antenne \textbf{MIMO} sfruttano il multiplexing spaziale per ottene
 
 \section{Reti ad accesso fisso}
 \subsection{Infrastrutture per reti ad accesso fisso in rame}
+\input{DSL.tex}
+
 \begin{itemize}
     \item \textbf{Permutatore(Main Distribution Frame, MDF):} posto nella centrale telefonica, è il punto di terminazione dei cavi in rame provenienti dagli utenti finali, e da cui partono i cavi verso la rete di trasporto.
-    \item \textbf{Primary Access Network:} connette la centrale telefonica alla zona di distribuzione, usando doppini in rame.
+    \item \textbf{Primary Network:} connette la centrale telefonica alla zona di distribuzione, usando doppini in rame.
     \item \textbf{Ripetitore:} un permutatore che distribuisce il segnale ai vari utenti finali, utilizzando cavi in rame o fibra ottica.
     
         \begin{itemize}
@@ -1704,11 +1734,11 @@ I sistemi di antenne \textbf{MIMO} sfruttano il multiplexing spaziale per ottene
             
             \item Ogni ripetitore utilizza pannelli di connessione collegati tramite cavallotti, che permettono un mapping diretto (1:1) tra le linee.
         \end{itemize}
-    \item \textbf{Secondary Access Network:} connette il ripetitore agli utenti finali, usando doppini in rame.
+    \item \textbf{Secondary Network:} connette il ripetitore agli utenti finali, usando doppini in rame.
     \item \textbf{Punto di distribuzione:} posto nell'abitazione o nell'edificio lavorativo dell'utente, è il punto di terminazione del doppino in rame che arriva dal ripetitore, e da cui partono i cavi interni dell'edificio.
     \item \textbf{DSLAM (Digital Subscriber Line Access Multiplexer):} dispositivo che si trova nella centrale telefonica e aggrega le connessioni DSL provenienti dagli utenti, collegandole alla rete di trasporto. Essenziale per la rete di commutazione di pacchetto a banda larga, permette di gestire le connessioni DSL e di instradare il traffico verso la rete core. Seleziona una porzione della banda dedicata alla comunicazione dati(packet switching) e la instrada al router IP. Performa modulazione e demodulazione usando un array di moduli. L'utente necesseita di avere un modem. I primi 4KHz della banda sono usati per la telefonia, e il resto è usato per la comunicazione dati.
     \item \textbf{Modem:} dispositivo che si trova presso l'utente finale e permette di modulare e demodulare il segnale DSL, consentendo la comunicazione con il DSLAM. Il modem converte i segnali digitali del computer in segnali analogici che possono essere trasmessi attraverso il doppino in rame, e viceversa.
-    \item \textbf{Splitter(S):} quando sono usate frequenze basse per lo switching sui circuiti telefonici, viene usato allora un POTS (Plain Old Telephone Service) Splitter. Un dispositivo che si trova presso l'utente finale e separa il segnale telefonico dal segnale dati, permettendo l'uso simultaneo del telefono e della connessione DSL. Lo splitter divide il segnale in due parti: una per la voce (telefonia) e una per i dati (DSL), garantendo che le due comunicazioni non interferiscano tra loro. I primi 4KHz della banda sono filtrati dallo splitter e usati per la telefonia, mentre il resto della banda è lasciato passare al modem per la comunicazione dati. Questa soluzione tuttavia non è più necessaria con le tecnologie DSL più recenti, che utilizzano l'intera banda per la comunicazione dati, rendendo lo splitter obsoleto, in quanto si usano protocolli VoIP (Voice over IP) che trasmettono la voce come dati digitali, eliminando la necessità di separare i segnali telefonici e dati.
+    \item \textbf{Splitter(S):} dispositivo che si trova nelal centrale telefonica, è usato         quando sono usate frequenze basse per lo switching sui circuiti telefonici, viene usato allora un POTS (Plain Old Telephone Service) Splitter. Un dispositivo che si trova presso l'utente finale e separa il segnale telefonico dal segnale dati, permettendo l'uso simultaneo del telefono e della connessione DSL. Lo splitter divide il segnale in due parti: una per la voce (telefonia) e una per i dati (DSL), garantendo che le due comunicazioni non interferiscano tra loro. I primi 4KHz della banda sono filtrati dallo splitter e usati per la telefonia, mentre il resto della banda è lasciato passare al modem per la comunicazione dati. Questa soluzione tuttavia non è più necessaria con le tecnologie DSL più recenti, che utilizzano l'intera banda per la comunicazione dati, rendendo lo splitter obsoleto, in quanto si usano protocolli VoIP (Voice over IP) che trasmettono la voce come dati digitali, eliminando la necessità di separare i segnali telefonici e dati.
     \item La distanza tra l'utente finale e la centrale telefonica è un fattore critico per la qualità della connessione DSL, poiché l'attenuazione del segnale aumenta con la distanza. In generale, la velocità di trasmissione diminuisce all'aumentare della distanza, e oltre una certa soglia (circa 5 km) la connessione DSL potrebbe diventare instabile o non funzionare affatto. L'italia ha una tra le più corte reti ad accesso fisso in rame, con una distanza media tra l'utente finale e la centrale telefonica di circa 1 km, il che contribuisce a garantire una buona qualità della connessione DSL per la maggior parte degli utenti.
 \end{itemize}
 \subsection{xDSL technology}
@@ -1723,90 +1753,440 @@ I sistemi di antenne \textbf{MIMO} sfruttano il multiplexing spaziale per ottene
 \centering
 \begin{tikzpicture}[font=\small, >=stealth]
 
-%% ─── ROW 1: ADSL2+ ───────────────────────────────────────────────────────────
+%% ─── ROW 1: ADSL2+ ─────────────────────────────────────────
 \def\rowA{0}
 
-% POTS (0–4kHz mapped to 0–0.5)
+% POTS (wider)
 \fill[fill=potsGray, rounded corners=3pt]
-  (0,\rowA) rectangle (0.5, \rowA+0.5);
-\node at (0.25, \rowA+0.25) {\tiny POTS};
-
-% UP (26kHz–138kHz mapped to 0.8–2.0)
-\fill[fill=upYellow, rounded corners=3pt]
-  (0.8, \rowA) rectangle (2.0, \rowA+0.5);
-\node at (1.4, \rowA+0.25) {\tiny UP};
-
-% DOWN (138kHz–2.3MHz mapped to 2.0–5.5)
-\fill[fill=downGreen, rounded corners=3pt]
-  (2.0, \rowA) rectangle (5.5, \rowA+0.5);
-\node[white] at (3.75, \rowA+0.25) {\tiny DOWN};
-
-% Axis arrow
-\draw[->] (0, \rowA-0.05) -- (8.5, \rowA-0.05);
-
-% Tick labels
-\node[below, font=\tiny] at (0,   \rowA-0.05) {4kHz};
-\node[below, font=\tiny] at (0.8, \rowA-0.05) {26kHz};
-\node[below, font=\tiny] at (2.0, \rowA-0.05) {138kHz};
-\node[below, font=\tiny] at (5.5, \rowA-0.05) {2.3 MHz};
-
-% Label
-\node[right, font=\small] at (8.5, \rowA+0.25) {ADSL2+};
-
-%% ─── ROW 2: VDSL2 ────────────────────────────────────────────────────────────
-\def\rowB{-1.5}
-
-% POTS
-\fill[fill=potsGray, rounded corners=3pt]
-  (0, \rowB) rectangle (0.5, \rowB+0.5);
-\node at (0.25, \rowB+0.25) {\tiny POTS};
+  (0,\rowA) rectangle (0.8, \rowA+0.5);
+\node at (0.4, \rowA+0.25) {\textbf{\tiny POTS}};
 
 % UP
 \fill[fill=upYellow, rounded corners=3pt]
-  (0.8, \rowB) rectangle (2.0, \rowB+0.5);
-\node at (1.4, \rowB+0.25) {\tiny UP};
+  (1.0, \rowA) rectangle (2.2, \rowA+0.5);
+\node at (1.6, \rowA+0.25) {\textbf{UP}};
 
-% UP/DOWN FDD (138kHz–35MHz mapped to 2.0–7.5)
+% DOWN
+\fill[fill=downGreen, rounded corners=3pt]
+  (2.2, \rowA) rectangle (5.7, \rowA+0.5);
+\node at (3.95, \rowA+0.25) {\textbf{DOWN}};
+
+% Axis
+\draw[->] (0, \rowA-0.05) -- (8.5, \rowA-0.05);
+
+\node[below, font=\tiny] at (0,   \rowA-0.05) {4kHz};
+\node[below, font=\tiny] at (1.0, \rowA-0.05) {26kHz};
+\node[below, font=\tiny] at (2.2, \rowA-0.05) {138kHz};
+\node[below, font=\tiny] at (5.7, \rowA-0.05) {2.3 MHz};
+
+\node[right] at (8.5, \rowA+0.25) {ADSL2+};
+
+%% ─── ROW 2: VDSL2 ──────────────────────────────────────────
+\def\rowB{-1.5}
+
+% POTS (wider)
+\fill[fill=potsGray, rounded corners=3pt]
+  (0,\rowB) rectangle (0.8, \rowB+0.5);
+\node at (0.4, \rowB+0.25) {\textbf{\tiny POTS}};
+
+% UP
+\fill[fill=upYellow, rounded corners=3pt]
+  (1.0, \rowB) rectangle (2.2, \rowB+0.5);
+\node at (1.6, \rowB+0.25) {\textbf{\tiny UP}};
+
+% FDD
 \fill[fill=fddGreen, rounded corners=3pt]
-  (2.0, \rowB) rectangle (7.5, \rowB+0.5);
-\node at (4.75, \rowB+0.25) {\tiny UP/DOWN FDD};
+  (2.2, \rowB) rectangle (7.7, \rowB+0.5);
+\node at (4.95, \rowB+0.25) {\textbf{\tiny UP/DOWN FDD}};
 
-% Axis arrow
+% Axis
 \draw[->] (0, \rowB-0.05) -- (8.5, \rowB-0.05);
 
-% Tick labels
 \node[below, font=\tiny] at (0,   \rowB-0.05) {4kHz};
-\node[below, font=\tiny] at (0.8, \rowB-0.05) {26kHz};
-\node[below, font=\tiny] at (2.0, \rowB-0.05) {138kHz};
-\node[below, font=\tiny] at (7.5, \rowB-0.05) {35 MHz};
+\node[below, font=\tiny] at (1.0, \rowB-0.05) {26kHz};
+\node[below, font=\tiny] at (2.2, \rowB-0.05) {138kHz};
+\node[below, font=\tiny] at (7.7, \rowB-0.05) {35 MHz};
 
-% Label
-\node[right, font=\small] at (8.5, \rowB+0.25) {VDSL2 (G.993.2 35b)};
+\node[right] at (8.5, \rowB+0.25) {VDSL2 (G.993.2 35b)};
 
-%% ─── ROW 3: G.Fast ───────────────────────────────────────────────────────────
+%% ─── ROW 3: G.Fast ─────────────────────────────────────────
 \def\rowC{-3.0}
 
-% Left blank/gray region (138kHz–2.3MHz)
+% Gray unused region
 \fill[fill=potsGray!40, rounded corners=3pt]
-  (2.0, \rowC) rectangle (5.5, \rowC+0.5);
+  (2.2, \rowC) rectangle (3.7, \rowC+0.5);
 
-% TDD block with gradient (2.3MHz–212MHz mapped to 5.5–8.0)
+\fill[fill=potsGray!80, rounded corners=3pt]
+  (3.7, \rowC) rectangle (5.7, \rowC+0.5);
+
+% TDD
 \shade[left color=tddGradStart, right color=tddGradEnd, rounded corners=3pt]
-  (5.5, \rowC) rectangle (8.0, \rowC+0.5);
-\node[white, font=\tiny\bfseries] at (6.75, \rowC+0.25) {TDD};
+  (5.7, \rowC) rectangle (8.0, \rowC+0.5);
+\node at (6.85, \rowC+0.25) {\textbf{\tiny TDD}};
 
-% Axis arrow
+% Axis
 \draw[->] (0, \rowC-0.05) -- (8.5, \rowC-0.05);
 
-% Tick labels
-\node[below, font=\tiny] at (2.0, \rowC-0.05) {138kHz};
-\node[below, font=\tiny] at (5.5, \rowC-0.05) {2.3 MHz};
-\node[below, font=\tiny] at (7.5, \rowC-0.05) {35 MHz};
+\node[below, font=\tiny] at (2.2, \rowC-0.05) {138kHz};
+\node[below, font=\tiny] at (3.7, \rowC-0.05) {2.3 MHz};
+\node[below, font=\tiny] at (5.7, \rowC-0.05) {35 MHz};
 \node[below, font=\tiny] at (8.0, \rowC-0.05) {212 MHz};
 
-% Label
-\node[right, font=\small] at (8.5, \rowC+0.25) {G.Fast};
+\node[right] at (8.5, \rowC+0.25) {G.Fast};
+
 \end{tikzpicture}
 \end{figure}
 
+\subsubsection{ADSL2}
+\begin{itemize}
+\item Asymmetric Digital Subscriber Line di seconda generazione.
+\item Offre una maggiore velocità in downstream rispetto all’upstream, tipicamente fino a 12 Mbps downstream e 1 Mbps upstream.
+\item Utilizza la modulazione DMT (Discrete Multitone) per suddividere il segnale su più portanti.
+\item La portata massima è di circa 5 km, con prestazioni decrescenti all’aumentare della distanza dalla centrale.
+\item Ideale per connessioni domestiche con uso prevalente di download.
+\end{itemize}
+
+\subsubsection{VDSL2}
+\begin{itemize}
+\item Very-high-bit-rate Digital Subscriber Line di seconda generazione.
+\item Divisione sbilanciata tra downstream e upstream, con maggiore larghezza di banda disponibile per il downstream, tipicamente nell’intervallo 138 kHz - 35 MHz.
+\item Alcune porzioni di banda sono alternate tra upstream e downstream per ottimizzare la trasmissione.
+\item Utilizza la modulazione DMT (Discrete Multitone).
+\item Supporta velocità fino a 100 Mbps su distanze brevi, con degradazione significativa oltre 1 km.
+\item Ideale per servizi multimediali ad alta velocità, come IPTV e video on demand.
+\end{itemize}
+
+\subsubsection{G.fast}
+\begin{itemize}
+\item Evoluzione della tecnologia DSL, progettata per fornire connessioni ultra-veloci su coppie di rame già esistenti.
+\item Funziona nell’intera porzione di banda fino a 212 MHz se non ci sono utenti sullo stesso insieme di doppini VDSL o ADSL2+.
+\item Supporta velocità fino a 1 Gbps su distanze molto brevi (tipicamente < 250 m).
+\item Utilizza TDD (Time Division Duplexing) per gestire simultaneamente upstream e downstream.
+\item Adatta per il cosiddetto “Fiber to the Distribution Point” (FTTdp), dove la fibra arriva vicino all’abitazione e l’ultimo tratto è in rame.
+\end{itemize}
+
+\subsection{Vectoring}
+\begin{itemize}
+\item Tecnica utilizzata per migliorare le prestazioni delle linee DSL esistenti.
+\item Riduce il crosstalk tra le linee, consentendo velocità di trasmissione più elevate.
+\item Può essere applicato a tecnologie come VDSL2 e G.fast.
+\item Richiede l'uso di un dispositivo di vectoring presso la centrale telefonica.
+\item Permette di raggiungere velocità simili alla fibra ottica su distanze brevi.
+\item Questa tecnologia nasce per eliminare il crosstalk(mutua interferenza) tra le linee DSL e migliorare le prestazioni complessive della rete.
+\item Il vectoring è particolarmente efficace in scenari con molteplici linee DSL affiancate, dove il crosstalk è più pronunciato.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+\begin{tikzpicture}
+
+  % Nodes
+  \node (s1) at (0, 1) {$s_1$};
+  \node (s2) at (0,-1) {$s_2$};
+  \node (r1) at (4, 1) {$r_1$};
+  \node (r2) at (4,-1) {$r_2$};
+
+  % Solid straight arrows (s1->r1, s2->r2)
+  \draw[->, >=latex, thick] (s1) -- (r1);
+  \draw[->, >=latex, thick] (s2) -- (r2);
+
+  % Dashed crossing arrows (s1->r2, s2->r1)
+  \draw[->, >=latex, thick, dashed] (s1) -- (r2);
+  \draw[->, >=latex, thick, dashed] (s2) -- (r1);
+
+\end{tikzpicture}   
+\end{figure}
+
+I signali in entrata sono disturbati da una componente del segnale dai doppini adicenti:
+\begin{equation}
+    r_1 = s_1 + k_2 \cdot s_2
+\end{equation}
+
+\begin{equation}
+    r_2 = s_2 + k_1 \cdot s_1
+\end{equation}
+
+Questo può essere rappresentato in forma matriciale come $\overset{\rightarrow}{r} = T \overset{\rightarrow}{s}$:
+\begin{equation}
+T = \begin{bmatrix}
+1 & k_2 \\
+k_1 & 1
+\end{bmatrix}
+\end{equation}
+\subsubsection{Precoding}
+\begin{itemize}
+\item Tecnica utilizzata per migliorare le prestazioni delle comunicazioni multiutente.
+\item Consiste nell'applicare una trasformazione ai segnali in ingresso prima della trasmissione.
+\item L'obiettivo è ridurre l'interferenza tra i segnali trasmessi su canali adiacenti.
+\item Può essere implementata in diverse fasi del processo di trasmissione, inclusa la codifica e la modulazione.
+\item È particolarmente utile in scenari con molteplici utenti che condividono lo stesso canale di comunicazione.
+\item Per ridurre l'interferenza tra i segnali, il precoding applica una trasformazione ai segnali in ingresso in modo da ottimizzare la loro trasmissione.
+\end{itemize}
+La trasformazione:
+\begin{equation}
+    \overset{\rightarrow}{s^*} = T^{-1} \overset{\rightarrow}{s}
+\end{equation}
+ottengo dei nuovi segnali in ingresso:
+\begin{figure}[H]
+    \centering
+\begin{tikzpicture}
+
+  % Nodes
+  \node (s1) at (-2, 1) {$s^* = (1 - k_1 k_2 )^{-1} (s_1 - k_2 s_2)$};
+  \node (s2) at (-2,-1) {$s^* = (1 - k_1 k_2 )^{-1} (s_2 - k_1 s_1)$};
+  \node (r1) at (4, 1) {$r_1$};
+  \node (r2) at (4,-1) {$r_2$};
+
+  % Solid straight arrows (s1->r1, s2->r2)
+  \draw[->, >=latex, thick] (s1) -- (r1);
+  \draw[->, >=latex, thick] (s2) -- (r2);
+
+  % Dashed crossing arrows (s1->r2, s2->r1)
+  \draw[->, >=latex, thick, dashed] (0.3, 1) -- (r2);
+  \draw[->, >=latex, thick, dashed] (0.3,-1) -- (r1);
+
+\end{tikzpicture}   
+\end{figure}
+
+allora:
+\begin{equation}
+    \overset{\rightarrow}{r} = T \overset{\rightarrow}{s^*} = T (T^{-1} \overset{\rightarrow}{s}) = \overset{\rightarrow}{s}
+\end{equation}
+nell'esempio fornito:
+\begin{equation}
+    T^{-1} = \frac{1}{1 - k_1 k_2} \begin{bmatrix}
+1 & -k_2 \\
+-k_1 & 1
+\end{bmatrix}
+\end{equation}
+
+Questo viene effettuato dal DSLAM nella direzione di downstream.
+
+Nella direzione di upstream invece viene effettuata dal DSLAM una trasformazione simile per compensare il crosstalk:\
+\begin{equation}
+    \overset{\rightarrow}{r} = T^{-1} \underbrace{(T \overset{\rightarrow}{s})}_{\substack{\text{Segnale}\\\text{ricevuto}\\\text{dal}\\\text{DSLAM (con crosstalk)}}} = \overset{\rightarrow}{s}
+\end{equation}
+Alla fine:
+
+\begin{figure}[H]
+    \centering
+\begin{tikzpicture}
+
+  % Nodes
+  \node (s1) at (-2, 1) {$s^* = (1 - k_1 k_2 )^{-1} (s_1 - k_2 s_2)$};
+  \node (s2) at (-2,-1) {$s^* = (1 - k_1 k_2 )^{-1} (s_2 - k_1 s_1)$};
+  \node (r1) at (4, 1) {$r_1$};
+  \node (r2) at (4,-1) {$r_2$};
+
+  \node (sr1) at (6, 0.5) {$s_1 = r_1$};
+  \node (sr2) at (6,-0.5) {$s_2 = r_2$};
+
+  % Solid straight arrows (s1->r1, s2->r2)
+  \draw[->, >=latex, thick] (s1) -- (r1);
+  \draw[->, >=latex, thick] (s2) -- (r2);
+
+  % Dashed crossing arrows (s1->r2, s2->r1)
+  \draw[->, >=latex, thick, dashed] (0.3, 1) -- (r2);
+  \draw[->, >=latex, thick, dashed] (0.3,-1) -- (r1);
+
+\end{tikzpicture}   
+\end{figure}
+
+\subsubsection{Limitazioni}
+Il parametro 
+T deve essere calcolato dinamicamente su un elevato numero di doppini. Inoltre, il suo valore dipende dal livello di crosstalk presente al momento della trasmissione, pertanto 
+T necessita di un continuo aggiornamento, poiché il crosstalk può variare nel tempo. Questo comporta un elevato carico computazionale nell’ambito del signal processing. Di conseguenza, il vantaggio derivante dall’uso di 
+T diminuisce quando più ISP operano simultaneamente nella gestione dell’accesso alla rete.
+
+\subsection{Reti per accesso alla rete ibrida fibra-rame}
+C'è un trade-off tra la capacità di trasmissione e la distanza: l'uso della fibra ottica consente di raggiungere distanze maggiori senza perdita di segnale, ma comporta costi più elevati. D'altra parte, le connessioni in rame sono più economiche ma limitate nella distanza e nella capacità. La soluzione ibrida cerca di combinare i vantaggi di entrambe le tecnologie, utilizzando la fibra per le parti più lunghe della rete e il rame per le connessioni finali agli utenti. 
+
+Le architetture ibride differiscono per la posizione dello switch tra fibra e rame.
+
+\subsubsection{FTTE (Fiber To The Edge) - Reti ad accesso in rame}
+\input{FTTE.tex}
+In questa architettura, la fibra ottica arriva fino all'uscita dalla centrale telefonica, i km che separano l'utente dalla stazione centrale mentre il rame viene utilizzato per le connessioni finali. Questo approccio consente di sfruttare i vantaggi della fibra ottica per le lunghe distanze, riducendo al contempo i costi per le connessioni più brevi.
+E' la stessa architettura vista per la DSL.
+\subsubsection{FTTC (Fiber To The Cabinet) - Reti ad accesso ibrido in fibra-rame}
+\input{FTTC.tex}
+In questa architettura, la fibra ottica arriva fino all'armadietto stradale, mentre il rame viene utilizzato per le connessioni finali agli utenti. Questo approccio consente di sfruttare i vantaggi della fibra ottica per le lunghe distanze, riducendo al contempo i costi per le connessioni più brevi.    
+\subsection{FTTB (Fiber To The Building) - Reti ad accesso  ibrido in fibra ottica}
+In questa architettura, la fibra ottica arriva fino all'edificio, mentre il rame viene utilizzato per le connessioni finali agli utenti all'interno dell'edificio. Questo approccio consente di sfruttare i vantaggi della fibra ottica per le lunghe distanze, riducendo al contempo i costi per le connessioni più brevi.
+\input{FTTB.tex}
+
+\subsubsection{Recap delle tecnologie xDSL}
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{llllll}
+\toprule
+\textbf{Technology} & \textbf{Standard} & \textbf{Band} & \textbf{Capacity (down/up)} & \textbf{Max distance} & \textbf{Architecture} \\
+\midrule
+ADSL2+ & G.992.5 & 2.2 MHz & 24 / 1.4 Mbit/s & $\sim$3--3.5 km & FTTE \\
+VDSL2 (17a) & G.993.2 & 17.6 MHz & 70 Mbit/s & $\sim$500 m & FTTC \\
+VDSL2 (30a) & G.993.2 & 30 MHz & 100+ Mbit/s & $\sim$500 m & FTTC / FTTB \\
+VDSL2 (35b) & G.993.2 & 35 MHz & 200+ Mbit/s & $\sim$500 m & FTTC / FTTB \\
+G.fast & G.9700 / G.9701 & 106 / 212 MHz & 700 Mbit/s & $<$100 m & FTTB \\
+\bottomrule
+\end{tabular}
+\caption{Comparison of xDSL and G.fast technologies}
+\end{table}
+
+\subsection{Reti per accesso alla rete in fibra ottica}
+In questa architettura, la fibra ottica arriva direttamente fino all'utente finale, eliminando completamente l'uso del rame. Questo approccio consente di sfruttare appieno i vantaggi della fibra ottica, offrendo velocità di trasmissione molto elevate e una maggiore affidabilità. Tuttavia, comporta costi più elevati per l'installazione e la manutenzione della rete, soprattutto in aree rurali o con bassa densità di popolazione.
+\input{FTTH.tex}
+Ci sono due tipi di architetture FTTH:
+\begin{itemize}
+    \item \textbf{PON (Passive Optical Network):} utilizza splitter ottici passivi per condividere la fibra tra più utenti, riducendo i costi di installazione e manutenzione.
+    \item \textbf{P2P (Point to point) o AON (Active Optical Network):} ogni utente ha una connessione dedicata alla centrale, offrendo prestazioni superiori ma a costi più elevati.
+\end{itemize}
+\subsubsection{FTTH - P2P}
+\begin{itemize}
+    \item Una fibra per utente dalla centrale telefonica all'abitazione.
+    \item Richiede di tirare un numero elevato di fibre, con costi di installazione e manutenzione più alti.
+    \item Il multiplexing e il demultiplexing avviene nel MPoP(concentratore)
+    \item Assicura almeno una copertura di 1Gbit/s per utente, sia in downstream che in upstream.
+\end{itemize}
+\input{FTTH_P2P.tex}
+\paragraph{MPoP}
+\begin{itemize}
+    \item \textbf{MPoP (Multi Point of Presence):} punto di concentrazione della rete in cui vengono gestite le connessioni in fibra ottica per un gruppo di utenti. Il MPoP funge da nodo centrale per la distribuzione del segnale, consentendo di gestire efficacemente le risorse e garantire prestazioni elevate.
+    \item Nel contesto delle reti FTTH, il MPoP è responsabile del multiplexing e demultiplexing dei segnali ottici, nonché della gestione del traffico tra la centrale telefonica e gli utenti finali.
+    \item Il MPoP può essere situato in una posizione strategica all'interno della rete, come ad esempio in un edificio o in un armadio stradale, per ottimizzare la distribuzione del segnale e ridurre i costi di installazione.
+    \item Effettua multiplxing: raggruppa i segnali provenienti da più utenti in un unico flusso ottico per la trasmissione verso la centrale telefonica, e demultiplexing: separa i segnali ricevuti dalla centrale telefonica per distribuirli agli utenti finali.
+\end{itemize}
+\subsubsection{FTTH - PON}
+\begin{itemize}
+    \item Utilizza splitter ottici passivi per condividere la fibra tra più utenti,
+    \item Riduce i costi di installazione e manutenzione rispetto alla soluzione P2P, ma offre prestazioni inferiori.
+    \item La velocità di trasmissione è condivisa tra gli utenti connessi allo stesso splitter, il che può portare a una diminuzione delle prestazioni in scenari con molti utenti attivi contemporaneamente.
+    \item La gestione del traffico e la sicurezza possono essere più complesse rispetto alla soluzione P2P, poiché i segnali condivisi devono essere opportunamente gestiti per garantire la privacy e l'integrità dei dati
+    \item Piu economica rispetto alla soluzione P2P, poiché consente di ridurre il numero di fibre necessarie per connettere gli utenti alla centrale telefonica, sfruttando la condivisione delle risorse attraverso gli splitter ottici passivi.
+\end{itemize}
+\input{FTTH_PON.tex}
+La tecnologia \textbf{GPON} (Gigabit Passive Optical Network), utilizzata nelle reti \textbf{FTTH} (Fiber To The Home), si basa su una struttura ad albero (\textit{tree topology}) che sfrutta dispositivi passivi, chiamati splitter, per condividere la fibra ottica tra più utenti. Questa scelta architetturale consente di ridurre significativamente i costi di installazione e manutenzione, poiché non sono necessari apparati attivi lungo il percorso tra la centrale e gli utenti.
+
+Tipicamente, un singolo splitter può servire fino a 32 o 64 utenti, a seconda del rapporto di suddivisione adottato. Nelle configurazioni più comuni, viene utilizzata una cascata di due splitter, permettendo una distribuzione più flessibile ed efficiente della rete sul territorio.
+
+\paragraph{Downstream}
+Nel verso downstream (dalla centrale verso gli utenti), la trasmissione avviene in modalità \textbf{broadcast}: il segnale inviato dalla centrale, tramite l'\textbf{OLT} (Optical Line Terminal), viene ricevuto da tutti gli utenti connessi allo stesso ramo della rete. Tuttavia, ciascun utente può accedere esclusivamente ai dati a lui destinati grazie a meccanismi di multiplexing e crittografia, che garantiscono sia l'efficienza della trasmissione sia la sicurezza delle comunicazioni.
+
+\paragraph{Upstream}
+Nel verso upstream (dagli utenti verso la centrale), la trasmissione avviene secondo una tecnica di accesso multiplo a divisione di tempo, detta \textbf{TDMA} (Time Division Multiple Access). In questo caso, gli utenti non trasmettono simultaneamente: l'\textbf{OLT} assegna a ciascun terminale utente (\textbf{ONT}, Optical Network Terminal) specifici intervalli temporali durante i quali è autorizzato a trasmettere.
+
+Questo meccanismo evita collisioni sul mezzo trasmissivo condiviso e consente una gestione efficiente della banda disponibile. Inoltre, l'OLT può utilizzare algoritmi di \textbf{Dynamic Bandwidth Allocation (DBA)} per assegnare dinamicamente la capacità trasmissiva in base alle esigenze degli utenti, garantendo qualità del servizio (QoS) e ottimizzazione delle risorse.
+
+\subsection{Architettura FTTH di OpenFiber: Operatore Wholesale Only}
+\input{OpenFiber.tex}
+
+Open Fiber è un operatore di telecomunicazioni che adotta un modello \textit{wholesale only}, ovvero non fornisce servizi direttamente agli utenti finali, ma offre accesso alla propria infrastruttura in fibra ottica ad altri operatori (ISP -- Internet Service Provider).
+
+\begin{itemize}
+    \item Fornisce servizi di accesso alla rete in fibra ottica ad altri operatori di telecomunicazioni.
+    \item Favorisce la concorrenza tra operatori, in quanto più provider possono utilizzare la stessa infrastruttura.
+    \item Promuove l'innovazione e la riduzione dei costi per gli utenti finali.
+    \item Si concentra esclusivamente sulla realizzazione, gestione e manutenzione della rete.
+\end{itemize}
+
+\subsubsection{Vantaggi dell'Architettura con Punti di Flessibilità Esterni}
+
+L'architettura di rete prevede punti di flessibilità (come il PTE -- Punto di Terminazione di Edificio) posizionati all'esterno degli edifici.
+
+\begin{itemize}
+    \item Una volta che l'edificio è stato cablato fino al PTE, non è più necessario accedere fisicamente all'interno dell'edificio per interventi futuri.
+    \item Gli interventi tecnici possono essere effettuati direttamente dalla strada, riducendo la complessità operativa.
+    \item Le attività all'interno degli edifici comportano costi più elevati rispetto ai lavori effettuati all'esterno.
+    \item Si riducono i tempi di attivazione e manutenzione dei servizi.
+    \item Minore impatto per i residenti, evitando accessi ripetuti negli spazi privati.
+\end{itemize}
+
+\subsubsection{Funzionamento dell'Architettura di Rete}
+
+L'architettura della rete in fibra ottica è organizzata in modo gerarchico, suddivisa in diversi punti funzionali che permettono la distribuzione del segnale dall'infrastruttura principale fino all'utente finale.
+\begin{itemize}
+    \item \textbf{PoP (Punto di Presenza)}: rappresenta il nodo centrale della rete, dove sono installati gli apparati attivi. Da qui parte il traffico dati verso le varie aree servite.
+
+    \item \textbf{PFP (Punto di Flessibilità Primario)}: è il punto di distribuzione primario che collega il PoP alle aree geografiche più ampie. In questa fase avviene una prima suddivisione della rete in rami secondari.
+
+    \item \textbf{PFS (Punto di Flessibilità Secondario)}: costituisce un ulteriore livello di diramazione della rete. Da qui la fibra viene distribuita verso zone più ristrette, tipicamente quartieri o gruppi di edifici.
+
+    \item \textbf{PTE (Punto di Terminazione dell'Edificio)}: è il punto di terminazione della rete a livello di edificio, generalmente posizionato all'esterno. Permette di collegare l'infrastruttura di rete alla distribuzione interna senza necessità di interventi successivi all'interno dell'edificio.
+
+    \item \textbf{UI (Unità Immobiliare)}: rappresenta l'utente finale (abitazione o ufficio), che riceve il servizio tramite il collegamento in fibra ottica proveniente dal PTE.
+\end{itemize}
+
+Il flusso del segnale segue quindi un percorso gerarchico:
+\begin{center}
+PoP $\rightarrow$ PFP $\rightarrow$ PFS $\rightarrow$ PTE $\rightarrow$ UI
+\end{center}
+
+Questa struttura consente una gestione efficiente della rete, facilitando la manutenzione, la scalabilità e la riduzione dei costi operativi.\\\\
+Il modello \textit{wholesale only} adottato da Open Fiber, combinato con un'architettura basata su punti di flessibilità esterni, consente una gestione più efficiente della rete, riducendo i costi operativi e migliorando la scalabilità del servizio.
+
+\subsection{PON per le reti FTTB}
+\input{PON-FTTB.tex}
+Una soluzione basata su \textbf{Passive Optical Network (PON)} può essere adottata anche per implementare architetture \textbf{Fiber To The Building (FTTB)}. Questa scelta consente di ottenere diversi vantaggi:
+
+\begin{itemize}
+    \item \textbf{Significativo risparmio sui costi}, grazie alla riduzione dell'infrastruttura attiva nella rete di accesso.
+    \item Utilizzo della tecnica di \textbf{Reverse Power Feeding}, che consente di alimentare dispositivi come ONU o DSLAM direttamente dalla rete utente.
+\end{itemize}
+
+\subsubsection{Struttura della rete}
+
+La rete si divide in due parti principali:
+
+\begin{itemize}
+    \item \textbf{Primary Network}: collega la centrale agli splitter ottici.
+    \item \textbf{Secondary Network}: collega gli splitter agli edifici o agli armadi di distribuzione.
+\end{itemize}
+
+\noindent
+Le principali caratteristiche architetturali sono:
+
+\begin{itemize}
+    \item Una singola fibra ottica collega l'\textbf{OLT (Optical Line Terminal)} agli splitter passivi.
+    \item Gli \textbf{splitter passivi} suddividono il segnale ottico verso più utenti.
+    \item Una fibra per edificio collega lo splitter all'\textbf{ONU (Optical Network Unit)}.
+    \item All'interno dell'edificio si utilizza \textbf{cablaggio verticale in rame}.
+    \item Dispositivi come \textbf{Mini-DSLAM} o \textbf{DPU (Distribution Point Unit)} distribuiscono il segnale agli utenti finali.
+\end{itemize}
+
+\subsubsection{Alimentazione}
+
+\begin{itemize}
+    \item I dispositivi attivi lato utente (ONU, DSLAM) sono alimentati tramite \textbf{Reverse Power Feeding}.
+\end{itemize}
+
+\subsubsection{Architettura ibrida fibra-rame}
+
+Questa soluzione rientra nelle cosiddette \textbf{reti di accesso ibride fibra-rame}, in cui:
+
+\begin{itemize}
+    \item La fibra ottica viene utilizzata fino all'edificio (FTTB).
+    \item Il rame viene utilizzato per il collegamento finale agli utenti.
+\end{itemize}
+
+\subsection{Conclusioni}
+
+\noindent
+\textbf{Domanda:} perché adottare soluzioni ibride fibra-rame quando una rete completamente in fibra è più performante?
+
+\medskip
+
+\noindent
+\textbf{Risposta:} per motivi economici.
+
+\begin{itemize}
+    \item I lavori sulla \textbf{rete secondaria} incidono per circa il \textbf{70\% del costo totale} dell'infrastruttura di accesso.
+    \item Le operazioni di scavo e posa della fibra sono particolarmente costose.
+    \item Spesso sono richiesti interventi complessi anche all'interno di \textbf{edifici privati}.
+\end{itemize}
+
+\noindent
+Pertanto, le soluzioni ibride rappresentano un compromesso efficace tra \textbf{prestazioni} e \textbf{costi di implementazione}.
+
+\section{Reti wireless ad accesso fisso - FWA (Fixed Wireless Access)}
+
 \end{document}
+

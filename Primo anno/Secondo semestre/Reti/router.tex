@@ -1,0 +1,24 @@
+
+\begin{scope}[shift={(32,0)}, scale=0.7] % modifica il valore di "scale" per ridimensionare
+% Colori
+\definecolor{ciscoblue}{RGB}{0,102,204}
+
+% Base ellittica (3D)
+\shade[top color=ciscoblue!70, bottom color=ciscoblue!30]
+    (0,0) ellipse (2cm and 0.7cm);
+
+% Spessore (lato)
+\shade[top color=ciscoblue!50, bottom color=ciscoblue!20]
+    (-2,0) arc (180:360:2cm and 0.7cm)
+    -- (2,-0.5)
+    arc (0:180:2cm and 0.7cm)
+    -- cycle;
+
+% Frecce stile Cisco (bianco)
+\draw[white, thick, ->] (-0.8,0.2) -- (0.8,0.2);
+\draw[white, thick, ->] (0.8,-0.2) -- (-0.8,-0.2);
+
+\draw[white, thick, ->] (0.2,0.5) -- (0.2,-0.5);
+\draw[white, thick, ->] (-0.2,-0.5) -- (-0.2,0.5);
+\end{scope}
+\node[minimum width=0.5cm, minimum height=2.5cm] at (32,-1) {Router IP};
