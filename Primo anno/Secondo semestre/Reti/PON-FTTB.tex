@@ -24,41 +24,99 @@
 \draw (-4.5, 3) -- (2, 3);
 \draw (-4.5, 1) -- (2, 1);
 \draw (2, 7.5) -- (2, 1);
-\draw (-0.5, 6.2) -- (2.8, 6.2);
-\draw (2.8, 6.2) -- (2.8, -0.7);
+\draw (-1.5, 6.4) -- (2.7, 6.4);
+\draw (2.7, 6.4) -- (2.7, 0.7);
+\draw (2.7, 0.7) -- (1.4, 0.7);
+\draw (1.4, 0.7) -- (1.4, 0.2);
+
+% cavo fibra (secondaria)
+\draw[fill=black, draw=black, thick] (2.7,-1) rectangle (30,-1.2);
 
 % MODEM
 \node[draw, fill=blue!70, minimum width=2cm, minimum height=0.5cm]
-(modem) at (-1.2,6.2) {Modem DSL};
+(modem) at (-1.2,6.2) {Modem};
+
+\node[minimum width=2cm, minimum height=0.5cm] at (3.7,6) {\color{red} Rame};
 
 
-\node[above, align=center] at (4.5, -5) {Secondary network - 100 m};
-\node[align=center] at (2, 4) {\color{red} Copper};
-\draw[<->,thick] (-1, -5) -- (10, -5);
+\node[minimum width=2cm, minimum height=0.5cm] at (15,5) {Splitter - dispositivo passivo};
+\draw[thick, ->] (11.5,4.5) -- (11.5,1);
+\draw[thick, ->] (18.5,4.5) -- (18.5,1);
+
+\node[minimum width=2cm, minimum height=0.5cm] at (15,3) {\color{red}Una fibra per cabina};
+\draw[thick, ->] (14.5,2.5) -- (14.5,-0.8);
+
+\node[above, align=center] at (4.5, -5) {Secondary network};
+\draw[<->,thick] (-1, -5) -- (13, -5);
 
 % =========================
 % CENTRALE
 % =========================
-\node[draw, fill=red!15, minimum width=3cm, minimum height=1.5cm] (central) at (29,-1) {};
+\node[draw, fill=red!15, minimum width=6cm, minimum height=1.5cm] (central) at (29,-1) {};
 
-\draw[fill=black, draw=black, thick] (3,-1) rectangle (30,-1.2);
-\draw[fill=red!70, draw=black, thick]
-(2.2,-0.1) -- (3.2, -0.6) -- (3.2,-1.6) -- (2.2,-2.1) -- cycle;
+% MPoP (SPOSTATO SOPRA IL CAVO)
 
-\draw[thick, dashed] (9,-3) rectangle (11,1);
+% tratto fibra primaria
+\draw[fill=black, draw=black, thick] (3,-1) rectangle (31,-1.2);
+\node[draw, minimum width=2cm, minimum height=0.5cm] at (27,2) {Optical Line Termination};
+\draw[thick, ->] (27,1.5) -- (27,-0.7);
+\node[draw, fill=purple!50, minimum width=2cm, minimum height=0.5cm] at (27,-1.1) {OLT};
 
-\begin{scope}[shift={(-3,-1)}]    
+\begin{scope}[shift={(8,0)}]
+        \draw[thick] (9,-3) rectangle (11,1);
+    \begin{scope}[rotate around={-45:(8.25,0.1)}]
+        \draw[fill=black, draw=black, thick] (10,0.5) rectangle (7,0.7);
+    \end{scope}
+
+    \begin{scope}[rotate around={45:(8.25,0.1)}, shift={(-1.7,0)}]
+    \draw[fill=black, draw=black, thick] (10,-2) rectangle (7,-2.2);
+    \end{scope}
+    \draw[fill=blue!50, draw=blue!80, thick] 
+    (9.5,0.6) -- (9.5,-2.6) -- (10.7,-1.1) -- cycle;
+
+    \node[minimum width=0.5cm, minimum height=2.5cm, align=center] at (13,0) {\color{red}ngola};
+    \node[minimum width=0.5cm, minimum height=2.5cm, align=center] at (-1,0) {\color{red}Una fibra per edificio};
+
+\end{scope}Una fiber
+
+\begin{scope}[shift={(2,0)}]
+    \draw[thick] (9,-3) rectangle (11,1);
+    \begin{scope}[rotate around={-45:(8.25,0.1)}]
+        \draw[fill=black, draw=black, thick] (10,0.5) rectangle (7,0.7);
+    \end{scope}
+
+    \begin{scope}[rotate around={45:(8.25,0.1)}, shift={(-1.7,0)}]
+        \draw[fill=black, draw=black, thick] (10,-2) rectangle (7,-2.2);
+    \end{scope}
+    \draw[fill=blue!50, draw=blue!80, thick] 
+    (9.5,0.6) -- (9.5,-2.6) -- (10.7,-1.1) -- cycle;
+\end{scope}
+
+\begin{scope}[shift={(-0.2,-1)}]    
     \input{router.tex}
 \end{scope}
 
-\node[minimum width=0.5cm, minimum height=2.5cm, align=center] at (15,0) {\color{red}Fibra(point-to-point)};
-\node[above, align=center] at (20, -5) {Primary network};
-\draw[<->,thick] (10.5, -5) -- (30, -5);
+\begin{scope}[shift={(0,-0.5)}]   
+    \begin{scope}[rotate around={-90:(8.25,0.1)}, shift={(6.1,-6)}, scale=0.7]
+    \draw[fill=red!70, draw=black, thick]
+    (2.2,-0.1) -- (3.2, -0.6) -- (3.2,-1.6) -- (2.2,-2.1) -- cycle;
+    \end{scope} 
+    \node[draw, minimum width=0.5cm, minimum height=0.5cm, align=center] at (1.5,-0.5) {ONU};
+    \node[draw, minimum width=1.2cm, minimum height=1.2cm, align=center] at (1.5,-0.2) {};
+\end{scope}
+
+\node[minimum width=0.5cm, minimum height=0.5cm, align=center] at (6,5) {Mini DSLAM};
+\draw[thick, ->] (4.5,4.5) -- (2.1,-0.1);
+\node[minimum width=0.5cm, minimum height=0.5cm, align=center] at (8,3) {Unità di distribuzione\\(DPU)};
+\draw[thick, ->] (7, 3) -- (2.8, -0.4);
+
+
+\node[above, align=center] at (22, -5) {Primary network};
+\draw[<->,thick] (13.5, -5) -- (30, -5);
+
 \node[minimum width=0.5cm, minimum height=2.5cm, align=center] at (0,-3) {Edificio dell'utente};
 \node[minimum width=0.5cm, minimum height=2.5cm, align=center] at (29,-3) {Centrale telefonica};
 
-\node[minimum width=0.5cm, minimum height=2.5cm, align=center] at (14,3) {Un dispositivo a immissione di potenza in rete \\ Nodo di accesso a Mini DSLAM (dispositivo attivo)};
-\draw[thick, ->] (6.5, 3) -- (3, -0.3);
 \end{tikzpicture}
 }
 \end{figure}
