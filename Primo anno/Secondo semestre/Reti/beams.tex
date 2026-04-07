@@ -1,0 +1,61 @@
+\subsubsection{Single beam}
+\begin{figure}[H]
+\begin{minipage}{0.25\textwidth}
+\begin{tikzpicture}[scale=1]
+
+    % Satellite
+    \draw[thick] (0,3) -- (-1.5,0); % fascio principale
+    \draw[thick] (0,3) -- (1.5,0); % fascio principale
+    \draw[fill=yellow!40, opacity=0.5] (0,0) ellipse (1.5 and 0.5);
+    \draw[fill=blue!60, rotate=20] (0.7,2.8) rectangle (0.2,3); 
+    \draw[fill=blue!60, rotate=20] (1.7,2.8) rectangle (1.2,3); 
+    \draw[fill=gray!40] (0,3) ellipse (0.4 and 0.2); % corpo satellite
+
+    % Label
+    \node at (0,-0.8) {Single beam};
+
+\end{tikzpicture}
+\end{minipage}%
+\hspace{0.05\textwidth} % spazio tra immagine e testo
+\begin{minipage}{0.7\textwidth}
+L'area è coperta da un unico fascio (beam) che copre una vasta area geografica. Il satellite trasmette e riceve segnali su questa area, ma non è in grado di distinguere tra utenti diversi all'interno di essa. Coprendo $\frac{1}{3}$ della Terra, le parti perimetrali perdono banda. Questo tipo di configurazione è semplice ma può portare a interferenze e limitazioni nella capacità, poiché tutti gli utenti condividono la stessa banda di frequenza. Ha quindi una banda limitata e una capacità limitata, ma è più semplice da implementare e gestire.
+\end{minipage}
+\end{figure}
+
+\subsubsection{Multi beam}
+\begin{figure}[H]
+\begin{minipage}{0.25\textwidth}
+\begin{tikzpicture}[scale=0.85]
+
+    % Satellite
+    \draw[fill=yellow!40, opacity=0.5] (-2,0) ellipse (1.5 and 0.5);
+    \draw[thick] (0,3) -- (-0.5,0); % fascio principale
+    \draw[thick] (0,3) -- (-3.5,0); % fascio principale
+
+    \draw[fill=orange!40, opacity=0.5] (2,0) ellipse (1.5 and 0.5);
+    \draw[thick] (0,3) -- (0.5,0); % fascio principale
+    \draw[thick] (0,3) -- (3.5,0); % fascio principale
+
+    \draw[fill=red!40, opacity=0.5] (6,0) ellipse (1.5 and 0.5);
+    \draw[thick] (0,3) -- (4.5,0); % fascio principale
+    \draw[thick] (0,3) -- (7.5,0); % fascio principale
+
+
+    \draw[fill=blue!60, rotate=20] (0.7,2.8) rectangle (0.2,3); 
+    \draw[fill=blue!60, rotate=20] (1.7,2.8) rectangle (1.2,3); 
+    \draw[fill=gray!40] (0,3) ellipse (0.4 and 0.2); % corpo satellite
+
+    % Spot beam (single beam)
+
+    % Label
+    \node at (-2, -1) {Spot beam};
+    \node at (0,-2) {Multi beam};
+\end{tikzpicture}
+\end{minipage}%
+\hspace{0.3\textwidth} % spazio tra immagine e testo
+\begin{minipage}{0.4\textwidth}
+L'area è coperta da più fasci (beams) che coprono aree geografiche più piccole. Ogni fascio può essere indirizzato a una specifica area, permettendo al satellite di distinguere tra utenti diversi e di allocare risorse in modo più efficiente. 
+\end{minipage}
+\end{figure}
+Questo tipo di configurazione consente un migliore utilizzo della banda e una maggiore capacità, poiché ogni fascio può operare su frequenze diverse o utilizzare tecniche di multiplexing per servire più utenti contemporaneamente. Tuttavia, è più complesso da implementare e gestire rispetto al single beam.
+Le frequenze possono essere riutilizzate in più spot, consentendo un utilizzo efficiente della banda su aree estese. Ogni spot beam ha i propri slot di frequenza, e le bande possono essere riutilizzate in più spot, migliorando l'efficienza spettrale e aumentando la capacità complessiva del sistema satellitare. Un numero tipico di beam per un satellite multi beam è di 80, ma può variare a seconda del design e delle esigenze specifiche della missione, e opera a una \textbf{banda aggregata} di 900MBbit/s, con una \textbf{banda per beam} di circa 10MBbit/s.

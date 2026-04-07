@@ -2077,8 +2077,6 @@ Nel verso upstream (dagli utenti verso la centrale), la trasmissione avviene sec
 Questo meccanismo evita collisioni sul mezzo trasmissivo condiviso e consente una gestione efficiente della banda disponibile. Inoltre, l'OLT può utilizzare algoritmi di \textbf{Dynamic Bandwidth Allocation (DBA)} per assegnare dinamicamente la capacità trasmissiva in base alle esigenze degli utenti, garantendo qualità del servizio (QoS) e ottimizzazione delle risorse.
 
 \subsection{Architettura FTTH di OpenFiber: Operatore Wholesale Only}
-\input{OpenFiber.tex}
-
 Open Fiber è un operatore di telecomunicazioni che adotta un modello \textit{wholesale only}, ovvero non fornisce servizi direttamente agli utenti finali, ma offre accesso alla propria infrastruttura in fibra ottica ad altri operatori (ISP -- Internet Service Provider).
 
 \begin{itemize}
@@ -2187,6 +2185,224 @@ Questa soluzione rientra nelle cosiddette \textbf{reti di accesso ibride fibra-r
 Pertanto, le soluzioni ibride rappresentano un compromesso efficace tra \textbf{prestazioni} e \textbf{costi di implementazione}.
 
 \section{Reti wireless ad accesso fisso - FWA (Fixed Wireless Access)}
+Le reti wireless ad accesso fisso sono reti di tipo FTTT(Fiber-To-The-Tower) oppure Hybrid fiber-radio, in cui la fibra ottica arriva fino a una torre di trasmissione, e da lì il segnale viene distribuito agli utenti finali tramite connessioni wireless. Questa soluzione è particolarmente utile in aree rurali o con bassa densità di popolazione, dove la posa della fibra ottica fino a ogni abitazione potrebbe essere economicamente non sostenibile. E' quindi più economica e flessibile rispetto alle soluzione fisse, ma offre prestazioni inferiori e può essere soggetta a interferenze e limitazioni di banda. Ottimo approccio per ridurre il \textbf{digital divide} in aree difficilmente raggiungibili con la fibra ottica. Tuttavia questa soluzione garantisce la banda che viene comunicata a contratto solo in condizioni ottimali, e non è garantita in tutte le condizioni di utilizzo.
+\subsection{Propagazione del segnale}
+\subsubsection{Wireless}
+\begin{itemize}
+    \item \textbf{LOS (Line of Sight)}: percorso diretto tra trasmettitore e ricevitore, senza ostacoli. Offre la migliore qualità del segnale e le massime prestazioni.
+    \item \textbf{NLOS (Non Line of Sight)}: percorso non diretto, con ostacoli tra trasmettitore e ricevitore. Le prestazioni sono inferiori rispetto al caso LOS.
+    \item \textbf{Indoor}: percorso all'interno di edifici, con particolari considerazioni per la propagazione del segnale. Le prestazioni possono essere significativamente ridotte a causa di ostacoli e interferenze.
+\end{itemize}
+\subsubsection{Blackhaul}
+Il backhaul è la parte della rete che collega le torri di trasmissione (o altri punti di accesso) alla rete principale (core network). Nel contesto delle reti FWA, il backhaul può essere realizzato tramite connessioni in fibra ottica o tramite collegamenti wireless ad alta capacità. La scelta del tipo di backhaul dipende da vari fattori, tra cui la distanza, la topologia della rete e i costi di implementazione.
+\subsection{Trasmissione e ricezione}
+\section{Reti ad accesso satellitare}
+Offrono una copertura globale, rendendole ideali per aree remote o con infrastrutture limitate. Tuttavia, presentano latenza elevata e velocità di trasmissione inferiori rispetto alle reti terrestri, a causa della distanza che il segnale deve percorrere tra la Terra e il satellite. Le reti satellitari sono spesso utilizzate per servizi di comunicazione in aree rurali, per applicazioni marittime e aeronautiche, e per fornire connettività in situazioni di emergenza o disastri naturali. Tuttavia viene aggiunta latenza, le prestazioni possono essere influenzate da condizioni atmosferiche avverse, come pioggia intensa o tempeste, che possono causare attenuazione del segnale e interruzioni temporanee del servizio. Nonostante queste limitazioni, le reti satellitari continuano a svolgere un ruolo importante nel fornire connettività in aree difficilmente raggiungibili da altre tecnologie di rete.\\\\
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{images/satellite.png}
+\end{figure}
+\subsection{Dispositivi}
+\subsection{Very Small Aperture Terminal(VSAT)}
+    \begin{itemize}
+        \item Terminale satellitare a piccola apertura, utilizzato per comunicazioni via satellite. 
+        \item Punta sempre in direazione del satellite, consentendo la trasmissione e ricezione di dati, voce e video.
+        \item Possibilità che avvenga il: dual feeding (la possibilità di utilizzare due antenne per garantire la continuità del servizio in caso di guasto o manutenzione) e il diversity (l'uso di più antenne per migliorare la qualità del segnale e ridurre l'effetto di fading).
+        \item I VSAT sono compatti e possono essere installati in diverse posizioni, come edifici, navi o veicoli. Sono utilizzati per fornire connettività in aree remote o per applicazioni specifiche, come il monitoraggio ambientale o le comunicazioni di emergenza. 
+        \item I VSAT operano in banda Ku o Ka e possono supportare velocità di trasmissione variabili a seconda della configurazione e delle condizioni del segnale.
+    \end{itemize}
+\subsubsection{Ground Station}
+E' una stazione terrestre che comunica con i satelliti in orbita tramite parabole ad apertura grande. Le stazioni terrestri sono dotate di antenne paraboliche di grandi dimensioni e apparecchiature di trasmissione e ricezione per gestire le comunicazioni satellitari. Le stazioni terrestri sono utilizzate per inviare e ricevere dati, voce e video attraverso i satelliti, e svolgono un ruolo cruciale nella gestione delle reti satellitari. Offrono accesso alle reti ad accesso fisso.
+\subsection{Latenza}
+L'architettura introduce una latenza non trascurabile, a causa della distanza che il segnale deve percorrere tra la Terra e il satellite. La latenza può variare a seconda dell'orbita del satellite (ad esempio, i satelliti in orbita geostazionaria hanno una latenza più elevata rispetto a quelli in orbita bassa). Questa latenza può influire sulle prestazioni delle applicazioni che richiedono tempi di risposta rapidi, come le videoconferenze o i giochi online. Tuttavia, per molte applicazioni, come la navigazione GPS o la trasmissione di dati in aree remote, la latenza introdotta dalle reti satellitari è accettabile e non rappresenta un problema significativo.
+\begin{figure}[H]
+    \centering
+    \resizebox{0.3\textwidth}{!}{
+    \begin{tikzpicture}[scale=0.8, >=Stealth, thick]
+    
+    % Ground Station
+    \node[draw, circle, minimum size=1.5cm, fill=blue!20] (GS) at (0, 0) {Ground Station};
+    
+    % Satellite
+    \node[draw, circle, minimum size=1.5cm, fill=yellow!40] (SAT) at (5, 3) {Satellite};
+    
+    % VSAT 1
+    \node[draw, circle, minimum size=1.2cm, fill=green!20] (VSAT1) at (0, -3.5) {VSAT 1};
+    
+    % VSAT 2
+    \node[draw, circle, minimum size=1.2cm, fill=green!20] (VSAT2) at (8, -3.5) {VSAT 2};
+    
+    % Arrows: Ground Station <-> Satellite
+    \draw[<->, red, line width=2pt] (GS) -- (SAT) node[midway, above, sloped, font=\small] {Uplink/Downlink};
+    
+    % Arrows: Satellite <-> VSAT1
+    \draw[<->, blue, line width=2pt] (SAT) -- (VSAT1) node[midway, below, sloped, font=\small]  {Uplink/Downlink};
+    
+    % Arrows: Satellite <-> VSAT2
+    \draw[<->, blue, line width=2pt] (SAT) -- (VSAT2) node[midway, above, sloped, font=\small]  {Uplink/Downlink};
+    
+    % Optional: direct VSAT communication via satellite
+    \draw[dashed, gray, line width=1pt] (VSAT1) -- (VSAT2) node[midway, below, font=\scriptsize] {via Satellite};
+    \end{tikzpicture}
+    }
+\end{figure}
+Di conseguenza non si possono usare per applicazioni in tempo reale, ma sono ottime per applicazioni asincrone, come l'invio di email o la navigazione web.
+\subsection{Tipi di satelliti e distanza dalla Terra}
+\subsubsection{Geostazionaria(GEO)}
+\begin{itemize}
+    \item Orbita a circa 35.800 km di altitudine.
+    \item Usata principalmente per comunicazioni, trasmissione televisiva e servizi di accesso a Internet in aree remote, non è usata per applicazioni in tempo reale.
+    \item Siccome il piano orbitale del satellite è sincronizzato con la rotazione terrestre, il satellite rimane fisso rispetto alla Terra, offrendo una copertura costante su una specifica area geografica.
+    \item La latenza è elevata (>500 ms) a causa della distanza, rendendo questa soluzione meno adatta per applicazioni in tempo reale.
+    \item Non sono in grado di fornire connettività ai poli.
+\end{itemize}
+\subsubsection{Media Terra (MEO)}
+\begin{itemize}
+    \item Orbita a circa 5000-15000 km di altitudine.
+    \item Usata principalmente per servizi di navigazione (come GPS) e alcune applicazioni di comunicazione.
+    \item La latenza è inferiore rispetto ai satelliti GEO, ma ancora elevata (100-200 ms), limitando l'uso per applicazioni in tempo reale.
+    \item Hanno una gestione più complessa rispetto ai satelliti GEO, poiché si muovono rispetto alla Terra e richiedono una rete di satelliti per garantire una copertura continua.
+    \item Possono fornire connettività ai poli, a differenza dei satelliti GEO.
+    \item Effettua un giro completo intorno alla Terra in circa 12 ore, offrendo una copertura più ampia rispetto ai satelliti GEO.
+\end{itemize}
+\subsubsection{Bassa Terra (LEO)}
+\begin{itemize}
+    \item  Orbita a circa 500-2000 km di altitudine.
+    \item Usata principalmente per servizi di comunicazione, osservazione terrestre e alcune applicazioni scientifiche.
+    \item La latenza è significativamente inferiore rispetto ai satelliti GEO e MEO (20-40 ms), rendendo questa soluzione più adatta per applicazioni in tempo reale.
+    \item Hanno una gestione più complessa rispetto ai satelliti GEO, poiché si muovono rapidamente rispetto alla Terra e richiedono una rete di satelliti per garantire una copertura continua.
+    \item Effettua un giro completo intorno alla Terra in circa 90-120 minuti, offrendo una copertura più ampia rispetto ai satelliti GEO.
+\end{itemize}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{images/tipi_di_satellite.png}
+     \caption{Rappresentazione delle orbite dei satelliti GEO, MEO e LEO.}
+\end{figure}
+\subsection{Reti satellitari con i satelliti GEO}
+\subsubsection{Bande di Frequenza}
+\begin{itemize}
+    \item \textbf{Banda C:} 4 -- 6 GHz (TV, Internet)
+        \item \textbf{Banda Ku:} 11 -- 14 GHz (Internet, ampia disponibilità di banda, una tra le più usate)
+        \item \textbf{Banda Ka:} 20 -- 30 GHz (Internet, ampia disponibilità di banda, una tra le più usate)
+\end{itemize}
+
+\subsubsection{Copertura}
+\begin{itemize}
+    \item Copertura molto ampia, fino a \(\frac{1}{3}\) della Terra
+    \item \textbf{Tipi di copertura:}
+    \begin{itemize}
+        \item \textbf{Fascio singolo:} area servita con un unico segnale (stessa frequenza)
+        \begin{itemize}
+            \item Banda limitata
+        \end{itemize}
+        \item \textbf{Multifascio:} sotto-aree servite con segnali diversi (spot beam)
+        \begin{itemize}
+            \item Frequenze riutilizzate in ogni spot beam
+            \item Numeri tipici: 80 spot beam, 900 Mbit/s
+        \end{itemize}
+    \end{itemize}
+\end{itemize}
+
+\subsubsection{Multiplexing / Accesso Multiplo}
+\begin{itemize}
+    \item \textbf{Downstream:} TDM (Multiplexing a Divisione di Tempo), ogni utente riceve un intervallo di tempo dedicato per la trasmissione dei dati.
+    \item \textbf{Upstream:} TDMA (Accesso Multiplo a Divisione di Tempo) o CDMA (Accesso Multiplo a Divisione di Codice), gli utenti condividono la stessa banda di frequenza ma trasmettono in momenti diversi (TDMA) o utilizzano codici univoci per distinguere i segnali (CDMA).
+\end{itemize}
+
+\subsubsection{Spot Beam}
+\begin{itemize}
+    \item Ogni spot beam ha i propri slot di frequenza
+    \item Le bande possono essere riutilizzate in più spot
+    \item Utilizzo efficiente della banda su aree estese
+\end{itemize}
+\input{beams.tex}
+
+\subsection{Reti satellitari con satelliti LEO}
+
+\subsubsection{Fornitori principali (2019)}
+Le tecnologie più recenti nel settore delle comunicazioni satellitari LEO sono principalmente offerte da:
+
+\begin{itemize}
+    \item \textbf{Starlink}
+    \item \textbf{Eutelsat / OneWeb}
+\end{itemize}
+
+Queste reti richiedono l'esistenza di \textit{stazioni terrestri} distribuite in tutto il mondo:
+\begin{itemize}
+    \item \textbf{OneWeb}: circa 60 \textit{Satellite Networking Portals (SNPs)}
+    \item \textbf{Starlink}: migliaia di \textit{Earth Stations} (molto ambizioso), ad oggi circa 170
+\end{itemize}
+
+\begin{itemize}
+    \item Bande utilizzate: \textbf{Ku} e \textbf{Ka}
+    \item Satelliti di piccole dimensioni e peso: $\sim 1~\text{m}^3$, 100–300~kg
+    \item Velocità dati previste: 50–150~Mbit/s per utente, le quali sono molto alte per essere satellitari LEO, ma inferiori rispetto alle reti terrestri.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{images/Reti satellitari a confronto_ Oneweb vs Starlink.png}
+     \caption{Confronto tra OneWeb e Starlink}
+\end{figure}
+
+\subsubsection{Stazioni terrestri in Europa (Starlink)}
+Le stazioni terrestri sono molto numerose per garantire la copertura satellitare efficace in tutto il continente.
+
+\subsubsection{Reti satellitari LEO}
+\begin{itemize}
+    \item Centinaia o migliaia di satelliti (costellazioni) per garantire connettività continua ovunque.
+    \item \textbf{Starlink}: 42.000 satelliti pianificati in orbite varie, incluse orbite polari (molto ambizioso)
+    \begin{itemize}
+        \item Attualmente attivi: circa 10.000 
+        \begin{itemize}
+            \item 2025: 6.100
+            \item 2024: 4.900
+            \item 2023: 3.200
+            \item 2022: 1.600
+        \end{itemize}
+    \end{itemize}
+    \item \textbf{OneWeb}: 654 satelliti (solo orbite polari), Gen1 completata a fine 2023
+\end{itemize}
+
+\subsubsection{Principi di funzionamento (molto base)}
+\begin{enumerate}
+    \item L'antenna del terminale dell'utente individua i satelliti visibili nel cielo.
+    \item Si connette al satellite più vicino.
+    \item Quando il satellite precedente sta per non essere più visibile, il terminale effettua un \textit{handover} verso il nuovo satellite.
+\end{enumerate}
+
+\subsubsection{Sviluppi futuri}
+\begin{itemize}
+    \item \textbf{Routing satellitare}: 
+    \begin{itemize}
+        \item Riduce ulteriormente la latenza
+        \item Riduce il numero di stazioni terrestri necessarie
+    \end{itemize}
+\end{itemize}
+
+\subsubsection{Curiosità}
+Le antenne StarLink scaldano molto, tanto da essere considerate un potenziale rischio di incendio in caso di malfunzionamento. Per questo motivo, è importante che siano installate in modo sicuro e che vengano monitorate regolarmente per prevenire incidenti.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.2\textwidth]{images/starlink.png}
+     \caption{Antenna StarLink, nota per il suo riscaldamento durante il funzionamento.}
+\end{figure}
+
+\section{Altri tipi di reti di accesso}
+
+\begin{itemize}
+    \item Reti radio mobili (2G/3G/4G/5G) $\leftarrow$ Verranno trattate più avanti nel corso
+    \item Reti ibride fibra/coassiale (HFC)
+    \begin{itemize}
+        \item Disponibili nei paesi con TV via cavo (ad esempio USA)
+    \end{itemize}
+    \item Laser
+    \begin{itemize}
+        \item Collegamento diretto (in aria) tra edifici a breve distanza (alcune centinaia di metri)
+    \end{itemize}
+\end{itemize}
+
+\section{Servizi di connessione WAN}
 
 \end{document}
 
