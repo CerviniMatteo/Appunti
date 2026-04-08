@@ -123,12 +123,12 @@
 \contentsline {subsubsection}{\numberline {9.3.2}Leased line}{43}{}%
 \contentsline {section}{\numberline {10}MPLS (Multiprotocol Label Switching)}{44}{}%
 \contentsline {subsection}{\numberline {10.1}Architettura}{44}{}%
-\contentsline {subsubsection}{\numberline {10.1.1}Componenti dell'architettura}{44}{}%
-\contentsline {subsubsection}{\numberline {10.1.2}Nomenclatura}{44}{}%
+\contentsline {subsubsection}{\numberline {10.1.1}Componenti dell'architettura}{45}{}%
+\contentsline {subsubsection}{\numberline {10.1.2}Nomenclatura}{45}{}%
 \contentsline {subsection}{\numberline {10.2}Caratteristiche principali}{45}{}%
 \contentsline {subsection}{\numberline {10.3}Label Switching e Paradigm Shift rispetto a IP}{45}{}%
 \contentsline {subsection}{\numberline {10.4}Incapsulamento MPLS}{45}{}%
-\contentsline {subsubsection}{\numberline {10.4.1}Etichetta MPLS}{45}{}%
+\contentsline {subsubsection}{\numberline {10.4.1}Etichetta MPLS}{46}{}%
 \contentsline {subsection}{\numberline {10.5}Label Stacking}{46}{}%
 \contentsline {subsection}{\numberline {10.6}Label Swapping (LS) Forwarding}{46}{}%
 \contentsline {subsection}{\numberline {10.7}Funzionamento del forwarding}{47}{}%
@@ -149,33 +149,37 @@
 \contentsline {subsubsection}{\numberline {10.10.4}Schema riassuntivo}{50}{}%
 \contentsline {subsection}{\numberline {10.11}Calcolo dei percorsi MPLS}{50}{}%
 \contentsline {subsubsection}{\numberline {10.11.1}Traffic Engineering Database (TED)}{50}{}%
-\contentsline {subsubsection}{\numberline {10.11.2}Costruzione del percorso (Path Construction)}{50}{}%
-\contentsline {subsubsection}{\numberline {10.11.3}Segnalazione (Signalling)}{50}{}%
+\contentsline {subsubsection}{\numberline {10.11.2}Costruzione del percorso (Path Construction)}{51}{}%
+\contentsline {subsubsection}{\numberline {10.11.3}Segnalazione (Signalling)}{51}{}%
 \contentsline {subsubsection}{\numberline {10.11.4}Protocolli di segnalazione}{51}{}%
-\contentsline {subsection}{\numberline {10.12}CR-LDP con Explicit Route}{51}{}%
-\contentsline {subsubsection}{\numberline {10.12.1}Caratteristiche principali}{51}{}%
-\contentsline {subsubsection}{\numberline {10.12.2}Explicit Route}{51}{}%
-\contentsline {subsubsection}{\numberline {10.12.3}Funzionamento}{51}{}%
+\contentsline {subsection}{\numberline {10.12}CR-LDP con Explicit Route}{52}{}%
+\contentsline {subsubsection}{\numberline {10.12.1}Caratteristiche principali}{52}{}%
+\contentsline {subsubsection}{\numberline {10.12.2}Explicit Route}{52}{}%
+\contentsline {subsubsection}{\numberline {10.12.3}Funzionamento}{52}{}%
 \contentsline {subsubsection}{\numberline {10.12.4}Esempio}{52}{}%
-\contentsline {subsubsection}{\numberline {10.12.5}Vantaggi}{52}{}%
-\contentsline {subsubsection}{\numberline {10.12.6}Limiti}{52}{}%
-\contentsline {subsection}{\numberline {10.13}RSVP-TE (Resource Reservation Protocol - Traffic Engineering)}{52}{}%
-\contentsline {subsubsection}{\numberline {10.13.1}Funzionamento}{52}{}%
+\contentsline {subsubsection}{\numberline {10.12.5}Vantaggi}{53}{}%
+\contentsline {subsubsection}{\numberline {10.12.6}Limiti}{53}{}%
+\contentsline {subsection}{\numberline {10.13}RSVP-TE (Resource Reservation Protocol - Traffic Engineering)}{53}{}%
+\contentsline {subsubsection}{\numberline {10.13.1}Funzionamento}{53}{}%
 \contentsline {subsubsection}{\numberline {10.13.2}Esempio di funzionamento}{53}{}%
-\contentsline {subsubsection}{\numberline {10.13.3}Traffic Engineering}{53}{}%
-\contentsline {subsubsection}{\numberline {10.13.4}Protection Switching}{53}{}%
-\contentsline {subsubsection}{\numberline {10.13.5}Ottimizzazione e fallback in RSVP-TE}{53}{}%
+\contentsline {subsubsection}{\numberline {10.13.3}Traffic Engineering}{54}{}%
+\contentsline {subsubsection}{\numberline {10.13.4}Protection Switching}{54}{}%
+\contentsline {subsubsection}{\numberline {10.13.5}Ottimizzazione e fallback in RSVP-TE}{54}{}%
 \contentsline {paragraph}{Fallback (riallocazione del percorso)}{54}{}%
 \contentsline {paragraph}{Ottimizzazione del percorso (Re-optimization)}{54}{}%
-\contentsline {paragraph}{Utilizzo di percorsi multipli}{54}{}%
+\contentsline {paragraph}{Utilizzo di percorsi multipli}{55}{}%
 \contentsline {subsubsection}{\numberline {10.13.6}Differenze tra LDP, CR-LDP e RSVP-TE}{55}{}%
 \contentsline {subsection}{\numberline {10.14}Osservazioni}{55}{}%
-\contentsline {section}{\numberline {11}Virtual Private Networks (VPN)}{55}{}%
-\contentsline {subsection}{\numberline {11.1}Caratteristiche principali}{55}{}%
+\contentsline {section}{\numberline {11}Virtual Private Networks (VPN)}{56}{}%
+\contentsline {subsection}{\numberline {11.1}Caratteristiche principali}{56}{}%
 \contentsline {subsection}{\numberline {11.2}Struttura generale}{56}{}%
 \contentsline {subsection}{\numberline {11.3}Tipologie di VPN}{56}{}%
 \contentsline {subsubsection}{\numberline {11.3.1}Trusted VPN}{56}{}%
-\contentsline {subsubsection}{\numberline {11.3.2}Secure VPN}{56}{}%
-\contentsline {subsubsection}{\numberline {11.3.3}Hybrid VPN}{56}{}%
-\contentsline {subsection}{\numberline {11.4}Vantaggi delle VPN}{56}{}%
-\contentsline {subsection}{\numberline {11.5}Svantaggi}{56}{}%
+\contentsline {subsubsection}{\numberline {11.3.2}Secure VPN}{57}{}%
+\contentsline {subsubsection}{\numberline {11.3.3}Hybrid VPN}{57}{}%
+\contentsline {subsubsection}{\numberline {11.3.4}Vantaggi delle VPN}{57}{}%
+\contentsline {subsubsection}{\numberline {11.3.5}Svantaggi}{57}{}%
+\contentsline {subsection}{\numberline {11.4}Servizio MPLS per VPN LAN}{58}{}%
+\contentsline {subsection}{\numberline {11.5}Tunnelling IP}{58}{}%
+\contentsline {subsubsection}{\numberline {11.5.1}Funzionamento del tunneling IP}{59}{}%
+\contentsline {subsubsection}{\numberline {11.5.2}Caratteristiche principali}{59}{}%

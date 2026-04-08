@@ -1,6 +1,6 @@
 \documentclass{article}
 
-% Ensure xcolor gets the "table" option before any package (e.g. tikz) loads xcolor
+% Ensure xcolor gets the "table" option before any package loads it
 \PassOptionsToPackage{table}{xcolor}
 
 % Encoding & fonts
@@ -18,14 +18,23 @@
 \usepackage{graphicx}
 \usepackage{float}
 
+% Colors (load once, correctly)
+\usepackage[table]{xcolor}
+
 % TikZ & PGFPlots
 \usepackage{tikz}
-\usetikzlibrary{arrows.meta, calc, positioning, shapes.geometric}
-\usepackage{pgfplots}
-\pgfplotsset{compat=1.18}  % Avoid backwards-compat warnings
+\usetikzlibrary{
+    arrows.meta,
+    calc,
+    positioning,
+    shapes.geometric,
+    shapes.symbols   % <-- NECESSARIO per la nuvola
+}
 
-% Tables & colors
-\usepackage[table]{xcolor}  % Includes \rowcolor
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+% Tables
 \usepackage{booktabs}
 
 % Custom colors
@@ -35,10 +44,17 @@
 \definecolor{fddGreen}{RGB}{100,180,140}
 \definecolor{tddGradStart}{RGB}{0,120,200}
 \definecolor{tddGradEnd}{RGB}{0,200,160}
+\definecolor{iporiginal}{RGB}{255, 204, 0}       % giallo
+\definecolor{ipencapsulated}{RGB}{0, 153, 255}   % blu
 
-% mostra e numera fino a livello subsubsection
+% Section numbering depth
 \setcounter{secnumdepth}{3}
 \setcounter{tocdepth}{3}
+
+% Better arrows (optional but recommended)
+\tikzset{
+  >={Stealth}
+}
 
 \title{Reti}
 \author{Cervini Matteo}
@@ -2520,6 +2536,12 @@ MPLS è una tecnologia di commutazione che consente di instradare i pacchetti di
     \end{itemize}
 \end{itemize}
 
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{images/MPLS_architecture.png}
+     \caption{Architettura MPLS, con i componenti principali: Provider Router (P) e Provider Edge Router (PE).}
+\end{figure}
+
 \subsubsection{Componenti dell'architettura}
 
 \begin{itemize}
@@ -2947,8 +2969,13 @@ Dati & Trasmissione pacchetti & Label Swapping su LSP \\
 \end{tabular}
 \end{center}
 
+\input{fct.tex}
+
 \subsection{Calcolo dei percorsi MPLS}
 Il calcolo dei percorsi MPLS (Label Switched Path - LSP) è un processo fondamentale per garantire che il traffico venga instradato in modo efficiente e conforme ai requisiti di qualità del servizio (QoS). Questo processo si basa su informazioni dettagliate sulla topologia della rete, le risorse disponibili e le politiche amministrative, tutte raccolte nella \textbf{Traffic Engineering Database (TED)}.
+
+\input{ted.tex}
+
 \subsubsection{Traffic Engineering Database (TED)}
 
 La \textbf{Traffic Engineering Database (TED)} contiene tutte le informazioni necessarie per il calcolo dei percorsi MPLS.
@@ -3476,6 +3503,21 @@ Una VPN collega più reti locali (LAN A, LAN B, LAN C) tramite una rete geografi
     \item Sono tipicamente realizzate su Internet (rete pubblica).
 \end{itemize}
 
+\begin{table}[H]
+    \centering
+    \begin{tabular}{cc}
+    \toprule
+    \textbf{Trusted VPN} & \textbf{Secure VPN}  \\
+    \midrule
+    \cellcolor{green!30}  & \cellcolor{purple!30} \\
+    \cellcolor{green!30} Opera a livello 2 (LAN VPN, MPLS) 
+    & \cellcolor{purple!30} Opera a livello 3 (Tunneling IP, SSL/TLS) \\
+    \cellcolor{green!30}  & \cellcolor{purple!30} \\
+    Gestita da ISP & Gestita da provider specializzati o aziende \\
+    \bottomrule
+    \end{tabular}
+\end{table}
+
 \subsubsection{Hybrid VPN}
 \begin{itemize}
     \item Combinano i vantaggi delle Trusted VPN e delle Secure VPN.
@@ -3487,7 +3529,28 @@ Una VPN collega più reti locali (LAN A, LAN B, LAN C) tramite una rete geografi
     \end{itemize}
 \end{itemize}
 
-\subsection{Vantaggi delle VPN}
+\begin{table}[H]
+    \centering
+    \rowcolors{2}{gray!15}{white} % righe alternate: grigio chiaro e bianco
+    \begin{tabular}{>{\raggedright\arraybackslash}p{3.5cm} 
+                    >{\centering\arraybackslash}p{3.5cm} 
+                    >{\centering\arraybackslash}p{3.5cm} 
+                    >{\centering\arraybackslash}p{3.5cm}}
+    \toprule
+    \rowcolor{blue!20} % intestazione blu chiaro
+    \textbf{Caratteristica} & \textbf{Trusted VPN} & \textbf{Secure VPN} & \textbf{Hybrid VPN} \\
+    \midrule
+    Gestione & ISP & Provider specializzati / Aziende & ISP \\
+    QoS & Supportato & Non supportato & Supportato \\
+    Rete di base & Rete pubblica o MPLS & Internet (rete pubblica) & Rete pubblica o MPLS \\
+    Complessità di configurazione & Bassa (gestita dal provider) & Alta (configurazione aziendale) & Media (gestita dal provider) \\
+    Costo & Variabile (dipende dal provider) & Variabile (dipende dalla soluzione di cifratura) & Variabile (dipende dal provider e dalle funzionalità) \\
+    \bottomrule
+    \end{tabular}
+    \caption{Confronto tra Trusted VPN, Secure VPN e Hybrid VPN.}
+\end{table}
+
+\subsubsection{Vantaggi delle VPN}
 \begin{itemize}
     \item Riduzione dei costi rispetto a linee dedicate.
     \item Scalabilità (facile aggiunta di nuove sedi).
@@ -3495,11 +3558,61 @@ Una VPN collega più reti locali (LAN A, LAN B, LAN C) tramite una rete geografi
     \item Flessibilità nell'utilizzo di infrastrutture pubbliche.
 \end{itemize}
 
-\subsection{Svantaggi}
+\subsubsection{Svantaggi}
 \begin{itemize}
     \item Dipendenza dalla qualità della rete pubblica (Internet).
     \item Possibili latenze variabili.
     \item Necessità di configurazioni complesse (soprattutto per Secure VPN).
 \end{itemize}
+
+\subsection{Servizio MPLS per VPN LAN}
+Soluzione per creare una VPN di livello 2 geograficamente estesa, utile per le reti dei datacenter e per connettere sedi remote. La rete MPLS lavora come se fosse un insieme di switc interconnessi, consentendo di estendere una LAN su più sedi geografiche.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{images/MPLS_VPN.png}      
+    \caption{Esempio di servizio MPLS per VPN LAN: le LAN remote sono connesse tramite una rete MPLS che funge da backbone, consentendo la trasmissione di frame Ethernet tra le sedi.}
+\end{figure}
+\begin{itemize}
+    \item I frame ethernet sono trasportati all'interno di un tunnel MPLS
+    \item I dipositivi CE lavorano a livello 2, mentre i PE si comportano come degli switch MPLS a livello 2
+    \item I CE mandano i frame ethernet ai PE
+    \item La rete MPLS inoltra i frame ethernet ricevuti dai PE verso interfacce virtuali (VLAN) che rappresentano le LAN remote
+    \item Il meccanisco di forwading lavora come una rete a livello 2, dove in caso di destinazione con indirizzo MAC conosciuto lavora in uniast, in caso sia invece sconosciuto lavora in broadcast
+    \item Viene quindi adottato un meccanisco di: \textbf{L2 learning \& forwarding }
+\end{itemize}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.2\textwidth]{images/CE_PE.png}
+\end{figure}
+
+\subsection{Tunnelling IP}
+Il tunnelling IP è una tecnica utilizzata per trasportare pacchetti IP all'interno di altri pacchetti IP, creando un tunnel virtuale tra due endpoint. Questa tecnica è spesso utilizzata per implementare VPN di livello 3, consentendo a reti remote di comunicare come se fossero parte della stessa rete locale.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{images/tunnelling_IP.png}      
+    \caption{Esempio di tunnelling IP: i pacchetti IP originali vengono incapsulati all'interno di nuovi pacchetti IP, consentendo la comunicazione tra reti remote attraverso Internet.}
+\end{figure}
+
+\begin{itemize}
+    \item Trasporto trasparente di pacchetti IP da un punto all'altro della rete.
+    \item Incapsulamento e cifratura opzionale dei pacchetti.
+    \item Utile per creare \textbf{reti IP private geograficamente distribuite} sfruttando una rete IP pubblica.
+\end{itemize}
+
+\subsubsection{Funzionamento del tunneling IP}
+\begin{enumerate}
+    \item Il \textbf{Provider Edge (PE)} incapsula i pacchetti IP provenienti dalla rete privata, includendo l'header originale.
+    \item L'indirizzo IP di destinazione del pacchetto originale (\textcolor{iporiginal}{giallo}) è un indirizzo della rete privata di un host sul segmento A'.
+    \item L'indirizzo IP di destinazione dell'header aggiunto (\textcolor{ipencapsulated}{blu}) identifica l'interfaccia PE sulla rete pubblica.
+\end{enumerate}
+
+\subsubsection{Caratteristiche principali}
+\begin{itemize}
+    \item \textbf{Efficienza e flessibilità:} meno efficiente e flessibile rispetto a MPLS, ma può essere implementato su reti IP standard senza modifiche hardware.
+    \item \textbf{Interconnessione di provider:} facilmente utilizzabile per connettere più reti IP gestite da provider differenti.
+    \item \textbf{Gestione MPLS:} la gestione dell'interconnessione è complessa con MPLS, che è solitamente gestito da un unico provider.
+\end{itemize}
+
 \end{document}
 
