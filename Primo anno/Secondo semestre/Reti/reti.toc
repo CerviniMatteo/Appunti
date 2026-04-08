@@ -183,3 +183,23 @@
 \contentsline {subsection}{\numberline {11.5}Tunnelling IP}{58}{}%
 \contentsline {subsubsection}{\numberline {11.5.1}Funzionamento del tunneling IP}{59}{}%
 \contentsline {subsubsection}{\numberline {11.5.2}Caratteristiche principali}{59}{}%
+\contentsline {section}{\numberline {12}Virtual Local Area Network (VLAN)}{59}{}%
+\contentsline {subsection}{\numberline {12.1}VLAN Ethernet(IEEE 802.1Q)}{59}{}%
+\contentsline {subsubsection}{\numberline {12.1.1}Configurazione delle VLAN}{59}{}%
+\contentsline {subsubsection}{\numberline {12.1.2}}{59}{}%
+\contentsline {section}{\numberline {13}Dispositivi di Rete e Tecnologie di Rete Avanzate (SDN, NFV)}{60}{}%
+\contentsline {subsection}{\numberline {13.1}Dispositivi per Forwarding e Routing}{60}{}%
+\contentsline {subsection}{\numberline {13.2}Dispositivi per Funzionalità Avanzate (Middleboxes)}{60}{}%
+\contentsline {subsection}{\numberline {13.3}Aspetti comuni delle reti}{61}{}%
+\contentsline {subsubsection}{\numberline {13.3.1}Piano Dati}{61}{}%
+\contentsline {subsubsection}{\numberline {13.3.2}Piano di Controllo}{61}{}%
+\contentsline {subsection}{\numberline {13.4}Tecnologie di Rete Avanzate}{61}{}%
+\contentsline {subsubsection}{\numberline {13.4.1}Software Defined Networking (SDN)}{61}{}%
+\contentsline {subsubsection}{\numberline {13.4.2}Network Functions Virtualization (NFV)}{61}{}%
+\contentsline {subsection}{\numberline {13.5}Router}{62}{}%
+\contentsline {subsubsection}{\numberline {13.5.1}Piano Dati}{62}{}%
+\contentsline {subsubsection}{\numberline {13.5.2}Più dettagli}{62}{}%
+\contentsline {paragraph}{Switching Fabric}{62}{}%
+\contentsline {paragraph}{Code e Algoritmi di Scheduling}{63}{}%
+\contentsline {subsubsection}{\numberline {13.5.3}Il processo di forwarding}{63}{}%
+\contentsline {subsection}{\numberline {13.6}Switch}{64}{}%

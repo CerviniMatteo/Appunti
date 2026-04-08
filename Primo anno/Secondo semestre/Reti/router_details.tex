@@ -1,0 +1,156 @@
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[
+  font=\small,
+  >=Stealth,
+  arr/.style={->, thick},
+  darr/.style={->, thick, dashed, red!70!black, line width=1.4pt},
+  proto/.style={ellipse, draw=orange!80!black, fill=orange!60,
+                minimum width=1.6cm, minimum height=0.7cm, thick},
+  box/.style={draw, thick, rounded corners=4pt, fill=#1, fill opacity=0.25,
+              inner sep=6pt},
+]
+
+%% ── ROUTING PROTOCOLS BOX ────────────────────────────────────
+\node[draw=orange!80!black, thick, rounded corners=4pt,
+      fill=orange!10, fill opacity=0.5,
+      minimum width=8.0cm, minimum height=2.0cm]
+  (proto-box) at (5.5, 8.2) {};
+\node[above=-2pt] at (proto-box.north) {\textit{Routing protocols}};
+
+\node[proto] (static) at (3.2, 8.4) {static};
+\node[proto] (ospf)   at (4.8, 7.9) {OSPF};
+\node[proto] (bgp)    at (6.4, 8.4) {BGP};
+\node[proto] (ldp)    at (7.8, 7.9) {LDP};
+\node at (9.0, 8.2) {\ldots};
+
+%% ── IN PORT BOX (blu, sinistra) ──────────────────────────────
+\node[draw=cyan!60!black, thick, rounded corners=4pt,
+      fill=cyan!20, fill opacity=0.4,
+      minimum width=4.2cm, minimum height=4.6cm]
+  (inport-box) at (3.4, 4.5) {};
+\node[above left=2pt and -10pt] at (inport-box.north west)
+  {\textit{In Port/Interface}};
+
+% pacchetto ingresso
+\node[draw, thick, fill=gray!20,
+      minimum width=1.4cm, minimum height=0.5cm] (pkt-in) at (0.5, 4.6) {x.y.z.w};
+
+% L1/L2 block
+\node[draw, thick, fill=gray!10,
+      minimum width=0.8cm, minimum height=1.0cm] (l12) at (2.1, 4.5) {};
+\node[font=\scriptsize] at (2.1, 4.65) {L1};
+\node[font=\scriptsize] at (2.1, 4.35) {L2};
+\node[below=2pt, font=\scriptsize\itshape] at (l12.south)
+  {L1/L2 functionalities};
+
+% MPLS table (pink/red grid)
+\foreach \row in {0,1,2}{
+  \foreach \col in {0,1,2}{
+    \fill[pink!\the\numexpr 60+\col*10\relax]
+      (3.0+\col*0.28, 5.2-\row*0.22)
+      rectangle ++(0.26, 0.20);
+    \draw[gray!60, very thin]
+      (3.0+\col*0.28, 5.2-\row*0.22)
+      rectangle ++(0.26, 0.20);
+  }
+}
+\node[above=2pt, font=\scriptsize\itshape] at (3.42, 5.82) {MPLS table};
+\draw[dashed, thick] (2.85, 4.82) rectangle (4.10, 5.82);
+
+% Routing table (green/blue grid)
+\foreach \row in {0,1,2}{
+  \foreach \col in {0,1,2}{
+    \pgfmathsetmacro{\mycolor}{ifthenelse(\col==0,"green!60",
+                               ifthenelse(\col==1,"cyan!50","blue!40"))}
+    \fill[\mycolor]
+      (3.0+\col*0.28, 4.00-\row*0.22)
+      rectangle ++(0.26, 0.20);
+    \draw[gray!60, very thin]
+      (3.0+\col*0.28, 4.00-\row*0.22)
+      rectangle ++(0.26, 0.20);
+  }
+}
+\node[below=2pt, font=\scriptsize\itshape] at (3.42, 3.36) {Routing table};
+
+%% ── SWITCHING FABRIC BOX ─────────────────────────────────────
+\node[draw=cyan!60!black, thick, rounded corners=4pt,
+      fill=cyan!20, fill opacity=0.4,
+      minimum width=3.0cm, minimum height=4.0cm]
+  (sw-box) at (8.0, 4.5) {};
+\node[below=4pt, font=\small\itshape] at (sw-box.south)
+  {Switching Fabric};
+
+% nodi switching (cerchi grigi)
+\foreach \y/\x in {5.3/7.2, 4.5/7.2, 3.7/7.2}{
+  \node[circle, draw, fill=gray!50, minimum size=0.45cm] at (\x,\y) {};
+}
+\foreach \y/\x in {5.3/8.8, 4.5/8.8, 3.7/8.8}{
+  \node[circle, draw, fill=gray!50, minimum size=0.45cm] at (\x,\y) {};
+}
+% connessioni crossing
+\draw[thick] (7.43,5.3) -- (8.57,5.3);
+\draw[thick] (7.43,5.3) -- (8.57,4.5);
+\draw[thick] (7.43,4.5) -- (8.57,5.3);
+\draw[thick] (7.43,4.5) -- (8.57,3.7);
+\draw[thick] (7.43,3.7) -- (8.57,4.5);
+\draw[thick] (7.43,3.7) -- (8.57,3.7);
+
+%% ── OUT PORT BOX ─────────────────────────────────────────────
+\node[draw=cyan!60!black, thick, rounded corners=4pt,
+      fill=cyan!20, fill opacity=0.4,
+      minimum width=3.4cm, minimum height=4.6cm]
+  (outport-box) at (12.0, 4.5) {};
+\node[above right=2pt and -22pt] at (outport-box.north west)
+  {\textit{Out Port/Interface}};
+
+\node[font=\scriptsize, align=center] (gear) at (11.85, 5.8)
+  {Scheduling\\algorithm};
+
+% code (queues)
+\foreach \y in {4.0, 3.2}{
+  \draw[thick] (11.1, \y) rectangle (12.9, \y+0.55);
+  \draw[thick] (11.1, \y+0.18) -- (12.9, \y+0.18);
+  \draw[thick] (11.1, \y+0.36) -- (12.9, \y+0.36);
+}
+\node[below=2pt, font=\scriptsize\itshape] at (12.0, 3.1) {Queues};
+
+% pacchetto uscita
+\node[draw, thick, fill=gray!20,
+      minimum width=1.4cm, minimum height=0.5cm] (pkt-out) at (14.5, 4.6) {x.y.z.w};
+
+%% ── FRECCE ROUTING PROTOCOLS -> IN PORT ─────────────────────
+\draw[->, thick, red!70!black]
+  (static.south) .. controls (3.2,6.8) and (2.8,6.5) .. (2.8, 6.72);
+\draw[->, thick, red!70!black]
+  (ospf.south)   .. controls (4.8,6.8) and (3.2,6.5) .. (3.2, 6.72);
+\draw[->, thick, red!70!black]
+  (bgp.south)    .. controls (6.4,6.8) and (3.6,6.5) .. (3.6, 6.72);
+\draw[->, thick, red!70!black]
+  (ldp.south)    .. controls (7.8,6.8) and (4.0,6.5) .. (4.0, 6.72);
+
+%% ── FRECCIA INGRESSO PACCHETTO ───────────────────────────────
+\draw[arr] (pkt-in.east) -- (l12.west);
+\draw[arr] (l12.east)    -- (3.0, 4.5);
+
+%% ── FRECCIA TABELLE -> SWITCHING FABRIC ─────────────────────
+\draw[arr] (4.10, 5.0) -- (6.5, 5.0);
+\draw[arr] (4.10, 4.1) -- (6.5, 4.1);
+
+%% ── FRECCE SWITCHING FABRIC -> OUT PORT ─────────────────────
+\draw[arr] (9.07, 5.3) -- (10.3, 5.3);
+\draw[arr] (9.07, 4.5) -- (10.3, 4.5);
+\draw[arr] (9.07, 3.7) -- (10.3, 3.7);
+
+%% ── PERCORSO ROSSO TRATTEGGIATO ──────────────────────────────
+\draw[darr] (3.42, 3.78) -- (6.5, 3.78)
+            -- (8.57, 3.7)
+            -- (10.3, 3.7)
+            -- (gear.south west)
+            -- (pkt-out.west);
+
+%% ── FRECCIA USCITA EXTRA ─────────────────────────────────────
+\draw[arr] (pkt-out.east) -- ++(0.6, 0);
+
+\end{tikzpicture}
+\end{figure}

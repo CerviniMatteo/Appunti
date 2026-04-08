@@ -3614,5 +3614,223 @@ Il tunnelling IP è una tecnica utilizzata per trasportare pacchetti IP all'inte
     \item \textbf{Gestione MPLS:} la gestione dell'interconnessione è complessa con MPLS, che è solitamente gestito da un unico provider.
 \end{itemize}
 
+\section{Virtual Local Area Network (VLAN)}
+Una \textbf{Virtual Local Area Network (VLAN)} è una rete logica che raggruppa un insieme di dispositivi all'interno di una rete locale (LAN) indipendentemente dalla loro posizione fisica. Le VLAN consentono di segmentare una rete in più domini di broadcast, migliorando la sicurezza e l'efficienza della rete.
+\subsection{VLAN Ethernet(IEEE 802.1Q)}
+Il traffico delle diverse VLAN viene distinto tramite l’aggiunta di quattro byte aggiuntivi nel frame Ethernet, chiamati \textbf{VLAN TAG}:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{images/ethernet_VLAN.png}      
+\end{figure}
+
+\begin{itemize}
+    \item \textbf{VLAN ID (12 bit):} identificativo univoco della VLAN (fino a 4096 VLAN differenti)
+    \item \textbf{PRI (3 bit):} bit di priorità (secondo lo standard 802.1p)
+    \item \textbf{DEI (1 bit):} bit di \textit{discard eligibility}, che indica se il frame può essere scartato in situazioni di congestione o saturazione
+\end{itemize}
+
+\subsubsection{Configurazione delle VLAN}
+\begin{itemize}
+    \item \textbf{Switch:} le interfacce devono essere VLAN-aware, cioè capaci di distinguere il traffico appartenente a VLAN diverse.
+    \item \textbf{Terminali:} le interfacce possono essere VLAN-aware o VLAN-unaware. Nel caso in cui siano VLAN-unaware, il VLAN TAG viene aggiunto dalla porta dello switch a cui il terminale è connesso.
+\end{itemize}
+
+\subsubsection{}{Vantaggi delle VLAN}
+\begin{itemize}
+    \item \textbf{Riconfigurabilità:} facile modifica della rete senza cambiare il cablaggio fisico.
+    \item \textbf{Segregazione del traffico:}  
+    \begin{itemize}
+        \item Controllo del traffico e applicazione di Quality of Service (QoS)
+        \item Miglioramento della sicurezza
+    \end{itemize}
+\end{itemize}
+
+\section{Dispositivi di Rete e Tecnologie di Rete Avanzate (SDN, NFV)}
+
+I dispositivi di rete rappresentano i \textbf{mattoni} fondamentali per costruire una moderna rete di telecomunicazioni. Essi permettono di instradare, filtrare, bilanciare e proteggere il traffico di rete. In una rete complessa, è necessario combinare diversi tipi di dispositivi per garantire efficienza, sicurezza e affidabilità.
+
+\subsection{Dispositivi per Forwarding e Routing}
+Questi dispositivi gestiscono il percorso dei dati all'interno della rete.
+
+\begin{itemize}
+    \item \textbf{Switch:} Permette di connettere più dispositivi all'interno di una stessa rete locale (LAN) e inoltrare i pacchetti sulla base degli indirizzi MAC. Gli switch operano principalmente al livello 2 e possono supportare funzionalità avanzate come VLAN, QoS e Spanning Tree Protocol (STP).
+    \item \textbf{Router:} Instrada i pacchetti tra reti differenti sulla base degli indirizzi IP. Opera a livello 3 e può implementare politiche di instradamento, NAT (Network Address Translation) e firewall base.
+    \item \textbf{Bridge:} Dispositivo più semplice degli switch, utilizzato principalmente per segmentare una rete in più collision domain. Oggi è meno comune rispetto agli switch.
+    \item \textbf{Gateway:} Dispositivo che funge da punto di accesso tra reti con protocolli diversi, ad esempio tra una rete IP e una rete non-IP.
+\end{itemize}
+
+\subsection{Dispositivi per Funzionalità Avanzate (Middleboxes)}
+Questi dispositivi forniscono funzionalità di sicurezza, ottimizzazione e gestione del traffico, altrettanto cruciali quanto il routing.
+
+\begin{itemize}
+    \item \textbf{Firewall:} Controlla e filtra il traffico di rete in ingresso e uscita secondo regole predefinite per proteggere la rete da accessi non autorizzati.
+    \item \textbf{Intrusion Detection System (IDS):} Rileva attività sospette o attacchi in corso all'interno della rete e può generare allarmi o bloccare traffico malevolo.
+    \item \textbf{Anti-DDoS:} Sistemi progettati per identificare e mitigare attacchi distribuiti di negazione del servizio (DDoS), preservando la disponibilità dei servizi.
+    \item \textbf{Load Balancer:} Distribuisce il traffico tra più server o risorse, garantendo ottimizzazione delle prestazioni, ridondanza e alta disponibilità.
+    \item \textbf{Altri dispositivi:} Possono includere Proxy, VPN Gateway, Content Delivery Network (CDN) nodes, ecc.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{images/LAN_VS_datacenter.png}      
+    \caption{Confronto tra una rete LAN tradizionale e un datacenter moderno: il datacenter utilizza tecnologie avanzate come SDN e NFV per gestire grandi volumi di traffico e fornire servizi scalabili.}
+\end{figure}
+
+\subsection{Aspetti comuni delle reti}
+Ogni dispositivo di rete tradizionale è composto da due elementi principali: il \textbf{Piano dati} e il \textbf{Piano di controllo}. Questi due piani lavorano insieme per garantire il corretto instradamento, filtraggio e gestione dei pacchetti nella rete.
+
+\subsubsection{Piano Dati}
+Il Piano dati gestisce i pacchetti individuali localmente, applicando operazioni semplici ma veloci per tutti i pacchetti in transito.
+
+\begin{itemize}
+    \item Si occupa del \textbf{movimento effettivo dei pacchetti} tra interfacce.
+    \item Esempi di operazioni:
+    \begin{itemize}
+        \item A quale interfaccia inoltrare il pacchetto?
+        \item Quali campi dell'intestazione modificare e in che modo?
+        \item Filtrare o scartare il pacchetto?
+    \end{itemize}
+    \item Queste operazioni devono essere applicate rapidamente per tutti i pacchetti che fluiscono nella rete.
+\end{itemize}
+
+\subsubsection{Piano di Controllo}
+Il Piano di Controllo gestisce i flussi di controllo e le operazioni che garantiscono il corretto funzionamento della rete da una prospettiva globale.
+
+\begin{itemize}
+    \item Determina le decisioni di instradamento e le politiche di filtraggio.
+    \item Esempi di operazioni:
+    \begin{itemize}
+        \item Quale percorso deve seguire un pacchetto tra una sorgente e una destinazione?
+        \item Quali pacchetti devono essere filtrati o bloccati?
+    \end{itemize}
+    \item Operazioni più complesse, con meno vincoli temporali e spesso richiedono coordinazione tra più dispositivi di rete.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[
+    box/.style={rectangle, draw=black, fill=#1, text width=10em, align=center, minimum height=3em, rounded corners},
+    arrow/.style={-{Stealth[scale=1.2]}, thick}
+    ]
+
+    % Boxes
+    \node[box=yellow!70] (control) {%
+        \textbf{Piano di controllo} \\ 
+        Operazioni di controllo e scambio di messaggi \\ 
+        tra dispositivi
+    };
+
+    \node[box=blue!30, below=2cm of control] (data) {%
+        \textbf{Piano dati} \\
+        Movimento effettivo dei pacchetti dati
+    };
+
+    % Vertical arrow
+    \draw[<->] (control.south) -- ++(-2em,0) (data.north);
+
+    % Horizontal arrows
+    \draw[<->] ([xshift=-2em]control.west) -- ++(-2em,0) node[left]{Messaggi di controllo};
+    \draw[<->] ([xshift=2em]control.east) -- ++(2em,0);
+
+    \draw[<->] ([xshift=-2em]data.west) -- ++(-2em,0) node[left]{Pacchetti};
+    \draw[<->] ([xshift=2em]data.east) -- ++(2em,0);
+
+\end{tikzpicture}
+    \caption{Rappresentazione del Control Plane e Data Plane in un dispositivo di rete: il Control Plane prende decisioni di instradamento e gestione, mentre il Data Plane si occupa del forwarding dei pacchetti.}
+\end{figure}
+
+
+\subsection{Tecnologie di Rete Avanzate}
+
+\subsubsection{Software Defined Networking (SDN)}
+Il SDN separa il piano di controllo dal piano dati della rete, consentendo una gestione centralizzata e programmabile della rete. Ciò permette di configurare dinamicamente percorsi, politiche di sicurezza e QoS (Quality of Service).
+
+\subsubsection{Network Functions Virtualization (NFV)}
+NFV virtualizza le funzioni di rete tradizionalmente svolte da hardware dedicato, come firewall, router o load balancer, consentendo di eseguirle su server standard. Questo aumenta flessibilità, scalabilità e riduce i costi operativi.
+
+\subsection{Router}
+Il router è un dispositivo di rete che instrada i pacchetti tra reti differenti sulla base degli indirizzi IP. Opera a livello 3 del modello OSI e può implementare politiche di instradamento, NAT (Network Address Translation) e firewall base.
+\subsubsection{Piano Dati}
+\begin{enumerate}
+    \item \textbf{Esecuzione dei protocolli di routing:} 
+    Il router esegue protocolli di routing come OSPF (Open Shortest Path First), BGP (Border Gateway Protocol) e altri, che permettono di determinare i percorsi migliori per i pacchetti dati. Questi protocolli possono essere \emph{intra-dominio} (all'interno di una singola rete) o \emph{inter-dominio} (tra reti diverse).
+
+    \item \textbf{Scambio di messaggi tra router:} 
+    I router comunicano tra loro tramite messaggi specifici del protocollo di routing, condividendo informazioni sulle reti raggiungibili, lo stato dei link e le metriche di costo. Questo scambio consente una visione aggiornata della topologia di rete.
+
+    \item \textbf{Esecuzione di algoritmi distribuiti:} 
+    Basandosi sui dati ricevuti dagli altri router, il dispositivo esegue algoritmi distribuiti per calcolare i percorsi ottimali da ogni sorgente a ogni destinazione. Ad esempio, OSPF utilizza l'algoritmo di Dijkstra, mentre BGP utilizza algoritmi basati su policy e preferenze.
+
+    \item \textbf{Popolamento della tabella di routing:} 
+    I risultati degli algoritmi di routing vengono memorizzati nella \emph{tabella di routing} del router. Questa tabella contiene le reti conosciute, le interfacce attraverso cui raggiungerle e la metrica associata a ciascun percorso.
+
+    \item \textbf{Instradamento dei pacchetti:} 
+    Infine, il router utilizza la tabella di routing per decidere la porta (interfaccia) sulla quale inoltrare ciascun pacchetto in arrivo, garantendo che raggiunga la destinazione nel modo più efficiente possibile.
+\end{enumerate}
+
+\bigskip
+\textit{Nota:} La gestione dei protocolli di routing e l'aggiornamento della tabella sono processi continui, che consentono alla rete di adattarsi a variazioni nella topologia, guasti dei link o congestioni.
+
+\input{piano_dati.tex}
+
+\subsubsection{Più dettagli}
+\paragraph{Switching Fabric}
+
+Lo \emph{Switching Fabric} è l'architettura hardware ad alte prestazioni utilizzata per interconnettere le porte di ingresso (\emph{input ports}) e di uscita (\emph{output ports}) di un router o di uno switch. Le sue caratteristiche principali includono:
+
+\begin{itemize}
+    \item \textbf{Alta velocità:} consente il trasferimento rapido dei pacchetti tra le porte senza creare colli di bottiglia.
+    \item \textbf{Scalabilità:} può gestire un numero crescente di porte e flussi di traffico simultanei.
+    \item \textbf{Flessibilità:} supporta diverse topologie interne, come \emph{crossbar}, \emph{bus condiviso} o architetture multistadio.
+\end{itemize}
+
+\paragraph{Code e Algoritmi di Scheduling}
+
+Per gestire il traffico proveniente dalle varie porte, il router o lo switch utilizza \emph{code} (queues) e algoritmi di \emph{scheduling}:
+
+\begin{itemize}
+    \item \textbf{Code:} ogni porta può avere una o più code per memorizzare temporaneamente i pacchetti in attesa di essere inoltrati. Le code permettono di gestire congestioni e variazioni di traffico.
+    \item \textbf{Algoritmi di Scheduling:} definiscono l'ordine con cui i pacchetti vengono estratti dalle code e inviati alle porte di uscita. 
+    \item \textbf{Gestione della Qualità del Servizio (QoS):} grazie a code multiple e politiche di scheduling diverse, è possibile dare priorità ai pacchetti in base alla classe di traffico (ad esempio voce, video, dati), rispettando i requisiti di latenza, jitter e larghezza di banda.
+\end{itemize}
+
+\bigskip
+\textit{Nota:} Approfondiremo in seguito i dettagli specifici degli algoritmi di scheduling e delle tecniche di gestione delle code, inclusi Round-Robin, Weighted Fair Queuing e Priority Queuing.
+
+\input{router_details.tex}
+
+\subsubsection{Il processo di forwarding}
+
+Il processo di \emph{forwarding} (inoltro dei pacchetti) è gestito dal \emph{data plane} del router. Questo processo segue diversi passaggi logici per decidere su quale porta inviare un pacchetto in ingresso. I principali passaggi sono:
+
+\begin{enumerate}
+    \item \textbf{Matching:}  
+    Il router confronta l'indirizzo di destinazione del pacchetto con le voci presenti nella tabella di routing per identificare i possibili percorsi. Si verifica quale prefisso della tabella corrisponde all'indirizzo di destinazione del pacchetto.
+
+    \item \textbf{Longest Prefix Match (LPM):}  
+    Se più voci corrispondono all'indirizzo di destinazione, si sceglie quella con il prefisso più lungo (cioè quella più specifica). Questo garantisce che il pacchetto segua il percorso più accurato verso la destinazione.
+
+    \item \textbf{Preference (Priorità delle rotte):}  
+    Quando ci sono più percorsi con lo stesso prefisso, si considera la \emph{preference} della rotta. Ad esempio, una rotta statica configurata manualmente può avere priorità maggiore rispetto a una rotta appresa dinamicamente tramite un protocollo di routing.
+
+    \item \textbf{Metric (Metrica):}  
+    Se le rotte hanno la stessa preferenza, si seleziona quella con la metrica più bassa. La metrica rappresenta il "costo" del percorso, che può basarsi su numero di hop, larghezza di banda, ritardo o altri parametri.
+
+    \item \textbf{Equal Cost Multipath (ECMP):}  
+    Quando due o più percorsi hanno la stessa metrica, il router può utilizzare l’algoritmo \emph{ECMP} per distribuire il traffico tra di essi. L'algoritmo funziona così:
+    \begin{itemize}
+        \item Identifica tutti i percorsi con costo uguale verso la destinazione.
+        \item Divide i pacchetti tra questi percorsi in modo bilanciato, evitando di saturare un singolo percorso.
+        \item La distribuzione può essere fatta in base a hash su campi del pacchetto (IP di sorgente e destinazione, porta TCP/UDP, ecc.), per garantire che tutti i pacchetti di una stessa sessione seguano lo stesso percorso e si eviti il reordering.
+    \end{itemize}
+    Questo permette di sfruttare al massimo la larghezza di banda disponibile e aumentare la resilienza della rete.
+\end{enumerate}
+
+\bigskip
+\textit{Nota:} L'ECMP è particolarmente utile nelle reti a grandi dimensioni, dove più percorsi equivalenti possono essere utilizzati per bilanciare il carico e ridurre la congestione, senza richiedere complessi algoritmi di routing dinamico aggiuntivo.
+
+\subsection{Switch}
+
 \end{document}
 
