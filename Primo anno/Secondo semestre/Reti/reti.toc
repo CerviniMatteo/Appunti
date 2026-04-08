@@ -1,113 +1,181 @@
-\contentsline {section}{\numberline {1}Introduzione alla trasmissione}{4}{}%
-\contentsline {subsection}{\numberline {1.1}Un modello di comunicazione}{4}{}%
-\contentsline {subsection}{\numberline {1.2}Canale di trasmissione}{4}{}%
-\contentsline {subsection}{\numberline {1.3}Funzione di trasferimento}{4}{}%
-\contentsline {subsection}{\numberline {1.4}La trasformata di Fourier}{5}{}%
-\contentsline {subsection}{\numberline {1.5}Banda passante}{5}{}%
-\contentsline {subsection}{\numberline {1.6}Modulazione analogica}{6}{}%
-\contentsline {subsection}{\numberline {1.7}Modulazione digitale}{6}{}%
-\contentsline {subsection}{\numberline {1.8}Coding}{7}{}%
-\contentsline {section}{\numberline {2}Multiplexing e accesso multiplo}{8}{}%
-\contentsline {subsection}{\numberline {2.1}Multiplexing}{8}{}%
-\contentsline {subsection}{\numberline {2.2}Frequency Division Multiplexing (FDM)}{8}{}%
-\contentsline {subsection}{\numberline {2.3}Ortogonal Frequency Division Multiplexing (OFDM)}{9}{}%
-\contentsline {subsubsection}{\numberline {2.3.1}Sottocarriere ortogonali}{9}{}%
-\contentsline {subsubsection}{\numberline {2.3.2}Spaziatura delle carry}{9}{}%
-\contentsline {subsubsection}{\numberline {2.3.3}Fast Fourier Transform (FFT)}{10}{}%
-\contentsline {subsubsection}{\numberline {2.3.4}Inverse Fast Fourier Transform (IFFT)}{10}{}%
-\contentsline {subsection}{\numberline {2.4}Synchronous Time Division Multiplexing (TDM)}{11}{}%
-\contentsline {subsection}{\numberline {2.5}Asyncronous Time Division Multiplexing (ATDM)}{11}{}%
-\contentsline {subsection}{\numberline {2.6}Statistical Multiplexing}{12}{}%
-\contentsline {subsubsection}{\numberline {2.6.1}Esempio}{12}{}%
-\contentsline {subsection}{\numberline {2.7}Code Division Multiplexing}{13}{}%
-\contentsline {subsubsection}{\numberline {2.7.1}Codice}{13}{}%
-\contentsline {subsubsection}{\numberline {2.7.2}Esempio}{13}{}%
-\contentsline {subsubsection}{\numberline {2.7.3}Esempio di trasmissione}{14}{}%
-\contentsline {subsection}{\numberline {2.8}Accesso multiplo}{15}{}%
-\contentsline {subsubsection}{\numberline {2.8.1}Classificazione dei protocolli di accesso multiplo}{15}{}%
-\contentsline {section}{\numberline {3}Mezzi di trasporto guidati e non guidati}{16}{}%
-\contentsline {subsection}{\numberline {3.1}Mezzi di trasporto guidati}{16}{}%
-\contentsline {subsection}{\numberline {3.2}Mezzi di trasporto non guidati}{16}{}%
-\contentsline {section}{\numberline {4}Trasmissioni guidate}{17}{}%
-\contentsline {subsection}{\numberline {4.1}Doppini in rame}{17}{}%
-\contentsline {subsection}{\numberline {4.2}Fibra ottica}{17}{}%
-\contentsline {subsubsection}{\numberline {4.2.1}Fibre ottiche monomodali e multimodali}{18}{}%
-\contentsline {subsection}{\numberline {4.3}Trasmissione radio}{19}{}%
-\contentsline {subsubsection}{\numberline {4.3.1}Spettro radio}{19}{}%
-\contentsline {subsubsection}{\numberline {4.3.2}Reti Wireless Local Area (WLAN) e Fixed Wireless Access (FWA)}{20}{}%
-\contentsline {subsubsection}{\numberline {4.3.3}Reti di telefonia mobile (2G, 3G, 4G, 5G)}{20}{}%
-\contentsline {subsubsection}{\numberline {4.3.4}Reti satellitari e reti mobili 5G (onde millimetriche per frequenze superiori a 25 GHz)}{20}{}%
-\contentsline {subsection}{\numberline {4.4}Antenne}{20}{}%
-\contentsline {subsection}{\numberline {4.5}Tipi di irradiazione di un'antenna}{20}{}%
-\contentsline {subsection}{\numberline {4.6}Antenne direzionali}{21}{}%
-\contentsline {subsubsection}{\numberline {4.6.1}Informazioni aggiuntive}{21}{}%
-\contentsline {subsection}{\numberline {4.7}Canale broadcast}{21}{}%
-\contentsline {subsection}{\numberline {4.8}Degradazioni del Mezzo di Trasmissione Radio}{22}{}%
-\contentsline {subsubsection}{\numberline {4.8.1}Attenuazione in Spazio Libero (Path Loss)}{22}{}%
-\contentsline {subsubsection}{\numberline {4.8.2}Effetti di Propagazione}{22}{}%
-\contentsline {paragraph}{Fading da Multipercorso (Multipath Fading)}{22}{}%
-\contentsline {paragraph}{Fading da Ombreggiamento (Shadow Fading)}{22}{}%
-\contentsline {subsubsection}{\numberline {4.8.3}Contromisure}{23}{}%
-\contentsline {subsection}{\numberline {4.9}Propagazione del segnale: copertura e frequenze}{23}{}%
-\contentsline {subsection}{\numberline {4.10}Multiplexing e accesso multiplo nelle trasmissioni radio}{23}{}%
-\contentsline {subsection}{\numberline {4.11}Duplexing}{23}{}%
-\contentsline {subsection}{\numberline {4.12}Multiple Input Multiple Output (MIMO)}{24}{}%
-\contentsline {subsection}{\numberline {4.13}Informazioni aggiuntive}{24}{}%
-\contentsline {section}{\numberline {5}Reti ad accesso fisso}{25}{}%
-\contentsline {subsection}{\numberline {5.1}Infrastrutture per reti ad accesso fisso in rame}{25}{}%
-\contentsline {subsection}{\numberline {5.2}xDSL technology}{26}{}%
-\contentsline {subsubsection}{\numberline {5.2.1}ADSL2}{26}{}%
-\contentsline {subsubsection}{\numberline {5.2.2}VDSL2}{26}{}%
-\contentsline {subsubsection}{\numberline {5.2.3}G.fast}{27}{}%
-\contentsline {subsection}{\numberline {5.3}Vectoring}{27}{}%
-\contentsline {subsubsection}{\numberline {5.3.1}Precoding}{27}{}%
-\contentsline {subsubsection}{\numberline {5.3.2}Limitazioni}{28}{}%
-\contentsline {subsection}{\numberline {5.4}Reti per accesso alla rete ibrida fibra-rame}{28}{}%
-\contentsline {subsubsection}{\numberline {5.4.1}FTTE (Fiber To The Edge) - Reti ad accesso in rame}{29}{}%
-\contentsline {subsubsection}{\numberline {5.4.2}FTTC (Fiber To The Cabinet) - Reti ad accesso ibrido in fibra-rame}{29}{}%
-\contentsline {subsection}{\numberline {5.5}FTTB (Fiber To The Building) - Reti ad accesso ibrido in fibra ottica}{29}{}%
-\contentsline {subsubsection}{\numberline {5.5.1}Recap delle tecnologie xDSL}{30}{}%
-\contentsline {subsection}{\numberline {5.6}Reti per accesso alla rete in fibra ottica}{30}{}%
-\contentsline {subsubsection}{\numberline {5.6.1}FTTH - P2P}{31}{}%
-\contentsline {paragraph}{MPoP}{31}{}%
-\contentsline {subsubsection}{\numberline {5.6.2}FTTH - PON}{31}{}%
-\contentsline {paragraph}{Downstream}{32}{}%
-\contentsline {paragraph}{Upstream}{32}{}%
-\contentsline {subsection}{\numberline {5.7}Architettura FTTH di OpenFiber: Operatore Wholesale Only}{32}{}%
-\contentsline {subsubsection}{\numberline {5.7.1}Vantaggi dell'Architettura con Punti di Flessibilità Esterni}{32}{}%
-\contentsline {subsubsection}{\numberline {5.7.2}Funzionamento dell'Architettura di Rete}{33}{}%
-\contentsline {subsection}{\numberline {5.8}PON per le reti FTTB}{33}{}%
-\contentsline {subsubsection}{\numberline {5.8.1}Struttura della rete}{34}{}%
-\contentsline {subsubsection}{\numberline {5.8.2}Alimentazione}{34}{}%
-\contentsline {subsubsection}{\numberline {5.8.3}Architettura ibrida fibra-rame}{34}{}%
-\contentsline {subsection}{\numberline {5.9}Conclusioni}{34}{}%
-\contentsline {section}{\numberline {6}Reti wireless ad accesso fisso - FWA (Fixed Wireless Access)}{34}{}%
-\contentsline {subsection}{\numberline {6.1}Propagazione del segnale}{34}{}%
-\contentsline {subsubsection}{\numberline {6.1.1}Wireless}{34}{}%
-\contentsline {subsubsection}{\numberline {6.1.2}Blackhaul}{35}{}%
-\contentsline {subsection}{\numberline {6.2}Trasmissione e ricezione}{35}{}%
-\contentsline {section}{\numberline {7}Reti ad accesso satellitare}{35}{}%
-\contentsline {subsection}{\numberline {7.1}Dispositivi}{35}{}%
-\contentsline {subsection}{\numberline {7.2}Very Small Aperture Terminal(VSAT)}{35}{}%
-\contentsline {subsubsection}{\numberline {7.2.1}Ground Station}{35}{}%
-\contentsline {subsection}{\numberline {7.3}Latenza}{36}{}%
-\contentsline {subsection}{\numberline {7.4}Tipi di satelliti e distanza dalla Terra}{36}{}%
-\contentsline {subsubsection}{\numberline {7.4.1}Geostazionaria(GEO)}{36}{}%
-\contentsline {subsubsection}{\numberline {7.4.2}Media Terra (MEO)}{36}{}%
-\contentsline {subsubsection}{\numberline {7.4.3}Bassa Terra (LEO)}{36}{}%
-\contentsline {subsection}{\numberline {7.5}Reti satellitari con i satelliti GEO}{37}{}%
-\contentsline {subsubsection}{\numberline {7.5.1}Bande di Frequenza}{37}{}%
-\contentsline {subsubsection}{\numberline {7.5.2}Copertura}{37}{}%
-\contentsline {subsubsection}{\numberline {7.5.3}Multiplexing / Accesso Multiplo}{37}{}%
-\contentsline {subsubsection}{\numberline {7.5.4}Spot Beam}{37}{}%
-\contentsline {subsubsection}{\numberline {7.5.5}Single beam}{38}{}%
-\contentsline {subsubsection}{\numberline {7.5.6}Multi beam}{38}{}%
-\contentsline {subsection}{\numberline {7.6}Reti satellitari con satelliti LEO}{38}{}%
-\contentsline {subsubsection}{\numberline {7.6.1}Fornitori principali (2019)}{38}{}%
-\contentsline {subsubsection}{\numberline {7.6.2}Stazioni terrestri in Europa (Starlink)}{39}{}%
-\contentsline {subsubsection}{\numberline {7.6.3}Reti satellitari LEO}{39}{}%
-\contentsline {subsubsection}{\numberline {7.6.4}Principi di funzionamento (molto base)}{39}{}%
-\contentsline {subsubsection}{\numberline {7.6.5}Sviluppi futuri}{39}{}%
-\contentsline {subsubsection}{\numberline {7.6.6}Curiosità}{39}{}%
-\contentsline {section}{\numberline {8}Altri tipi di reti di accesso}{40}{}%
-\contentsline {section}{\numberline {9}Servizi di connessione WAN}{40}{}%
+\contentsline {section}{\numberline {1}Introduzione alla trasmissione}{5}{}%
+\contentsline {subsection}{\numberline {1.1}Un modello di comunicazione}{5}{}%
+\contentsline {subsection}{\numberline {1.2}Canale di trasmissione}{5}{}%
+\contentsline {subsection}{\numberline {1.3}Funzione di trasferimento}{5}{}%
+\contentsline {subsection}{\numberline {1.4}La trasformata di Fourier}{6}{}%
+\contentsline {subsection}{\numberline {1.5}Banda passante}{6}{}%
+\contentsline {subsection}{\numberline {1.6}Modulazione analogica}{7}{}%
+\contentsline {subsection}{\numberline {1.7}Modulazione digitale}{7}{}%
+\contentsline {subsection}{\numberline {1.8}Coding}{8}{}%
+\contentsline {section}{\numberline {2}Multiplexing e accesso multiplo}{9}{}%
+\contentsline {subsection}{\numberline {2.1}Multiplexing}{9}{}%
+\contentsline {subsection}{\numberline {2.2}Frequency Division Multiplexing (FDM)}{9}{}%
+\contentsline {subsection}{\numberline {2.3}Ortogonal Frequency Division Multiplexing (OFDM)}{10}{}%
+\contentsline {subsubsection}{\numberline {2.3.1}Sottocarriere ortogonali}{10}{}%
+\contentsline {subsubsection}{\numberline {2.3.2}Spaziatura delle carry}{10}{}%
+\contentsline {subsubsection}{\numberline {2.3.3}Fast Fourier Transform (FFT)}{11}{}%
+\contentsline {subsubsection}{\numberline {2.3.4}Inverse Fast Fourier Transform (IFFT)}{11}{}%
+\contentsline {subsection}{\numberline {2.4}Synchronous Time Division Multiplexing (TDM)}{12}{}%
+\contentsline {subsection}{\numberline {2.5}Asyncronous Time Division Multiplexing (ATDM)}{12}{}%
+\contentsline {subsection}{\numberline {2.6}Statistical Multiplexing}{13}{}%
+\contentsline {subsubsection}{\numberline {2.6.1}Esempio}{13}{}%
+\contentsline {subsection}{\numberline {2.7}Code Division Multiplexing}{14}{}%
+\contentsline {subsubsection}{\numberline {2.7.1}Codice}{14}{}%
+\contentsline {subsubsection}{\numberline {2.7.2}Esempio}{14}{}%
+\contentsline {subsubsection}{\numberline {2.7.3}Esempio di trasmissione}{15}{}%
+\contentsline {subsection}{\numberline {2.8}Accesso multiplo}{16}{}%
+\contentsline {subsubsection}{\numberline {2.8.1}Classificazione dei protocolli di accesso multiplo}{16}{}%
+\contentsline {section}{\numberline {3}Mezzi di trasporto guidati e non guidati}{17}{}%
+\contentsline {subsection}{\numberline {3.1}Mezzi di trasporto guidati}{17}{}%
+\contentsline {subsection}{\numberline {3.2}Mezzi di trasporto non guidati}{17}{}%
+\contentsline {section}{\numberline {4}Trasmissioni guidate}{18}{}%
+\contentsline {subsection}{\numberline {4.1}Doppini in rame}{18}{}%
+\contentsline {subsection}{\numberline {4.2}Fibra ottica}{18}{}%
+\contentsline {subsubsection}{\numberline {4.2.1}Fibre ottiche monomodali e multimodali}{19}{}%
+\contentsline {subsection}{\numberline {4.3}Trasmissione radio}{20}{}%
+\contentsline {subsubsection}{\numberline {4.3.1}Spettro radio}{20}{}%
+\contentsline {subsubsection}{\numberline {4.3.2}Reti Wireless Local Area (WLAN) e Fixed Wireless Access (FWA)}{21}{}%
+\contentsline {subsubsection}{\numberline {4.3.3}Reti di telefonia mobile (2G, 3G, 4G, 5G)}{21}{}%
+\contentsline {subsubsection}{\numberline {4.3.4}Reti satellitari e reti mobili 5G (onde millimetriche per frequenze superiori a 25 GHz)}{21}{}%
+\contentsline {subsection}{\numberline {4.4}Antenne}{21}{}%
+\contentsline {subsection}{\numberline {4.5}Tipi di irradiazione di un'antenna}{21}{}%
+\contentsline {subsection}{\numberline {4.6}Antenne direzionali}{22}{}%
+\contentsline {subsubsection}{\numberline {4.6.1}Informazioni aggiuntive}{22}{}%
+\contentsline {subsection}{\numberline {4.7}Canale broadcast}{22}{}%
+\contentsline {subsection}{\numberline {4.8}Degradazioni del Mezzo di Trasmissione Radio}{23}{}%
+\contentsline {subsubsection}{\numberline {4.8.1}Attenuazione in Spazio Libero (Path Loss)}{23}{}%
+\contentsline {subsubsection}{\numberline {4.8.2}Effetti di Propagazione}{23}{}%
+\contentsline {paragraph}{Fading da Multipercorso (Multipath Fading)}{23}{}%
+\contentsline {paragraph}{Fading da Ombreggiamento (Shadow Fading)}{23}{}%
+\contentsline {subsubsection}{\numberline {4.8.3}Contromisure}{24}{}%
+\contentsline {subsection}{\numberline {4.9}Propagazione del segnale: copertura e frequenze}{24}{}%
+\contentsline {subsection}{\numberline {4.10}Multiplexing e accesso multiplo nelle trasmissioni radio}{24}{}%
+\contentsline {subsection}{\numberline {4.11}Duplexing}{24}{}%
+\contentsline {subsection}{\numberline {4.12}Multiple Input Multiple Output (MIMO)}{25}{}%
+\contentsline {subsection}{\numberline {4.13}Informazioni aggiuntive}{25}{}%
+\contentsline {section}{\numberline {5}Reti ad accesso fisso}{26}{}%
+\contentsline {subsection}{\numberline {5.1}Infrastrutture per reti ad accesso fisso in rame}{26}{}%
+\contentsline {subsection}{\numberline {5.2}xDSL technology}{27}{}%
+\contentsline {subsubsection}{\numberline {5.2.1}ADSL2}{27}{}%
+\contentsline {subsubsection}{\numberline {5.2.2}VDSL2}{27}{}%
+\contentsline {subsubsection}{\numberline {5.2.3}G.fast}{28}{}%
+\contentsline {subsection}{\numberline {5.3}Vectoring}{28}{}%
+\contentsline {subsubsection}{\numberline {5.3.1}Precoding}{28}{}%
+\contentsline {subsubsection}{\numberline {5.3.2}Limitazioni}{29}{}%
+\contentsline {subsection}{\numberline {5.4}Reti per accesso alla rete ibrida fibra-rame}{29}{}%
+\contentsline {subsubsection}{\numberline {5.4.1}FTTE (Fiber To The Edge) - Reti ad accesso in rame}{30}{}%
+\contentsline {subsubsection}{\numberline {5.4.2}FTTC (Fiber To The Cabinet) - Reti ad accesso ibrido in fibra-rame}{30}{}%
+\contentsline {subsection}{\numberline {5.5}FTTB (Fiber To The Building) - Reti ad accesso ibrido in fibra ottica}{30}{}%
+\contentsline {subsubsection}{\numberline {5.5.1}Recap delle tecnologie xDSL}{31}{}%
+\contentsline {subsection}{\numberline {5.6}Reti per accesso alla rete in fibra ottica}{31}{}%
+\contentsline {subsubsection}{\numberline {5.6.1}FTTH - P2P}{32}{}%
+\contentsline {paragraph}{MPoP}{32}{}%
+\contentsline {subsubsection}{\numberline {5.6.2}FTTH - PON}{32}{}%
+\contentsline {paragraph}{Downstream}{33}{}%
+\contentsline {paragraph}{Upstream}{33}{}%
+\contentsline {subsection}{\numberline {5.7}Architettura FTTH di OpenFiber: Operatore Wholesale Only}{33}{}%
+\contentsline {subsubsection}{\numberline {5.7.1}Vantaggi dell'Architettura con Punti di Flessibilità Esterni}{33}{}%
+\contentsline {subsubsection}{\numberline {5.7.2}Funzionamento dell'Architettura di Rete}{34}{}%
+\contentsline {subsection}{\numberline {5.8}PON per le reti FTTB}{34}{}%
+\contentsline {subsubsection}{\numberline {5.8.1}Struttura della rete}{35}{}%
+\contentsline {subsubsection}{\numberline {5.8.2}Alimentazione}{35}{}%
+\contentsline {subsubsection}{\numberline {5.8.3}Architettura ibrida fibra-rame}{35}{}%
+\contentsline {subsection}{\numberline {5.9}Conclusioni}{35}{}%
+\contentsline {section}{\numberline {6}Reti wireless ad accesso fisso - FWA (Fixed Wireless Access)}{35}{}%
+\contentsline {subsection}{\numberline {6.1}Propagazione del segnale}{35}{}%
+\contentsline {subsubsection}{\numberline {6.1.1}Wireless}{35}{}%
+\contentsline {subsubsection}{\numberline {6.1.2}Blackhaul}{36}{}%
+\contentsline {section}{\numberline {7}Reti ad accesso satellitare}{36}{}%
+\contentsline {subsection}{\numberline {7.1}Very Small Aperture Terminal(VSAT)}{36}{}%
+\contentsline {subsubsection}{\numberline {7.1.1}Ground Station}{36}{}%
+\contentsline {subsection}{\numberline {7.2}Latenza}{36}{}%
+\contentsline {subsection}{\numberline {7.3}Tipi di satelliti e distanza dalla Terra}{37}{}%
+\contentsline {subsubsection}{\numberline {7.3.1}Geostazionaria(GEO)}{37}{}%
+\contentsline {subsubsection}{\numberline {7.3.2}Media Terra (MEO)}{37}{}%
+\contentsline {subsubsection}{\numberline {7.3.3}Bassa Terra (LEO)}{37}{}%
+\contentsline {subsection}{\numberline {7.4}Reti satellitari con i satelliti GEO}{38}{}%
+\contentsline {subsubsection}{\numberline {7.4.1}Bande di Frequenza}{38}{}%
+\contentsline {subsubsection}{\numberline {7.4.2}Copertura}{38}{}%
+\contentsline {subsubsection}{\numberline {7.4.3}Multiplexing / Accesso Multiplo}{38}{}%
+\contentsline {subsubsection}{\numberline {7.4.4}Spot Beam}{38}{}%
+\contentsline {subsubsection}{\numberline {7.4.5}Single beam}{39}{}%
+\contentsline {subsubsection}{\numberline {7.4.6}Multi beam}{39}{}%
+\contentsline {subsection}{\numberline {7.5}Reti satellitari con satelliti LEO}{39}{}%
+\contentsline {subsubsection}{\numberline {7.5.1}Fornitori principali (2019)}{39}{}%
+\contentsline {subsubsection}{\numberline {7.5.2}Stazioni terrestri in Europa (Starlink)}{40}{}%
+\contentsline {subsubsection}{\numberline {7.5.3}Reti satellitari LEO}{40}{}%
+\contentsline {subsubsection}{\numberline {7.5.4}Principi di funzionamento (molto base)}{40}{}%
+\contentsline {subsubsection}{\numberline {7.5.5}Sviluppi futuri}{40}{}%
+\contentsline {subsubsection}{\numberline {7.5.6}Curiosità}{40}{}%
+\contentsline {section}{\numberline {8}Altri tipi di reti di accesso}{41}{}%
+\contentsline {section}{\numberline {9}Servizi di connessione WAN}{41}{}%
+\contentsline {subsection}{\numberline {9.1}Connettività generalizzata e dedicata}{41}{}%
+\contentsline {subsubsection}{\numberline {9.1.1}Connettività generalizzata}{41}{}%
+\contentsline {paragraph}{Vantaggi:}{41}{}%
+\contentsline {paragraph}{Svantaggi:}{41}{}%
+\contentsline {subsubsection}{\numberline {9.1.2}Connettività dedicata}{42}{}%
+\contentsline {paragraph}{Tecnologie di implementazione:}{42}{}%
+\contentsline {subsubsection}{\numberline {9.1.3}Confronto tra connettività generalizzata e dedicata}{42}{}%
+\contentsline {subsection}{\numberline {9.2}Wide Area Network(WAN)}{42}{}%
+\contentsline {subsection}{\numberline {9.3}Soluzioni}{43}{}%
+\contentsline {subsubsection}{\numberline {9.3.1}WAN fisiche dedicate}{43}{}%
+\contentsline {paragraph}{Fibra scura}{43}{}%
+\contentsline {subsubsection}{\numberline {9.3.2}Leased line}{43}{}%
+\contentsline {section}{\numberline {10}MPLS (Multiprotocol Label Switching)}{44}{}%
+\contentsline {subsection}{\numberline {10.1}Architettura}{44}{}%
+\contentsline {subsubsection}{\numberline {10.1.1}Componenti dell'architettura}{44}{}%
+\contentsline {subsubsection}{\numberline {10.1.2}Nomenclatura}{44}{}%
+\contentsline {subsection}{\numberline {10.2}Caratteristiche principali}{45}{}%
+\contentsline {subsection}{\numberline {10.3}Label Switching e Paradigm Shift rispetto a IP}{45}{}%
+\contentsline {subsection}{\numberline {10.4}Incapsulamento MPLS}{45}{}%
+\contentsline {subsubsection}{\numberline {10.4.1}Etichetta MPLS}{45}{}%
+\contentsline {subsection}{\numberline {10.5}Label Stacking}{46}{}%
+\contentsline {subsection}{\numberline {10.6}Label Swapping (LS) Forwarding}{46}{}%
+\contentsline {subsection}{\numberline {10.7}Funzionamento del forwarding}{47}{}%
+\contentsline {subsubsection}{\numberline {10.7.1}Esempio di funzionamento}{47}{}%
+\contentsline {subsection}{\numberline {10.8}Path Binding in MPLS}{47}{}%
+\contentsline {subsubsection}{\numberline {10.8.1}Esempio di funzionamento}{47}{}%
+\contentsline {subsubsection}{\numberline {10.8.2}Risultato}{48}{}%
+\contentsline {subsubsection}{\numberline {10.8.3}Operazioni sulle label}{48}{}%
+\contentsline {subsubsection}{\numberline {10.8.4}Caratteristiche del Path Binding}{48}{}%
+\contentsline {subsection}{\numberline {10.9}Label Switching vs. Destination-Based Forwarding}{48}{}%
+\contentsline {subsubsection}{\numberline {10.9.1}Forwarding basato sulla destinazione (IP)}{48}{}%
+\contentsline {subsubsection}{\numberline {10.9.2}Forwarding MPLS (Label Switching)}{48}{}%
+\contentsline {subsubsection}{\numberline {10.9.3}Confronto riassuntivo}{49}{}%
+\contentsline {subsection}{\numberline {10.10}Forwarding e traffico di controllo}{49}{}%
+\contentsline {subsubsection}{\numberline {10.10.1}Traffico di controllo}{49}{}%
+\contentsline {subsubsection}{\numberline {10.10.2}Traffico dati}{49}{}%
+\contentsline {subsubsection}{\numberline {10.10.3}Creazione degli LSP}{49}{}%
+\contentsline {subsubsection}{\numberline {10.10.4}Schema riassuntivo}{50}{}%
+\contentsline {subsection}{\numberline {10.11}Calcolo dei percorsi MPLS}{50}{}%
+\contentsline {subsubsection}{\numberline {10.11.1}Traffic Engineering Database (TED)}{50}{}%
+\contentsline {subsubsection}{\numberline {10.11.2}Costruzione del percorso (Path Construction)}{50}{}%
+\contentsline {subsubsection}{\numberline {10.11.3}Segnalazione (Signalling)}{50}{}%
+\contentsline {subsubsection}{\numberline {10.11.4}Protocolli di segnalazione}{51}{}%
+\contentsline {subsection}{\numberline {10.12}CR-LDP con Explicit Route}{51}{}%
+\contentsline {subsubsection}{\numberline {10.12.1}Caratteristiche principali}{51}{}%
+\contentsline {subsubsection}{\numberline {10.12.2}Explicit Route}{51}{}%
+\contentsline {subsubsection}{\numberline {10.12.3}Funzionamento}{51}{}%
+\contentsline {subsubsection}{\numberline {10.12.4}Esempio}{52}{}%
+\contentsline {subsubsection}{\numberline {10.12.5}Vantaggi}{52}{}%
+\contentsline {subsubsection}{\numberline {10.12.6}Limiti}{52}{}%
+\contentsline {subsection}{\numberline {10.13}RSVP-TE (Resource Reservation Protocol - Traffic Engineering)}{52}{}%
+\contentsline {subsubsection}{\numberline {10.13.1}Funzionamento}{52}{}%
+\contentsline {subsubsection}{\numberline {10.13.2}Esempio di funzionamento}{53}{}%
+\contentsline {subsubsection}{\numberline {10.13.3}Traffic Engineering}{53}{}%
+\contentsline {subsubsection}{\numberline {10.13.4}Protection Switching}{53}{}%
+\contentsline {subsubsection}{\numberline {10.13.5}Ottimizzazione e fallback in RSVP-TE}{53}{}%
+\contentsline {paragraph}{Fallback (riallocazione del percorso)}{54}{}%
+\contentsline {paragraph}{Ottimizzazione del percorso (Re-optimization)}{54}{}%
+\contentsline {paragraph}{Utilizzo di percorsi multipli}{54}{}%
+\contentsline {subsubsection}{\numberline {10.13.6}Differenze tra LDP, CR-LDP e RSVP-TE}{55}{}%
+\contentsline {subsection}{\numberline {10.14}Osservazioni}{55}{}%
+\contentsline {section}{\numberline {11}Virtual Private Networks (VPN)}{55}{}%
+\contentsline {subsection}{\numberline {11.1}Caratteristiche principali}{55}{}%
+\contentsline {subsection}{\numberline {11.2}Struttura generale}{56}{}%
+\contentsline {subsection}{\numberline {11.3}Tipologie di VPN}{56}{}%
+\contentsline {subsubsection}{\numberline {11.3.1}Trusted VPN}{56}{}%
+\contentsline {subsubsection}{\numberline {11.3.2}Secure VPN}{56}{}%
+\contentsline {subsubsection}{\numberline {11.3.3}Hybrid VPN}{56}{}%
+\contentsline {subsection}{\numberline {11.4}Vantaggi delle VPN}{56}{}%
+\contentsline {subsection}{\numberline {11.5}Svantaggi}{56}{}%

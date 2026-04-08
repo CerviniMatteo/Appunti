@@ -2195,14 +2195,12 @@ Le reti wireless ad accesso fisso sono reti di tipo FTTT(Fiber-To-The-Tower) opp
 \end{itemize}
 \subsubsection{Blackhaul}
 Il backhaul è la parte della rete che collega le torri di trasmissione (o altri punti di accesso) alla rete principale (core network). Nel contesto delle reti FWA, il backhaul può essere realizzato tramite connessioni in fibra ottica o tramite collegamenti wireless ad alta capacità. La scelta del tipo di backhaul dipende da vari fattori, tra cui la distanza, la topologia della rete e i costi di implementazione.
-\subsection{Trasmissione e ricezione}
 \section{Reti ad accesso satellitare}
 Offrono una copertura globale, rendendole ideali per aree remote o con infrastrutture limitate. Tuttavia, presentano latenza elevata e velocità di trasmissione inferiori rispetto alle reti terrestri, a causa della distanza che il segnale deve percorrere tra la Terra e il satellite. Le reti satellitari sono spesso utilizzate per servizi di comunicazione in aree rurali, per applicazioni marittime e aeronautiche, e per fornire connettività in situazioni di emergenza o disastri naturali. Tuttavia viene aggiunta latenza, le prestazioni possono essere influenzate da condizioni atmosferiche avverse, come pioggia intensa o tempeste, che possono causare attenuazione del segnale e interruzioni temporanee del servizio. Nonostante queste limitazioni, le reti satellitari continuano a svolgere un ruolo importante nel fornire connettività in aree difficilmente raggiungibili da altre tecnologie di rete.\\\\
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.5\textwidth]{images/satellite.png}
 \end{figure}
-\subsection{Dispositivi}
 \subsection{Very Small Aperture Terminal(VSAT)}
     \begin{itemize}
         \item Terminale satellitare a piccola apertura, utilizzato per comunicazioni via satellite. 
@@ -2403,6 +2401,1105 @@ Le antenne StarLink scaldano molto, tanto da essere considerate un potenziale ri
 \end{itemize}
 
 \section{Servizi di connessione WAN}
+Le connessioni discusse in precedenza consentono agli utenti di interconnettere la propria rete locale (LAN) a Internet tramite l'assegnazione di un indirizzo IP pubblico, permettendo così l'accesso ai servizi di rete globali.
 
+\subsection{Connettività generalizzata e dedicata}
+Le soluzioni di connettività WAN si distinguono principalmente in due categorie: connettività generalizzata e connettività dedicata.
+La prima è tipicamente destinata a utenti residenziali o piccoli uffici, mentre la seconda è rivolta ad ambienti aziendali. Le differenze principali riguardano la gestione della connessione, la banda disponibile, la qualità del servizio (QoS) e i costi associati.
+
+\subsubsection{Connettività generalizzata}
+Nella connettività generalizzata, l'accesso a Internet avviene tramite un Internet Service Provider (ISP) che fornisce una connessione condivisa tra più utenti.
+
+La struttura della rete è organizzata gerarchicamente in Sistemi Autonomi (Autonomous Systems, AS). All'interno di un AS, il routing è gestito tramite protocolli IGP (Interior Gateway Protocol), mentre tra AS differenti si utilizzano protocolli EGP (Exterior Gateway Protocol), come ad esempio BGP.
+
+Poiché la banda disponibile è condivisa tra più utenti, le prestazioni possono variare in funzione del carico di rete e del numero di utenti attivi. Questo modello, spesso definito best-effort, non garantisce una banda minima né latenze costanti.
+
+\paragraph{Vantaggi:}
+\begin{itemize}
+    \item Costo contenuto
+    \item Ampia diffusione
+    \item Facilità di attivazione
+\end{itemize}
+
+\paragraph{Svantaggi:}
+\begin{itemize}
+    \item Prestazioni variabili
+    \item Assenza di garanzie sulla qualità del servizio (QoS)
+    \item Minore affidabilità rispetto alle soluzioni dedicate
+\end{itemize}
+
+\subsubsection{Connettività dedicata}
+La connettività dedicata è tipicamente utilizzata in ambito aziendale per collegare sedi distaccate (filiali, punti vendita) alla sede centrale, oppure per interconnettere data center.
+
+In questo caso, l'ISP fornisce un collegamento dedicato punto-punto, non condiviso con altri utenti. Ciò consente di garantire:
+
+\begin{itemize}
+    \item Una banda minima assicurata
+    \item Prestazioni costanti
+    \item Livelli di servizio definiti tramite SLA (Service Level Agreement)
+\end{itemize}
+
+Questa tipologia di connessione è più costosa, ma offre maggiore affidabilità, sicurezza e controllo.
+
+\paragraph{Tecnologie di implementazione:}
+\begin{itemize}
+    \item Linee leased line
+    \item MPLS (Multiprotocol Label Switching)
+    \item VPN site-to-site su infrastrutture dedicate o semi-dedicate
+\end{itemize}
+
+La connettività dedicata rappresenta una componente fondamentale delle reti WAN (Wide Area Network), utilizzate per coprire grandi aree geografiche e supportare infrastrutture aziendali distribuite.
+
+\subsubsection{Confronto tra connettività generalizzata e dedicata}
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+\textbf{Caratteristica} & \textbf{Connettività generalizzata} & \textbf{Connettività dedicata} \\
+\midrule
+Destinazione d'uso & Utenti residenziali / piccoli uffici & Aziende / organizzazioni \\
+Tipo di connessione & Condivisa & Dedicata punto-punto \\
+Banda disponibile & Variabile (best-effort) & Garantita \\
+Prestazioni & Variabili & Costanti \\
+Qualità del servizio (QoS) & Non garantita & Garantita tramite SLA \\
+Affidabilità & Media & Elevata \\
+Sicurezza & Limitata & Maggiore (isolamento del traffico) \\
+Costo & Basso & Elevato \\
+Scalabilità & Limitata & Elevata \\
+Esempi di tecnologie & ADSL, FTTC, FTTH condivisa & Leased line, MPLS, VPN dedicate \\
+Ambito di utilizzo & Accesso a Internet & Reti WAN aziendali \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Wide Area Network(WAN)}
+Le interconnessioni nel caso di reti dedicate richiedono garanzie in termini di qualità del servizio (QoS), affidabilità e sicurezza. Le reti WAN (Wide Area Network) sono progettate per coprire grandi aree geografiche, collegando sedi distaccate di un'organizzazione o data center distribuiti. 
+\input{WAN.tex}
+\subsection{Soluzioni}
+\subsubsection{WAN fisiche dedicate}
+\begin{itemize}
+    \item La compagnia di telecomunicazioni possiede l'infrasttura e la gestisce direttamente la connessione punto-punto tra le sedi dell'azienda. Questa soluzione offre il massimo livello di controllo, sicurezza e prestazioni, ma è anche la più costosa.
+    \item Controllo completo sulla rete, con possibilità di personalizzazione e ottimizzazione delle prestazioni.
+    \item Maggiore sicurezza, poiché il traffico non condivide l'infrastruttura con altri utenti.
+    \item Costi elevati, sia per l'installazione che per la manutenzione, soprattutto su lunghe distanze.
+    \item Possibilità di usare fibre scure e dedicate, con garanzie di banda e latenza, per diminuire i costi di trasmissione.
+\end{itemize}
+\input{WAN_dedicata.tex}
+\paragraph{Fibra scura}
+La fibra scura è una fibra ottica non attiva, ovvero non illuminata da un segnale. Le aziende possono acquistare o affittare questa fibra e gestirla autonomamente, installando i propri apparati di trasmissione e ricezione. Questa soluzione offre un elevato livello di controllo e personalizzazione, ma richiede competenze tecniche avanzate e investimenti significativi in termini di hardware e gestione.
+\subsubsection{Leased line}
+Una leased line è una connessione dedicata punto-punto fornita da un operatore di telecomunicazioni. Questa soluzione garantisce una banda minima, prestazioni costanti e livelli di servizio definiti tramite SLA (Service Level Agreement). Le leased line sono spesso utilizzate per collegare sedi aziendali distaccate o per interconnettere data center, offrendo un elevato livello di affidabilità e sicurezza, ma a un costo più elevato rispetto alle soluzioni condivise.
+\begin{itemize}
+    \item Viene stipulato un contratto con un operatore di telecomunicazioni per una connessione dedicata punto-punto.
+    \item Questa connessione connette rami tramite circuiti privati
+    \item A questi circuiti vengono dedicati lunghezze d'onda specifiche sui collegamenti in fibra ottica, garantendo così una banda minima e prestazioni costanti oppure circuiti TDM
+    \item Controllo parziale sulla rete, disponibilità di banda elevata, garantire la sicurezza è responsabilità degli operatori di rete 
+    \item Soluzione più costosa rispetto alle connessioni condivise, ma offre maggiore affidabilità e prestazioni.
+\end{itemize}
+\input{WAN_LL.tex}
+\section{MPLS (Multiprotocol Label Switching)}
+MPLS è una tecnologia di commutazione che consente di instradare i pacchetti di dati in base a etichette (label) anziché indirizzi IP. Questa tecnologia è ampiamente utilizzata nelle reti WAN aziendali per fornire connettività dedicata, garantire la qualità del servizio (QoS) e migliorare l'efficienza del routing. MPLS permette di creare percorsi virtuali all'interno della rete, offrendo flessibilità e scalabilità, ma richiede una gestione più complessa rispetto alle soluzioni tradizionali.
+\begin{itemize}
+    \item L'azienda stipula un contratto con un operatore di telecomunicazioni per una connessione MPLS dedicata.
+    \item Il contratto offre una connessione a maglia, garantendo la qualità del servizio (QoS) e la sicurezza del traffico.
+    \item Le soluzioni più economiche costano circa 500 dollari al mese 
+\end{itemize}
+
+\subsection{Architettura}
+    L'architettura MPLS (Multiprotocol Label Switching) consente la gestione di circuiti virtuali per i flussi di dati.
+
+\begin{itemize}
+    \item I circuiti virtuali possono essere:
+    \begin{itemize}
+        \item Predeterminati dall'operatore di rete
+        \item Stabiliti su richiesta esplicita dei clienti
+    \end{itemize}
+    
+    \item Possono essere creati dinamicamente quando necessario mediante meccanismi di segnalazione e prenotazione delle risorse
+    \begin{itemize}
+        \item Ad esempio: RSVP (Resource Reservation Protocol)
+    \end{itemize}
+\end{itemize}
+
+\subsubsection{Componenti dell'architettura}
+
+\begin{itemize}
+    \item \textbf{Provider Router (P)}: router interni alla rete del provider che inoltrano i pacchetti basandosi sulle etichette MPLS.
+    
+    \item \textbf{Provider Edge Router (PE)}:
+    \begin{itemize}
+        \item \textbf{Ingress}: punto di ingresso del traffico nella rete MPLS, dove viene assegnata l'etichetta
+        \item \textbf{Egress}: punto di uscita, dove l'etichetta viene rimossa
+    \end{itemize}
+\end{itemize}
+
+\subsubsection{Nomenclatura}
+
+\begin{center}
+\begin{tabular}{cc}
+\toprule
+\textbf{Terminologia comune} & \textbf{Nomenclatura formale MPLS} \\
+\midrule
+Provider Edge Router (PE) & Label Edge Router (LER) \\
+Provider Router (P) & Label Switched Router (LSR) \\
+Virtual Circuit & Label Switched Path (LSP) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Caratteristiche principali}
+
+\begin{itemize}
+    \item Il routing dei flussi può essere ottimizzato dinamicamente
+    
+    \item È possibile instradare il traffico secondo un insieme ricco di parametri, tra cui:
+    \begin{itemize}
+        \item Indirizzi sorgente e destinazione
+        \item Porte di comunicazione
+        \item Tipo di applicazione
+        \item Classi di servizio (QoS)
+    \end{itemize}
+\end{itemize}
+
+\subsection{Label Switching e Paradigm Shift rispetto a IP}
+
+MPLS introduce il concetto di \textit{Label Switched Path} (LSP), ovvero un percorso predefinito all'interno della rete lungo il quale i pacchetti vengono inoltrati utilizzando etichette anziché indirizzi IP.
+
+
+
+MPLS introduce un cambiamento di paradigma rispetto al tradizionale inoltro IP: il \textbf{label swapping forwarding}.
+
+\begin{itemize}
+    \item Questo approccio è noto anche come:
+    \begin{itemize}
+        \item \textit{Label-based forwarding}
+        \item \textit{Label-switching forwarding}
+    \end{itemize}
+\end{itemize}
+
+\subsection{Incapsulamento MPLS}
+
+Un pacchetto IP viene incapsulato con un'intestazione MPLS di 32 bit, chiamata anche:
+\begin{itemize}
+    \item \textit{Shim header}
+    \item \textit{MPLS label}
+    \item semplicemente \textit{label}
+\end{itemize}
+
+\begin{itemize}
+    \item L'intestazione MPLS viene inserita tra:
+    \begin{itemize}
+        \item header di livello 2
+        \item header IP
+    \end{itemize}
+    
+    \item È possibile utilizzare più etichette contemporaneamente (\textbf{label stacking})
+\end{itemize}
+\input{MPLS.tex}
+\subsubsection{Etichetta MPLS}
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+\textbf{Label value} & \textbf{CoS} & \textbf{S} & \textbf{TTL} \\
+\hline
+20 bit & 3 bit & 1 bit & 8 bit \\
+\hline
+\end{tabular}
+\end{center}
+
+\begin{itemize}
+    \item \textbf{Label value}: identificatore dell'etichetta utilizzato per il forwarding
+    
+    \item \textbf{CoS (Class of Service)}:
+    \begin{itemize}
+        \item Permette la gestione della qualità del servizio (QoS)
+        \item Consente di dare priorità a determinati flussi in caso di congestione
+    \end{itemize}
+    
+    \item \textbf{S (Stack bit)}:
+    \begin{itemize}
+        \item Indica la presenza di label stacking
+        \item Se $S = 1$ indica il fondo dello stack (\textit{bottom of stack})
+    \end{itemize}
+    
+    \item \textbf{TTL (Time-To-Live)}:
+    \begin{itemize}
+        \item Analogo al TTL dell'header IP
+        \item Serve a prevenire loop infiniti nella rete
+    \end{itemize}
+\end{itemize}
+
+\subsection{Label Stacking}
+
+MPLS consente di utilizzare più etichette sovrapposte:
+
+\begin{center}
+IP Datagram $\rightarrow$ Label 1 $\rightarrow$ Label 2 $\rightarrow$ Label 3
+\end{center}
+
+\begin{itemize}
+    \item Le etichette più esterne vengono elaborate per prime
+    \item Solo l'etichetta con $S=1$ identifica il fondo dello stack
+\end{itemize}
+
+\subsection{Label Swapping (LS) Forwarding}
+
+Le etichette (\textit{label}) sono utilizzate nei router MPLS per effettuare il forwarding tramite il meccanismo di \textbf{Label Swapping (LS)}.
+
+\begin{itemize}
+    \item Durante il forwarding, un router MPLS (LSR):
+    \begin{itemize}
+        \item Sostituisce la \textit{In Label} con una \textit{Out Label}
+        \item Inoltra il pacchetto verso l'interfaccia di uscita associata
+    \end{itemize}
+    
+    \item Le associazioni tra:
+    \begin{itemize}
+        \item etichette in ingresso
+        \item etichette in uscita
+        \item interfacce di rete
+    \end{itemize}
+    sono memorizzate nella \textbf{MPLS Forwarding Table} (LFIB - Label Forwarding Information Base)
+    
+    \item Le etichette vengono assegnate e correlate tra loro durante la fase di \textbf{setup del percorso} (path setup), popolando le tabelle dei router coinvolti
+    
+    \item Questo meccanismo consente la creazione di un \textbf{Label Switched Path (LSP)}, ovvero un circuito virtuale tra sorgente e destinazione
+    
+    \item Le etichette hanno \textbf{significato locale}:
+    \begin{itemize}
+        \item possono essere riutilizzate in diverse parti della rete MPLS
+    \end{itemize}
+\end{itemize}
+
+\begin{table}
+    \centering
+    \begin{tabular}{|c|c|c|c|}
+    \hline
+    \textbf{In Interface} & \textbf{In Label} & \textbf{Out Label} & \textbf{Out Interface} \\
+    \hline
+    3 & 21 & 18  & 4 \\
+    2 & 21 & 135 & 6 \\
+    3 & 56 & 18  & 3 \\
+    \hline
+    \vdots & \vdots & \vdots & \vdots \\
+    \hline
+    \end{tabular}
+    \caption{Esempio di MPLS Forwarding Table (LFIB) in un router LSR.}
+\end{table}
+
+
+\subsection{Funzionamento del forwarding}
+
+\begin{itemize}
+    \item Durante la fase di \textbf{Label Swapping}, le etichette vengono sostituite in ogni router LSR lungo il percorso
+    
+    \item Presso il \textbf{Label Edge Router (ingress)}:
+    \begin{itemize}
+        \item esiste una corrispondenza tra indirizzo IP di destinazione e prima etichetta dell'LSP
+        \item possono essere considerati anche altri parametri (es. tipo di traffico, QoS)
+    \end{itemize}
+    
+    \item Presso il \textbf{Label Edge Router (egress)}:
+    \begin{itemize}
+        \item l'etichetta viene rimossa (\textit{pop})
+        \item il forwarding torna ad avvenire a livello IP verso il router del cliente
+    \end{itemize}
+\end{itemize}
+
+\subsubsection{Esempio di funzionamento}
+
+Consideriamo un pacchetto IP che deve attraversare una rete MPLS:
+
+\begin{itemize}
+    \item \textbf{Fase 1 – Ingresso (LER ingress)}:
+    \begin{itemize}
+        \item Il router di ingresso analizza l'indirizzo IP di destinazione
+        \item Associa il pacchetto a un LSP e aggiunge una label (es. 18)
+    \end{itemize}
+    
+    \item \textbf{Fase 2 – Core MPLS (LSR)}:
+    \begin{itemize}
+        \item Router A riceve label 18 → la sostituisce con 35
+        \item Router B riceve label 35 → la sostituisce con 4
+    \end{itemize}
+    
+    \item \textbf{Fase 3 – Uscita (LER egress)}:
+    \begin{itemize}
+        \item Il router riceve label 4
+        \item Rimuove l'etichetta (pop)
+        \item Inoltra il pacchetto usando il routing IP tradizionale verso il destinatario
+    \end{itemize}
+\end{itemize}
+
+\subsection{Path Binding in MPLS}
+
+Il \textbf{Path Binding} è un meccanismo MPLS che consente di aggregare più Label Switched Path (LSP) in un unico percorso condiviso, migliorando la scalabilità della rete.
+
+\subsubsection{Esempio di funzionamento}
+
+Consideriamo il caso in cui due LSP distinti attraversano lo stesso percorso tra i router A, B e C:
+
+\begin{itemize}
+    \item \textbf{Fase 1 – Router A (ingresso)}:
+    \begin{itemize}
+        \item I pacchetti appartenenti a due LSP diversi (es. con label 18 e 25)
+        \item Vengono incapsulati (\textbf{push}) con una nuova etichetta esterna comune (es. 42)
+    \end{itemize}
+    
+    \item \textbf{Fase 2 – Router B (core MPLS)}:
+    \begin{itemize}
+        \item Il router considera solo la label più esterna
+        \item Effettua uno \textbf{swap}: 42 $\rightarrow$ 21
+    \end{itemize}
+    
+    \item \textbf{Fase 3 – Router C (uscita parziale)}:
+    \begin{itemize}
+        \item Rimuove (\textbf{pop}) la label esterna (21)
+        \item Continua il forwarding basandosi sulla label interna:
+        \begin{itemize}
+            \item 18 $\rightarrow$ 7
+            \item 25 $\rightarrow$ 8
+        \end{itemize}
+    \end{itemize}
+\end{itemize}
+
+\subsubsection{Risultato}
+
+\begin{itemize}
+    \item I due LSP iniziali vengono \textbf{aggregati} in un unico LSP nel tratto A $\rightarrow$ B $\rightarrow$ C
+    \item Questo LSP aggregato viene detto \textit{``LSP gerarchico''} o \textit{tunnel MPLS}
+\end{itemize}
+
+\subsubsection{Operazioni sulle label}
+
+I router MPLS eseguono tre operazioni fondamentali:
+
+\begin{itemize}
+    \item \textbf{Push}: aggiunta di una nuova etichetta (incapsulamento)
+    \item \textbf{Pop}: rimozione dell'etichetta esterna (decapsulamento)
+    \item \textbf{Swap}: sostituzione dell'etichetta
+\end{itemize}
+
+\subsubsection{Caratteristiche del Path Binding}
+
+\begin{itemize}
+    \item Non esiste un limite al numero di binding (aggregazioni) possibili
+    
+    \item Consente una gestione più efficiente del traffico:
+    \begin{itemize}
+        \item i router interni (LSR) operano su un numero ridotto di LSP
+    \end{itemize}
+    
+    \item Migliora la \textbf{scalabilità} della rete MPLS:
+    \begin{itemize}
+        \item riduce la dimensione delle tabelle di forwarding
+        \item semplifica le operazioni nei router core
+    \end{itemize}
+\end{itemize}
+
+\subsection{Label Switching vs. Destination-Based Forwarding}
+
+\subsubsection{Forwarding basato sulla destinazione (IP)}
+
+\begin{itemize}
+    \item Tecnica di forwarding basata sull'\textbf{indirizzo di destinazione}
+    
+    \item Le tabelle di routing contengono:
+    \begin{itemize}
+        \item prefissi degli indirizzi di destinazione
+    \end{itemize}
+    
+    \item Il meccanismo di selezione del percorso si basa su:
+    \begin{itemize}
+        \item \textbf{Longest Prefix Matching} (corrispondenza del prefisso più lungo)
+    \end{itemize}
+    
+    \item Per definizione, il traffico \textbf{non viene distinto} in base a:
+    \begin{itemize}
+        \item indirizzo sorgente
+        \item qualità del servizio (QoS)
+        \item tipo di applicazione o altri parametri
+    \end{itemize}
+\end{itemize}
+
+\subsubsection{Forwarding MPLS (Label Switching)}
+
+\begin{itemize}
+    \item Tecnica di forwarding basata su una \textbf{label}:
+    \begin{itemize}
+        \item la label viene sostituita (\textit{swap}) ad ogni nodo
+    \end{itemize}
+    
+    \item Modello \textbf{connection-oriented}:
+    \begin{itemize}
+        \item i percorsi (LSP) sono stabiliti prima della trasmissione dei dati
+    \end{itemize}
+    
+    \item Una volta configurate, le \textbf{MPLS Forwarding Tables} garantiscono che:
+    \begin{itemize}
+        \item il traffico associato a un LSP (flusso) segua sempre lo stesso percorso
+    \end{itemize}
+    
+    \item Il matching è di tipo:
+    \begin{itemize}
+        \item \textbf{esatto} (exact matching), quindi più semplice e veloce rispetto a IP
+    \end{itemize}
+\end{itemize}
+
+\subsubsection{Confronto riassuntivo}
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{lll}
+    \toprule
+    \textbf{Caratteristica} & \textbf{IP Forwarding} & \textbf{MPLS (LS)} \\
+    \midrule
+    Criterio & Indirizzo di destinazione & Label \\
+    Tipo di matching & Longest Prefix Match & Exact Match \\
+    Orientamento & Connectionless & Connection-oriented \\
+    Percorso & Dinamico & Predefinito (LSP) \\
+    QoS & Limitato & Avanzato \\
+    Complessità lookup & Alta & Bassa \\
+    \bottomrule
+    \end{tabular}
+    \caption{Confronto tra forwarding basato su indirizzo IP e forwarding MPLS (Label Switching).}
+\end{table}
+
+\subsection{Forwarding e traffico di controllo}
+
+\begin{itemize}
+    \item La possibilità di stabilire \textbf{Label Switched Path (LSP)} arbitrari consente di effettuare \textbf{Traffic Engineering}
+    
+    \item Per creare automaticamente gli LSP è necessario generare \textbf{traffico di controllo}
+    
+    \item Il traffico nella rete MPLS viene quindi suddiviso in:
+    \begin{itemize}
+        \item \textbf{Traffico di controllo}
+        \item \textbf{Traffico dati}
+    \end{itemize}
+    
+    \item Questi due tipi di traffico sono gestiti in modo differente
+\end{itemize}
+
+\subsubsection{Traffico di controllo}
+
+\begin{itemize}
+    \item I \textbf{pacchetti di controllo} sono utilizzati per la creazione automatica degli LSP
+    
+    \item Generalmente vengono instradati in modo simile al routing IP tradizionale
+    
+    \item Le loro funzioni principali sono:
+    \begin{itemize}
+        \item Stabilire nuovi Label Switched Path
+        \item Creare le opportune entry nelle \textbf{MPLS Forwarding Tables} (LFIB)
+    \end{itemize}
+    
+    \item In pratica:
+    \begin{itemize}
+        \item I pacchetti di controllo ``preparano'' il percorso
+        \item I router lungo il percorso configurano le proprie tabelle MPLS
+    \end{itemize}
+\end{itemize}
+
+\subsubsection{Traffico dati}
+
+\begin{itemize}
+    \item I \textbf{pacchetti dati} vengono trasmessi solo dopo che un LSP è stato stabilito
+    
+    \item Il forwarding avviene secondo il meccanismo di:
+    \begin{itemize}
+        \item \textbf{Label Swapping}
+    \end{itemize}
+    
+    \item I pacchetti seguono il percorso predefinito (LSP) senza necessità di ulteriori decisioni di routing IP
+\end{itemize}
+
+\subsubsection{Creazione degli LSP}
+
+\begin{itemize}
+    \item Gli LSP possono essere creati in due modi:
+    
+    \begin{itemize}
+        \item \textbf{Automaticamente}:
+        \begin{itemize}
+            \item tramite protocolli di segnalazione (es. LDP, RSVP-TE)
+            \item richiede traffico di controllo
+        \end{itemize}
+        
+        \item \textbf{Manuale}:
+        \begin{itemize}
+            \item configurazione diretta delle MPLS Forwarding Tables nei router
+            \item non richiede logica di controllo automatica
+        \end{itemize}
+    \end{itemize}
+\end{itemize}
+
+\subsubsection{Schema riassuntivo}
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+\textbf{Tipo di traffico} & \textbf{Funzione} & \textbf{Modalità di instradamento} \\
+\midrule
+Controllo & Creazione LSP & Simile a routing IP \\
+Dati & Trasmissione pacchetti & Label Swapping su LSP \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Calcolo dei percorsi MPLS}
+Il calcolo dei percorsi MPLS (Label Switched Path - LSP) è un processo fondamentale per garantire che il traffico venga instradato in modo efficiente e conforme ai requisiti di qualità del servizio (QoS). Questo processo si basa su informazioni dettagliate sulla topologia della rete, le risorse disponibili e le politiche amministrative, tutte raccolte nella \textbf{Traffic Engineering Database (TED)}.
+\subsubsection{Traffic Engineering Database (TED)}
+
+La \textbf{Traffic Engineering Database (TED)} contiene tutte le informazioni necessarie per il calcolo dei percorsi MPLS.
+
+\begin{itemize}
+    \item La TED include:
+    \begin{enumerate}
+        \item \textbf{Informazioni topologiche}
+        \begin{itemize}
+            \item Ottenute tramite protocolli di routing (es. OSPF, IS-IS)
+        \end{itemize}
+        
+        \item \textbf{Informazioni sulle risorse di rete}
+        \begin{itemize}
+            \item Capacità dei link
+            \item Banda riservata
+            \item Banda disponibile
+            \item Ottenute tramite estensioni dei protocolli di routing
+        \end{itemize}
+        
+        \item \textbf{Informazioni amministrative}
+        \begin{itemize}
+            \item Configurazioni definite dall'operatore di rete
+        \end{itemize}
+    \end{enumerate}
+    
+    \item L'insieme di queste informazioni consente di determinare un \textbf{Label Switched Path (LSP)}
+\end{itemize}
+
+\subsubsection{Costruzione del percorso (Path Construction)}
+
+\begin{itemize}
+    \item MPLS supporta il \textbf{constrained-based routing}
+    
+    \item La costruzione di un LSP tiene conto di diversi vincoli:
+    \begin{itemize}
+        \item Banda richiesta
+        \item Vincoli amministrativi (inclusione/esclusione di nodi o link)
+        \item Politiche di rete e QoS
+    \end{itemize}
+    
+    \item Gli LSP possono essere calcolati in due modalità:
+    \begin{itemize}
+        \item \textbf{Offline}:
+        \begin{itemize}
+            \item Ottimizzazione globale
+            \item Possibile quando tutte le richieste sono note a priori
+        \end{itemize}
+        
+        \item \textbf{Online}:
+        \begin{itemize}
+            \item Le richieste arrivano dinamicamente nel tempo
+            \item Il calcolo del percorso avviene in tempo reale
+        \end{itemize}
+    \end{itemize}
+\end{itemize}
+
+\subsubsection{Segnalazione (Signalling)}
+
+\begin{itemize}
+    \item È necessario un meccanismo di \textbf{segnalazione} (tramite traffico di controllo) per:
+    \begin{itemize}
+        \item Coordinare la distribuzione delle label
+        \item Stabilire il percorso desiderato (LSP)
+        \item Riservare le risorse di rete
+        \item Rilasciare e riallocare le risorse
+        \item Prevenire loop nella rete
+    \end{itemize}
+\end{itemize}
+
+\subsubsection{Protocolli di segnalazione}
+
+\begin{itemize}
+    \item Esistono tre principali meccanismi:
+    
+    \begin{itemize}
+        \item \textbf{Label Distribution Protocol (LDP)}:
+        \begin{itemize}
+            \item Funzionamento \textit{hop-by-hop}
+            \item Segue i percorsi calcolati dai protocolli IGP
+            \item Non supporta il Traffic Engineering
+        \end{itemize}
+        
+        \item \textbf{Constraint-based Routing LDP (CR-LDP)}:
+        \begin{itemize}
+            \item Estensione di LDP
+            \item Supporta vincoli e routing esplicito
+        \end{itemize}
+        
+        \item \textbf{Resource Reservation Protocol - Traffic Engineering (RSVP-TE)}:
+        \begin{itemize}
+            \item Meccanismo più complesso
+            \item Supporta nativamente:
+            \begin{itemize}
+                \item constrained-based routing
+                \item routing esplicito
+                \item prenotazione delle risorse
+            \end{itemize}
+        \end{itemize}
+    \end{itemize}
+\end{itemize}
+
+\subsection{CR-LDP con Explicit Route}
+
+Il \textbf{Constraint-based Routing Label Distribution Protocol (CR-LDP)} è un'estensione del protocollo LDP che consente di stabilire Label Switched Path (LSP) tenendo conto di vincoli specifici (\textit{constraints}) e percorsi espliciti.
+
+\subsubsection{Caratteristiche principali}
+
+\begin{itemize}
+    \item Supporta il \textbf{constrained-based routing}:
+    \begin{itemize}
+        \item banda richiesta
+        \item vincoli amministrativi
+        \item esclusione/inclusione di nodi o link
+    \end{itemize}
+    
+    \item Permette \textbf{explicit routing}:
+    \begin{itemize}
+        \item il percorso dell'LSP è definito esplicitamente
+        \item non è determinato automaticamente dai protocolli IGP
+    \end{itemize}
+\end{itemize}
+
+\subsubsection{Explicit Route}
+
+\begin{itemize}
+    \item L'\textbf{Explicit Route} è una lista ordinata di nodi o link che il traffico deve attraversare
+    
+    \item Può essere:
+    \begin{itemize}
+        \item \textbf{Strict}: tutti i nodi sono specificati esplicitamente
+        \item \textbf{Loose}: sono indicati solo alcuni nodi intermedi
+    \end{itemize}
+\end{itemize}
+
+\subsubsection{Funzionamento}
+
+\begin{itemize}
+    \item Il router di ingresso (LER) invia un messaggio CR-LDP contenente:
+    \begin{itemize}
+        \item il percorso esplicito
+        \item i vincoli (es. banda)
+    \end{itemize}
+    
+    \item Ogni router lungo il percorso:
+    \begin{itemize}
+        \item verifica se può soddisfare i vincoli
+        \item riserva le risorse necessarie
+        \item crea una entry nella propria MPLS Forwarding Table (LFIB)
+    \end{itemize}
+    
+    \item Se tutti i nodi accettano:
+    \begin{itemize}
+        \item l'LSP viene stabilito
+    \end{itemize}
+    
+    \item In caso contrario:
+    \begin{itemize}
+        \item la richiesta viene rifiutata
+    \end{itemize}
+\end{itemize}
+
+\subsubsection{Esempio}
+
+\begin{itemize}
+    \item Si vuole creare un LSP da A a D passando per B e C:
+    \[
+    A \rightarrow B \rightarrow C \rightarrow D
+    \]
+    
+    \item Il router A specifica questo percorso esplicito nel messaggio CR-LDP
+    
+    \item I router:
+    \begin{itemize}
+        \item B e C non scelgono il percorso
+        \item ma seguono quello imposto e verificano i vincoli
+    \end{itemize}
+    
+    \item Se tutti i vincoli sono soddisfatti:
+    \begin{itemize}
+        \item l'LSP viene creato esattamente lungo quel percorso
+    \end{itemize}
+\end{itemize}
+
+\subsubsection{Vantaggi}
+
+\begin{itemize}
+    \item Controllo completo sui percorsi (Traffic Engineering)
+    \item Possibilità di evitare congestione
+    \item Migliore utilizzo delle risorse di rete
+\end{itemize}
+
+\subsubsection{Limiti}
+
+\begin{itemize}
+    \item Maggiore complessità rispetto a LDP
+    \item Poco utilizzato nelle reti moderne:
+    \begin{itemize}
+        \item spesso sostituito da RSVP-TE
+    \end{itemize}
+\end{itemize}
+
+\subsection{RSVP-TE (Resource Reservation Protocol - Traffic Engineering)}
+
+RSVP-TE è un protocollo di segnalazione utilizzato in MPLS per stabilire Label Switched Path (LSP) tenendo conto dei vincoli di rete e delle risorse disponibili.
+
+\subsubsection{Funzionamento}
+
+\begin{itemize}
+    \item Il protocollo utilizza due tipi principali di messaggi:
+    
+    \begin{itemize}
+        \item \textbf{PATH}:
+        \begin{itemize}
+            \item Inviato dal router sorgente (LER ingress) verso la destinazione
+            \item Specifica il percorso esplicito (\textit{explicit route})
+            \item Stabilisce il cammino su cui effettuare la prenotazione delle risorse
+        \end{itemize}
+        
+        \item \textbf{RESV}:
+        \begin{itemize}
+            \item Inviato dal router destinazione (LER egress) verso la sorgente
+            \item Segue il percorso inverso
+            \item Riserva le risorse (es. banda)
+            \item Distribuisce le label ai router lungo il percorso
+        \end{itemize}
+    \end{itemize}
+    
+    \item A differenza di LDP:
+    \begin{itemize}
+        \item Le label non sono distribuite hop-by-hop
+        \item Sono assegnate dal nodo di destinazione e propagate lungo il percorso
+    \end{itemize}
+\end{itemize}
+
+\subsubsection{Esempio di funzionamento}
+
+\begin{itemize}
+    \item Si vuole creare un LSP tra A (sorgente) e D (destinazione)
+    
+    \item \textbf{Fase 1 – PATH}:
+    \begin{itemize}
+        \item A invia un messaggio PATH lungo il percorso:
+        \[
+        A \rightarrow B \rightarrow C \rightarrow D
+        \]
+    \end{itemize}
+    
+    \item \textbf{Fase 2 – RESV}:
+    \begin{itemize}
+        \item D accetta la richiesta e invia RESV:
+        \[
+        D \rightarrow C \rightarrow B \rightarrow A
+        \]
+        
+        \item Ogni router:
+        \begin{itemize}
+            \item riserva banda
+            \item assegna una label
+            \item aggiorna la propria LFIB
+        \end{itemize}
+    \end{itemize}
+    
+    \item \textbf{Risultato}:
+    \begin{itemize}
+        \item LSP stabilito con risorse garantite
+        \item forwarding tramite label swapping
+    \end{itemize}
+\end{itemize}
+
+\subsubsection{Traffic Engineering}
+
+\begin{itemize}
+    \item RSVP-TE consente di:
+    \begin{itemize}
+        \item scegliere percorsi con risorse disponibili
+        \item non limitarsi al criterio di minima distanza (shortest path)
+    \end{itemize}
+    
+    \item La banda richiesta per un LSP:
+    \begin{itemize}
+        \item può essere definita a priori
+        \item può essere adattata dinamicamente durante il funzionamento
+    \end{itemize}
+    
+    \item Gli LSP sono allocati in base a:
+    \begin{itemize}
+        \item risorse disponibili
+        \item affidabilità
+        \item priorità
+    \end{itemize}
+\end{itemize}
+
+\subsubsection{Protection Switching}
+
+\begin{itemize}
+    \item RSVP-TE supporta meccanismi di protezione:
+    
+    \begin{itemize}
+        \item \textbf{Pre-allocazione di LSP di backup}
+        \item Attivazione in caso di guasto del percorso principale
+    \end{itemize}
+    
+    \item Schemi possibili:
+    \begin{itemize}
+        \item \textbf{1:1}: un backup per ogni LSP
+        \item \textbf{1:N}: un backup condiviso tra più LSP
+    \end{itemize}
+    
+    \item Vantaggi:
+    \begin{itemize}
+        \item Tempi di recupero molto più rapidi rispetto al routing IP tradizionale
+        \item Maggiore affidabilità della rete
+    \end{itemize}
+\end{itemize}
+
+\subsubsection{Ottimizzazione e fallback in RSVP-TE}
+
+RSVP-TE consente una gestione dinamica dei Label Switched Path (LSP), adattandoli alle condizioni della rete.
+
+\paragraph{Fallback (riallocazione del percorso)}
+
+\begin{itemize}
+    \item Se un LSP non soddisfa più i requisiti (es. banda insufficiente):
+    \begin{itemize}
+        \item viene calcolato un nuovo percorso con risorse adeguate
+        \item il traffico viene reindirizzato su tale percorso
+    \end{itemize}
+    
+    \item Questo processo avviene tramite:
+    \begin{itemize}
+        \item reinvio di messaggi PATH/RESV (\textit{re-signalling})
+        \item meccanismi di protezione (es. Fast Reroute)
+    \end{itemize}
+\end{itemize}
+
+\paragraph{Ottimizzazione del percorso (Re-optimization)}
+
+\begin{itemize}
+    \item Anche in assenza di guasti, RSVP-TE può ottimizzare gli LSP
+    
+    \item Se esiste un percorso con:
+    \begin{itemize}
+        \item maggiore banda disponibile
+        \item minore congestione
+    \end{itemize}
+    
+    \item Viene creato un nuovo LSP più efficiente
+    
+    \item Il passaggio avviene con tecnica \textbf{make-before-break}:
+    \begin{itemize}
+        \item il nuovo LSP viene stabilito prima di rilasciare quello vecchio
+        \item evita interruzioni del traffico
+    \end{itemize}
+\end{itemize}
+
+\paragraph{Utilizzo di percorsi multipli}
+
+\begin{itemize}
+    \item In presenza di più percorsi disponibili:
+    \begin{itemize}
+        \item possono essere creati più LSP paralleli
+        \item il traffico può essere distribuito tra essi
+    \end{itemize}
+    
+    \item Vantaggi:
+    \begin{itemize}
+        \item migliore utilizzo della banda
+        \item bilanciamento del carico
+        \item maggiore resilienza della rete
+    \end{itemize}
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+\begin{tikzpicture}[
+    node distance=3cm,
+        every node/.style={circle, draw, minimum size=1cm},
+        >=Stealth,
+        scale=0.65,
+        transform shape
+]
+
+% Nodi
+\node (A) {A};
+\node (B) [right of=A] {B};
+\node (C) [right of=B] {C};
+\node (D) [below of=B] {D};
+
+% Percorso iniziale A-B-C
+\draw[->, thick] (A) -- node[above] {1 Gbps} (B);
+\draw[->, thick] (B) -- node[above] {1 Gbps} (C);
+
+% Percorso alternativo A-D-C
+\draw[->, dashed] (A) -- node[left] {2 Gbps} (D);
+\draw[->, dashed] (D) -- node[right] {2 Gbps} (C);
+
+% Etichette
+\node[draw=none, above=1cm of B] {\textbf{Percorso iniziale (LSP1)}};
+\node[draw=none, below=1.5cm of B] {\textbf{Percorso ottimizzato (LSP2)}};
+
+\end{tikzpicture}
+    \caption{Esempio di ottimizzazione del percorso in RSVP-TE: il traffico viene reindirizzato da un percorso congestionato (A-B-C) a uno più efficiente (A-D-C).}
+\end{figure}
+
+\subsubsection{Differenze tra LDP, CR-LDP e RSVP-TE}
+
+\begin{center}
+\begin{tabular}{llll}
+\toprule
+\textbf{Caratteristica} & \textbf{LDP} & \textbf{CR-LDP} & \textbf{RSVP-TE} \\
+\midrule
+Tipo di routing & Hop-by-hop & Constraint-based & Explicit / constraint-based \\
+Percorso & Basato su IGP & Explicit (vincolato) & Scelto esplicitamente \\
+Traffic Engineering & Non supportato & Supportato & Supportato \\
+Gestione banda & Non prevista & Supportata & Prenotazione risorse \\
+Distribuzione label & Hop-by-hop & Hop-by-hop (con vincoli) & Dal destinatario (RESV) \\
+Ottimizzazione & Assente & Limitata & Dinamica (re-optimization) \\
+Protezione guasti & Limitata & Limitata & Avanzata (Fast Reroute) \\
+Complessità & Bassa & Media & Elevata \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Osservazioni}
+
+\begin{itemize}
+    \item \textbf{LDP} è semplice e segue il routing IP tradizionale
+    
+    \item \textbf{RSVP-TE} è più complesso ma consente:
+    \begin{itemize}
+        \item controllo esplicito dei percorsi
+        \item gestione avanzata delle risorse
+        \item maggiore affidabilità e prestazioni
+    \end{itemize}
+    
+    \item In generale, MPLS offre numerosi vantaggi rispetto al routing IP tradizionale:
+    
+    \begin{itemize}
+        \item Il forwarding MPLS è più efficiente:
+        \begin{itemize}
+            \item evita lookup complessi sugli indirizzi IP
+            \item utilizza \textbf{exact matching} su etichette
+        \end{itemize}
+        
+        \item La tabella MPLS (\textbf{LFIB}) è più veloce da consultare:
+        \begin{itemize}
+            \item il lookup è basato su etichette
+        \end{itemize}
+        
+        \item Consente la creazione di \textbf{circuiti virtuali} (LSP)
+        
+        \item Le etichette hanno \textbf{significato locale}:
+        \begin{itemize}
+            \item possono essere riutilizzate nella rete
+        \end{itemize}
+        
+        \item Riduce il carico computazionale nei router:
+        \begin{itemize}
+            \item non è necessario analizzare l'intero header IP
+        \end{itemize}
+        
+        \item Supporta funzionalità avanzate:
+        \begin{itemize}
+            \item Traffic Engineering
+            \item Quality of Service (QoS)
+            \item VPN MPLS
+        \end{itemize}
+        
+        \item La \textbf{Traffic Engineering Database (TED)} consente:
+        \begin{itemize}
+            \item decisioni ottimizzate basate sullo stato reale della rete
+        \end{itemize}
+        
+        \item MPLS è altamente \textbf{scalabile}:
+        \begin{itemize}
+            \item adatto a reti core di grandi dimensioni
+        \end{itemize}
+        
+        \item Può operare su diverse tecnologie di livello 2:
+        \begin{itemize}
+            \item Ethernet, ATM, ecc.
+        \end{itemize}
+    \end{itemize}
+\end{itemize}
+
+\section{Virtual Private Networks (VPN)}
+
+Le \textbf{Virtual Private Network (VPN)} sono reti private geograficamente estese, costruite come un \textit{overlay} su un'infrastruttura di rete pubblica (ad esempio Internet) oppure su una rete MPLS di un provider (ISP).
+
+\subsection{Caratteristiche principali}
+\begin{itemize}
+    \item Lo spazio di indirizzamento di rete è condiviso tra diverse sedi.
+    \item Le varie LAN distribuite geograficamente appaiono come un'unica rete locale (\textit{LAN estesa}).
+    \item Consentono la comunicazione sicura e trasparente tra sedi remote.
+\end{itemize}
+
+\subsection{Struttura generale}
+Una VPN collega più reti locali (LAN A, LAN B, LAN C) tramite una rete geografica (WAN), che può essere:
+\begin{itemize}
+    \item Internet (rete pubblica)
+    \item Rete MPLS fornita da un ISP
+\end{itemize}
+
+\subsection{Tipologie di VPN}
+
+\subsubsection{Trusted VPN}
+\begin{itemize}
+    \item Generalmente gestite dagli ISP.
+    \item Gli aspetti di sicurezza sono controllati dal provider.
+    \item I percorsi di rete possono essere garantiti (supporto alla Quality of Service - QoS).
+    \item Non prevedono cifratura del traffico.
+    \item Possono essere implementate su:
+    \begin{itemize}
+        \item Reti IP pubbliche
+        \item Reti MPLS
+    \end{itemize}
+\end{itemize}
+
+\subsubsection{Secure VPN}
+\begin{itemize}
+    \item Offerte da provider specializzati o configurate direttamente dalle aziende.
+    \item Utilizzano tecniche di cifratura per proteggere i dati (es. IPsec, SSL/TLS).
+    \item Non garantiscono il controllo dei percorsi di rete (assenza di QoS).
+    \item Sono tipicamente realizzate su Internet (rete pubblica).
+\end{itemize}
+
+\subsubsection{Hybrid VPN}
+\begin{itemize}
+    \item Combinano i vantaggi delle Trusted VPN e delle Secure VPN.
+    \item Generalmente gestite dagli ISP.
+    \item Offrono:
+    \begin{itemize}
+        \item Controllo dei percorsi (QoS)
+        \item Cifratura del traffico
+    \end{itemize}
+\end{itemize}
+
+\subsection{Vantaggi delle VPN}
+\begin{itemize}
+    \item Riduzione dei costi rispetto a linee dedicate.
+    \item Scalabilità (facile aggiunta di nuove sedi).
+    \item Sicurezza (nelle Secure e Hybrid VPN).
+    \item Flessibilità nell'utilizzo di infrastrutture pubbliche.
+\end{itemize}
+
+\subsection{Svantaggi}
+\begin{itemize}
+    \item Dipendenza dalla qualità della rete pubblica (Internet).
+    \item Possibili latenze variabili.
+    \item Necessità di configurazioni complesse (soprattutto per Secure VPN).
+\end{itemize}
 \end{document}
 

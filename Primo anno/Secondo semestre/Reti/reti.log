@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (MiKTeX 24.1) (preloaded format=pdflatex 2025.7.17)  2 APR 2026 17:23
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (MiKTeX 24.1) (preloaded format=pdflatex 2025.7.17)  7 APR 2026 22:47
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -567,46 +567,46 @@ LaTeX Font Info:    Trying to load font information for U+msb on input line 49.
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 ) (reti.toc [1
 
-{C:/Users/matte/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}] [2])
+{C:/Users/matte/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}] [2] [3])
 \tf@toc=\write4
 \openout4 = `reti.toc'.
 
- [3]
-<images/transmission_medium.png, id=19, 885.3075pt x 295.1025pt>
+ [4]
+<images/transmission_medium.png, id=22, 885.3075pt x 295.1025pt>
 File: images/transmission_medium.png Graphic file (type png)
 <use images/transmission_medium.png>
 Package pdftex.def Info: images/transmission_medium.png  used on input line 61.
 (pdftex.def)             Requested size: 354.11671pt x 118.0389pt.
-<images/canale_trasmissione.png, id=21, 618.31pt x 118.4425pt>
+<images/canale_trasmissione.png, id=24, 618.31pt x 118.4425pt>
 File: images/canale_trasmissione.png Graphic file (type png)
 <use images/canale_trasmissione.png>
 Package pdftex.def Info: images/canale_trasmissione.png  used on input line 76.
 (pdftex.def)             Requested size: 423.151pt x 81.06032pt.
- [4
+ [5
 
  <./images/transmission_medium.png> <./images/canale_trasmissione.png>]
-<images/fourier_transform.png, id=32, 682.55pt x 192.72pt>
+<images/fourier_transform.png, id=35, 682.55pt x 192.72pt>
 File: images/fourier_transform.png Graphic file (type png)
 <use images/fourier_transform.png>
 Package pdftex.def Info: images/fourier_transform.png  used on input line 109.
 (pdftex.def)             Requested size: 423.151pt x 119.47926pt.
-<images/banda.png, id=33, 370.38374pt x 164.615pt>
+<images/banda.png, id=36, 370.38374pt x 164.615pt>
 File: images/banda.png Graphic file (type png)
 <use images/banda.png>
 Package pdftex.def Info: images/banda.png  used on input line 125.
 (pdftex.def)             Requested size: 264.46837pt x 117.54309pt.
- [5 <./images/fourier_transform.png> <./images/banda.png>]
-<images/modulazione_analogica.png, id=42, 719.68875pt x 193.72375pt>
+ [6 <./images/fourier_transform.png> <./images/banda.png>]
+<images/modulazione_analogica.png, id=45, 719.68875pt x 193.72375pt>
 File: images/modulazione_analogica.png Graphic file (type png)
 <use images/modulazione_analogica.png>
 Package pdftex.def Info: images/modulazione_analogica.png  used on input line 172.
 (pdftex.def)             Requested size: 423.151pt x 113.90582pt.
-<images/modulazione_digitale.png, id=43, 731.73375pt x 153.57375pt>
+<images/modulazione_digitale.png, id=46, 731.73375pt x 153.57375pt>
 File: images/modulazione_digitale.png Graphic file (type png)
 <use images/modulazione_digitale.png>
 Package pdftex.def Info: images/modulazione_digitale.png  used on input line 187.
 (pdftex.def)             Requested size: 423.151pt x 88.81036pt.
-<images/levels_error.png, id=44, 750.805pt x 654.445pt>
+<images/levels_error.png, id=47, 750.805pt x 654.445pt>
 File: images/levels_error.png Graphic file (type png)
 <use images/levels_error.png>
 Package pdftex.def Info: images/levels_error.png  used on input line 193.
@@ -615,14 +615,14 @@ Package pdftex.def Info: images/levels_error.png  used on input line 193.
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
-<images/4levels.png, id=45, 1059.96pt x 506.89375pt>
+<images/4levels.png, id=48, 1059.96pt x 506.89375pt>
 File: images/4levels.png Graphic file (type png)
 <use images/4levels.png>
 Package pdftex.def Info: images/4levels.png  used on input line 205.
 (pdftex.def)             Requested size: 317.36526pt x 151.76764pt.
-[6 <./images/modulazione_analogica.png>] [7 <./images/modulazione_digitale.png> <./images/levels_error.png> <./images/4levels.png>] [8] [9] [10] [11
+[7 <./images/modulazione_analogica.png>] [8 <./images/modulazione_digitale.png> <./images/levels_error.png> <./images/4levels.png>] [9] [10] [11] [12
 
-] [12]
+] [13]
 Underfull \hbox (badness 10000) in paragraph at lines 766--769
 
  []
@@ -632,30 +632,30 @@ Underfull \hbox (badness 10000) in paragraph at lines 770--772
 
  []
 
-[13] [14] [15] [16] [17] [18]
-<images/spettro_luce.png, id=103, 787.44188pt x 164.11313pt>
+[14] [15] [16] [17] [18] [19]
+<images/spettro_luce.png, id=107, 787.44188pt x 164.11313pt>
 File: images/spettro_luce.png Graphic file (type png)
 <use images/spettro_luce.png>
 Package pdftex.def Info: images/spettro_luce.png  used on input line 1349.
 (pdftex.def)             Requested size: 236.23438pt x 49.23431pt.
- [19 <./images/spettro_luce.png>]
-<images/radiatore_isotropico.png, id=109, 177.66376pt x 176.91093pt>
+ [20 <./images/spettro_luce.png>]
+<images/radiatore_isotropico.png, id=112, 177.66376pt x 176.91093pt>
 File: images/radiatore_isotropico.png Graphic file (type png)
 <use images/radiatore_isotropico.png>
 Package pdftex.def Info: images/radiatore_isotropico.png  used on input line 1412.
 (pdftex.def)             Requested size: 88.83165pt x 88.45525pt.
-<images/antenna_omnidirezionale.png, id=110, 213.04594pt x 154.32657pt>
+<images/antenna_omnidirezionale.png, id=113, 213.04594pt x 154.32657pt>
 File: images/antenna_omnidirezionale.png Graphic file (type png)
 <use images/antenna_omnidirezionale.png>
 Package pdftex.def Info: images/antenna_omnidirezionale.png  used on input line 1420.
 (pdftex.def)             Requested size: 106.5227pt x 77.16309pt.
-<images/antenna_direzionale.png, id=111, 289.08pt x 191.9672pt>
+<images/antenna_direzionale.png, id=114, 289.08pt x 191.9672pt>
 File: images/antenna_direzionale.png Graphic file (type png)
 <use images/antenna_direzionale.png>
 Package pdftex.def Info: images/antenna_direzionale.png  used on input line 1426.
 (pdftex.def)             Requested size: 144.53964pt x 95.98335pt.
- [20 <./images/radiatore_isotropico.png> <./images/antenna_omnidirezionale.png>]
-<images/antenne_direzionali.png, id=117, 1079.53313pt x 185.94469pt>
+ [21 <./images/radiatore_isotropico.png> <./images/antenna_omnidirezionale.png>]
+<images/antenne_direzionali.png, id=120, 1079.53313pt x 185.94469pt>
 File: images/antenne_direzionali.png Graphic file (type png)
 <use images/antenne_direzionali.png>
 Package pdftex.def Info: images/antenne_direzionali.png  used on input line 1435.
@@ -665,35 +665,35 @@ Overfull \hbox (10.82849pt too wide) in paragraph at lines 1435--1436
  [][] 
  []
 
-<images/broadcast.png, id=118, 767.86874pt x 299.61937pt>
+<images/broadcast.png, id=121, 767.86874pt x 299.61937pt>
 File: images/broadcast.png Graphic file (type png)
 <use images/broadcast.png>
 Package pdftex.def Info: images/broadcast.png  used on input line 1468.
 (pdftex.def)             Requested size: 230.3624pt x 89.8865pt.
-[21 <./images/antenna_direzionale.png> <./images/antenne_direzionali.png> <./images/broadcast.png>]
-<images/interferenze.png, id=125, 1541.76pt x 1027.84pt>
+[22 <./images/antenna_direzionale.png> <./images/antenne_direzionali.png> <./images/broadcast.png>]
+<images/interferenze.png, id=128, 1541.76pt x 1027.84pt>
 File: images/interferenze.png Graphic file (type png)
 <use images/interferenze.png>
 Package pdftex.def Info: images/interferenze.png  used on input line 1510.
 (pdftex.def)             Requested size: 231.25401pt x 154.16934pt.
- [22 <./images/interferenze.png (PNG copy)>]
-<images/multiplexing_type.png, id=129, 1044.15094pt x 252.945pt>
+ [23 <./images/interferenze.png (PNG copy)>]
+<images/multiplexing_type.png, id=132, 1044.15094pt x 252.945pt>
 File: images/multiplexing_type.png Graphic file (type png)
 <use images/multiplexing_type.png>
 Package pdftex.def Info: images/multiplexing_type.png  used on input line 1585.
 (pdftex.def)             Requested size: 313.2477pt x 75.88408pt.
-<images/duplexin.png, id=130, 427.5975pt x 302.63063pt>
+<images/duplexin.png, id=133, 427.5975pt x 302.63063pt>
 File: images/duplexin.png Graphic file (type png)
 <use images/duplexin.png>
 Package pdftex.def Info: images/duplexin.png  used on input line 1599.
 (pdftex.def)             Requested size: 128.28023pt x 90.78989pt.
- [23 <./images/multiplexing_type.png> <./images/duplexin.png>] (DSL.tex) [24] [25] [26] [27] (FTTE.tex (router.tex)) [28] (FTTC.tex (router.tex)
-<images/MSAN.png, id=159, 116.435pt x 197.73875pt>
+ [24 <./images/multiplexing_type.png> <./images/duplexin.png>] (DSL.tex) [25] [26] [27] [28] (FTTE.tex (router.tex)) [29] (FTTC.tex (router.tex)
+<images/MSAN.png, id=162, 116.435pt x 197.73875pt>
 File: images/MSAN.png Graphic file (type png)
 <use images/MSAN.png>
 Package pdftex.def Info: images/MSAN.png  used on input line 69.
 (pdftex.def)             Requested size: 58.21735pt x 98.86913pt.
-) (FTTB.tex (router.tex)) [29 <./images/MSAN.png>] (FTTH.tex (router.tex)) [30] (FTTH_P2P.tex (router.tex)) (FTTH_PON.tex (router.tex)) [31] [32]
+) (FTTB.tex (router.tex)) [30 <./images/MSAN.png>] (FTTH.tex (router.tex)) [31] (FTTH_P2P.tex (router.tex)) (FTTH_PON.tex (router.tex)) [32] [33]
 Underfull \hbox (badness 10000) in paragraph at lines 2121--2123
 
  []
@@ -707,68 +707,97 @@ Missing character: There is no i in font nullfont!
 Missing character: There is no b in font nullfont!
 Missing character: There is no e in font nullfont!
 Missing character: There is no r in font nullfont!
-(router.tex)) [33] [34]
-<images/satellite.png, id=180, 635.37375pt x 321.45094pt>
+(router.tex)) [34] [35]
+<images/satellite.png, id=183, 635.37375pt x 321.45094pt>
 File: images/satellite.png Graphic file (type png)
 <use images/satellite.png>
-Package pdftex.def Info: images/satellite.png  used on input line 2203.
+Package pdftex.def Info: images/satellite.png  used on input line 2202.
 (pdftex.def)             Requested size: 264.46837pt x 133.80676pt.
 
-Underfull \hbox (badness 10000) in paragraph at lines 2200--2204
+Underfull \hbox (badness 10000) in paragraph at lines 2199--2203
 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 2200--2204
+Underfull \hbox (badness 10000) in paragraph at lines 2199--2203
 
  []
 
-[35 <./images/satellite.png>] [36]
+[36 <./images/satellite.png>]
 <images/tipi_di_satellite.png, id=188, 727.96968pt x 281.55188pt>
 File: images/tipi_di_satellite.png Graphic file (type png)
 <use images/tipi_di_satellite.png>
-Package pdftex.def Info: images/tipi_di_satellite.png  used on input line 2278.
+Package pdftex.def Info: images/tipi_di_satellite.png  used on input line 2276.
 (pdftex.def)             Requested size: 370.2541pt x 143.2029pt.
- (beams.tex
+ [37] (beams.tex
 Overfull \hbox (2.22165pt too wide) in paragraph at lines 3--23
 []$[]$  $[]$ 
  []
 
-[37 <./images/tipi_di_satellite.png>]
+[38 <./images/tipi_di_satellite.png>]
 Overfull \hbox (134.60085pt too wide) in paragraph at lines 53--54
 [][] 
  []
 
 )
-<images/Reti satellitari a confronto_ Oneweb vs Starlink.png, id=194, 1541.76pt x 1027.84pt>
+<images/Reti satellitari a confronto_ Oneweb vs Starlink.png, id=197, 1541.76pt x 1027.84pt>
 File: images/Reti satellitari a confronto_ Oneweb vs Starlink.png Graphic file (type png)
 <use images/Reti satellitari a confronto_ Oneweb vs Starlink.png>
-Package pdftex.def Info: images/Reti satellitari a confronto_ Oneweb vs Starlink.png  used on input line 2344.
+Package pdftex.def Info: images/Reti satellitari a confronto_ Oneweb vs Starlink.png  used on input line 2342.
 (pdftex.def)             Requested size: 264.46837pt x 176.29884pt.
- [38]
-<images/starlink.png, id=198, 123.46124pt x 121.95563pt>
+ [39]
+<images/starlink.png, id=201, 123.46124pt x 121.95563pt>
 File: images/starlink.png Graphic file (type png)
 <use images/starlink.png>
-Package pdftex.def Info: images/starlink.png  used on input line 2387.
+Package pdftex.def Info: images/starlink.png  used on input line 2385.
 (pdftex.def)             Requested size: 105.78574pt x 104.50201pt.
- [39 <./images/Reti satellitari a confronto_ Oneweb vs Starlink.png (PNG copy)>] [40 <./images/starlink.png>] (reti.aux)
+ [40 <./images/Reti satellitari a confronto_ Oneweb vs Starlink.png (PNG copy)>] [41 <./images/starlink.png>] (WAN.tex (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibraryshapes.symbols.code.tex
+File: tikzlibraryshapes.symbols.code.tex 2023-01-15 v3.1.10 (3.1.10)
+ (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries/shapes\pgflibraryshapes.symbols.code.tex
+File: pgflibraryshapes.symbols.code.tex 2023-01-15 v3.1.10 (3.1.10)
+)) (router.tex) (router.tex) (router.tex)
+Overfull \hbox (30.86009pt too wide) in paragraph at lines 41--42
+[][] 
+ []
+
+) [42] (WAN_dedicata.tex (router.tex) (router.tex) (router.tex) (router.tex) (router.tex) (router.tex)
+Overfull \hbox (30.86009pt too wide) in paragraph at lines 58--59
+[][] 
+ []
+
+) (WAN_LL.tex (router.tex) (router.tex) (router.tex) (router.tex) (router.tex) (router.tex)
+Overfull \hbox (30.86009pt too wide) in paragraph at lines 58--59
+[][] 
+ []
+
+) [43] [44] (MPLS.tex
+Overfull \hbox (13.66547pt too wide) in paragraph at lines 25--26
+ [][] 
+ []
+
+) [45] [46] [47] [48] [49] [50] [51] [52] [53] [54]
+Overfull \hbox (15.32225pt too wide) in paragraph at lines 3440--3441
+\T1/cmr/m/n/10 Le \T1/cmr/bx/n/10 Vir-tual Pri-vate Net-work (VPN) \T1/cmr/m/n/10 sono reti pri-vate ge-ografi-ca-mente es-tese, costru-ite come un \T1/cmr/m/it/10 over-lay \T1/cmr/m/n/10 su un'infrastruttura
+ []
+
+[55] [56] (reti.aux)
  ***********
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-01-04>
  ***********
  ) 
 Here is how much of TeX's memory you used:
- 30960 strings out of 474486
- 806775 string characters out of 5743755
- 1950542 words of memory out of 5000000
- 52756 multiletter control sequences out of 15000+600000
+ 31451 strings out of 474486
+ 818683 string characters out of 5743755
+ 1953542 words of memory out of 5000000
+ 53199 multiletter control sequences out of 15000+600000
  576223 words of font info for 82 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 96i,12n,112p,1179b,994s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 96i,12n,112p,1179b,1127s stack positions out of 10000i,1000n,20000p,200000b,200000s
  <C:\Users\matte\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecbx0500.pk> <C:\Users\matte\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecti1000.pk> <C:\Users\matte\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecrm0700.pk> <C:\Users\matte\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecbx0900.pk> <C:\Users\matte\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecrm0900.pk> <C:\Users\matte\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecrm0500.pk> <C:\Users\matte\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecbx1200.pk> <C:\Users\matte\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\tcrm1000.pk> <C:\Users\matte\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecrm1000.pk> <C:\Users\matte\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecbx1000.pk> <C:\Users\matte\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecbx1440.pk> <C:\Users\matte\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecrm1200.pk> <C:\Users\matte\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecrm1728.pk><C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmex10.pfb><C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi10.pfb><C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi5.pfb><C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi7.pfb><C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi9.pfb><C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr10.pfb><C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr5.pfb><C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr7.pfb><C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr9.pfb><C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy10.pfb><C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy7.pfb><C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy9.pfb><C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/symbols/msam10.pfb>
-Output written on reti.pdf (40 pages, 2670073 bytes).
+Output written on reti.pdf (56 pages, 2727029 bytes).
 PDF statistics:
- 776 PDF objects out of 1000 (max. 8388607)
+ 854 PDF objects out of 1000 (max. 8388607)
  0 named destinations out of 1000 (max. 500000)
  141 words of extra memory for PDF output out of 10000 (max. 10000000)
 

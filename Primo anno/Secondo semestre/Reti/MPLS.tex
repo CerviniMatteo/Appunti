@@ -1,0 +1,27 @@
+\begin{figure}[H]
+\centering
+    \begin{tikzpicture}[
+    block/.style={rectangle, draw, minimum width=3cm, minimum height=1cm, align=center},
+    arrow/.style={->, thick}
+]
+
+% Blocchi
+\node[block, fill=yellow!50] (ip) {IP};
+\node[block, fill=blue!20, below=0cm of ip] (mpls) {MPLS};
+\node[block, fill=orange!20, below=0cm of mpls] (layer2) {Layer 2};
+\node[ below=0cm of layer2] (d) {Stack TCP/IP};
+
+\node[block, fill=orange!20, right=4cm of ip] (L2H) {L2 header};
+\node[block, fill=blue!20, right=0cm of L2H] (MPLSH) {MPLS header};
+\node[block, fill=yellow!50, right=0cm of MPLSH] (IPD) {IP datagram};
+\node[block, fill=orange!20, right=0cm of IPD] (L2T) {L2 trailer};
+
+% Freccia
+\draw[arrow] (ip.east) .. controls +(2,-1.5) and +(-2,0.5) .. (IPD.south);
+\draw[arrow] (mpls.east) .. controls +(2,-1.5) and +(-2,-0.5) .. (MPLSH.south);
+\draw[arrow] (layer2.east) .. controls +(2,0.5) and +(-2,0.5) .. (L2H.west);
+\draw[arrow] (layer2.east) .. controls +(2,-1.5) and +(-2,-0.5) .. (L2T.south);
+
+\end{tikzpicture}
+
+\end{figure}
