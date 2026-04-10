@@ -1,0 +1,141 @@
+\begin{figure}[H]
+\centering
+\resizebox{0.5\textwidth}{!}{
+\begin{tikzpicture}[
+    >=stealth,
+    node distance = 0pt,
+    font = \small,
+    %--- stili nodi ---
+    botnet/.style   = {draw, rounded corners=4pt, fill=red!15,   text width=2.1cm, align=center, minimum height=1cm, inner sep=4pt},
+    inet/.style     = {draw, rounded corners=4pt, fill=gray!12,  text width=1.8cm, align=center, minimum height=1.2cm, inner sep=4pt},
+    ispbox/.style   = {draw=blue!60, rounded corners=6pt, fill=blue!6,   text width=5.8cm, align=center, inner sep=6pt},
+    cloudbox/.style = {draw=teal!60!black, rounded corners=6pt, fill=teal!6,  text width=5.8cm, align=center, inner sep=6pt},
+    subnode/.style  = {draw, rounded corners=3pt, fill=white, text width=2.4cm, align=center, minimum height=1.1cm, inner sep=4pt},
+    wafbox/.style   = {draw=violet!60, rounded corners=4pt, fill=violet!8,  text width=5.8cm, align=center, minimum height=0.9cm, inner sep=5pt},
+    cleanbox/.style = {draw=green!50!black, rounded corners=4pt, fill=green!8, text width=5.8cm, align=center, minimum height=0.8cm, inner sep=4pt},
+    origin/.style   = {draw, rounded corners=4pt, fill=gray!10,  text width=5.8cm, align=center, minimum height=1cm, inner sep=5pt},
+    user/.style     = {draw, rounded corners=4pt, fill=green!12, text width=2cm, align=center, minimum height=0.9cm, inner sep=4pt},
+    %--- frecce attacco ---
+    attack/.style   = {->, thick, red!70!black, dashed},
+    %--- frecce percorsi puliti (tre modalità) ---
+    isponly/.style  = {->, thick, blue!70!black,       dashed},   % solo ISP
+    cloudonly/.style= {->, thick, teal!70!black,       dashed},   % solo Cloud
+    hybrid/.style   = {->, thick, violet!70!black,     dashed},   % ISP + Cloud
+    %--- utenti legittimi ---
+    legit/.style    = {->, thick, green!50!black,      dashed},
+]
+
+%---------- COLONNA SINISTRA: sorgenti attacco ----------
+\node[botnet] (bA) at (0, 6.2)  {\textbf{Botnet A}\\\footnotesize milioni di host};
+\node[botnet] (bB) at (0, 4.8)  {\textbf{Botnet B}\\\footnotesize amplification};
+\node[botnet] (bC) at (0, 3.4)  {\textbf{Flood diretto}\\\footnotesize UDP / ICMP};
+
+%---------- INTERNET ----------
+\node[inet] (inet) at (3.2, 4.8) {\textbf{Internet}\\\footnotesize BGP routing};
+
+% frecce botnet → internet
+\draw[attack] (bA.east) -- (inet.north west);
+\draw[attack] (bB.east) -- (inet.west);
+\draw[attack] (bC.east) -- (inet.south west);
+
+%---------- LAYER 1: ISP ----------
+\node[ispbox] (isp) at (9.2, 7.1) {%
+    \textbf{ISP scrubbing center}\\[2pt]
+    \footnotesize protezione upstream (Tbps)\\[6pt]
+    \begin{tikzpicture}[node distance=4pt]
+        \node[subnode] (bh) {\textbf{BGP blackhole}\\\footnotesize scarta route attaccate};
+        \node[subnode, right=12pt of bh] (rt) {\textbf{RTBH / FlowSpec}\\\footnotesize filtra per prefisso};
+    \end{tikzpicture}
+};
+
+%---------- LAYER 2: CLOUD ----------
+\node[cloudbox] (cloud) at (9.2, 3.5) {%
+    \textbf{Cloud scrubbing center}\\[2pt]
+    \footnotesize Anycast / GRE tunnel\\[6pt]
+    \begin{tikzpicture}[node distance=4pt]
+        \node[subnode] (dpi) {\textbf{DPI / rate limit}\\\footnotesize analisi L3--L7\\\footnotesize signature matching};
+        \node[subnode, right=12pt of dpi] (ap) {\textbf{Anycast PoP}\\\footnotesize distribuisce carico\\\footnotesize su PoP globali};
+    \end{tikzpicture}
+};
+
+% frecce internet → ISP e Cloud (traffico attacco, biforcato)
+\draw[attack] (inet.east) to (isp.west);
+\draw[attack] (inet.east) to (cloud.west);
+\node[] at (4.9, 4.75) {\color{red}Split};
+
+%---------- TRAFFICO PULITO ----------
+\node[cleanbox] (clean) at (9.2, 0.5) {%
+    \textbf{Traffico pulito}\\
+    \footnotesize solo richieste legittime
+};
+
+% --- PERCORSO 1: solo ISP → clean
+\draw[isponly, sharp corners]
+    (isp.east)
+    -- ++(1.2, 0)
+    -- ++(0, -6.6)
+    -- (clean.east);
+
+% --- PERCORSO 2: solo Cloud → clean
+\draw[cloudonly] (cloud.south) -- (clean.north);
+
+% --- PERCORSO 3: ibrido ISP → Cloud → clean
+\draw[hybrid, sharp corners] (isp.south) -- (cloud.north);
+\draw[hybrid, sharp corners]
+    (cloud.west)
+    -- ++(-1.0, 0)
+    -- ++(0, -3)
+    -- (clean.west);
+
+%---------- WAF + CDN ----------
+\node[wafbox] (waf) at (9.2, -1.5) {%
+    \textbf{WAF + CDN edge}\\
+    \footnotesize rate limit L7 $\cdot$ challenge CAPTCHA
+};
+
+\draw[cloudonly, green!60!black] (clean.south) -- (waf.north);
+
+%---------- SERVER DI ORIGINE ----------
+\node[origin] (origin) at (9.2, -3.5) {%
+    \textbf{Server di origine}\\
+    \footnotesize IP nascosto $\cdot$ firewall locale
+};
+
+\draw[cloudonly, green!60!black] (waf.south) -- (origin.north);
+
+%---------- UTENTI LEGITTIMI ----------
+\node[user] (users) at (0, -1.0) {%
+    \textbf{Utenti}\\\textbf{legittimi}\\
+    \footnotesize traffico normale
+};
+
+\draw[legit] (users.east) to[out=0, in=210]
+    node[midway, above, sloped, green!60!black]{legittimo}
+    (inet.south);
+
+%---------- LEGENDA ----------
+\begin{scope}[shift={(-1,-4.2)}]
+    \draw[rounded corners=4pt, gray!40] (-0.3,-0.9) rectangle (5.5, 2);
+    \begin{scope}[shift={(0,0.5)}]
+        \node[font=\footnotesize\bfseries, anchor=west] at (0, 1.2) {Legenda};
+
+        \draw[attack]    (0, 0.7) -- (1.2, 0.7);
+        \node[font=\footnotesize, anchor=west] at (1.3,  0.7) {Traffico DDoS (malevolo)};
+
+        \draw[isponly]   (0, 0.2) -- (1.2, 0.2);
+        \node[font=\footnotesize, anchor=west] at (1.3,  0.2) {Percorso solo ISP};
+
+        \draw[cloudonly] (0,-0.3) -- (1.2,-0.3);
+        \node[font=\footnotesize, anchor=west] at (1.3, -0.3) {Percorso solo Cloud};
+
+        \draw[hybrid]    (0,-0.8) -- (1.2,-0.8);
+        \node[font=\footnotesize, anchor=west] at (1.3, -0.8) {Percorso ibrido ISP + Cloud};
+
+    \end{scope}
+\end{scope}
+
+\end{tikzpicture}
+}
+\caption{Architettura anti-DDoS: confronto tra protezione ISP-based, cloud-based e ibrida.}
+\label{fig:antiddos}
+\end{figure}    

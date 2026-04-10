@@ -1,0 +1,31 @@
+\begin{figure}[H]
+    \centering
+    \usetikzlibrary{arrows.meta, shapes.geometric, shapes.misc, fit, positioning, calc}
+\begin{tikzpicture}[
+    >=Stealth,
+    font=\small,
+    ellipsenode/.style={draw, ellipse, minimum width=2.2cm, minimum height=1.1cm, align=center},
+    cloudnode/.style={draw, cloud, cloud puffs=10, cloud puff arc=120,
+                      minimum width=2.8cm, minimum height=1.4cm, align=center},
+    firewallbox/.style={draw=blue, fill=blue, circle, minimum size=0.55cm, text=white, font=\large\bfseries},
+]
+
+% Trusted
+\node[ellipsenode] (trusted) at (0, 0) {Trusted};
+
+% Firewall
+\node[firewallbox] (fw) at (2.8, 0) {\textbf{$\leftrightarrows$}};
+
+% Untrusted
+\node[cloudnode] (untrusted) at (5.8, 0) {Untrusted};
+
+% DMZ
+\node[ellipsenode] (dmz) at (2.8, -2.0) {IDS};
+
+% Connections
+\draw[-] (trusted.east) -- (fw.west);
+\draw[-] (fw.east) -- (untrusted.west);
+\draw[-] (fw.south) -- (dmz.north);
+
+\end{tikzpicture}
+\end{figure}

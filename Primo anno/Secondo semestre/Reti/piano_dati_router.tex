@@ -1,4 +1,6 @@
 \begin{figure}[H]
+    \centering
+    \resizebox{0.6\textwidth}{!}{%
     \begin{tikzpicture}[
     font=\small,
     >=Stealth,
@@ -117,5 +119,6 @@
     {x.y.z.w IN IP\_range\_2};
 
     \end{tikzpicture}
+    }
     \caption{Esempio di funzionamento di un router: il pacchetto in ingresso (x.y.z.w) viene processato dal Data Plane, che effettua un lookup nella routing table per determinare l'output port (P3) e inoltra il pacchetto verso la destinazione. Il Control Plane gestisce le operazioni di routing e aggiornamento della tabella.}
 \end{figure}

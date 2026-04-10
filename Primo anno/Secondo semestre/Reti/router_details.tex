@@ -55,7 +55,7 @@
       rectangle ++(0.26, 0.20);
   }
 }
-\node[above=2pt, font=\scriptsize\itshape] at (3.42, 5.82) {MPLS table};
+\node[above=2pt, font=\scriptsize\itshape] (MPLS_table) at (3.42, 5.82) {MPLS table};
 \draw[dashed, thick] (2.85, 4.82) rectangle (4.10, 5.82);
 
 % Routing table (green/blue grid)
@@ -121,13 +121,13 @@
 
 %% ── FRECCE ROUTING PROTOCOLS -> IN PORT ─────────────────────
 \draw[->, thick, red!70!black]
-  (static.south) .. controls (3.2,6.8) and (2.8,6.5) .. (2.8, 6.72);
+  (static.south) -- (MPLS_table.north);
 \draw[->, thick, red!70!black]
-  (ospf.south)   .. controls (4.8,6.8) and (3.2,6.5) .. (3.2, 6.72);
+  (ospf.south)   -- (MPLS_table.north);
 \draw[->, thick, red!70!black]
-  (bgp.south)    .. controls (6.4,6.8) and (3.6,6.5) .. (3.6, 6.72);
+  (bgp.south)    -- (MPLS_table.north);
 \draw[->, thick, red!70!black]
-  (ldp.south)    .. controls (7.8,6.8) and (4.0,6.5) .. (4.0, 6.72);
+  (ldp.south)    -- (MPLS_table.north);
 
 %% ── FRECCIA INGRESSO PACCHETTO ───────────────────────────────
 \draw[arr] (pkt-in.east) -- (l12.west);
