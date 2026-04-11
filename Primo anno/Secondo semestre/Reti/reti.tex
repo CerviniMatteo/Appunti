@@ -4660,6 +4660,75 @@ L'integrazione tra NFV e SDN abilita:
     \item Gestione centralizzata e dinamica
 \end{itemize}
 
-\section{Quality of Service(QoS)}
+\section{Quality of Service (QoS)}
+
+\subsection{Definizione di QoS}
+Il QoS (Quality of Service) è un indicatore che misura la qualità del servizio
+rispetto alle aspettative dell'utente. È associato ai servizi di rete e ai flussi
+di traffico.
+
+Dipende dai seguenti parametri:
+\begin{itemize}
+    \item Banda disponibile
+    \item Ritardo (delay)
+    \item Perdita di pacchetti
+    \item Probabilità di blocco
+    \item Tempo di instaurazione della connessione
+\end{itemize}
+
+\subsection{Quality of service vs quality of experience}
+\begin{itemize}
+    \item QoS: misura oggettiva basata su parametri tecnici
+    \item QoE: misura soggettiva basata sulla percezione dell'utente
+\end{itemize}
+
+Il QoS può essere:
+\begin{itemize}
+    \item Assoluto (es. delay $<$ 20 ms)
+    \item Relativo (priorità tra flussi)
+\end{itemize}
+
+\subsection{Modello Internet}
+Le reti IP adottano il modello \textit{best effort}, senza garanzie di qualità.
+
+Tecnologie per QoS:
+\begin{itemize}
+    \item MPLS
+    \item DiffServ
+    \item IntServ
+\end{itemize}
+
+\subsection{Caratteristiche del traffico}
+Il traffico Internet è \textit{bursty} (a raffiche).
+
+\subsection{Tipi di servizi}
+\begin{itemize}
+    \item Real-time: sensibili al ritardo (es. VoIP)
+    \item Elastici: sensibili alle perdite (es. Web browsing)
+\end{itemize}
+
+\subsection{Meccanismi QoS}
+\begin{enumerate}
+    \item Identificazione dei flussi
+    \item Traffic engineering
+    \item Call Admission Control (CAC)
+    \item Segnalazione delle risorse
+    \item Regolazione del traffico
+    \item Scheduling
+    \item Over-provisioning
+\end{enumerate}
+
+\subsection{Tecniche principali}
+\begin{itemize}
+    \item Traffic Regulation
+    \item Scheduling
+    \item Call Admission Control
+\end{itemize}
+
+\subsection{Modelli QoS}
+\begin{itemize}
+    \item Integrated Services (IntServ)
+    \item Differentiated Services (DiffServ)
+\end{itemize}
 \end{document}
 
