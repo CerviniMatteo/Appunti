@@ -1,0 +1,86 @@
+%% Creator: Inkscape 1.4.3 (0d15f75042, 2025-12-25), www.inkscape.org
+%% PDF/EPS/PS + LaTeX output extension by Johan Engelen, 2010
+%% Accompanies image file 'qos_overview_diagram.pdf' (pdf, eps, ps)
+%%
+%% To include the image in your LaTeX document, write
+%%   \input{<filename>.pdf_tex}
+%%  instead of
+%%   \includegraphics{<filename>.pdf}
+%% To scale the image, write
+%%   \def\svgwidth{<desired width>}
+%%   \input{<filename>.pdf_tex}
+%%  instead of
+%%   \includegraphics[width=<desired width>]{<filename>.pdf}
+%%
+%% Images with a different path to the parent latex file can
+%% be accessed with the `import' package (which may need to be
+%% installed) using
+%%   \usepackage{import}
+%% in the preamble, and then including the image with
+%%   \import{<path to file>}{<filename>.pdf_tex}
+%% Alternatively, one can specify
+%%   \graphicspath{{<path to file>/}}
+%% 
+%% For more information, please see info/svg-inkscape on CTAN:
+%%   http://tug.ctan.org/tex-archive/info/svg-inkscape
+%%
+\begingroup%
+  \makeatletter%
+  \providecommand\color[2][]{%
+    \errmessage{(Inkscape) Color is used for the text in Inkscape, but the package 'color.sty' is not loaded}%
+    \renewcommand\color[2][]{}%
+  }%
+  \providecommand\transparent[1]{%
+    \errmessage{(Inkscape) Transparency is used (non-zero) for the text in Inkscape, but the package 'transparent.sty' is not loaded}%
+    \renewcommand\transparent[1]{}%
+  }%
+  \providecommand\rotatebox[2]{#2}%
+  \newcommand*\fsize{\dimexpr\f@size pt\relax}%
+  \newcommand*\lineheight[1]{\fontsize{\fsize}{#1\fsize}\selectfont}%
+  \ifx\svgwidth\undefined%
+    \setlength{\unitlength}{465.375bp}%
+    \ifx\svgscale\undefined%
+      \relax%
+    \else%
+      \setlength{\unitlength}{\unitlength * \real{\svgscale}}%
+    \fi%
+  \else%
+    \setlength{\unitlength}{\svgwidth}%
+  \fi%
+  \global\let\svgwidth\undefined%
+  \global\let\svgscale\undefined%
+  \makeatother%
+  \begin{picture}(1,0.51651894)%
+    \lineheight{1}%
+    \setlength\tabcolsep{0pt}%
+    \put(0,0){\includegraphics[width=\unitlength,page=1]{qos_overview_diagram.pdf}}%
+    \put(0.5,0.30016116){\color[rgb]{0.80784314,0.79607843,0.96470588}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}\textbf{QoS}\end{tabular}}}}%
+    \put(0.5,0.2711523){\color[rgb]{0.68627451,0.6627451,0.9254902}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}Quality of Service\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=2]{qos_overview_diagram.pdf}}%
+    \put(0.13738921,0.47743755){\color[rgb]{0.62352941,0.88235294,0.79607843}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}\textbf{Parameters}\end{tabular}}}}%
+    \put(0.1373892,0.44198227){\color[rgb]{0.36470588,0.79215686,0.64705882}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}Bandwidth\end{tabular}}}}%
+    \put(0.1373892,0.41297341){\color[rgb]{0.36470588,0.79215686,0.64705882}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}Delay\end{tabular}}}}%
+    \put(0.1373892,0.38396454){\color[rgb]{0.36470588,0.79215686,0.64705882}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}Packet loss\end{tabular}}}}%
+    \put(0.1373892,0.35495568){\color[rgb]{0.36470588,0.79215686,0.64705882}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}Blocking prob.\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=3]{qos_overview_diagram.pdf}}%
+    \put(0.8626108,0.47743755){\color[rgb]{0.70980392,0.83137255,0.95686275}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}\textbf{QoS models}\end{tabular}}}}%
+    \put(0.8626108,0.44198227){\color[rgb]{0.52156863,0.71764706,0.92156863}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}IntServ\end{tabular}}}}%
+    \put(0.8626108,0.41297341){\color[rgb]{0.52156863,0.71764706,0.92156863}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}DiffServ\end{tabular}}}}%
+    \put(0.8626108,0.38396454){\color[rgb]{0.52156863,0.71764706,0.92156863}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}MPLS\end{tabular}}}}%
+    \put(0.8626108,0.35495568){\color[rgb]{0.52156863,0.71764706,0.92156863}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}Best effort (IP)\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=4]{qos_overview_diagram.pdf}}%
+    \put(0.1373892,0.11966156){\color[rgb]{0.96078431,0.76862745,0.70196078}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}\textbf{Traffic types}\end{tabular}}}}%
+    \put(0.1373892,0.08420629){\color[rgb]{0.94117647,0.6,0.48235294}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}Real-time (VoIP)\end{tabular}}}}%
+    \put(0.1373892,0.05519742){\color[rgb]{0.94117647,0.6,0.48235294}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}Elastic (web)\end{tabular}}}}%
+    \put(0.1373892,0.02618856){\color[rgb]{0.94117647,0.6,0.48235294}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}Bursty patterns\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=5]{qos_overview_diagram.pdf}}%
+    \put(0.8626108,0.11966156){\color[rgb]{0.98039216,0.78039216,0.45882353}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}\textbf{Mechanisms}\end{tabular}}}}%
+    \put(0.8626108,0.08420629){\color[rgb]{0.9372549,0.62352941,0.15294118}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}Scheduling\end{tabular}}}}%
+    \put(0.8626108,0.05519742){\color[rgb]{0.9372549,0.62352941,0.15294118}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}Traffic shaping\end{tabular}}}}%
+    \put(0.8626108,0.02618856){\color[rgb]{0.9372549,0.62352941,0.15294118}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}CAC\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=6]{qos_overview_diagram.pdf}}%
+    \put(0.5,0.10999194){\color[rgb]{0.82745098,0.81960784,0.78039216}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}\textbf{QoS vs QoE}\end{tabular}}}}%
+    \put(0.5,0.08098308){\color[rgb]{0.70588235,0.69803922,0.6627451}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}Objective metrics vs user perception\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=7]{qos_overview_diagram.pdf}}%
+  \end{picture}%
+\endgroup%
