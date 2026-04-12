@@ -1,0 +1,108 @@
+\documentclass[12pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{booktabs}
+
+\title{H4 Week 4}
+\author{Matteo Cervini}
+\date{\today}
+
+\pagestyle{fancy}
+\fancyhf{}
+\rhead{W4.H4\_cervini\_matteo}
+\lhead{Quality of Software}
+\cfoot{\thepage}
+
+\begin{document}
+\maketitle
+
+\section{Identify the type of appropriate analysis (reach, avail, live)}
+As long as we need to identify those variables that are never read, and not those that are never written, as 
+the definition of \textbf{Association(d,u)} states:
+\begin{equation}
+    \text{Association (d,u) between definition of variable v at d and a use of variable v at u}
+\end{equation}
+Then the most suitable analysis I can perform is a: \textbf{Reach Analysis} through a \textit{forward any path analysis}, 
+in fact \textbf{Reach(d, u)}  is defined as:
+\begin{equation}
+    \text{Reach (d,u) at least one control flow path from d to u with no intervening definition of v }
+\end{equation}
+\section{Define the gen and kill sets for the chosen analysis}
+Lets first define the set of variables as:
+\begin{equation}
+    Var = \{ v \mid v \text{ is a variable in the program} \}
+\end{equation}
+
+The gen and kill sets for the Reach Analysis are defined as follows:
+\begin{equation}
+    gen(n) = \{ v_n \in Var \mid v_n \text{ is defined or modified at } n\}
+\end{equation}
+\begin{equation}
+    kill(n) = \{ v_x \in Var \mid v_x \text{ is defined or modified at } x: x \ne n \}
+\end{equation}
+
+\section{Indicate how the analysis can detect any memory location whose value is never read}
+To indicate how the analysis can detect if any variable \textbf{v} is never used, we can use the formal definition of
+Reach(v), but first we need to define the set of predecessors of a node n as:
+\begin{equation}
+    pred(v) = \{ m \mid m \text{ is a predecessor of } v \}
+\end{equation}
+Then we can define the ReachOut(v), which represents the set of variables that are reachable from node n:
+\begin{equation}
+    ReachOut(v) = (ReachIn(v) \setminus kill(v)) \cup gen(v)
+\end{equation}
+
+And now we can define the Reach(v) as:
+
+\begin{equation}
+    Reach(v) = \bigcup_{m \in pred(v)} ReachOut(m)
+\end{equation}
+
+Finally, if Reach(v) is empty for all predecessor nodes m of v, then we can conclude that the variable v is never read in the program.
+
+More generally, we say that a variable v is reachable from a node n if there exists at least one path from a definition of v to a use of v at n.
+
+Conversely, if for all the available paths,there is no such path from the definition of v, then v is never read in the program.
+
+
+\section{Produce the kill and gen set for process\_cart}
+
+\begin{equation}
+    Var = \{ \text{prices, tax\_rate, running\_total, i, final\_bill, N, item\_price, discount\_applied, final\_bill} \}
+\end{equation}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{ccc}
+\toprule
+\textbf{Statement} & \textbf{gen(n)} & \textbf{kill(n)} \\
+\midrule
+1 & \{prices, tax\_rate\} & \{\} \\
+2 & \{running\_total\} & \{\} \\
+3 & \{i\} & \{\} \\
+4 & \{final\_bill\} & \{\} \\
+5 & \{N\} & \{\} \\
+6 & \{\} & \{\} \\
+7 & \{\} & \{\} \\
+8 & \{\} & \{\} \\
+9 & \{item\_price\} & \{\} \\
+10 & \{\} & \{\} \\
+11 & \{\} & \{item\_price\} \\
+12 & \{discount\_applied\} & \{\} \\
+13 & \{\} & \{running\_total\} \\
+14 & \{\} & \{i\} \\
+15 & \{final\_bill\} & \{\} \\
+16 & \{\} & \{\} \\
+\bottomrule
+\end{tabular}
+\caption{Gen and Kill sets for the 16 statements of process\_cart}
+\end{table}
+
+\section{indicate if the proposed analysis finds any memory location whose value is never read, and if so at which statement.}
+\end{document}
