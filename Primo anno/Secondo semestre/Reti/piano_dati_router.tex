@@ -1,0 +1,124 @@
+\begin{figure}[H]
+    \centering
+    \resizebox{0.6\textwidth}{!}{%
+    \begin{tikzpicture}[
+    font=\small,
+    >=Stealth,
+    every node/.style={inner sep=0pt},
+    arr/.style={->, thick},
+    darr/.style={->, thick, dashed},
+    ]
+
+    %% ─── ROUTING TABLE ───────────────────────────────────────────
+    \def\tx{0}
+    \def\ty{0}
+    \def\tw{4.2}
+    \def\rh{0.6}
+    \def\cw{2.1}
+
+    % cornice esterna
+    \draw[thick] (\tx,\ty) rectangle (\tx+\tw, \ty-5*\rh);
+
+    % separatore colonne
+    \draw[thick] (\tx+\cw, \ty) -- (\tx+\cw, \ty-5*\rh);
+
+    % separatori righe
+    \foreach \i in {1,2,3,4}{
+    \draw (\tx, \ty-\i*\rh) -- (\tx+\tw, \ty-\i*\rh);
+    }
+
+    % header
+    \fill[gray!20] (\tx,\ty) rectangle (\tx+\tw, \ty-\rh);
+    \node at (\tx+\cw/2,   \ty-\rh/2) {\textbf{IP\_address}};
+    \node at (\tx+\cw*1.5, \ty-\rh/2) {\textbf{local\_port}};
+
+    % riga 1
+    \node at (\tx+\cw/2,   \ty-1*\rh-\rh/2) {IP\_range\_1};
+    \node at (\tx+\cw*1.5, \ty-1*\rh-\rh/2) {P1};
+
+    % riga 2 (evidenziata)
+    \fill[blue!15] (\tx, \ty-2*\rh) rectangle (\tx+\tw, \ty-3*\rh);
+    \node at (\tx+\cw/2,   \ty-2*\rh-\rh/2) {IP\_range\_2};
+    \node at (\tx+\cw*1.5, \ty-2*\rh-\rh/2) {P3};
+
+    % riga 3
+    \node at (\tx+\cw/2,   \ty-3*\rh-\rh/2) {IP\_range\_3};
+    \node at (\tx+\cw*1.5, \ty-3*\rh-\rh/2) {P1};
+
+    % riga 4
+    \node at (\tx+\cw/2,   \ty-4*\rh-\rh/2) {\ldots};
+    \node at (\tx+\cw*1.5, \ty-4*\rh-\rh/2) {\ldots};
+
+    % titolo tabella
+    \node[above=4pt] at (\tx+\tw/2, \ty) {\textit{Routing table}};
+
+    %% ─── CONTROL PLANE ───────────────────────────────────────────
+    \node[
+    ellipse,
+    draw=orange!80!black,
+    fill=orange!70,
+    minimum width=3.2cm,
+    minimum height=1.4cm,
+    thick,
+    ] (routing) at (9, -1.2) {\textbf{routing}};
+
+    \node[above=4pt] at (routing.north) {\textbf{Control plane}};
+
+    % freccia grande: routing -> tabella
+    \draw[-{Latex[length=5mm, width=4mm]}, orange!80!black, line width=4pt]
+    (routing.west) -- (\tx+\tw+0.1, -1.2);
+
+    % frecce esterne destra
+    \draw[arr] (routing.east |- {(0,-0.7)})  -- ++(1.2, 0.4);
+    \draw[arr] (routing.east |- {(0,-1.0)})  -- ++(1.2, 0.1);
+    \draw[arr] (routing.east |- {(0,-1.4)})  -- ++(1.2,-0.1);
+    \draw[arr] (routing.east |- {(0,-1.7)})  -- ++(1.2,-0.4);
+
+    %% ─── DATA PLANE BOX ──────────────────────────────────────────
+    \draw[thick, fill=blue!15, fill opacity=0.35, rounded corners=5pt]
+    (4.8, -3.0) rectangle (8.6, -7.0);
+    \node[above=3pt] at (6.7, -3.0) {\textbf{Data plane}};
+
+    %% ─── PACCHETTO IN INGRESSO ───────────────────────────────────
+    \node[draw, thick, rounded corners=3pt,
+        minimum width=1.8cm, minimum height=0.6cm,
+        fill=gray!15] (pkt-in) at (1.2, -4.5) {x.y.z.w};
+
+    \draw[arr] (pkt-in.east) -- (4.8, -4.5);
+    \draw[arr] (1.0, -5.5)   -- (4.8, -5.5);
+
+    %% ─── LOOKUP BOX INTERNO ──────────────────────────────────────
+    \node[draw=blue!60, thick, rounded corners=2pt,
+        minimum width=0.9cm, minimum height=0.5cm] (lookup) at (5.6, -4.5) {};
+    \fill[blue!70] (4.8, -4.5) circle (4pt);
+
+    %% ─── CURVA BLU: riga IP_range_2 -> dot di lookup ─────────────
+    \draw[darr, blue!70, thick]
+    (\tx+\cw/2, \ty-2.5*\rh)
+    .. controls (\tx+\cw/2, -6.5) and (4.2, -5.5) ..
+    (4.8, -4.5);
+
+    %% ─── PORTE DI USCITA ─────────────────────────────────────────
+    \draw[arr] (8.6, -3.7) -- (9.6, -3.7);  \node[right=2pt] at (9.6,-3.7) {P1};
+    \draw[arr] (8.6, -4.5) -- (9.6, -4.5);  \node[right=2pt] at (9.6,-4.5) {P2};
+    \draw[arr] (8.6, -5.3) -- (9.6, -5.3);  \node[right=2pt] at (9.6,-5.3) {P3};
+    \draw[arr] (8.6, -6.1) -- (9.6, -6.1);  \node[right=2pt] at (9.6,-6.1) {P4};
+
+    %% ─── PERCORSO ROSSO TRATTEGGIATO VERSO P3 ────────────────────
+    \draw[darr, red!70!black, line width=1.5pt]
+    (lookup.east) -- (8.6, -5.3);
+
+    %% ─── PACCHETTO IN USCITA SU P3 ──────────────────────────────
+    \node[draw, thick, rounded corners=3pt,
+        minimum width=1.8cm, minimum height=0.6cm,
+        fill=gray!15] (pkt-out) at (11.6, -5.3) {x.y.z.w};
+    \draw[arr] (9.6, -5.3) -- (pkt-out.west);
+
+    %% ─── ANNOTAZIONE ─────────────────────────────────────────────
+    \node[below=6pt, font=\small\itshape] at (pkt-in.south)
+    {x.y.z.w IN IP\_range\_2};
+
+    \end{tikzpicture}
+    }
+    \caption{Esempio di funzionamento di un router: il pacchetto in ingresso (x.y.z.w) viene processato dal Data Plane, che effettua un lookup nella routing table per determinare l'output port (P3) e inoltra il pacchetto verso la destinazione. Il Control Plane gestisce le operazioni di routing e aggiornamento della tabella.}
+\end{figure}

@@ -1,47 +1,46 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (MiKTeX 24.1) (preloaded format=pdflatex 2025.7.17)  7 APR 2026 22:47
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023) (preloaded format=pdflatex 2026.4.10)  11 APR 2026 16:41
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
  %&-line parsing enabled.
-**"c:/Users/matte/Documents/Magistrale/Primo anno/Secondo semestre/Reti/reti.tex"
-(c:/Users/matte/Documents/Magistrale/Primo anno/Secondo semestre/Reti/reti.tex
-LaTeX2e <2023-11-01> patch level 1
-L3 programming layer <2024-01-04>
-(C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/latex/base\article.cls
-Document Class: article 2023/05/17 v1.4n Standard LaTeX document class
-(C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/latex/base\size10.clo
-File: size10.clo 2023/05/17 v1.4n Standard LaTeX file (size option)
+**"/home/teo/Documents/Magistrale/Primo anno/Secondo semestre/Reti/reti.tex"
+(/home/teo/Documents/Magistrale/Primo anno/Secondo semestre/Reti/reti.tex
+LaTeX2e <2022-11-01> patch level 1
+L3 programming layer <2023-02-22> (/usr/share/texlive/texmf-dist/tex/latex/base/article.cls
+Document Class: article 2022/07/02 v1.4n Standard LaTeX document class
+(/usr/share/texlive/texmf-dist/tex/latex/base/size10.clo
+File: size10.clo 2022/07/02 v1.4n Standard LaTeX file (size option)
 )
-\c@part=\count187
-\c@section=\count188
-\c@subsection=\count189
-\c@subsubsection=\count190
-\c@paragraph=\count191
-\c@subparagraph=\count192
-\c@figure=\count193
-\c@table=\count194
+\c@part=\count185
+\c@section=\count186
+\c@subsection=\count187
+\c@subsubsection=\count188
+\c@paragraph=\count189
+\c@subparagraph=\count190
+\c@figure=\count191
+\c@table=\count192
 \abovecaptionskip=\skip48
 \belowcaptionskip=\skip49
 \bibindent=\dimen140
-) (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/latex/base\inputenc.sty
+) (/usr/share/texlive/texmf-dist/tex/latex/base/inputenc.sty
 Package: inputenc 2021/02/14 v1.3d Input encoding file
-\inpenc@prehook=\toks17
-\inpenc@posthook=\toks18
-) (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/latex/base\fontenc.sty
+\inpenc@prehook=\toks16
+\inpenc@posthook=\toks17
+) (/usr/share/texlive/texmf-dist/tex/latex/base/fontenc.sty
 Package: fontenc 2021/04/29 v2.0v Standard LaTeX package
-) (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/latex/geometry\geometry.sty
+) (/usr/share/texlive/texmf-dist/tex/latex/geometry/geometry.sty
 Package: geometry 2020/01/02 v5.9 Page Geometry
- (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/latex/graphics\keyval.sty
+ (/usr/share/texlive/texmf-dist/tex/latex/graphics/keyval.sty
 Package: keyval 2022/05/29 v1.15 key=value parser (DPC)
-\KV@toks@=\toks19
-) (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/iftex\ifvtex.sty
+\KV@toks@=\toks18
+) (/usr/share/texlive/texmf-dist/tex/generic/iftex/ifvtex.sty
 Package: ifvtex 2019/10/25 v1.7 ifvtex legacy package. Use iftex instead.
- (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/iftex\iftex.sty
+ (/usr/share/texlive/texmf-dist/tex/generic/iftex/iftex.sty
 Package: iftex 2022/02/03 v1.0f TeX engine tests
 ))
-\Gm@cnth=\count195
-\Gm@cntv=\count196
-\c@Gm@tempcnt=\count197
+\Gm@cnth=\count193
+\Gm@cntv=\count194
+\c@Gm@tempcnt=\count195
 \Gm@bindingoffset=\dimen141
 \Gm@wd@mp=\dimen142
 \Gm@odd@mp=\dimen143
@@ -50,112 +49,111 @@ Package: iftex 2022/02/03 v1.0f TeX engine tests
 \Gm@layoutheight=\dimen146
 \Gm@layouthoffset=\dimen147
 \Gm@layoutvoffset=\dimen148
-\Gm@dimlist=\toks20
- (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/latex/geometry\geometry.cfg)) (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsmath.sty
-Package: amsmath 2025/06/16 v2.17y AMS math features
+\Gm@dimlist=\toks19
+) (/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsmath.sty
+Package: amsmath 2022/04/08 v2.17n AMS math features
 \@mathmargin=\skip50
 
 For additional information on amsmath, use the `?' option.
-(C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amstext.sty
-Package: amstext 2024/11/17 v2.01 AMS text
- (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsgen.sty
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amstext.sty
+Package: amstext 2021/08/26 v2.01 AMS text
+ (/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsgen.sty
 File: amsgen.sty 1999/11/30 v2.0 generic functions
-\@emptytoks=\toks21
+\@emptytoks=\toks20
 \ex@=\dimen149
-)) (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsbsy.sty
+)) (/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsbsy.sty
 Package: amsbsy 1999/11/29 v1.2d Bold Symbols
 \pmbraise@=\dimen150
-) (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsopn.sty
+) (/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsopn.sty
 Package: amsopn 2022/04/08 v2.04 operator names
 )
-\inf@bad=\count198
-LaTeX Info: Redefining \frac on input line 233.
-\uproot@=\count199
-\leftroot@=\count266
-LaTeX Info: Redefining \overline on input line 398.
-LaTeX Info: Redefining \colon on input line 409.
-\classnum@=\count267
-\DOTSCASE@=\count268
-LaTeX Info: Redefining \ldots on input line 495.
-LaTeX Info: Redefining \dots on input line 498.
-LaTeX Info: Redefining \cdots on input line 619.
+\inf@bad=\count196
+LaTeX Info: Redefining \frac on input line 234.
+\uproot@=\count197
+\leftroot@=\count198
+LaTeX Info: Redefining \overline on input line 399.
+LaTeX Info: Redefining \colon on input line 410.
+\classnum@=\count199
+\DOTSCASE@=\count266
+LaTeX Info: Redefining \ldots on input line 496.
+LaTeX Info: Redefining \dots on input line 499.
+LaTeX Info: Redefining \cdots on input line 620.
 \Mathstrutbox@=\box51
 \strutbox@=\box52
-LaTeX Info: Redefining \big on input line 721.
-LaTeX Info: Redefining \Big on input line 722.
-LaTeX Info: Redefining \bigg on input line 723.
-LaTeX Info: Redefining \Bigg on input line 724.
+LaTeX Info: Redefining \big on input line 722.
+LaTeX Info: Redefining \Big on input line 723.
+LaTeX Info: Redefining \bigg on input line 724.
+LaTeX Info: Redefining \Bigg on input line 725.
 \big@size=\dimen151
-LaTeX Font Info:    Redeclaring font encoding OML on input line 742.
-LaTeX Font Info:    Redeclaring font encoding OMS on input line 743.
-\macc@depth=\count269
-LaTeX Info: Redefining \bmod on input line 904.
-LaTeX Info: Redefining \pmod on input line 909.
-LaTeX Info: Redefining \smash on input line 939.
-LaTeX Info: Redefining \relbar on input line 969.
-LaTeX Info: Redefining \Relbar on input line 970.
-\c@MaxMatrixCols=\count270
+LaTeX Font Info:    Redeclaring font encoding OML on input line 743.
+LaTeX Font Info:    Redeclaring font encoding OMS on input line 744.
+\macc@depth=\count267
+LaTeX Info: Redefining \bmod on input line 905.
+LaTeX Info: Redefining \pmod on input line 910.
+LaTeX Info: Redefining \smash on input line 940.
+LaTeX Info: Redefining \relbar on input line 970.
+LaTeX Info: Redefining \Relbar on input line 971.
+\c@MaxMatrixCols=\count268
 \dotsspace@=\muskip16
-\c@parentequation=\count271
-\dspbrk@lvl=\count272
-\tag@help=\toks22
-\row@=\count273
-\column@=\count274
-\maxfields@=\count275
-\andhelp@=\toks23
+\c@parentequation=\count269
+\dspbrk@lvl=\count270
+\tag@help=\toks21
+\row@=\count271
+\column@=\count272
+\maxfields@=\count273
+\andhelp@=\toks22
 \eqnshift@=\dimen152
 \alignsep@=\dimen153
 \tagshift@=\dimen154
 \tagwidth@=\dimen155
 \totwidth@=\dimen156
 \lineht@=\dimen157
-\@envbody=\toks24
+\@envbody=\toks23
 \multlinegap=\skip51
 \multlinetaggap=\skip52
-\mathdisplay@stack=\toks25
-LaTeX Info: Redefining \[ on input line 2949.
-LaTeX Info: Redefining \] on input line 2950.
-) (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\amsfonts.sty
+\mathdisplay@stack=\toks24
+LaTeX Info: Redefining \[ on input line 2953.
+LaTeX Info: Redefining \] on input line 2954.
+) (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/amsfonts.sty
 Package: amsfonts 2013/01/14 v3.01 Basic AMSFonts support
 \symAMSa=\mathgroup4
 \symAMSb=\mathgroup5
 LaTeX Font Info:    Redeclaring math symbol \hbar on input line 98.
 LaTeX Font Info:    Overwriting math alphabet `\mathfrak' in version `bold'
 (Font)                  U/euf/m/n --> U/euf/b/n on input line 106.
-) (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\amssymb.sty
+) (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/amssymb.sty
 Package: amssymb 2013/01/14 v3.01 AMS font symbols
-) (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/latex/siunitx\siunitx.sty
-Package: siunitx 2025-07-09 v3.4.14 A comprehensive (SI) units package
-\l__siunitx_number_uncert_offset_int=\count276
-\l__siunitx_number_exponent_fixed_int=\count277
-\l__siunitx_number_min_decimal_int=\count278
-\l__siunitx_number_min_integer_int=\count279
-\l__siunitx_number_round_precision_int=\count280
-\l__siunitx_number_lower_threshold_int=\count281
-\l__siunitx_number_upper_threshold_int=\count282
-\l__siunitx_number_group_first_int=\count283
-\l__siunitx_number_group_size_int=\count284
-\l__siunitx_number_group_minimum_int=\count285
+) (/usr/share/texlive/texmf-dist/tex/latex/siunitx/siunitx.sty
+Package: siunitx 2023-03-14 v3.2.3 A comprehensive (SI) units package
 \l__siunitx_angle_tmp_dim=\dimen158
 \l__siunitx_angle_marker_box=\box53
 \l__siunitx_angle_unit_box=\box54
-\l__siunitx_compound_count_int=\count286
- (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/latex/translations\translations.sty
+\l__siunitx_compound_count_int=\count274
+ (/usr/share/texlive/texmf-dist/tex/latex/translations/translations.sty
 Package: translations 2022/02/05 v1.12 internationalization of LaTeX2e packages (CN)
- (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/latex/etoolbox\etoolbox.sty
+ (/usr/share/texlive/texmf-dist/tex/latex/etoolbox/etoolbox.sty
 Package: etoolbox 2020/10/05 v2.5k e-TeX tools for LaTeX (JAW)
-\etb@tempcnta=\count287
-) (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pdftexcmds\pdftexcmds.sty
+\etb@tempcnta=\count275
+) (/usr/share/texlive/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty
 Package: pdftexcmds 2020-06-27 v0.33 Utility functions of pdfTeX for LuaTeX (HO)
- (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/infwarerr\infwarerr.sty
+ (/usr/share/texlive/texmf-dist/tex/generic/infwarerr/infwarerr.sty
 Package: infwarerr 2019/12/03 v1.5 Providing info/warning/error messages (HO)
-) (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/ltxcmds\ltxcmds.sty
-Package: ltxcmds 2023-12-04 v1.26 LaTeX kernel commands for general use (HO)
+) (/usr/share/texlive/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty
+Package: ltxcmds 2020-05-10 v1.25 LaTeX kernel commands for general use (HO)
 )
 Package pdftexcmds Info: \pdf@primitive is available.
 Package pdftexcmds Info: \pdf@ifprimitive is available.
 Package pdftexcmds Info: \pdfdraftmode found.
 ))
+\l__siunitx_number_exponent_fixed_int=\count276
+\l__siunitx_number_min_decimal_int=\count277
+\l__siunitx_number_min_integer_int=\count278
+\l__siunitx_number_round_precision_int=\count279
+\l__siunitx_number_lower_threshold_int=\count280
+\l__siunitx_number_upper_threshold_int=\count281
+\l__siunitx_number_group_first_int=\count282
+\l__siunitx_number_group_size_int=\count283
+\l__siunitx_number_group_minimum_int=\count284
 \l__siunitx_table_tmp_box=\box55
 \l__siunitx_table_tmp_dim=\dimen159
 \l__siunitx_table_column_width_dim=\dimen160
@@ -166,56 +164,77 @@ Package pdftexcmds Info: \pdfdraftmode found.
 \l__siunitx_table_after_box=\box60
 \l__siunitx_table_before_dim=\dimen161
 \l__siunitx_table_carry_dim=\dimen162
-\l__siunitx_unit_tmp_int=\count288
-\l__siunitx_unit_position_int=\count289
-\l__siunitx_unit_total_int=\count290
- (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/latex/tools\array.sty
-Package: array 2023/10/16 v2.5g Tabular extension package (FMi)
+\l__siunitx_unit_tmp_int=\count285
+\l__siunitx_unit_position_int=\count286
+\l__siunitx_unit_total_int=\count287
+ (/usr/share/texlive/texmf-dist/tex/latex/tools/array.sty
+Package: array 2022/09/04 v2.5g Tabular extension package (FMi)
 \col@sep=\dimen163
 \ar@mcellbox=\box61
 \extrarowheight=\dimen164
-\NC@list=\toks26
+\NC@list=\toks25
 \extratabsurround=\skip53
 \backup@length=\skip54
 \ar@cellbox=\box62
-)) (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/latex/graphics\graphicx.sty
+)) (/usr/share/texlive/texmf-dist/tex/latex/graphics/graphicx.sty
 Package: graphicx 2021/09/16 v1.2d Enhanced LaTeX Graphics (DPC,SPQR)
- (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/latex/graphics\graphics.sty
+ (/usr/share/texlive/texmf-dist/tex/latex/graphics/graphics.sty
 Package: graphics 2022/03/10 v1.4e Standard LaTeX Graphics (DPC,SPQR)
- (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/latex/graphics\trig.sty
+ (/usr/share/texlive/texmf-dist/tex/latex/graphics/trig.sty
 Package: trig 2021/08/11 v1.11 sin cos tan (DPC)
-) (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/latex/graphics-cfg\graphics.cfg
+) (/usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/graphics.cfg
 File: graphics.cfg 2016/06/04 v1.11 sample graphics configuration
 )
 Package graphics Info: Driver file: pdftex.def on input line 107.
- (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/latex/graphics-def\pdftex.def
+ (/usr/share/texlive/texmf-dist/tex/latex/graphics-def/pdftex.def
 File: pdftex.def 2022/09/22 v1.2b Graphics/color driver for pdftex
 ))
 \Gin@req@height=\dimen165
 \Gin@req@width=\dimen166
-) (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/latex/float\float.sty
+) (/usr/share/texlive/texmf-dist/tex/latex/float/float.sty
 Package: float 2001/11/08 v1.3d Float enhancements (AL)
-\c@float@type=\count291
-\float@exts=\toks27
+\c@float@type=\count288
+\float@exts=\toks26
 \float@box=\box63
-\@float@everytoks=\toks28
+\@float@everytoks=\toks27
 \@floatcapt=\box64
-) (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/latex/pgf/frontendlayer\tikz.sty (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/latex/pgf/basiclayer\pgf.sty (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/latex/pgf/utilities\pgfrcs.sty (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfutil-common.tex
+) (/usr/share/texlive/texmf-dist/tex/latex/xcolor/xcolor.sty
+Package: xcolor 2022/06/12 v2.14 LaTeX color extensions (UK)
+ (/usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/color.cfg
+File: color.cfg 2016/01/02 v1.6 sample color configuration
+)
+Package xcolor Info: Driver file: pdftex.def on input line 227.
+ (/usr/share/texlive/texmf-dist/tex/latex/colortbl/colortbl.sty
+Package: colortbl 2022/06/20 v1.0f Color table columns (DPC)
+\everycr=\toks28
+\minrowclearance=\skip55
+\rownum=\count289
+) (/usr/share/texlive/texmf-dist/tex/latex/graphics/mathcolor.ltx)
+Package xcolor Info: Model `cmy' substituted by `cmy0' on input line 1353.
+Package xcolor Info: Model `hsb' substituted by `rgb' on input line 1357.
+Package xcolor Info: Model `RGB' extended on input line 1369.
+Package xcolor Info: Model `HTML' substituted by `rgb' on input line 1371.
+Package xcolor Info: Model `Hsb' substituted by `hsb' on input line 1372.
+Package xcolor Info: Model `tHsb' substituted by `hsb' on input line 1373.
+Package xcolor Info: Model `HSB' substituted by `hsb' on input line 1374.
+Package xcolor Info: Model `Gray' substituted by `gray' on input line 1375.
+Package xcolor Info: Model `wave' substituted by `hsb' on input line 1376.
+) (/usr/share/texlive/texmf-dist/tex/latex/pgf/frontendlayer/tikz.sty (/usr/share/texlive/texmf-dist/tex/latex/pgf/basiclayer/pgf.sty (/usr/share/texlive/texmf-dist/tex/latex/pgf/utilities/pgfrcs.sty (/usr/share/texlive/texmf-dist/tex/generic/pgf/utilities/pgfutil-common.tex
 \pgfutil@everybye=\toks29
 \pgfutil@tempdima=\dimen167
 \pgfutil@tempdimb=\dimen168
-) (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfutil-latex.def
+) (/usr/share/texlive/texmf-dist/tex/generic/pgf/utilities/pgfutil-latex.def
 \pgfutil@abb=\box65
-) (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfrcs.code.tex (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgf\pgf.revision.tex)
+) (/usr/share/texlive/texmf-dist/tex/generic/pgf/utilities/pgfrcs.code.tex (/usr/share/texlive/texmf-dist/tex/generic/pgf/pgf.revision.tex)
 Package: pgfrcs 2023-01-15 v3.1.10 (3.1.10)
 ))
 Package: pgf 2023-01-15 v3.1.10 (3.1.10)
- (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/latex/pgf/basiclayer\pgfcore.sty (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/latex/pgf/systemlayer\pgfsys.sty (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgfsys.code.tex
+ (/usr/share/texlive/texmf-dist/tex/latex/pgf/basiclayer/pgfcore.sty (/usr/share/texlive/texmf-dist/tex/latex/pgf/systemlayer/pgfsys.sty (/usr/share/texlive/texmf-dist/tex/generic/pgf/systemlayer/pgfsys.code.tex
 Package: pgfsys 2023-01-15 v3.1.10 (3.1.10)
- (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfkeys.code.tex
+ (/usr/share/texlive/texmf-dist/tex/generic/pgf/utilities/pgfkeys.code.tex
 \pgfkeys@pathtoks=\toks30
 \pgfkeys@temptoks=\toks31
- (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfkeyslibraryfiltered.code.tex
+ (/usr/share/texlive/texmf-dist/tex/generic/pgf/utilities/pgfkeyslibraryfiltered.code.tex
 \pgfkeys@tmptoks=\toks32
 ))
 \pgf@x=\dimen169
@@ -230,61 +249,40 @@ Package: pgfsys 2023-01-15 v3.1.10 (3.1.10)
 \pgf@yd=\dimen178
 \w@pgf@writea=\write3
 \r@pgf@reada=\read2
-\c@pgf@counta=\count292
-\c@pgf@countb=\count293
-\c@pgf@countc=\count294
-\c@pgf@countd=\count295
+\c@pgf@counta=\count290
+\c@pgf@countb=\count291
+\c@pgf@countc=\count292
+\c@pgf@countd=\count293
 \t@pgf@toka=\toks33
 \t@pgf@tokb=\toks34
 \t@pgf@tokc=\toks35
-\pgf@sys@id@count=\count296
- (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgf.cfg
+\pgf@sys@id@count=\count294
+ (/usr/share/texlive/texmf-dist/tex/generic/pgf/systemlayer/pgf.cfg
 File: pgf.cfg 2023-01-15 v3.1.10 (3.1.10)
 )
 Driver file for pgf: pgfsys-pdftex.def
- (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgfsys-pdftex.def
+ (/usr/share/texlive/texmf-dist/tex/generic/pgf/systemlayer/pgfsys-pdftex.def
 File: pgfsys-pdftex.def 2023-01-15 v3.1.10 (3.1.10)
- (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgfsys-common-pdf.def
+ (/usr/share/texlive/texmf-dist/tex/generic/pgf/systemlayer/pgfsys-common-pdf.def
 File: pgfsys-common-pdf.def 2023-01-15 v3.1.10 (3.1.10)
-))) (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgfsyssoftpath.code.tex
+))) (/usr/share/texlive/texmf-dist/tex/generic/pgf/systemlayer/pgfsyssoftpath.code.tex
 File: pgfsyssoftpath.code.tex 2023-01-15 v3.1.10 (3.1.10)
-\pgfsyssoftpath@smallbuffer@items=\count297
-\pgfsyssoftpath@bigbuffer@items=\count298
-) (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgfsysprotocol.code.tex
+\pgfsyssoftpath@smallbuffer@items=\count295
+\pgfsyssoftpath@bigbuffer@items=\count296
+) (/usr/share/texlive/texmf-dist/tex/generic/pgf/systemlayer/pgfsysprotocol.code.tex
 File: pgfsysprotocol.code.tex 2023-01-15 v3.1.10 (3.1.10)
-)) (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/latex/xcolor\xcolor.sty
-Package: xcolor 2023/11/15 v3.01 LaTeX color extensions (UK)
- (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/latex/graphics-cfg\color.cfg
-File: color.cfg 2016/01/02 v1.6 sample color configuration
-)
-Package xcolor Info: Driver file: pdftex.def on input line 274.
- (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/latex/graphics\mathcolor.ltx)
-Package xcolor Info: Model `cmy' substituted by `cmy0' on input line 1350.
-Package xcolor Info: Model `hsb' substituted by `rgb' on input line 1354.
-Package xcolor Info: Model `RGB' extended on input line 1366.
-Package xcolor Info: Model `HTML' substituted by `rgb' on input line 1368.
-Package xcolor Info: Model `Hsb' substituted by `hsb' on input line 1369.
-Package xcolor Info: Model `tHsb' substituted by `hsb' on input line 1370.
-Package xcolor Info: Model `HSB' substituted by `hsb' on input line 1371.
-Package xcolor Info: Model `Gray' substituted by `gray' on input line 1372.
-Package xcolor Info: Model `wave' substituted by `hsb' on input line 1373.
-) (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/latex/colortbl\colortbl.sty
-Package: colortbl 2024/10/29 v1.0k Color table columns (DPC)
-\everycr=\toks36
-\minrowclearance=\skip55
-\rownum=\count299
-) (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcore.code.tex
+)) (/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcore.code.tex
 Package: pgfcore 2023-01-15 v3.1.10 (3.1.10)
- (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmath.code.tex (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathutil.code.tex) (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathparser.code.tex
+ (/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmath.code.tex (/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathutil.code.tex) (/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathparser.code.tex
 \pgfmath@dimen=\dimen179
-\pgfmath@count=\count300
+\pgfmath@count=\count297
 \pgfmath@box=\box66
-\pgfmath@toks=\toks37
-\pgfmath@stack@operand=\toks38
-\pgfmath@stack@operation=\toks39
-) (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunctions.code.tex) (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunctions.basic.code.tex) (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunctions.trigonometric.code.tex) (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunctions.random.code.tex) (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunctions.comparison.code.tex) (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunctions.base.code.tex) (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunctions.round.code.tex) (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunctions.misc.code.tex) (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunctions.integerarithmetics.code.tex) (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathcalc.code.tex) (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfloat.code.tex
-\c@pgfmathroundto@lastzeros=\count301
-)) (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfint.code.tex) (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcorepoints.code.tex
+\pgfmath@toks=\toks36
+\pgfmath@stack@operand=\toks37
+\pgfmath@stack@operation=\toks38
+) (/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.code.tex) (/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.basic.code.tex) (/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.trigonometric.code.tex) (/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.random.code.tex) (/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.comparison.code.tex) (/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.base.code.tex) (/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.round.code.tex) (/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.misc.code.tex) (/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.integerarithmetics.code.tex) (/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathcalc.code.tex) (/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfloat.code.tex
+\c@pgfmathroundto@lastzeros=\count298
+)) (/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfint.code.tex) (/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepoints.code.tex
 File: pgfcorepoints.code.tex 2023-01-15 v3.1.10 (3.1.10)
 \pgf@picminx=\dimen180
 \pgf@picmaxx=\dimen181
@@ -300,77 +298,77 @@ File: pgfcorepoints.code.tex 2023-01-15 v3.1.10 (3.1.10)
 \pgf@yy=\dimen191
 \pgf@zx=\dimen192
 \pgf@zy=\dimen193
-) (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcorepathconstruct.code.tex
+) (/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathconstruct.code.tex
 File: pgfcorepathconstruct.code.tex 2023-01-15 v3.1.10 (3.1.10)
 \pgf@path@lastx=\dimen194
 \pgf@path@lasty=\dimen195
-) (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcorepathusage.code.tex
+) (/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathusage.code.tex
 File: pgfcorepathusage.code.tex 2023-01-15 v3.1.10 (3.1.10)
 \pgf@shorten@end@additional=\dimen196
 \pgf@shorten@start@additional=\dimen197
-) (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcorescopes.code.tex
+) (/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorescopes.code.tex
 File: pgfcorescopes.code.tex 2023-01-15 v3.1.10 (3.1.10)
 \pgfpic=\box67
 \pgf@hbox=\box68
 \pgf@layerbox@main=\box69
-\pgf@picture@serial@count=\count302
-) (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcoregraphicstate.code.tex
+\pgf@picture@serial@count=\count299
+) (/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcoregraphicstate.code.tex
 File: pgfcoregraphicstate.code.tex 2023-01-15 v3.1.10 (3.1.10)
 \pgflinewidth=\dimen198
-) (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcoretransformations.code.tex
+) (/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcoretransformations.code.tex
 File: pgfcoretransformations.code.tex 2023-01-15 v3.1.10 (3.1.10)
 \pgf@pt@x=\dimen199
 \pgf@pt@y=\dimen256
 \pgf@pt@temp=\dimen257
-) (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcorequick.code.tex
+) (/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorequick.code.tex
 File: pgfcorequick.code.tex 2023-01-15 v3.1.10 (3.1.10)
-) (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcoreobjects.code.tex
+) (/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreobjects.code.tex
 File: pgfcoreobjects.code.tex 2023-01-15 v3.1.10 (3.1.10)
-) (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcorepathprocessing.code.tex
+) (/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathprocessing.code.tex
 File: pgfcorepathprocessing.code.tex 2023-01-15 v3.1.10 (3.1.10)
-) (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcorearrows.code.tex
+) (/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorearrows.code.tex
 File: pgfcorearrows.code.tex 2023-01-15 v3.1.10 (3.1.10)
 \pgfarrowsep=\dimen258
-) (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcoreshade.code.tex
+) (/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreshade.code.tex
 File: pgfcoreshade.code.tex 2023-01-15 v3.1.10 (3.1.10)
 \pgf@max=\dimen259
-\pgf@sys@shading@range@num=\count303
-\pgf@shadingcount=\count304
-) (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcoreimage.code.tex
+\pgf@sys@shading@range@num=\count300
+\pgf@shadingcount=\count301
+) (/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreimage.code.tex
 File: pgfcoreimage.code.tex 2023-01-15 v3.1.10 (3.1.10)
-) (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcoreexternal.code.tex
+) (/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreexternal.code.tex
 File: pgfcoreexternal.code.tex 2023-01-15 v3.1.10 (3.1.10)
 \pgfexternal@startupbox=\box70
-) (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcorelayers.code.tex
+) (/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorelayers.code.tex
 File: pgfcorelayers.code.tex 2023-01-15 v3.1.10 (3.1.10)
-) (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcoretransparency.code.tex
+) (/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcoretransparency.code.tex
 File: pgfcoretransparency.code.tex 2023-01-15 v3.1.10 (3.1.10)
-) (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcorepatterns.code.tex
+) (/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepatterns.code.tex
 File: pgfcorepatterns.code.tex 2023-01-15 v3.1.10 (3.1.10)
-) (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcorerdf.code.tex
+) (/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorerdf.code.tex
 File: pgfcorerdf.code.tex 2023-01-15 v3.1.10 (3.1.10)
-))) (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgf/modules\pgfmoduleshapes.code.tex
+))) (/usr/share/texlive/texmf-dist/tex/generic/pgf/modules/pgfmoduleshapes.code.tex
 File: pgfmoduleshapes.code.tex 2023-01-15 v3.1.10 (3.1.10)
 \pgfnodeparttextbox=\box71
-) (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgf/modules\pgfmoduleplot.code.tex
+) (/usr/share/texlive/texmf-dist/tex/generic/pgf/modules/pgfmoduleplot.code.tex
 File: pgfmoduleplot.code.tex 2023-01-15 v3.1.10 (3.1.10)
-) (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/latex/pgf/compatibility\pgfcomp-version-0-65.sty
+) (/usr/share/texlive/texmf-dist/tex/latex/pgf/compatibility/pgfcomp-version-0-65.sty
 Package: pgfcomp-version-0-65 2023-01-15 v3.1.10 (3.1.10)
 \pgf@nodesepstart=\dimen260
 \pgf@nodesepend=\dimen261
-) (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/latex/pgf/compatibility\pgfcomp-version-1-18.sty
+) (/usr/share/texlive/texmf-dist/tex/latex/pgf/compatibility/pgfcomp-version-1-18.sty
 Package: pgfcomp-version-1-18 2023-01-15 v3.1.10 (3.1.10)
-)) (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/latex/pgf/utilities\pgffor.sty (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/latex/pgf/utilities\pgfkeys.sty (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfkeys.code.tex)) (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/latex/pgf/math\pgfmath.sty (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmath.code.tex)) (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgffor.code.tex
+)) (/usr/share/texlive/texmf-dist/tex/latex/pgf/utilities/pgffor.sty (/usr/share/texlive/texmf-dist/tex/latex/pgf/utilities/pgfkeys.sty (/usr/share/texlive/texmf-dist/tex/generic/pgf/utilities/pgfkeys.code.tex)) (/usr/share/texlive/texmf-dist/tex/latex/pgf/math/pgfmath.sty (/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmath.code.tex)) (/usr/share/texlive/texmf-dist/tex/generic/pgf/utilities/pgffor.code.tex
 Package: pgffor 2023-01-15 v3.1.10 (3.1.10)
 \pgffor@iter=\dimen262
 \pgffor@skip=\dimen263
-\pgffor@stack=\toks40
-\pgffor@toks=\toks41
-)) (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tikz\tikz.code.tex
+\pgffor@stack=\toks39
+\pgffor@toks=\toks40
+)) (/usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/tikz.code.tex
 Package: tikz 2023-01-15 v3.1.10 (3.1.10)
- (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries\pgflibraryplothandlers.code.tex
+ (/usr/share/texlive/texmf-dist/tex/generic/pgf/libraries/pgflibraryplothandlers.code.tex
 File: pgflibraryplothandlers.code.tex 2023-01-15 v3.1.10 (3.1.10)
-\pgf@plot@mark@count=\count305
+\pgf@plot@mark@count=\count302
 \pgfplotmarksize=\dimen264
 )
 \tikz@lastx=\dimen265
@@ -385,78 +383,82 @@ File: pgflibraryplothandlers.code.tex 2023-01-15 v3.1.10 (3.1.10)
 \tikz@figbox@bg=\box73
 \tikz@tempbox=\box74
 \tikz@tempbox@bg=\box75
-\tikztreelevel=\count306
-\tikznumberofchildren=\count307
-\tikznumberofcurrentchild=\count308
-\tikz@fig@count=\count309
- (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgf/modules\pgfmodulematrix.code.tex
+\tikztreelevel=\count303
+\tikznumberofchildren=\count304
+\tikznumberofcurrentchild=\count305
+\tikz@fig@count=\count306
+ (/usr/share/texlive/texmf-dist/tex/generic/pgf/modules/pgfmodulematrix.code.tex
 File: pgfmodulematrix.code.tex 2023-01-15 v3.1.10 (3.1.10)
-\pgfmatrixcurrentrow=\count310
-\pgfmatrixcurrentcolumn=\count311
-\pgf@matrix@numberofcolumns=\count312
+\pgfmatrixcurrentrow=\count307
+\pgfmatrixcurrentcolumn=\count308
+\pgf@matrix@numberofcolumns=\count309
 )
-\tikz@expandcount=\count313
- (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibrarytopaths.code.tex
+\tikz@expandcount=\count310
+ (/usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibrarytopaths.code.tex
 File: tikzlibrarytopaths.code.tex 2023-01-15 v3.1.10 (3.1.10)
-))) (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries\pgflibraryarrows.meta.code.tex
+))) (/usr/share/texlive/texmf-dist/tex/generic/pgf/libraries/pgflibraryarrows.meta.code.tex
 File: pgflibraryarrows.meta.code.tex 2023-01-15 v3.1.10 (3.1.10)
 \pgfarrowinset=\dimen273
 \pgfarrowlength=\dimen274
 \pgfarrowwidth=\dimen275
 \pgfarrowlinewidth=\dimen276
-) (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibrarycalc.code.tex
+) (/usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibrarycalc.code.tex
 File: tikzlibrarycalc.code.tex 2023-01-15 v3.1.10 (3.1.10)
-) (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibrarypositioning.code.tex
+) (/usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibrarypositioning.code.tex
 File: tikzlibrarypositioning.code.tex 2023-01-15 v3.1.10 (3.1.10)
-) (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibraryshapes.geometric.code.tex
+) (/usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibraryshapes.geometric.code.tex
 File: tikzlibraryshapes.geometric.code.tex 2023-01-15 v3.1.10 (3.1.10)
- (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries/shapes\pgflibraryshapes.geometric.code.tex
+ (/usr/share/texlive/texmf-dist/tex/generic/pgf/libraries/shapes/pgflibraryshapes.geometric.code.tex
 File: pgflibraryshapes.geometric.code.tex 2023-01-15 v3.1.10 (3.1.10)
-)) (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/latex/pgfplots\pgfplots.sty (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplots.revision.tex)
+)) (/usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibraryshapes.symbols.code.tex
+File: tikzlibraryshapes.symbols.code.tex 2023-01-15 v3.1.10 (3.1.10)
+ (/usr/share/texlive/texmf-dist/tex/generic/pgf/libraries/shapes/pgflibraryshapes.symbols.code.tex
+File: pgflibraryshapes.symbols.code.tex 2023-01-15 v3.1.10 (3.1.10)
+)) (/usr/share/texlive/texmf-dist/tex/latex/pgfplots/pgfplots.sty (/usr/share/texlive/texmf-dist/tex/generic/pgfplots/pgfplots.revision.tex)
 Package: pgfplots 2021/05/15 v1.18.1 Data Visualization (1.18.1)
- (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplots.code.tex (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplotscore.code.tex
-\t@pgfplots@toka=\toks42
-\t@pgfplots@tokb=\toks43
-\t@pgfplots@tokc=\toks44
+ (/usr/share/texlive/texmf-dist/tex/generic/pgfplots/pgfplots.code.tex (/usr/share/texlive/texmf-dist/tex/generic/pgfplots/pgfplotscore.code.tex
+\t@pgfplots@toka=\toks41
+\t@pgfplots@tokb=\toks42
+\t@pgfplots@tokc=\toks43
 \pgfplots@tmpa=\dimen277
-\c@pgfplots@coordindex=\count314
-\c@pgfplots@scanlineindex=\count315
- (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/sys\pgfplotssysgeneric.code.tex)) (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/libs\pgfplotslibrary.code.tex) (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/oldpgfcompatib\pgfplotsoldpgfsupp_loader.code.tex (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries\pgflibraryfpu.code.tex)
+\c@pgfplots@coordindex=\count311
+\c@pgfplots@scanlineindex=\count312
+ (/usr/share/texlive/texmf-dist/tex/generic/pgfplots/sys/pgfplotssysgeneric.code.tex)) (/usr/share/texlive/texmf-dist/tex/generic/pgfplots/libs/pgfplotslibrary.code.tex) (/usr/share/texlive/texmf-dist/tex/generic/pgfplots/oldpgfcompatib/pgfplotsoldpgfsupp_loader.code.tex (/usr/share/texlive/texmf-dist/tex/generic/pgf/libraries/pgflibraryfpu.code.tex)
 Package pgfplots: loading complementary utilities for your pgf version...
-\t@pgf@toka=\toks45
-\t@pgf@tokb=\toks46
-\t@pgf@tokc=\toks47
-(C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/oldpgfcompatib\pgfplotsoldpgfsupp_pgfutil-common-lists.tex)) (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/util\pgfplotsutil.code.tex (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/liststructure\pgfplotsliststructure.code.tex) (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/liststructure\pgfplotsliststructureext.code.tex) (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/liststructure\pgfplotsarray.code.tex
-\c@pgfplotsarray@tmp=\count316
-) (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/liststructure\pgfplotsmatrix.code.tex) (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/numtable\pgfplotstableshared.code.tex
-\c@pgfplotstable@counta=\count317
-\t@pgfplotstable@a=\toks48
-) (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/liststructure\pgfplotsdeque.code.tex) (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/util\pgfplotsbinary.code.tex (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/util\pgfplotsbinary.data.code.tex)) (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/util\pgfplotsutil.verb.code.tex) (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/libs\pgflibrarypgfplots.surfshading.code.tex
-\c@pgfplotslibrarysurf@no=\count318
- (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/sys\pgflibrarypgfplots.surfshading.pgfsys-pdftex.def))) (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/util\pgfplotscolormap.code.tex (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/util\pgfplotscolor.code.tex)) (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplotsstackedplots.code.tex) (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplotsplothandlers.code.tex (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplotsmeshplothandler.code.tex (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplotsmeshplotimage.code.tex))) (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplots.scaling.code.tex) (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplotscoordprocessing.code.tex) (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplots.errorbars.code.tex) (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplots.markers.code.tex) (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplotsticks.code.tex) (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplots.paths.code.tex) (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibrarydecorations.code.tex (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgf/modules\pgfmoduledecorations.code.tex
+\t@pgf@toka=\toks44
+\t@pgf@tokb=\toks45
+\t@pgf@tokc=\toks46
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/oldpgfcompatib/pgfplotsoldpgfsupp_pgfutil-common-lists.tex)) (/usr/share/texlive/texmf-dist/tex/generic/pgfplots/util/pgfplotsutil.code.tex (/usr/share/texlive/texmf-dist/tex/generic/pgfplots/liststructure/pgfplotsliststructure.code.tex) (/usr/share/texlive/texmf-dist/tex/generic/pgfplots/liststructure/pgfplotsliststructureext.code.tex) (/usr/share/texlive/texmf-dist/tex/generic/pgfplots/liststructure/pgfplotsarray.code.tex
+\c@pgfplotsarray@tmp=\count313
+) (/usr/share/texlive/texmf-dist/tex/generic/pgfplots/liststructure/pgfplotsmatrix.code.tex) (/usr/share/texlive/texmf-dist/tex/generic/pgfplots/numtable/pgfplotstableshared.code.tex
+\c@pgfplotstable@counta=\count314
+\t@pgfplotstable@a=\toks47
+) (/usr/share/texlive/texmf-dist/tex/generic/pgfplots/liststructure/pgfplotsdeque.code.tex) (/usr/share/texlive/texmf-dist/tex/generic/pgfplots/util/pgfplotsbinary.code.tex (/usr/share/texlive/texmf-dist/tex/generic/pgfplots/util/pgfplotsbinary.data.code.tex)) (/usr/share/texlive/texmf-dist/tex/generic/pgfplots/util/pgfplotsutil.verb.code.tex) (/usr/share/texlive/texmf-dist/tex/generic/pgfplots/libs/pgflibrarypgfplots.surfshading.code.tex
+\c@pgfplotslibrarysurf@no=\count315
+ (/usr/share/texlive/texmf-dist/tex/generic/pgfplots/sys/pgflibrarypgfplots.surfshading.pgfsys-pdftex.def))) (/usr/share/texlive/texmf-dist/tex/generic/pgfplots/util/pgfplotscolormap.code.tex (/usr/share/texlive/texmf-dist/tex/generic/pgfplots/util/pgfplotscolor.code.tex)) (/usr/share/texlive/texmf-dist/tex/generic/pgfplots/pgfplotsstackedplots.code.tex) (/usr/share/texlive/texmf-dist/tex/generic/pgfplots/pgfplotsplothandlers.code.tex (/usr/share/texlive/texmf-dist/tex/generic/pgfplots/pgfplotsmeshplothandler.code.tex (/usr/share/texlive/texmf-dist/tex/generic/pgfplots/pgfplotsmeshplotimage.code.tex))) (/usr/share/texlive/texmf-dist/tex/generic/pgfplots/pgfplots.scaling.code.tex) (/usr/share/texlive/texmf-dist/tex/generic/pgfplots/pgfplotscoordprocessing.code.tex) (/usr/share/texlive/texmf-dist/tex/generic/pgfplots/pgfplots.errorbars.code.tex) (/usr/share/texlive/texmf-dist/tex/generic/pgfplots/pgfplots.markers.code.tex) (/usr/share/texlive/texmf-dist/tex/generic/pgfplots/pgfplotsticks.code.tex) (/usr/share/texlive/texmf-dist/tex/generic/pgfplots/pgfplots.paths.code.tex) (/usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibrarydecorations.code.tex (/usr/share/texlive/texmf-dist/tex/generic/pgf/modules/pgfmoduledecorations.code.tex
 \pgfdecoratedcompleteddistance=\dimen278
 \pgfdecoratedremainingdistance=\dimen279
 \pgfdecoratedinputsegmentcompleteddistance=\dimen280
 \pgfdecoratedinputsegmentremainingdistance=\dimen281
 \pgf@decorate@distancetomove=\dimen282
-\pgf@decorate@repeatstate=\count319
+\pgf@decorate@repeatstate=\count316
 \pgfdecorationsegmentamplitude=\dimen283
 \pgfdecorationsegmentlength=\dimen284
 )
 \tikz@lib@dec@box=\box76
-) (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibrarydecorations.pathmorphing.code.tex (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries/decorations\pgflibrarydecorations.pathmorphing.code.tex)) (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibrarydecorations.pathreplacing.code.tex (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries/decorations\pgflibrarydecorations.pathreplacing.code.tex)) (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/libs\tikzlibrarypgfplots.contourlua.code.tex)
-\pgfplots@numplots=\count320
+) (/usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibrarydecorations.pathmorphing.code.tex (/usr/share/texlive/texmf-dist/tex/generic/pgf/libraries/decorations/pgflibrarydecorations.pathmorphing.code.tex)) (/usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibrarydecorations.pathreplacing.code.tex (/usr/share/texlive/texmf-dist/tex/generic/pgf/libraries/decorations/pgflibrarydecorations.pathreplacing.code.tex)) (/usr/share/texlive/texmf-dist/tex/generic/pgfplots/libs/tikzlibrarypgfplots.contourlua.code.tex)
+\pgfplots@numplots=\count317
 \pgfplots@xmin@reg=\dimen285
 \pgfplots@xmax@reg=\dimen286
 \pgfplots@ymin@reg=\dimen287
 \pgfplots@ymax@reg=\dimen288
 \pgfplots@zmin@reg=\dimen289
 \pgfplots@zmax@reg=\dimen290
-) (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibraryplotmarks.code.tex
+) (/usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibraryplotmarks.code.tex
 File: tikzlibraryplotmarks.code.tex 2023-01-15 v3.1.10 (3.1.10)
- (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries\pgflibraryplotmarks.code.tex
+ (/usr/share/texlive/texmf-dist/tex/generic/pgf/libraries/pgflibraryplotmarks.code.tex
 File: pgflibraryplotmarks.code.tex 2023-01-15 v3.1.10 (3.1.10)
-))) (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/latex/booktabs\booktabs.sty
+))) (/usr/share/texlive/texmf-dist/tex/latex/booktabs/booktabs.sty
 Package: booktabs 2020/01/12 v1.61803398 Publication quality tables
 \heavyrulewidth=\dimen291
 \lightrulewidth=\dimen292
@@ -468,36 +470,64 @@ Package: booktabs 2020/01/12 v1.61803398 Publication quality tables
 \cmidrulesep=\dimen298
 \cmidrulekern=\dimen299
 \defaultaddspace=\dimen300
-\@cmidla=\count321
-\@cmidlb=\count322
+\@cmidla=\count318
+\@cmidlb=\count319
 \@aboverulesep=\dimen301
 \@belowrulesep=\dimen302
-\@thisruleclass=\count323
-\@lastruleclass=\count324
+\@thisruleclass=\count320
+\@lastruleclass=\count321
 \@thisrulewidth=\dimen303
+) (/usr/share/texlive/texmf-dist/tex/latex/svg/svg.sty
+Package: svg 2020/11/26 v2.02k (include SVG pictures)
+ (/usr/share/texlive/texmf-dist/tex/latex/koma-script/scrbase.sty
+Package: scrbase 2022/10/12 v3.38 KOMA-Script package (KOMA-Script-independent basics and keyval usage)
+ (/usr/share/texlive/texmf-dist/tex/latex/koma-script/scrlfile.sty
+Package: scrlfile 2022/10/12 v3.38 KOMA-Script package (file load hooks)
+ (/usr/share/texlive/texmf-dist/tex/latex/koma-script/scrlfile-hook.sty
+Package: scrlfile-hook 2022/10/12 v3.38 KOMA-Script package (using LaTeX hooks)
+ (/usr/share/texlive/texmf-dist/tex/latex/koma-script/scrlogo.sty
+Package: scrlogo 2022/10/12 v3.38 KOMA-Script package (logo)
+)))
+Applying: [2021/05/01] Usage of raw or classic option list on input line 252.
+Already applied: [0000/00/00] Usage of raw or classic option list on input line 368.
+) (/usr/share/texlive/texmf-dist/tex/latex/trimspaces/trimspaces.sty
+Package: trimspaces 2009/09/17 v1.1 Trim spaces around a token list
+) (/usr/share/texlive/texmf-dist/tex/latex/tools/shellesc.sty
+Package: shellesc 2019/11/08 v1.0c unified shell escape interface for LaTeX
+Package shellesc Info: Restricted shell escape enabled on input line 77.
 )
-Package translations Info: No language package found. I am going to use `english' as default language. on input line 48.
- (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/latex/l3backend\l3backend-pdftex.def
-File: l3backend-pdftex.def 2024-01-04 L3 backend support: PDF output (pdfTeX)
-\l__color_backend_stack_int=\count325
-\l__pdf_internal_box=\box77
-) (reti.aux)
+\c@svg@param@lastpage=\count322
+\svg@box=\box77
+\c@svg@param@currpage=\count323
+) (/usr/share/texlive/texmf-dist/tex/latex/transparent/transparent.sty
+Package: transparent 2022-10-27 v1.5 Transparency with color stacks
+ (/usr/share/texlive/texmf-dist/tex/latex/transparent/transparent-nometadata.sty
+Package: transparent-nometadata 2022-10-27 v1.5 Transparency via pdfTeX's color stack (HO)
+ (/usr/share/texlive/texmf-dist/tex/latex/auxhook/auxhook.sty
+Package: auxhook 2019-12-17 v1.6 Hooks for auxiliary files (HO)
+)))
+Package translations Info: No language package found. I am going to use `english' as default language. on input line 65.
+ (/usr/share/texlive/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def
+File: l3backend-pdftex.def 2023-01-16 L3 backend support: PDF output (pdfTeX)
+\l__color_backend_stack_int=\count324
+\l__pdf_internal_box=\box78
+) (./reti.aux)
 \openout1 = `reti.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 48.
-LaTeX Font Info:    ... okay on input line 48.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 48.
-LaTeX Font Info:    ... okay on input line 48.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 48.
-LaTeX Font Info:    ... okay on input line 48.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 48.
-LaTeX Font Info:    ... okay on input line 48.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 48.
-LaTeX Font Info:    ... okay on input line 48.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 48.
-LaTeX Font Info:    ... okay on input line 48.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 48.
-LaTeX Font Info:    ... okay on input line 48.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 65.
+LaTeX Font Info:    ... okay on input line 65.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 65.
+LaTeX Font Info:    ... okay on input line 65.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 65.
+LaTeX Font Info:    ... okay on input line 65.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 65.
+LaTeX Font Info:    ... okay on input line 65.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 65.
+LaTeX Font Info:    ... okay on input line 65.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 65.
+LaTeX Font Info:    ... okay on input line 65.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 65.
+LaTeX Font Info:    ... okay on input line 65.
 
 *geometry* driver: auto-detecting
 *geometry* detected driver: pdftex
@@ -533,172 +563,172 @@ LaTeX Font Info:    ... okay on input line 48.
 * \@reversemarginfalse
 * (1in=72.27pt=25.4mm, 1cm=28.453pt)
 
-(C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/latex/translations/dicts\translations-basic-dictionary-english.trsl
+(/usr/share/texlive/texmf-dist/tex/latex/translations/translations-basic-dictionary-english.trsl
 File: translations-basic-dictionary-english.trsl (english translation file `translations-basic-dictionary')
 )
-Package translations Info: loading dictionary `translations-basic-dictionary' for `english'. on input line 48.
- (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/context/base/mkii\supp-pdf.mkii
+Package translations Info: loading dictionary `translations-basic-dictionary' for `english'. on input line 65.
+ (/usr/share/texlive/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
 [Loading MPS to PDF converter (version 2006.09.02).]
-\scratchcounter=\count326
+\scratchcounter=\count325
 \scratchdimen=\dimen304
-\scratchbox=\box78
-\nofMPsegments=\count327
-\nofMParguments=\count328
-\everyMPshowfont=\toks49
-\MPscratchCnt=\count329
+\scratchbox=\box79
+\nofMPsegments=\count326
+\nofMParguments=\count327
+\everyMPshowfont=\toks48
+\MPscratchCnt=\count328
 \MPscratchDim=\dimen305
-\MPnumerator=\count330
-\makeMPintoPDFobject=\count331
-\everyMPtoPDFconversion=\toks50
-) (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/latex/epstopdf-pkg\epstopdf-base.sty
+\MPnumerator=\count329
+\makeMPintoPDFobject=\count330
+\everyMPtoPDFconversion=\toks49
+) (/usr/share/texlive/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
 Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
 Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 485.
- (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/latex/00miktex\epstopdf-sys.cfg
-File: epstopdf-sys.cfg 2021/03/18 v2.0 Configuration of epstopdf for MiKTeX
+ (/usr/share/texlive/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg
+File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Live
 ))
 Package pgfplots notification 'compat/show suggested version=true': document has been generated with the most recent feature set (\pgfplotsset{compat=1.18}).
 
-LaTeX Font Info:    Trying to load font information for U+msa on input line 49.
-(C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsa.fd
+LaTeX Font Info:    Trying to load font information for U+msa on input line 66.
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 49.
- (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsb.fd
+LaTeX Font Info:    Trying to load font information for U+msb on input line 66.
+ (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
-) (reti.toc [1
+) (./reti.toc [1
 
-{C:/Users/matte/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}] [2] [3])
+{/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}{/usr/share/texlive/texmf-dist/fonts/enc/dvips/cm-super/cm-super-t1.enc}] [2] [3] [4])
 \tf@toc=\write4
 \openout4 = `reti.toc'.
 
- [4]
-<images/transmission_medium.png, id=22, 885.3075pt x 295.1025pt>
+ [5]
+<images/transmission_medium.png, id=26, 885.3075pt x 295.1025pt>
 File: images/transmission_medium.png Graphic file (type png)
 <use images/transmission_medium.png>
-Package pdftex.def Info: images/transmission_medium.png  used on input line 61.
+Package pdftex.def Info: images/transmission_medium.png  used on input line 78.
 (pdftex.def)             Requested size: 354.11671pt x 118.0389pt.
-<images/canale_trasmissione.png, id=24, 618.31pt x 118.4425pt>
+<images/canale_trasmissione.png, id=28, 618.31pt x 118.4425pt>
 File: images/canale_trasmissione.png Graphic file (type png)
 <use images/canale_trasmissione.png>
-Package pdftex.def Info: images/canale_trasmissione.png  used on input line 76.
+Package pdftex.def Info: images/canale_trasmissione.png  used on input line 93.
 (pdftex.def)             Requested size: 423.151pt x 81.06032pt.
- [5
+ [6
 
- <./images/transmission_medium.png> <./images/canale_trasmissione.png>]
-<images/fourier_transform.png, id=35, 682.55pt x 192.72pt>
+{/usr/share/texlive/texmf-dist/fonts/enc/dvips/cm-super/cm-super-ts1.enc} <./images/transmission_medium.png> <./images/canale_trasmissione.png>]
+<images/fourier_transform.png, id=39, 682.55pt x 192.72pt>
 File: images/fourier_transform.png Graphic file (type png)
 <use images/fourier_transform.png>
-Package pdftex.def Info: images/fourier_transform.png  used on input line 109.
+Package pdftex.def Info: images/fourier_transform.png  used on input line 126.
 (pdftex.def)             Requested size: 423.151pt x 119.47926pt.
-<images/banda.png, id=36, 370.38374pt x 164.615pt>
+<images/banda.png, id=40, 370.38374pt x 164.615pt>
 File: images/banda.png Graphic file (type png)
 <use images/banda.png>
-Package pdftex.def Info: images/banda.png  used on input line 125.
+Package pdftex.def Info: images/banda.png  used on input line 142.
 (pdftex.def)             Requested size: 264.46837pt x 117.54309pt.
- [6 <./images/fourier_transform.png> <./images/banda.png>]
-<images/modulazione_analogica.png, id=45, 719.68875pt x 193.72375pt>
+ [7 <./images/fourier_transform.png> <./images/banda.png>]
+<images/modulazione_analogica.png, id=50, 719.68875pt x 193.72375pt>
 File: images/modulazione_analogica.png Graphic file (type png)
 <use images/modulazione_analogica.png>
-Package pdftex.def Info: images/modulazione_analogica.png  used on input line 172.
+Package pdftex.def Info: images/modulazione_analogica.png  used on input line 189.
 (pdftex.def)             Requested size: 423.151pt x 113.90582pt.
-<images/modulazione_digitale.png, id=46, 731.73375pt x 153.57375pt>
+<images/modulazione_digitale.png, id=51, 731.73375pt x 153.57375pt>
 File: images/modulazione_digitale.png Graphic file (type png)
 <use images/modulazione_digitale.png>
-Package pdftex.def Info: images/modulazione_digitale.png  used on input line 187.
+Package pdftex.def Info: images/modulazione_digitale.png  used on input line 204.
 (pdftex.def)             Requested size: 423.151pt x 88.81036pt.
-<images/levels_error.png, id=47, 750.805pt x 654.445pt>
+<images/levels_error.png, id=52, 750.805pt x 654.445pt>
 File: images/levels_error.png Graphic file (type png)
 <use images/levels_error.png>
-Package pdftex.def Info: images/levels_error.png  used on input line 193.
+Package pdftex.def Info: images/levels_error.png  used on input line 210.
 (pdftex.def)             Requested size: 211.57147pt x 184.41171pt.
 
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
-<images/4levels.png, id=48, 1059.96pt x 506.89375pt>
+<images/4levels.png, id=53, 1059.96pt x 506.89375pt>
 File: images/4levels.png Graphic file (type png)
 <use images/4levels.png>
-Package pdftex.def Info: images/4levels.png  used on input line 205.
+Package pdftex.def Info: images/4levels.png  used on input line 222.
 (pdftex.def)             Requested size: 317.36526pt x 151.76764pt.
-[7 <./images/modulazione_analogica.png>] [8 <./images/modulazione_digitale.png> <./images/levels_error.png> <./images/4levels.png>] [9] [10] [11] [12
+[8 <./images/modulazione_analogica.png>] [9 <./images/modulazione_digitale.png> <./images/levels_error.png> <./images/4levels.png>] [10] [11] [12] [13
 
-] [13]
-Underfull \hbox (badness 10000) in paragraph at lines 766--769
-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 770--772
+] [14]
+Underfull \hbox (badness 10000) in paragraph at lines 783--786
 
  []
 
-[14] [15] [16] [17] [18] [19]
-<images/spettro_luce.png, id=107, 787.44188pt x 164.11313pt>
+
+Underfull \hbox (badness 10000) in paragraph at lines 787--789
+
+ []
+
+[15] [16] [17] [18] [19] [20]
+<images/spettro_luce.png, id=111, 787.44188pt x 164.11313pt>
 File: images/spettro_luce.png Graphic file (type png)
 <use images/spettro_luce.png>
-Package pdftex.def Info: images/spettro_luce.png  used on input line 1349.
+Package pdftex.def Info: images/spettro_luce.png  used on input line 1366.
 (pdftex.def)             Requested size: 236.23438pt x 49.23431pt.
- [20 <./images/spettro_luce.png>]
-<images/radiatore_isotropico.png, id=112, 177.66376pt x 176.91093pt>
+ [21 <./images/spettro_luce.png>]
+<images/radiatore_isotropico.png, id=116, 177.66376pt x 176.91093pt>
 File: images/radiatore_isotropico.png Graphic file (type png)
 <use images/radiatore_isotropico.png>
-Package pdftex.def Info: images/radiatore_isotropico.png  used on input line 1412.
+Package pdftex.def Info: images/radiatore_isotropico.png  used on input line 1429.
 (pdftex.def)             Requested size: 88.83165pt x 88.45525pt.
-<images/antenna_omnidirezionale.png, id=113, 213.04594pt x 154.32657pt>
+<images/antenna_omnidirezionale.png, id=117, 213.04594pt x 154.32657pt>
 File: images/antenna_omnidirezionale.png Graphic file (type png)
 <use images/antenna_omnidirezionale.png>
-Package pdftex.def Info: images/antenna_omnidirezionale.png  used on input line 1420.
+Package pdftex.def Info: images/antenna_omnidirezionale.png  used on input line 1437.
 (pdftex.def)             Requested size: 106.5227pt x 77.16309pt.
-<images/antenna_direzionale.png, id=114, 289.08pt x 191.9672pt>
+<images/antenna_direzionale.png, id=118, 289.08pt x 191.9672pt>
 File: images/antenna_direzionale.png Graphic file (type png)
 <use images/antenna_direzionale.png>
-Package pdftex.def Info: images/antenna_direzionale.png  used on input line 1426.
+Package pdftex.def Info: images/antenna_direzionale.png  used on input line 1443.
 (pdftex.def)             Requested size: 144.53964pt x 95.98335pt.
- [21 <./images/radiatore_isotropico.png> <./images/antenna_omnidirezionale.png>]
-<images/antenne_direzionali.png, id=120, 1079.53313pt x 185.94469pt>
+ [22 <./images/radiatore_isotropico.png> <./images/antenna_omnidirezionale.png>]
+<images/antenne_direzionali.png, id=124, 1079.53313pt x 185.94469pt>
 File: images/antenne_direzionali.png Graphic file (type png)
 <use images/antenne_direzionali.png>
-Package pdftex.def Info: images/antenne_direzionali.png  used on input line 1435.
+Package pdftex.def Info: images/antenne_direzionali.png  used on input line 1452.
 (pdftex.def)             Requested size: 539.76524pt x 92.9721pt.
 
-Overfull \hbox (10.82849pt too wide) in paragraph at lines 1435--1436
+Overfull \hbox (10.82849pt too wide) in paragraph at lines 1452--1453
  [][] 
  []
 
-<images/broadcast.png, id=121, 767.86874pt x 299.61937pt>
+<images/broadcast.png, id=125, 767.86874pt x 299.61937pt>
 File: images/broadcast.png Graphic file (type png)
 <use images/broadcast.png>
-Package pdftex.def Info: images/broadcast.png  used on input line 1468.
+Package pdftex.def Info: images/broadcast.png  used on input line 1485.
 (pdftex.def)             Requested size: 230.3624pt x 89.8865pt.
-[22 <./images/antenna_direzionale.png> <./images/antenne_direzionali.png> <./images/broadcast.png>]
-<images/interferenze.png, id=128, 1541.76pt x 1027.84pt>
+[23 <./images/antenna_direzionale.png> <./images/antenne_direzionali.png> <./images/broadcast.png>]
+<images/interferenze.png, id=132, 1541.76pt x 1027.84pt>
 File: images/interferenze.png Graphic file (type png)
 <use images/interferenze.png>
-Package pdftex.def Info: images/interferenze.png  used on input line 1510.
+Package pdftex.def Info: images/interferenze.png  used on input line 1527.
 (pdftex.def)             Requested size: 231.25401pt x 154.16934pt.
- [23 <./images/interferenze.png (PNG copy)>]
-<images/multiplexing_type.png, id=132, 1044.15094pt x 252.945pt>
+ [24 <./images/interferenze.png (PNG copy)>]
+<images/multiplexing_type.png, id=136, 1044.15094pt x 252.945pt>
 File: images/multiplexing_type.png Graphic file (type png)
 <use images/multiplexing_type.png>
-Package pdftex.def Info: images/multiplexing_type.png  used on input line 1585.
+Package pdftex.def Info: images/multiplexing_type.png  used on input line 1602.
 (pdftex.def)             Requested size: 313.2477pt x 75.88408pt.
-<images/duplexin.png, id=133, 427.5975pt x 302.63063pt>
+<images/duplexin.png, id=137, 427.5975pt x 302.63063pt>
 File: images/duplexin.png Graphic file (type png)
 <use images/duplexin.png>
-Package pdftex.def Info: images/duplexin.png  used on input line 1599.
+Package pdftex.def Info: images/duplexin.png  used on input line 1616.
 (pdftex.def)             Requested size: 128.28023pt x 90.78989pt.
- [24 <./images/multiplexing_type.png> <./images/duplexin.png>] (DSL.tex) [25] [26] [27] [28] (FTTE.tex (router.tex)) [29] (FTTC.tex (router.tex)
-<images/MSAN.png, id=162, 116.435pt x 197.73875pt>
+ [25 <./images/multiplexing_type.png> <./images/duplexin.png>] (./DSL.tex) [26] [27] [28] [29] (./FTTE.tex (./router.tex)) [30] (./FTTC.tex (./router.tex)
+<images/MSAN.png, id=166, 116.435pt x 197.73875pt>
 File: images/MSAN.png Graphic file (type png)
 <use images/MSAN.png>
 Package pdftex.def Info: images/MSAN.png  used on input line 69.
 (pdftex.def)             Requested size: 58.21735pt x 98.86913pt.
-) (FTTB.tex (router.tex)) [30 <./images/MSAN.png>] (FTTH.tex (router.tex)) [31] (FTTH_P2P.tex (router.tex)) (FTTH_PON.tex (router.tex)) [32] [33]
-Underfull \hbox (badness 10000) in paragraph at lines 2121--2123
+) (./FTTB.tex (./router.tex)) [31 <./images/MSAN.png>] (./FTTH.tex (./router.tex)) [32] (./FTTH_P2P.tex (./router.tex)) (./FTTH_PON.tex (./router.tex)) [33] [34]
+Underfull \hbox (badness 10000) in paragraph at lines 2138--2140
 
  []
 
-(PON-FTTB.tex
+(./PON-FTTB.tex
 Missing character: There is no U in font nullfont!
 Missing character: There is no n in font nullfont!
 Missing character: There is no a in font nullfont!
@@ -707,97 +737,585 @@ Missing character: There is no i in font nullfont!
 Missing character: There is no b in font nullfont!
 Missing character: There is no e in font nullfont!
 Missing character: There is no r in font nullfont!
-(router.tex)) [34] [35]
-<images/satellite.png, id=183, 635.37375pt x 321.45094pt>
+(./router.tex)) [35] [36]
+<images/satellite.png, id=187, 635.37375pt x 321.45094pt>
 File: images/satellite.png Graphic file (type png)
 <use images/satellite.png>
-Package pdftex.def Info: images/satellite.png  used on input line 2202.
+Package pdftex.def Info: images/satellite.png  used on input line 2219.
 (pdftex.def)             Requested size: 264.46837pt x 133.80676pt.
 
-Underfull \hbox (badness 10000) in paragraph at lines 2199--2203
+Underfull \hbox (badness 10000) in paragraph at lines 2216--2220
 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 2199--2203
+Underfull \hbox (badness 10000) in paragraph at lines 2216--2220
 
  []
 
-[36 <./images/satellite.png>]
-<images/tipi_di_satellite.png, id=188, 727.96968pt x 281.55188pt>
+[37 <./images/satellite.png>]
+<images/tipi_di_satellite.png, id=193, 727.96968pt x 281.55188pt>
 File: images/tipi_di_satellite.png Graphic file (type png)
 <use images/tipi_di_satellite.png>
-Package pdftex.def Info: images/tipi_di_satellite.png  used on input line 2276.
+Package pdftex.def Info: images/tipi_di_satellite.png  used on input line 2293.
 (pdftex.def)             Requested size: 370.2541pt x 143.2029pt.
- [37] (beams.tex
+ [38] (./beams.tex
 Overfull \hbox (2.22165pt too wide) in paragraph at lines 3--23
 []$[]$  $[]$ 
  []
 
-[38 <./images/tipi_di_satellite.png>]
+[39 <./images/tipi_di_satellite.png>]
 Overfull \hbox (134.60085pt too wide) in paragraph at lines 53--54
 [][] 
  []
 
 )
-<images/Reti satellitari a confronto_ Oneweb vs Starlink.png, id=197, 1541.76pt x 1027.84pt>
+<images/Reti satellitari a confronto_ Oneweb vs Starlink.png, id=201, 1541.76pt x 1027.84pt>
 File: images/Reti satellitari a confronto_ Oneweb vs Starlink.png Graphic file (type png)
 <use images/Reti satellitari a confronto_ Oneweb vs Starlink.png>
-Package pdftex.def Info: images/Reti satellitari a confronto_ Oneweb vs Starlink.png  used on input line 2342.
+Package pdftex.def Info: images/Reti satellitari a confronto_ Oneweb vs Starlink.png  used on input line 2359.
 (pdftex.def)             Requested size: 264.46837pt x 176.29884pt.
- [39]
-<images/starlink.png, id=201, 123.46124pt x 121.95563pt>
+ [40]
+<images/starlink.png, id=205, 123.46124pt x 121.95563pt>
 File: images/starlink.png Graphic file (type png)
 <use images/starlink.png>
-Package pdftex.def Info: images/starlink.png  used on input line 2385.
+Package pdftex.def Info: images/starlink.png  used on input line 2402.
 (pdftex.def)             Requested size: 105.78574pt x 104.50201pt.
- [40 <./images/Reti satellitari a confronto_ Oneweb vs Starlink.png (PNG copy)>] [41 <./images/starlink.png>] (WAN.tex (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibraryshapes.symbols.code.tex
-File: tikzlibraryshapes.symbols.code.tex 2023-01-15 v3.1.10 (3.1.10)
- (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries/shapes\pgflibraryshapes.symbols.code.tex
-File: pgflibraryshapes.symbols.code.tex 2023-01-15 v3.1.10 (3.1.10)
-)) (router.tex) (router.tex) (router.tex)
+ [41 <./images/Reti satellitari a confronto_ Oneweb vs Starlink.png (PNG copy)>] [42 <./images/starlink.png>] (./WAN.tex (./router.tex) (./router.tex) (./router.tex)
 Overfull \hbox (30.86009pt too wide) in paragraph at lines 41--42
 [][] 
  []
 
-) [42] (WAN_dedicata.tex (router.tex) (router.tex) (router.tex) (router.tex) (router.tex) (router.tex)
+) [43] (./WAN_dedicata.tex (./router.tex) (./router.tex) (./router.tex) (./router.tex) (./router.tex) (./router.tex)
 Overfull \hbox (30.86009pt too wide) in paragraph at lines 58--59
 [][] 
  []
 
-) (WAN_LL.tex (router.tex) (router.tex) (router.tex) (router.tex) (router.tex) (router.tex)
+) (./WAN_LL.tex (./router.tex) (./router.tex) (./router.tex) (./router.tex) (./router.tex) (./router.tex)
 Overfull \hbox (30.86009pt too wide) in paragraph at lines 58--59
 [][] 
  []
 
-) [43] [44] (MPLS.tex
+) [44]
+<images/MPLS_architecture.png, id=220, 1105.12875pt x 372.39125pt>
+File: images/MPLS_architecture.png Graphic file (type png)
+<use images/MPLS_architecture.png>
+Package pdftex.def Info: images/MPLS_architecture.png  used on input line 2542.
+(pdftex.def)             Requested size: 423.151pt x 142.58408pt.
+ [45 <./images/MPLS_architecture.png>] (./MPLS.tex
 Overfull \hbox (13.66547pt too wide) in paragraph at lines 25--26
  [][] 
  []
 
-) [45] [46] [47] [48] [49] [50] [51] [52] [53] [54]
-Overfull \hbox (15.32225pt too wide) in paragraph at lines 3440--3441
+) [46] [47] [48] [49] [50] (./fct.tex) (./ted.tex
+Missing character: There is no ; in font nullfont!
+) [51] [52] [53] [54] [55] [56]
+Overfull \hbox (15.32225pt too wide) in paragraph at lines 3468--3469
 \T1/cmr/m/n/10 Le \T1/cmr/bx/n/10 Vir-tual Pri-vate Net-work (VPN) \T1/cmr/m/n/10 sono reti pri-vate ge-ografi-ca-mente es-tese, costru-ite come un \T1/cmr/m/it/10 over-lay \T1/cmr/m/n/10 su un'infrastruttura
  []
 
-[55] [56] (reti.aux)
- ***********
-LaTeX2e <2023-11-01> patch level 1
-L3 programming layer <2024-01-04>
- ***********
- ) 
+[57]
+<images/MPLS_VPN.png, id=264, 719.68875pt x 246.9225pt>
+File: images/MPLS_VPN.png Graphic file (type png)
+<use images/MPLS_VPN.png>
+Package pdftex.def Info: images/MPLS_VPN.png  used on input line 3573.
+(pdftex.def)             Requested size: 264.46837pt x 90.7382pt.
+ [58]
+<images/CE_PE.png, id=268, 259.97125pt x 154.5775pt>
+File: images/CE_PE.png Graphic file (type png)
+<use images/CE_PE.png>
+Package pdftex.def Info: images/CE_PE.png  used on input line 3586.
+(pdftex.def)             Requested size: 105.78574pt x 62.89836pt.
+<images/tunnelling_IP.png, id=269, 901.3675pt x 304.13625pt>
+File: images/tunnelling_IP.png Graphic file (type png)
+<use images/tunnelling_IP.png>
+Package pdftex.def Info: images/tunnelling_IP.png  used on input line 3594.
+(pdftex.def)             Requested size: 264.46837pt x 89.23677pt.
+ [59 <./images/MPLS_VPN.png> <./images/CE_PE.png> <./images/tunnelling_IP.png>]
+<images/ethernet_VLAN.png, id=276, 799.98875pt x 222.8325pt>
+File: images/ethernet_VLAN.png Graphic file (type png)
+<use images/ethernet_VLAN.png>
+Package pdftex.def Info: images/ethernet_VLAN.png  used on input line 3625.
+(pdftex.def)             Requested size: 317.36526pt x 88.40038pt.
+ [60 <./images/ethernet_VLAN.png>]
+<images/LAN_VS_datacenter.png, id=281, 1228.59pt x 459.7175pt>
+File: images/LAN_VS_datacenter.png Graphic file (type png)
+<use images/LAN_VS_datacenter.png>
+Package pdftex.def Info: images/LAN_VS_datacenter.png  used on input line 3677.
+(pdftex.def)             Requested size: 317.36526pt x 118.7521pt.
+ [61 <./images/LAN_VS_datacenter.png>] [62] (./piano_dati_router.tex
+Missing character: There is no ) in font nullfont!
+Missing character: There is no ) in font nullfont!
+Missing character: There is no ) in font nullfont!
+Missing character: There is no ) in font nullfont!
+) [63] (./router_details.tex) [64] (./piano_dati_switch.tex
+LaTeX Font Info:    Trying to load font information for T1+cmtt on input line 133.
+ (/usr/share/texlive/texmf-dist/tex/latex/base/t1cmtt.fd
+File: t1cmtt.fd 2022/07/10 v2.5l Standard LaTeX font definitions
+)) [65]
+<images/piano_controllo_switch.png, id=302, 380.42125pt x 178.6675pt>
+File: images/piano_controllo_switch.png Graphic file (type png)
+<use images/piano_controllo_switch.png>
+Package pdftex.def Info: images/piano_controllo_switch.png  used on input line 3878.
+(pdftex.def)             Requested size: 211.57147pt x 99.36882pt.
+ (./switch_details.tex (/usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibraryshapes.misc.code.tex
+File: tikzlibraryshapes.misc.code.tex 2023-01-15 v3.1.10 (3.1.10)
+ (/usr/share/texlive/texmf-dist/tex/generic/pgf/libraries/shapes/pgflibraryshapes.misc.code.tex
+File: pgflibraryshapes.misc.code.tex 2023-01-15 v3.1.10 (3.1.10)
+)) (/usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibraryfit.code.tex
+File: tikzlibraryfit.code.tex 2023-01-15 v3.1.10 (3.1.10)
+)) [66 <./images/piano_controllo_switch.png>] [67] (./firewall.tex) [68]
+Overfull \hbox (21.65248pt too wide) in paragraph at lines 4010--4011
+[]\T1/cmr/m/n/10 Questo es-em-pio mostra come l'IDS possa ril-e-vare traf-fico FTP in in-gresso verso un host speci-fico e no-ti-fi-care l'amministratore,
+ []
+
+(./IDS.tex) (./DDos.tex) [69] (./load_balancer.pdf_tex
+<load_balancer.pdf, id=319, page=1, 490.12918pt x 415.05112pt>
+File: load_balancer.pdf Graphic file (type pdf)
+<use load_balancer.pdf, page 1>
+Package pdftex.def Info: load_balancer.pdf , page1 used on input line 56.
+(pdftex.def)             Requested size: 490.12918pt x 415.0501pt.
+<load_balancer.pdf, id=320, page=2, 490.12918pt x 415.05112pt>
+File: load_balancer.pdf Graphic file (type pdf)
+<use load_balancer.pdf, page 2>
+Package pdftex.def Info: load_balancer.pdf , page2 used on input line 59.
+(pdftex.def)             Requested size: 490.12918pt x 415.0501pt.
+<load_balancer.pdf, id=321, page=3, 490.12918pt x 415.05112pt>
+File: load_balancer.pdf Graphic file (type pdf)
+<use load_balancer.pdf, page 3>
+Package pdftex.def Info: load_balancer.pdf , page3 used on input line 61.
+(pdftex.def)             Requested size: 490.12918pt x 415.0501pt.
+<load_balancer.pdf, id=322, page=4, 490.12918pt x 415.05112pt>
+File: load_balancer.pdf Graphic file (type pdf)
+<use load_balancer.pdf, page 4>
+Package pdftex.def Info: load_balancer.pdf , page4 used on input line 64.
+(pdftex.def)             Requested size: 490.12918pt x 415.0501pt.
+<load_balancer.pdf, id=323, page=5, 490.12918pt x 415.05112pt>
+File: load_balancer.pdf Graphic file (type pdf)
+<use load_balancer.pdf, page 5>
+Package pdftex.def Info: load_balancer.pdf , page5 used on input line 69.
+(pdftex.def)             Requested size: 490.12918pt x 415.0501pt.
+<load_balancer.pdf, id=324, page=6, 490.12918pt x 415.05112pt>
+File: load_balancer.pdf Graphic file (type pdf)
+<use load_balancer.pdf, page 6>
+Package pdftex.def Info: load_balancer.pdf , page6 used on input line 71.
+(pdftex.def)             Requested size: 490.12918pt x 415.0501pt.
+<load_balancer.pdf, id=325, page=7, 490.12918pt x 415.05112pt>
+File: load_balancer.pdf Graphic file (type pdf)
+<use load_balancer.pdf, page 7>
+Package pdftex.def Info: load_balancer.pdf , page7 used on input line 74.
+(pdftex.def)             Requested size: 490.12918pt x 415.0501pt.
+<load_balancer.pdf, id=326, page=8, 490.12918pt x 415.05112pt>
+File: load_balancer.pdf Graphic file (type pdf)
+<use load_balancer.pdf, page 8>
+Package pdftex.def Info: load_balancer.pdf , page8 used on input line 77.
+(pdftex.def)             Requested size: 490.12918pt x 415.0501pt.
+<load_balancer.pdf, id=327, page=9, 490.12918pt x 415.05112pt>
+File: load_balancer.pdf Graphic file (type pdf)
+<use load_balancer.pdf, page 9>
+Package pdftex.def Info: load_balancer.pdf , page9 used on input line 80.
+(pdftex.def)             Requested size: 490.12918pt x 415.0501pt.
+<load_balancer.pdf, id=328, page=10, 490.12918pt x 415.05112pt>
+File: load_balancer.pdf Graphic file (type pdf)
+<use load_balancer.pdf, page 10>
+Package pdftex.def Info: load_balancer.pdf , page10 used on input line 82.
+(pdftex.def)             Requested size: 490.12918pt x 415.0501pt.
+<load_balancer.pdf, id=329, page=11, 490.12918pt x 415.05112pt>
+File: load_balancer.pdf Graphic file (type pdf)
+<use load_balancer.pdf, page 11>
+Package pdftex.def Info: load_balancer.pdf , page11 used on input line 85.
+(pdftex.def)             Requested size: 490.12918pt x 415.0501pt.
+<load_balancer.pdf, id=330, page=12, 490.12918pt x 415.05112pt>
+File: load_balancer.pdf Graphic file (type pdf)
+<use load_balancer.pdf, page 12>
+Package pdftex.def Info: load_balancer.pdf , page12 used on input line 88.
+(pdftex.def)             Requested size: 490.12918pt x 415.0501pt.
+<load_balancer.pdf, id=331, page=13, 490.12918pt x 415.05112pt>
+File: load_balancer.pdf Graphic file (type pdf)
+<use load_balancer.pdf, page 13>
+Package pdftex.def Info: load_balancer.pdf , page13 used on input line 95.
+(pdftex.def)             Requested size: 490.12918pt x 415.0501pt.
+<load_balancer.pdf, id=332, page=14, 490.12918pt x 415.05112pt>
+File: load_balancer.pdf Graphic file (type pdf)
+<use load_balancer.pdf, page 14>
+Package pdftex.def Info: load_balancer.pdf , page14 used on input line 101.
+(pdftex.def)             Requested size: 490.12918pt x 415.0501pt.
+) [70] [71 <./load_balancer.pdf> <./load_balancer.pdf
+
+pdfTeX warning: pdflatex (file ./load_balancer.pdf): PDF inclusion: multiple pdfs with page group included in a single page
+> <./load_balancer.pdf
+
+pdfTeX warning: pdflatex (file ./load_balancer.pdf): PDF inclusion: multiple pdfs with page group included in a single page
+> <./load_balancer.pdf
+
+pdfTeX warning: pdflatex (file ./load_balancer.pdf): PDF inclusion: multiple pdfs with page group included in a single page
+> <./load_balancer.pdf
+
+pdfTeX warning: pdflatex (file ./load_balancer.pdf): PDF inclusion: multiple pdfs with page group included in a single page
+> <./load_balancer.pdf
+
+pdfTeX warning: pdflatex (file ./load_balancer.pdf): PDF inclusion: multiple pdfs with page group included in a single page
+> <./load_balancer.pdf
+
+pdfTeX warning: pdflatex (file ./load_balancer.pdf): PDF inclusion: multiple pdfs with page group included in a single page
+> <./load_balancer.pdf
+
+pdfTeX warning: pdflatex (file ./load_balancer.pdf): PDF inclusion: multiple pdfs with page group included in a single page
+> <./load_balancer.pdf
+
+pdfTeX warning: pdflatex (file ./load_balancer.pdf): PDF inclusion: multiple pdfs with page group included in a single page
+> <./load_balancer.pdf
+
+pdfTeX warning: pdflatex (file ./load_balancer.pdf): PDF inclusion: multiple pdfs with page group included in a single page
+> <./load_balancer.pdf
+
+pdfTeX warning: pdflatex (file ./load_balancer.pdf): PDF inclusion: multiple pdfs with page group included in a single page
+> <./load_balancer.pdf
+
+pdfTeX warning: pdflatex (file ./load_balancer.pdf): PDF inclusion: multiple pdfs with page group included in a single page
+> <./load_balancer.pdf
+
+pdfTeX warning: pdflatex (file ./load_balancer.pdf): PDF inclusion: multiple pdfs with page group included in a single page
+> <./load_balancer.pdf
+
+pdfTeX warning: pdflatex (file ./load_balancer.pdf): PDF inclusion: multiple pdfs with page group included in a single page
+>] [72] (./openflow_switch_architecture.pdf_tex
+<openflow_switch_architecture.pdf, id=368, page=1, 416.49352pt x 348.17578pt>
+File: openflow_switch_architecture.pdf Graphic file (type pdf)
+<use openflow_switch_architecture.pdf, page 1>
+Package pdftex.def Info: openflow_switch_architecture.pdf , page1 used on input line 56.
+(pdftex.def)             Requested size: 416.49352pt x 348.19084pt.
+<openflow_switch_architecture.pdf, id=369, page=2, 416.49352pt x 348.17578pt>
+File: openflow_switch_architecture.pdf Graphic file (type pdf)
+<use openflow_switch_architecture.pdf, page 2>
+Package pdftex.def Info: openflow_switch_architecture.pdf , page2 used on input line 58.
+(pdftex.def)             Requested size: 416.49352pt x 348.19084pt.
+<openflow_switch_architecture.pdf, id=370, page=3, 416.49352pt x 348.17578pt>
+File: openflow_switch_architecture.pdf Graphic file (type pdf)
+<use openflow_switch_architecture.pdf, page 3>
+Package pdftex.def Info: openflow_switch_architecture.pdf , page3 used on input line 62.
+(pdftex.def)             Requested size: 416.49352pt x 348.19084pt.
+<openflow_switch_architecture.pdf, id=371, page=4, 416.49352pt x 348.17578pt>
+File: openflow_switch_architecture.pdf Graphic file (type pdf)
+<use openflow_switch_architecture.pdf, page 4>
+Package pdftex.def Info: openflow_switch_architecture.pdf , page4 used on input line 64.
+(pdftex.def)             Requested size: 416.49352pt x 348.19084pt.
+<openflow_switch_architecture.pdf, id=372, page=5, 416.49352pt x 348.17578pt>
+File: openflow_switch_architecture.pdf Graphic file (type pdf)
+<use openflow_switch_architecture.pdf, page 5>
+Package pdftex.def Info: openflow_switch_architecture.pdf , page5 used on input line 66.
+(pdftex.def)             Requested size: 416.49352pt x 348.19084pt.
+<openflow_switch_architecture.pdf, id=373, page=6, 416.49352pt x 348.17578pt>
+File: openflow_switch_architecture.pdf Graphic file (type pdf)
+<use openflow_switch_architecture.pdf, page 6>
+Package pdftex.def Info: openflow_switch_architecture.pdf , page6 used on input line 69.
+(pdftex.def)             Requested size: 416.49352pt x 348.19084pt.
+<openflow_switch_architecture.pdf, id=374, page=7, 416.49352pt x 348.17578pt>
+File: openflow_switch_architecture.pdf Graphic file (type pdf)
+<use openflow_switch_architecture.pdf, page 7>
+Package pdftex.def Info: openflow_switch_architecture.pdf , page7 used on input line 72.
+(pdftex.def)             Requested size: 416.49352pt x 348.19084pt.
+<openflow_switch_architecture.pdf, id=375, page=8, 416.49352pt x 348.17578pt>
+File: openflow_switch_architecture.pdf Graphic file (type pdf)
+<use openflow_switch_architecture.pdf, page 8>
+Package pdftex.def Info: openflow_switch_architecture.pdf , page8 used on input line 74.
+(pdftex.def)             Requested size: 416.49352pt x 348.19084pt.
+<openflow_switch_architecture.pdf, id=376, page=9, 416.49352pt x 348.17578pt>
+File: openflow_switch_architecture.pdf Graphic file (type pdf)
+<use openflow_switch_architecture.pdf, page 9>
+Package pdftex.def Info: openflow_switch_architecture.pdf , page9 used on input line 77.
+(pdftex.def)             Requested size: 416.49352pt x 348.19084pt.
+<openflow_switch_architecture.pdf, id=377, page=10, 416.49352pt x 348.17578pt>
+File: openflow_switch_architecture.pdf Graphic file (type pdf)
+<use openflow_switch_architecture.pdf, page 10>
+Package pdftex.def Info: openflow_switch_architecture.pdf , page10 used on input line 80.
+(pdftex.def)             Requested size: 416.49352pt x 348.19084pt.
+<openflow_switch_architecture.pdf, id=378, page=11, 416.49352pt x 348.17578pt>
+File: openflow_switch_architecture.pdf Graphic file (type pdf)
+<use openflow_switch_architecture.pdf, page 11>
+Package pdftex.def Info: openflow_switch_architecture.pdf , page11 used on input line 82.
+(pdftex.def)             Requested size: 416.49352pt x 348.19084pt.
+<openflow_switch_architecture.pdf, id=379, page=12, 416.49352pt x 348.17578pt>
+File: openflow_switch_architecture.pdf Graphic file (type pdf)
+<use openflow_switch_architecture.pdf, page 12>
+Package pdftex.def Info: openflow_switch_architecture.pdf , page12 used on input line 84.
+(pdftex.def)             Requested size: 416.49352pt x 348.19084pt.
+<openflow_switch_architecture.pdf, id=380, page=13, 416.49352pt x 348.17578pt>
+File: openflow_switch_architecture.pdf Graphic file (type pdf)
+<use openflow_switch_architecture.pdf, page 13>
+Package pdftex.def Info: openflow_switch_architecture.pdf , page13 used on input line 86.
+(pdftex.def)             Requested size: 416.49352pt x 348.19084pt.
+<openflow_switch_architecture.pdf, id=381, page=14, 416.49352pt x 348.17578pt>
+File: openflow_switch_architecture.pdf Graphic file (type pdf)
+<use openflow_switch_architecture.pdf, page 14>
+Package pdftex.def Info: openflow_switch_architecture.pdf , page14 used on input line 88.
+(pdftex.def)             Requested size: 416.49352pt x 348.19084pt.
+<openflow_switch_architecture.pdf, id=382, page=15, 416.49352pt x 348.17578pt>
+File: openflow_switch_architecture.pdf Graphic file (type pdf)
+<use openflow_switch_architecture.pdf, page 15>
+Package pdftex.def Info: openflow_switch_architecture.pdf , page15 used on input line 90.
+(pdftex.def)             Requested size: 416.49352pt x 348.19084pt.
+<openflow_switch_architecture.pdf, id=383, page=16, 416.49352pt x 348.17578pt>
+File: openflow_switch_architecture.pdf Graphic file (type pdf)
+<use openflow_switch_architecture.pdf, page 16>
+Package pdftex.def Info: openflow_switch_architecture.pdf , page16 used on input line 93.
+(pdftex.def)             Requested size: 416.49352pt x 348.19084pt.
+<openflow_switch_architecture.pdf, id=384, page=17, 416.49352pt x 348.17578pt>
+File: openflow_switch_architecture.pdf Graphic file (type pdf)
+<use openflow_switch_architecture.pdf, page 17>
+Package pdftex.def Info: openflow_switch_architecture.pdf , page17 used on input line 96.
+(pdftex.def)             Requested size: 416.49352pt x 348.19084pt.
+<openflow_switch_architecture.pdf, id=385, page=18, 416.49352pt x 348.17578pt>
+File: openflow_switch_architecture.pdf Graphic file (type pdf)
+<use openflow_switch_architecture.pdf, page 18>
+Package pdftex.def Info: openflow_switch_architecture.pdf , page18 used on input line 99.
+(pdftex.def)             Requested size: 416.49352pt x 348.19084pt.
+) [73] [74 <./openflow_switch_architecture.pdf> <./openflow_switch_architecture.pdf
+
+pdfTeX warning: pdflatex (file ./openflow_switch_architecture.pdf): PDF inclusion: multiple pdfs with page group included in a single page
+> <./openflow_switch_architecture.pdf
+
+pdfTeX warning: pdflatex (file ./openflow_switch_architecture.pdf): PDF inclusion: multiple pdfs with page group included in a single page
+> <./openflow_switch_architecture.pdf
+
+pdfTeX warning: pdflatex (file ./openflow_switch_architecture.pdf): PDF inclusion: multiple pdfs with page group included in a single page
+> <./openflow_switch_architecture.pdf
+
+pdfTeX warning: pdflatex (file ./openflow_switch_architecture.pdf): PDF inclusion: multiple pdfs with page group included in a single page
+> <./openflow_switch_architecture.pdf
+
+pdfTeX warning: pdflatex (file ./openflow_switch_architecture.pdf): PDF inclusion: multiple pdfs with page group included in a single page
+> <./openflow_switch_architecture.pdf
+
+pdfTeX warning: pdflatex (file ./openflow_switch_architecture.pdf): PDF inclusion: multiple pdfs with page group included in a single page
+> <./openflow_switch_architecture.pdf
+
+pdfTeX warning: pdflatex (file ./openflow_switch_architecture.pdf): PDF inclusion: multiple pdfs with page group included in a single page
+> <./openflow_switch_architecture.pdf
+
+pdfTeX warning: pdflatex (file ./openflow_switch_architecture.pdf): PDF inclusion: multiple pdfs with page group included in a single page
+> <./openflow_switch_architecture.pdf
+
+pdfTeX warning: pdflatex (file ./openflow_switch_architecture.pdf): PDF inclusion: multiple pdfs with page group included in a single page
+> <./openflow_switch_architecture.pdf
+
+pdfTeX warning: pdflatex (file ./openflow_switch_architecture.pdf): PDF inclusion: multiple pdfs with page group included in a single page
+> <./openflow_switch_architecture.pdf
+
+pdfTeX warning: pdflatex (file ./openflow_switch_architecture.pdf): PDF inclusion: multiple pdfs with page group included in a single page
+> <./openflow_switch_architecture.pdf
+
+pdfTeX warning: pdflatex (file ./openflow_switch_architecture.pdf): PDF inclusion: multiple pdfs with page group included in a single page
+> <./openflow_switch_architecture.pdf
+
+pdfTeX warning: pdflatex (file ./openflow_switch_architecture.pdf): PDF inclusion: multiple pdfs with page group included in a single page
+> <./openflow_switch_architecture.pdf
+
+pdfTeX warning: pdflatex (file ./openflow_switch_architecture.pdf): PDF inclusion: multiple pdfs with page group included in a single page
+> <./openflow_switch_architecture.pdf
+
+pdfTeX warning: pdflatex (file ./openflow_switch_architecture.pdf): PDF inclusion: multiple pdfs with page group included in a single page
+> <./openflow_switch_architecture.pdf
+
+pdfTeX warning: pdflatex (file ./openflow_switch_architecture.pdf): PDF inclusion: multiple pdfs with page group included in a single page
+> <./openflow_switch_architecture.pdf
+
+pdfTeX warning: pdflatex (file ./openflow_switch_architecture.pdf): PDF inclusion: multiple pdfs with page group included in a single page
+>] [75] [76] [77] [78] [79] (./qos_overview_diagram.pdf_tex
+<qos_overview_diagram.pdf, id=439, page=1, 467.12016pt x 241.27641pt>
+File: qos_overview_diagram.pdf Graphic file (type pdf)
+<use qos_overview_diagram.pdf, page 1>
+Package pdftex.def Info: qos_overview_diagram.pdf , page1 used on input line 56.
+(pdftex.def)             Requested size: 467.12015pt x 241.28685pt.
+<qos_overview_diagram.pdf, id=440, page=2, 467.12016pt x 241.27641pt>
+File: qos_overview_diagram.pdf Graphic file (type pdf)
+<use qos_overview_diagram.pdf, page 2>
+Package pdftex.def Info: qos_overview_diagram.pdf , page2 used on input line 59.
+(pdftex.def)             Requested size: 467.12015pt x 241.28685pt.
+<qos_overview_diagram.pdf, id=441, page=3, 467.12016pt x 241.27641pt>
+File: qos_overview_diagram.pdf Graphic file (type pdf)
+<use qos_overview_diagram.pdf, page 3>
+Package pdftex.def Info: qos_overview_diagram.pdf , page3 used on input line 65.
+(pdftex.def)             Requested size: 467.12015pt x 241.28685pt.
+<qos_overview_diagram.pdf, id=442, page=4, 467.12016pt x 241.27641pt>
+File: qos_overview_diagram.pdf Graphic file (type pdf)
+<use qos_overview_diagram.pdf, page 4>
+Package pdftex.def Info: qos_overview_diagram.pdf , page4 used on input line 71.
+(pdftex.def)             Requested size: 467.12015pt x 241.28685pt.
+<qos_overview_diagram.pdf, id=443, page=5, 467.12016pt x 241.27641pt>
+File: qos_overview_diagram.pdf Graphic file (type pdf)
+<use qos_overview_diagram.pdf, page 5>
+Package pdftex.def Info: qos_overview_diagram.pdf , page5 used on input line 76.
+(pdftex.def)             Requested size: 467.12015pt x 241.28685pt.
+<qos_overview_diagram.pdf, id=444, page=6, 467.12016pt x 241.27641pt>
+File: qos_overview_diagram.pdf Graphic file (type pdf)
+<use qos_overview_diagram.pdf, page 6>
+Package pdftex.def Info: qos_overview_diagram.pdf , page6 used on input line 81.
+(pdftex.def)             Requested size: 467.12015pt x 241.28685pt.
+<qos_overview_diagram.pdf, id=445, page=7, 467.12016pt x 241.27641pt>
+File: qos_overview_diagram.pdf Graphic file (type pdf)
+<use qos_overview_diagram.pdf, page 7>
+Package pdftex.def Info: qos_overview_diagram.pdf , page7 used on input line 84.
+(pdftex.def)             Requested size: 467.12015pt x 241.28685pt.
+) [80 <./qos_overview_diagram.pdf> <./qos_overview_diagram.pdf
+
+pdfTeX warning: pdflatex (file ./qos_overview_diagram.pdf): PDF inclusion: multiple pdfs with page group included in a single page
+> <./qos_overview_diagram.pdf
+
+pdfTeX warning: pdflatex (file ./qos_overview_diagram.pdf): PDF inclusion: multiple pdfs with page group included in a single page
+> <./qos_overview_diagram.pdf
+
+pdfTeX warning: pdflatex (file ./qos_overview_diagram.pdf): PDF inclusion: multiple pdfs with page group included in a single page
+> <./qos_overview_diagram.pdf
+
+pdfTeX warning: pdflatex (file ./qos_overview_diagram.pdf): PDF inclusion: multiple pdfs with page group included in a single page
+> <./qos_overview_diagram.pdf
+
+pdfTeX warning: pdflatex (file ./qos_overview_diagram.pdf): PDF inclusion: multiple pdfs with page group included in a single page
+> <./qos_overview_diagram.pdf
+
+pdfTeX warning: pdflatex (file ./qos_overview_diagram.pdf): PDF inclusion: multiple pdfs with page group included in a single page
+>] (./qos_mechanisms_pipeline.pdf_tex
+<qos_mechanisms_pipeline.pdf, id=451, page=1, 486.69328pt x 42.5339pt>
+File: qos_mechanisms_pipeline.pdf Graphic file (type pdf)
+<use qos_mechanisms_pipeline.pdf, page 1>
+Package pdftex.def Info: qos_mechanisms_pipeline.pdf , page1 used on input line 56.
+(pdftex.def)             Requested size: 486.69327pt x 42.5338pt.
+<qos_mechanisms_pipeline.pdf, id=452, page=2, 486.69328pt x 42.5339pt>
+File: qos_mechanisms_pipeline.pdf Graphic file (type pdf)
+<use qos_mechanisms_pipeline.pdf, page 2>
+Package pdftex.def Info: qos_mechanisms_pipeline.pdf , page2 used on input line 59.
+(pdftex.def)             Requested size: 486.69327pt x 42.5338pt.
+<qos_mechanisms_pipeline.pdf, id=453, page=3, 486.69328pt x 42.5339pt>
+File: qos_mechanisms_pipeline.pdf Graphic file (type pdf)
+<use qos_mechanisms_pipeline.pdf, page 3>
+Package pdftex.def Info: qos_mechanisms_pipeline.pdf , page3 used on input line 62.
+(pdftex.def)             Requested size: 486.69327pt x 42.5338pt.
+<qos_mechanisms_pipeline.pdf, id=454, page=4, 486.69328pt x 42.5339pt>
+File: qos_mechanisms_pipeline.pdf Graphic file (type pdf)
+<use qos_mechanisms_pipeline.pdf, page 4>
+Package pdftex.def Info: qos_mechanisms_pipeline.pdf , page4 used on input line 65.
+(pdftex.def)             Requested size: 486.69327pt x 42.5338pt.
+<qos_mechanisms_pipeline.pdf, id=455, page=5, 486.69328pt x 42.5339pt>
+File: qos_mechanisms_pipeline.pdf Graphic file (type pdf)
+<use qos_mechanisms_pipeline.pdf, page 5>
+Package pdftex.def Info: qos_mechanisms_pipeline.pdf , page5 used on input line 68.
+(pdftex.def)             Requested size: 486.69327pt x 42.5338pt.
+<qos_mechanisms_pipeline.pdf, id=456, page=6, 486.69328pt x 42.5339pt>
+File: qos_mechanisms_pipeline.pdf Graphic file (type pdf)
+<use qos_mechanisms_pipeline.pdf, page 6>
+Package pdftex.def Info: qos_mechanisms_pipeline.pdf , page6 used on input line 71.
+(pdftex.def)             Requested size: 486.69327pt x 42.5338pt.
+) (./intserv_vs_diffserv.pdf_tex
+<intserv_vs_diffserv.pdf, id=457, page=1, 452.0639pt x 205.1414pt>
+File: intserv_vs_diffserv.pdf Graphic file (type pdf)
+<use intserv_vs_diffserv.pdf, page 1>
+Package pdftex.def Info: intserv_vs_diffserv.pdf , page1 used on input line 56.
+(pdftex.def)             Requested size: 452.0639pt x 205.1409pt.
+<intserv_vs_diffserv.pdf, id=458, page=2, 452.0639pt x 205.1414pt>
+File: intserv_vs_diffserv.pdf Graphic file (type pdf)
+<use intserv_vs_diffserv.pdf, page 2>
+Package pdftex.def Info: intserv_vs_diffserv.pdf , page2 used on input line 58.
+(pdftex.def)             Requested size: 452.0639pt x 205.1409pt.
+<intserv_vs_diffserv.pdf, id=459, page=3, 452.0639pt x 205.1414pt>
+File: intserv_vs_diffserv.pdf Graphic file (type pdf)
+<use intserv_vs_diffserv.pdf, page 3>
+Package pdftex.def Info: intserv_vs_diffserv.pdf , page3 used on input line 61.
+(pdftex.def)             Requested size: 452.0639pt x 205.1409pt.
+<intserv_vs_diffserv.pdf, id=460, page=4, 452.0639pt x 205.1414pt>
+File: intserv_vs_diffserv.pdf Graphic file (type pdf)
+<use intserv_vs_diffserv.pdf, page 4>
+Package pdftex.def Info: intserv_vs_diffserv.pdf , page4 used on input line 64.
+(pdftex.def)             Requested size: 452.0639pt x 205.1409pt.
+<intserv_vs_diffserv.pdf, id=461, page=5, 452.0639pt x 205.1414pt>
+File: intserv_vs_diffserv.pdf Graphic file (type pdf)
+<use intserv_vs_diffserv.pdf, page 5>
+Package pdftex.def Info: intserv_vs_diffserv.pdf , page5 used on input line 67.
+(pdftex.def)             Requested size: 452.0639pt x 205.1409pt.
+<intserv_vs_diffserv.pdf, id=462, page=6, 452.0639pt x 205.1414pt>
+File: intserv_vs_diffserv.pdf Graphic file (type pdf)
+<use intserv_vs_diffserv.pdf, page 6>
+Package pdftex.def Info: intserv_vs_diffserv.pdf , page6 used on input line 70.
+(pdftex.def)             Requested size: 452.0639pt x 205.1409pt.
+<intserv_vs_diffserv.pdf, id=463, page=7, 452.0639pt x 205.1414pt>
+File: intserv_vs_diffserv.pdf Graphic file (type pdf)
+<use intserv_vs_diffserv.pdf, page 7>
+Package pdftex.def Info: intserv_vs_diffserv.pdf , page7 used on input line 72.
+(pdftex.def)             Requested size: 452.0639pt x 205.1409pt.
+<intserv_vs_diffserv.pdf, id=464, page=8, 452.0639pt x 205.1414pt>
+File: intserv_vs_diffserv.pdf Graphic file (type pdf)
+<use intserv_vs_diffserv.pdf, page 8>
+Package pdftex.def Info: intserv_vs_diffserv.pdf , page8 used on input line 75.
+(pdftex.def)             Requested size: 452.0639pt x 205.1409pt.
+<intserv_vs_diffserv.pdf, id=465, page=9, 452.0639pt x 205.1414pt>
+File: intserv_vs_diffserv.pdf Graphic file (type pdf)
+<use intserv_vs_diffserv.pdf, page 9>
+Package pdftex.def Info: intserv_vs_diffserv.pdf , page9 used on input line 78.
+(pdftex.def)             Requested size: 452.0639pt x 205.1409pt.
+<intserv_vs_diffserv.pdf, id=466, page=10, 452.0639pt x 205.1414pt>
+File: intserv_vs_diffserv.pdf Graphic file (type pdf)
+<use intserv_vs_diffserv.pdf, page 10>
+Package pdftex.def Info: intserv_vs_diffserv.pdf , page10 used on input line 81.
+(pdftex.def)             Requested size: 452.0639pt x 205.1409pt.
+) [81 <./qos_mechanisms_pipeline.pdf> <./qos_mechanisms_pipeline.pdf
+
+pdfTeX warning: pdflatex (file ./qos_mechanisms_pipeline.pdf): PDF inclusion: multiple pdfs with page group included in a single page
+> <./qos_mechanisms_pipeline.pdf
+
+pdfTeX warning: pdflatex (file ./qos_mechanisms_pipeline.pdf): PDF inclusion: multiple pdfs with page group included in a single page
+> <./qos_mechanisms_pipeline.pdf
+
+pdfTeX warning: pdflatex (file ./qos_mechanisms_pipeline.pdf): PDF inclusion: multiple pdfs with page group included in a single page
+> <./qos_mechanisms_pipeline.pdf
+
+pdfTeX warning: pdflatex (file ./qos_mechanisms_pipeline.pdf): PDF inclusion: multiple pdfs with page group included in a single page
+> <./qos_mechanisms_pipeline.pdf
+
+pdfTeX warning: pdflatex (file ./qos_mechanisms_pipeline.pdf): PDF inclusion: multiple pdfs with page group included in a single page
+> <./intserv_vs_diffserv.pdf
+
+pdfTeX warning: pdflatex (file ./intserv_vs_diffserv.pdf): PDF inclusion: multiple pdfs with page group included in a single page
+> <./intserv_vs_diffserv.pdf
+
+pdfTeX warning: pdflatex (file ./intserv_vs_diffserv.pdf): PDF inclusion: multiple pdfs with page group included in a single page
+> <./intserv_vs_diffserv.pdf
+
+pdfTeX warning: pdflatex (file ./intserv_vs_diffserv.pdf): PDF inclusion: multiple pdfs with page group included in a single page
+> <./intserv_vs_diffserv.pdf
+
+pdfTeX warning: pdflatex (file ./intserv_vs_diffserv.pdf): PDF inclusion: multiple pdfs with page group included in a single page
+> <./intserv_vs_diffserv.pdf
+
+pdfTeX warning: pdflatex (file ./intserv_vs_diffserv.pdf): PDF inclusion: multiple pdfs with page group included in a single page
+> <./intserv_vs_diffserv.pdf
+
+pdfTeX warning: pdflatex (file ./intserv_vs_diffserv.pdf): PDF inclusion: multiple pdfs with page group included in a single page
+> <./intserv_vs_diffserv.pdf
+
+pdfTeX warning: pdflatex (file ./intserv_vs_diffserv.pdf): PDF inclusion: multiple pdfs with page group included in a single page
+> <./intserv_vs_diffserv.pdf
+
+pdfTeX warning: pdflatex (file ./intserv_vs_diffserv.pdf): PDF inclusion: multiple pdfs with page group included in a single page
+> <./intserv_vs_diffserv.pdf
+
+pdfTeX warning: pdflatex (file ./intserv_vs_diffserv.pdf): PDF inclusion: multiple pdfs with page group included in a single page
+> <./intserv_vs_diffserv.pdf
+
+pdfTeX warning: pdflatex (file ./intserv_vs_diffserv.pdf): PDF inclusion: multiple pdfs with page group included in a single page
+>] (./reti.aux) ) 
 Here is how much of TeX's memory you used:
- 31451 strings out of 474486
- 818683 string characters out of 5743755
- 1953542 words of memory out of 5000000
- 53199 multiletter control sequences out of 15000+600000
- 576223 words of font info for 82 fonts, out of 8000000 for 9000
- 1141 hyphenation exceptions out of 8191
- 96i,12n,112p,1179b,1127s stack positions out of 10000i,1000n,20000p,200000b,200000s
- <C:\Users\matte\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecbx0500.pk> <C:\Users\matte\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecti1000.pk> <C:\Users\matte\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecrm0700.pk> <C:\Users\matte\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecbx0900.pk> <C:\Users\matte\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecrm0900.pk> <C:\Users\matte\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecrm0500.pk> <C:\Users\matte\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecbx1200.pk> <C:\Users\matte\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\tcrm1000.pk> <C:\Users\matte\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecrm1000.pk> <C:\Users\matte\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecbx1000.pk> <C:\Users\matte\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecbx1440.pk> <C:\Users\matte\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecrm1200.pk> <C:\Users\matte\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecrm1728.pk><C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmex10.pfb><C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi10.pfb><C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi5.pfb><C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi7.pfb><C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi9.pfb><C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr10.pfb><C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr5.pfb><C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr7.pfb><C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr9.pfb><C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy10.pfb><C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy7.pfb><C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy9.pfb><C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/symbols/msam10.pfb>
-Output written on reti.pdf (56 pages, 2727029 bytes).
+ 33563 strings out of 476041
+ 856899 string characters out of 5793174
+ 1881388 words of memory out of 6000000
+ 53352 multiletter control sequences out of 15000+600000
+ 534353 words of font info for 84 fonts, out of 8000000 for 9000
+ 1137 hyphenation exceptions out of 8191
+ 94i,16n,92p,1174b,1560s stack positions out of 10000i,1000n,20000p,200000b,200000s
+</usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi5.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr5.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/symbols/msam10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/cm-super/sfbx0500.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/cm-super/sfbx0800.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/cm-super/sfbx0900.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/cm-super/sfbx1000.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/cm-super/sfbx1200.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/cm-super/sfbx1440.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/cm-super/sfrm0500.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/cm-super/sfrm0700.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/cm-super/sfrm0800.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/cm-super/sfrm0900.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/cm-super/sfrm1000.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/cm-super/sfrm1200.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/cm-super/sfrm1728.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/cm-super/sfti0700.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/cm-super/sfti0800.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/cm-super/sfti0900.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/cm-super/sfti1000.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/cm-super/sftt1000.pfb>
+Output written on reti.pdf (81 pages, 3499005 bytes).
 PDF statistics:
- 854 PDF objects out of 1000 (max. 8388607)
+ 613 PDF objects out of 1000 (max. 8388607)
+ 325 compressed objects within 4 object streams
  0 named destinations out of 1000 (max. 500000)
- 141 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 451 words of extra memory for PDF output out of 10000 (max. 10000000)
 

@@ -1,6 +1,6 @@
 \documentclass{article}
 
-% Ensure xcolor gets the "table" option before any package (e.g. tikz) loads xcolor
+% Ensure xcolor gets the "table" option before any package loads it
 \PassOptionsToPackage{table}{xcolor}
 
 % Encoding & fonts
@@ -18,14 +18,23 @@
 \usepackage{graphicx}
 \usepackage{float}
 
+% Colors (load once, correctly)
+\usepackage[table]{xcolor}
+
 % TikZ & PGFPlots
 \usepackage{tikz}
-\usetikzlibrary{arrows.meta, calc, positioning, shapes.geometric}
-\usepackage{pgfplots}
-\pgfplotsset{compat=1.18}  % Avoid backwards-compat warnings
+\usetikzlibrary{
+    arrows.meta,
+    calc,
+    positioning,
+    shapes.geometric,
+    shapes.symbols   % <-- NECESSARIO per la nuvola
+}
 
-% Tables & colors
-\usepackage[table]{xcolor}  % Includes \rowcolor
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+% Tables
 \usepackage{booktabs}
 
 % Custom colors
@@ -35,10 +44,18 @@
 \definecolor{fddGreen}{RGB}{100,180,140}
 \definecolor{tddGradStart}{RGB}{0,120,200}
 \definecolor{tddGradEnd}{RGB}{0,200,160}
+\definecolor{iporiginal}{RGB}{255, 204, 0}       % giallo
+\definecolor{ipencapsulated}{RGB}{0, 153, 255}   % blu
 
-% mostra e numera fino a livello subsubsection
+% Section numbering depth
 \setcounter{secnumdepth}{3}
 \setcounter{tocdepth}{3}
+
+% Better arrows (optional but recommended)
+\tikzset{
+  >={Stealth}
+}
+\usepackage{svg}
 
 \title{Reti}
 \author{Cervini Matteo}
@@ -2520,6 +2537,12 @@ MPLS è una tecnologia di commutazione che consente di instradare i pacchetti di
     \end{itemize}
 \end{itemize}
 
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{images/MPLS_architecture.png}
+     \caption{Architettura MPLS, con i componenti principali: Provider Router (P) e Provider Edge Router (PE).}
+\end{figure}
+
 \subsubsection{Componenti dell'architettura}
 
 \begin{itemize}
@@ -2947,8 +2970,13 @@ Dati & Trasmissione pacchetti & Label Swapping su LSP \\
 \end{tabular}
 \end{center}
 
+\input{fct.tex}
+
 \subsection{Calcolo dei percorsi MPLS}
 Il calcolo dei percorsi MPLS (Label Switched Path - LSP) è un processo fondamentale per garantire che il traffico venga instradato in modo efficiente e conforme ai requisiti di qualità del servizio (QoS). Questo processo si basa su informazioni dettagliate sulla topologia della rete, le risorse disponibili e le politiche amministrative, tutte raccolte nella \textbf{Traffic Engineering Database (TED)}.
+
+\input{ted.tex}
+
 \subsubsection{Traffic Engineering Database (TED)}
 
 La \textbf{Traffic Engineering Database (TED)} contiene tutte le informazioni necessarie per il calcolo dei percorsi MPLS.
@@ -3476,6 +3504,21 @@ Una VPN collega più reti locali (LAN A, LAN B, LAN C) tramite una rete geografi
     \item Sono tipicamente realizzate su Internet (rete pubblica).
 \end{itemize}
 
+\begin{table}[H]
+    \centering
+    \begin{tabular}{cc}
+    \toprule
+    \textbf{Trusted VPN} & \textbf{Secure VPN}  \\
+    \midrule
+    \cellcolor{green!30}  & \cellcolor{purple!30} \\
+    \cellcolor{green!30} Opera a livello 2 (LAN VPN, MPLS) 
+    & \cellcolor{purple!30} Opera a livello 3 (Tunneling IP, SSL/TLS) \\
+    \cellcolor{green!30}  & \cellcolor{purple!30} \\
+    Gestita da ISP & Gestita da provider specializzati o aziende \\
+    \bottomrule
+    \end{tabular}
+\end{table}
+
 \subsubsection{Hybrid VPN}
 \begin{itemize}
     \item Combinano i vantaggi delle Trusted VPN e delle Secure VPN.
@@ -3487,7 +3530,28 @@ Una VPN collega più reti locali (LAN A, LAN B, LAN C) tramite una rete geografi
     \end{itemize}
 \end{itemize}
 
-\subsection{Vantaggi delle VPN}
+\begin{table}[H]
+    \centering
+    \rowcolors{2}{gray!15}{white} % righe alternate: grigio chiaro e bianco
+    \begin{tabular}{>{\raggedright\arraybackslash}p{3.5cm} 
+                    >{\centering\arraybackslash}p{3.5cm} 
+                    >{\centering\arraybackslash}p{3.5cm} 
+                    >{\centering\arraybackslash}p{3.5cm}}
+    \toprule
+    \rowcolor{blue!20} % intestazione blu chiaro
+    \textbf{Caratteristica} & \textbf{Trusted VPN} & \textbf{Secure VPN} & \textbf{Hybrid VPN} \\
+    \midrule
+    Gestione & ISP & Provider specializzati / Aziende & ISP \\
+    QoS & Supportato & Non supportato & Supportato \\
+    Rete di base & Rete pubblica o MPLS & Internet (rete pubblica) & Rete pubblica o MPLS \\
+    Complessità di configurazione & Bassa (gestita dal provider) & Alta (configurazione aziendale) & Media (gestita dal provider) \\
+    Costo & Variabile (dipende dal provider) & Variabile (dipende dalla soluzione di cifratura) & Variabile (dipende dal provider e dalle funzionalità) \\
+    \bottomrule
+    \end{tabular}
+    \caption{Confronto tra Trusted VPN, Secure VPN e Hybrid VPN.}
+\end{table}
+
+\subsubsection{Vantaggi delle VPN}
 \begin{itemize}
     \item Riduzione dei costi rispetto a linee dedicate.
     \item Scalabilità (facile aggiunta di nuove sedi).
@@ -3495,11 +3559,1200 @@ Una VPN collega più reti locali (LAN A, LAN B, LAN C) tramite una rete geografi
     \item Flessibilità nell'utilizzo di infrastrutture pubbliche.
 \end{itemize}
 
-\subsection{Svantaggi}
+\subsubsection{Svantaggi}
 \begin{itemize}
     \item Dipendenza dalla qualità della rete pubblica (Internet).
     \item Possibili latenze variabili.
     \item Necessità di configurazioni complesse (soprattutto per Secure VPN).
 \end{itemize}
+
+\subsection{Servizio MPLS per VPN LAN}
+Soluzione per creare una VPN di livello 2 geograficamente estesa, utile per le reti dei datacenter e per connettere sedi remote. La rete MPLS lavora come se fosse un insieme di switc interconnessi, consentendo di estendere una LAN su più sedi geografiche.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{images/MPLS_VPN.png}      
+    \caption{Esempio di servizio MPLS per VPN LAN: le LAN remote sono connesse tramite una rete MPLS che funge da backbone, consentendo la trasmissione di frame Ethernet tra le sedi.}
+\end{figure}
+\begin{itemize}
+    \item I frame ethernet sono trasportati all'interno di un tunnel MPLS
+    \item I dipositivi CE lavorano a livello 2, mentre i PE si comportano come degli switch MPLS a livello 2
+    \item I CE mandano i frame ethernet ai PE
+    \item La rete MPLS inoltra i frame ethernet ricevuti dai PE verso interfacce virtuali (VLAN) che rappresentano le LAN remote
+    \item Il meccanisco di forwading lavora come una rete a livello 2, dove in caso di destinazione con indirizzo MAC conosciuto lavora in uniast, in caso sia invece sconosciuto lavora in broadcast
+    \item Viene quindi adottato un meccanisco di: \textbf{L2 learning \& forwarding }
+\end{itemize}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.2\textwidth]{images/CE_PE.png}
+\end{figure}
+
+\subsection{Tunnelling IP}
+Il tunnelling IP è una tecnica utilizzata per trasportare pacchetti IP all'interno di altri pacchetti IP, creando un tunnel virtuale tra due endpoint. Questa tecnica è spesso utilizzata per implementare VPN di livello 3, consentendo a reti remote di comunicare come se fossero parte della stessa rete locale.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{images/tunnelling_IP.png}      
+    \caption{Esempio di tunnelling IP: i pacchetti IP originali vengono incapsulati all'interno di nuovi pacchetti IP, consentendo la comunicazione tra reti remote attraverso Internet.}
+\end{figure}
+
+\begin{itemize}
+    \item Trasporto trasparente di pacchetti IP da un punto all'altro della rete.
+    \item Incapsulamento e cifratura opzionale dei pacchetti.
+    \item Utile per creare \textbf{reti IP private geograficamente distribuite} sfruttando una rete IP pubblica.
+\end{itemize}
+
+\subsubsection{Funzionamento del tunneling IP}
+\begin{enumerate}
+    \item Il \textbf{Provider Edge (PE)} incapsula i pacchetti IP provenienti dalla rete privata, includendo l'header originale.
+    \item L'indirizzo IP di destinazione del pacchetto originale (\textcolor{iporiginal}{giallo}) è un indirizzo della rete privata di un host sul segmento A'.
+    \item L'indirizzo IP di destinazione dell'header aggiunto (\textcolor{ipencapsulated}{blu}) identifica l'interfaccia PE sulla rete pubblica.
+\end{enumerate}
+
+\subsubsection{Caratteristiche principali}
+\begin{itemize}
+    \item \textbf{Efficienza e flessibilità:} meno efficiente e flessibile rispetto a MPLS, ma può essere implementato su reti IP standard senza modifiche hardware.
+    \item \textbf{Interconnessione di provider:} facilmente utilizzabile per connettere più reti IP gestite da provider differenti.
+    \item \textbf{Gestione MPLS:} la gestione dell'interconnessione è complessa con MPLS, che è solitamente gestito da un unico provider.
+\end{itemize}
+
+\section{Virtual Local Area Network (VLAN)}
+Una \textbf{Virtual Local Area Network (VLAN)} è una rete logica che raggruppa un insieme di dispositivi all'interno di una rete locale (LAN) indipendentemente dalla loro posizione fisica. Le VLAN consentono di segmentare una rete in più domini di broadcast, migliorando la sicurezza e l'efficienza della rete.
+\subsection{VLAN Ethernet(IEEE 802.1Q)}
+Il traffico delle diverse VLAN viene distinto tramite l’aggiunta di quattro byte aggiuntivi nel frame Ethernet, chiamati \textbf{VLAN TAG}:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{images/ethernet_VLAN.png}      
+\end{figure}
+
+\begin{itemize}
+    \item \textbf{VLAN ID (12 bit):} identificativo univoco della VLAN (fino a 4096 VLAN differenti)
+    \item \textbf{PRI (3 bit):} bit di priorità (secondo lo standard 802.1p)
+    \item \textbf{DEI (1 bit):} bit di \textit{discard eligibility}, che indica se il frame può essere scartato in situazioni di congestione o saturazione
+\end{itemize}
+
+\subsubsection{Configurazione delle VLAN}
+\begin{itemize}
+    \item \textbf{Switch:} le interfacce devono essere VLAN-aware, cioè capaci di distinguere il traffico appartenente a VLAN diverse.
+    \item \textbf{Terminali:} le interfacce possono essere VLAN-aware o VLAN-unaware. Nel caso in cui siano VLAN-unaware, il VLAN TAG viene aggiunto dalla porta dello switch a cui il terminale è connesso.
+\end{itemize}
+
+\subsubsection{}{Vantaggi delle VLAN}
+\begin{itemize}
+    \item \textbf{Riconfigurabilità:} facile modifica della rete senza cambiare il cablaggio fisico.
+    \item \textbf{Segregazione del traffico:}  
+    \begin{itemize}
+        \item Controllo del traffico e applicazione di Quality of Service (QoS)
+        \item Miglioramento della sicurezza
+    \end{itemize}
+\end{itemize}
+
+\section{Dispositivi di Rete}
+
+I dispositivi di rete rappresentano i \textbf{mattoni} fondamentali per costruire una moderna rete di telecomunicazioni. Essi permettono di instradare, filtrare, bilanciare e proteggere il traffico di rete. In una rete complessa, è necessario combinare diversi tipi di dispositivi per garantire efficienza, sicurezza e affidabilità.
+
+\subsection{Dispositivi per Forwarding e Routing}
+Questi dispositivi gestiscono il percorso dei dati all'interno della rete.
+
+\begin{itemize}
+    \item \textbf{Switch:} Permette di connettere più dispositivi all'interno di una stessa rete locale (LAN) e inoltrare i pacchetti sulla base degli indirizzi MAC. Gli switch operano principalmente al livello 2 e possono supportare funzionalità avanzate come VLAN, QoS e Spanning Tree Protocol (STP).
+    \item \textbf{Router:} Instrada i pacchetti tra reti differenti sulla base degli indirizzi IP. Opera a livello 3 e può implementare politiche di instradamento, NAT (Network Address Translation) e firewall base.
+    \item \textbf{Bridge:} Dispositivo più semplice degli switch, utilizzato principalmente per segmentare una rete in più collision domain. Oggi è meno comune rispetto agli switch.
+    \item \textbf{Gateway:} Dispositivo che funge da punto di accesso tra reti con protocolli diversi, ad esempio tra una rete IP e una rete non-IP.
+\end{itemize}
+
+\subsection{Dispositivi per Funzionalità Avanzate (Middleboxes)}
+Questi dispositivi forniscono funzionalità di sicurezza, ottimizzazione e gestione del traffico, altrettanto cruciali quanto il routing.
+
+\begin{itemize}
+    \item \textbf{Firewall:} Controlla e filtra il traffico di rete in ingresso e uscita secondo regole predefinite per proteggere la rete da accessi non autorizzati.
+    \item \textbf{Intrusion Detection System (IDS):} Rileva attività sospette o attacchi in corso all'interno della rete e può generare allarmi o bloccare traffico malevolo.
+    \item \textbf{Anti-DDoS:} Sistemi progettati per identificare e mitigare attacchi distribuiti di negazione del servizio (DDoS), preservando la disponibilità dei servizi.
+    \item \textbf{Load Balancer:} Distribuisce il traffico tra più server o risorse, garantendo ottimizzazione delle prestazioni, ridondanza e alta disponibilità.
+    \item \textbf{Altri dispositivi:} Possono includere Proxy, VPN Gateway, Content Delivery Network (CDN) nodes, ecc.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{images/LAN_VS_datacenter.png}      
+    \caption{Confronto tra una rete LAN tradizionale e un datacenter moderno: il datacenter utilizza tecnologie avanzate come SDN e NFV per gestire grandi volumi di traffico e fornire servizi scalabili.}
+\end{figure}
+
+\subsection{Aspetti comuni delle reti}
+Ogni dispositivo di rete tradizionale è composto da due elementi principali: il \textbf{Piano dati} e il \textbf{Piano di controllo}. Questi due piani lavorano insieme per garantire il corretto instradamento, filtraggio e gestione dei pacchetti nella rete.
+
+\subsubsection{Piano Dati}
+Il Piano dati gestisce i pacchetti individuali localmente, applicando operazioni semplici ma veloci per tutti i pacchetti in transito.
+
+\begin{itemize}
+    \item Si occupa del \textbf{movimento effettivo dei pacchetti} tra interfacce.
+    \item Esempi di operazioni:
+    \begin{itemize}
+        \item A quale interfaccia inoltrare il pacchetto?
+        \item Quali campi dell'intestazione modificare e in che modo?
+        \item Filtrare o scartare il pacchetto?
+    \end{itemize}
+    \item Queste operazioni devono essere applicate rapidamente per tutti i pacchetti che fluiscono nella rete.
+\end{itemize}
+
+\subsubsection{Piano di Controllo}
+Il Piano di Controllo gestisce i flussi di controllo e le operazioni che garantiscono il corretto funzionamento della rete da una prospettiva globale.
+
+\begin{itemize}
+    \item Determina le decisioni di instradamento e le politiche di filtraggio.
+    \item Esempi di operazioni:
+    \begin{itemize}
+        \item Quale percorso deve seguire un pacchetto tra una sorgente e una destinazione?
+        \item Quali pacchetti devono essere filtrati o bloccati?
+    \end{itemize}
+    \item Operazioni più complesse, con meno vincoli temporali e spesso richiedono coordinazione tra più dispositivi di rete.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \resizebox{0.4\textwidth}{!}{%
+    \begin{tikzpicture}[
+    box/.style={rectangle, draw=black, fill=#1, text width=10em, align=center, minimum height=3em, rounded corners},
+    arrow/.style={-{Stealth[scale=1.2]}, thick}
+    ]
+
+    % Boxes
+    \node[box=yellow!70] (control) {%
+        \textbf{Piano di controllo} \\ 
+        Operazioni di controllo e scambio di messaggi \\ 
+        tra dispositivi
+    };
+
+    \node[box=blue!30, below=2cm of control] (data) {%
+        \textbf{Piano dati} \\
+        Movimento effettivo dei pacchetti dati
+    };
+
+    % Vertical arrow
+    \draw[<->] (control.south) -- (data.north);
+
+    % Horizontal arrows
+    \draw[<->] ([xshift=-2em]control.west) -- ++(-2em,0) node[left]{Messaggi di controllo};
+    \draw[<->] ([xshift=2em]control.east) -- ++(2em,0);
+
+    \draw[<->] ([xshift=-2em]data.west) -- ++(-2em,0) node[left]{Pacchetti};
+    \draw[<->] ([xshift=2em]data.east) -- ++(2em,0);
+
+\end{tikzpicture}
+    }
+    \caption{Rappresentazione del Control Plane e Data Plane in un dispositivo di rete: il Control Plane prende decisioni di instradamento e gestione, mentre il Data Plane si occupa del forwarding dei pacchetti.}
+\end{figure}
+
+
+\subsection{Tecnologie di Rete Avanzate}
+
+\subsubsection{Software Defined Networking (SDN)}
+Il SDN separa il piano di controllo dal piano dati della rete, consentendo una gestione centralizzata e programmabile della rete. Ciò permette di configurare dinamicamente percorsi, politiche di sicurezza e QoS (Quality of Service).
+
+\subsubsection{Network Functions Virtualization (NFV)}
+NFV virtualizza le funzioni di rete tradizionalmente svolte da hardware dedicato, come firewall, router o load balancer, consentendo di eseguirle su server standard. Questo aumenta flessibilità, scalabilità e riduce i costi operativi.
+
+\subsection{Router}
+Il router è un dispositivo di rete che instrada i pacchetti tra reti differenti sulla base degli indirizzi IP. Opera a livello 3 del modello OSI e può implementare politiche di instradamento, NAT (Network Address Translation) e firewall base.
+\subsubsection{Piano Dati}
+\begin{enumerate}
+    \item \textbf{Esecuzione dei protocolli di routing:} 
+    Il router esegue protocolli di routing come OSPF (Open Shortest Path First), BGP (Border Gateway Protocol) e altri, che permettono di determinare i percorsi migliori per i pacchetti dati. Questi protocolli possono essere \emph{intra-dominio} (all'interno di una singola rete) o \emph{inter-dominio} (tra reti diverse).
+
+    \item \textbf{Scambio di messaggi tra router:} 
+    I router comunicano tra loro tramite messaggi specifici del protocollo di routing, condividendo informazioni sulle reti raggiungibili, lo stato dei link e le metriche di costo. Questo scambio consente una visione aggiornata della topologia di rete.
+
+    \item \textbf{Esecuzione di algoritmi distribuiti:} 
+    Basandosi sui dati ricevuti dagli altri router, il dispositivo esegue algoritmi distribuiti per calcolare i percorsi ottimali da ogni sorgente a ogni destinazione. Ad esempio, OSPF utilizza l'algoritmo di Dijkstra, mentre BGP utilizza algoritmi basati su policy e preferenze.
+
+    \item \textbf{Popolamento della tabella di routing:} 
+    I risultati degli algoritmi di routing vengono memorizzati nella \emph{tabella di routing} del router. Questa tabella contiene le reti conosciute, le interfacce attraverso cui raggiungerle e la metrica associata a ciascun percorso.
+
+    \item \textbf{Instradamento dei pacchetti:} 
+    Infine, il router utilizza la tabella di routing per decidere la porta (interfaccia) sulla quale inoltrare ciascun pacchetto in arrivo, garantendo che raggiunga la destinazione nel modo più efficiente possibile.
+\end{enumerate}
+
+\bigskip
+\textit{Nota:} La gestione dei protocolli di routing e l'aggiornamento della tabella sono processi continui, che consentono alla rete di adattarsi a variazioni nella topologia, guasti dei link o congestioni.
+
+\input{piano_dati_router.tex}
+
+\subsubsection{Più dettagli}
+\paragraph{Switching Fabric}
+
+Lo \emph{Switching Fabric} è l'architettura hardware ad alte prestazioni utilizzata per interconnettere le porte di ingresso (\emph{input ports}) e di uscita (\emph{output ports}) di un router o di uno switch. Le sue caratteristiche principali includono:
+
+\begin{itemize}
+    \item \textbf{Alta velocità:} consente il trasferimento rapido dei pacchetti tra le porte senza creare colli di bottiglia.
+    \item \textbf{Scalabilità:} può gestire un numero crescente di porte e flussi di traffico simultanei.
+    \item \textbf{Flessibilità:} supporta diverse topologie interne, come \emph{crossbar}, \emph{bus condiviso} o architetture multistadio.
+\end{itemize}
+
+\paragraph{Code e Algoritmi di Scheduling}
+
+Per gestire il traffico proveniente dalle varie porte, il router o lo switch utilizza \emph{code} (queues) e algoritmi di \emph{scheduling}:
+
+\begin{itemize}
+    \item \textbf{Code:} ogni porta può avere una o più code per memorizzare temporaneamente i pacchetti in attesa di essere inoltrati. Le code permettono di gestire congestioni e variazioni di traffico.
+    \item \textbf{Algoritmi di Scheduling:} definiscono l'ordine con cui i pacchetti vengono estratti dalle code e inviati alle porte di uscita. 
+    \item \textbf{Gestione della Qualità del Servizio (QoS):} grazie a code multiple e politiche di scheduling diverse, è possibile dare priorità ai pacchetti in base alla classe di traffico (ad esempio voce, video, dati), rispettando i requisiti di latenza, jitter e larghezza di banda.
+\end{itemize}
+
+\bigskip
+\textit{Nota:} Approfondiremo in seguito i dettagli specifici degli algoritmi di scheduling e delle tecniche di gestione delle code, inclusi Round-Robin, Weighted Fair Queuing e Priority Queuing.
+
+\input{router_details.tex}
+
+\subsubsection{Il processo di forwarding}
+
+Il processo di \emph{forwarding} (inoltro dei pacchetti) è gestito dal \emph{data plane} del router. Questo processo segue diversi passaggi logici per decidere su quale porta inviare un pacchetto in ingresso. I principali passaggi sono:
+
+\begin{enumerate}
+    \item \textbf{Matching:}  
+    Il router confronta l'indirizzo di destinazione del pacchetto con le voci presenti nella tabella di routing per identificare i possibili percorsi. Si verifica quale prefisso della tabella corrisponde all'indirizzo di destinazione del pacchetto.
+
+    \item \textbf{Longest Prefix Match (LPM):}  
+    Se più voci corrispondono all'indirizzo di destinazione, si sceglie quella con il prefisso più lungo (cioè quella più specifica). Questo garantisce che il pacchetto segua il percorso più accurato verso la destinazione.
+
+    \item \textbf{Preference (Priorità delle rotte):}  
+    Quando ci sono più percorsi con lo stesso prefisso, si considera la \emph{preference} della rotta. Ad esempio, una rotta statica configurata manualmente può avere priorità maggiore rispetto a una rotta appresa dinamicamente tramite un protocollo di routing.
+
+    \item \textbf{Metric (Metrica):}  
+    Se le rotte hanno la stessa preferenza, si seleziona quella con la metrica più bassa. La metrica rappresenta il "costo" del percorso, che può basarsi su numero di hop, larghezza di banda, ritardo o altri parametri.
+
+    \item \textbf{Equal Cost Multipath (ECMP):}  
+    Quando due o più percorsi hanno la stessa metrica, il router può utilizzare l’algoritmo \emph{ECMP} per distribuire il traffico tra di essi. L'algoritmo funziona così:
+    \begin{itemize}
+        \item Identifica tutti i percorsi con costo uguale verso la destinazione.
+        \item Divide i pacchetti tra questi percorsi in modo bilanciato, evitando di saturare un singolo percorso.
+        \item La distribuzione può essere fatta in base a hash su campi del pacchetto (IP di sorgente e destinazione, porta TCP/UDP, ecc.), per garantire che tutti i pacchetti di una stessa sessione seguano lo stesso percorso e si eviti il reordering.
+    \end{itemize}
+    Questo permette di sfruttare al massimo la larghezza di banda disponibile e aumentare la resilienza della rete.
+\end{enumerate}
+
+\bigskip
+\textit{Nota:} L'ECMP è particolarmente utile nelle reti a grandi dimensioni, dove più percorsi equivalenti possono essere utilizzati per bilanciare il carico e ridurre la congestione, senza richiedere complessi algoritmi di routing dinamico aggiuntivo.
+
+\subsection{Switch}
+Lo switch è un dispositivo di rete che consente di connettere più dispositivi all'interno di una stessa rete locale (LAN) e inoltrare i pacchetti sulla base degli indirizzi MAC. Gli switch operano principalmente al livello 2 del modello OSI, ma possono supportare funzionalità avanzate come VLAN, QoS e Spanning Tree Protocol (STP).
+\subsubsection{Funzionamento ideale}
+In uno scenario ideale, lo switch riceve un pacchetto da una porta di ingresso e lo inoltra direttamente alla porta di uscita corretta, senza dover eseguire operazioni complesse. Questo processo è noto come \textbf{cut-through switching} e consente di ridurre al minimo la latenza.
+
+\subsubsection{Piano dati}
+Il processo di forwarding dei frame Ethernet da parte dello switch segue questi passaggi:
+\begin{itemize}
+    \item L'indirizzo MAC di destinazione viene analizzato (parsed).
+    \item Se corrisponde esattamente a uno degli indirizzi MAC di destinazione presenti nella tabella di inoltro (forwarding table), il frame viene inoltrato sulla porta di uscita associata.
+    \item In caso contrario, il frame viene inviato in \textit{flooding} su tutte le porte disponibili, ad eccezione di quella di ingresso.
+    \item Questo meccanismo prende il nome di \textbf{inoltro} (\textit{forwarding}).
+\end{itemize}
+
+\paragraph{Flooding:} Il flooding è una tecnica utilizzata quando lo switch non conosce l'indirizzo MAC di destinazione di un frame. In questo caso, il frame viene inviato su tutte le porte dello switch, ad eccezione di quella da cui è stato ricevuto. Questo permette al frame di raggiungere la destinazione anche se lo switch non ha ancora appreso l'indirizzo MAC associato.
+
+\input{piano_dati_switch.tex}
+
+\subsubsection{Il flooding è diverso dal broadcasting}
+Il \textit{flooding} e il \textit{broadcast} possono sembrare simili perché in entrambi i casi un frame viene inviato su tutte le porte dello switch (eccetto quella di ingresso), ma la loro natura è diversa. Il flooding è un comportamento dello switch che si verifica quando non è in grado di determinare la porta di uscita corretta, tipicamente perché l'indirizzo MAC di destinazione non è presente nella tabella di inoltro; in questo caso, il frame viene replicato su tutte le porte come strategia temporanea. Il broadcast, invece, è una proprietà intrinseca del frame, che è esplicitamente destinato a tutti i dispositivi della rete tramite l'indirizzo MAC di broadcast (FF:FF:FF:FF:FF:FF); lo switch, in questo caso, inoltra il frame su tutte le porte per rispettarne la destinazione. In sintesi, il flooding dipende da una mancanza di informazione dello switch, mentre il broadcast è una scelta deliberata del mittente.
+
+\subsubsection{Piano di controllo}
+Esegue due algoritmi principali:
+
+\begin{itemize}
+    \item \textbf{Algoritmo di apprendimento (Learning):}
+    \begin{itemize}
+        \item Gli indirizzi MAC sorgente vengono utilizzati per identificare la provenienza del frame.
+        \item La tabella di inoltro viene popolata con coppie del tipo \{indirizzo MAC sorgente, porta di ingresso\}.
+        \item I frame futuri destinati a tale indirizzo MAC possono essere inoltrati direttamente dal piano dati verso la porta associata, senza necessità di flooding.
+    \end{itemize}
+
+    \item \textbf{RSTP (Rapid Spanning Tree Protocol):}
+    \begin{itemize}
+        \item Algoritmo distribuito (con protocollo associato) progettato per evitare la formazione di loop nella rete.
+        \item Disattiva selettivamente alcune porte per interrompere possibili cicli e costruire una topologia logica ad albero.
+        \item Garantisce una rete priva di loop, migliorando stabilità e tempi di convergenza rispetto allo Spanning Tree tradizionale.
+    \end{itemize}
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.4\textwidth]{images/piano_controllo_switch.png}
+\end{figure}
+
+
+\subsubsection{Piu dettagli}
+L'architettura è molto simile a quella del router. Esiste infatti un modello comune che descrive la separazione tra piano dati e piano di controllo, principio fondamentale nel funzionamento dei dispositivi di rete moderni. Questa analogia ha portato allo sviluppo dei paradigmi di \textit{Software-Defined Networking} (SDN), nei quali tale separazione viene resa esplicita e centralizzata: il piano di controllo viene spostato in un'entità logica separata (controller), mentre i dispositivi di rete si occupano principalmente del forwarding dei pacchetti. Questo approccio consente una gestione più flessibile, programmabile e scalabile della rete.
+
+\input{switch_details.tex}
+
+\subsection{MiddleBoxes}
+\textbf{Middlebox con funzionalità peculiari nel piano dati:}
+\begin{itemize}
+    \item Firewall
+    \item Intrusion Detection System (IDS)
+    \item Sistemi Anti-Distributed-Denial-of-Service (Anti-DDoS)
+    \item Load Balancer
+    \item Network Address Translation (NAT)
+\end{itemize}
+
+\textbf{Funzionalità del piano di controllo:}
+\begin{itemize}
+    \item Autenticazione (RADIUS)
+    \item Dynamic Host Configuration Protocol (DHCP)
+    \item Domain Name System (DNS)
+    \item Content Delivery Network (CDN)
+\end{itemize}
+
+\medskip
+
+I middlebox che implementano funzionalità specifiche nel piano dati richiedono spesso hardware specializzato per garantire elevate prestazioni. Questo è dovuto alla necessità di elaborare grandi volumi di traffico in tempo reale, applicando operazioni complesse come filtraggio, ispezione profonda dei pacchetti (\textit{Deep Packet Inspection}) o bilanciamento del carico, senza introdurre latenze significative nella rete.
+
+\subsection{Firewall}
+Un firewall è un dispositivo di sicurezza \textit{in-line} che implementa un insieme di regole (o politiche) sul traffico di rete. Il comportamento predefinito è generalmente quello di \textbf{scartare} (\textit{discard}) i pacchetti che non corrispondono ad alcuna regola esplicita.
+
+\medskip
+
+\subsubsection{Sintassi per definire una regola (policy)}
+\begin{itemize}
+    \item \texttt{set policy id <\#> from <zonein> to <zoneout> <addin> <addout> <protocol/port> <action>}
+\end{itemize}
+
+\begin{itemize}
+    \item \texttt{<zonein>} e \texttt{<zoneout>} rappresentano le porte fisiche (o zone) del firewall.
+    \item \texttt{<addin>} e \texttt{<addout>} indicano intervalli di indirizzi IP sorgente e destinazione.
+    \item \texttt{<action>} può essere: \texttt{accept}, \texttt{discard}, \texttt{reject} (o \textit{drop}), \texttt{syslog}.
+\end{itemize}
+
+\medskip
+
+\textbf{Esempio:}
+\begin{itemize}
+    \item \texttt{set policy id 1 from Untrusted to Trusted any any TCP/22 discard}
+    \item La porta 22 corrisponde al protocollo SSH.
+\end{itemize}
+
+\medskip
+
+\subsubsection{DMZ (Demilitarized Zone)}
+
+Una DMZ è una zona di rete intermedia tra la rete interna (\textit{Trusted}) e quella esterna (\textit{Untrusted}), utilizzata per ospitare servizi pubblici come:
+\begin{itemize}
+    \item Web server
+    \item DNS
+    \item Server di posta elettronica
+\end{itemize}
+
+Questa architettura consente di isolare i servizi esposti a Internet, riducendo i rischi per la rete interna.
+
+\medskip
+
+\subsubsection{Caratteristiche operative}
+\begin{itemize}
+    \item Le regole vengono eseguite in sequenza, dalla prima all'ultima.
+    \item I firewall moderni sono \textbf{stateful}, ovvero mantengono informazioni sullo stato delle connessioni.
+    \begin{itemize}
+        \item Esempio: un pacchetto TCP con flag SYN-ACK viene accettato solo se è stata precedentemente osservata una richiesta SYN corrispondente.
+    \end{itemize}
+\end{itemize}
+
+\medskip
+
+\subsubsection{Prestazioni}
+
+Essendo un dispositivo \textit{in-line}, il firewall deve operare direttamente sul traffico in transito, richiedendo hardware ad alte prestazioni per il piano dati. In contesti come i data center, può essere necessario gestire velocità dell'ordine dei 10 Gbps o superiori, mantenendo al contempo funzionalità avanzate di controllo e sicurezza.
+
+\input{firewall.tex}
+
+
+\subsection{Intrusion Detection System (IDS):}
+
+Un Intrusion Detection System è un dispositivo di sicurezza \textbf{non in-line} che implementa un insieme di regole per rilevare attacchi in corso sulla rete. A differenza del firewall, l'IDS non interviene direttamente sul traffico: riceve una \textbf{copia} dei pacchetti (ad esempio tramite mirroring), evitando così impatti sulle prestazioni del piano dati.
+
+Questo approccio consente di eseguire operazioni di analisi più complesse, che sarebbero troppo onerose se effettuate in tempo reale su un dispositivo in-line.
+
+
+\subsubsection{Sintassi di una regola (Snort)}
+\begin{itemize}
+    \item \texttt{<action> <protocol> <IP> <port> -> <IP> <port> <options>}
+\end{itemize}
+
+\begin{itemize}
+    \item \texttt{<action>}: \texttt{pass}, \texttt{alert}, \texttt{log}, \texttt{drop}, \texttt{reject}
+    \item \texttt{<protocol>}: TCP, UDP, ICMP, IP
+    \item \texttt{<IP>} e \texttt{<port>}: intervalli di indirizzi IP e porte
+    \item \texttt{<options>}: specificano criteri avanzati di analisi
+\end{itemize}
+
+\subsubsection{Tipologie di opzioni}
+\begin{itemize}
+    \item \textbf{General}: generano o inviano messaggi specifici all'amministratore (es. alert).
+    \item \textbf{Payload detection}: analizzano il contenuto del pacchetto (\textit{payload}) per individuare firme di attacchi.
+    \item \textbf{Non-payload detection}: analizzano gli header dei pacchetti (es. campi IP come TTL, frammentazione, opzioni, lunghezza).
+    \item \textbf{Post-detection}: azioni eseguite dopo il rilevamento di una condizione sospetta.
+\end{itemize}
+
+\subsubsection{Esempio di regola IDS (Snort)}
+
+\begin{verbatim}
+alert TCP any 21 -> 10.199.12.8 any (msg: "FTP Traffic Detected");
+\end{verbatim}
+
+\medskip
+
+\paragraph{Spiegazione:}
+\begin{itemize}
+    \item \texttt{alert}: azione da eseguire quando la regola viene soddisfatta (generare un avviso).
+    \item \texttt{TCP}: protocollo da monitorare.
+    \item \texttt{any 21}: qualsiasi indirizzo IP sorgente con porta 21 (porta standard FTP).
+    \item \texttt{-> 10.199.12.8 any}: pacchetti diretti all'indirizzo IP 10.199.12.8 su qualsiasi porta di destinazione.
+    \item \texttt{(msg: "FTP Traffic Detected")}: messaggio generato per l'amministratore quando la regola viene attivata.
+\end{itemize}
+
+Questo esempio mostra come l'IDS possa rilevare traffico FTP in ingresso verso un host specifico e notificare l'amministratore, senza interferire direttamente con il flusso dei pacchetti.
+
+\subsubsection{Osservazioni}
+
+Poiché l'IDS non blocca direttamente il traffico, il suo ruolo è principalmente quello di \textbf{monitoraggio e rilevamento}. Spesso viene utilizzato in combinazione con altri dispositivi (come firewall o IPS) per costruire un sistema di sicurezza più completo e reattivo.
+
+\input{IDS.tex}
+
+\subsection{Anti-DDoS}
+\subsubsection{DDoS (Distributed Denial of Service)}
+
+Un attacco DDoS è un tipo di attacco informatico che tenta di esaurire le risorse della vittima, che possono essere:
+\begin{itemize}
+    \item Risorse del server (CPU, memoria, connessioni)
+    \item Larghezza di banda della rete
+\end{itemize}
+
+\subsubsection{Sistemi anti-DDoS}
+
+Esistono due principali approcci per mitigare gli attacchi DDoS:
+
+\begin{enumerate}
+    \item \textbf{ISP-based:} il servizio è fornito nativamente dall'Internet Service Provider, spesso dietro pagamento di una tariffa aggiuntiva. L'ISP monitora e filtra il traffico malevolo prima che raggiunga il cliente.
+    
+    \item \textbf{Cloud-based:} tutto il traffico in ingresso viene deviato verso un provider cloud specializzato, che lo analizza e lo ``pulisce'', permettendo solo al traffico legittimo di raggiungere il destinatario finale.
+\end{enumerate}
+
+Questi sistemi sono fondamentali per garantire la continuità dei servizi in ambienti ad alta esposizione, come siti web pubblici, servizi online e data center, dove un attacco DDoS potrebbe avere conseguenze gravi.
+
+\vspace{0.5em}
+La figura seguente illustra l'architettura tipica di un sistema anti-DDoS ibrido, con protezione a livello ISP e a livello cloud.
+
+\input{DDoS.tex}
+
+\subsection{Load balancer}
+\begin{itemize}
+    \item \textbf{La persistenza della sessione deve essere garantita} \\
+    In molti scenari applicativi (ad esempio applicazioni web con autenticazione), è fondamentale che tutte le richieste appartenenti alla stessa sessione utente vengano gestite dallo stesso server backend. Questo evita problemi legati alla perdita dello stato (session state) quando i server non condividono informazioni tra loro. \\
+    La persistenza può essere implementata tramite:
+    \begin{itemize}
+        \item \textbf{IP affinity}: associazione delle richieste allo stesso server in base all’indirizzo IP sorgente del client (soluzione semplice ma poco robusta in presenza di NAT o proxy).
+        \item \textbf{Cookie di sessione}: il Load Balancer inserisce o utilizza cookie per identificare la sessione e instradare correttamente le richieste successive.
+        \item \textbf{Session store condiviso}: alternativa alla persistenza, in cui lo stato della sessione è memorizzato in un sistema centralizzato (es. database o cache distribuita), permettendo a qualsiasi server di gestire la richiesta.
+    \end{itemize}
+
+    \item \textbf{Sono necessari algoritmi di bilanciamento del carico} \\
+    Il Load Balancer deve distribuire le richieste tra i server in modo efficiente, garantendo prestazioni elevate e alta disponibilità del sistema.
+
+    \begin{itemize}
+        \item \textbf{Algoritmi rigidi (statici)}: non tengono conto dello stato attuale dei server.
+        \begin{itemize}
+            \item \textbf{Round Robin}: distribuzione ciclica delle richieste tra i server.
+            \item \textbf{Weighted Round Robin}: variante in cui ogni server riceve un numero di richieste proporzionale alla sua capacità.
+        \end{itemize}
+        
+        \item \textbf{Algoritmi adattivi (dinamici)}: prendono decisioni basate sulle condizioni correnti del sistema.
+        \begin{itemize}
+            \item \textbf{Least Connections}: invia le richieste al server con il minor numero di connessioni attive.
+            \item \textbf{Least Response Time}: seleziona il server con il tempo di risposta più basso.
+            \item \textbf{Resource-based}: utilizza metriche come CPU, memoria o I/O per scegliere il server meno carico.
+            \item \textbf{Feedback dal Load Balancer}: il bilanciatore monitora direttamente le performance osservate (latenza, errori).
+        \end{itemize}
+    \end{itemize}
+
+    \item \textbf{Considerazioni aggiuntive}
+    \begin{itemize}
+        \item \textbf{Scalabilità}: il sistema deve poter aggiungere o rimuovere server senza interruzioni (scaling orizzontale).
+        \item \textbf{Fault tolerance}: il Load Balancer deve rilevare automaticamente server non disponibili ed escluderli.
+        \item \textbf{Health checks}: controlli periodici per verificare lo stato dei server backend.
+        \item \textbf{Distribuzione geografica}: possibilità di utilizzare più Load Balancer distribuiti per ridurre la latenza globale.
+    \end{itemize}
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \resizebox{0.5\textwidth}{!}{
+        \input{load_balancer.pdf_tex}
+    }
+\end{figure}
+
+\section{Tecnologie di Rete Avanzate (SDN, NFV)}
+Le tecnologie di rete avanzate, come Software Defined Networking (SDN) e Network Functions Virtualization (NFV), rappresentano un'evoluzione significativa nell'architettura e nella gestione delle reti di telecomunicazioni. Questi paradigmi introducono una maggiore flessibilità, programmabilità e scalabilità, consentendo agli operatori di rete di adattarsi rapidamente alle esigenze dinamiche del traffico e dei servizi.
+
+\subsection{Architettura Tradizionale delle Reti}
+
+\begin{itemize}
+    \item Tutti i dispositivi di rete tradizionali (router, switch) includono:
+    \begin{itemize}
+        \item Un \textbf{control plane} (piano di controllo), tipicamente \textbf{distribuito}
+        \item Un \textbf{data plane} (piano dati), composto da:
+        \begin{itemize}
+            \item Tabelle di inoltro (\textit{forwarding tables})
+            \item Interconnessioni tra le porte
+        \end{itemize}
+    \end{itemize}
+\end{itemize}
+
+\subsubsection{Relazione tra Control Plane e Data Plane}
+
+\begin{itemize}
+    \item Il \textbf{control plane} è \textbf{logicamente separato} dal \textbf{data plane}
+    \item Tuttavia, essi sono \textbf{fisicamente co-localizzati} nello stesso dispositivo
+\end{itemize}
+
+\subsubsection{Ruolo del Control Plane}
+
+\begin{itemize}
+    \item Il control plane ha il compito di:
+    \begin{itemize}
+        \item Calcolare le decisioni di inoltro (es. routing)
+        \item Popolare correttamente le tabelle del data plane
+    \end{itemize}
+\end{itemize}
+
+\subsubsection{Limiti dell'Architettura Tradizionale}
+
+\begin{itemize}
+    \item \textbf{Scarsa flessibilità}: modifiche richiedono aggiornamenti su ogni dispositivo
+    \item \textbf{Complessità gestionale}: controllo distribuito difficile da coordinare
+    \item \textbf{Scalabilità limitata}
+    \item \textbf{Innovazione lenta}: forte dipendenza dai vendor hardware
+\end{itemize}
+
+\subsection{Software Defined Networking (SDN)}
+Il Software Defined Networking (SDN) è un'architettura di rete che separa il piano di controllo dal piano dati, consentendo una gestione centralizzata e programmabile della rete. In un'architettura SDN, il piano di controllo è gestito da un controller software, mentre i dispositivi di rete (switch, router, firewall) si occupano principalmente del forwarding dei pacchetti.
+\begin{itemize}
+    \item Separazione tra \textbf{control plane} e \textbf{data plane}
+    \begin{itemize}
+        \item Separazione \textit{fisica} (non solo logica)
+    \end{itemize}
+    \item Il comportamento della rete diventa \textbf{programmabile}
+\end{itemize}
+
+\subsection{Architettura SDN}
+
+L'architettura SDN è composta da tre livelli principali:
+
+\begin{enumerate}
+    \item \textbf{Application Layer}
+    \item \textbf{Control Layer}
+    \item \textbf{Infrastructure Layer}
+\end{enumerate}
+
+\subsubsection{SDN Controller}
+\begin{itemize}
+    \item Entità centralizzata software
+    \item Implementata su hardware generico (\textit{commodity hardware})
+    \item Fornisce una visione globale della rete
+    \item Costituisce il \textbf{control plane}
+    \item Spesso chiamato \textbf{Network Operating System (NOS)}
+\end{itemize}
+
+\subsubsection{Northbound Interfaces (NBIs)}
+\begin{itemize}
+    \item Interfacce tra controller SDN e applicazioni
+    \item Consentono alle applicazioni di:
+    \begin{itemize}
+        \item Definire il comportamento della rete
+        \item Richiedere servizi di rete
+    \end{itemize}
+\end{itemize}
+
+\subsubsection{Applicazioni}
+\begin{itemize}
+    \item Programmi software che definiscono politiche e logiche di rete
+    \item Implementano funzioni avanzate, ad esempio:
+    \begin{itemize}
+        \item Load balancing
+        \item Firewall
+        \item Routing QoS
+    \end{itemize}
+\end{itemize}
+
+\subsubsection{Southbound Interfaces (SBIs)}
+\begin{itemize}
+    \item Interfacce tra controller e dispositivi di rete
+    \item Permettono il controllo diretto degli switch
+    \item Esempio: \textbf{OpenFlow}
+\end{itemize}
+
+\subsubsection{Data Plane e Flow Tables}
+\begin{itemize}
+    \item Gli switch sono dispositivi "semplici" (forwarding devices)
+    \item Contengono \textbf{flow tables} (o \textit{match-action tables})
+    \item Le tabelle sono:
+    \begin{itemize}
+        \item Popolate dal controller tramite SBIs
+        \item Basate sul paradigma \textbf{match + action}
+    \end{itemize}
+\end{itemize}
+
+\subsection{Paradigma Match-Action}
+
+Il comportamento degli switch si basa su regole:
+\begin{itemize}
+    \item \textbf{Match}: confronto dei campi del pacchetto (es. IP, porta, protocollo)
+    \item \textbf{Action}: azione da eseguire (inoltro, drop, modifica header, ecc.)
+\end{itemize}
+
+\subsubsection{Vantaggi principali}
+\begin{itemize}
+    \item Maggiore \textbf{flessibilità} e \textbf{programmabilità}
+    \item Gestione centralizzata
+    \item Più facile implementazione di politiche complesse
+    \item Migliore adattabilità ai cambiamenti della rete
+\end{itemize}
+
+\subsubsection{Servizi di controllo generici}
+Il controller può fornire servizi di base come:
+\begin{itemize}
+    \item Topology discovery
+    \item Monitoraggio della rete
+    \item Gestione dei flussi
+\end{itemize}
+
+\subsubsection{Collegamento tra l'Architettura Tradizionale e SDN}
+
+\begin{itemize}
+    \item Nell'approccio tradizionale:
+    \begin{itemize}
+        \item Control plane distribuito e integrato nei dispositivi
+    \end{itemize}
+    \item In SDN:
+    \begin{itemize}
+        \item Control plane centralizzato e separato fisicamente
+        \item Data plane semplificato (switch "intelligenti" delegati al controller)
+    \end{itemize}
+\end{itemize}
+
+\subsection{OpenFlow switch}
+\begin{itemize}
+    \item Dispositivo di rete che implementa il protocollo OpenFlow
+    \item Contiene una o più flow tables
+    \item Riceve istruzioni dal controller SDN per popolare le flow tables
+    \item Esegue azioni sui pacchetti in base alle regole definite nelle flow tables
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \resizebox{0.4\textwidth}{!}{
+        \input{openflow_switch_architecture.pdf_tex}
+    }
+\end{figure}
+
+\subsubsection{Control Channel}
+
+\begin{itemize}
+    \item Il termine \textbf{``switch''} è usato in modo generico:
+    \begin{itemize}
+        \item Non si limita alle sole funzionalità di livello 2 (L2)
+    \end{itemize}
+
+    \item Il \textbf{canale OpenFlow} gestisce la comunicazione con uno o più controller SDN
+    \begin{itemize}
+        \item Riceve le \textbf{flow rules} (o \textit{flow entries}) dal controller
+        \item Inserisce tali regole nelle \textbf{flow tables}
+        \item Genera messaggi da inviare al controller (es. eventi, statistiche)
+    \end{itemize}
+
+    \item \textbf{Definizione di flow}:
+    \begin{itemize}
+        \item Un \textit{flow} è un insieme di pacchetti che condividono lo stesso insieme di campi (match)
+    \end{itemize}
+\end{itemize}
+
+\subsubsection{Tables}
+\paragraph{Flow Tables}
+
+\begin{itemize}
+    \item Le \textbf{flow tables} sono organizzate come una \textbf{pipeline}
+    \begin{itemize}
+        \item Ogni pacchetto attraversa più tabelle in sequenza
+        \item Migliorano le prestazioni e la flessibilità
+    \end{itemize}
+\end{itemize}
+
+\paragraph{Group Table}
+
+\begin{itemize}
+    \item Gestisce comportamenti avanzati di inoltro
+    \item Supporta funzionalità come:
+    \begin{itemize}
+        \item Multicast
+        \item Load balancing
+        \item Failover
+    \end{itemize}
+    \item Contiene \textbf{gruppi di azioni} applicate a livello aggregato
+    \begin{itemize}
+        \item Es: invio del traffico su più interfacce di uscita
+    \end{itemize}
+\end{itemize}
+
+\paragraph{Meter Table}
+
+\begin{itemize}
+    \item Utilizzata per la raccolta di statistiche e il controllo del traffico
+    \item Contiene i cosiddetti \textbf{meters}
+    \begin{itemize}
+        \item Permettono di implementare politiche di \textbf{Quality of Service (QoS)}
+        \item Esempio: \textit{rate limiting}
+    \end{itemize}
+\end{itemize}
+
+\subsubsection{Sintesi del funzionamento}
+
+\begin{itemize}
+    \item Il controller SDN:
+    \begin{itemize}
+        \item Definisce le regole di forwarding
+        \item Le invia allo switch tramite il canale OpenFlow
+    \end{itemize}
+    \item Lo switch:
+    \begin{itemize}
+        \item Applica le regole tramite flow tables
+        \item Usa group e meter tables per funzionalità avanzate
+    \end{itemize}
+\end{itemize}
+
+\subsection{Flow Tables}
+
+\begin{itemize}
+    \item Solo la \textbf{Flow Table 0 (FT\_0)} è obbligatoria
+    \item I pacchetti attraversano le flow tables in ordine crescente:
+    \begin{itemize}
+        \item FT\_0 $\rightarrow$ FT\_1 $\rightarrow$ FT\_2 $\rightarrow \cdots$
+    \end{itemize}
+\end{itemize}
+
+\paragraph{Entità associate al pacchetto:}
+
+Durante l'attraversamento della pipeline, due elementi fondamentali sono associati al pacchetto:
+
+\begin{itemize}
+    \item \textbf{Metadata}
+    \begin{itemize}
+        \item Informazioni ausiliarie per il processing
+        \item \textbf{Non fanno parte dell'header del pacchetto}
+    \end{itemize}
+
+    \item \textbf{Action Set}
+    \begin{itemize}
+        \item Lista di azioni da eseguire successivamente
+        \item Applicate in una fase finale della pipeline
+        \item Esempio: aggiunta di etichette (label)
+    \end{itemize}
+\end{itemize}
+
+\subsubsection{Struttura di una Flow Entry}
+
+Ogni entry nella flow table è composta da:
+
+\begin{itemize}
+    \item \textbf{Match fields} (campi di matching)
+    \item \textbf{Instructions / Actions}
+    \item \textbf{Counters} (statistiche)
+    \item \textbf{Priority} (priorità della regola)
+\end{itemize}
+
+\subsubsection{Priorità}
+
+\begin{itemize}
+    \item Le flow rules sono ordinate per \textbf{priorità}
+    \item In caso di più match:
+    \begin{itemize}
+        \item Viene scelta la regola con priorità più alta
+    \end{itemize}
+\end{itemize}
+
+\subsubsection{Matching Fields}
+
+I campi di matching possono includere informazioni fino al livello 4 (L4):
+
+\begin{itemize}
+    \item \textbf{Livello 2 (Ethernet)}
+    \begin{itemize}
+        \item IN\_PORT, ETH\_SRC, ETH\_DST, ETH\_TYPE
+        \item VLAN\_VID, VLAN\_PCP
+    \end{itemize}
+
+    \item \textbf{Livello 3 (IP)}
+    \begin{itemize}
+        \item IPV4\_SRC, IPV4\_DST
+        \item IPV6\_SRC, IPV6\_DST, IPV6\_FLABEL
+        \item IP\_PROTO, IP\_DSCP, IP\_ECN
+    \end{itemize}
+
+    \item \textbf{Livello 4 (Trasporto)}
+    \begin{itemize}
+        \item TCP\_SRC, TCP\_DST, TCP\_FLAGS
+        \item UDP\_SRC, UDP\_DST
+        \item ICMPV4\_TYPE, ICMPV4\_CODE
+    \end{itemize}
+
+    \item \textbf{Altri}
+    \begin{itemize}
+        \item MPLS\_LABEL
+    \end{itemize}
+\end{itemize}
+
+\subsubsection{Instructions e Actions}
+
+\paragraph{Instructions:}
+
+Le \textbf{instructions} definiscono come gestire il pacchetto nella pipeline:
+
+\begin{itemize}
+    \item APPLY\_ACTIONS: esegue immediatamente le azioni
+    \item WRITE\_ACTIONS: aggiunge azioni all'action set
+    \item CLEAR\_ACTIONS: svuota l'action set
+    \item GO\_TO\_TABLE: passa alla tabella successiva
+\end{itemize}
+
+\paragraph{Actions:}
+
+Le \textbf{actions} sono le operazioni effettive sul pacchetto:
+
+\begin{itemize}
+    \item OUTPUT: inoltra il pacchetto a una porta o al controller
+    \item DROP: scarta il pacchetto
+    \item SET-QUEUE: assegna una coda di uscita
+    \item PUSH-TAG / POP-TAG:
+    \begin{itemize}
+        \item Aggiunge o rimuove tag (es. VLAN, MPLS)
+    \end{itemize}
+    \item SET-FIELD: modifica un campo dell’header
+    \item COPY-FIELD: copia un campo
+    \item CHANGE-TTL: modifica il TTL
+\end{itemize}
+
+\subsubsection{Sintesi operativa}
+
+\begin{itemize}
+    \item Il pacchetto entra in FT\_0
+    \item Viene effettuato il \textbf{matching}
+    \item Si applicano \textbf{instructions} e si aggiorna l’action set
+    \item Il pacchetto può:
+    \begin{itemize}
+        \item Passare a una tabella successiva
+        \item Essere inoltrato
+        \item Essere scartato
+    \end{itemize}
+\end{itemize}
+
+\subsection{Recap: Comportamento ad Alto Livello}
+
+Il funzionamento complessivo di una rete SDN può essere riassunto nei seguenti passi:
+
+\begin{enumerate}
+    \item L'\textbf{amministratore di rete} sviluppa applicazioni utilizzando le \textbf{Northbound Interfaces (NBIs)}
+    \begin{itemize}
+        \item Comandi ad alto livello
+        \item Definizione di politiche di rete (es. QoS, sicurezza)
+    \end{itemize}
+
+    \item Il \textbf{controller SDN} traduce tali comandi in:
+    \begin{itemize}
+        \item Insiemi di \textbf{flow rules}
+    \end{itemize}
+
+    \item Le flow rules vengono inviate agli switch tramite le \textbf{Southbound Interfaces (SBIs)}
+    \begin{itemize}
+        \item Popolano le \textbf{flow tables}
+        \item Garantendo il comportamento desiderato della rete
+    \end{itemize}
+\end{enumerate}
+
+\subsection{Configurazione delle Flow Tables}
+
+\subsubsection{Configurazione Proattiva}
+
+\begin{itemize}
+    \item Le flow tables sono configurate \textbf{all’avvio}
+    \item Contengono regole \textbf{statiche}
+    \item Nessuna modifica a runtime
+\end{itemize}
+
+\subsubsection{Configurazione Reattiva}
+
+\begin{itemize}
+    \item Le flow tables sono inizialmente \textbf{vuote}
+    \item Quando arriva un pacchetto senza match:
+    \begin{itemize}
+        \item Evento \textbf{NO\_MATCH}
+        \item Il pacchetto viene inviato al controller (\textit{packet-in})
+    \end{itemize}
+    \item Il controller installa dinamicamente nuove regole
+\end{itemize}
+
+\subsubsection{Configurazione Ibrida}
+
+\begin{itemize}
+    \item Approccio più comune: \textbf{proattivo + reattivo}
+    \begin{itemize}
+        \item Regole iniziali per flussi noti
+        \item Regole dinamiche per flussi sconosciuti
+    \end{itemize}
+
+    \item Problema critico:
+    \begin{itemize}
+        \item Evitare il \textbf{flooding} del controller
+        \item Troppi pacchetti sconosciuti possono degradare le prestazioni
+    \end{itemize}
+\end{itemize}
+
+\subsection{SD-WAN (Software-Defined WAN)}
+
+\begin{itemize}
+    \item Tecnologia introdotta intorno al 2014
+    \item Estende i principi SDN alle reti WAN
+\end{itemize}
+
+\subsubsection{Obiettivo}
+
+\begin{itemize}
+    \item Ridurre i costi della connettività WAN
+    \item Mantenere buoni livelli di \textbf{QoS}
+\end{itemize}
+
+\subsubsection{Idea principale}
+
+\begin{itemize}
+    \item Uso combinato di connessioni Internet eterogenee:
+    \begin{itemize}
+        \item xDSL
+        \item 4G/5G
+        \item PON
+    \end{itemize}
+    \item Miglioramento probabilistico delle prestazioni
+\end{itemize}
+
+\subsubsection{Componenti}
+
+\begin{itemize}
+    \item \textbf{SD-WAN box} (CPE) in ogni sede
+    \item \textbf{Controller SD-WAN} centrale
+\end{itemize}
+
+\subsubsection{Vantaggi}
+
+\begin{itemize}
+    \item Più economico rispetto a MPLS
+    \item Può essere complementare a reti MPLS
+\end{itemize}
+
+\subsection{Limiti di OpenFlow}
+
+\begin{itemize}
+    \item Pipeline del data plane \textbf{non flessibile}
+    \item Limitazioni hardware:
+    \begin{itemize}
+        \item Nuovi campi di matching $\Rightarrow$ modifica hardware
+        \item Nuovi protocolli $\Rightarrow$ aggiornamenti complessi
+    \end{itemize}
+\end{itemize}
+
+\subsection{Data Plane Programming}
+
+\begin{itemize}
+    \item Evoluzione dell'SDN: programmabilità anche del \textbf{data plane}
+    \item Non solo controllo, ma anche elaborazione dei pacchetti
+\end{itemize}
+
+\subsubsection{Architetture}
+
+\begin{itemize}
+    \item \textbf{PISA} (Protocol Independent Switch Architecture, 2014)
+    \item \textbf{PSA} (Portable Switch Architecture, 2018)
+\end{itemize}
+
+\subsubsection{Caratteristiche}
+
+\begin{itemize}
+    \item Parser dei pacchetti \textbf{programmabile}
+    \item Struttura delle tabelle \textbf{flessibile}
+    \item Possibilità di:
+    \begin{itemize}
+        \item Aggiungere/rimuovere header
+        \item Modificare i campi
+        \item Operazioni \textbf{stateful}
+    \end{itemize}
+\end{itemize}
+
+\subsubsection{Linguaggio P4}
+
+\begin{itemize}
+    \item Linguaggio \textbf{domain-specific} per programmare il data plane
+    \item Standard de-facto per pipeline programmabili
+\end{itemize}
+
+\paragraph{An example: In-band Network Telemetry(NT)}
+\begin{itemize}
+    \item NT è una funzionalità avanzata che consente di raccogliere informazioni dettagliate sul percorso dei pacchetti attraverso la rete.
+    \item Con P4, è possibile programmare il data plane per inserire informazioni di telemetria direttamente nei pacchetti, senza la necessità di strumenti esterni.
+\end{itemize}
+
+\section{Network Function Virtualization (NFV)}
+
+\subsection{Introduzione}
+La \textbf{Network Function Virtualization (NFV)} è un paradigma innovativo introdotto nel 2013 che rivoluziona il modo in cui le funzioni di rete vengono implementate.
+
+NFV consente di \textbf{disaccoppiare l'hardware dal software} nell'implementazione delle Network Functions (NFs). In questo modello:
+\begin{itemize}
+    \item Hardware generico (commodity hardware) viene utilizzato al posto di dispositivi dedicati
+    \item Le funzionalità di rete vengono implementate come software specializzato
+    \item Nascono così le \textbf{Virtual Network Functions (VNFs)}
+\end{itemize}
+
+\subsection{Vantaggi}
+L'adozione di NFV comporta diversi benefici:
+\begin{itemize}
+    \item \textbf{Riduzione dei costi} (meno hardware proprietario)
+    \item \textbf{Maggiore flessibilità} (deployment dinamico delle funzioni)
+    \item \textbf{Scalabilità elevata} (scale-up e scale-out su richiesta)
+    \item \textbf{Riduzione del time-to-market} per nuovi servizi
+\end{itemize}
+
+\subsection{Control Plane vs Data Plane}
+NFV è particolarmente adatta alla virtualizzazione di alcune componenti della rete:
+
+\paragraph{Control Plane}
+\begin{itemize}
+    \item Ben adatto alla virtualizzazione tramite NFV
+    \item Richiede \textbf{velocità di elaborazione relativamente basse}
+    \item Le operazioni sono generalmente \textbf{più complesse} dal punto di vista logico
+\end{itemize}
+
+\paragraph{Data Plane}
+\begin{itemize}
+    \item Meno adatto alla virtualizzazione su hardware generico
+    \item Richiede \textbf{altissime velocità di processamento dei pacchetti}
+    \item Le performance dei commodity hardware possono essere insufficienti
+    \item Tuttavia, \textbf{switch programmabili} (es. P4) possono offrire prestazioni adeguate
+\end{itemize}
+
+\subsection{NFV nel contesto dell'evoluzione delle reti}
+NFV rappresenta un passo fondamentale verso:
+\begin{itemize}
+    \item \textbf{Cloudification della rete} (rete come servizio distribuito su infrastrutture cloud)
+\end{itemize}
+
+In parallelo:
+\begin{itemize}
+    \item \textbf{Software Defined Networking (SDN)} rappresenta il primo passo verso la \textbf{softwarizzazione della rete}
+\end{itemize}
+
+\subsection{Considerazioni Finali}
+L'integrazione tra NFV e SDN abilita:
+\begin{itemize}
+    \item Reti più programmabili
+    \item Automazione avanzata
+    \item Gestione centralizzata e dinamica
+\end{itemize}
+
+\section{Quality of Service (QoS)}
+
+\subsection{Definizione di QoS}
+Il QoS (Quality of Service) è un indicatore che misura la qualità del servizio
+rispetto alle aspettative dell'utente. È associato ai servizi di rete e ai flussi
+di traffico.
+
+Dipende dai seguenti parametri:
+\begin{itemize}
+    \item Banda disponibile
+    \item Ritardo (delay)
+    \item Perdita di pacchetti
+    \item Probabilità di blocco
+    \item Tempo di instaurazione della connessione
+\end{itemize}
+
+\subsection{Quality of service vs quality of experience}
+\begin{itemize}
+    \item QoS: misura oggettiva basata su parametri tecnici
+    \item QoE: misura soggettiva basata sulla percezione dell'utente
+\end{itemize}
+
+Il QoS può essere:
+\begin{itemize}
+    \item Assoluto (es. delay $<$ 20 ms)
+    \item Relativo (priorità tra flussi)
+\end{itemize}
+
+\subsection{Modello Internet}
+Le reti IP adottano il modello \textit{best effort}, senza garanzie di qualità.
+
+Tecnologie per QoS:
+\begin{itemize}
+    \item MPLS
+    \item DiffServ
+    \item IntServ
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \resizebox{0.5\textwidth}{!}{
+        \input{qos_overview_diagram.pdf_tex}
+    }
+\end{figure}
+
+
+\subsection{Caratteristiche del traffico}
+Il traffico Internet è \textit{bursty} (a raffiche).
+
+\subsection{Tipi di servizi}
+\begin{itemize}
+    \item Real-time: sensibili al ritardo (es. VoIP)
+    \item Elastici: sensibili alle perdite (es. Web browsing)
+\end{itemize}
+
+\subsection{Meccanismi QoS}
+\begin{enumerate}
+    \item Identificazione dei flussi
+    \item Traffic engineering
+    \item Call Admission Control (CAC)
+    \item Segnalazione delle risorse
+    \item Regolazione del traffico
+    \item Scheduling
+    \item Over-provisioning
+\end{enumerate}
+
+\begin{figure}[H]
+    \centering
+    \resizebox{0.5\textwidth}{!}{
+        \input{qos_mechanisms_pipeline.pdf_tex}
+    }
+\end{figure}
+
+
+\subsection{Tecniche principali}
+\begin{itemize}
+    \item Traffic Regulation
+    \item Scheduling
+    \item Call Admission Control
+\end{itemize}
+
+\subsection{Modelli QoS}
+\begin{itemize}
+    \item Integrated Services (IntServ)
+    \item Differentiated Services (DiffServ)
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \resizebox{0.5\textwidth}{!}{
+        \input{intserv_vs_diffserv.pdf_tex}
+    }
+\end{figure}
+
 \end{document}
 

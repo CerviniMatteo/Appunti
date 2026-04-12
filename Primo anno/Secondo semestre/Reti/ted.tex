@@ -1,0 +1,36 @@
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[
+    box/.style={draw, rectangle, minimum width=3cm, minimum height=1cm, align=center},
+    bigbox/.style={draw, rectangle, minimum width=10cm, minimum height=6cm},
+    arrow/.style={->, thick},
+    darrow/.style={<->, thick}
+    ]
+
+    % Outer box
+    \node[bigbox, minimum width=12cm] (outer) {};
+
+    % Nodes
+    \node[box, fill=yellow!40] (routingdb) at (-4,2) {Routing\\Database};
+    \node[box, fill=orange!60, minimum width=6cm] (trafficdb) at (2.5,2) {Traffic Eng.\\Database};
+    \node[box, fill=yellow!40, minimum width=6cm] (igp) at (-2.5,0) {IGP Routing (OSPF)};
+    \node[box, fill=orange!60] (signal) at (4,0) {Signalling\\(control)};
+    \node[box, fill=gray!30, minimum width=11cm] (forward) at (0,-2) {Packet Forwarding};
+
+    % Internal arrows
+    \draw[->] (2.5, 4) -- (2.5, 2.5)  {};
+    \draw[->] (-4, 0.5) -- (-4, 1.5)  {};
+    \draw[<->] (0, 0.5) -- (0, 1.5)  {};
+    \draw[<->] (1.5, -1.5) -- (1.5,  1.5)  {};
+    \draw[<->] (4, 0.5) -- (4, 1.5)  {};
+    \draw[<->] (-2.5, -1.5) -- (-2.5, -0.5)  {};
+
+    % External arrows and labels
+    \draw[<->] (-10,0) -- (-5.5,0) node[midway, above] {Routing updates};;
+    \draw[arrow, dashed] (-10,-2) -- (-5.5,-2) node[midway, above] {Packets};
+    \draw[arrow, dashed] (5.5,-2) -- (8,-2) node[midway, above] {Packets};
+    \draw[<->] (5.5,0) -- (8,0);
+
+    \end{tikzpicture}
+    \caption{Router architecture}
+\end{figure}

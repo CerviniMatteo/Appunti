@@ -1,0 +1,43 @@
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    node distance=1.8cm and 2.5cm,
+    control/.style={rectangle, draw, fill=orange!30, minimum width=1.5cm, minimum height=0.8cm},
+    ls/.style={rectangle, draw, fill=cyan!50, minimum width=1.5cm, minimum height=0.8cm},
+    redarrow/.style={->, thick, red},
+    bluearrow/.style={->, thick, blue}
+]
+
+% Left node
+\node[control] (c1) at (0,0.8) {Control};
+\node[ls] (ls1) [below=0.1cm of c1] {LS};
+
+% Inside nodes
+\node[control] (c2) at (2.5,1.2) {Control};
+\node[ls] (ls2) [below=0.1cm of c2] {LS};
+
+\node[control] (c3) at (2,-1) {Control};
+\node[ls] (ls3) [below=0.1cm of c3] {LS};
+
+\node[control] (c4) at (5,-1) {Control};
+\node[ls] (ls4) [below=0.1cm of c4] {LS};
+
+\node[control] (c5) at (7.5,1.2) {Control};
+\node[ls] (ls5) [below=0.1cm of c5] {LS};
+
+% Blue data path
+\draw[bluearrow] (-2,0) -- (ls1.west);
+\draw[bluearrow] (ls1.south) to[bend right=15] (ls3.west);
+\draw[bluearrow] (ls3.east) -- (ls4.west);
+\draw[bluearrow] (ls4.east) to[bend left=10] (ls5.west);
+\draw[bluearrow] (ls5.east) -- (9,0);
+
+% Red control paths
+\draw[redarrow] (c1.north east) to[bend left=20] (c2.west);
+\draw[redarrow] (c2.east) to[bend left=100] (c3.north east);
+\draw[redarrow] (c3.east) -- (c4.west);
+\draw[redarrow] (c4.north east) to[bend left=20] (c5.west);
+
+\end{tikzpicture}
+\caption{Architettura di un router con separazione tra piano di controllo (Control) e piano dati (LS - Label Switch). Le frecce blu rappresentano il percorso dei dati, mentre le frecce rosse rappresentano i flussi di controllo tra i componenti.}
+\end{figure}
