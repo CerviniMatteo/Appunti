@@ -1,6 +1,6 @@
 # Fdb version 4
-["pdflatex"] 1776262187.10683 "/home/teo/Documents/Magistrale/Primo anno/Secondo semestre/QS/H4/W4.H4_cervini_matteo.tex" "W4.H4_cervini_matteo.pdf" "W4.H4_cervini_matteo" 1776262187.81397 0
-  "/home/teo/Documents/Magistrale/Primo anno/Secondo semestre/QS/H4/W4.H4_cervini_matteo.tex" 1776262186.09045 4613 7624bd0ad7b2bf30e6fc204114f905ef ""
+["pdflatex"] 1776263092.51407 "/home/teo/Documents/Magistrale/Primo anno/Secondo semestre/QS/H4/W4.H4_cervini_matteo.tex" "W4.H4_cervini_matteo.pdf" "W4.H4_cervini_matteo" 1776263093.25468 0
+  "/home/teo/Documents/Magistrale/Primo anno/Secondo semestre/QS/H4/W4.H4_cervini_matteo.tex" 1776263092.25448 4619 ce58822e64e9d5f3339854c347a8725a ""
   "/usr/share/texlive/texmf-dist/fonts/enc/dvips/cm-super/cm-super-t1.enc" 1136849721 2971 def0b6c1f0b107b3b936def894055589 ""
   "/usr/share/texlive/texmf-dist/fonts/enc/dvips/cm-super/cm-super-ts1.enc" 1136849721 2900 1537cc8184ad1792082cd229ecc269f4 ""
   "/usr/share/texlive/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
@@ -102,9 +102,9 @@
   "/usr/share/texlive/texmf-dist/web2c/texmf.cnf" 1775001600 40900 887e0dc8cac988a9e9c574af364cf837 ""
   "/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map" 1775810648.65699 4547210 0b4d8bce3d83ee4f50b88a57a6a0d7ef ""
   "/var/lib/texmf/web2c/pdftex/pdflatex.fmt" 1775809834 7753936 6e10469a9f6e527d08866cdaff2e45c9 ""
-  "W4.H4_cervini_matteo.aux" 1776262187.70125 1562 c3f01e07819fd2c2a253e2b2f5f0d451 "pdflatex"
-  "W4.H4_cervini_matteo.out" 1776262187.70125 2177 13377fd4a4acbbc9994862a41ccb434b "pdflatex"
-  "W4.H4_cervini_matteo.tex" 1776262186.09045 4613 7624bd0ad7b2bf30e6fc204114f905ef ""
+  "W4.H4_cervini_matteo.aux" 1776263093.1318 1562 c3f01e07819fd2c2a253e2b2f5f0d451 "pdflatex"
+  "W4.H4_cervini_matteo.out" 1776263093.1318 2177 13377fd4a4acbbc9994862a41ccb434b "pdflatex"
+  "W4.H4_cervini_matteo.tex" 1776263092.25448 4619 ce58822e64e9d5f3339854c347a8725a ""
   (generated)
   "W4.H4_cervini_matteo.aux"
   "W4.H4_cervini_matteo.log"

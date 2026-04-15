@@ -108,10 +108,10 @@ The data-flow equations are:
 \section{Indicate if the proposed analysis finds any memory location whose value is never read, and if so at which statement.}
 The analysis finds that the variable \textbf{discount\_applied} is never read in the program, as it is generated at statement 12 but never used in any subsequent statement.
 
-In fact if we just take the set of generated variables and we subtract the set of killed variables, we can find the set of variables that are generated but never killed, which in this case is:
-in fact from line 14 to 16, gen:
+In fact if we just take the set of generated variables and we subtract the set of killed variables, we can find the set of variables that are generated but never killed.
+The gen set at line 12 is:
 \begin{equation}
-    gen = \{final\_bill\}
+    gen = \{prices, tax_rate, running_total, i,final\_bill\}
 \end{equation}
 and kill:
 \begin{equation}
