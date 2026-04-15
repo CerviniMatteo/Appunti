@@ -1,4 +1,4 @@
-\documentclass[12pt]{article}
+    \documentclass[12pt]{article}
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage[margin=1in]{geometry}
@@ -48,29 +48,30 @@ The gen and kill sets for the Reach Analysis are defined as follows:
 \end{equation}
 
 \section{Indicate how the analysis can detect any memory location whose value is never read}
-To indicate how the analysis can detect if any variable \textbf{v} is never used, we can use the formal definition of
-Reach(v), but first we need to define the set of predecessors of a node n as:
+A variable is considered live at a point if, along at least one path through the control flow graph
+from that point to a program exit, the variable is used before any redefinition occurs. Conversely,
+a variable is dead if it is guaranteed not to be used on any future execution path.
+
+As with reaching definitions, live variables can be defined in terms of paths in the control flow graph.
+However, unlike reaching definitions, this is a backward data flow analysis. The analysis proceeds from
+program exit towards the entry of the control flow graph.
+
+We define:
+
+\begin{itemize}
+    \item $gen(n)$: the set of variables that are used in node $n$ before any redefinition
+    \item $kill(n)$: the set of variables that are redefined (assigned) at node $n$
+\end{itemize}
+
+The data-flow equations are:
+
 \begin{equation}
-    pred(v) = \{ m \mid m \text{ is a predecessor of } v \}
+    Live(n) = \bigcup_{m \in succ(n)} LiveOut(m)
 \end{equation}
-Then we can define the ReachOut(v), which represents the set of variables that are reachable from node n:
-\begin{equation}
-    ReachOut(v) = (ReachIn(v) \setminus kill(v)) \cup gen(v)
-\end{equation}
-
-And now we can define the Reach(v) as:
 
 \begin{equation}
-    Reach(v) = \bigcup_{m \in pred(v)} ReachOut(m)
+    LiveOut(n) = (Live(n) \setminus kill(n)) \cup gen(n)
 \end{equation}
-
-Finally, if Reach(v) is empty for all predecessor nodes m of v, then we can conclude that the variable v is never read in the program.
-
-More generally, we say that a variable v is reachable from a node n if there exists at least one path from a definition of v to a use of v at n.
-
-Conversely, if for all the available paths,there is no such path from the definition of v, then v is never read in the program.
-
-
 \section{Produce the kill and gen set for process\_cart}
 
 \begin{equation}
@@ -104,5 +105,21 @@ Conversely, if for all the available paths,there is no such path from the defini
 \caption{Gen and Kill sets for the 16 statements of process\_cart}
 \end{table}
 
-\section{indicate if the proposed analysis finds any memory location whose value is never read, and if so at which statement.}
+\section{Indicate if the proposed analysis finds any memory location whose value is never read, and if so at which statement.}
+The analysis finds that the variable \textbf{discount\_applied} is never read in the program, as it is generated at statement 12 but never used in any subsequent statement.
+
+In fact if we just take the set of generated variables and we subtract the set of killed variables, we can find the set of variables that are generated but never killed, which in this case is:
+in fact from line 14 to 16, gen:
+\begin{equation}
+    gen = \{final\_bill\}
+\end{equation}
+and kill:
+\begin{equation}
+    kill = \{item\_price, running\_total, i\}
+\end{equation}
+so the set of variables that are generated but never killed is:
+\begin{equation}
+    gen \setminus kill = \{final\_bill\} \setminus \{item\_price, running\_total, i\} = \{final\_bill\}
+\end{equation}
+However, since final\_bill is generated at statement 15 and never killed, it means that it is never read in the program, as it is not used in any subsequent statement after its generation.
 \end{document}
