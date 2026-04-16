@@ -1,8 +1,7 @@
 # Fdb version 4
-["pdflatex"] 1776263092.51407 "/home/teo/Documents/Magistrale/Primo anno/Secondo semestre/QS/H4/W4.H4_cervini_matteo.tex" "W4.H4_cervini_matteo.pdf" "W4.H4_cervini_matteo" 1776263093.25468 0
-  "/home/teo/Documents/Magistrale/Primo anno/Secondo semestre/QS/H4/W4.H4_cervini_matteo.tex" 1776263092.25448 4619 ce58822e64e9d5f3339854c347a8725a ""
+["pdflatex"] 1776352705.39907 "/home/teo/Documents/Magistrale/Primo anno/Secondo semestre/QS/H4/W4.H4_cervini_matteo.tex" "W4.H4_cervini_matteo.pdf" "W4.H4_cervini_matteo" 1776352706.50854 0
+  "/home/teo/Documents/Magistrale/Primo anno/Secondo semestre/QS/H4/W4.H4_cervini_matteo.tex" 1776352704.93875 4526 8bbc03d878165cfa51d66896524ccd07 ""
   "/usr/share/texlive/texmf-dist/fonts/enc/dvips/cm-super/cm-super-t1.enc" 1136849721 2971 def0b6c1f0b107b3b936def894055589 ""
-  "/usr/share/texlive/texmf-dist/fonts/enc/dvips/cm-super/cm-super-ts1.enc" 1136849721 2900 1537cc8184ad1792082cd229ecc269f4 ""
   "/usr/share/texlive/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/jknappen/ec/ecbx1200.tfm" 1136768653 3584 402da0b29eafbad07963b1224b222f18 ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/jknappen/ec/ecbx1728.tfm" 1136768653 3584 ad49a18d8515beef6d92d4d3f197d0fd ""
@@ -13,7 +12,6 @@
   "/usr/share/texlive/texmf-dist/fonts/tfm/jknappen/ec/ecrm1728.tfm" 1136768653 3584 3c76ccb63eda935a68ba65ba9da29f1a ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/jknappen/ec/ecrm2074.tfm" 1136768653 3584 8e2870ec7aa9776f59654942b0923f51 ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/jknappen/ec/ecti1200.tfm" 1136768653 3072 8b5a64dc91775463bc95e2d818524028 ""
-  "/usr/share/texlive/texmf-dist/fonts/tfm/jknappen/ec/tcrm1200.tfm" 1136768653 1536 74b7293ec3713bb7fdca8dd1bd1f469c ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmex7.tfm" 1246382020 1004 54797486969f23fa377b128694d548df ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmex8.tfm" 1246382020 988 bdf658c3bfc2d96d3c8b02cfc1c94c20 ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/public/amsfonts/symbols/msam10.tfm" 1246382020 916 f87d7c45f9c908e672703b83b72241a3 ""
@@ -78,6 +76,7 @@
   "/usr/share/texlive/texmf-dist/tex/latex/booktabs/booktabs.sty" 1579038678 6078 f1cb470c9199e7110a27851508ed7a5c ""
   "/usr/share/texlive/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty" 1579991033 13886 d1306dcf79a944f6988e688c1785f9ce ""
   "/usr/share/texlive/texmf-dist/tex/latex/fancyhdr/fancyhdr.sty" 1668028059 18450 88279bf67c81e69f8e3f1c1bad1a26c5 ""
+  "/usr/share/texlive/texmf-dist/tex/latex/float/float.sty" 1137110151 6749 16d2656a1984957e674b149555f1ea1d ""
   "/usr/share/texlive/texmf-dist/tex/latex/geometry/geometry.sty" 1578002852 41601 9cf6c5257b1bc7af01a58859749dd37a ""
   "/usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/graphics.cfg" 1465944070 1224 978390e9c2234eab29404bc21b268d1e ""
   "/usr/share/texlive/texmf-dist/tex/latex/graphics-def/pdftex.def" 1663965824 19448 1e988b341dda20961a6b931bcde55519 ""
@@ -102,9 +101,9 @@
   "/usr/share/texlive/texmf-dist/web2c/texmf.cnf" 1775001600 40900 887e0dc8cac988a9e9c574af364cf837 ""
   "/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map" 1775810648.65699 4547210 0b4d8bce3d83ee4f50b88a57a6a0d7ef ""
   "/var/lib/texmf/web2c/pdftex/pdflatex.fmt" 1775809834 7753936 6e10469a9f6e527d08866cdaff2e45c9 ""
-  "W4.H4_cervini_matteo.aux" 1776263093.1318 1562 c3f01e07819fd2c2a253e2b2f5f0d451 "pdflatex"
-  "W4.H4_cervini_matteo.out" 1776263093.1318 2177 13377fd4a4acbbc9994862a41ccb434b "pdflatex"
-  "W4.H4_cervini_matteo.tex" 1776263092.25448 4619 ce58822e64e9d5f3339854c347a8725a ""
+  "W4.H4_cervini_matteo.aux" 1776352706.3448 1562 262d3a2b1e0ece2ecd2d164acbfc5ae1 "pdflatex"
+  "W4.H4_cervini_matteo.out" 1776352706.3448 2177 13377fd4a4acbbc9994862a41ccb434b "pdflatex"
+  "W4.H4_cervini_matteo.tex" 1776352704.93875 4526 8bbc03d878165cfa51d66896524ccd07 ""
   (generated)
   "W4.H4_cervini_matteo.aux"
   "W4.H4_cervini_matteo.log"

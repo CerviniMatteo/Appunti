@@ -1,4 +1,5 @@
-    \documentclass[12pt]{article}
+\documentclass[12pt]{article}
+
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage[margin=1in]{geometry}
@@ -8,6 +9,7 @@
 \usepackage{hyperref}
 \usepackage{fancyhdr}
 \usepackage{booktabs}
+\usepackage{float}
 
 \title{H4 Week 4}
 \author{Matteo Cervini}
@@ -20,106 +22,106 @@
 \cfoot{\thepage}
 
 \begin{document}
+
 \maketitle
 
 \section{Identify the type of appropriate analysis (reach, avail, live)}
-As long as we need to identify those variables that are never read, and not those that are never written, as 
-the definition of \textbf{Association(d,u)} states:
-\begin{equation}
-    \text{Association (d,u) between definition of variable v at d and a use of variable v at u}
-\end{equation}
-Then the most suitable analysis I can perform is a: \textbf{Reach Analysis} through a \textit{forward any path analysis}, 
-in fact \textbf{Reach(d, u)}  is defined as:
-\begin{equation}
-    \text{Reach (d,u) at least one control flow path from d to u with no intervening definition of v }
-\end{equation}
+
+To identify memory locations whose values are never read, the most appropriate analysis is \textbf{Live Variable Analysis}.
+
+A variable is considered \textit{live} at a program point if there exists at least one path where the variable is either read or written. 
+
+This analysis is a \textbf{backward any-path analysis}.
+
 \section{Define the gen and kill sets for the chosen analysis}
-Lets first define the set of variables as:
+
+Let the set of variables be:
+
 \begin{equation}
     Var = \{ v \mid v \text{ is a variable in the program} \}
 \end{equation}
 
-The gen and kill sets for the Reach Analysis are defined as follows:
+For Live Variable Analysis, the sets are defined as:
+
 \begin{equation}
-    gen(n) = \{ v_n \in Var \mid v_n \text{ is defined or modified at } n\}
-\end{equation}
-\begin{equation}
-    kill(n) = \{ v_x \in Var \mid v_x \text{ is defined or modified at } x: x \ne n \}
+    gen(n) = \{ v \in Var \mid v \text{ is used in node } n \text{ before any redefinition} \}
 \end{equation}
 
-\section{Indicate how the analysis can detect any memory location whose value is never read}
-A variable is considered live at a point if, along at least one path through the control flow graph
-from that point to a program exit, the variable is used before any redefinition occurs. Conversely,
-a variable is dead if it is guaranteed not to be used on any future execution path.
-
-As with reaching definitions, live variables can be defined in terms of paths in the control flow graph.
-However, unlike reaching definitions, this is a backward data flow analysis. The analysis proceeds from
-program exit towards the entry of the control flow graph.
-
-We define:
-
-\begin{itemize}
-    \item $gen(n)$: the set of variables that are used in node $n$ before any redefinition
-    \item $kill(n)$: the set of variables that are redefined (assigned) at node $n$
-\end{itemize}
+\begin{equation}
+    kill(n) = \{ v \in Var \mid v \text{ is defined (assigned) in node } n \}
+\end{equation}
 
 The data-flow equations are:
 
 \begin{equation}
-    Live(n) = \bigcup_{m \in succ(n)} LiveOut(m)
+    Live(n) = gen(n) \cup (LiveOut(n) \setminus kill(n))
 \end{equation}
 
 \begin{equation}
-    LiveOut(n) = (Live(n) \setminus kill(n)) \cup gen(n)
+    LiveOut(n) = \bigcup_{m \in succ(n)} Live(m)
 \end{equation}
+
+\section{Indicate how the analysis can detect any memory location whose value is never read}
+
+Using Live Variable Analysis, a variable whose value is never read can be detected by checking whether it isn't used in any path starting from the point where it is defined. 
+This is done by checking if some variable isn't in the set, created starting from the point where it is defined, of the generated variables excluding those that are killed.
+
+If a variable $v$ is defined at statement $n$ and:
+
+\begin{equation}
+    v \notin LiveOut(n)
+\end{equation}
+
+then the value assigned to $v$ at that point is never used, meaning the definition is useless.
+
 \section{Produce the kill and gen set for process\_cart}
 
 \begin{equation}
-    Var = \{ \text{prices, tax\_rate, running\_total, i, final\_bill, N, item\_price, discount\_applied, final\_bill} \}
+    Var = \{\text{prices, tax\_rate, running\_total, i, final\_bill, N, item\_price, discount\_applied}\}
 \end{equation}
 
-\begin{table}[h]
-\centering
-\begin{tabular}{ccc}
-\toprule
-\textbf{Statement} & \textbf{gen(n)} & \textbf{kill(n)} \\
-\midrule
-1 & \{prices, tax\_rate\} & \{\} \\
-2 & \{running\_total\} & \{\} \\
-3 & \{i\} & \{\} \\
-4 & \{final\_bill\} & \{\} \\
-5 & \{N\} & \{\} \\
-6 & \{\} & \{\} \\
-7 & \{\} & \{\} \\
-8 & \{\} & \{\} \\
-9 & \{item\_price\} & \{\} \\
-10 & \{\} & \{\} \\
-11 & \{\} & \{item\_price\} \\
-12 & \{discount\_applied\} & \{\} \\
-13 & \{\} & \{running\_total\} \\
-14 & \{\} & \{i\} \\
-15 & \{final\_bill\} & \{\} \\
-16 & \{\} & \{\} \\
-\bottomrule
-\end{tabular}
-\caption{Gen and Kill sets for the 16 statements of process\_cart}
+\begin{table}[H] 
+    \centering 
+    \begin{tabular}{ccc} 
+    \toprule 
+    \textbf{Statement} & \textbf{gen(n)} & \textbf{kill(n)} \\ 
+    \midrule 
+    1 & \{prices, tax\_rate\} & \{\} \\ 
+    2 & \{running\_total\} & \{\} \\ 
+    3 & \{i\} & \{\} \\ 
+    4 & \{final\_bill\} & \{\} \\ 
+    5 & \{N\} & \{\} \\ 
+    6 & \{tax\_rate\} & \{\} \\ 
+    7 & \{\} & \{\} \\ 
+    8 & \{i, N\} & \{\} \\ 
+    9 & \{prices\} & \{item\_price\} \\ 
+    10 & \{item\_price\} & \{\} \\ 
+    11 & \{\} & \{item\_price\} \\ 
+    12 & \{discount\_applied\} & \{\} \\ 
+    13 & \{item\_price\} &  \{running\_total\} \\ 
+    14 & \{i\} & \{i\} \\ 
+    15 & \{running\_total, tax\_rate\} & \{final\_bill\} \\ 
+     16 & \{final\_bill\} & \{\} \\ 
+    \bottomrule
+    \end{tabular}
+    \caption{Gen and Kill sets for the 16 statements of process\_cart} 
 \end{table}
 
-\section{Indicate if the proposed analysis finds any memory location whose value is never read, and if so at which statement.}
-The analysis finds that the variable \textbf{discount\_applied} is never read in the program, as it is generated at statement 12 but never used in any subsequent statement.
+\section{Indicate if the proposed analysis finds any memory location whose value is never read, and if so at which statement.} 
+The analysis finds that the variable \textbf{discount\_applied} is never read in the program,
+as it is generated at statement 12 but never used in any subsequent statement. 
 
-In fact if we just take the set of generated variables and we subtract the set of killed variables, we can find the set of variables that are generated but never killed.
-The gen set at line 12 is:
-\begin{equation}
-    gen = \{prices, tax_rate, running_total, i,final\_bill\}
-\end{equation}
-and kill:
-\begin{equation}
-    kill = \{item\_price, running\_total, i\}
-\end{equation}
-so the set of variables that are generated but never killed is:
-\begin{equation}
-    gen \setminus kill = \{final\_bill\} \setminus \{item\_price, running\_total, i\} = \{final\_bill\}
-\end{equation}
-However, since final\_bill is generated at statement 15 and never killed, it means that it is never read in the program, as it is not used in any subsequent statement after its generation.
+In fact if we just take the set of generated variables and we subtract the set of killed variables, 
+we can find the set of variables that are generated(defined) but never generated again(read) or killed. 
+
+The gen set calculatd starting from line 12 to the end of the program is: 
+\begin{equation} gen = \{item\_price, i, running\_total, tax\_rate, final\_bill\} \end{equation}
+and kill: 
+\begin{equation} kill = \{running\_total, i, final\_bill\} \end{equation} 
+so the set of variables that are generated but never killed is: 
+\begin{equation} gen \setminus kill = \{item\_price, tax\_rate\} \end{equation} 
+However,\textbf{discount\_applied} does not appear in gen $\setminus$ kill set, which means that it is 
+defined(generated) but never read, which can be either killed or just read. 
+Thus, the analysis finds that the variable \textbf{discount\_applied} is never read in the program, 
+as it is generated at statement 12 but never used in any subsequent statement.
 \end{document}
