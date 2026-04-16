@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023) (preloaded format=pdflatex 2026.4.10)  11 APR 2026 16:41
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023) (preloaded format=pdflatex 2026.4.10)  16 APR 2026 15:22
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -597,46 +597,46 @@ LaTeX Font Info:    Trying to load font information for U+msb on input line 66.
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 ) (./reti.toc [1
 
-{/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}{/usr/share/texlive/texmf-dist/fonts/enc/dvips/cm-super/cm-super-t1.enc}] [2] [3] [4])
+{/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}{/usr/share/texlive/texmf-dist/fonts/enc/dvips/cm-super/cm-super-t1.enc}] [2] [3] [4] [5])
 \tf@toc=\write4
 \openout4 = `reti.toc'.
 
- [5]
-<images/transmission_medium.png, id=26, 885.3075pt x 295.1025pt>
+ [6]
+<images/transmission_medium.png, id=29, 885.3075pt x 295.1025pt>
 File: images/transmission_medium.png Graphic file (type png)
 <use images/transmission_medium.png>
 Package pdftex.def Info: images/transmission_medium.png  used on input line 78.
 (pdftex.def)             Requested size: 354.11671pt x 118.0389pt.
-<images/canale_trasmissione.png, id=28, 618.31pt x 118.4425pt>
+<images/canale_trasmissione.png, id=31, 618.31pt x 118.4425pt>
 File: images/canale_trasmissione.png Graphic file (type png)
 <use images/canale_trasmissione.png>
 Package pdftex.def Info: images/canale_trasmissione.png  used on input line 93.
 (pdftex.def)             Requested size: 423.151pt x 81.06032pt.
- [6
+ [7
 
 {/usr/share/texlive/texmf-dist/fonts/enc/dvips/cm-super/cm-super-ts1.enc} <./images/transmission_medium.png> <./images/canale_trasmissione.png>]
-<images/fourier_transform.png, id=39, 682.55pt x 192.72pt>
+<images/fourier_transform.png, id=43, 682.55pt x 192.72pt>
 File: images/fourier_transform.png Graphic file (type png)
 <use images/fourier_transform.png>
 Package pdftex.def Info: images/fourier_transform.png  used on input line 126.
 (pdftex.def)             Requested size: 423.151pt x 119.47926pt.
-<images/banda.png, id=40, 370.38374pt x 164.615pt>
+<images/banda.png, id=44, 370.38374pt x 164.615pt>
 File: images/banda.png Graphic file (type png)
 <use images/banda.png>
 Package pdftex.def Info: images/banda.png  used on input line 142.
 (pdftex.def)             Requested size: 264.46837pt x 117.54309pt.
- [7 <./images/fourier_transform.png> <./images/banda.png>]
-<images/modulazione_analogica.png, id=50, 719.68875pt x 193.72375pt>
+ [8 <./images/fourier_transform.png> <./images/banda.png>]
+<images/modulazione_analogica.png, id=53, 719.68875pt x 193.72375pt>
 File: images/modulazione_analogica.png Graphic file (type png)
 <use images/modulazione_analogica.png>
 Package pdftex.def Info: images/modulazione_analogica.png  used on input line 189.
 (pdftex.def)             Requested size: 423.151pt x 113.90582pt.
-<images/modulazione_digitale.png, id=51, 731.73375pt x 153.57375pt>
+<images/modulazione_digitale.png, id=54, 731.73375pt x 153.57375pt>
 File: images/modulazione_digitale.png Graphic file (type png)
 <use images/modulazione_digitale.png>
 Package pdftex.def Info: images/modulazione_digitale.png  used on input line 204.
 (pdftex.def)             Requested size: 423.151pt x 88.81036pt.
-<images/levels_error.png, id=52, 750.805pt x 654.445pt>
+<images/levels_error.png, id=55, 750.805pt x 654.445pt>
 File: images/levels_error.png Graphic file (type png)
 <use images/levels_error.png>
 Package pdftex.def Info: images/levels_error.png  used on input line 210.
@@ -645,14 +645,14 @@ Package pdftex.def Info: images/levels_error.png  used on input line 210.
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
-<images/4levels.png, id=53, 1059.96pt x 506.89375pt>
+<images/4levels.png, id=56, 1059.96pt x 506.89375pt>
 File: images/4levels.png Graphic file (type png)
 <use images/4levels.png>
 Package pdftex.def Info: images/4levels.png  used on input line 222.
 (pdftex.def)             Requested size: 317.36526pt x 151.76764pt.
-[8 <./images/modulazione_analogica.png>] [9 <./images/modulazione_digitale.png> <./images/levels_error.png> <./images/4levels.png>] [10] [11] [12] [13
+[9 <./images/modulazione_analogica.png>] [10 <./images/modulazione_digitale.png> <./images/levels_error.png> <./images/4levels.png>] [11] [12] [13] [14
 
-] [14]
+] [15]
 Underfull \hbox (badness 10000) in paragraph at lines 783--786
 
  []
@@ -662,30 +662,30 @@ Underfull \hbox (badness 10000) in paragraph at lines 787--789
 
  []
 
-[15] [16] [17] [18] [19] [20]
-<images/spettro_luce.png, id=111, 787.44188pt x 164.11313pt>
+[16] [17] [18] [19] [20] [21]
+<images/spettro_luce.png, id=114, 787.44188pt x 164.11313pt>
 File: images/spettro_luce.png Graphic file (type png)
 <use images/spettro_luce.png>
 Package pdftex.def Info: images/spettro_luce.png  used on input line 1366.
 (pdftex.def)             Requested size: 236.23438pt x 49.23431pt.
- [21 <./images/spettro_luce.png>]
-<images/radiatore_isotropico.png, id=116, 177.66376pt x 176.91093pt>
+ [22 <./images/spettro_luce.png>]
+<images/radiatore_isotropico.png, id=119, 177.66376pt x 176.91093pt>
 File: images/radiatore_isotropico.png Graphic file (type png)
 <use images/radiatore_isotropico.png>
 Package pdftex.def Info: images/radiatore_isotropico.png  used on input line 1429.
 (pdftex.def)             Requested size: 88.83165pt x 88.45525pt.
-<images/antenna_omnidirezionale.png, id=117, 213.04594pt x 154.32657pt>
+<images/antenna_omnidirezionale.png, id=120, 213.04594pt x 154.32657pt>
 File: images/antenna_omnidirezionale.png Graphic file (type png)
 <use images/antenna_omnidirezionale.png>
 Package pdftex.def Info: images/antenna_omnidirezionale.png  used on input line 1437.
 (pdftex.def)             Requested size: 106.5227pt x 77.16309pt.
-<images/antenna_direzionale.png, id=118, 289.08pt x 191.9672pt>
+<images/antenna_direzionale.png, id=121, 289.08pt x 191.9672pt>
 File: images/antenna_direzionale.png Graphic file (type png)
 <use images/antenna_direzionale.png>
 Package pdftex.def Info: images/antenna_direzionale.png  used on input line 1443.
 (pdftex.def)             Requested size: 144.53964pt x 95.98335pt.
- [22 <./images/radiatore_isotropico.png> <./images/antenna_omnidirezionale.png>]
-<images/antenne_direzionali.png, id=124, 1079.53313pt x 185.94469pt>
+ [23 <./images/radiatore_isotropico.png> <./images/antenna_omnidirezionale.png>]
+<images/antenne_direzionali.png, id=127, 1079.53313pt x 185.94469pt>
 File: images/antenne_direzionali.png Graphic file (type png)
 <use images/antenne_direzionali.png>
 Package pdftex.def Info: images/antenne_direzionali.png  used on input line 1452.
@@ -695,35 +695,35 @@ Overfull \hbox (10.82849pt too wide) in paragraph at lines 1452--1453
  [][] 
  []
 
-<images/broadcast.png, id=125, 767.86874pt x 299.61937pt>
+<images/broadcast.png, id=128, 767.86874pt x 299.61937pt>
 File: images/broadcast.png Graphic file (type png)
 <use images/broadcast.png>
 Package pdftex.def Info: images/broadcast.png  used on input line 1485.
 (pdftex.def)             Requested size: 230.3624pt x 89.8865pt.
-[23 <./images/antenna_direzionale.png> <./images/antenne_direzionali.png> <./images/broadcast.png>]
-<images/interferenze.png, id=132, 1541.76pt x 1027.84pt>
+[24 <./images/antenna_direzionale.png> <./images/antenne_direzionali.png> <./images/broadcast.png>]
+<images/interferenze.png, id=135, 1541.76pt x 1027.84pt>
 File: images/interferenze.png Graphic file (type png)
 <use images/interferenze.png>
 Package pdftex.def Info: images/interferenze.png  used on input line 1527.
 (pdftex.def)             Requested size: 231.25401pt x 154.16934pt.
- [24 <./images/interferenze.png (PNG copy)>]
-<images/multiplexing_type.png, id=136, 1044.15094pt x 252.945pt>
+ [25 <./images/interferenze.png (PNG copy)>]
+<images/multiplexing_type.png, id=140, 1044.15094pt x 252.945pt>
 File: images/multiplexing_type.png Graphic file (type png)
 <use images/multiplexing_type.png>
 Package pdftex.def Info: images/multiplexing_type.png  used on input line 1602.
 (pdftex.def)             Requested size: 313.2477pt x 75.88408pt.
-<images/duplexin.png, id=137, 427.5975pt x 302.63063pt>
+<images/duplexin.png, id=141, 427.5975pt x 302.63063pt>
 File: images/duplexin.png Graphic file (type png)
 <use images/duplexin.png>
 Package pdftex.def Info: images/duplexin.png  used on input line 1616.
 (pdftex.def)             Requested size: 128.28023pt x 90.78989pt.
- [25 <./images/multiplexing_type.png> <./images/duplexin.png>] (./DSL.tex) [26] [27] [28] [29] (./FTTE.tex (./router.tex)) [30] (./FTTC.tex (./router.tex)
-<images/MSAN.png, id=166, 116.435pt x 197.73875pt>
+ [26 <./images/multiplexing_type.png> <./images/duplexin.png>] (./DSL.tex) [27] [28] [29] [30] (./FTTE.tex (./router.tex)) [31] (./FTTC.tex (./router.tex)
+<images/MSAN.png, id=170, 116.435pt x 197.73875pt>
 File: images/MSAN.png Graphic file (type png)
 <use images/MSAN.png>
 Package pdftex.def Info: images/MSAN.png  used on input line 69.
 (pdftex.def)             Requested size: 58.21735pt x 98.86913pt.
-) (./FTTB.tex (./router.tex)) [31 <./images/MSAN.png>] (./FTTH.tex (./router.tex)) [32] (./FTTH_P2P.tex (./router.tex)) (./FTTH_PON.tex (./router.tex)) [33] [34]
+) (./FTTB.tex (./router.tex)) [32 <./images/MSAN.png>] (./FTTH.tex (./router.tex)) [33] (./FTTH_P2P.tex (./router.tex)) (./FTTH_PON.tex (./router.tex)) [34] [35]
 Underfull \hbox (badness 10000) in paragraph at lines 2138--2140
 
  []
@@ -737,8 +737,8 @@ Missing character: There is no i in font nullfont!
 Missing character: There is no b in font nullfont!
 Missing character: There is no e in font nullfont!
 Missing character: There is no r in font nullfont!
-(./router.tex)) [35] [36]
-<images/satellite.png, id=187, 635.37375pt x 321.45094pt>
+(./router.tex)) [36] [37]
+<images/satellite.png, id=191, 635.37375pt x 321.45094pt>
 File: images/satellite.png Graphic file (type png)
 <use images/satellite.png>
 Package pdftex.def Info: images/satellite.png  used on input line 2219.
@@ -753,40 +753,40 @@ Underfull \hbox (badness 10000) in paragraph at lines 2216--2220
 
  []
 
-[37 <./images/satellite.png>]
-<images/tipi_di_satellite.png, id=193, 727.96968pt x 281.55188pt>
+[38 <./images/satellite.png>]
+<images/tipi_di_satellite.png, id=196, 727.96968pt x 281.55188pt>
 File: images/tipi_di_satellite.png Graphic file (type png)
 <use images/tipi_di_satellite.png>
 Package pdftex.def Info: images/tipi_di_satellite.png  used on input line 2293.
 (pdftex.def)             Requested size: 370.2541pt x 143.2029pt.
- [38] (./beams.tex
+ [39] (./beams.tex
 Overfull \hbox (2.22165pt too wide) in paragraph at lines 3--23
 []$[]$  $[]$ 
  []
 
-[39 <./images/tipi_di_satellite.png>]
+[40 <./images/tipi_di_satellite.png>]
 Overfull \hbox (134.60085pt too wide) in paragraph at lines 53--54
 [][] 
  []
 
 )
-<images/Reti satellitari a confronto_ Oneweb vs Starlink.png, id=201, 1541.76pt x 1027.84pt>
+<images/Reti satellitari a confronto_ Oneweb vs Starlink.png, id=204, 1541.76pt x 1027.84pt>
 File: images/Reti satellitari a confronto_ Oneweb vs Starlink.png Graphic file (type png)
 <use images/Reti satellitari a confronto_ Oneweb vs Starlink.png>
 Package pdftex.def Info: images/Reti satellitari a confronto_ Oneweb vs Starlink.png  used on input line 2359.
 (pdftex.def)             Requested size: 264.46837pt x 176.29884pt.
- [40]
-<images/starlink.png, id=205, 123.46124pt x 121.95563pt>
+ [41]
+<images/starlink.png, id=208, 123.46124pt x 121.95563pt>
 File: images/starlink.png Graphic file (type png)
 <use images/starlink.png>
 Package pdftex.def Info: images/starlink.png  used on input line 2402.
 (pdftex.def)             Requested size: 105.78574pt x 104.50201pt.
- [41 <./images/Reti satellitari a confronto_ Oneweb vs Starlink.png (PNG copy)>] [42 <./images/starlink.png>] (./WAN.tex (./router.tex) (./router.tex) (./router.tex)
+ [42 <./images/Reti satellitari a confronto_ Oneweb vs Starlink.png (PNG copy)>] [43 <./images/starlink.png>] (./WAN.tex (./router.tex) (./router.tex) (./router.tex)
 Overfull \hbox (30.86009pt too wide) in paragraph at lines 41--42
 [][] 
  []
 
-) [43] (./WAN_dedicata.tex (./router.tex) (./router.tex) (./router.tex) (./router.tex) (./router.tex) (./router.tex)
+) [44] (./WAN_dedicata.tex (./router.tex) (./router.tex) (./router.tex) (./router.tex) (./router.tex) (./router.tex)
 Overfull \hbox (30.86009pt too wide) in paragraph at lines 58--59
 [][] 
  []
@@ -796,64 +796,64 @@ Overfull \hbox (30.86009pt too wide) in paragraph at lines 58--59
 [][] 
  []
 
-) [44]
-<images/MPLS_architecture.png, id=220, 1105.12875pt x 372.39125pt>
+) [45]
+<images/MPLS_architecture.png, id=223, 1105.12875pt x 372.39125pt>
 File: images/MPLS_architecture.png Graphic file (type png)
 <use images/MPLS_architecture.png>
 Package pdftex.def Info: images/MPLS_architecture.png  used on input line 2542.
 (pdftex.def)             Requested size: 423.151pt x 142.58408pt.
- [45 <./images/MPLS_architecture.png>] (./MPLS.tex
+ [46 <./images/MPLS_architecture.png>] (./MPLS.tex
 Overfull \hbox (13.66547pt too wide) in paragraph at lines 25--26
  [][] 
  []
 
-) [46] [47] [48] [49] [50] (./fct.tex) (./ted.tex
+) [47] [48] [49] [50] [51] (./fct.tex) (./ted.tex
 Missing character: There is no ; in font nullfont!
-) [51] [52] [53] [54] [55] [56]
+) [52] [53] [54] [55] [56] [57]
 Overfull \hbox (15.32225pt too wide) in paragraph at lines 3468--3469
 \T1/cmr/m/n/10 Le \T1/cmr/bx/n/10 Vir-tual Pri-vate Net-work (VPN) \T1/cmr/m/n/10 sono reti pri-vate ge-ografi-ca-mente es-tese, costru-ite come un \T1/cmr/m/it/10 over-lay \T1/cmr/m/n/10 su un'infrastruttura
  []
 
-[57]
-<images/MPLS_VPN.png, id=264, 719.68875pt x 246.9225pt>
+[58]
+<images/MPLS_VPN.png, id=267, 719.68875pt x 246.9225pt>
 File: images/MPLS_VPN.png Graphic file (type png)
 <use images/MPLS_VPN.png>
 Package pdftex.def Info: images/MPLS_VPN.png  used on input line 3573.
 (pdftex.def)             Requested size: 264.46837pt x 90.7382pt.
- [58]
-<images/CE_PE.png, id=268, 259.97125pt x 154.5775pt>
+ [59]
+<images/CE_PE.png, id=271, 259.97125pt x 154.5775pt>
 File: images/CE_PE.png Graphic file (type png)
 <use images/CE_PE.png>
 Package pdftex.def Info: images/CE_PE.png  used on input line 3586.
 (pdftex.def)             Requested size: 105.78574pt x 62.89836pt.
-<images/tunnelling_IP.png, id=269, 901.3675pt x 304.13625pt>
+<images/tunnelling_IP.png, id=272, 901.3675pt x 304.13625pt>
 File: images/tunnelling_IP.png Graphic file (type png)
 <use images/tunnelling_IP.png>
 Package pdftex.def Info: images/tunnelling_IP.png  used on input line 3594.
 (pdftex.def)             Requested size: 264.46837pt x 89.23677pt.
- [59 <./images/MPLS_VPN.png> <./images/CE_PE.png> <./images/tunnelling_IP.png>]
-<images/ethernet_VLAN.png, id=276, 799.98875pt x 222.8325pt>
+ [60 <./images/MPLS_VPN.png> <./images/CE_PE.png> <./images/tunnelling_IP.png>]
+<images/ethernet_VLAN.png, id=279, 799.98875pt x 222.8325pt>
 File: images/ethernet_VLAN.png Graphic file (type png)
 <use images/ethernet_VLAN.png>
 Package pdftex.def Info: images/ethernet_VLAN.png  used on input line 3625.
 (pdftex.def)             Requested size: 317.36526pt x 88.40038pt.
- [60 <./images/ethernet_VLAN.png>]
-<images/LAN_VS_datacenter.png, id=281, 1228.59pt x 459.7175pt>
+ [61 <./images/ethernet_VLAN.png>]
+<images/LAN_VS_datacenter.png, id=285, 1228.59pt x 459.7175pt>
 File: images/LAN_VS_datacenter.png Graphic file (type png)
 <use images/LAN_VS_datacenter.png>
 Package pdftex.def Info: images/LAN_VS_datacenter.png  used on input line 3677.
 (pdftex.def)             Requested size: 317.36526pt x 118.7521pt.
- [61 <./images/LAN_VS_datacenter.png>] [62] (./piano_dati_router.tex
+ [62 <./images/LAN_VS_datacenter.png>] [63] (./piano_dati_router.tex
 Missing character: There is no ) in font nullfont!
 Missing character: There is no ) in font nullfont!
 Missing character: There is no ) in font nullfont!
 Missing character: There is no ) in font nullfont!
-) [63] (./router_details.tex) [64] (./piano_dati_switch.tex
+) [64] (./router_details.tex) [65] (./piano_dati_switch.tex
 LaTeX Font Info:    Trying to load font information for T1+cmtt on input line 133.
  (/usr/share/texlive/texmf-dist/tex/latex/base/t1cmtt.fd
 File: t1cmtt.fd 2022/07/10 v2.5l Standard LaTeX font definitions
-)) [65]
-<images/piano_controllo_switch.png, id=302, 380.42125pt x 178.6675pt>
+)) [66]
+<images/piano_controllo_switch.png, id=305, 380.42125pt x 178.6675pt>
 File: images/piano_controllo_switch.png Graphic file (type png)
 <use images/piano_controllo_switch.png>
 Package pdftex.def Info: images/piano_controllo_switch.png  used on input line 3878.
@@ -864,83 +864,83 @@ File: tikzlibraryshapes.misc.code.tex 2023-01-15 v3.1.10 (3.1.10)
 File: pgflibraryshapes.misc.code.tex 2023-01-15 v3.1.10 (3.1.10)
 )) (/usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibraryfit.code.tex
 File: tikzlibraryfit.code.tex 2023-01-15 v3.1.10 (3.1.10)
-)) [66 <./images/piano_controllo_switch.png>] [67] (./firewall.tex) [68]
+)) [67 <./images/piano_controllo_switch.png>] [68] (./firewall.tex) [69]
 Overfull \hbox (21.65248pt too wide) in paragraph at lines 4010--4011
 []\T1/cmr/m/n/10 Questo es-em-pio mostra come l'IDS possa ril-e-vare traf-fico FTP in in-gresso verso un host speci-fico e no-ti-fi-care l'amministratore,
  []
 
-(./IDS.tex) (./DDos.tex) [69] (./load_balancer.pdf_tex
-<load_balancer.pdf, id=319, page=1, 490.12918pt x 415.05112pt>
+(./IDS.tex) (./DDos.tex) [70] (./load_balancer.pdf_tex
+<load_balancer.pdf, id=322, page=1, 490.12918pt x 415.05112pt>
 File: load_balancer.pdf Graphic file (type pdf)
 <use load_balancer.pdf, page 1>
 Package pdftex.def Info: load_balancer.pdf , page1 used on input line 56.
 (pdftex.def)             Requested size: 490.12918pt x 415.0501pt.
-<load_balancer.pdf, id=320, page=2, 490.12918pt x 415.05112pt>
+<load_balancer.pdf, id=323, page=2, 490.12918pt x 415.05112pt>
 File: load_balancer.pdf Graphic file (type pdf)
 <use load_balancer.pdf, page 2>
 Package pdftex.def Info: load_balancer.pdf , page2 used on input line 59.
 (pdftex.def)             Requested size: 490.12918pt x 415.0501pt.
-<load_balancer.pdf, id=321, page=3, 490.12918pt x 415.05112pt>
+<load_balancer.pdf, id=324, page=3, 490.12918pt x 415.05112pt>
 File: load_balancer.pdf Graphic file (type pdf)
 <use load_balancer.pdf, page 3>
 Package pdftex.def Info: load_balancer.pdf , page3 used on input line 61.
 (pdftex.def)             Requested size: 490.12918pt x 415.0501pt.
-<load_balancer.pdf, id=322, page=4, 490.12918pt x 415.05112pt>
+<load_balancer.pdf, id=325, page=4, 490.12918pt x 415.05112pt>
 File: load_balancer.pdf Graphic file (type pdf)
 <use load_balancer.pdf, page 4>
 Package pdftex.def Info: load_balancer.pdf , page4 used on input line 64.
 (pdftex.def)             Requested size: 490.12918pt x 415.0501pt.
-<load_balancer.pdf, id=323, page=5, 490.12918pt x 415.05112pt>
+<load_balancer.pdf, id=326, page=5, 490.12918pt x 415.05112pt>
 File: load_balancer.pdf Graphic file (type pdf)
 <use load_balancer.pdf, page 5>
 Package pdftex.def Info: load_balancer.pdf , page5 used on input line 69.
 (pdftex.def)             Requested size: 490.12918pt x 415.0501pt.
-<load_balancer.pdf, id=324, page=6, 490.12918pt x 415.05112pt>
+<load_balancer.pdf, id=327, page=6, 490.12918pt x 415.05112pt>
 File: load_balancer.pdf Graphic file (type pdf)
 <use load_balancer.pdf, page 6>
 Package pdftex.def Info: load_balancer.pdf , page6 used on input line 71.
 (pdftex.def)             Requested size: 490.12918pt x 415.0501pt.
-<load_balancer.pdf, id=325, page=7, 490.12918pt x 415.05112pt>
+<load_balancer.pdf, id=328, page=7, 490.12918pt x 415.05112pt>
 File: load_balancer.pdf Graphic file (type pdf)
 <use load_balancer.pdf, page 7>
 Package pdftex.def Info: load_balancer.pdf , page7 used on input line 74.
 (pdftex.def)             Requested size: 490.12918pt x 415.0501pt.
-<load_balancer.pdf, id=326, page=8, 490.12918pt x 415.05112pt>
+<load_balancer.pdf, id=329, page=8, 490.12918pt x 415.05112pt>
 File: load_balancer.pdf Graphic file (type pdf)
 <use load_balancer.pdf, page 8>
 Package pdftex.def Info: load_balancer.pdf , page8 used on input line 77.
 (pdftex.def)             Requested size: 490.12918pt x 415.0501pt.
-<load_balancer.pdf, id=327, page=9, 490.12918pt x 415.05112pt>
+<load_balancer.pdf, id=330, page=9, 490.12918pt x 415.05112pt>
 File: load_balancer.pdf Graphic file (type pdf)
 <use load_balancer.pdf, page 9>
 Package pdftex.def Info: load_balancer.pdf , page9 used on input line 80.
 (pdftex.def)             Requested size: 490.12918pt x 415.0501pt.
-<load_balancer.pdf, id=328, page=10, 490.12918pt x 415.05112pt>
+<load_balancer.pdf, id=331, page=10, 490.12918pt x 415.05112pt>
 File: load_balancer.pdf Graphic file (type pdf)
 <use load_balancer.pdf, page 10>
 Package pdftex.def Info: load_balancer.pdf , page10 used on input line 82.
 (pdftex.def)             Requested size: 490.12918pt x 415.0501pt.
-<load_balancer.pdf, id=329, page=11, 490.12918pt x 415.05112pt>
+<load_balancer.pdf, id=332, page=11, 490.12918pt x 415.05112pt>
 File: load_balancer.pdf Graphic file (type pdf)
 <use load_balancer.pdf, page 11>
 Package pdftex.def Info: load_balancer.pdf , page11 used on input line 85.
 (pdftex.def)             Requested size: 490.12918pt x 415.0501pt.
-<load_balancer.pdf, id=330, page=12, 490.12918pt x 415.05112pt>
+<load_balancer.pdf, id=333, page=12, 490.12918pt x 415.05112pt>
 File: load_balancer.pdf Graphic file (type pdf)
 <use load_balancer.pdf, page 12>
 Package pdftex.def Info: load_balancer.pdf , page12 used on input line 88.
 (pdftex.def)             Requested size: 490.12918pt x 415.0501pt.
-<load_balancer.pdf, id=331, page=13, 490.12918pt x 415.05112pt>
+<load_balancer.pdf, id=334, page=13, 490.12918pt x 415.05112pt>
 File: load_balancer.pdf Graphic file (type pdf)
 <use load_balancer.pdf, page 13>
 Package pdftex.def Info: load_balancer.pdf , page13 used on input line 95.
 (pdftex.def)             Requested size: 490.12918pt x 415.0501pt.
-<load_balancer.pdf, id=332, page=14, 490.12918pt x 415.05112pt>
+<load_balancer.pdf, id=335, page=14, 490.12918pt x 415.05112pt>
 File: load_balancer.pdf Graphic file (type pdf)
 <use load_balancer.pdf, page 14>
 Package pdftex.def Info: load_balancer.pdf , page14 used on input line 101.
 (pdftex.def)             Requested size: 490.12918pt x 415.0501pt.
-) [70] [71 <./load_balancer.pdf> <./load_balancer.pdf
+) [71] [72 <./load_balancer.pdf> <./load_balancer.pdf
 
 pdfTeX warning: pdflatex (file ./load_balancer.pdf): PDF inclusion: multiple pdfs with page group included in a single page
 > <./load_balancer.pdf
@@ -979,98 +979,98 @@ pdfTeX warning: pdflatex (file ./load_balancer.pdf): PDF inclusion: multiple pdf
 > <./load_balancer.pdf
 
 pdfTeX warning: pdflatex (file ./load_balancer.pdf): PDF inclusion: multiple pdfs with page group included in a single page
->] [72] (./openflow_switch_architecture.pdf_tex
-<openflow_switch_architecture.pdf, id=368, page=1, 416.49352pt x 348.17578pt>
+>] [73] (./openflow_switch_architecture.pdf_tex
+<openflow_switch_architecture.pdf, id=372, page=1, 416.49352pt x 348.17578pt>
 File: openflow_switch_architecture.pdf Graphic file (type pdf)
 <use openflow_switch_architecture.pdf, page 1>
 Package pdftex.def Info: openflow_switch_architecture.pdf , page1 used on input line 56.
 (pdftex.def)             Requested size: 416.49352pt x 348.19084pt.
-<openflow_switch_architecture.pdf, id=369, page=2, 416.49352pt x 348.17578pt>
+<openflow_switch_architecture.pdf, id=373, page=2, 416.49352pt x 348.17578pt>
 File: openflow_switch_architecture.pdf Graphic file (type pdf)
 <use openflow_switch_architecture.pdf, page 2>
 Package pdftex.def Info: openflow_switch_architecture.pdf , page2 used on input line 58.
 (pdftex.def)             Requested size: 416.49352pt x 348.19084pt.
-<openflow_switch_architecture.pdf, id=370, page=3, 416.49352pt x 348.17578pt>
+<openflow_switch_architecture.pdf, id=374, page=3, 416.49352pt x 348.17578pt>
 File: openflow_switch_architecture.pdf Graphic file (type pdf)
 <use openflow_switch_architecture.pdf, page 3>
 Package pdftex.def Info: openflow_switch_architecture.pdf , page3 used on input line 62.
 (pdftex.def)             Requested size: 416.49352pt x 348.19084pt.
-<openflow_switch_architecture.pdf, id=371, page=4, 416.49352pt x 348.17578pt>
+<openflow_switch_architecture.pdf, id=375, page=4, 416.49352pt x 348.17578pt>
 File: openflow_switch_architecture.pdf Graphic file (type pdf)
 <use openflow_switch_architecture.pdf, page 4>
 Package pdftex.def Info: openflow_switch_architecture.pdf , page4 used on input line 64.
 (pdftex.def)             Requested size: 416.49352pt x 348.19084pt.
-<openflow_switch_architecture.pdf, id=372, page=5, 416.49352pt x 348.17578pt>
+<openflow_switch_architecture.pdf, id=376, page=5, 416.49352pt x 348.17578pt>
 File: openflow_switch_architecture.pdf Graphic file (type pdf)
 <use openflow_switch_architecture.pdf, page 5>
 Package pdftex.def Info: openflow_switch_architecture.pdf , page5 used on input line 66.
 (pdftex.def)             Requested size: 416.49352pt x 348.19084pt.
-<openflow_switch_architecture.pdf, id=373, page=6, 416.49352pt x 348.17578pt>
+<openflow_switch_architecture.pdf, id=377, page=6, 416.49352pt x 348.17578pt>
 File: openflow_switch_architecture.pdf Graphic file (type pdf)
 <use openflow_switch_architecture.pdf, page 6>
 Package pdftex.def Info: openflow_switch_architecture.pdf , page6 used on input line 69.
 (pdftex.def)             Requested size: 416.49352pt x 348.19084pt.
-<openflow_switch_architecture.pdf, id=374, page=7, 416.49352pt x 348.17578pt>
+<openflow_switch_architecture.pdf, id=378, page=7, 416.49352pt x 348.17578pt>
 File: openflow_switch_architecture.pdf Graphic file (type pdf)
 <use openflow_switch_architecture.pdf, page 7>
 Package pdftex.def Info: openflow_switch_architecture.pdf , page7 used on input line 72.
 (pdftex.def)             Requested size: 416.49352pt x 348.19084pt.
-<openflow_switch_architecture.pdf, id=375, page=8, 416.49352pt x 348.17578pt>
+<openflow_switch_architecture.pdf, id=379, page=8, 416.49352pt x 348.17578pt>
 File: openflow_switch_architecture.pdf Graphic file (type pdf)
 <use openflow_switch_architecture.pdf, page 8>
 Package pdftex.def Info: openflow_switch_architecture.pdf , page8 used on input line 74.
 (pdftex.def)             Requested size: 416.49352pt x 348.19084pt.
-<openflow_switch_architecture.pdf, id=376, page=9, 416.49352pt x 348.17578pt>
+<openflow_switch_architecture.pdf, id=380, page=9, 416.49352pt x 348.17578pt>
 File: openflow_switch_architecture.pdf Graphic file (type pdf)
 <use openflow_switch_architecture.pdf, page 9>
 Package pdftex.def Info: openflow_switch_architecture.pdf , page9 used on input line 77.
 (pdftex.def)             Requested size: 416.49352pt x 348.19084pt.
-<openflow_switch_architecture.pdf, id=377, page=10, 416.49352pt x 348.17578pt>
+<openflow_switch_architecture.pdf, id=381, page=10, 416.49352pt x 348.17578pt>
 File: openflow_switch_architecture.pdf Graphic file (type pdf)
 <use openflow_switch_architecture.pdf, page 10>
 Package pdftex.def Info: openflow_switch_architecture.pdf , page10 used on input line 80.
 (pdftex.def)             Requested size: 416.49352pt x 348.19084pt.
-<openflow_switch_architecture.pdf, id=378, page=11, 416.49352pt x 348.17578pt>
+<openflow_switch_architecture.pdf, id=382, page=11, 416.49352pt x 348.17578pt>
 File: openflow_switch_architecture.pdf Graphic file (type pdf)
 <use openflow_switch_architecture.pdf, page 11>
 Package pdftex.def Info: openflow_switch_architecture.pdf , page11 used on input line 82.
 (pdftex.def)             Requested size: 416.49352pt x 348.19084pt.
-<openflow_switch_architecture.pdf, id=379, page=12, 416.49352pt x 348.17578pt>
+<openflow_switch_architecture.pdf, id=383, page=12, 416.49352pt x 348.17578pt>
 File: openflow_switch_architecture.pdf Graphic file (type pdf)
 <use openflow_switch_architecture.pdf, page 12>
 Package pdftex.def Info: openflow_switch_architecture.pdf , page12 used on input line 84.
 (pdftex.def)             Requested size: 416.49352pt x 348.19084pt.
-<openflow_switch_architecture.pdf, id=380, page=13, 416.49352pt x 348.17578pt>
+<openflow_switch_architecture.pdf, id=384, page=13, 416.49352pt x 348.17578pt>
 File: openflow_switch_architecture.pdf Graphic file (type pdf)
 <use openflow_switch_architecture.pdf, page 13>
 Package pdftex.def Info: openflow_switch_architecture.pdf , page13 used on input line 86.
 (pdftex.def)             Requested size: 416.49352pt x 348.19084pt.
-<openflow_switch_architecture.pdf, id=381, page=14, 416.49352pt x 348.17578pt>
+<openflow_switch_architecture.pdf, id=385, page=14, 416.49352pt x 348.17578pt>
 File: openflow_switch_architecture.pdf Graphic file (type pdf)
 <use openflow_switch_architecture.pdf, page 14>
 Package pdftex.def Info: openflow_switch_architecture.pdf , page14 used on input line 88.
 (pdftex.def)             Requested size: 416.49352pt x 348.19084pt.
-<openflow_switch_architecture.pdf, id=382, page=15, 416.49352pt x 348.17578pt>
+<openflow_switch_architecture.pdf, id=386, page=15, 416.49352pt x 348.17578pt>
 File: openflow_switch_architecture.pdf Graphic file (type pdf)
 <use openflow_switch_architecture.pdf, page 15>
 Package pdftex.def Info: openflow_switch_architecture.pdf , page15 used on input line 90.
 (pdftex.def)             Requested size: 416.49352pt x 348.19084pt.
-<openflow_switch_architecture.pdf, id=383, page=16, 416.49352pt x 348.17578pt>
+<openflow_switch_architecture.pdf, id=387, page=16, 416.49352pt x 348.17578pt>
 File: openflow_switch_architecture.pdf Graphic file (type pdf)
 <use openflow_switch_architecture.pdf, page 16>
 Package pdftex.def Info: openflow_switch_architecture.pdf , page16 used on input line 93.
 (pdftex.def)             Requested size: 416.49352pt x 348.19084pt.
-<openflow_switch_architecture.pdf, id=384, page=17, 416.49352pt x 348.17578pt>
+<openflow_switch_architecture.pdf, id=388, page=17, 416.49352pt x 348.17578pt>
 File: openflow_switch_architecture.pdf Graphic file (type pdf)
 <use openflow_switch_architecture.pdf, page 17>
 Package pdftex.def Info: openflow_switch_architecture.pdf , page17 used on input line 96.
 (pdftex.def)             Requested size: 416.49352pt x 348.19084pt.
-<openflow_switch_architecture.pdf, id=385, page=18, 416.49352pt x 348.17578pt>
+<openflow_switch_architecture.pdf, id=389, page=18, 416.49352pt x 348.17578pt>
 File: openflow_switch_architecture.pdf Graphic file (type pdf)
 <use openflow_switch_architecture.pdf, page 18>
 Package pdftex.def Info: openflow_switch_architecture.pdf , page18 used on input line 99.
 (pdftex.def)             Requested size: 416.49352pt x 348.19084pt.
-) [73] [74 <./openflow_switch_architecture.pdf> <./openflow_switch_architecture.pdf
+) [74] [75 <./openflow_switch_architecture.pdf> <./openflow_switch_architecture.pdf
 
 pdfTeX warning: pdflatex (file ./openflow_switch_architecture.pdf): PDF inclusion: multiple pdfs with page group included in a single page
 > <./openflow_switch_architecture.pdf
@@ -1121,43 +1121,43 @@ pdfTeX warning: pdflatex (file ./openflow_switch_architecture.pdf): PDF inclusio
 > <./openflow_switch_architecture.pdf
 
 pdfTeX warning: pdflatex (file ./openflow_switch_architecture.pdf): PDF inclusion: multiple pdfs with page group included in a single page
->] [75] [76] [77] [78] [79] (./qos_overview_diagram.pdf_tex
-<qos_overview_diagram.pdf, id=439, page=1, 467.12016pt x 241.27641pt>
+>] [76] [77] [78] [79] [80] (./qos_overview_diagram.pdf_tex
+<qos_overview_diagram.pdf, id=442, page=1, 467.12016pt x 241.27641pt>
 File: qos_overview_diagram.pdf Graphic file (type pdf)
 <use qos_overview_diagram.pdf, page 1>
 Package pdftex.def Info: qos_overview_diagram.pdf , page1 used on input line 56.
 (pdftex.def)             Requested size: 467.12015pt x 241.28685pt.
-<qos_overview_diagram.pdf, id=440, page=2, 467.12016pt x 241.27641pt>
+<qos_overview_diagram.pdf, id=443, page=2, 467.12016pt x 241.27641pt>
 File: qos_overview_diagram.pdf Graphic file (type pdf)
 <use qos_overview_diagram.pdf, page 2>
 Package pdftex.def Info: qos_overview_diagram.pdf , page2 used on input line 59.
 (pdftex.def)             Requested size: 467.12015pt x 241.28685pt.
-<qos_overview_diagram.pdf, id=441, page=3, 467.12016pt x 241.27641pt>
+<qos_overview_diagram.pdf, id=444, page=3, 467.12016pt x 241.27641pt>
 File: qos_overview_diagram.pdf Graphic file (type pdf)
 <use qos_overview_diagram.pdf, page 3>
 Package pdftex.def Info: qos_overview_diagram.pdf , page3 used on input line 65.
 (pdftex.def)             Requested size: 467.12015pt x 241.28685pt.
-<qos_overview_diagram.pdf, id=442, page=4, 467.12016pt x 241.27641pt>
+<qos_overview_diagram.pdf, id=445, page=4, 467.12016pt x 241.27641pt>
 File: qos_overview_diagram.pdf Graphic file (type pdf)
 <use qos_overview_diagram.pdf, page 4>
 Package pdftex.def Info: qos_overview_diagram.pdf , page4 used on input line 71.
 (pdftex.def)             Requested size: 467.12015pt x 241.28685pt.
-<qos_overview_diagram.pdf, id=443, page=5, 467.12016pt x 241.27641pt>
+<qos_overview_diagram.pdf, id=446, page=5, 467.12016pt x 241.27641pt>
 File: qos_overview_diagram.pdf Graphic file (type pdf)
 <use qos_overview_diagram.pdf, page 5>
 Package pdftex.def Info: qos_overview_diagram.pdf , page5 used on input line 76.
 (pdftex.def)             Requested size: 467.12015pt x 241.28685pt.
-<qos_overview_diagram.pdf, id=444, page=6, 467.12016pt x 241.27641pt>
+<qos_overview_diagram.pdf, id=447, page=6, 467.12016pt x 241.27641pt>
 File: qos_overview_diagram.pdf Graphic file (type pdf)
 <use qos_overview_diagram.pdf, page 6>
 Package pdftex.def Info: qos_overview_diagram.pdf , page6 used on input line 81.
 (pdftex.def)             Requested size: 467.12015pt x 241.28685pt.
-<qos_overview_diagram.pdf, id=445, page=7, 467.12016pt x 241.27641pt>
+<qos_overview_diagram.pdf, id=448, page=7, 467.12016pt x 241.27641pt>
 File: qos_overview_diagram.pdf Graphic file (type pdf)
 <use qos_overview_diagram.pdf, page 7>
 Package pdftex.def Info: qos_overview_diagram.pdf , page7 used on input line 84.
 (pdftex.def)             Requested size: 467.12015pt x 241.28685pt.
-) [80 <./qos_overview_diagram.pdf> <./qos_overview_diagram.pdf
+) [81 <./qos_overview_diagram.pdf> <./qos_overview_diagram.pdf
 
 pdfTeX warning: pdflatex (file ./qos_overview_diagram.pdf): PDF inclusion: multiple pdfs with page group included in a single page
 > <./qos_overview_diagram.pdf
@@ -1176,88 +1176,88 @@ pdfTeX warning: pdflatex (file ./qos_overview_diagram.pdf): PDF inclusion: multi
 
 pdfTeX warning: pdflatex (file ./qos_overview_diagram.pdf): PDF inclusion: multiple pdfs with page group included in a single page
 >] (./qos_mechanisms_pipeline.pdf_tex
-<qos_mechanisms_pipeline.pdf, id=451, page=1, 486.69328pt x 42.5339pt>
+<qos_mechanisms_pipeline.pdf, id=454, page=1, 486.69328pt x 42.5339pt>
 File: qos_mechanisms_pipeline.pdf Graphic file (type pdf)
 <use qos_mechanisms_pipeline.pdf, page 1>
 Package pdftex.def Info: qos_mechanisms_pipeline.pdf , page1 used on input line 56.
 (pdftex.def)             Requested size: 486.69327pt x 42.5338pt.
-<qos_mechanisms_pipeline.pdf, id=452, page=2, 486.69328pt x 42.5339pt>
+<qos_mechanisms_pipeline.pdf, id=455, page=2, 486.69328pt x 42.5339pt>
 File: qos_mechanisms_pipeline.pdf Graphic file (type pdf)
 <use qos_mechanisms_pipeline.pdf, page 2>
 Package pdftex.def Info: qos_mechanisms_pipeline.pdf , page2 used on input line 59.
 (pdftex.def)             Requested size: 486.69327pt x 42.5338pt.
-<qos_mechanisms_pipeline.pdf, id=453, page=3, 486.69328pt x 42.5339pt>
+<qos_mechanisms_pipeline.pdf, id=456, page=3, 486.69328pt x 42.5339pt>
 File: qos_mechanisms_pipeline.pdf Graphic file (type pdf)
 <use qos_mechanisms_pipeline.pdf, page 3>
 Package pdftex.def Info: qos_mechanisms_pipeline.pdf , page3 used on input line 62.
 (pdftex.def)             Requested size: 486.69327pt x 42.5338pt.
-<qos_mechanisms_pipeline.pdf, id=454, page=4, 486.69328pt x 42.5339pt>
+<qos_mechanisms_pipeline.pdf, id=457, page=4, 486.69328pt x 42.5339pt>
 File: qos_mechanisms_pipeline.pdf Graphic file (type pdf)
 <use qos_mechanisms_pipeline.pdf, page 4>
 Package pdftex.def Info: qos_mechanisms_pipeline.pdf , page4 used on input line 65.
 (pdftex.def)             Requested size: 486.69327pt x 42.5338pt.
-<qos_mechanisms_pipeline.pdf, id=455, page=5, 486.69328pt x 42.5339pt>
+<qos_mechanisms_pipeline.pdf, id=458, page=5, 486.69328pt x 42.5339pt>
 File: qos_mechanisms_pipeline.pdf Graphic file (type pdf)
 <use qos_mechanisms_pipeline.pdf, page 5>
 Package pdftex.def Info: qos_mechanisms_pipeline.pdf , page5 used on input line 68.
 (pdftex.def)             Requested size: 486.69327pt x 42.5338pt.
-<qos_mechanisms_pipeline.pdf, id=456, page=6, 486.69328pt x 42.5339pt>
+<qos_mechanisms_pipeline.pdf, id=459, page=6, 486.69328pt x 42.5339pt>
 File: qos_mechanisms_pipeline.pdf Graphic file (type pdf)
 <use qos_mechanisms_pipeline.pdf, page 6>
 Package pdftex.def Info: qos_mechanisms_pipeline.pdf , page6 used on input line 71.
 (pdftex.def)             Requested size: 486.69327pt x 42.5338pt.
 ) (./intserv_vs_diffserv.pdf_tex
-<intserv_vs_diffserv.pdf, id=457, page=1, 452.0639pt x 205.1414pt>
+<intserv_vs_diffserv.pdf, id=460, page=1, 452.0639pt x 205.1414pt>
 File: intserv_vs_diffserv.pdf Graphic file (type pdf)
 <use intserv_vs_diffserv.pdf, page 1>
 Package pdftex.def Info: intserv_vs_diffserv.pdf , page1 used on input line 56.
 (pdftex.def)             Requested size: 452.0639pt x 205.1409pt.
-<intserv_vs_diffserv.pdf, id=458, page=2, 452.0639pt x 205.1414pt>
+<intserv_vs_diffserv.pdf, id=461, page=2, 452.0639pt x 205.1414pt>
 File: intserv_vs_diffserv.pdf Graphic file (type pdf)
 <use intserv_vs_diffserv.pdf, page 2>
 Package pdftex.def Info: intserv_vs_diffserv.pdf , page2 used on input line 58.
 (pdftex.def)             Requested size: 452.0639pt x 205.1409pt.
-<intserv_vs_diffserv.pdf, id=459, page=3, 452.0639pt x 205.1414pt>
+<intserv_vs_diffserv.pdf, id=462, page=3, 452.0639pt x 205.1414pt>
 File: intserv_vs_diffserv.pdf Graphic file (type pdf)
 <use intserv_vs_diffserv.pdf, page 3>
 Package pdftex.def Info: intserv_vs_diffserv.pdf , page3 used on input line 61.
 (pdftex.def)             Requested size: 452.0639pt x 205.1409pt.
-<intserv_vs_diffserv.pdf, id=460, page=4, 452.0639pt x 205.1414pt>
+<intserv_vs_diffserv.pdf, id=463, page=4, 452.0639pt x 205.1414pt>
 File: intserv_vs_diffserv.pdf Graphic file (type pdf)
 <use intserv_vs_diffserv.pdf, page 4>
 Package pdftex.def Info: intserv_vs_diffserv.pdf , page4 used on input line 64.
 (pdftex.def)             Requested size: 452.0639pt x 205.1409pt.
-<intserv_vs_diffserv.pdf, id=461, page=5, 452.0639pt x 205.1414pt>
+<intserv_vs_diffserv.pdf, id=464, page=5, 452.0639pt x 205.1414pt>
 File: intserv_vs_diffserv.pdf Graphic file (type pdf)
 <use intserv_vs_diffserv.pdf, page 5>
 Package pdftex.def Info: intserv_vs_diffserv.pdf , page5 used on input line 67.
 (pdftex.def)             Requested size: 452.0639pt x 205.1409pt.
-<intserv_vs_diffserv.pdf, id=462, page=6, 452.0639pt x 205.1414pt>
+<intserv_vs_diffserv.pdf, id=465, page=6, 452.0639pt x 205.1414pt>
 File: intserv_vs_diffserv.pdf Graphic file (type pdf)
 <use intserv_vs_diffserv.pdf, page 6>
 Package pdftex.def Info: intserv_vs_diffserv.pdf , page6 used on input line 70.
 (pdftex.def)             Requested size: 452.0639pt x 205.1409pt.
-<intserv_vs_diffserv.pdf, id=463, page=7, 452.0639pt x 205.1414pt>
+<intserv_vs_diffserv.pdf, id=466, page=7, 452.0639pt x 205.1414pt>
 File: intserv_vs_diffserv.pdf Graphic file (type pdf)
 <use intserv_vs_diffserv.pdf, page 7>
 Package pdftex.def Info: intserv_vs_diffserv.pdf , page7 used on input line 72.
 (pdftex.def)             Requested size: 452.0639pt x 205.1409pt.
-<intserv_vs_diffserv.pdf, id=464, page=8, 452.0639pt x 205.1414pt>
+<intserv_vs_diffserv.pdf, id=467, page=8, 452.0639pt x 205.1414pt>
 File: intserv_vs_diffserv.pdf Graphic file (type pdf)
 <use intserv_vs_diffserv.pdf, page 8>
 Package pdftex.def Info: intserv_vs_diffserv.pdf , page8 used on input line 75.
 (pdftex.def)             Requested size: 452.0639pt x 205.1409pt.
-<intserv_vs_diffserv.pdf, id=465, page=9, 452.0639pt x 205.1414pt>
+<intserv_vs_diffserv.pdf, id=468, page=9, 452.0639pt x 205.1414pt>
 File: intserv_vs_diffserv.pdf Graphic file (type pdf)
 <use intserv_vs_diffserv.pdf, page 9>
 Package pdftex.def Info: intserv_vs_diffserv.pdf , page9 used on input line 78.
 (pdftex.def)             Requested size: 452.0639pt x 205.1409pt.
-<intserv_vs_diffserv.pdf, id=466, page=10, 452.0639pt x 205.1414pt>
+<intserv_vs_diffserv.pdf, id=469, page=10, 452.0639pt x 205.1414pt>
 File: intserv_vs_diffserv.pdf Graphic file (type pdf)
 <use intserv_vs_diffserv.pdf, page 10>
 Package pdftex.def Info: intserv_vs_diffserv.pdf , page10 used on input line 81.
 (pdftex.def)             Requested size: 452.0639pt x 205.1409pt.
-) [81 <./qos_mechanisms_pipeline.pdf> <./qos_mechanisms_pipeline.pdf
+) [82 <./qos_mechanisms_pipeline.pdf> <./qos_mechanisms_pipeline.pdf
 
 pdfTeX warning: pdflatex (file ./qos_mechanisms_pipeline.pdf): PDF inclusion: multiple pdfs with page group included in a single page
 > <./qos_mechanisms_pipeline.pdf
@@ -1302,20 +1302,136 @@ pdfTeX warning: pdflatex (file ./intserv_vs_diffserv.pdf): PDF inclusion: multip
 > <./intserv_vs_diffserv.pdf
 
 pdfTeX warning: pdflatex (file ./intserv_vs_diffserv.pdf): PDF inclusion: multiple pdfs with page group included in a single page
->] (./reti.aux) ) 
+>] [83] [84] (./tca_enriched_diagram.pdf_tex
+<tca_enriched_diagram.pdf, id=483, page=1, 467.49657pt x 282.30469pt>
+File: tca_enriched_diagram.pdf Graphic file (type pdf)
+<use tca_enriched_diagram.pdf, page 1>
+Package pdftex.def Info: tca_enriched_diagram.pdf , page1 used on input line 56.
+(pdftex.def)             Requested size: 467.49655pt x 282.3169pt.
+<tca_enriched_diagram.pdf, id=484, page=2, 467.49657pt x 282.30469pt>
+File: tca_enriched_diagram.pdf Graphic file (type pdf)
+<use tca_enriched_diagram.pdf, page 2>
+Package pdftex.def Info: tca_enriched_diagram.pdf , page2 used on input line 58.
+(pdftex.def)             Requested size: 467.49655pt x 282.3169pt.
+<tca_enriched_diagram.pdf, id=485, page=3, 467.49657pt x 282.30469pt>
+File: tca_enriched_diagram.pdf Graphic file (type pdf)
+<use tca_enriched_diagram.pdf, page 3>
+Package pdftex.def Info: tca_enriched_diagram.pdf , page3 used on input line 60.
+(pdftex.def)             Requested size: 467.49655pt x 282.3169pt.
+<tca_enriched_diagram.pdf, id=486, page=4, 467.49657pt x 282.30469pt>
+File: tca_enriched_diagram.pdf Graphic file (type pdf)
+<use tca_enriched_diagram.pdf, page 4>
+Package pdftex.def Info: tca_enriched_diagram.pdf , page4 used on input line 63.
+(pdftex.def)             Requested size: 467.49655pt x 282.3169pt.
+<tca_enriched_diagram.pdf, id=487, page=5, 467.49657pt x 282.30469pt>
+File: tca_enriched_diagram.pdf Graphic file (type pdf)
+<use tca_enriched_diagram.pdf, page 5>
+Package pdftex.def Info: tca_enriched_diagram.pdf , page5 used on input line 66.
+(pdftex.def)             Requested size: 467.49655pt x 282.3169pt.
+<tca_enriched_diagram.pdf, id=488, page=6, 467.49657pt x 282.30469pt>
+File: tca_enriched_diagram.pdf Graphic file (type pdf)
+<use tca_enriched_diagram.pdf, page 6>
+Package pdftex.def Info: tca_enriched_diagram.pdf , page6 used on input line 69.
+(pdftex.def)             Requested size: 467.49655pt x 282.3169pt.
+<tca_enriched_diagram.pdf, id=489, page=7, 467.49657pt x 282.30469pt>
+File: tca_enriched_diagram.pdf Graphic file (type pdf)
+<use tca_enriched_diagram.pdf, page 7>
+Package pdftex.def Info: tca_enriched_diagram.pdf , page7 used on input line 72.
+(pdftex.def)             Requested size: 467.49655pt x 282.3169pt.
+<tca_enriched_diagram.pdf, id=490, page=8, 467.49657pt x 282.30469pt>
+File: tca_enriched_diagram.pdf Graphic file (type pdf)
+<use tca_enriched_diagram.pdf, page 8>
+Package pdftex.def Info: tca_enriched_diagram.pdf , page8 used on input line 76.
+(pdftex.def)             Requested size: 467.49655pt x 282.3169pt.
+<tca_enriched_diagram.pdf, id=491, page=9, 467.49657pt x 282.30469pt>
+File: tca_enriched_diagram.pdf Graphic file (type pdf)
+<use tca_enriched_diagram.pdf, page 9>
+Package pdftex.def Info: tca_enriched_diagram.pdf , page9 used on input line 78.
+(pdftex.def)             Requested size: 467.49655pt x 282.3169pt.
+<tca_enriched_diagram.pdf, id=492, page=10, 467.49657pt x 282.30469pt>
+File: tca_enriched_diagram.pdf Graphic file (type pdf)
+<use tca_enriched_diagram.pdf, page 10>
+Package pdftex.def Info: tca_enriched_diagram.pdf , page10 used on input line 81.
+(pdftex.def)             Requested size: 467.49655pt x 282.3169pt.
+<tca_enriched_diagram.pdf, id=493, page=11, 467.49657pt x 282.30469pt>
+File: tca_enriched_diagram.pdf Graphic file (type pdf)
+<use tca_enriched_diagram.pdf, page 11>
+Package pdftex.def Info: tca_enriched_diagram.pdf , page11 used on input line 84.
+(pdftex.def)             Requested size: 467.49655pt x 282.3169pt.
+<tca_enriched_diagram.pdf, id=494, page=12, 467.49657pt x 282.30469pt>
+File: tca_enriched_diagram.pdf Graphic file (type pdf)
+<use tca_enriched_diagram.pdf, page 12>
+Package pdftex.def Info: tca_enriched_diagram.pdf , page12 used on input line 88.
+(pdftex.def)             Requested size: 467.49655pt x 282.3169pt.
+<tca_enriched_diagram.pdf, id=495, page=13, 467.49657pt x 282.30469pt>
+File: tca_enriched_diagram.pdf Graphic file (type pdf)
+<use tca_enriched_diagram.pdf, page 13>
+Package pdftex.def Info: tca_enriched_diagram.pdf , page13 used on input line 91.
+(pdftex.def)             Requested size: 467.49655pt x 282.3169pt.
+<tca_enriched_diagram.pdf, id=496, page=14, 467.49657pt x 282.30469pt>
+File: tca_enriched_diagram.pdf Graphic file (type pdf)
+<use tca_enriched_diagram.pdf, page 14>
+Package pdftex.def Info: tca_enriched_diagram.pdf , page14 used on input line 93.
+(pdftex.def)             Requested size: 467.49655pt x 282.3169pt.
+) [85]
+<images/TB.png, id=501, 1701.35625pt x 931.48pt>
+File: images/TB.png Graphic file (type png)
+<use images/TB.png>
+Package pdftex.def Info: images/TB.png  used on input line 5036.
+(pdftex.def)             Requested size: 1701.35211pt x 931.47772pt.
+ [86 <./tca_enriched_diagram.pdf> <./tca_enriched_diagram.pdf
+
+pdfTeX warning: pdflatex (file ./tca_enriched_diagram.pdf): PDF inclusion: multiple pdfs with page group included in a single page
+> <./tca_enriched_diagram.pdf
+
+pdfTeX warning: pdflatex (file ./tca_enriched_diagram.pdf): PDF inclusion: multiple pdfs with page group included in a single page
+> <./tca_enriched_diagram.pdf
+
+pdfTeX warning: pdflatex (file ./tca_enriched_diagram.pdf): PDF inclusion: multiple pdfs with page group included in a single page
+> <./tca_enriched_diagram.pdf
+
+pdfTeX warning: pdflatex (file ./tca_enriched_diagram.pdf): PDF inclusion: multiple pdfs with page group included in a single page
+> <./tca_enriched_diagram.pdf
+
+pdfTeX warning: pdflatex (file ./tca_enriched_diagram.pdf): PDF inclusion: multiple pdfs with page group included in a single page
+> <./tca_enriched_diagram.pdf
+
+pdfTeX warning: pdflatex (file ./tca_enriched_diagram.pdf): PDF inclusion: multiple pdfs with page group included in a single page
+> <./tca_enriched_diagram.pdf
+
+pdfTeX warning: pdflatex (file ./tca_enriched_diagram.pdf): PDF inclusion: multiple pdfs with page group included in a single page
+> <./tca_enriched_diagram.pdf
+
+pdfTeX warning: pdflatex (file ./tca_enriched_diagram.pdf): PDF inclusion: multiple pdfs with page group included in a single page
+> <./tca_enriched_diagram.pdf
+
+pdfTeX warning: pdflatex (file ./tca_enriched_diagram.pdf): PDF inclusion: multiple pdfs with page group included in a single page
+> <./tca_enriched_diagram.pdf
+
+pdfTeX warning: pdflatex (file ./tca_enriched_diagram.pdf): PDF inclusion: multiple pdfs with page group included in a single page
+> <./tca_enriched_diagram.pdf
+
+pdfTeX warning: pdflatex (file ./tca_enriched_diagram.pdf): PDF inclusion: multiple pdfs with page group included in a single page
+> <./tca_enriched_diagram.pdf
+
+pdfTeX warning: pdflatex (file ./tca_enriched_diagram.pdf): PDF inclusion: multiple pdfs with page group included in a single page
+> <./tca_enriched_diagram.pdf
+
+pdfTeX warning: pdflatex (file ./tca_enriched_diagram.pdf): PDF inclusion: multiple pdfs with page group included in a single page
+> <./images/TB.png (PNG copy)>] [87] [88] [89] [90] (./reti.aux) ) 
 Here is how much of TeX's memory you used:
- 33563 strings out of 476041
- 856899 string characters out of 5793174
+ 33622 strings out of 476041
+ 859009 string characters out of 5793174
  1881388 words of memory out of 6000000
- 53352 multiletter control sequences out of 15000+600000
+ 53407 multiletter control sequences out of 15000+600000
  534353 words of font info for 84 fonts, out of 8000000 for 9000
  1137 hyphenation exceptions out of 8191
  94i,16n,92p,1174b,1560s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi5.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr5.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/symbols/msam10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/cm-super/sfbx0500.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/cm-super/sfbx0800.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/cm-super/sfbx0900.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/cm-super/sfbx1000.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/cm-super/sfbx1200.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/cm-super/sfbx1440.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/cm-super/sfrm0500.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/cm-super/sfrm0700.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/cm-super/sfrm0800.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/cm-super/sfrm0900.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/cm-super/sfrm1000.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/cm-super/sfrm1200.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/cm-super/sfrm1728.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/cm-super/sfti0700.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/cm-super/sfti0800.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/cm-super/sfti0900.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/cm-super/sfti1000.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/cm-super/sftt1000.pfb>
-Output written on reti.pdf (81 pages, 3499005 bytes).
+Output written on reti.pdf (90 pages, 3717185 bytes).
 PDF statistics:
- 613 PDF objects out of 1000 (max. 8388607)
- 325 compressed objects within 4 object streams
+ 686 PDF objects out of 1000 (max. 8388607)
+ 362 compressed objects within 4 object streams
  0 named destinations out of 1000 (max. 500000)
- 451 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 526 words of extra memory for PDF output out of 10000 (max. 10000000)
 

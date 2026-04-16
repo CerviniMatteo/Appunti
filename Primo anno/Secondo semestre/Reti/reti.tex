@@ -4706,16 +4706,16 @@ Tecnologie per QoS:
 \end{figure}
 
 
-\subsection{Caratteristiche del traffico}
+\subsubsection{Caratteristiche del traffico}
 Il traffico Internet è \textit{bursty} (a raffiche).
 
-\subsection{Tipi di servizi}
+\subsubsection{Tipi di servizi}
 \begin{itemize}
     \item Real-time: sensibili al ritardo (es. VoIP)
     \item Elastici: sensibili alle perdite (es. Web browsing)
 \end{itemize}
 
-\subsection{Meccanismi QoS}
+\subsubsection{Meccanismi QoS}
 \begin{enumerate}
     \item Identificazione dei flussi
     \item Traffic engineering
@@ -4734,14 +4734,14 @@ Il traffico Internet è \textit{bursty} (a raffiche).
 \end{figure}
 
 
-\subsection{Tecniche principali}
+\subsubsection{Tecniche principali}
 \begin{itemize}
     \item Traffic Regulation
     \item Scheduling
     \item Call Admission Control
 \end{itemize}
 
-\subsection{Modelli QoS}
+\subsubsection{Modelli QoS}
 \begin{itemize}
     \item Integrated Services (IntServ)
     \item Differentiated Services (DiffServ)
@@ -4753,6 +4753,593 @@ Il traffico Internet è \textit{bursty} (a raffiche).
         \input{intserv_vs_diffserv.pdf_tex}
     }
 \end{figure}
+
+\subsection{Regolazione del traffico}
+Un ISP deve garantire un servizio che rispetti una soglia minima di qualità garanitata sul contratto.
+Vengono quindi stipulati con il cliente due tipi di contratti:
+\begin{itemize}
+    \item \textbf{Service Level Agreement (SLA)}: definisce i livelli di servizio garantiti (es. banda minima, latenza massima)
+    \item \textbf{Traffic Conditioning Agreement (TCA)}: definisce le condizioni del traffico (es. limiti di banda, burst size)
+\end{itemize}
+e due tipi di algoritmi:
+\begin{itemize}
+    \item \textbf{Token Bucket}
+    \item \textbf{Leaky Bucket}
+\end{itemize}
+
+\subsubsection{Service Level Agreement(SLA)}
+
+Il \textbf{Service Level Agreement (SLA)} è un accordo tra fornitore e cliente che definisce la \textbf{Qualità del Servizio (QoS)} garantita per uno specifico tipo di traffico o applicazione (es. VoIP, streaming video, servizi cloud).
+
+La QoS viene descritta tramite \textbf{metriche misurabili}, tra cui:
+
+\begin{itemize}
+    \item \textbf{Ritardo end-to-end (ms)}: tempo impiegato da un pacchetto per attraversare la rete
+    \item \textbf{Throughput (Mbps)}: velocità effettiva di trasferimento dati
+    \item \textbf{Loss ratio (\%)}: percentuale di pacchetti persi
+    \item \textbf{Disponibilità (\%)}: percentuale di tempo in cui il servizio è operativo
+\end{itemize}
+
+\subsubsection{Definizione delle metriche}
+
+\paragraph{Ritardo medio}
+\begin{equation}
+D_{avg} = \frac{1}{N} \sum_{i=1}^{N} d_i
+\end{equation}
+
+\paragraph{Throughput}
+\begin{equation}
+T = \frac{\text{Dati ricevuti}}{\text{Tempo}}
+\end{equation}
+
+\paragraph{Loss ratio}
+\begin{equation}
+L = \frac{P_{persi}}{P_{totali}} \cdot 100
+\end{equation}
+
+\paragraph{Disponibilità}
+\begin{equation}
+A = \frac{T_{operativo}}{T_{totale}} \cdot 100
+\end{equation}
+
+\subsubsection{Service Level Objectives (SLO)}
+
+Uno SLA è composto da diversi \textbf{Service Level Objectives (SLO)}.
+
+Ogni SLO specifica:
+\begin{itemize}
+    \item una metrica
+    \item un valore obiettivo
+    \item un orizzonte temporale
+\end{itemize}
+
+Formalmente:
+\begin{equation}
+\text{SLO}: \quad M(t) \leq \theta \quad \forall t \in [0, T]
+\end{equation}
+
+dove:
+\begin{itemize}
+    \item $M(t)$ è la metrica considerata
+    \item $\theta$ è la soglia garantita
+    \item $T$ è l'orizzonte temporale
+\end{itemize}
+
+\subsubsection{Esempio di SLA}
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+\textbf{Metrica} & \textbf{Valore} & \textbf{Orizzonte temporale} \\
+\midrule
+Ritardo end-to-end & $\max \, 50 \, ms$ & 1 giorno \\
+Ritardo medio & $< 25 \, ms$ & 1 giorno \\
+Disponibilità & $\geq 99.99\%$ & 1 anno \\
+Loss ratio & $\leq 1\%$ & 1 ora \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsubsection{Condizione di rispetto dello SLA}
+
+Uno SLA è rispettato se tutti gli SLO sono soddisfatti:
+
+\begin{equation}
+\bigcap_{i=1}^{n} SLO_i = \text{vero}
+\end{equation}
+
+In caso contrario si ha una violazione:
+
+\begin{equation}
+\exists \, i \quad \text{tale che} \quad SLO_i = \text{falso}
+\end{equation}
+
+\subsection{Traffic Conditioning Agreement (TCA)}
+
+Il \textbf{Traffic Conditioning Agreement (TCA)} definisce il profilo di traffico che l'utente deve rispettare affinché il provider possa garantire lo SLA.
+
+L'impegno del provider nel garantire lo SLA per un determinato servizio dipende infatti dalla \textbf{quantità} e dalla \textbf{forma} del traffico generato dal cliente.
+
+Il TCA specifica quindi un insieme di parametri che caratterizzano il traffico dell'utente.
+
+\subsubsection{Classificazione del traffico}
+
+In base al rispetto del TCA, il traffico può essere classificato come:
+
+\begin{itemize}
+    \item \textbf{Traffico conforme (IN)}: traffico che rispetta i vincoli del TCA
+    \item \textbf{Traffico non conforme (OUT)}: traffico che eccede i limiti del TCA
+\end{itemize}
+
+Solo il traffico conforme è garantito dallo SLA.
+
+\subsubsection{Parametri del TCA}
+
+Il TCA può includere diversi parametri per descrivere il profilo di traffico:
+
+\begin{itemize}
+    \item \textbf{Peak rate ($R_{peak}$)}: massima velocità istantanea di trasmissione
+    \begin{equation}
+    R_{peak} = \max \left( \frac{\text{bit trasmessi}}{\text{intervallo di tempo}} \right)
+    \end{equation}
+
+    \item \textbf{Average rate ($R_{avg}$)}: velocità media di trasmissione
+    \begin{equation}
+    R_{avg} = \frac{\text{bit totali trasmessi}}{\text{tempo totale}}
+    \end{equation}
+
+    \item \textbf{Maximum burst length ($B_{max}$)}: lunghezza massima di un burst
+    \begin{itemize}
+        \item numero massimo di pacchetti consecutivi trasmessi al peak rate
+        \item oppure durata massima del periodo di trasmissione al peak rate:
+        \begin{equation}
+        B_{max} = R_{peak} \cdot T_{burst}
+        \end{equation}
+    \end{itemize}
+
+    \item \textbf{Maximum packet length ($L_{max}$)}:
+    \begin{equation}
+    L \leq L_{max}
+    \end{equation}
+
+    \item \textbf{Minimum packet length ($L_{min}$)}:
+    \begin{equation}
+    L \geq L_{min}
+    \end{equation}
+\end{itemize}
+
+\subsubsection{Condizione di conformità}
+
+Un flusso di traffico è conforme al TCA se rispetta tutti i vincoli:
+
+\begin{equation}
+\text{Traffico conforme} \iff 
+\begin{cases}
+R(t) \leq R_{peak} \\
+R_{avg} \leq R_{avg}^{max} \\
+B \leq B_{max} \\
+L_{min} \leq L \leq L_{max}
+\end{cases}
+\end{equation}
+
+\subsubsection{Traffic Conditioning Agreement (TCA)}
+
+Il \textbf{Traffic Conditioning Agreement (TCA)} definisce il profilo di traffico che l'utente deve rispettare affinché il provider possa garantire lo \textbf{SLA}.
+
+L'impegno del provider nel garantire lo SLA dipende dalla \textbf{quantità} e dalla \textbf{forma} del traffico generato dal cliente.
+
+Il TCA specifica un insieme di parametri che caratterizzano il traffico dell'utente.
+
+\paragraph{Classificazione del traffico}
+
+In base al rispetto del TCA, il traffico può essere classificato come:
+\begin{itemize}
+    \item \textbf{IN (conforme)}: traffico che rispetta i vincoli del TCA
+    \item \textbf{OUT (non conforme)}: traffico che eccede i vincoli del TCA
+\end{itemize}
+
+Solo il traffico IN è coperto dalle garanzie dello SLA.
+
+\paragraph{Parametri del TCA}
+
+Il TCA può includere diversi parametri per descrivere il profilo di traffico:
+
+\begin{itemize}
+    \item \textbf{Peak rate ($R_{peak}$)}: massima velocità istantanea di trasmissione
+    \begin{equation}
+    R_{peak} = \max \left( \frac{\text{bit trasmessi}}{\text{intervallo di tempo}} \right)
+    \end{equation}
+
+    \item \textbf{Average rate ($R_{avg}$)}: velocità media di trasmissione
+    \begin{equation}
+    R_{avg} = \frac{\text{bit totali trasmessi}}{\text{tempo totale}}
+    \end{equation}
+
+    \item \textbf{Maximum burst length ($B_{max}$)}: massimo numero di pacchetti consecutivi trasmessi a rate di picco
+    \begin{equation}
+    B_{max} = R_{peak} \cdot T_{burst}
+    \end{equation}
+
+    \item \textbf{Maximum packet length ($L_{max}$)}:
+    \begin{equation}
+    L \leq L_{max}
+    \end{equation}
+
+    \item \textbf{Minimum packet length ($L_{min}$)}:
+    \begin{equation}
+    L \geq L_{min}
+    \end{equation}
+\end{itemize}
+
+\paragraph{Condizione di conformità}
+
+Un flusso è conforme al TCA se:
+
+\begin{equation}
+\text{IN} \iff 
+\begin{cases}
+R(t) \leq R_{peak} \\
+R_{avg} \leq R_{avg}^{max} \\
+B \leq B_{max} \\
+L_{min} \leq L \leq L_{max}
+\end{cases}
+\end{equation}
+
+\subsubsection{Traffic Treatment}
+
+L'accettazione di traffico non conforme all'interno della rete è rischiosa, poiché il traffico OUT può consumare risorse in modo tale da compromettere la capacità del provider di garantire gli SLA stipulati.
+
+Per questo motivo, il traffico non conforme al TCA deve essere gestito tramite specifiche politiche di \textbf{traffic conditioning}.
+
+\paragraph{Tipologie di trattamento del traffico}
+
+Il traffico OUT (non conforme) può essere gestito in tre modi principali:
+
+\begin{itemize}
+    \item \textbf{Policing}: il traffico OUT viene \textbf{scartato} (discard). 
+    In questo caso il flusso viene immediatamente limitato quando viola il TCA.
+
+    \item \textbf{Shaping}: il traffico OUT viene \textbf{ritardato} (bufferizzato) per renderlo conforme al TCA. 
+    Questo meccanismo modifica la distribuzione temporale del traffico senza scartarlo.
+
+    \item \textbf{Marking}: il traffico OUT viene \textbf{marcato} in modo da essere identificabile. 
+    I pacchetti marcati possono essere successivamente eliminati in caso di congestione o trattati con priorità inferiore.
+\end{itemize}
+
+\paragraph{Osservazione}
+
+Le tecniche di traffic treatment permettono di controllare il comportamento del traffico in ingresso e garantire il rispetto degli SLA per il traffico conforme (IN), evitando che il traffico OUT impatti negativamente sulle prestazioni della rete.
+
+\begin{figure}[H]
+    \centering
+    \resizebox{0.5\textwidth}{!}{
+        \input{tca_enriched_diagram.pdf_tex}
+    }
+\end{figure}
+
+
+\subsection{Token Bucket (TB)}
+
+Il \textbf{Token Bucket (TB)} è un algoritmo utilizzato dal regolatore per verificare i parametri definiti nel \textbf{TCA} e distinguere il traffico conforme (IN) da quello non conforme (OUT).
+
+I principali parametri controllati sono:
+\begin{itemize}
+    \item \textbf{Peak rate} $p$ [bit/s]
+    \item \textbf{Average rate} $b$ [bit/s]
+    \item \textbf{Burst length} $L$ [s]
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \resizebox{0.4\textwidth}{!}{
+        \includegraphics{images/TB.png}
+    }
+    
+\end{figure}
+
+\subsubsection{Token Bucket – Policing}
+
+Il \textbf{policer} è un regolatore basato su token bucket che verifica il traffico senza introdurre buffering per il traffico in ingresso.
+
+\paragraph{Struttura del token bucket}
+
+Il token bucket ha una capacità massima $k$ (token bucket size), che rappresenta il numero massimo di unità di traffico memorizzabili.
+
+\begin{itemize}
+    \item $k$ può essere espresso in bit, byte o pacchetti
+    \item il bucket non contiene un buffer per il traffico in ingresso
+\end{itemize}
+
+I token vengono generati a rate costante $r$:
+\begin{equation}
+\text{token generation rate} = r \; [\text{token/s}]
+\end{equation}
+
+Il numero di token disponibili aumenta ogni $1/r$ secondi.
+
+\paragraph{Regola di ammissione}
+
+Un'unità di traffico viene ammessa solo se:
+\begin{equation}
+\text{token} \geq 1
+\end{equation}
+
+In tal caso:
+\begin{equation}
+k \leftarrow k - 1
+\end{equation}
+
+Se invece:
+\begin{equation}
+\text{token} = 0
+\end{equation}
+il pacchetto viene scartato (OUT).
+
+\subsubsection{Token Bucket – Shaping}
+
+Lo \textbf{shaper} utilizza lo stesso meccanismo del policer ma introduce un buffer di ingresso (di capacità infinita).
+
+\begin{itemize}
+    \item Se sono disponibili token e il buffer è vuoto, il pacchetto viene trasmesso immediatamente
+    \item Se i token non sono disponibili o il buffer non è vuoto, il traffico viene accodato
+    \item Un pacchetto viene trasmesso appena sono disponibili i token necessari
+\end{itemize}
+
+Lo shaper elimina le perdite ma introduce ritardo.
+
+\subsubsection{Peak rate e average rate}
+
+Il \textbf{peak rate} $p$ rappresenta la massima velocità di trasmissione:
+\begin{equation}
+p \approx \text{line rate}
+\end{equation}
+
+Il rate medio $b$ dipende da $r$ e $k$:
+\begin{itemize}
+    \item aumentando $k$, aumenta la durata dei burst
+    \item aumentando $r$, aumenta la capacità di recupero del bucket
+\end{itemize}
+
+Vale sempre:
+\begin{equation}
+b < p
+\end{equation}
+
+\subsubsection{Traffico bursty}
+
+Il token bucket consente traffico bursty, cioè caratterizzato da picchi seguiti da periodi di inattività.
+
+Assumendo $p \gg r$, il traffico appare a raffiche.
+
+La durata massima del burst è:
+\begin{equation}
+L = \frac{k}{p - r}
+\end{equation}
+
+\subsubsection{Funzione di vincolo (constraint function)}
+
+Il token bucket implementa una funzione di vincolo lineare:
+\begin{equation}
+k + rt
+\end{equation}
+
+che rappresenta il massimo traffico conforme ammesso fino al tempo $t$.
+
+Il traffico eccedente è considerato OUT.
+
+\subsubsection{Comportamento dei regolatori}
+
+\paragraph{Policer}
+\begin{itemize}
+    \item scarta il traffico non conforme
+    \item introduce perdita ma ritardo trascurabile
+\end{itemize}
+
+\paragraph{Shaper}
+\begin{itemize}
+    \item mette in coda il traffico non conforme
+    \item elimina le perdite ma introduce ritardo significativo
+\end{itemize}
+
+\paragraph{Marker}
+\begin{itemize}
+    \item marca il traffico non conforme senza scartarlo
+    \item i pacchetti marcati possono essere eliminati in caso di congestione
+\end{itemize}
+
+\subsection{Leaky Bucket (LB)}
+
+Il \textbf{Leaky Bucket (LB)} è un algoritmo alternativo al Token Bucket utilizzato per la regolazione del traffico.
+
+A differenza del Token Bucket:
+\begin{itemize}
+    \item non esiste un pool di crediti accumulabili
+    \item i crediti vengono generati a rate costante $r$
+    \item il traffico in ingresso viene "uniformato"
+\end{itemize}
+
+Il funzionamento può essere descritto come segue:
+\begin{itemize}
+    \item viene generata una unità di servizio ogni $1/r$ secondi
+    \item il buffer in ingresso ha capacità finita $B$
+    \item se il buffer è pieno, i pacchetti vengono scartati
+\end{itemize}
+
+Il risultato principale è che il traffico in uscita non può superare il rate $r$:
+\begin{equation}
+R_{out} \leq r
+\end{equation}
+
+Il Leaky Bucket elimina quindi la burstiness del traffico, rendendo il flusso più uniforme.
+
+% ----------------------------
+
+\subsection{Allocazione delle risorse}
+
+Le tecniche di \textbf{policing}, \textbf{shaping} e \textbf{marking} permettono una migliore allocazione delle risorse di rete.
+
+Quando più flussi vengono multiplexati in un unico flusso aggregato, le risorse devono essere allocate in modo efficiente.
+
+Si distinguono due approcci:
+\begin{itemize}
+    \item \textbf{Allocazione deterministica}: le risorse sono suddivise staticamente tra i flussi
+    \item \textbf{Allocazione statistica}: le risorse sono condivise dinamicamente
+\end{itemize}
+
+In questo corso si considerano due tecniche deterministiche:
+\begin{itemize}
+    \item Peak allocation
+    \item Dual Leaky Bucket (DLB)
+\end{itemize}
+
+% ----------------------------
+
+\subsection{Peak allocation}
+
+Nella \textbf{peak allocation}, ogni flusso riceve una capacità pari al proprio peak rate $p$.
+
+Se il link ha capacità $C$, il numero massimo di flussi supportabili senza perdita è:
+\begin{equation}
+N_p = \frac{C}{p}
+\end{equation}
+
+Se i flussi sono omogenei, l’efficienza dell’allocazione è:
+\begin{equation}
+\eta_p = \frac{N_p \cdot b_{ave}}{C} = \frac{b_{ave}}{p}
+\end{equation}
+
+\paragraph{Interpretazione}
+La peak allocation è conservativa:
+\begin{itemize}
+    \item garantisce assenza di perdita
+    \item ma dimensiona le risorse sul caso peggiore ($p$)
+    \item quindi è inefficiente quando $b_{ave} \ll p$
+\end{itemize}
+
+% ----------------------------
+
+\subsection{Dual Leaky Bucket (DLB)}
+
+Il \textbf{Dual Leaky Bucket (DLB)} è applicabile quando i flussi sono già regolati a sorgente tramite una cascata Token Bucket + Leaky Bucket.
+
+Un flusso è descritto da:
+\begin{itemize}
+    \item $r_s$ [bit/s]: rate dei token
+    \item $B_{ts}$ [bit]: dimensione del bucket
+    \item $p_s > r_s$ [bit/s]: peak rate
+\end{itemize}
+
+Il sistema DLB impone sia un controllo del rate medio sia del burst.
+
+La durata massima del burst è:
+\begin{equation}
+T_{peak} = \frac{B_{ts}}{p_s - r_s}
+\end{equation}
+
+\paragraph{Interpretazione non banale}
+Questa formula deriva dal fatto che:
+\begin{itemize}
+    \item il bucket contiene $B_{ts}$ bit “accumulati”
+    \item durante un burst si trasmette a velocità $p_s$
+    \item ma i token arrivano a velocità $r_s$
+    \item quindi il “consumo netto” è $p_s - r_s$
+\end{itemize}
+
+% ----------------------------
+
+\subsubsection{Dimensionamento del numero di flussi DLB}
+
+Sia:
+\begin{itemize}
+    \item $C$ capacità del link
+    \item $B$ buffer del multiplexer
+    \item $D_{max}$ ritardo massimo accettabile
+\end{itemize}
+
+Si assume:
+\begin{equation}
+B = N_{DLB} \cdot b, 
+\qquad
+C = N_{DLB} \cdot c
+\end{equation}
+
+\paragraph{Condizione sul ritardo}
+
+Il ritardo massimo è:
+\begin{equation}
+D_{max} = \frac{B}{C}
+\end{equation}
+
+Sostituendo:
+\begin{equation}
+D_{max} = \frac{N_{DLB} b}{N_{DLB} c} = \frac{b}{c}
+\end{equation}
+
+\paragraph{Condizione di non perdita}
+
+Il buffer per flusso deve assorbire il burst:
+\begin{equation}
+b = (p_s - c) T_{peak}
+\end{equation}
+
+Moltiplicando per $N_{DLB}$:
+\begin{equation}
+B = N_{DLB} p_s T_{peak} - C T_{peak}
+\end{equation}
+
+\paragraph{Sistema finale}
+
+\begin{equation}
+\begin{cases}
+B = C D_{max} \\
+B = N_{DLB} p_s T_{peak} - C T_{peak}
+\end{cases}
+\end{equation}
+
+Da cui:
+\begin{equation}
+N_{DLB} =
+\frac{C}{p_s}
+\left(1 + \frac{D_{max}}{T_{peak}}\right)
+=
+\frac{C}{p_s}
+\left(1 + \frac{D_{max}(p_s - r_s)}{B_{ts}}\right)
+\end{equation}
+
+% ----------------------------
+
+\paragraph{Interpretazione del risultato}
+
+\begin{itemize}
+    \item se aumenta $B_{ts}$ $\Rightarrow$ aumenta la tolleranza ai burst $\Rightarrow$ aumenta $N_{DLB}$
+    \item se aumenta $r_s$ $\Rightarrow$ il traffico è più regolare $\Rightarrow$ aumenta $N_{DLB}$
+    \item se aumenta $p_s$ $\Rightarrow$ peggiora il caso peggiore $\Rightarrow$ diminuisce $N_{DLB}$
+\end{itemize}
+
+\paragraph{Confronto con Peak Allocation}
+
+\begin{equation}
+N_p = \frac{C}{p},
+\qquad
+N_{DLB} =
+\frac{C}{p_s}
+\left(1 + \frac{D_{max}}{T_{peak}}\right)
+\end{equation}
+
+Poiché tipicamente:
+\begin{equation}
+p > p_s
+\end{equation}
+
+segue che:
+\begin{equation}
+N_{DLB} > N_p
+\end{equation}
+
+\paragraph{Conclusione}
+Il DLB consente di multiplexare più flussi rispetto alla peak allocation mantenendo l’assenza di perdita, grazie alla conoscenza a priori del traffico regolato.
+
+\section{Scheduling}
 
 \end{document}
 

@@ -1,0 +1,96 @@
+%% Creator: Inkscape 1.4.3 (0d15f75042, 2025-12-25), www.inkscape.org
+%% PDF/EPS/PS + LaTeX output extension by Johan Engelen, 2010
+%% Accompanies image file 'tca_enriched_diagram.pdf' (pdf, eps, ps)
+%%
+%% To include the image in your LaTeX document, write
+%%   \input{<filename>.pdf_tex}
+%%  instead of
+%%   \includegraphics{<filename>.pdf}
+%% To scale the image, write
+%%   \def\svgwidth{<desired width>}
+%%   \input{<filename>.pdf_tex}
+%%  instead of
+%%   \includegraphics[width=<desired width>]{<filename>.pdf}
+%%
+%% Images with a different path to the parent latex file can
+%% be accessed with the `import' package (which may need to be
+%% installed) using
+%%   \usepackage{import}
+%% in the preamble, and then including the image with
+%%   \import{<path to file>}{<filename>.pdf_tex}
+%% Alternatively, one can specify
+%%   \graphicspath{{<path to file>/}}
+%% 
+%% For more information, please see info/svg-inkscape on CTAN:
+%%   http://tug.ctan.org/tex-archive/info/svg-inkscape
+%%
+\begingroup%
+  \makeatletter%
+  \providecommand\color[2][]{%
+    \errmessage{(Inkscape) Color is used for the text in Inkscape, but the package 'color.sty' is not loaded}%
+    \renewcommand\color[2][]{}%
+  }%
+  \providecommand\transparent[1]{%
+    \errmessage{(Inkscape) Transparency is used (non-zero) for the text in Inkscape, but the package 'transparent.sty' is not loaded}%
+    \renewcommand\transparent[1]{}%
+  }%
+  \providecommand\rotatebox[2]{#2}%
+  \newcommand*\fsize{\dimexpr\f@size pt\relax}%
+  \newcommand*\lineheight[1]{\fontsize{\fsize}{#1\fsize}\selectfont}%
+  \ifx\svgwidth\undefined%
+    \setlength{\unitlength}{465.75bp}%
+    \ifx\svgscale\undefined%
+      \relax%
+    \else%
+      \setlength{\unitlength}{\unitlength * \real{\svgscale}}%
+    \fi%
+  \else%
+    \setlength{\unitlength}{\svgwidth}%
+  \fi%
+  \global\let\svgwidth\undefined%
+  \global\let\svgscale\undefined%
+  \makeatother%
+  \begin{picture}(1,0.60386473)%
+    \lineheight{1}%
+    \setlength\tabcolsep{0pt}%
+    \put(0,0){\includegraphics[width=\unitlength,page=1]{tca_enriched_diagram.pdf}}%
+    \put(0.94726248,0.56723027){\color[rgb]{0.98039216,0.97647059,0.96078431}\transparent{0.89999998}\makebox(0,0)[rt]{\lineheight{1.25}\smash{\begin{tabular}[t]{r}\textbf{Network}\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=2]{tca_enriched_diagram.pdf}}%
+    \put(0.40458937,0.53824477){\color[rgb]{0,0,0}\transparent{0.80000001}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}Regulator\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=3]{tca_enriched_diagram.pdf}}%
+    \put(0.40458937,0.45772947){\color[rgb]{0.80784314,0.79607843,0.96470588}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}\textbf{TCA}\end{tabular}}}}%
+    \put(0.40458937,0.42874396){\color[rgb]{0.68627451,0.6627451,0.9254902}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}Traffic Conditioner\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=4]{tca_enriched_diagram.pdf}}%
+    \put(0.40458937,0.3852657){\color[rgb]{0.52156863,0.71764706,0.92156863}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}Metering\end{tabular}}}}%
+    \put(0.40458937,0.36272142){\color[rgb]{0.52156863,0.71764706,0.92156863}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}Token Bucket (r, b)\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=5]{tca_enriched_diagram.pdf}}%
+    \put(0.40458937,0.30797101){\color[rgb]{0.36470588,0.79215686,0.64705882}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}Marking\end{tabular}}}}%
+    \put(0.40458937,0.28542673){\color[rgb]{0.36470588,0.79215686,0.64705882}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}DSCP / IP-Prec\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=6]{tca_enriched_diagram.pdf}}%
+    \put(0.40458937,0.23067633){\color[rgb]{0.70588235,0.69803922,0.6627451}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}Shaping / Policing\end{tabular}}}}%
+    \put(0.40458937,0.20813205){\color[rgb]{0.70588235,0.69803922,0.6627451}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}Buffer / Drop\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=7]{tca_enriched_diagram.pdf}}%
+    \put(0.08091787,0.36916264){\color[rgb]{0.95686275,0.75294118,0.81960784}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}\textbf{User}\end{tabular}}}}%
+    \put(0.08091787,0.34339775){\color[rgb]{0.92941176,0.57647059,0.69411765}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}Traffic\end{tabular}}}}%
+    \put(0.08091787,0.32085346){\color[rgb]{0.92941176,0.57647059,0.69411765}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}Source\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=8]{tca_enriched_diagram.pdf}}%
+    \put(0.20813205,0.37560386){\color[rgb]{0,0,0}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}flow\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=9]{tca_enriched_diagram.pdf}}%
+    \put(0.75724638,0.48832528){\color[rgb]{0.75294118,0.86666667,0.59215686}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}\textbf{Compliant traffic}\end{tabular}}}}%
+    \put(0.75724638,0.46095008){\color[rgb]{0.59215686,0.76862745,0.34901961}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}Within profile — forwarded\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=10]{tca_enriched_diagram.pdf}}%
+    \put(0.75724638,0.25){\color[rgb]{0.98039216,0.78039216,0.45882353}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}\textbf{Non-compliant traffic}\end{tabular}}}}%
+    \put(0.75724638,0.2226248){\color[rgb]{0.9372549,0.62352941,0.15294118}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}Exceeds profile — drop/remark\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=11]{tca_enriched_diagram.pdf}}%
+    \put(0.14049919,0.13566828){\color[rgb]{0.70980392,0.83137255,0.95686275}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}\textbf{Token Bucket}\end{tabular}}}}%
+    \put(0.14049919,0.10829308){\color[rgb]{0.52156863,0.71764706,0.92156863}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}r = token rate [bit/s]\end{tabular}}}}%
+    \put(0.14049919,0.08574879){\color[rgb]{0.52156863,0.71764706,0.92156863}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}b = burst depth [bytes]\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=12]{tca_enriched_diagram.pdf}}%
+    \put(0.49959742,0.04227053){\color[rgb]{0.82745098,0.81960784,0.78039216}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}\textbf{Standards}\end{tabular}}}}%
+    \put(0.49959742,0.01650564){\color[rgb]{0.70588235,0.69803922,0.6627451}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}RFC 2475 · RFC 2697 · RFC 2698\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=13]{tca_enriched_diagram.pdf}}%
+    \put(0.74114332,0.05354267){\color[rgb]{0,0,0}\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}Green (within CIR)\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=14]{tca_enriched_diagram.pdf}}%
+    \put(0.74114332,0.01811594){\color[rgb]{0,0,0}\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}Amber (exceeds CIR)\end{tabular}}}}%
+  \end{picture}%
+\endgroup%

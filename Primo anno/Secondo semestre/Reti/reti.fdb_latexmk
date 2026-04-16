@@ -1,6 +1,6 @@
 # Fdb version 4
-["pdflatex"] 1775918479.58053 "/home/teo/Documents/Magistrale/Primo anno/Secondo semestre/Reti/reti.tex" "reti.pdf" "reti" 1775918493.5335 0
-  "/home/teo/Documents/Magistrale/Primo anno/Secondo semestre/Reti/reti.tex" 1775918478.82215 221879 b0de9776b4b46180ac0fa74f60d7c64d ""
+["pdflatex"] 1776345744.74806 "/home/teo/Documents/Magistrale/Primo anno/Secondo semestre/Reti/reti.tex" "reti.pdf" "reti" 1776345755.91961 0
+  "/home/teo/Documents/Magistrale/Primo anno/Secondo semestre/Reti/reti.tex" 1776345744.35832 239577 c2b1f20917f90494d66f86197d9857a8 ""
   "/usr/share/texlive/texmf-dist/fonts/enc/dvips/cm-super/cm-super-t1.enc" 1136849721 2971 def0b6c1f0b107b3b936def894055589 ""
   "/usr/share/texlive/texmf-dist/fonts/enc/dvips/cm-super/cm-super-ts1.enc" 1136849721 2900 1537cc8184ad1792082cd229ecc269f4 ""
   "/usr/share/texlive/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
@@ -272,6 +272,7 @@
   "images/MPLS_architecture.png" 1775651358.81653 97203 a25f8c6f3b156742a485a5de56a3ae40 ""
   "images/MSAN.png" 1774882900.96342 32292 9c275036e5f5bdc5abe3e27f5adb5fda ""
   "images/Reti satellitari a confronto_ Oneweb vs Starlink.png" 1775648827.90438 745137 3509e4a996f9b5ffad36e860485dcfa4 ""
+  "images/TB.png" 1776345497.74354 169734 53ae1219386e7398422fdc8a9f3fb1a2 ""
   "images/antenna_direzionale.png" 1774358309.80265 93311 55055f3fd07a16dd86e0972a0b49036d ""
   "images/antenna_omnidirezionale.png" 1774358309.80354 88088 ef178d4c95a21257554f5b38adaa3cfb ""
   "images/antenne_direzionali.png" 1774358309.80484 140379 b926f406a09060b60a68f6be7a9bc169 ""
@@ -306,12 +307,14 @@
   "qos_mechanisms_pipeline.pdf_tex" 1775917980.06211 4405 2c64710e38815a5744d5838d3917a6ef ""
   "qos_overview_diagram.pdf" 1775918006.40942 5013 d8823a818001e439213fe8a95a6864b7 ""
   "qos_overview_diagram.pdf_tex" 1775918006.41184 6292 60b39bd1207a077715783373096d995c ""
-  "reti.aux" 1775918492.85565 40123 39e4dd12c9cfe9344e33fdb2ea1da382 "pdflatex"
-  "reti.tex" 1775918478.82215 221879 b0de9776b4b46180ac0fa74f60d7c64d ""
-  "reti.toc" 1775918492.86665 22773 97584501dd0fa213f3646e471096b919 "pdflatex"
+  "reti.aux" 1776345755.52472 45339 ffccb2df4403d9b4e69c3fa1ae079d05 "pdflatex"
+  "reti.tex" 1776345744.35832 239577 c2b1f20917f90494d66f86197d9857a8 ""
+  "reti.toc" 1776345755.53372 26020 8237c647b5f45dfd25f20bf45a07cff9 "pdflatex"
   "router.tex" 1774882447.58841 751 858d165dce4af3bfdb7da5d36fe2ba01 ""
   "router_details.tex" 1775724975.63089 6161 128a15800806ec715a7dfaf3f616c58e ""
   "switch_details.tex" 1775728234.35151 5829 89e5147ef7a5af52ee8ebb77f6a0e90a ""
+  "tca_enriched_diagram.pdf" 1776345543.28116 22058 e662eba1bd1c82f65ff8b3527c47a4ff ""
+  "tca_enriched_diagram.pdf_tex" 1776345543.28246 7487 bf062ee4fe5dfdb16503afca7f1927d1 ""
   "ted.tex" 1775651278.00262 1445 cef2e6ca1ba8c32246026a1a75355099 ""
   (generated)
   "reti.aux"
