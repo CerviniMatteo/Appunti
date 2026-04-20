@@ -1,0 +1,274 @@
+        \documentclass[11pt,a4paper]{article}
+
+        % ---------- Base preamble ----------
+        \usepackage[T1]{fontenc}
+        \usepackage[utf8]{inputenc}
+        \usepackage{lmodern}
+        \usepackage[margin=0.5in]{geometry}
+        \usepackage{booktabs}
+        \usepackage{array}
+        \usepackage{longtable}
+        \usepackage{caption}
+        \usepackage{tabularx}
+        \usepackage{multirow}
+
+        \begin{document}
+
+        \begin{center}
+            W6H5 - Fault-Based Testing Mutants
+        \end{center}
+
+        \begin{table}[h!]
+        \centering
+        \caption{Set of 10 fault-based testing mutants}
+        \footnotesize
+
+        \renewcommand{\arraystretch}{1.2}
+
+        \begin{tabularx}{\textwidth}{l l p{4.15cm} p{4.15cm} l X}
+        \toprule
+
+        \textbf{ID} & \textbf{Op} & \textbf{Original} & \textbf{Mutant} & \textbf{Usefullness} & \textbf{Test} \\
+        \midrule
+
+        M1 & CRP & \texttt{totalCost *= 0.90;} & \texttt{totalCost *= 0.95;} & Useful &
+        \begin{minipage}[t]{\linewidth}\ttfamily\tiny
+        @Test\\
+        void testMemberDiscountAppliedCorrectly() \{\\
+        CarBookingSystem system = new CarBookingSystem(2);\\
+        system.addCar(createStandardCar());\\
+        double before = system.getTotalCost();\\
+        system.applyDiscount(true);\\
+        assertEquals(before * 0.90, system.getTotalCost(), 0.0001);\\
+        assertTrue(system.isDiscountApplied());\\
+        \}
+        \end{minipage}
+        \\
+
+        M2 & ROR & \texttt{cars.size() >= 3} & \texttt{cars.size() > 3} & Useful &
+        \begin{minipage}[t]{\linewidth}\ttfamily\tiny
+        @Test\\
+        void testMemberDiscountAppliedCorrectly() \{\\
+        CarBookingSystem system = new CarBookingSystem(2);\\
+        system.addCar(createStandardCar());\\
+        double before = system.getTotalCost();\\
+        system.applyDiscount(true);\\
+        assertEquals(before * 0.90, system.getTotalCost(), 0.0001);\\
+        assertTrue(system.isDiscountApplied());\\
+        \}
+        \end{minipage}
+        \\
+
+        M3 & BCR & 
+        \begin{minipage}[t]{\linewidth}\ttfamily\footnotesize
+        if (isMember) \{\\
+        totalCost *= 0.90; // 10
+        discountApplied = true;\\
+        \}
+        \end{minipage}
+        &
+        \begin{minipage}[t]{\linewidth}\ttfamily\footnotesize
+        if (isMember) \{\\
+        totalCost *= 0.90; // 10
+        discountApplied = false;\\
+        \}
+        \end{minipage}
+        & Useful &
+        \begin{minipage}[t]{\linewidth}\ttfamily\tiny
+            @Test
+            void testDiscountFlagSetForMember() {
+                CarBookingSystem system = new CarBookingSystem(1);
+                system.addCar(createStandardCar());
+
+                system.applyDiscount(true);
+
+                assertTrue(system.isDiscountApplied());
+            }
+        \end{minipage}
+        \\
+
+        M4 & UOI & \texttt{if (car.isLuxury())} & \texttt{if (!car.isLuxury())} & Useful &
+        \begin{minipage}[t]{\linewidth}\ttfamily\tiny
+        @Test
+        void testInsuranceRequiredForLuxuryCar() {
+            CarBookingSystem system = new CarBookingSystem(1);
+            system.addCar(createLuxuryCar());
+
+            assertTrue(system.requiresInsurance());
+        }
+        \end{minipage}
+        \\
+
+        M5 & CPR &
+        \begin{minipage}[t]{\linewidth}\ttfamily\footnotesize
+        for (Car car : cars) \{\\
+        if (car.isLuxury()) \{\\
+        return true;\\
+        \}\\
+        \}\\
+        return false;
+        \end{minipage}
+        &
+        \texttt{return false;} & Useful &
+        \begin{minipage}[t]{\linewidth}\ttfamily\tiny
+        @Test\\
+        void testInsuranceRequiredForLuxuryCar() \{\\
+        CarBookingSystem system = new CarBookingSystem(1);\\
+        system.addCar(createLuxuryCar());\\
+        assertTrue(system.requiresInsurance());\\
+        \}
+        \end{minipage}
+        \\
+
+        M6 & ROR &
+        if (paymentAmount >= totalCost) & if (paymentAmount > totalCost) &  Useful &
+        \begin{minipage}[t]{\linewidth}\ttfamily\tiny
+        @Test
+        void testFullPaymentClearsCost() {
+            CarBookingSystem system = new CarBookingSystem(1);
+            system.addCar(createStandardCar());
+
+            double cost = system.getTotalCost();
+            boolean result = system.processPayment(cost);
+
+            assertTrue(result);
+            assertEquals(0.0, system.getTotalCost(), 0.0001);
+        }
+        \end{minipage}
+        \\
+
+        M7 & AOR &
+        \texttt{totalCost -= paymentAmount;} &
+        \texttt{totalCost += paymentAmount;} & Useful &
+        \begin{minipage}[t]{\linewidth}\ttfamily\tiny
+        @Test
+        void testPartialPaymentReducesCost() {
+            CarBookingSystem system = new CarBookingSystem(1);
+            system.addCar(createStandardCar());
+
+            double initial = system.getTotalCost();
+            system.processPayment(20.0);
+
+            assertEquals(initial - 20.0, system.getTotalCost(), 0.0001);
+            assertFalse(system.getTotalCost() == 0.0);
+        }
+        \end{minipage}
+        \\
+        M8 & AOR & totalCost += car.getDailyRate() * rentalDays; & totalCost += car.getDailyRate() + rentalDays; & Useful &
+        \begin{minipage}[t]{\linewidth}\ttfamily\tiny
+        @Test
+        void testCostCalculationPerCar() {
+            CarBookingSystem system = new CarBookingSystem(3);
+            system.addCar(createStandardCar());
+
+            assertEquals(150.0, system.getTotalCost(), 0.0001); // 50 * 3
+        }
+        \end{minipage}
+        \\
+        M9   & AOR & \texttt{totalCost += car.getDailyRate() * rentalDays;} 
+        & \texttt{totalCost -= car.getDailyRate() * rentalDays;} 
+        & Useful &
+        \begin{minipage}[t]{\linewidth}\ttfamily\tiny
+        @Test
+            void testPartialPaymentReducesCost() {
+                CarBookingSystem system = new CarBookingSystem(1);
+                system.addCar(createStandardCar());
+
+                double initial = system.getTotalCost();
+                system.processPayment(20.0);
+
+                assertEquals(initial - 20.0, system.getTotalCost(), 0.0001);
+                assertFalse(system.getTotalCost() == 0.0);
+            }
+        \end{minipage}
+        \\
+        M10 & CRP & \texttt{this.totalCost = 0.0;} & \texttt{this.totalCost = 1.0;} & Useful &
+        \begin{minipage}[t]{\linewidth}\ttfamily\tiny
+        @Test
+        void testCostCalculationPerCar() {
+            CarBookingSystem system = new CarBookingSystem(3);
+            system.addCar(createStandardCar());
+
+            assertEquals(150.0, system.getTotalCost(), 0.0001); // 50 * 3
+        }
+        \end{minipage}
+        \\
+        \bottomrule
+        \end{tabularx}
+
+        \end{table}
+
+    \begin{table}[h!]
+    \centering
+    \caption{Mutation Operators and Aliases}
+    \renewcommand{\arraystretch}{1.2}
+    \begin{tabular}{l l }
+    \toprule
+    \textbf{Code} & \textbf{Operand modification} \\
+    \midrule
+
+    CRP & Constant for Constants Replacement   \\
+
+    ROR & Relational Operator Replacement \\
+
+    BCR & Boolean Constant Replacement  \\
+
+    UOI & Unary Operator Insertion \\
+
+    CPR & Constant for Predicate Replacement \\
+
+    AOR & Arithmetic Operator Replacement \\
+
+    LCR & Logical Connector Replacement \\
+    \bottomrule
+    \end{tabular}
+    \end{table}
+
+\begin{table}[h!]
+\centering
+\caption{Description of Mutants}
+\begin{tabular}{l p{16cm}}
+\toprule
+\textbf{ID} & \textbf{Mutant Description} \\
+\midrule
+
+M1 & Modifies the discount applied by reducing it from 10\% to 5\%, testing the sensitivity of the final cost calculation. \\
+
+M2 & Changes the relational operator from $\geq$ to $>$, altering the threshold condition on the number of cars. \\
+
+M3 & Inverts the behavior of the \texttt{discountApplied} flag, incorrectly marking the discount as not applied. \\
+
+M4 & Inverts the condition on car type, modifying the insurance check logic (luxury vs non-luxury). \\
+
+M5 & Completely removes the logic for checking luxury cars, making the method always return false. \\
+
+M6 & Modifies the comparison between payment and total cost, changing the payment acceptance condition. \\
+
+M7 & Inverts the arithmetic operation of payment, adding instead of subtracting the amount. \\
+
+M8 & Changes the cost calculation formula by replacing multiplication with addition, introducing a major logical error. \\
+
+M9 & Inverts the cost update during payment, turning a reduction into an incorrect increment/decrement behavior. \\
+
+M10 & Initializes the total cost to 1.0 instead of 0.0, introducing a base error in the overall calculation. \\
+
+\bottomrule
+\end{tabular}
+\end{table}
+
+    \begin{table}[h]
+    \centering
+    \caption{Statement and Branch Coverage for CarBookingSystem}
+    \begin{tabular}{lccc}
+    \toprule
+    \textbf{Class} & \textbf{Metric} & \textbf{Covered} & \textbf{Coverage (\%)} \\
+    \midrule
+    \multirow{2}{*}{CarBookingSystem} 
+    & Statements (Lines) & 26 / 26 & 100\% \\
+    & Branches           & 12 / 14 & 85\% \\
+    \bottomrule
+    \end{tabular}
+    \label{tab:coverage_detailed}
+    \end{table}
+
+    \end{document}

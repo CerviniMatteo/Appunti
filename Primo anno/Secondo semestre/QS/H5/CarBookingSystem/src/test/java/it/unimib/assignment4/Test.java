@@ -1,7 +1,5 @@
-package it.unimib.assignment4.mutants;
+package it.unimib.assignment4;
 
-import it.unimib.assignment4.Car;
-import it.unimib.assignment4.CarBookingSystem;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -98,17 +96,17 @@ class CarBookingSystemTest {
     // -----------------------------
     // 7. Partial payment reduces balance correctly
     // -----------------------------
-    @Test
-    void testPartialPaymentReducesCost() {
-        CarBookingSystem system = new CarBookingSystem(1);
-        system.addCar(createStandardCar());
+        @Test
+        void testPartialPaymentReducesCost() {
+            CarBookingSystem system = new CarBookingSystem(1);
+            system.addCar(createStandardCar());
 
-        double initial = system.getTotalCost();
-        system.processPayment(20.0);
+            double initial = system.getTotalCost();
+            system.processPayment(20.0);
 
-        assertEquals(initial - 20.0, system.getTotalCost(), 0.0001);
-        assertFalse(system.getTotalCost() == 0.0);
-    }
+            assertEquals(initial - 20.0, system.getTotalCost(), 0.0001);
+            assertFalse(system.getTotalCost() == 0.0);
+        }
 
     // -----------------------------
     // 8. Correct cost calculation per car
