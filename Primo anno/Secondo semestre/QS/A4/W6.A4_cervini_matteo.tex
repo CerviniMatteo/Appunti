@@ -10,6 +10,7 @@
 \usepackage{fancyhdr}
 \usepackage{booktabs}
 \usepackage{float}
+\usepackage{bookmark}
 
 \title{W6A4}
 \author{Matteo Cervini}
@@ -26,7 +27,49 @@
 \maketitle
 \begin{enumerate}
     \item I use \textbf{Avail variable analysis (forward, all-paths)}.
-
+    \item According to page 86, figure 6.7 in the book, the gen sets are variables used at a node, and the 
+    kill sets are variables whose values are replaced. Thus, for each node n, we define
+    \begin{equation}
+        gen(n) = \text{all variables accessed at n}
+    \end{equation}
+    \begin{equation}
+        kill(n) = \text{variables that are defined at n (thus initialized)}
+    \end{equation}
+    \item def(n) $\setminus$ live(n) $\ne$ $\emptyset$ 
+    \item See table below:
+    \begin{table}[H]
+    \centering
+    \begin{tabular}{lllll}
+            \toprule
+            \textbf{Line} & \textbf{Gen} & \textbf{Kill} & \textbf{Avail} & \textbf{AvailOut} \\
+            \midrule
+            1 & $\emptyset$ & $\{\text{values, cutoff}\}$ &  & $\{\text{idx, count, processed, sum, val, processed}\}$\\
+            2 & $\emptyset$ & $\{\text{idx}\}$ & $\emptyset$ & \\
+            3 & $\emptyset$ & $\{\text{count}\}$ & $\emptyset$ & \\ 
+            4 & $\emptyset$ & $\{\text{processed}\}$ & $\emptyset$ & \\ 
+            5 & $\{\text{cutoff}\}$ & $\emptyset$ & $\emptyset$ & \\ 
+            6 & $\emptyset$ & $\emptyset$ & $\emptyset$ & \\ 
+            7 & $\{\text{count}\}$ & $\emptyset$ & $\emptyset$ & \\ 
+            8 & $\emptyset$ & $\{\text{sum}\}$ & $\emptyset$ & \\ 
+            9 & $\{\text{idx, count}\}$ & $\emptyset$ & $\emptyset$ & \\ 
+            10 & $\emptyset$ & $\{\text{val}\}$ & $\emptyset$ & \\
+            11 & $\{\text{val, cutoff}\}$ & $\emptyset$ & $\emptyset$ & \\
+            12 & $\emptyset$ & $\{\text{processed}\}$ & $\emptyset$ & \\ 
+            13 & $\emptyset$ & $\{\text{processed}\}$ & $\emptyset$ & \\
+            14 & $\emptyset$ & $\{\text{idx}\}$ & $\emptyset$ & \\
+            15 & $\{\text{processed, count} \}$ & $\emptyset$ & $\emptyset$ & \\
+            16 & \{\text{count}\} & $\{\text{processed}\}$ & $\emptyset$ & \\
+            17 & \{\text{sum, processed}\} & $\emptyset$ & $\emptyset$ & \\
+            \bottomrule
+        \end{tabular}
+        \caption{Example of gen and kill sets}
+    \label{tab:gen_kill}
+    \end{table}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.4\textwidth]{CFG.pdf}
+        \caption{The CFG of the code snippet}
+        \label{fig:gen_kill}
+    \end{figure}
 \end{enumerate}
-
 \end{document}
