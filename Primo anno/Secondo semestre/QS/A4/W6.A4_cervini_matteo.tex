@@ -1,75 +1,198 @@
-\documentclass[12pt]{article}
+    \documentclass[12pt]{article}
 
-\usepackage[utf8]{inputenc}
-\usepackage[T1]{fontenc}
-\usepackage[margin=1in]{geometry}
-\usepackage{amsmath}
-\usepackage{amssymb}
-\usepackage{graphicx}
-\usepackage{hyperref}
-\usepackage{fancyhdr}
-\usepackage{booktabs}
-\usepackage{float}
-\usepackage{bookmark}
+    \usepackage[utf8]{inputenc}
+    \usepackage[T1]{fontenc}
+    \usepackage[margin=0.6in]{geometry}
+    \usepackage{amsmath}
+    \usepackage{amssymb}
+    \usepackage{graphicx}
+    \usepackage{hyperref}
+    \usepackage{fancyhdr}
+    \usepackage{booktabs}
+    \usepackage{float}
+    \usepackage{bookmark}
+    \usepackage[table]{xcolor}
+    \usepackage{makecell}
+    \renewcommand\cellalign{c}
+    \renewcommand\arraystretch{1.2}
 
-\title{W6A4}
-\author{Matteo Cervini}
-\date{\today}
+    \pagestyle{fancy}
+    \fancyhf{}
+    \lhead{Quality of Software}
+    \cfoot{\thepage $\quad$ AI has been used to review the text content of this assignment, but not to generate it.}
 
-\pagestyle{fancy}
-\fancyhf{}
-\rhead{W6.A4\_cervini\_matteo}
-\lhead{Quality of Software}
-\cfoot{\thepage}
+    \begin{document}
 
-\begin{document}
+    \begin{center}
+        \section*{
+        W6.A4 - Data Flow Analysis
+        }
+    \end{center}
 
-\maketitle
-\begin{enumerate}
-    \item I use \textbf{Avail variable analysis (forward, all-paths)}.
-    \item According to page 86, figure 6.7 in the book, the gen sets are variables used at a node, and the 
-    kill sets are variables whose values are replaced. Thus, for each node n, we define
-    \begin{equation}
-        gen(n) = \text{all variables accessed at n}
-    \end{equation}
-    \begin{equation}
-        kill(n) = \text{variables that are defined at n (thus initialized)}
-    \end{equation}
-    \item def(n) $\setminus$ live(n) $\ne$ $\emptyset$ 
-    \item See table below:
-    \begin{table}[H]
-    \centering
-    \begin{tabular}{lllll}
-            \toprule
-            \textbf{Line} & \textbf{Gen} & \textbf{Kill} & \textbf{Avail} & \textbf{AvailOut} \\
-            \midrule
-            1 & $\emptyset$ & $\{\text{values, cutoff}\}$ &  & $\{\text{idx, count, processed, sum, val, processed}\}$\\
-            2 & $\emptyset$ & $\{\text{idx}\}$ & $\emptyset$ & \\
-            3 & $\emptyset$ & $\{\text{count}\}$ & $\emptyset$ & \\ 
-            4 & $\emptyset$ & $\{\text{processed}\}$ & $\emptyset$ & \\ 
-            5 & $\{\text{cutoff}\}$ & $\emptyset$ & $\emptyset$ & \\ 
-            6 & $\emptyset$ & $\emptyset$ & $\emptyset$ & \\ 
-            7 & $\{\text{count}\}$ & $\emptyset$ & $\emptyset$ & \\ 
-            8 & $\emptyset$ & $\{\text{sum}\}$ & $\emptyset$ & \\ 
-            9 & $\{\text{idx, count}\}$ & $\emptyset$ & $\emptyset$ & \\ 
-            10 & $\emptyset$ & $\{\text{val}\}$ & $\emptyset$ & \\
-            11 & $\{\text{val, cutoff}\}$ & $\emptyset$ & $\emptyset$ & \\
-            12 & $\emptyset$ & $\{\text{processed}\}$ & $\emptyset$ & \\ 
-            13 & $\emptyset$ & $\{\text{processed}\}$ & $\emptyset$ & \\
-            14 & $\emptyset$ & $\{\text{idx}\}$ & $\emptyset$ & \\
-            15 & $\{\text{processed, count} \}$ & $\emptyset$ & $\emptyset$ & \\
-            16 & \{\text{count}\} & $\{\text{processed}\}$ & $\emptyset$ & \\
-            17 & \{\text{sum, processed}\} & $\emptyset$ & $\emptyset$ & \\
-            \bottomrule
+    \begin{enumerate}
+        \item I use \textbf{Avail variable analysis (forward, all-paths)}.
+        \item According to page 86, figure 6.7 in the book, the gen sets are variables used at a node, and the 
+        kill sets are variables which are initialized at a node. Thus, for each node n, we define
+        \begin{equation}
+            \text{gen(n) = \{\text{x $\in$ def(n)}\}}
+        \end{equation}
+        \begin{equation}
+            \text{kill(n) = \{\text{x $\in$ un-init(n)}\}}
+        \end{equation}
+        \item 
+        \begin{equation}
+            \text{For } v \in \text{Used}(n): v \notin \text{avail}(n):
+        \end{equation} 
+        The variable v hasn't been initialized in each path leading to node n, thus it is not available at node n.   
+\item The table, shown in Table \ref{tab:gen_kill}, was constructed using the CFG of the code snippet (see Figure \ref{fig:gen_kill}).  
+      \begin{table}[H]
+        \footnotesize
+        \begin{tabular}{l|l|l|l|l|c}
+            \rowcolor{purple!60}
+                {\textbf{Node(n)}} & 
+                {\textbf{Gen(n)}} & 
+                {\textbf{Kill(n)}} &
+                {\textbf{Used(n)}} &
+                {\textbf{Avail(n)}} & 
+                {\textbf{AvailableOut(n)}} \\
+        
+            1  & $\{\text{values, cutoff}\}$ 
+            & \text{V set} \ref{eq:V_set}
+            & $\emptyset$ 
+            & $\emptyset$ 
+            & \{values, cutoff\} \\ 
+
+            \rowcolor{gray!30}
+            2
+            & \{\text{idx}\}    
+            & $\emptyset$
+            & $\emptyset$
+            & \{values, cutoff\}
+            & \{values, cutoff, idx\} \\
+
+            3  & \{\text{count}\} 
+            & $\emptyset$ 
+            & \{\text{values}\} 
+            & \{values, cutoff, idx\}
+            & \{values, cutoff, idx, count\} \\  
+
+            \rowcolor{gray!30}
+            4 & \{\text{processed}\}
+            & $\emptyset$ 
+            & $\emptyset$ 
+            & \{values, cutoff, idx, count\}
+            & \{values, cutoff,  idx, count \\
+
+            \rowcolor{gray!30}
+            & & & & & processed\} \\
+
+            5 & $\emptyset$ 
+            & $\emptyset$ 
+            & \{\text{cutoff}\} 
+            & \{values, cutoff,  idx,
+            & \{values, cutoff,  idx, \\
+
+            & & &  & count, processed\} &  count, processed\} \\
+
+            \rowcolor{gray!30}
+            6 & $\emptyset$ 
+            & $\emptyset$ 
+            & $\emptyset$ 
+            & \{values, cutoff,  idx, 
+            & \{values, cutoff,  idx,  \\ 
+
+            \rowcolor{gray!30}
+            & & &  & count, processed\} &  count, processed\} \\    
+
+            7  & $\emptyset$ 
+            & $\emptyset$ 
+            & $\{\text{count}\}$ 
+            & \{values, cutoff,  idx,
+            & \{values, cutoff,  idx,\\ 
+
+            & & & & count, processed\} & count, processed\} \\
+
+            \rowcolor{gray!30}
+            8  & \{\text{sum}\} 
+            & $\emptyset$ 
+            & $\emptyset$ 
+            & \{values, cutoff,  idx,
+            & \{values, cutoff,  idx, \\
+
+
+            \rowcolor{gray!30}
+            & & & & count, processed\} &  count, processed, sum\} \\ 
+
+            9  & $\emptyset$
+            & $\emptyset$ 
+            & \{\text{idx, count}\} 
+            & \{\makecell{values, cutoff,  idx \\ count, processed}\} 
+            & \{\makecell{values, cutoff,  idx \\ count, processed}\} \\ \hline
+
+            10 & \{\text{val}\}
+            & $\emptyset$ 
+            & \{\text{values, idx}\}
+            & \{\makecell{values, cutoff,  idx \\ count, processed}\} 
+            & \{\makecell{values, cutoff,  idx \\ count, processed, val}\} \\ \hline
+
+            11 & $\emptyset$
+            & $\emptyset$ 
+            & \{\text{val, cutoff}\}
+            &  \{\makecell{values, cutoff,  idx \\ count, processed, val}\}
+            & \{\makecell{values, cutoff,  idx \\ count, processed, val}\} \\ \hline
+
+            12 & \{\text{processed}\}
+            & $\emptyset$ 
+            & \{\text{processed}\}
+            & \{\makecell{values, cutoff,  idx \\ count, processed, val}\}
+            & \{\makecell{values, cutoff,  idx \\ count, processed, val}\} \\ \hline
+
+            13 & \{\text{processed}\}
+            & $\emptyset$ 
+            & \{\text{processed}\}
+            & \{\makecell{values, cutoff,  idx \\ count, processed, val}\}
+            & \{\makecell{values, cutoff,  idx \\ count, processed, val}\} \\ \hline
+
+            14 & {\text{idx}}\
+            & $\emptyset$ 
+            & {\text{idx}}\
+            & \{\makecell{values, cutoff,  idx \\ count, processed, val}\}
+            & \{\makecell{values, cutoff,  idx \\ count, processed, val}\} \\ \hline
+
+            15 & $\emptyset$
+            & $\emptyset$ 
+            & \{\makecell{count, processed}\} 
+            & \{\makecell{values, cutoff,  idx \\ count, processed}\}
+            & \{\makecell{values, cutoff,  idx \\ count, processed}\} \\ \hline
+
+            16 & \{\text{processed}\}
+            & $\emptyset$ 
+            & \{\text{count}\}
+            & \{\makecell{values, cutoff,  idx \\ count, processed}\}
+            & \{\makecell{values, cutoff,  idx \\ count, processed}\} \\ \hline
+
+            17 & $\emptyset$
+            & $\emptyset$ 
+            & \{\text{sum, processed}\}
+            & \{\makecell{values, cutoff,  idx \\ count, processed}\}
+            & \{\makecell{values, cutoff,  idx \\ count, processed}\} \\ \hline
         \end{tabular}
-        \caption{Example of gen and kill sets}
-    \label{tab:gen_kill}
-    \end{table}
-    \begin{figure}[H]
-        \centering
-        \includegraphics[width=0.4\textwidth]{CFG.pdf}
-        \caption{The CFG of the code snippet}
-        \label{fig:gen_kill}
-    \end{figure}
-\end{enumerate}
-\end{document}
+            \caption{Table showing the iterative result of the application of the Avail variable analysis algorithm on the code snippet.}
+            \label{tab:gen_kill}
+        \end{table}
+        Where the V set is the set of variables defined in the code snippet:
+        \begin{equation}
+            V = \{\text{values, cutoff, idx, count, processed, sum, val}\}
+            \label{eq:V_set}
+        \end{equation}
+        \begin{figure}[h!]
+            \centering
+            \includegraphics[width=0.27\textwidth]{CFG.pdf}
+            \caption{The CFG of the code snippet}
+            \label{fig:gen_kill}
+        \end{figure}
+        \item The variables available at the end of the code snippet are: \texttt{values}, \texttt{cutoff}, \texttt{idx}, \texttt{count}, \texttt{processed}, and \texttt{val}.
+            In particular, the last line of the code (node 17) uses both \texttt{sum} and \texttt{processed}. Referring to Equation \ref{eq:V_set}: while \texttt{processed} is properly initialized and included in \texttt{Avail(17)}, this is not the case for \texttt{sum}. In fact, \texttt{sum} is initialized locally at node 8, but due to the conditional scope, its initialization isn't forwarded to node 17.
+            As a result, \texttt{sum} is not available at node 17 and is therefore not defined at the end of the code snippet, leading to a compiler error indicating that \texttt{sum} may not have been initialized.
+    \end{enumerate}
+    \end{document}
