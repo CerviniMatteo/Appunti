@@ -47,7 +47,7 @@
 \item The table, shown in Table \ref{tab:gen_kill}, was constructed using the CFG of the code snippet (see Figure \ref{fig:gen_kill}).  
       \begin{table}[H]
         \footnotesize
-        \begin{tabular}{l|l|l|l|l|c}
+        \begin{tabular}{l|l|l|l|l|l}
             \rowcolor{purple!60}
                 {\textbf{Node(n)}} & 
                 {\textbf{Gen(n)}} & 
@@ -80,102 +80,129 @@
             4 & \{\text{processed}\}
             & $\emptyset$ 
             & $\emptyset$ 
-            & \{values, cutoff, idx, count\}
-            & \{values, cutoff,  idx, count \\
+            & \{values, cutoff, idx, count,
+            & \{values, cutoff,  idx,  \\
 
             \rowcolor{gray!30}
-            & & & & & processed\} \\
+            & & & & processed\} & processed\} \\
 
             5 & $\emptyset$ 
             & $\emptyset$ 
             & \{\text{cutoff}\} 
-            & \{values, cutoff,  idx,
-            & \{values, cutoff,  idx, \\
+            & \{values, cutoff,  idx, count,
+            & \{values, cutoff,  idx, count, \\
 
-            & & &  & count, processed\} &  count, processed\} \\
+            & & & & processed\} &  processed\} \\
 
             \rowcolor{gray!30}
             6 & $\emptyset$ 
             & $\emptyset$ 
             & $\emptyset$ 
-            & \{values, cutoff,  idx, 
-            & \{values, cutoff,  idx,  \\ 
+            & \{values, cutoff,  idx, count, 
+            & \{values, cutoff,  idx, count, \\
 
             \rowcolor{gray!30}
-            & & &  & count, processed\} &  count, processed\} \\    
+            & & &  & processed\} &  processed\} \\    
 
             7  & $\emptyset$ 
             & $\emptyset$ 
             & $\{\text{count}\}$ 
-            & \{values, cutoff,  idx,
-            & \{values, cutoff,  idx,\\ 
+            & \{values, cutoff,  idx, count,
+            & \{values, cutoff,  idx, count, \\
 
-            & & & & count, processed\} & count, processed\} \\
+            & & & &  processed\} & processed\} \\
 
             \rowcolor{gray!30}
             8  & \{\text{sum}\} 
             & $\emptyset$ 
             & $\emptyset$ 
-            & \{values, cutoff,  idx,
-            & \{values, cutoff,  idx, \\
+            & \{values, cutoff,  idx, count,
+            & \{values, cutoff,  idx, count,\\
 
 
             \rowcolor{gray!30}
-            & & & & count, processed\} &  count, processed, sum\} \\ 
+            & & & & processed\} &  processed, sum\} \\ 
 
             9  & $\emptyset$
             & $\emptyset$ 
             & \{\text{idx, count}\} 
-            & \{\makecell{values, cutoff,  idx \\ count, processed}\} 
-            & \{\makecell{values, cutoff,  idx \\ count, processed}\} \\ \hline
+            & \{values, cutoff,  idx, count,
+            & \{values, cutoff,  idx, count,\\ 
+
+            & & & & processed\} &  processed\} \\
+
+            \rowcolor{gray!30} 
 
             10 & \{\text{val}\}
             & $\emptyset$ 
             & \{\text{values, idx}\}
-            & \{\makecell{values, cutoff,  idx \\ count, processed}\} 
-            & \{\makecell{values, cutoff,  idx \\ count, processed, val}\} \\ \hline
+            & \{values, cutoff,  idx  count, 
+            & \{values, cutoff,  idx count, \\
+
+            \rowcolor{gray!30}
+            & & & & processed\} & processed, val\} \\    
 
             11 & $\emptyset$
             & $\emptyset$ 
             & \{\text{val, cutoff}\}
-            &  \{\makecell{values, cutoff,  idx \\ count, processed, val}\}
-            & \{\makecell{values, cutoff,  idx \\ count, processed, val}\} \\ \hline
+            & \{values, cutoff,  idx  count, 
+            & \{values, cutoff,  idx count, \\
 
+            & & & & processed, val\} & processed, val\} \\ 
+
+            \rowcolor{gray!30}
             12 & \{\text{processed}\}
             & $\emptyset$ 
             & \{\text{processed}\}
-            & \{\makecell{values, cutoff,  idx \\ count, processed, val}\}
-            & \{\makecell{values, cutoff,  idx \\ count, processed, val}\} \\ \hline
+            & \{values, cutoff,  idx  count, 
+            & \{values, cutoff,  idx count, \\
+
+            \rowcolor{gray!30}
+            & & & & processed, val\} & processed, val\} \\ 
 
             13 & \{\text{processed}\}
             & $\emptyset$ 
             & \{\text{processed}\}
-            & \{\makecell{values, cutoff,  idx \\ count, processed, val}\}
-            & \{\makecell{values, cutoff,  idx \\ count, processed, val}\} \\ \hline
+            & \{values, cutoff,  idx  count, 
+            & \{values, cutoff,  idx count, \\
 
+            & & & & processed, val\} & processed, val\} \\ 
+
+            \rowcolor{gray!30}
             14 & {\text{idx}}\
             & $\emptyset$ 
             & {\text{idx}}\
-            & \{\makecell{values, cutoff,  idx \\ count, processed, val}\}
-            & \{\makecell{values, cutoff,  idx \\ count, processed, val}\} \\ \hline
+            & \{values, cutoff,  idx  count, 
+            & \{values, cutoff,  idx count, \\
+
+            \rowcolor{gray!30}
+            & & & & processed, val\} & processed, val\} \\ 
 
             15 & $\emptyset$
             & $\emptyset$ 
             & \{\makecell{count, processed}\} 
-            & \{\makecell{values, cutoff,  idx \\ count, processed}\}
-            & \{\makecell{values, cutoff,  idx \\ count, processed}\} \\ \hline
+            & \{values, cutoff,  idx  count, 
+            & \{values, cutoff,  idx count, \\
 
+            & & & & processed\} & processed\} \\ 
+
+            \rowcolor{gray!30}
             16 & \{\text{processed}\}
             & $\emptyset$ 
             & \{\text{count}\}
-            & \{\makecell{values, cutoff,  idx \\ count, processed}\}
-            & \{\makecell{values, cutoff,  idx \\ count, processed}\} \\ \hline
+            & \{values, cutoff,  idx  count, 
+            & \{values, cutoff,  idx count, \\
+
+            \rowcolor{gray!30}
+            & & & & processed\} & processed\} \\ 
 
             17 & $\emptyset$
             & $\emptyset$ 
             & \{\text{sum, processed}\}
-            & \{\makecell{values, cutoff,  idx \\ count, processed}\}
-            & \{\makecell{values, cutoff,  idx \\ count, processed}\} \\ \hline
+            & \{values, cutoff,  idx  count, 
+            & \{values, cutoff,  idx count, \\
+
+            & & & & processed\} & processed\}  
         \end{tabular}
             \caption{Table showing the iterative result of the application of the Avail variable analysis algorithm on the code snippet.}
             \label{tab:gen_kill}
