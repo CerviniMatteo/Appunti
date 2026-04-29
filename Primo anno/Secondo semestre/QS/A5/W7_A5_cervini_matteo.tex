@@ -1,0 +1,128 @@
+\documentclass[11pt,a4paper]{article}
+
+% ---------- Base preamble ----------
+\PassOptionsToPackage{table}{xcolor} % <-- MUST BE FIRST
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=0.5in]{geometry}
+
+\usepackage{xcolor} % now safe
+
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{caption}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{pdfpages}
+\usepackage{float}
+\usepackage{amsmath}
+
+    \begin{document}
+
+    \begin{center}
+        W7A5 - Fault-Based Testing Mutants
+    \end{center}
+
+    \begin{table}[H]
+    \centering
+    \caption{Set of 10 fault-based testing mutants}
+    \footnotesize
+
+    \renewcommand{\arraystretch}{1.2}
+
+    \begin{tabularx}{\textwidth}{|l | l | p{3.5cm} | p{3.5cm} | l | X|}
+
+    \hline
+    \rowcolor{purple!50}
+    \textbf{ID(line)} & \textbf{Op} & \textbf{Original} & \textbf{Mutant} & \textbf{Usefulness} & \textbf{Test} \\
+    \hline
+
+    \rowcolor{gray!50} 
+    M1(33) & CRP & this.totalCost = \text{\color{red}0} & this.totalCost = \text{\color{red}1} & Non-useful &
+    \begin{minipage}[t]{\linewidth}
+    \footnotesize
+        $\bullet$ testVIPDiscount()\\
+        $\bullet$ testTwoRoomsDiscount()\\
+        $\bullet$ testCannotCancelAfterPayment()\\
+        $\bullet$ testThreeRoomsLargeDiscount()\\
+        $\bullet$ testPartialPayment()\\
+        $\bullet$ testAddRoomAndTotalCost()\\
+        $\bullet$ testFullPayment()\\
+        $\bullet$ testInvalidPayment()
+    \end{minipage}
+    \\
+    M2(47) & AOR & totalCost *= \text{\color{red}85} & totalCost *= \text{\color{red}90} & Useful & testVIPDiscount() \\
+    \rowcolor{gray!50} 
+    M3(49) & ROR & else if (rooms.size() \text{\color{red}>=} 3 \&\& totalCost > 500) & else if (rooms.size() \text{\color{red}>} 3 \&\& totalCost > 500) & Useful & testThreeRoomsLargeDiscount() \\   
+    M4(49) & ROR & else if (rooms.size() >= 3 \&\& totalCost \text{\color{red}>} 500) & else if (rooms.size() >= 3 \&\& totalCost \text{\color{red}>=} 500) & Equivalent & {}\\   
+    \rowcolor{gray!50}
+    M5(52) & ROR & else if(rooms.size() \text{\color{red}==} 2) & else if(rooms.size() \text{\color{red}>=} 2) & Equivalent & {} \\
+    M6(62) & CRP & return true & return false & Non-useful & testBreakfastIncluded() \\
+    \rowcolor{gray!50}
+    M7(70) &  ROR & if (paymentAmount \text{\color{red} >= } totalCost)  & if (paymentAmount \text{\color{red} > } totalCost) & Useful &
+    \begin{minipage} [t]{\linewidth}
+        \footnotesize
+        $\bullet$ testCannotCancelAfterPayment()\\
+        $\bullet$ testFullPayment()
+    \end{minipage} \\
+    M8(73) & ROR & else if (paymentAmount \text{\color{red} > } 0 \&\& paymentAmount < totalCost)  & else if (paymentAmount \text{\color{red} >= } 0 \&\& paymentAmount < totalCost)  & Equivalent & {} \\
+    \rowcolor{gray!50}
+    M9(73) & ROR & else if (paymentAmount > 0 \&\& paymentAmount \text{\color{red}<} totalCost)  & else if (paymentAmount > 0 \&\& paymentAmount \text{\color{red}<=} totalCost)  & Equivalent & {} \\
+    M10(74) & AOR &  totalCost -= paymentAmount;  &  totalCost += paymentAmount;  & Useful &  testPartialPayment() \\
+    \hline
+    \end{tabularx}
+    \end{table}
+
+
+    \begin{table}[h!]
+    \centering
+    \caption{Mutation Operators and Aliases}
+    \renewcommand{\arraystretch}{1.2}
+    \begin{tabular}{l l }
+    \toprule
+    \textbf{Code} & \textbf{Operand modification} \\
+    \midrule
+
+    CRP & Constant for Constant Replacement   \\
+
+        ROR & Relational Operator Replacement \\
+
+    AOR & Arithmetic Operator Replacement \\
+    \bottomrule
+    \end{tabular}
+    \end{table}
+
+
+\begin{table}[H]
+\centering
+\caption{Description of Mutants}
+\begin{tabularx}{\textwidth}{l X X}
+\toprule
+\textbf{ID} & \textbf{Mutant Description} & \textbf{Comment}\\
+\midrule
+M1 & This mutant sets the initial total cost to 1 instead of 0 & This mutant is Non-useful because it sets a different initial value that isn't a real-world scenario, in which the initial cost of a reservation is typically set to 0, and so on this scenario isn't included in the test suite. \\
+M2 & This mutant changes the discount percentage from 15\% to 10\% & This mutant is Useful because it tests a different discount scenario, that shouldn't be allowed to happen. \\
+M3 & This mutant changes the condition from \texttt{>=} to \texttt{>} & This mutant is Useful because it tests a different condition, that might lead to different outcomes, that aren't supposed to happen. \\
+M4 & This mutant changes the condition from \texttt{>} to \texttt{>=} & This mutant is Equivalent because it doesn't change the behavior of the code, as the condition still holds true for the same set of inputs. \\
+M5 & This mutant changes the condition from \texttt{==} to \texttt{>=} & This mutant is Equivalent because it doesn't change the behavior of the code, as the condition still holds true for the same set of inputs. \\
+M6 & This mutant changes the return value from true to false & This mutant is Non-useful because it changes the return value in a way that doesn't reflect a realistic scenario, as the method is supposed to return true when breakfast is included, and false otherwise. \\
+M7 & This mutant changes the condition from \texttt{>=} to \texttt{>} & This mutant is Useful because it tests a different condition, that might lead to different outcomes, that aren't supposed to happen. \\
+M8 & This mutant changes the condition from \texttt{>} to \texttt{>=} & This mutant is Equivalent because it doesn't change the behavior of the code, as the condition still holds true for the same set of inputs. \\
+M9 & This mutant makes the \texttt{paymentAmount <= totalCost} always true & This mutant is Non-useful because it changes the condition in a way that doesn't reflect a realistic scenario. \\
+M10 & This mutant changes the operation from subtraction to addition & This mutant is Useful because it tests a different scenario, that shouldn't be allowed to happen. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{center}
+\includegraphics[width=0.9\textwidth]{coverage.png}
+\end{center}
+
+% Include the ReservationTest PDF
+\includepdf[pages=-]{ReservationTest.pdf}
+
+
+\end{document}
