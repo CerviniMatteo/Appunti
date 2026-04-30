@@ -77,18 +77,17 @@
     M4(49) & ROR & else if (rooms.size() >= 3 \&\& totalCost \text{\color{red}>} 500) & else if (rooms.size() >= 3 \&\& totalCost \text{\color{red}>=} 500) & Equivalent & \\   
     \rowcolor{gray!50}
     M5(52) & ROR & else if(rooms.size() \text{\color{red}==} 2) & else if(rooms.size() \text{\color{red}>=} 2) & Useful & testThreeRoomsButBelow500 NoDiscount()\\
-    M6(53) & CRP & totalCost *= \text{\color{red}0.95}; & totalCost *= \text{\color{red}85}; & Useful & testTwoRoomsDiscount() \\  
+    M6(62) & CRP & return true & return false & Non-useful & testBreakfastIncluded() \\
     \rowcolor{gray!50}
-    M7(62) & CRP & return true & return false & Non-useful & testBreakfastIncluded() \\
-    M8(70) &  ROR & if (paymentAmount \text{\color{red} >= } totalCost)  & if (paymentAmount \text{\color{red} > } totalCost) & Useful &
+    M7(70) &  ROR & if (paymentAmount \text{\color{red} >= } totalCost)  & if (paymentAmount \text{\color{red} > } totalCost) & Useful &
     \begin{minipage} [t]{\linewidth}
         \footnotesize
         $\bullet$ testCannotCancelAfterPayment()\\
         $\bullet$ testFullPayment()
     \end{minipage} \\
+    M8(71) & CRP &  isPaid = \text{\color{red}true}; &  isPaid = \text{\color{red}false}; & Useful &  testCannotCancelAfterPayment() \\
     \rowcolor{gray!50}
-    M9(71) & CRP &  isPaid = \text{\color{red}true}; &  isPaid = \text{\color{red}false}; & Useful &  testCannotCancelAfterPayment() \\
-    M10(74) & AOR &  totalCost \text{\color{red}-=} paymentAmount;  &  totalCost \text{\color{red}+=} paymentAmount;  & Useful &  
+    M9(74) & AOR &  totalCost \text{\color{red}-=} paymentAmount;  &  totalCost \text{\color{red}+=} paymentAmount;  & Useful &  
     \begin{minipage} [t]{\linewidth}
         \footnotesize
         $\bullet$ testMultiplePartialPayments()\\
@@ -96,9 +95,17 @@
         $\bullet$ testPartialPayment()\\
     \end{minipage} \\
     \hline
+    M10(83) & UOI &  if (isPaid)  &  if (\text{\color{red}!}isPaid)  & Useful &  
+    \begin{minipage} [t]{\linewidth}
+        \footnotesize
+        $\bullet$ testCanCancelAfterPartialPayment()\\
+        $\bullet$ testEmptyReservation()\\
+        $\bullet$ testCannotCancelAfterPayment()\\
+        $\bullet$ testCanCancel()\\
+    \end{minipage} \\
+    \hline
     \end{tabularx}
     \end{table}
-
 
 \begin{table}[H]
 \centering
@@ -111,17 +118,17 @@
 \rowcolor{purple!50}
 \textbf{Category} & \textbf{Count} & \textbf{Percentage} & \textbf{Killing Tests} & \textbf{Tests (\% of 23)} \\
 \hline
-Useful mutants & 7 & 70\% & 11 & 47.83\% \\
+Useful mutants & 7 & 70\% & 15 & 65.22\% \\
 \hline
 Non-useful mutants & 2 & 20\% & 16 & 69.57\% \\
 \hline
 Equivalent mutants & 1 & 10\% & 0 & 0\% \\
 \hline
-
 \end{tabular}
-\end{table}
 
-    \begin{table}[h!]
+\end{table}
+    \begin{table}[H]
+    \footnotesize
     \centering
     \caption{Mutation Operators and Aliases}
     \renewcommand{\arraystretch}{1.2}
@@ -135,28 +142,50 @@ Equivalent mutants & 1 & 10\% & 0 & 0\% \\
         ROR & Relational Operator Replacement \\
 
     AOR & Arithmetic Operator Replacement \\
+    UOI & Unary Operator Insertion \\
     \bottomrule
     \end{tabular}
     \end{table}
 
-
 \begin{table}[H]
 \centering
 \caption{Description of Mutants}
-\begin{tabularx}{\textwidth}{l X X}
+\small
+\begin{tabularx}{\textwidth}{l p{6cm} p{10.5cm}}
 \toprule
-\textbf{ID} & \textbf{Mutant Description} & \textbf{Comment}\\
+\textbf{ID} & \textbf{Mutant Description} & \textbf{Comment} \\
 \midrule
-M1 & This mutant sets the initial total cost to 1 instead of 0 & This mutant is Non-useful because it sets a different initial value that isn't a real-world scenario, in which the initial cost of a reservation is typically set to 0, and so on this scenario isn't included in the test suite. \\
-M2 & This mutant changes the discount percentage from 15\% to 10\% & This mutant is Useful because it tests a different discount scenario, that shouldn't be allowed to happen. \\
-M3 & This mutant changes the condition from \texttt{>=} to \texttt{>} & This mutant is Useful because it tests a different condition, that might lead to different outcomes, that aren't supposed to happen. \\
-M4 & This mutant changes the condition from \texttt{>} to \texttt{>=} & This mutant is Equivalent because it doesn't change the behavior of the code, as the condition still holds true for the same set of inputs. \\
-M5 & This mutant changes the condition from \texttt{==} to \texttt{>=} & This mutant is Equivalent because it doesn't change the behavior of the code, as the condition still holds true for the same set of inputs. \\
-M6 & This mutant changes the return value from true to false & This mutant is Non-useful because it changes the return value in a way that doesn't reflect a realistic scenario, as the method is supposed to return true when breakfast is included, and false otherwise. \\
-M7 & This mutant changes the condition from \texttt{>=} to \texttt{>} & This mutant is Useful because it tests a different condition, that might lead to different outcomes, that aren't supposed to happen. \\
-M8 & This mutant changes the condition from \texttt{>} to \texttt{>=} & This mutant is Equivalent because it doesn't change the behavior of the code, as the condition still holds true for the same set of inputs. \\
-M9 & This mutant makes the \texttt{paymentAmount <= totalCost} always true & This mutant is Non-useful because it changes the condition in a way that doesn't reflect a realistic scenario. \\
-M10 & This mutant changes the operation from subtraction to addition & This mutant is Useful because it tests a different scenario, that shouldn't be allowed to happen. \\
+
+M1 & This mutant sets the initial total cost to 1 instead of 0. 
+& This mutant is non-useful because it changes the initial value to a non-realistic one. By design, the initial cost of a reservation is 0. The test suite detects the issue because all checks are based on the supposed correct initial value. This mutant leads to 15 tests failing, which is about 65\% of the total tests. This mutant does not provide meaningful feedback about the quality of the test suite. \\
+
+M2 & This mutant changes the discount percentage from 15\% to 10\%. 
+& This mutant is useful because the test suite should detect errors in the discount application, as this is a crucial aspect of the business logic. If no test detects it, the test suite is not comprehensive enough. \\
+
+M3 & This mutant changes the condition for applying the large discount from ``greater than or equal to 3 rooms'' to ``greater than 3 rooms''. 
+& This mutant is useful because removing the equality condition introduces a boundary defect in the discount logic. It may cause incorrect behavior for edge cases (e.g., exactly 3 rooms), indicating a potential gap in test coverage. \\
+
+M4 & This mutant changes the condition for applying the large discount from ``greater than 500'' to ``greater than or equal to 500''. 
+& This mutant is equivalent because it does not change the behavior of the code, as the boundary condition remains effectively the same. \\
+
+M5 & This mutant changes the condition for applying the discount for 2 rooms from ``equal to 2'' to ``greater than or equal to 2''. 
+& This mutant is useful because it alters a boundary condition related to discount application. A less comprehensive test suite might fail to detect this change. \\
+
+M6 & This mutant changes the return value of the breakfastIncluded() method from true to false. 
+& This mutant is considered non-useful because it alters the method’s behavior in an forced and no sense way. The mutant leads to only one test failure, this result is misleading: it forces the method to always return \texttt{false}, meaning the test suite only detects failures when \texttt{true} is expected. However, this can incorrectly suggest that multiple pieces of logic are wrong, when in fact every call to the method will consistently return \texttt{false}. As a result, it does not provide meaningful insight into the robustness of the test suite, since the issue lies in the forced return value rather than in the actual system logic. \\
+
+M7 & This mutant changes the condition for accepting a full payment from ``greater than or equal to total cost'' to ``greater than total cost''. 
+& This mutant is useful because it modifies a boundary condition that may reveal gaps in the test suite if edge values are not properly tested. It is detected by at least two tests. \\
+
+M8 & This mutant changes the assignment of isPaid from true to false when a full payment is made. 
+& This mutant is useful because it tests a critical aspect of payment processing, where a paid reservation is not correctly marked as paid. Is labled as usefull, because if it wouldn't be detected, it would indicate weaknesses in the test suite. \\
+
+M9 & This mutant changes the operation for updating the total cost after a payment from subtraction to addition. 
+& This mutant is useful because it significantly alters the financial logic of the system, leading to incorrect cost calculations. A good test suite should detect this error. \\
+
+M10 & This mutant changes the condition for allowing cancellation from ``if (isPaid)'' to ``if (!isPaid)''. 
+& This mutant is useful because it reverses the cancellation logic, which is a key business rule. If detected, it indicates that the test suite properly validates cancellation policies. \\
+
 \bottomrule
 \end{tabularx}
 \end{table}
