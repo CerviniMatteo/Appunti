@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.2) (preloaded format=pdflatex 2026.4.30)  30 APR 2026 20:47
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.2) (preloaded format=pdflatex 2026.4.30)  30 APR 2026 20:49
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -578,6 +578,42 @@ Package pdftex.def Info: ReservationTest.pdf , page3 used on input line 198.
 (pdftex.def)             Requested size: 597.53374pt x 845.08348pt.
 [5
 
+ <./ReservationTest.pdf>]
+
+pdfTeX warning: pdflatex (file ./ReservationTest.pdf): PDF inclusion: found PDF version <1.7>, but at most version <1.5> allowed
+<ReservationTest.pdf, id=62, page=4, 597.50786pt x 845.04686pt>
+File: ReservationTest.pdf Graphic file (type pdf)
+<use ReservationTest.pdf, page 4>
+Package pdftex.def Info: ReservationTest.pdf , page4 used on input line 198.
+(pdftex.def)             Requested size: 597.53374pt x 845.08348pt.
+File: ReservationTest.pdf Graphic file (type pdf)
+<use ReservationTest.pdf, page 4>
+Package pdftex.def Info: ReservationTest.pdf , page4 used on input line 198.
+(pdftex.def)             Requested size: 597.53374pt x 845.08348pt.
+File: ReservationTest.pdf Graphic file (type pdf)
+<use ReservationTest.pdf, page 4>
+Package pdftex.def Info: ReservationTest.pdf , page4 used on input line 198.
+(pdftex.def)             Requested size: 597.53374pt x 845.08348pt.
+[6
+
+ <./ReservationTest.pdf>]
+
+pdfTeX warning: pdflatex (file ./ReservationTest.pdf): PDF inclusion: found PDF version <1.7>, but at most version <1.5> allowed
+<ReservationTest.pdf, id=66, page=5, 597.50786pt x 845.04686pt>
+File: ReservationTest.pdf Graphic file (type pdf)
+<use ReservationTest.pdf, page 5>
+Package pdftex.def Info: ReservationTest.pdf , page5 used on input line 198.
+(pdftex.def)             Requested size: 597.53374pt x 845.08348pt.
+File: ReservationTest.pdf Graphic file (type pdf)
+<use ReservationTest.pdf, page 5>
+Package pdftex.def Info: ReservationTest.pdf , page5 used on input line 198.
+(pdftex.def)             Requested size: 597.53374pt x 845.08348pt.
+File: ReservationTest.pdf Graphic file (type pdf)
+<use ReservationTest.pdf, page 5>
+Package pdftex.def Info: ReservationTest.pdf , page5 used on input line 198.
+(pdftex.def)             Requested size: 597.53374pt x 845.08348pt.
+[7
+
  <./ReservationTest.pdf>] (W7_A5_cervini_matteo.aux)
  ***********
 LaTeX2e <2025-11-01>
@@ -585,17 +621,17 @@ L3 programming layer <2026-03-20>
  ***********
  ) 
 Here is how much of TeX's memory you used:
- 7204 strings out of 467691
- 120376 string characters out of 5414987
+ 7210 strings out of 467691
+ 120594 string characters out of 5414987
  564147 words of memory out of 5000000
- 36127 multiletter control sequences out of 15000+600000
+ 36133 multiletter control sequences out of 15000+600000
  662284 words of font info for 64 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  72i,17n,83p,751b,470s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx10.pfb><C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx9.pfb><C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr10.pfb><C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr9.pfb><C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy9.pfb><C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmtt10.pfb>
-Output written on W7_A5_cervini_matteo.pdf (5 pages, 211807 bytes).
+Output written on W7_A5_cervini_matteo.pdf (7 pages, 216880 bytes).
 PDF statistics:
- 89 PDF objects out of 1000 (max. 8388607)
+ 99 PDF objects out of 1000 (max. 8388607)
  0 named destinations out of 1000 (max. 500000)
- 31 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 41 words of extra memory for PDF output out of 10000 (max. 10000000)
 
