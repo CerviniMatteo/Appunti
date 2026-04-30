@@ -49,7 +49,7 @@ public class Reservation {
         } else if (rooms.size() >= 3 && totalCost > 500) {
             totalCost *= 0.90; // 10% discount for 3+ rooms and total > $500
             discountApplied = true;
-        } else if (rooms.size() >= 2) {
+        } else if (rooms.size() == 2) {
             totalCost *= 0.95; // 5% discount for exactly 2 rooms
             discountApplied = true;
         }

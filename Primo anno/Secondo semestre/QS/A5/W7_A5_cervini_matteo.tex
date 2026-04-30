@@ -51,7 +51,7 @@
         $\bullet$ testThreeRoomsButBelow500NoDiscount()\\
         $\bullet$ testTwoRoomsDiscount()\\
         $\bullet$ testSingleRoomNoDiscount()\\
-        $\bullet$ testBoundaryExactly500No10PercentDiscount()
+        $\bullet$ testBoundaryExactly500No10PercentDiscount()\\
         $\bullet$ testFullPayment()\\
         $\bullet$ testPartialPayment()\\
         $\bullet$ testMultiplePartialPayments()\\
@@ -68,31 +68,58 @@
         $\bullet$ testVIPOverridesEverything()
     \end{minipage}\\
     \rowcolor{gray!50} 
-    M3(49) & ROR & else if (rooms.size() \text{\color{red}>=} 3 \&\& totalCost > 500) & else if (rooms.size() \text{\color{red}>} 3 \&\& totalCost > 500) & Useful & testThreeRoomsLargeDiscount() 
+    M3(49) & ROR & else if (rooms.size() \text{\color{red}>=} 3 \&\& totalCost > 500) & else if (rooms.size() \text{\color{red}>} 3 \&\& totalCost > 500) & Useful & 
             \begin{minipage}[t]{\linewidth}
     \footnotesize
         $\bullet$ testThreeRoomsLargeDiscount()\\
         $\bullet$ testBoundaryExactly500No10PercentDiscount()
     \end{minipage}\\
-    M4(49) & ROR & else if (rooms.size() >= 3 \&\& totalCost \text{\color{red}>} 500) & else if (rooms.size() >= 3 \&\& totalCost \text{\color{red}>=} 500) & Useful & testThreeRoomsButBelow500 NoDiscount()\\   
+    M4(49) & ROR & else if (rooms.size() >= 3 \&\& totalCost \text{\color{red}>} 500) & else if (rooms.size() >= 3 \&\& totalCost \text{\color{red}>=} 500) & Equivalent & \\   
     \rowcolor{gray!50}
-    M5(52) & ROR & else if(rooms.size() \text{\color{red}==} 2) & else if(rooms.size() \text{\color{red}>=} 2) & Equivalent & {} \\
-    M6(62) & CRP & return true & return false & Non-useful & testBreakfastIncluded() \\
+    M5(52) & ROR & else if(rooms.size() \text{\color{red}==} 2) & else if(rooms.size() \text{\color{red}>=} 2) & Useful & testThreeRoomsButBelow500 NoDiscount()\\
+    M6(53) & CRP & totalCost *= \text{\color{red}0.95}; & totalCost *= \text{\color{red}85}; & Useful & testTwoRoomsDiscount() \\  
     \rowcolor{gray!50}
-    M7(70) &  ROR & if (paymentAmount \text{\color{red} >= } totalCost)  & if (paymentAmount \text{\color{red} > } totalCost) & Useful &
+    M7(62) & CRP & return true & return false & Non-useful & testBreakfastIncluded() \\
+    M8(70) &  ROR & if (paymentAmount \text{\color{red} >= } totalCost)  & if (paymentAmount \text{\color{red} > } totalCost) & Useful &
     \begin{minipage} [t]{\linewidth}
         \footnotesize
         $\bullet$ testCannotCancelAfterPayment()\\
         $\bullet$ testFullPayment()
     \end{minipage} \\
-    M8(73) & ROR & else if (paymentAmount \text{\color{red} > } 0 \&\& paymentAmount < totalCost)  & else if (paymentAmount \text{\color{red} >= } 0 \&\& paymentAmount < totalCost)  & Equivalent & {} \\
     \rowcolor{gray!50}
-    M9(73) & ROR & else if (paymentAmount > 0 \&\& paymentAmount \text{\color{red}<} totalCost)  & else if (paymentAmount > 0 \&\& paymentAmount \text{\color{red}<=} totalCost)  & Equivalent & {} \\
-    M10(74) & AOR &  totalCost -= paymentAmount;  &  totalCost += paymentAmount;  & Useful &  testPartialPayment() \\
+    M9(71) & CRP &  isPaid = \text{\color{red}true}; &  isPaid = \text{\color{red}false}; & Useful &  testCannotCancelAfterPayment() \\
+    M10(74) & AOR &  totalCost \text{\color{red}-=} paymentAmount;  &  totalCost \text{\color{red}+=} paymentAmount;  & Useful &  
+    \begin{minipage} [t]{\linewidth}
+        \footnotesize
+        $\bullet$ testMultiplePartialPayments()\\
+        $\bullet$ testPartialPaymentExactBoundary()\\
+        $\bullet$ testPartialPayment()\\
+    \end{minipage} \\
     \hline
     \end{tabularx}
     \end{table}
 
+
+\begin{table}[H]
+\centering
+\caption{Mutation Testing Summary}
+\footnotesize
+\renewcommand{\arraystretch}{1.2}
+
+\begin{tabular}{|l|c|c|c|c|}
+\hline
+\rowcolor{purple!50}
+\textbf{Category} & \textbf{Count} & \textbf{Percentage} & \textbf{Killing Tests} & \textbf{Tests (\% of 23)} \\
+\hline
+Useful mutants & 7 & 70\% & 11 & 47.83\% \\
+\hline
+Non-useful mutants & 2 & 20\% & 16 & 69.57\% \\
+\hline
+Equivalent mutants & 1 & 10\% & 0 & 0\% \\
+\hline
+
+\end{tabular}
+\end{table}
 
     \begin{table}[h!]
     \centering
@@ -139,7 +166,7 @@ M10 & This mutant changes the operation from subtraction to addition & This muta
 \end{center}
 
 % Include the ReservationTest PDF
-\includepdf[pages={1-3}]{ReservationTests.pdf}
+\includepdf[pages={1-3}]{ReservationTest.pdf}
 
 
 \end{document}
