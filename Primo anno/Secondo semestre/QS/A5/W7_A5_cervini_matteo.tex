@@ -159,7 +159,7 @@ Equivalent mutants & 1 & 10\% & 0 & 0\% \\
 M1 & This mutant sets the initial total cost to 1 instead of 0. 
 & This mutant is non-useful because it changes the initial value to a non-realistic one. By design, the initial cost of a reservation is 0. The test suite detects the issue because all checks are based on the supposed correct initial value. This mutant leads to 15 tests failing, which is about 65\% of the total tests. This mutant does not provide meaningful feedback about the quality of the test suite. \\
 
-M2 & This mutant changes the discount percentage from 15\% to 10\%. 
+M2 & This mutant changes the discount percentage from 15\% to 5\%. 
 & This mutant is useful because the test suite should detect errors in the discount application, as this is a crucial aspect of the business logic. If no test detects it, the test suite is not comprehensive enough. \\
 
 M3 & This mutant changes the condition for applying the large discount from ``greater than or equal to 3 rooms'' to ``greater than 3 rooms''. 
