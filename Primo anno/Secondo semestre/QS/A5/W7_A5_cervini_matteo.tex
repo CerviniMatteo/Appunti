@@ -44,20 +44,37 @@
     M1(33) & CRP & this.totalCost = \text{\color{red}0} & this.totalCost = \text{\color{red}1} & Non-useful &
     \begin{minipage}[t]{\linewidth}
     \footnotesize
-        $\bullet$ testVIPDiscount()\\
-        $\bullet$ testTwoRoomsDiscount()\\
-        $\bullet$ testCannotCancelAfterPayment()\\
-        $\bullet$ testThreeRoomsLargeDiscount()\\
-        $\bullet$ testPartialPayment()\\
         $\bullet$ testAddRoomAndTotalCost()\\
+        $\bullet$ testVIPDiscount()\\
+        $\bullet$ testVIPOverridesEverything()\\
+        $\bullet$ testThreeRoomsLargeDiscount()\\
+        $\bullet$ testThreeRoomsButBelow500NoDiscount()\\
+        $\bullet$ testTwoRoomsDiscount()\\
+        $\bullet$ testSingleRoomNoDiscount()\\
+        $\bullet$ testBoundaryExactly500No10PercentDiscount()
         $\bullet$ testFullPayment()\\
-        $\bullet$ testInvalidPayment()
+        $\bullet$ testPartialPayment()\\
+        $\bullet$ testMultiplePartialPayments()\\
+        $\bullet$ testInvalidPaymentZero()\\
+        $\bullet$ testPartialPaymentExactBoundary()\\
+        $\bullet$ testCannotCancelAfterPayment()\\
+        $\bullet$ testEmptyReservation()
     \end{minipage}
     \\
-    M2(47) & AOR & totalCost *= \text{\color{red}85} & totalCost *= \text{\color{red}90} & Useful & testVIPDiscount() \\
+    M2(47) & AOR & totalCost *= \text{\color{red}85} & totalCost *= \text{\color{red}95} & Useful & 
+        \begin{minipage}[t]{\linewidth}
+    \footnotesize
+        $\bullet$ testVIPDiscount()\\
+        $\bullet$ testVIPOverridesEverything()
+    \end{minipage}\\
     \rowcolor{gray!50} 
-    M3(49) & ROR & else if (rooms.size() \text{\color{red}>=} 3 \&\& totalCost > 500) & else if (rooms.size() \text{\color{red}>} 3 \&\& totalCost > 500) & Useful & testThreeRoomsLargeDiscount() \\   
-    M4(49) & ROR & else if (rooms.size() >= 3 \&\& totalCost \text{\color{red}>} 500) & else if (rooms.size() >= 3 \&\& totalCost \text{\color{red}>=} 500) & Equivalent & {}\\   
+    M3(49) & ROR & else if (rooms.size() \text{\color{red}>=} 3 \&\& totalCost > 500) & else if (rooms.size() \text{\color{red}>} 3 \&\& totalCost > 500) & Useful & testThreeRoomsLargeDiscount() 
+            \begin{minipage}[t]{\linewidth}
+    \footnotesize
+        $\bullet$ testThreeRoomsLargeDiscount()\\
+        $\bullet$ testBoundaryExactly500No10PercentDiscount()
+    \end{minipage}\\
+    M4(49) & ROR & else if (rooms.size() >= 3 \&\& totalCost \text{\color{red}>} 500) & else if (rooms.size() >= 3 \&\& totalCost \text{\color{red}>=} 500) & Useful & testThreeRoomsButBelow500 NoDiscount()\\   
     \rowcolor{gray!50}
     M5(52) & ROR & else if(rooms.size() \text{\color{red}==} 2) & else if(rooms.size() \text{\color{red}>=} 2) & Equivalent & {} \\
     M6(62) & CRP & return true & return false & Non-useful & testBreakfastIncluded() \\
@@ -122,7 +139,7 @@ M10 & This mutant changes the operation from subtraction to addition & This muta
 \end{center}
 
 % Include the ReservationTest PDF
-\includepdf[pages=-]{ReservationTest.pdf}
+\includepdf[pages={1-3}]{ReservationTests.pdf}
 
 
 \end{document}
