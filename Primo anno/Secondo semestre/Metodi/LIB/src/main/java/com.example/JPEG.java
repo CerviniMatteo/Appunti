@@ -114,26 +114,27 @@ public class JPEG {
     ) {
         int[][] output = new int[rows][cols];
 
-        for (int by = 0; by < rows; by += 8) {
-            for (int bx = 0; bx < cols; bx += 8) {
+        for (int i = 0; i < rows; i += 8) {
+            for (int j = 0; j < cols; j += 8) {
 
                 double[][] block = new double[8][8];
 
                 for (int y = 0; y < 8; y++) {
                     for (int x = 0; x < 8; x++) {
-                        block[y][x] = input[by + y][bx+ x];
+                        block[y][x] = input[i + y][j+ x];
                     }
                 }
 
                 dequantizeDCT(quantMatrix, block);
 
                 // 2. IDCT
-                double[][] spatial = IDCT2(new SimpleMatrix(block)).toArray2();
+                block = IDCT2(new SimpleMatrix(block)).toArray2();
+
+                shiftBlockBy255(block);
 
                 for (int y = 0; y < 8; y++) {
                     for (int x = 0; x < 8; x++) {
-                        int val = (int) Math.round(spatial[y][x] + 128);
-                        output[by+ y][bx+ x] = Math.max(0, Math.min(255, val));
+                        output[i + y][j + x] = (int) block[y][x];
                     }
                 }
             }

@@ -45,14 +45,14 @@ public class ArrayUtils {
         }
     }
 
-    public static void shiftBlockBy255(int[][] output, double[][] signal, int i, int j){
+    public static void shiftBlockBy255(double[][] block){
         for (int y = 0; y < 8; y++) {
             for (int x = 0; x < 8; x++) {
 
-                int val = (int) Math.round(signal[y][x] + 128);
+                int val = (int) Math.round(block[y][x] + 128);
                 val = Math.max(0, Math.min(255, val));
 
-                output[i * 8 + y][j * 8 + x] = val;
+                block[y][x] = val;
             }
         }
     }
