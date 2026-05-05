@@ -14,7 +14,7 @@ import static com.example.lib.utils.ImageUtils.*;
 public class JPEG {
 
     static String image;
-    static int q = 95;
+    static int q = 50;
 
     static int[][] zigzagMatrix = {
             {0,1,5,6,14,15,27,28},
