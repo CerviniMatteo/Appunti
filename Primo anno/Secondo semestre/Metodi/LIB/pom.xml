@@ -17,7 +17,7 @@
                 <version>3.6.3</version>
                 <configuration>
                     <!--<mainClass>com.example.MatrixLibrary</mainClass>-->
-                    <mainClass>com.example.MatrixLibrary</mainClass>
+                    <mainClass>com.example.JPEG</mainClass>
                 </configuration>
             </plugin>
         </plugins>

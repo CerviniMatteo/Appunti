@@ -1,11 +1,10 @@
 package com.example;
 
 import org.knowm.xchart.*;
+import org.knowm.xchart.BitmapEncoder.BitmapFormat;
 import org.knowm.xchart.internal.chartpart.Chart;
 import org.knowm.xchart.style.Styler;
 import org.knowm.xchart.style.markers.SeriesMarkers;
-import org.knowm.xchart.BitmapEncoder;
-import org.knowm.xchart.BitmapEncoder.BitmapFormat;
 
 import java.io.File;
 import java.io.IOException;
@@ -128,8 +127,8 @@ public class PlotUtils {
         }
 
         CategoryChart chart = new CategoryChartBuilder()
-                .width(1920)
-                .height(1080)
+                .width(1280 )
+                .height(720)
                 .title(title)
                 .xAxisTitle("Index")
                 .yAxisTitle("Value")
