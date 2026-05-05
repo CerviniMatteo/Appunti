@@ -1,20 +1,15 @@
 package com.example.lib;
 
-import com.example.lib.utils.BitReader;
 import com.example.lib.utils.BitWriter;
+import com.example.lib.utils.HuffmanTable;
+import com.example.lib.utils.JpegWriter;
 import org.apache.commons.math3.util.Pair;
 import org.ejml.simple.SimpleMatrix;
-
 import java.awt.image.BufferedImage;
 import java.io.*;
-import java.util.ArrayList;
-import java.util.List;
-
 import static com.example.lib.DCT.DCT2;
-import static com.example.lib.DCT.IDCT2;
 import static com.example.lib.utils.ArrayUtils.*;
 import static com.example.lib.utils.ImageUtils.*;
-import static com.example.lib.RLEE.*;
 
 public class JPEG {
 
@@ -38,6 +33,8 @@ public class JPEG {
     public void compressWithJpeg(Pair<String, BufferedImage> imgPair) throws Exception {
 
         image = imgPair.getFirst();
+        int origRows = imgPair.getSecond().getHeight();
+        int origCols = imgPair.getSecond().getWidth();
         int[][] signal = convertImageToArray(imgPair.getSecond());
 
         int rows = signal.length;
@@ -45,134 +42,106 @@ public class JPEG {
 
         int[][] quantMatrix = computeQuantizationMatrix(q);
 
-        File file = new File("output/" + image + ".bin");
+        // Converti quantMatrix in zigzag (per DQT)
+        int[] qZigzag = matrixToZigzag(quantMatrix);
 
-        try (DataOutputStream out = new DataOutputStream(new FileOutputStream(file))) {
+        HuffmanTable dcTable = HuffmanTable.dcLuma();
+        HuffmanTable acTable = HuffmanTable.acLuma();
 
-            // HEADER
-            out.writeInt(rows);
-            out.writeInt(cols);
+        // ── 1. Scrivi i dati entropy-coded in un buffer ──────────
+        ByteArrayOutputStream entropBuf = new ByteArrayOutputStream();
+        BitWriter bw = new BitWriter(entropBuf);
 
-            BitWriter bw = new BitWriter(out);
+        int prevDC = 0;
 
-            for (int i = 0; i < rows; i += 8) {
-                for (int j = 0; j < cols; j += 8) {
-
-                    double[][] block = new double[8][8];
-
-                    shiftBlockBy128(block, signal, i, j);
-
-                    double[][] dct = DCT2(new SimpleMatrix(block)).toArray2();
-
-                    quantizeDCT(dct, quantMatrix);
-
-                    int[] zig = zigzag(toIntArray(new SimpleMatrix(dct)));
-
-                    List<Integer> rle = RLEEncode(zig);
-
-                    // BIT PACKING
-                    for (int k = 0; k < rle.size(); k += 2) {
-
-                        int run = rle.get(k);
-                        int val = rle.get(k + 1);
-
-                        bw.writeBits(run, 8);         // run
-                        bw.writeBits(val, 16);        // value
-                    }
-
-                    // END OF BLOCK
-                    bw.writeBits(0, 8);
-                    bw.writeBits(0, 16);
-                }
-            }
-
-            bw.flush();
-        }
-
-        JPEGDecode(file, quantMatrix);
-    }
-
-    // =========================
-    // DECODE
-    // =========================
-    private static void JPEGDecode(File file, int[][] quantMatrix) throws IOException {
-
-        try (DataInputStream in = new DataInputStream(new FileInputStream(file))) {
-
-            int rows = in.readInt();
-            int cols = in.readInt();
-
-            BitReader br = new BitReader(in);
-
-            List<int[]> blocks = new ArrayList<>();
-
-            while (true) {
-
-                List<Integer> block = new ArrayList<>();
-
-                try {
-                    while (true) {
-
-                        int run = br.readBits(8);
-                        int val = (short) br.readBits(16); // signed
-
-                        if (run == 0 && val == 0) break;
-
-                        for (int i = 0; i < run; i++) {
-                            block.add(0);
-                        }
-
-                        block.add(val);
-                    }
-
-                } catch (EOFException e) {
-                    break;
-                }
-
-                while (block.size() < 64) block.add(0);
-
-                blocks.add(block.stream().mapToInt(i -> i).toArray());
-            }
-
-            int[][] output = decodeBlocks(blocks, quantMatrix, rows, cols);
-
-            saveBitmap(output, "output/decoded.bmp");
-        }
-    }
-
-    // =========================
-    // BLOCK DECODE
-    // =========================
-    private static int[][] decodeBlocks(
-            List<int[]> blocks,
-            int[][] quantMatrix,
-            int height,
-            int width
-    ) {
-
-        int[][] output = new int[height][width];
-
-        int blocksY = height / 8;
-        int blocksX = width / 8;
-
-        int b = 0;
-
-        for (int by = 0; by < blocksY; by++) {
-            for (int bx = 0; bx < blocksX; bx++) {
+        for (int i = 0; i < rows; i += 8) {
+            for (int j = 0; j < cols; j += 8) {
 
                 double[][] block = new double[8][8];
+                shiftBlockBy128(block, signal, i, j);
 
-                unZigZag(block, blocks.get(b++));
+                double[][] dct = DCT2(new SimpleMatrix(block)).toArray2();
+                quantizeDCT(dct, quantMatrix);
 
-                dequantizeDCT(quantMatrix, block);
+                int[] zig = zigzag(toIntArray(new SimpleMatrix(dct)));
 
-                double[][] signal = IDCT2(new SimpleMatrix(block)).toArray2();
+                // ── DC (differenziale) ──────────────────────────
+                int dc = zig[0];
+                int dcDiff = dc - prevDC;
+                prevDC = dc;
 
-                shiftBlockBy255(output, signal, by, bx);
+                int dcCat = HuffmanTable.category(dcDiff);
+                long[] dcCode = dcTable.lookup(dcCat);
+
+                bw.writeBits((int) dcCode[0], (int) dcCode[1]); // codice Huffman
+                if (dcCat > 0)
+                    bw.writeBits(HuffmanTable.amplitudeBits(dcDiff), dcCat); // ampiezza
+
+                // ── AC ──────────────────────────────────────────
+                int run = 0;
+                for (int k = 1; k < 64; k++) {
+                    int ac = zig[k];
+
+                    if (ac == 0) {
+                        if (k == 63) {
+                            // EOB
+                            long[] eob = acTable.lookup(0x00);
+                            bw.writeBits((int) eob[0], (int) eob[1]);
+                            break;
+                        }
+                        run++;
+                        if (run == 16) {
+                            // ZRL (16 zeri)
+                            long[] zrl = acTable.lookup(0xF0);
+                            bw.writeBits((int) zrl[0], (int) zrl[1]);
+                            run = 0;
+                        }
+                    } else {
+                        int acCat = HuffmanTable.category(ac);
+                        int symbol = (run << 4) | acCat; // (run, cat)
+                        long[] acCode = acTable.lookup(symbol);
+
+                        bw.writeBits((int) acCode[0], (int) acCode[1]);
+                        bw.writeBits(HuffmanTable.amplitudeBits(ac), acCat);
+
+                        run = 0;
+                    }
+                }
             }
         }
 
-        return output;
+        bw.flush();
+        byte[] entropyData = entropBuf.toByteArray();
+
+        File outFile = new File("output/" + image + ".jpeg");
+        try (FileOutputStream fos = new FileOutputStream(outFile)) {
+
+            JpegWriter jw = new JpegWriter(fos);
+
+            jw.writeSOI();
+            jw.writeAPP0();
+            jw.writeDQT(qZigzag, 0);
+            jw.writeSOF0(origCols, origRows);
+
+            // DC Luma
+            jw.writeDHT(HuffmanTable.DC_LUMA_LENGTHS,
+                    HuffmanTable.DC_LUMA_VALUES, 0, 0);
+            // AC Luma
+            jw.writeDHT(HuffmanTable.AC_LUMA_LENGTHS,
+                    HuffmanTable.AC_LUMA_VALUES, 1, 0);
+
+            jw.writeSOS();
+            jw.writeRaw(entropyData); // già byte-stuffed dal BitWriter
+            jw.writeEOI();
+            jw.flush();
+        }
+    }
+    private static int[] matrixToZigzag(int[][] m) {
+        int[] out = new int[64];
+        for (int y = 0; y < 8; y++)
+            for (int x = 0; x < 8; x++)
+                out[zigzagMatrix[y][x]] = m[y][x];
+        return out;
     }
 
     // =========================
