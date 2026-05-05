@@ -26,6 +26,7 @@
 \usetikzlibrary{
     arrows.meta,
     calc,
+    fit,
     positioning,
     shapes.geometric,
     shapes.symbols   % <-- NECESSARIO per la nuvola
@@ -56,6 +57,8 @@
   >={Stealth}
 }
 \usepackage{svg}
+\usepackage{pdfpages}
+\usetikzlibrary{backgrounds, positioning, fit}
 
 \title{Reti}
 \author{Cervini Matteo}
@@ -5171,7 +5174,11 @@ R_{out} \leq r
 \end{equation}
 
 Il Leaky Bucket elimina quindi la burstiness del traffico, rendendo il flusso più uniforme.
-
+\begin{figure}[H]
+  \centering
+  \def\svgwidth{0.8\textwidth}
+  \input{leaky_bucket.pdf_tex}
+\end{figure}
 % ----------------------------
 
 \subsection{Allocazione delle risorse}
@@ -5340,6 +5347,1094 @@ N_{DLB} > N_p
 Il DLB consente di multiplexare più flussi rispetto alla peak allocation mantenendo l’assenza di perdita, grazie alla conoscenza a priori del traffico regolato.
 
 \section{Scheduling}
+\subsection{Tecniche di Scheduling}
+
+Le tecniche di scheduling permettono di suddividere la banda in uscita dalle interfacce dei router tra diversi flussi di traffico.  
+La banda viene condivisa tra i pacchetti memorizzati in code di ingresso differenti.  
+Uno \textit{scheduler} ha il compito di determinare come questa banda debba essere ripartita.
+
+Esistono diverse strategie possibili.
+
+\subsection{Time Division Multiplexing (TDM)}
+
+Questa strategia assegna slot temporali fissi a ciascuna coda secondo una corrispondenza rigida tra code e slot.
+
+\begin{itemize}
+    \item Ogni coda può trasmettere solo nel proprio slot assegnato
+    \item Se una coda è vuota, lo slot rimane inutilizzato
+\end{itemize}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.5\textwidth]{images/TDM_sched.png}
+\end{figure}
+
+\textbf{Svantaggio:} non consente il riutilizzo delle risorse non utilizzate quando una coda è vuota.
+
+\subsection{Round Robin (Fair Queuing)}
+
+Questa tecnica realizza una suddivisione dinamica della banda trasmettendo ciclicamente un pacchetto per ciascuna coda (se presente).
+
+\begin{itemize}
+    \item Le code vengono servite in modo equo
+    \item Nessuno slot viene sprecato
+\end{itemize}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.5\textwidth]{images/RR_sched.png}
+\end{figure}
+
+\textbf{Vantaggio:} utilizzo efficiente della banda disponibile.
+
+\subsection{Weighted Fair Queuing}
+
+Questa tecnica estende il Round Robin introducendo pesi diversi per le code.
+
+\begin{itemize}
+    \item Ogni coda $i$ può trasmettere fino a $K_i$ pacchetti per ciclo
+    \item La banda viene suddivisa in modo proporzionale ai pesi assegnati
+\end{itemize}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.5\textwidth]{images/WF.sched.png}
+\end{figure}
+
+\textbf{Esempio:} proporzione $2:1:1$ significa che una coda trasmette il doppio rispetto alle altre.
+
+\subsection{Service Priority}
+
+In questa strategia, le code vengono servite in base a priorità differenti.
+
+\begin{itemize}
+    \item Le code ad alta priorità vengono servite per prime
+    \item Le code a bassa priorità possono subire ritardi significativi
+\end{itemize}
+
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.5\textwidth]{images/SP_sched.png}
+\end{figure}
+
+\textbf{Svantaggio:} possibile \textit{starvation} (attesa indefinita) per le code a bassa priorità.
+
+\subsubsection{Priority problem}
+
+Un problema critico nei sistemi a priorità è legato alla lunghezza dei pacchetti:
+
+\begin{itemize}
+    \item Se un pacchetto a bassa priorità è molto lungo, può occupare il canale per molto tempo
+    \item I pacchetti ad alta priorità arrivati successivamente devono attendere
+\end{itemize}
+
+\textbf{Esempio:}
+\begin{itemize}
+    \item Rosso: alta priorità
+    \item Verde: priorità media
+    \item Un pacchetto verde molto lungo può ritardare la trasmissione dei pacchetti rossi
+\end{itemize}
+
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.5\textwidth]{images/priority_issues.png}
+\end{figure}
+
+\textbf{Conclusione:} la gestione delle priorità deve considerare anche la dimensione dei pacchetti per evitare ritardi indesiderati.
+
+Il problema della gestione delle priorità diventa particolarmente critico quando i pacchetti hanno dimensioni molto diverse.
+
+\begin{center}
+\begin{tabular}{c|c|c}
+\textbf{Rate} & \textbf{1500 Byte (Ethernet max)} & \textbf{40 Byte (voce)} \\
+\hline
+64 kb/s  & 187.5 ms & 5 ms \\
+128 kb/s & 93.75 ms & 2.5 ms \\
+512 kb/s & 23.4 ms & 0.625 ms \\
+2 Mb/s   & 6 ms & 0.16 ms \\
+10 Mb/s  & 1.2 ms & 0.033 ms \\
+\end{tabular}
+\end{center}
+
+\textbf{Osservazione:} su collegamenti a bassa velocità, pacchetti di grandi dimensioni possono introdurre ritardi significativi nella trasmissione di pacchetti più piccoli e sensibili al ritardo (ad esempio voce).
+
+\textbf{Conclusione:} è necessario frammentare i pacchetti, specialmente sui link lenti.
+
+\subsection{Modalità di frammentazione}
+
+\subsubsection{Frammentazione a livello IP}
+
+I pacchetti IP possono essere frammentati lungo connessioni a bassa velocità.
+
+\begin{itemize}
+    \item La ricomposizione avviene esclusivamente al livello IP del destinatario finale
+    \item La presenza di un elevato numero di frammenti IP nella rete può causare inefficienze significative
+\end{itemize}
+
+\textbf{Problema principale:} aumento dell’overhead e maggiore probabilità di perdita di frammenti, che compromette l’intero pacchetto.
+
+\subsubsection{Frammentazione a livello di Layer 2}
+
+Per collegamenti punto-punto a bassa velocità (ad esempio PPP, \textit{Point-to-Point Protocol}) si utilizzano meccanismi di frammentazione a livello 2.
+
+\begin{itemize}
+    \item La ricomposizione avviene direttamente sull’altro lato del collegamento punto-punto
+    \item Riduce la latenza per traffico sensibile al ritardo
+\end{itemize}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.6\textwidth]{images/frag_modes.png}
+\end{figure}
+
+\textbf{Vantaggio:} maggiore efficienza rispetto alla frammentazione a livello IP, soprattutto su link lenti e congestionati.
+
+\section{Call Admission Control}
+
+\subsection{Call Admission Control (CAC)}
+
+Il \textit{Call Admission Control} è un insieme di operazioni effettuate dalla rete durante la fase di instaurazione o rinegoziazione di una connessione.
+
+\textbf{Obiettivi principali:}
+\begin{enumerate}
+    \item Determinare se la richiesta di connessione può essere accettata
+    \item Allocare le risorse necessarie al flusso lungo il percorso selezionato
+\end{enumerate}
+
+Per ogni link o nodo attraversato dal flusso, vengono assegnate:
+\begin{itemize}
+    \item Una porzione della capacità del link (allocazione di banda)
+    \item Una porzione della memoria buffer nei nodi (allocazione di coda)
+\end{itemize}
+
+La quantità di banda e buffer allocata dipende dai requisiti di Quality of Service (QoS).
+
+\subsection{Requisiti del CAC}
+
+L’entità che esegue la procedura di CAC deve conoscere:
+\begin{itemize}
+    \item La quantità di risorse richieste dalla connessione
+    \item La quantità di risorse attualmente disponibili e utilizzate su ogni nodo e link
+\end{itemize}
+
+In altre parole, deve:
+\begin{enumerate}
+    \item Verificare l’esistenza di un percorso con risorse sufficienti
+    \item Riservare le risorse nel caso in cui la richiesta possa essere soddisfatta
+\end{enumerate}
+
+\subsection{Modalità di esecuzione del CAC}
+
+La procedura di Call Admission Control può essere realizzata secondo tre modalità:
+
+\begin{itemize}
+    \item \textbf{Centralizzata}
+    \item \textbf{Distribuita}
+    \item \textbf{Ibrida}
+\end{itemize}
+
+\subsection{Modalità centralizzata}
+
+In questa modalità, il CAC è eseguito da un server centrale che riceve tutte le richieste e dispone di tutte le informazioni necessarie per prendere decisioni.
+
+\subsubsection{Vantaggi}
+\begin{itemize}
+    \item Segnalazione verso i nodi semplice
+    \item Possibilità di determinare il percorso ottimale
+\end{itemize}
+
+\subsubsection{Svantaggi}
+\begin{itemize}
+    \item Problemi di scalabilità e affidabilità
+    \item Poco adatta alle reti IP, eccetto sistemi molto semplici
+    \item Necessità di sovrascrivere le decisioni dei protocolli di routing standard
+\end{itemize}
+
+\textbf{Conclusione:} utilizzata esclusivamente in reti di piccole dimensioni.
+
+\subsection{Modalità distribuita}
+
+In questa modalità, ogni nodo della rete conosce il proprio stato di utilizzo delle risorse e contribuisce alla procedura di CAC.
+
+\subsubsection{Vantaggi}
+\begin{itemize}
+    \item Sistema robusto e affidabile
+\end{itemize}
+
+\subsubsection{Svantaggi}
+\begin{itemize}
+    \item Maggiore complessità del sistema
+    \item Necessità di un protocollo di segnalazione per:
+    \begin{itemize}
+        \item raccogliere informazioni sullo stato delle risorse dagli altri nodi
+        \item riservare risorse lungo il percorso
+    \end{itemize}
+\end{itemize}
+
+\textbf{Esempio:} RSVP (\textit{Resource ReSerVation Protocol}, RFC 2210).
+
+\subsection{Modalità ibrida}
+
+In questa modalità, il CAC viene eseguito dai router di bordo (edge routers), che si trovano ai confini della rete.
+
+\begin{itemize}
+    \item I router di bordo raccolgono periodicamente informazioni sullo stato della rete (anche dai router core)
+    \item Sulla base di queste informazioni prendono decisioni di ammissione
+\end{itemize}
+
+\subsubsection{Vantaggi}
+\begin{itemize}
+    \item Minore complessità rispetto alla modalità distribuita
+    \item Meno nodi coinvolti nella procedura di CAC
+\end{itemize}
+
+\subsubsection{Svantaggi}
+\begin{itemize}
+    \item Necessità di un sistema di segnalazione per:
+    \begin{itemize}
+        \item raccogliere periodicamente lo stato delle risorse
+        \item riservare le risorse di rete (es. RSVP)
+    \end{itemize}
+\end{itemize}
+
+% ============================================================
+\section{Modelli di Servizio: IntServ vs.\ DiffServ}
+% ============================================================
+ 
+\textbf{Integrated Services (IntServ)} è il primo modello di servizio progettato per fornire Quality of Service (QoS) nelle reti IP (RFC 2215, 1994).
+ 
+\begin{itemize}
+  \item Utilizza il protocollo \textbf{RSVP} per la prenotazione \emph{dinamica} delle risorse per ciascun flusso utente che richiede QoS.
+  \item La QoS è definita \textbf{in termini assoluti} tramite un meccanismo distribuito di \textbf{Call Admission Control}.
+  \item Ha evidenziato gravi \textbf{problemi di scalabilità} al crescere del numero di flussi che richiedono garanzie QoS.
+  \item È stato quasi completamente sostituito da \textbf{DiffServ} (RFC 2474, 1998).
+\end{itemize}
+ 
+\subsection{Classi di servizio offerte}
+ 
+IntServ offre due classi di servizio aggiuntive rispetto alla classe Best Effort:
+ 
+\begin{itemize}
+  \item \textbf{Guaranteed Service, GS} (RFC 2212): emula un servizio a circuito con ritardi garantiti.
+  \item \textbf{Controlled Load Service, CLS} (RFC 2211): emula il Best Effort in una rete non congestionata.
+\end{itemize}
+ 
+\begin{center}
+\begin{tikzpicture}[
+  box/.style={draw, rounded corners=4pt, minimum width=3.2cm, minimum height=1cm,
+              font=\small\bfseries, align=center},
+  arrow/.style={-Stealth, thick}
+]
+  \node[box, fill=teal!20]  (be)  {Best Effort};
+  \node[box, fill=orange!20, right=1.5cm of be] (cls) {Controlled Load\\Service (CLS)};
+  \node[box, fill=teal!40,   right=1.5cm of cls] (gs)  {Guaranteed\\Service (GS)};
+ 
+  \draw[arrow] (be) -- node[above,font=\tiny]{+ RSVP} (cls);
+  \draw[arrow] (cls) -- node[above,font=\tiny]{+ delay bound} (gs);
+ 
+  \node[font=\small, below=0.4cm of be]  {nessuna garanzia};
+  \node[font=\small, below=0.4cm of cls] {nessun delay massimo};
+  \node[font=\small, below=0.4cm of gs]  {delay garantito};
+\end{tikzpicture}
+\end{center}
+ 
+\medskip
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+ & \textbf{Vantaggio} & \textbf{Svantaggio} \\
+\midrule
+IntServ & Decisioni per-flusso & Sistema complesso \\
+        & & Modifiche architetturali ai router \\
+\bottomrule
+\end{tabular}
+\end{center}
+ 
+% ============================================================
+\section{Architettura dei Router in IntServ}
+% ============================================================
+ 
+I router devono supportare funzionalità avanzate per garantire QoS per-flusso.
+ 
+\begin{center}
+\begin{tikzpicture}[
+  block/.style={draw, fill=orange!30, minimum width=2.4cm, minimum height=1cm,
+                font=\small\bfseries, align=center},
+  ctrl/.style={draw, fill=teal!30, minimum width=2.4cm, minimum height=1cm,
+               font=\small\bfseries, align=center},
+  arrow/.style={-Stealth, thick},
+  darrow/.style={Stealth-Stealth, thick, dashed, orange!70!black}
+]
+  % Control plane
+  \node[ctrl] (routing) {Routing};
+  \node[ctrl, right=1cm of routing] (reservation) {Reservation};
+  \node[ctrl, right=1cm of reservation] (admission) {Admission};
+ 
+  % Data plane
+  \node[block, below=1.5cm of routing] (clf) {Classifier};
+  \node[block, right=0.6cm of clf] (reg) {Regulator};
+  \node[block, right=0.6cm of reg] (sch) {Scheduler};
+ 
+  % Signalling arrows (RSVP)
+  \draw[darrow] (reservation.west) -- ++(-2.2,0) node[left,font=\tiny]{RSVP in};
+  \draw[darrow] (admission.east)   -- ++(2.2,0)  node[right,font=\tiny]{RSVP out};
+ 
+  % Control → Data
+  \draw[arrow, gray] (reservation.south) -- (clf.north);
+  \draw[arrow, gray] (reservation.south) -- (reg.north);
+  \draw[arrow, gray] (reservation.south) -- (sch.north);
+  \draw[arrow, gray] (routing.south) -- (clf.north);
+  \draw[arrow, gray] (admission.south) -- (sch.north);
+ 
+  % Packet flow
+  \draw[arrow, blue, very thick] (-1.2,-2.25) -- (clf.west)
+        node[midway,above,font=\tiny,blue]{Packet flow};
+  \draw[arrow, blue, very thick] (clf) -- (reg);
+  \draw[arrow, blue, very thick] (reg) -- (sch);
+  \draw[arrow, blue, very thick] (sch.east) -- ++(1.5,0)
+        node[right,font=\tiny,blue]{Packet flow};
+ 
+  % Background box
+  \begin{scope}[on background layer]
+    \node[draw=teal, fill=teal!5, rounded corners=8pt, inner sep=10pt,
+          fit=(routing)(reservation)(admission)(clf)(reg)(sch)] {};
+  \end{scope}
+ 
+  % Labels
+  \node[font=\tiny, below=0.15cm of clf, align=center]
+        {identifica il flusso};
+  \node[font=\tiny, below=0.15cm of reg, align=center]
+        {policing/shaping/\\marking};
+  \node[font=\tiny, below=0.15cm of sch, align=center]
+        {selezione pacchetto\\output};
+\end{tikzpicture}
+\end{center}
+ 
+% ============================================================
+\section{RSVP (Resource Reservation Protocol)}
+% ============================================================
+ 
+\subsection{Caratteristiche generali}
+ 
+\begin{itemize}
+  \item Protocollo di \textbf{livello 3}: utilizza gli stessi servizi di IP, ma i messaggi RSVP sono incapsulati in pacchetti IP con \textbf{Protocol ID = 46}.
+  \item La congestione dei pacchetti di segnalazione deve essere limitata:
+    \begin{itemize}
+      \item allocando una porzione di banda per la segnalazione, oppure
+      \item adottando meccanismi di priorità.
+    \end{itemize}
+\end{itemize}
+ 
+\begin{center}
+\begin{tikzpicture}[
+  ellbox/.style={draw, ellipse, minimum width=2cm, minimum height=1cm,
+                 font=\small\bfseries, fill=#1!30},
+  box/.style={draw, minimum width=5cm, minimum height=1.8cm,
+              fill=teal!15, rounded corners=4pt}
+]
+  \node[box] (outer) {};
+  \node[ellbox=orange, left=0.1cm of outer.center, xshift=-0.6cm] (ip) {IP};
+  \node[ellbox=yellow, right=0.1cm of outer.center, xshift=0.6cm]  (rsvp) {RSVP};
+  \draw[Stealth-Stealth, thick] (ip) -- (rsvp);
+  \node[font=\small\bfseries, right=0.6cm of outer] {Layer 3};
+\end{tikzpicture}
+\end{center}
+ 
+\subsection{Prenotazione delle risorse}
+ 
+RSVP scambia, lungo il percorso scelto, informazioni relative alla QoS e alle risorse da prenotare.
+ 
+\begin{itemize}
+  \item Ogni router valuta \emph{autonomamente} se accettare la richiesta.
+  \item In caso positivo, memorizza le prenotazioni accettate per garantire la QoS all'arrivo del traffico.
+  \item I messaggi principali sono \textbf{PATH} e \textbf{RESV}.
+\end{itemize}
+ 
+% ============================================================
+\section{Messaggio PATH}
+% ============================================================
+ 
+\begin{itemize}
+  \item Stabilisce il percorso su cui deve avvenire la prenotazione delle risorse.
+  \item Viene instradato seguendo le \textbf{regole di routing IP standard}.
+  \item Inviato \textbf{periodicamente} dalla sorgente per rilevare cambiamenti di percorso.
+\end{itemize}
+ 
+\begin{center}
+\begin{tikzpicture}[
+  host/.style={draw, fill=gray!20, minimum width=1.2cm, minimum height=0.7cm,
+               font=\tiny, align=center},
+  router/.style={draw, circle, fill=red!70!black!80, text=white, minimum size=0.9cm,
+                 font=\tiny\bfseries},
+  arrow/.style={-Stealth, very thick, orange!80!black}
+]
+  \node[host] (src) {Source};
+  \node[router, right=1cm of src] (r1) {R1};
+  \node[router, right=1cm of r1]  (r2) {R2};
+  \node[router, right=1cm of r2]  (r3) {R3};
+  \node[router, right=1cm of r3]  (r4) {R4};
+  \node[host, right=1cm of r4]    (dst) {Dest};
+ 
+  \draw[arrow] (src) -- node[above,font=\tiny]{PATH} (r1);
+  \draw[arrow] (r1) -- node[above,font=\tiny]{PATH} (r2);
+  \draw[arrow] (r2) -- node[above,font=\tiny]{PATH} (r3);
+  \draw[arrow] (r3) -- node[above,font=\tiny]{PATH} (r4);
+  \draw[arrow] (r4) -- node[above,font=\tiny]{PATH} (dst);
+ 
+  % path state annotation
+  \foreach \r in {r1,r2,r3,r4}{
+    \node[font=\tiny, below=0.25cm of \r, gray]{path state};
+  }
+\end{tikzpicture}
+\end{center}
+ 
+\subsection{Stato di percorso (Path State)}
+ 
+Ogni router che riceve un messaggio PATH mantiene uno \textbf{stato di percorso} che include:
+\begin{itemize}
+  \item l'indirizzo del nodo precedente (interfaccia) attraversato dal messaggio;
+  \item i parametri caratteristici del flusso;
+  \item le interfacce di ingresso e di uscita locali del messaggio PATH.
+\end{itemize}
+ 
+\subsection{Oggetti del messaggio PATH}
+ 
+\begin{center}
+\begin{tikzpicture}[
+  msgbox/.style={draw, minimum width=3cm, font=\small\bfseries, align=center}
+]
+  \node[msgbox, fill=teal!40, minimum height=0.8cm] (hdr) {PATH};
+  \node[msgbox, fill=orange!50, minimum height=1.4cm, below=0pt of hdr]
+       (body) {TSPEC\\{[ADSPEC]}};
+\end{tikzpicture}
+\end{center}
+ 
+\subsubsection{TSPEC (Traffic SPECification)}
+ 
+\begin{itemize}
+  \item Informa i router sulle caratteristiche del flusso.
+  \item Contiene una descrizione del traffico generato dalla sorgente (tipicamente parametri del \textbf{token bucket}): dimensione del bucket $k$ [bit], token rate $r$ [bit/s], peak rate $p > r$ [bit/s].
+  \item \textbf{Non può essere modificato} dai router.
+\end{itemize}
+ 
+\subsubsection{ADSPEC (ADvertising SPECification) --- opzionale}
+ 
+\begin{itemize}
+  \item Raccoglie informazioni preliminari sulla QoS ottenibile lungo il percorso.
+  \item Viene esaminato e opportunamente \textbf{modificato ad ogni hop}.
+  \item Sintetizza informazioni su:
+    \begin{itemize}
+      \item presenza di router non RSVP-compliant;
+      \item supporto delle classi di servizio;
+      \item banda minima disponibile e ritardo minimo introdotto.
+    \end{itemize}
+\end{itemize}
+ 
+% ============================================================
+\section{Messaggio RESV}
+% ============================================================
+ 
+\begin{itemize}
+  \item Generato dalla \textbf{destinazione} verso la sorgente per effettuare le richieste di prenotazione.
+  \item Segue lo stesso percorso del PATH ma nella \textbf{direzione inversa}.
+  \item Il routing del RESV \emph{non} segue le regole IP: viene adottato il \textbf{source-based routing} (le informazioni sul percorso inverso sono portate dal PATH).
+  \item La destinazione, sulla base di TSPEC e ADSPEC ricevuti, determina la richiesta di prenotazione da effettuare.
+\end{itemize}
+ 
+\begin{center}
+\begin{tikzpicture}[
+  host/.style={draw, fill=gray!20, minimum width=1.2cm, minimum height=0.7cm,
+               font=\tiny, align=center},
+  router/.style={draw, circle, fill=red!70!black!80, text=white, minimum size=0.9cm,
+                 font=\tiny\bfseries},
+  arrow/.style={-Stealth, very thick, green!60!black}
+]
+  \node[host] (src) {Source};
+  \node[router, right=1cm of src] (r1) {R1};
+  \node[router, right=1cm of r1]  (r2) {R2};
+  \node[router, right=1cm of r2]  (r3) {R3};
+  \node[router, right=1cm of r3]  (r4) {R4};
+  \node[host, right=1cm of r4]    (dst) {Dest};
+ 
+  \draw[arrow] (dst) -- node[above,font=\tiny]{RESV} (r4);
+  \draw[arrow] (r4)  -- node[above,font=\tiny]{RESV} (r3);
+  \draw[arrow] (r3)  -- node[above,font=\tiny]{RESV} (r2);
+  \draw[arrow] (r2)  -- node[above,font=\tiny]{RESV} (r1);
+  \draw[arrow] (r1)  -- node[above,font=\tiny]{RESV} (src);
+\end{tikzpicture}
+\end{center}
+ 
+\subsection{FLOWSPEC}
+ 
+\begin{center}
+\begin{tikzpicture}[
+  msgbox/.style={draw, minimum width=4cm, font=\small\bfseries, align=center}
+]
+  \node[msgbox, fill=teal!40, minimum height=0.8cm] (hdr) {RESV};
+  \node[msgbox, fill=orange!50, minimum height=1.6cm, below=0pt of hdr]
+       (body) {FLOWSPEC\\(Destination TSPEC,\\{[RSPEC]})};
+\end{tikzpicture}
+\end{center}
+ 
+Il FLOWSPEC specifica la prenotazione delle risorse da effettuare e include:
+ 
+\begin{itemize}
+  \item \textbf{TSPEC}: caratteristiche del flusso, eventualmente modificate dalla destinazione.
+  \item \textbf{RSPEC} (opzionale): parametri QoS del tipo di servizio desiderato, tra cui:
+    \begin{itemize}
+      \item banda richiesta $B$ [bit/s] da riservare;
+      \item \emph{slack term} $S$ [$\mu$s] (tolleranza sul ritardo end-to-end).
+    \end{itemize}
+\end{itemize}
+ 
+% ============================================================
+\section{Call Admission Control (CAC)}
+% ============================================================
+ 
+Il CAC viene eseguito \textbf{passo per passo} dai router sul percorso quando ricevono il messaggio RESV.
+ 
+\begin{center}
+\begin{tikzpicture}[
+  block/.style={draw, rounded corners=4pt, minimum width=3.5cm, minimum height=0.9cm,
+                font=\small, align=center, fill=#1},
+  arrow/.style={-Stealth, thick},
+  decision/.style={draw, diamond, aspect=2, fill=yellow!30, font=\small, align=center,
+                   minimum width=3.8cm, minimum height=1.1cm}
+]
+  \node[block=orange!30] (input) {RESV: FLOWSPEC\\(TSPEC [, RSPEC])};
+  \node[decision, below=0.8cm of input] (dec)
+        {Risorse sufficienti\\per accettare il flusso?};
+  \node[block=green!30,  below left=1cm and 0.5cm of dec]  (acc) {Accetta\\Riserva risorse\\Aggiorna RSPEC};
+  \node[block=red!30,    below right=1cm and 0.5cm of dec] (rej) {Rifiuta\\(RESV ERR)};
+ 
+  \draw[arrow] (input) -- (dec);
+  \draw[arrow] (dec) -- node[left,font=\tiny]{Sì} (acc);
+  \draw[arrow] (dec) -- node[right,font=\tiny]{No} (rej);
+ 
+  \node[block=teal!20, below=1cm of acc] (sched)
+        {Configura Scheduler\\e Classifier};
+  \draw[arrow] (acc) -- (sched);
+\end{tikzpicture}
+\end{center}
+ 
+Ogni router:
+\begin{enumerate}
+  \item riceve le informazioni di flusso [e QoS] in input (TSPEC [e RSPEC]);
+  \item conosce l'occupazione delle proprie risorse per i flussi già accettati;
+  \item decide:
+    \begin{itemize}
+      \item \textbf{Accettazione}: se ci sono risorse locali sufficienti, determina un nuovo RSPEC da inviare a monte (se RSPEC è incluso);
+      \item \textbf{Rifiuto}: le risorse non vengono riservate.
+    \end{itemize}
+\end{enumerate}
+ 
+% ============================================================
+\section{Traffic Control: Edge vs.\ Core Router}
+% ============================================================
+ 
+\begin{center}
+\begin{tikzpicture}[
+  block/.style={draw, fill=orange!30, minimum width=2cm, minimum height=0.8cm,
+                font=\small\bfseries, align=center},
+  arrow/.style={-Stealth, very thick, blue}
+]
+  % Edge router
+  \node[font=\small\bfseries] (elabel) {Edge Router};
+  \node[block, below=0.3cm of elabel] (ereg) {Regulator};
+  \node[draw, dashed, inner sep=6pt, fit=(elabel)(ereg)] (ebox) {};
+  \draw[arrow] ($(ebox.west)+(-1,0)$) node[left,font=\tiny]{Packet flow}
+               -- (ereg.west);
+  \draw[arrow] (ereg.east) -- ($(ebox.east)+(1,0)$)
+               node[right,font=\tiny]{Packet flow};
+ 
+  % Core router
+  \node[font=\small\bfseries, below=1.5cm of ebox.south] (clabel) {Core Router};
+  \node[block, right=0cm of clabel, xshift=0.3cm, below=0.3cm of clabel] (clf)  {Classifier};
+  \node[block, right=0.3cm of clf] (reg2) {Regulator};
+  \node[block, right=0.3cm of reg2] (sch)  {Scheduler};
+  \node[draw, dashed, inner sep=6pt, fit=(clabel)(clf)(reg2)(sch)] (cbox) {};
+ 
+  \draw[arrow] ($(cbox.west)+(-1,0)$) node[left,font=\tiny]{Packet flow}
+               -- (clf.west);
+  \draw[arrow] (clf) -- (reg2);
+  \draw[arrow] (reg2) -- (sch);
+  \draw[arrow] (sch.east) -- ($(cbox.east)+(1,0)$)
+               node[right,font=\tiny]{Packet flow};
+\end{tikzpicture}
+\end{center}
+ 
+\begin{itemize}
+  \item \textbf{Edge router}: esegue traffic regulation (policing, shaping, marking) in base ai parametri dichiarati nel messaggio RESV.
+  \item \textbf{Core router}: classifica i pacchetti di ogni flusso, applica traffic regulation e scheduling in base alla QoS richiesta.
+\end{itemize}
+ 
+% ============================================================
+\section{Soft State in RSVP}
+% ============================================================
+ 
+\begin{itemize}
+  \item Lo stato mantenuto nei router è \textbf{temporaneo} e controllato da un timer.
+  \item Sorgente e destinazione si scambiano periodicamente nuovi messaggi PATH/RESV.
+\end{itemize}
+ 
+\begin{center}
+\begin{tikzpicture}[
+  node distance=1.2cm,
+  label/.style={font=\small},
+  arrow/.style={-Stealth, thick}
+]
+  \node[draw, rounded corners, fill=teal!20, minimum width=2cm, minimum height=0.8cm,
+        font=\small\bfseries] (src) {Sorgente};
+  \node[draw, rounded corners, fill=teal!20, minimum width=2cm, minimum height=0.8cm,
+        font=\small\bfseries, right=5cm of src] (dst) {Destinazione};
+ 
+  % PATH periodic
+  \draw[arrow, orange!80!black]
+    ([yshift=0.3cm]src.east) -- node[above,font=\tiny]{PATH (periodico)} ([yshift=0.3cm]dst.west);
+  % RESV periodic
+  \draw[arrow, green!60!black]
+    ([yshift=-0.3cm]dst.west) -- node[below,font=\tiny]{RESV (periodico)} ([yshift=-0.3cm]src.east);
+ 
+  % Timer annotation
+  \node[draw, dashed, fill=yellow!10, font=\tiny, below=0.9cm of src, align=center]
+        {timer PATH};
+  \node[draw, dashed, fill=yellow!10, font=\tiny, below=0.9cm of dst, align=center]
+        {timer RESV};
+\end{tikzpicture}
+\end{center}
+ 
+\medskip
+\begin{center}
+\begin{tabular}{p{6cm} p{6cm}}
+\toprule
+\textbf{Vantaggi} & \textbf{Svantaggio} \\
+\midrule
+Recupero da situazioni di errore & \\
+Tolleranza alla perdita di pacchetti di segnalazione & Aumento del traffico di segnalazione \\
+De-allocazione automatica se il flusso cessa & \\
+Adattabilità ai cambiamenti di percorso & \\
+\bottomrule
+\end{tabular}
+\end{center}
+ 
+% ============================================================
+\section{Tutti i messaggi RSVP}
+% ============================================================
+ 
+\begin{center}
+\begin{tabular}{lp{9cm}}
+\toprule
+\textbf{Messaggio} & \textbf{Funzione} \\
+\midrule
+\textbf{PATH}      & Messaggio iniziale sul percorso in avanti (sorgente $\to$ destinazione). \\
+\textbf{RESV}      & Messaggio di prenotazione sul percorso inverso (destinazione $\to$ sorgente). \\
+\textbf{PATH ERR}  & Comunica errori durante l'elaborazione del PATH. \\
+\textbf{RESV ERR}  & Indica il fallimento della fase di prenotazione. \\
+\textbf{PATH TEAR} & Rimuove lo stato stabilito dai messaggi PATH nei router. \\
+\textbf{RESV TEAR} & Rimuove lo stato stabilito dai messaggi RESV nei router. \\
+\textbf{RESV CONF} & (Opzionale) Conferma alla destinazione il successo della prenotazione. \\
+\bottomrule
+\end{tabular}
+\end{center}
+ 
+\subsection{Formato del messaggio RSVP}
+ 
+\begin{center}
+\begin{tikzpicture}[
+  cell/.style={draw, minimum width=#1, minimum height=0.7cm, font=\small, align=center}
+]
+  % Header row
+  \node[cell=3cm, fill=teal!40] (hdr) {Header (64 bit)};
+  \node[cell=2.8cm, fill=green!20, right=0pt of hdr] (o1) {Object 1};
+  \node[cell=0.6cm, fill=white, right=0pt of o1, font=\tiny] (dots) {$\cdots$};
+  \node[cell=2.8cm, fill=green!20, right=0pt of dots] (on) {Object N};
+ 
+  % Expansion of Object 1
+  \node[cell=2cm, fill=orange!40, below=0.6cm of o1, xshift=-0.4cm] (oh)
+       {Object header\\(32 bit)};
+  \node[cell=2cm, fill=orange!20, right=0pt of oh] (oi)
+       {Object info\\(K$\times$32 bit)};
+ 
+  \draw[dashed, gray] (o1.south west) -- (oh.north west);
+  \draw[dashed, gray] (o1.south east) -- (oi.north east);
+\end{tikzpicture}
+\end{center}
+ 
+\subsection{Header del messaggio RSVP}
+ 
+\begin{center}
+\begin{tikzpicture}[
+  cell/.style={draw, minimum height=0.7cm, font=\small\bfseries, align=center, fill=teal!30}
+]
+  \node[cell, minimum width=1.2cm] (vers) {Vers};
+  \node[cell, minimum width=1.2cm, right=0pt of vers] (flags) {Flags};
+  \node[cell, minimum width=2.5cm, right=0pt of flags] (msgtype) {Msg Type};
+  \node[cell, minimum width=3.5cm, right=0pt of msgtype] (checksum) {RSVP Checksum};
+ 
+  \node[cell, minimum width=2.4cm, below=0pt of vers, xshift=0.6cm] (sendttl) {Send\_TTL};
+  \node[cell, minimum width=2.4cm, right=0pt of sendttl] (reserved) {Reserved};
+  \node[cell, minimum width=3.5cm, right=0pt of reserved] (length) {RSVP Length};
+ 
+  \node[font=\tiny, above=0.05cm of msgtype] {16 bit};
+  \node[font=\tiny, above=0.05cm of checksum] {16 bit};
+\end{tikzpicture}
+\end{center}
+ 
+\begin{itemize}
+  \item \textbf{Vers}: versione del protocollo (attualmente 1).
+  \item \textbf{Flags}: attualmente non usato.
+  \item \textbf{Msg Type}: identificatore del tipo di messaggio (PATH, RESV, ecc.).
+  \item \textbf{RSVP Checksum}: integrità del messaggio.
+  \item \textbf{Send\_TTL}: confrontato con il TTL dell'header IP per rilevare nodi non RSVP-compliant attraversati.
+  \item \textbf{RSVP Length}: lunghezza del messaggio in byte.
+\end{itemize}
+ 
+\subsection{Struttura degli oggetti RSVP}
+ 
+\begin{center}
+\begin{tikzpicture}[
+  cell/.style={draw, minimum height=0.7cm, font=\small\bfseries, align=center, fill=orange!40}
+]
+  \node[cell, minimum width=3.5cm] (length) {Length};
+  \node[cell, minimum width=2cm, right=0pt of length] (classnum) {Class\_NUM};
+  \node[cell, minimum width=2cm, right=0pt of classnum] (ctype) {C-Type};
+ 
+  \node[cell, fill=orange!20, minimum width=7.5cm, below=0pt of length, xshift=2.05cm]
+       (info) {Object Information};
+ 
+  \node[font=\tiny, above=0.05cm of length] {16 bit};
+  \node[font=\tiny, above=0.05cm of classnum] {8 bit};
+  \node[font=\tiny, above=0.05cm of ctype] {8 bit};
+  \node[draw=none, right=0.3cm of ctype, font=\small] {Object header};
+\end{tikzpicture}
+\end{center}
+ 
+\begin{itemize}
+  \item \textbf{Length}: lunghezza dell'oggetto in byte.
+  \item \textbf{Class\_NUM}: tipo di oggetto (ADSPEC, TSPEC, FLOWSPEC, ecc.).
+  \item \textbf{C-Type}: formato usato per il tipo di oggetto (1~=~IPv4, 2~=~IPv6, 7~=~MPLS, \dots).
+\end{itemize}
+ 
+% ============================================================
+\section{Allocazione delle Risorse}
+% ============================================================
+ 
+Le risorse vengono allocate da RSVP in modo diverso per le due classi di servizio supportate.
+ 
+\subsection{Guaranteed Service (RFC 2212)}
+ 
+Il Guaranteed Service emula un \textbf{servizio a circuito con ritardi garantiti} e assicura:
+\begin{enumerate}
+  \item \textbf{Nessuna perdita}.
+  \item Un \textbf{upper bound} al ritardo end-to-end sperimentato.
+\end{enumerate}
+ 
+\begin{center}
+\begin{tikzpicture}[
+  msgbox/.style={draw, minimum width=3.5cm, font=\small\bfseries, align=center}
+]
+  % PATH column
+  \node[msgbox, fill=teal!40, minimum height=0.8cm] (phdr) {PATH};
+  \node[msgbox, fill=orange!40, minimum height=0.7cm, below=0pt of phdr] (tspec) {TSPEC};
+  \node[msgbox, fill=orange!20, minimum height=0.7cm, below=0pt of tspec] (adspec) {ADSPEC};
+ 
+  % RESV column
+  \node[msgbox, fill=teal!40, minimum height=0.8cm, right=2cm of phdr] (rhdr) {RESV};
+  \node[msgbox, fill=orange!40, minimum height=1.5cm, below=0pt of rhdr]
+       (fspec) {FLOWSPEC\\(Dest.\ TSPEC,\\RSPEC)};
+\end{tikzpicture}
+\end{center}
+ 
+\subsubsection{Parametri}
+ 
+\begin{itemize}
+  \item \textbf{TSPEC}: token bucket size $k$, token rate $r$, peak rate $p > r$.
+  \item \textbf{ADSPEC}: banda minima disponibile, ritardo minimo introdotto.
+  \item \textbf{RSPEC} (in FLOWSPEC):
+    \begin{itemize}
+      \item banda $B$ [bit/s] da riservare;
+      \item slack term $S$ [$\mu$s]: $S = D_{\max} - D(B)$, dove $D_{\max}$ è il ritardo massimo tollerabile e $D(B)$ è il ritardo end-to-end con banda $B$.
+    \end{itemize}
+\end{itemize}
+ 
+\subsubsection{Workflow}
+ 
+\begin{center}
+\begin{tikzpicture}[
+  step/.style={draw, rounded corners, fill=#1, minimum width=8cm, minimum height=0.8cm,
+               font=\small, align=center},
+  arrow/.style={-Stealth, thick}
+]
+  \node[step=teal!20]  (s1) {1.\ La destinazione riceve ADSPEC (PATH) e calcola $B_j$ e $S$};
+  \node[step=orange!20, below=0.4cm of s1] (s2)
+       {2.\ Invia $B_j$ e $S$ in RSPEC (RESV)};
+  \node[step=yellow!20, below=0.4cm of s2] (s3)
+       {3.\ Router upstream: se $S>0$, può ridurre $B_j$ (e $S$) o mantenerli};
+  \node[step=red!20,    below=0.4cm of s3] (s4)
+       {4.\ Se $B_j$ non disponibile e riduzione renderebbe $S<0$: flusso rifiutato};
+ 
+  \draw[arrow] (s1) -- (s2);
+  \draw[arrow] (s2) -- (s3);
+  \draw[arrow] (s3) -- (s4);
+\end{tikzpicture}
+\end{center}
+ 
+\subsection{Controlled Load Service (RFC 2211)}
+ 
+Il CLS offre un servizio che \textbf{emula il Best Effort in una rete non congestionata}.
+ 
+\begin{center}
+\begin{tikzpicture}[
+  msgbox/.style={draw, minimum width=3.5cm, font=\small\bfseries, align=center}
+]
+  % PATH column
+  \node[msgbox, fill=teal!40, minimum height=0.8cm] (phdr) {PATH};
+  \node[msgbox, fill=orange!40, minimum height=0.7cm, below=0pt of phdr] (tspec) {TSPEC};
+  \node[msgbox, fill=orange!20, minimum height=0.7cm, below=0pt of tspec] (adspec) {[ADSPEC]};
+ 
+  % RESV column
+  \node[msgbox, fill=teal!40, minimum height=0.8cm, right=2cm of phdr] (rhdr) {RESV};
+  \node[msgbox, fill=orange!40, minimum height=1.2cm, below=0pt of rhdr]
+       (fspec) {FLOWSPEC\\(Dest.\ TSPEC)};
+\end{tikzpicture}
+\end{center}
+ 
+\begin{itemize}
+  \item \textbf{Non garantisce} un ritardo massimo.
+  \item \textbf{ADSPEC} (opzionale) non include informazioni su ritardo e banda.
+  \item \textbf{FLOWSPEC non contiene RSPEC}: ogni router decide localmente e indipendentemente la banda $B_j$ da allocare al servizio.
+  \item La gestione nei nodi è \textbf{più semplice} rispetto al Guaranteed Service e può essere implementata in molti modi diversi.
+\end{itemize}
+ 
+\medskip
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+\textbf{Caratteristica} & \textbf{GS} & \textbf{CLS} \\
+\midrule
+Delay massimo garantito & \checkmark & $\times$ \\
+Nessuna perdita & \checkmark & $\times$ \\
+RSPEC richiesto & \checkmark & $\times$ \\
+ADSPEC obbligatorio & \checkmark & opzionale \\
+Decisione banda & centralizzata & locale \\
+Complessità & alta & bassa \\
+\bottomrule
+\end{tabular}
+\end{center}
+ 
+% ============================================================
+\section{Problemi di IntServ}
+% ============================================================
+ 
+\begin{center}
+\begin{tikzpicture}[
+  prob/.style={draw, rounded corners, fill=red!15, minimum width=8cm,
+               minimum height=0.7cm, font=\small, align=center},
+  arrow/.style={-Stealth, thick, red!70!black}
+]
+  \node[prob] (p1) {Necessità di mantenere uno stato per-flusso nei router};
+  \node[prob, below=0.3cm of p1] (p2) {Scarsa scalabilità};
+  \node[prob, below=0.3cm of p2] (p3) {Elevato overhead di segnalazione};
+  \node[prob, below=0.3cm of p3] (p4) {Forte impatto sull'architettura dei router};
+ 
+  \node[draw, rounded corners, fill=gray!20, minimum width=8cm,
+        minimum height=0.8cm, font=\small\bfseries, below=0.6cm of p4]
+       (concl) {$\Rightarrow$ IntServ è adatto solo a reti di \textbf{piccole dimensioni}};
+ 
+  \draw[arrow] (p4) -- (concl);
+\end{tikzpicture}
+\end{center}
+ 
+\begin{itemize}
+  \item Lo stato per-flusso è necessario sia per Guaranteed Service che per Controlled Load Service.
+  \item All'aumentare del numero di flussi, la complessità dei router cresce linearmente.
+  \item IntServ è stato quasi completamente sostituito da \textbf{DiffServ} (RFC 2474, 1998), che opera su aggregati di traffico anziché su singoli flussi.
+\end{itemize}
+
+\section{Differentiated Services (DiffServ)}
+
+\subsection{Differentiated Services}
+
+DiffServ è una soluzione più semplice, scalabile e meno costosa rispetto a IntServ.
+
+\begin{itemize}
+    \item Il controllo per-flusso viene sostituito da una gestione a grana grossa (coarse-grained)
+    \item Ogni classe di servizio viene trattata in modo aggregato all’interno dei router
+    \item La QoS è garantita in termini relativi (non assoluti)
+\end{itemize}
+
+\textbf{Nota:} DiffServ può coesistere con IntServ, che può essere utilizzato per riservare risorse a singoli flussi tramite RSVP.
+
+\subsection{Assenza di controllo sui micro-flussi}
+
+\begin{itemize}
+    \item I micro-flussi non vengono gestiti singolarmente
+    \item Un eccesso di traffico in un micro-flusso degrada la QoS dell’intera classe
+\end{itemize}
+
+\textbf{Osservazione:} è comunque necessaria una forma di traffic regulation a livello di micro-flusso, ma non è definita da DiffServ e viene implementata nelle edge network.
+
+\subsection{Architettura DiffServ}
+
+La regolazione del traffico avviene esclusivamente ai bordi della rete.
+
+\begin{itemize}
+    \item \textbf{Edge router}: classificazione e regolazione del traffico
+    \item \textbf{Core router}: forwarding differenziato su classi aggregate
+\end{itemize}
+
+\begin{center}
+\begin{tikzpicture}[node distance=2cm, every node/.style={font=\small}]
+\node (edge) [draw, rectangle] {Edge Router};
+\node (core) [draw, rectangle, right of=edge, xshift=3cm] {Core Router};
+
+\draw[->] (edge) -- node[above]{regulated traffic} (core);
+\end{tikzpicture}
+\end{center}
+
+\subsection{Differenziazione dei servizi}
+
+Il campo DS (Differentiated Services) dell’header IP viene utilizzato per distinguere le classi di servizio.
+
+\begin{itemize}
+    \item 6 bit definiscono il \textbf{DSCP (Differentiated Services Code Point)}
+    \item 2 bit rimanenti non utilizzati
+\end{itemize}
+
+Il DSCP determina il \textbf{Per-Hop Behaviour (PHB)} applicato ai pacchetti.
+
+\subsection{Edge Router in DiffServ}
+
+Gli edge router:
+
+\begin{itemize}
+    \item Verificano la conformità del traffico agli SLA/TCA
+    \item Eseguono classificazione e marcatura DSCP
+    \item Applicano regolazione del traffico (policing/shaping)
+\end{itemize}
+
+\begin{center}
+\begin{tikzpicture}[node distance=2.5cm]
+\node (in) [draw, rectangle] {Packet Flow};
+\node (clf) [draw, rectangle, right of=in] {Classifier};
+\node (reg) [draw, rectangle, right of=clf] {Regulator};
+\node (out) [draw, rectangle, right of=reg] {Regulated Flow};
+
+\draw[->] (in) -- (clf);
+\draw[->] (clf) -- (reg);
+\draw[->] (reg) -- (out);
+\end{tikzpicture}
+\end{center}
+
+\subsection{Core Router in DiffServ}
+
+I core router gestiscono \textbf{aggregati di traffico} (macro-flussi).
+
+\begin{itemize}
+    \item Non mantengono stato per singolo flusso
+    \item Applicano PHB ai pacchetti in base al DSCP
+    \item Le condizioni locali (es. congestione) influenzano il forwarding
+\end{itemize}
+
+\subsection{Per-Hop Behaviour (PHB)}
+
+I principali PHB sono:
+
+\begin{itemize}
+    \item \textbf{Expedited Forwarding (EF)}: bassa latenza
+    \item \textbf{Assured Forwarding (AF)}: garanzie di consegna
+    \item \textbf{Best Effort (BE)}: nessuna garanzia
+\end{itemize}
+
+\subsection{Expedited Forwarding (EF, RFC 2598)}
+
+\begin{itemize}
+    \item Emula una linea dedicata (servizio a circuito)
+    \item Bassa perdita e bassa latenza
+    \item Traffico strettamente controllato
+    \item DSCP: \texttt{101110}
+\end{itemize}
+
+\subsection{Assured Forwarding (AF, RFC 2597)}
+
+AF definisce:
+
+\begin{itemize}
+    \item 4 classi di priorità
+    \item 3 livelli di probabilità di drop per classe
+\end{itemize}
+
+\textbf{Obiettivo:} evitare congestione tramite drop controllato dei pacchetti.
+
+\subsubsection{Meccanismo di drop}
+
+Per ogni classe si definiscono soglie:
+
+\begin{itemize}
+    \item $min\_th_i$
+    \item $max\_th_i$
+\end{itemize}
+
+\begin{center}
+\begin{tikzpicture}[scale=1]
+\draw[->] (0,0) -- (6,0) node[right]{Occupazione coda};
+\draw[->] (0,0) -- (0,4);
+
+\draw (1,0) -- (1,3) node[above]{min\_th};
+\draw (4,0) -- (4,3) node[above]{max\_th};
+
+\draw[thick] (0,0.5) -- (1,0.5);
+\draw[thick] (1,0.5) -- (4,2);
+\draw[thick] (4,2) -- (6,3);
+
+\node at (2.5,3.5) {Probabilità di drop crescente};
+\end{tikzpicture}
+\end{center}
+
+\textbf{Strategia:} Random Early Discard (RED)
+
+\subsection{Random Early Detection (RED)}
+
+RED evita il tail drop:
+
+\begin{itemize}
+    \item Il drop avviene prima che la coda sia piena
+    \item La probabilità di drop cresce con la dimensione della coda
+\end{itemize}
+
+\begin{center}
+\begin{tikzpicture}
+\draw[->] (0,0) -- (6,0) node[right]{Occupazione coda};
+\draw[->] (0,0) -- (0,4) node[above]{Drop prob.};
+
+\draw (1,0) -- (2,1);
+\draw (2,1) -- (4,3);
+\draw (4,3) -- (5,4);
+
+\draw[dashed] (2,0) -- (2,1);
+\draw[dashed] (4,0) -- (4,3);
+
+\node at (3,4.2) {RED: aumento graduale della probabilità di drop};
+\end{tikzpicture}
+\end{center}
+
+\subsection{Conclusione}
+
+\begin{itemize}
+    \item DiffServ elimina lo stato per-flusso nei core router
+    \item Aumenta scalabilità e semplicità
+    \item La QoS è gestita in modo aggregato per classe
+\end{itemize}
+
+\begin{center}
+\begin{tikzpicture}
+\node[draw, rounded corners, fill=gray!10, inner sep=10pt] {
+\textbf{DiffServ $\rightarrow$ scalabile, leggero, QoS per classi (non per flusso)}
+};
+\end{tikzpicture}
+\end{center}
 
 \end{document}
 
