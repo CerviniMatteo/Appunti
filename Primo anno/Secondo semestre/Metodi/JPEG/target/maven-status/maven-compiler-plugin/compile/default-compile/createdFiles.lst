@@ -1,10 +1,9 @@
+com\example\lib\DCT.class
 com\example\UI\ImagePicker.class
-com\example\lib\utils\FileUtils.class
 com\example\Application.class
 com\example\lib\utils\PlotUtils.class
 com\example\lib\utils\ArrayUtils.class
 com\example\lib\JPEG.class
 com\example\lib\utils\JpegWriter.class
-com\example\lib\utils\HuffmanTable.class
-com\example\lib\DCT.class
 com\example\lib\utils\ImageUtils.class
+com\example\lib\utils\HuffmanTable.class

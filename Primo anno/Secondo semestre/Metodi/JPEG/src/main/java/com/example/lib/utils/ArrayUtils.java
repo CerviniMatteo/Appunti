@@ -5,21 +5,6 @@ import org.ejml.simple.SimpleMatrix;
 
 public class ArrayUtils {
 
-    public static double[] toSignal(UnivariateFunction f,
-                                  double startTime,
-                                  double sampleRate,
-                                  int samples) {
-
-        double[] signal = new double[samples];
-
-        for (int n = 0; n < samples; n++) {
-            double t = startTime + n / sampleRate;
-            signal[n] = f.value(t);
-        }
-
-        return signal;
-    }
-
     public static int[][] toIntArray(SimpleMatrix m) {
 
         int rows = m.getNumRows();
@@ -45,14 +30,14 @@ public class ArrayUtils {
         }
     }
 
-    public static void shiftBlockBy255(int[][] output, double[][] signal, int i, int j){
+    public static void shiftBlockBy255(int[][] block, double[][] signal, int i, int j){
         for (int y = 0; y < 8; y++) {
             for (int x = 0; x < 8; x++) {
 
                 int val = (int) Math.round(signal[y][x] + 128);
                 val = Math.max(0, Math.min(255, val));
 
-                output[i * 8 + y][j * 8 + x] = val;
+                block[i + y][j + x] = val;
             }
         }
     }
