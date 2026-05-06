@@ -1,0 +1,241 @@
+\documentclass[11pt,a4paper]{article}
+
+% ---------- Base preamble ----------
+\PassOptionsToPackage{table}{xcolor} % <-- MUST BE FIRST
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=0.5in]{geometry}
+
+\usepackage{xcolor} % now safe
+
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{caption}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{pdfpages}
+\usepackage{float}
+\usepackage{amsmath}
+
+    \begin{document}
+
+    \begin{center}
+        W8A6 - Model Based Testing - Matteo Cervini 902225
+    \end{center}
+
+\section*{Part I}
+\paragraph{Constraints}
+\begin{itemize}
+    \item exactly$-$one(Economy, Standard, SUV)
+    \item exactly$-$one(< 3 days, 3-5 days, > 5 days)
+    \item exactly$-$one(Regular, Member, VIP)
+    \item at$-$most-$-$one(Weekday pickup,Weekend pickup, Airport pickup)
+    \item SUV $\Rightarrow$ > (3-5 days || > 5 days)
+    \item VIP $\Rightarrow$ > (Standard || SUV)
+    \item Airport pickup $\Rightarrow$ > (Standard  || SUV)
+\end{itemize}
+
+\subsection*{Economy}
+\begin{table}[H]
+\centering
+\footnotesize
+\begin{tabular}{l c c c c c c c c c c c c c c }
+\toprule
+\textbf{Test case} &        1 &     2 &     3 &     4 &      5 &     6 &      7 &       8 &       9 &    10 &     11 &      12 & \\
+\midrule
+\textbf{Economy} &          T &     T &     T &     T &      T &     T &      T &       T &       T &    T &      T &       T &  \\
+\textbf{Standard} &         F &     F &     F &     F &      F &     F &      F &       F &       F &    F &      F &       F &  \\
+\textbf{SUV} &              F &     F &     F &     F &      F &     F &      F &       F &       F &    F &      F &       F &  \\
+\textbf{< 3 days} &         T &     T &     T &     T &      F &     F &      F &       F &       F &    F &      F &       F &  \\
+\textbf{3-5 days} &         F &     F &     F &     F &      T &     T &      T &       T &       F &    F &      F &       F &  \\
+\textbf{> 5 days} &         F &     F &     F &     F &      F &     F &      F &       F &       T &    T &      T &       T &  \\
+\textbf{Regular} &          T &     F &     F &     F &      F &     F &      T &       F &       F &    F &      T &       F &  \\
+\textbf{Member} &           F &     T &     F &     T &      F &     T &      F &       T &       F &    T &      F &       T &  \\
+\textbf{VIP} &              F &     F &     F &     F &      F &     F &      F &       F &       F &    F &      F &       F &  \\
+\textbf{Weekday pickup} &   T &     T &     F &     F &      T &     T &      F &       F &       T &    T &      F &       F &  \\
+\textbf{Weekend pickup} &   F &     F &     T &     T &      F &     F &      T &       T &       F &    F &      T &       T &  \\
+\textbf{Airport pickup} &   F &     F &     F &     F &      F &     F &      F &       F &       F &    F &      F &       F &  \\       
+\bottomrule 
+\textbf{Price(per day)} &   40\$ &  38\$ &  44\$ &  41.8\$ & 36\$ &  34.2\$ & 39.6\$ &  47.62\$ & 32\$ & 30.4\$ & 35.2\$ &  33.44\$\\
+\end{tabular}
+\end{table}
+
+\subsection*{Standard - > 3 days}
+\begin{table}[H]
+\centering
+\footnotesize
+\begin{tabular}{l c c c c c c c c c c c c}
+\toprule
+\textbf{Test case} &        13 &    14 &    15 &    16 &   17 &  18 &       19 &     20 &      21 &     22 &      23 &     24 \\
+\midrule
+\textbf{Economy} &          F &     F &     F &     F &    F &    F &        F &      F &       F &      F &       F &      F  \\
+\textbf{Standard} &         T &     T &     T &     T &    T &    T &        T &      T &       T &      T &       T &      T  \\
+\textbf{SUV} &              F &     F &     F &     F &    F &    F &        F &      F &       F &      F &       F &      F  \\
+\textbf{< 3 days} &         T &     T &     T &     T &    T &    T &        T &      T &       T &      T &       T &      T  \\
+\textbf{3-5 days} &         F &     F &     F &     F &    F &    F &        F &      F &       F &      F &       F &      F  \\
+\textbf{> 5 days} &         F &     F &     F &     F &    F &    F &        F &      F &       F &      F &       F &      F  \\
+\textbf{Regular} &          T &     F &     F &     T &    T &    F &        F &      F &       F &      F &       F &      F   \\
+\textbf{Member} &           F &     T &     F &     F &    F &    T &        T &      T &       F &      F &       F &      F  \\
+\textbf{VIP} &              F &     F &     F &     F &    F &    F &        F &      F &       T &      T &       T &      T  \\
+\textbf{Weekday pickup} &   T &     T &     F &     F &    F &    F &        F &      F &       T &      F &       F &      F  \\
+\textbf{Weekend pickup} &   F &     F &     T &     F &    T &    T &        F &      T &       F &      T &       F &      T  \\
+\textbf{Airport pickup} &   F &     F &     F &     T &    T &    F &        T &      T &       F &      F &       T &      T  \\       
+\bottomrule 
+\textbf{Price(per day)} &   60\$ &  57\$ &  66\$ &  85\$ & 91\$ & 62.7\$ &   82\$ &   89.7\$ &  52.8\$ & 58.08\$ & 77.8\$ & 83.08\$\\
+\end{tabular}
+\end{table}
+
+\subsection*{Standard - 3-5 days}
+\begin{table}[H]
+\centering
+\footnotesize
+\begin{tabular}{l c c c c c c c c c c c c c}
+\toprule
+\textbf{Test case} &        25 &    26 &    27 &      28 &     29 &      30 &      31 &     32 &      33 &      34 &      35 &      36 & \\
+\midrule
+\textbf{Economy} &          F &     F &     F &       F &      F &       F &       F &      F &       F &       F &       F &       F &  \\
+\textbf{Standard} &         T &     T &     T &       T &      T &       T &       T &      T &       T &       T &       T &       T &  \\
+\textbf{SUV} &              F &     F &     F &       F &      F &       F &       F &      F &       F &       F &       F &       F &  \\
+\textbf{< 3 days} &         F &     F &     F &       F &      F &       F &       F &      F &       F &       F &       F &       F &  \\
+\textbf{3-5 days} &         T &     T &     T &       T &      T &       T &       T &      T &       T &       T &       T &       T &  \\
+\textbf{> 5 days} &         F &     F &     F &       F &      F &       F &       F &      F &       F &       F &       F &       F &  \\
+\textbf{Regular} &          T &     F &     T &       T &      T &       F &       F &      F &       F &       F &       F &       F &  \\
+\textbf{Member} &           F &     T &     F &       F &      F &       T &       T &      T &       F &       F &       F &       F &  \\
+\textbf{VIP} &              F &     F &     F &       F &      F &       F &       F &      F &       T &       T &       T &       T &  \\
+\textbf{Weekday pickup} &   T &     T &     F &       F &      F &       F &       F &      F &       T &       F &       F &       F &  \\
+\textbf{Weekend pickup} &   F &     F &     T &       F &      T &       T &       F &      T &       F &       T &       F &       T &  \\
+\textbf{Airport pickup} &   F &     F &     F &       T &      T &       F &       T &      T &       F &       F &       T &       T &  \\       
+\bottomrule 
+\textbf{Price(per day)} &   54\$ &  57\$ &  51.3\$ &  79\$ &   84.4\$ & 51.43\& &  76.3\$ & 81.43\$ & 47.52\$ & 52.27\$ & 72.52\$ & 77.27\$\\
+\end{tabular}
+\end{table}
+
+\subsection*{Standard - < 5 days}
+\begin{table}[H]
+\centering
+\footnotesize
+\begin{tabular}{l c c c c c c c c c c c c c}
+\toprule
+\textbf{Test case} &        37 &    38 &      39 &      40 &     41 &      42 &       43 &     44 &      45 &      46 &      47 &      48 & \\
+\midrule
+\textbf{Economy} &          F &     F &       F &       F &      F &       F &        F &      F &       F &       F &       F &       F &  \\
+\textbf{Standard} &         T &     T &       T &       T &      T &       T &        T &      T &       T &       T &       T &       T &  \\
+\textbf{SUV} &              F &     F &       F &       F &      F &       F &        F &      F &       F &       F &       F &       F &  \\
+\textbf{< 3 days} &         F &     F &       F &       F &      F &       F &        F &      F &       F &       F &       F &       F &  \\
+\textbf{3-5 days} &         F &     F &       F &       F &      F &       F &        F &      F &       F &       F &       F &       F &  \\
+\textbf{> 5 days} &         T &     T &       T &       T &      T &       T &        T &      T &       T &       T &       T &       T &  \\
+\textbf{Regular} &          T &     F &       T &       T &      T &       F &        F &      F &       F &       F &       F &       F &  \\
+\textbf{Member} &           F &     T &       F &       F &      F &       T &        T &      T &       F &       F &       F &       F &  \\
+\textbf{VIP} &              F &     F &       F &       F &      F &       F &        F &      F &       T &       T &       T &       T &  \\
+\textbf{Weekday pickup} &   T &     T &       F &       F &      F &       F &        F &      F &       T &       F &       F &       F &  \\
+\textbf{Weekend pickup} &   F &     F &       T &       F &      T &       T &        F &      T &       F &       T &       F &       T &  \\
+\textbf{Airport pickup} &   F &     F &       F &       T &      T &       F &        T  &     T &       F &       F &       T &       T &  \\       
+\bottomrule 
+\textbf{Price(per day)} &   48\$ &  45.6\$ &  52.8\$ &  73\$ &   77.8\$ &  50.16\& &  70.6\$ & 75.16\$ & 42.24\$ & 46.46\$ & 67.24\$ & 71.46\$\\
+\end{tabular}
+\end{table}
+
+\subsection*{SUV - 3-5 days}
+\begin{table}[H]
+\centering
+\footnotesize
+\begin{tabular}{l c c c c c c c c c c c c c}
+\toprule
+\textbf{Test case} &        49 &    50 &       51 &      52 &     53 &      54 &       55 &       56 &       57 &      58 &      59 &      60 & \\
+\midrule
+\textbf{Economy} &          F &     F &        F &       F &      F &       F &        F &        F &        F &       F &       F &       F &  \\
+\textbf{Standard} &         F &     F &        F &       F &      F &       F &        F &        F &        F &       F &       F &       F &  \\
+\textbf{SUV} &              T &     T &        T &       T &      T &       T &        T &        T &        T &       T &       T &       T &  \\
+\textbf{< 3 days} &         F &     F &        F &       F &      F &       F &        F &        F &        F &       F &       F &       F &  \\
+\textbf{3-5 days} &         T &     T &        T &       T &      T &       T &        T &        T &        T &       T &       T &       T &  \\
+\textbf{> 5 days} &         F &     F &        F &       F &      F &       F &        F &        F &        F &       F &       F &       F &  \\
+\textbf{Regular} &          T &     F &        T &       T &      T &       F &        F &        F &        F &       F &       F &       F &  \\
+\textbf{Member} &           F &     T &        F &       F &      F &       T &        T &        T &        F &       F &       F &       F &  \\
+\textbf{VIP} &              F &     F &        F &       F &      F &       F &        F &        F &        T &       T &       T &       T &  \\
+\textbf{Weekday pickup} &   T &     T &        F &       F &      F &       F &        F &        F &        T &       F &       F &       F &  \\
+\textbf{Weekend pickup} &   F &     F &        T &       F &      T &       T &        F &        T &        F &       T &       F &       T &  \\
+\textbf{Airport pickup} &   F &     F &        F &       T &      T &       F &        T &        T &        F &       F &       T &       T &  \\       
+\bottomrule 
+\textbf{Price(per day)} &   81\$ &  76.85\$ &  89.1\$ &  106\$ &  114.1\$ & 94.65\& &  101.95\$ & 109.65\$ & 71.28\$ & 78.41\$ & 96.28\$ & 103.41\$\\
+\end{tabular}
+\end{table}
+
+\subsection*{SUV - < 5 days}
+\begin{table}[H]
+\centering
+\footnotesize
+\begin{tabular}{l c c c c c c c c c c c c c}
+\toprule
+\textbf{Test case} &        61 &    62 &      63 &      64 &     65 &       66 &       67 &     68 &       69 &      70 &      71 &      72 & \\
+\midrule
+\textbf{Economy} &          F &     F &       F &       F &      F &        F &        F &      F &        F &       F &       F &       F &  \\
+\textbf{Standard} &         F &     F &       F &       F &      T &        F &        F &      F &        F &       F &       F &       T &  \\
+\textbf{SUV} &              T &     T &       T &       T &      F &        T &        T &      T &        T &       T &       T &       F &  \\
+\textbf{< 3 days} &         F &     F &       F &       F &      F &        F &        F &      F &        F &       F &       F &       F &  \\
+\textbf{3-5 days} &         F &     F &       F &       F &      F &        F &        F &      F &        F &       F &       F &       F &  \\
+\textbf{> 5 days} &         T &     T &       T &       T &      T &        T &        T &      T &        T &       T &       T &       T &  \\
+\textbf{Regular} &          T &     F &       T &       T &      T &        F &        F &      F &        F &       F &       F &       F &  \\
+\textbf{Member} &           F &     T &       F &       F &      F &        T &        T &      T &        F &       F &       F &       F &  \\
+\textbf{VIP} &              F &     F &       F &       F &      F &        F &        F &      F &        T &       T &       T &       T &  \\
+\textbf{Weekday pickup} &   T &     T &       F &       F &      F &        F &        F &      F &        T &       F &       F &       F &  \\
+\textbf{Weekend pickup} &   F &     F &       T &       F &      T &        T &        F &      T &        F &       T &       F &       T &  \\
+\textbf{Airport pickup} &   F &     F &       F &       T &      T &        F &        T &      T &        F &       F &       T &       T &  \\       
+\bottomrule 
+\textbf{Price(per day)} &   72\$ &  68.4\$ &  79.2\$ &  97\$ &   104.2\$ &  75.25\& &  93.4\$ & 100.24\$ & 63.36\$ & 69.7\$ &  88.36\$ & 94.7\$\\
+\end{tabular}
+\end{table}
+
+
+\section*{Part II}
+    \begin{verbatim}
+        <employee> ::= <emp_id> <first_name> <last_name> <email> 
+                <departmets> <skills> <certifications> 
+                <projects>
+
+        <emp_id> ::= integer
+        <first_name> ::= string
+        <last_name> ::= string
+        <email> ::= string
+        <departments> ::= <departmentList>
+        <departmentList> ::= <department>
+    [3] <departmentList> ::= <department> <departmentList>
+        <department> ::= string
+
+        <skills> ::= <skillList>
+        <skillList> ::= <skill>
+    [10]<skillList> ::= <skill> <skillList>
+        <skill> ::= <skillInfo>
+
+        <skillInfo> ::= <skill_name> <proficiency> <years_experience>
+        <skill_name> ::= string
+        <proficiency> ::= string
+        <years_experience> ::= integer
+
+        <certifications> ::= <certList>
+        <certList> ::= <cert>
+    [5] <certList> ::= <cert> <certList>
+        <cert> ::= <certInfo>
+
+        <certInfo> ::= <cert_id> <cert_name> <issue_date> <expiry_date>
+        <cert_id> ::= integer
+        <cert_name> ::= string
+        <issue_date> ::= date
+        <expiry_date> ::= date
+
+        <projects> ::= <projectList>
+        <projectList> ::= <project>
+    [10]<projectList> ::= <project> <projectList>
+        <project> ::= <projectInfo>
+
+        <projectInfo> ::= <project_id> <project_name> <role> <start_date> 
+        <project_id> ::= integer
+        <project_name> ::= string
+        <role> ::= string
+        <start_date> ::= date
+    \end{verbatim}
+
+
+\end{document}
