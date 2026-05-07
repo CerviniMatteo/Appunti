@@ -1,0 +1,36 @@
+\documentclass[11pt,a4paper]{article}
+
+% ---------- Base preamble ----------
+\PassOptionsToPackage{table}{xcolor} % <-- MUST BE FIRST
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=0.5in]{geometry}
+
+\usepackage{xcolor} % now safe
+
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{caption}
+\usepackage{tabularx}
+\usepackage{multirow}        
+\usepackage{pdfpages}
+\usepackage{float}
+\usepackage{amsmath}
+
+    \begin{document}
+
+    \begin{center}
+        W8H7 - Oracles - Matteo Cervini 902225
+    \end{center}
+
+    \begin{enumerate}
+        \item \(\{\,\mathrm{index} \ge 0 \ \land \ \mathrm{index} \le 3\,\}\) P \(\{\,\mathrm{value\ based\ on\ the\ given\ index}\,\}\) \(\underset{Exception}{\mathrm{\Rightarrow}}\) \(\{\,\mathrm{index} < 0 \ \lor \ \mathrm{index} > 3\,\}\) P \(\{\,\mathrm{IndexOutOfBoundsException\ thrown}\,\}\)
+        \item \(\{\mathrm{str != null \ \land \ formatter\ is\ a\ valid\ instance}\}\) P \(\{\,\mathrm{string\ formatted\ using\ the\ given\ DateTimerFormatter}\,\}\)
+        \item \(\{true\}\) P \(\{\,\mathrm{int[4]\ with\ converted\ params.}\,\}\)
+        \item \(\{\,\mathrm{binaryData != null \ \land \ \mathrm{binaryData.isEmpty() != true}}\}\) P \(\{\,\mathrm{String\ containing\ Base64\ characters\ with\ the} \\ \mathrm{url-safe\ variations}\}\) \(\underset{Exception}{\mathrm{\Rightarrow}}\) \(\{\,\mathrm{binaryData \ mod\ 4 \ != 0}\}\) P \(\{\,\mathrm{IllegalStateException\ thrown}\,\}\)
+    \end{enumerate}    
+
+\end{document}
