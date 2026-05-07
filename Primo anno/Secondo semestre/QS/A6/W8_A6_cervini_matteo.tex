@@ -46,16 +46,18 @@
     \item a: add-on daily price
     \item n: number of days of the reservation
     \item m: unused refunded days
-    \item $\text{t}_\text{r}$: total price per day in which is included the refund (if any), than the formula became: 
-            $
-                \underbrace{d\frac{n-m}{n}}_{\text{effective discounted daily rate}}
-            $
-            when there is no anticipation of the pickup date, m is equal to 0, and the formula became:
-            $
-                d
-            $
+    \item $\text{f}_\text{r}$: total price per day in which is included the refund (if any), than the formula became: 
             
-            and is equal to the effective discounted daily rate.
+            \[
+                \underbrace{d(\frac{n-m}{n})}_{\text{effective discounted daily rate}}
+            \]
+
+            when there is no anticipation of the pickup date, m is equal to 0, and the formula became:
+            \[
+                d
+            \]
+
+            which is equal to the effective discounted daily rate.
 \end{itemize}
 
 \subsection*{Days and Customer Type combination}
@@ -81,7 +83,7 @@
 \textbf{GPS}            &   F &     F &      F &        F &          F &            F &             F &       F &            F \\ 
 \textbf{Child Seat}     &   F &     F &      F &        F &          F &            F &             F &       F &            F \\ 
 \textbf{Add Driver}     &   F &     F &      F &        F &          F &            F &             F &       F &            F \\ 
-\textbf{Refound}        &   F &     F &      F &        F &          F &            F &             F &       F &            F \\ 
+\textbf{Refund}        &   F &     F &      F &        F &          F &            F &             F &       F &            F \\ 
 \bottomrule 
 \textbf{Price(per day)} &   b &     b-5\% &  b-12\% &   (b-10\%) &   (b-10\%)-5\% & (b-10\%)-12\% & b-20\% &  (b-20\%)-5\% & (b-20\%)-12\%\\
 \end{tabular}
@@ -107,7 +109,7 @@
 \textbf{GPS}            &  F  &         F  &          F                 \\
 \textbf{Child Seat}     &  F  &         F  &          F                 \\
 \textbf{Add Driver}     &  F  &         F  &          F                 \\
-\textbf{Refound}        &  F  &         F  &          F                 \\    
+\textbf{Refund}         &  F  &         F  &          F                 \\    
 \bottomrule 
 \textbf{Price(per day)} &  d+10\% & d+25\$ &  (d+10\%)+25\$   \\
 \end{tabular}
@@ -133,14 +135,14 @@
 \textbf{GPS}        &      T  &             F  &              F  &             T  &           T  &             F  &             T  \\
 \textbf{Child Seat} &      F  &             T  &              F  &             T  &           F  &             T  &             T  \\
 \textbf{Add Driver} &      F  &             F  &              T  &             F  &           T  &             T  &             T  \\
-\textbf{Refound}    &      F  &             F  &              F  &             F  &           F  &             F  &             F  \\    
+\textbf{Refund}    &       F  &             F  &              F  &             F  &           F  &             F  &             F  \\    
 \bottomrule 
 \textbf{Price(per day)} &  d+s+8\$ & d+s+5\$ & d+s+15\$ &  d+s+13\$ & d+s+23\$ & d+s+20\$ & d+s+28\$\\
 \end{tabular}
 }
 \end{table} 
 
-\subsection*{Refund calculation}
+\subsection*{Refund combination}
 \begin{table}[H]
 \centering
 \footnotesize
@@ -160,9 +162,9 @@
 \textbf{GPS}        &      F  &                      T  &                        F  &                        F  &                          T  &                         T  &                         F  &                         T  \\
 \textbf{Child Seat} &      F  &                      F  &                        T  &                        F  &                          T  &                         F  &                         T  &                         T  \\
 \textbf{Add Driver} &      F  &                      F  &                        F  &                        T  &                          F  &                         T  &                         T  &                         T  \\       
-\textbf{Refound}    &      T  &                      T  &                        T  &                        T  &                          T  &                         T  &                         T  &                         T  \\    
+\textbf{Refund}     &      T  &                      T  &                        T  &                        T  &                          T  &                         T  &                         T  &                         T  \\    
 \bottomrule 
-\textbf{Price(per day)} &  $\text{f}_\text{r}$+s\$ & $\text{f}_\text{r}$+s+8\$ & $\text{f}_\text{r}$+s+5\$ & $\text{f}_\text{r}$+s+15\$ &  $\text{f}_\text{r}$+s+13\$ & $\text{f}_\text{r}$+s+23\$ & $\text{f}_\text{r}$+s+20\$ & $\text{f}_\text{r}$+s+28\$\\
+\textbf{Price(per day)} &  $\text{t}_\text{r}$+s     & $\text{t}_\text{r}$+s+8\$ & $\text{t}_\text{r}$+s+5\$ & $\text{t}_\text{r}$+s+15\$ &  $\text{t}_\text{r}$+s+13\$ & $\text{t}_\text{r}$+s+23\$ & $\text{t}_\text{r}$+s+20\$ & $\text{t}_\text{r}$+s+28\$\\
 \end{tabular}
 }
 \end{table} 
@@ -179,6 +181,7 @@
         <first_name> ::= string
         <last_name> ::= string
         <email> ::= string
+        
         <departments> ::= <departmentList>
         <departmentList> ::= <department>
     [3] <departmentList> ::= <department> <departmentList>
