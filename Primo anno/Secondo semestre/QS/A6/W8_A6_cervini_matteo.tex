@@ -29,10 +29,10 @@
 \section*{Part I}
 \paragraph{Constraints}
 \begin{itemize}
-    \item exactly$-$one(Economy, Standard, SUV)
-    \item exactly$-$one(< 3 days, 3-5 days, > 5 days)
-    \item exactly$-$one(Regular, Member, VIP)
-    \item exactly$-$one(Weekday pickup, Weekend pickup)
+    \item exactly-one(Economy, Standard, SUV)
+    \item exactly-one(< 3 days, 3-5 days, > 5 days)
+    \item exactly-one(Regular, Member, VIP)
+    \item exactly-one(Weekday pickup, Weekend pickup)
     \item SUV $\Rightarrow$  (3-5 days || > 5 days)
     \item VIP $\Rightarrow$  (Standard || SUV)
     \item Airport pickup $\Rightarrow$ (Standard  || SUV)
@@ -40,24 +40,34 @@
 
 \paragraph{Variables}
 \begin{itemize}
-    \item b: base rate per day 
-    \item d: discounted daily price
-    \item s: surcharge daily price
-    \item a: add-on daily price
-    \item n: number of days of the reservation
-    \item m: unused refunded days
-    \item $\text{f}_\text{r}$: total price per day in which is included the refund (if any), than the formula is: 
-            
-            \[
-                \underbrace{d(\frac{n-m}{n})}_{\text{effective discounted daily rate}}
-            \]
+    \item \(b\): base daily price for the vehicle class
+    \item \(d\): discounted daily price
+    \item \(s(d)\): surcharge applied to the discounted daily price
+    \item \(pds\): daily price including discounts and surcharges
+        \[
+            pds = d+s(d)
+        \]
+    \item \(n\): number of reservation days
+    \item \(m\): number of unused refunded days
+    \item \(\text{t}_\text{r}\): effective daily price including refunds (if any), defined as:
+    
+    \[
+    \text{t}_\text{r}
+    =
+    d\left(\frac{n-m}{n}\right)+s(d)
+    \]
 
-            when there is no anticipation of the pickup date, m is equal to 0, and the formula is:
-            \[
-                d
-            \]
+    where the surcharge \(s(d)\) is non-refundable.
 
-            which is equal to the effective discounted daily rate.
+    When there is no early return of the vehicle, \(m=0\), therefore:
+
+    \[
+    \text{t}_\text{r}
+    =
+    pds
+    =
+    d+s(d)
+    \]
 \end{itemize}
 
 \subsection*{Days and Customer Type combination}
@@ -83,9 +93,9 @@
 \textbf{GPS}            &   F &     F &      F &        F &          F &            F &             F &       F &            F \\ 
 \textbf{Child Seat}     &   F &     F &      F &        F &          F &            F &             F &       F &            F \\ 
 \textbf{Add Driver}     &   F &     F &      F &        F &          F &            F &             F &       F &            F \\ 
-\textbf{Refund}        &   F &     F &      F &        F &          F &            F &             F &       F &            F \\ 
+\textbf{Refund}         &   F &     F &      F &        F &          F &            F &             F &       F &            F \\ 
 \bottomrule 
-\textbf{Price(per day)} &   b &     b-5\% &  b-12\% &   (b-10\%) &   (b-10\%)-5\% & (b-10\%)-12\% & b-20\% &  (b-20\%)-5\% & (b-20\%)-12\%\\
+\textbf{Price(per day)} &   b &     b-5\% &  b-12\% &   b-10\% &   (b-10\%)-5\% & (b-10\%)-12\% & b-20\% &  (b-20\%)-5\% & (b-20\%)-12\%\\
 \end{tabular}
 \end{table} 
 
@@ -106,10 +116,12 @@
 \textbf{> 5 days} &        -  &         -  &          -  \\
 \textbf{Regular} &         -  &         -  &          -  \\
 \textbf{Member} &          -  &         -  &          -  \\
+\textbf{VIP} &             -  &         -  &          -  \\
 \textbf{Weekday pickup} &  F &          T &           F  \\
 \textbf{Weekend pickup} &  T &          F &           T  \\
-\textbf{Airport pickup} &  F &          F &           T  \\  
-\textbf{Child Seat}     &  F  &         T  &          T  \\
+\textbf{Airport pickup} &  F &          T &           T  \\  
+\textbf{GPS}            &  F &          F &           F  \\       
+\textbf{Child Seat}     &  F  &         F  &          F  \\
 \textbf{Add Driver}     &  F  &         F  &          F  \\
 \textbf{Refund}         &  F  &         F  &          F  \\    
 \bottomrule 
@@ -133,16 +145,17 @@
 \textbf{3-5 days} &        -  &             -  &              -  &             -  &           -  &             -  &             -  \\
 \textbf{> 5 days} &        -  &             -  &              -  &             -  &           -  &             -  &             -  \\
 \textbf{Regular} &         -  &             -  &              -  &             -  &           -  &             -  &             -  \\
-\textbf{Member} &          -  &             -  &              -  &             -  &           -  &             -  &             -  \\
-\textbf{Weekday pickup} &          -  &             -  &              -  &             -  &           -  &             -  &             -  \\
-\textbf{Weekend pickup} &          -  &             -  &              -  &             -  &           -  &             -  &             -  \\
-\textbf{Airport pickup} &          -  &             -  &              -  &             -  &           -  &             -  &             -  \\
+\textbf{Member} &          -  &             -  &              -  &             -  &           -  &             - &              - \\
+\textbf{VIP} &             -  &             -  &              -  &             -  &           -  &             -  &             -  \\
+\textbf{Weekday pickup} &  -  &             -  &              -  &             -  &           -  &             -  &             -  \\
+\textbf{Weekend pickup} &  -  &             -  &              -  &             -  &           -  &             -  &             -  \\
+\textbf{Airport pickup} &  -  &             -  &              -  &             -  &           -  &             -  &             -  \\
 \textbf{GPS}        &      T  &             F  &              F  &             T  &           T  &             F  &             T  \\
 \textbf{Child Seat} &      F  &             T  &              F  &             T  &           F  &             T  &             T  \\
 \textbf{Add Driver} &      F  &             F  &              T  &             F  &           T  &             T  &             T  \\
 \textbf{Refund}    &       F  &             F  &              F  &             F  &           F  &             F  &             F  \\    
 \bottomrule 
-\textbf{Price(per day)} &  d+s+8\$ & d+s+5\$ & d+s+15\$ &  d+s+13\$ & d+s+23\$ & d+s+20\$ & d+s+28\$\\
+\textbf{Price(per day)} &  pds+8\$ & pds+5\$ & pds+15\$ &  pds+13\$ & pds+23\$ & pds+20\$ & pds+28\$\\
 \end{tabular}
 }
 \end{table} 
@@ -164,6 +177,7 @@
 \textbf{> 5 days} &        -  &                      -  &                        -  &                        -  &                          -  &                         -  &                         -  &                         -  \\
 \textbf{Regular} &         -  &                      -  &                        -  &                        -  &                          -  &                         -  &                         -  &                         -  \\
 \textbf{Member} &          -  &                      -  &                        -  &                        -  &                          -  &                         -  &                          -  &                         -  \\
+\textbf{VIP} &             -  &                      -  &                        -  &                        -  &                          -  &                         -  &                         -  &                         -  \\
 \textbf{Weekday pickup} &  -  &                      -  &                        -  &                        -  &                          -  &                         -  &                         -  &                         -  \\
 \textbf{Weekend pickup} &  -  &                      -  &                        -  &                        -  &                          -  &                         -  &                          -  &                         -  \\
 \textbf{Airport pickup} &  -  &                      -  &                        -  &                        -  &                          -  &                         -  &                          -  &                         -  \\
@@ -172,17 +186,38 @@
 \textbf{Add Driver} &      F  &                      F  &                        F  &                        T  &                          F  &                         T  &                         T  &                         T  \\       
 \textbf{Refund}     &      T  &                      T  &                        T  &                        T  &                          T  &                         T  &                         T  &                         T  \\    
 \bottomrule 
-\textbf{Price(per day)} &  $\text{t}_\text{r}$+s     & $\text{t}_\text{r}$+s+8\$ & $\text{t}_\text{r}$+s+5\$ & $\text{t}_\text{r}$+s+15\$ &  $\text{t}_\text{r}$+s+13\$ & $\text{t}_\text{r}$+s+23\$ & $\text{t}_\text{r}$+s+20\$ & $\text{t}_\text{r}$+s+28\$\\
+\textbf{Price(per day)} &  $\text{t}_\text{r}$     & $\text{t}_\text{r}$+8\$ & $\text{t}_\text{r}$+5\$ & $\text{t}_\text{r}$+15\$ &  $\text{t}_\text{r}$+13\$ & $\text{t}_\text{r}$+23\$ & $\text{t}_\text{r}$+20\$ & $\text{t}_\text{r}$+28\$\\
 \end{tabular}
 }
 \end{table} 
+
+\paragraph{Note}
+\[
+(b - 10\%) - 5\%
+\]
+
+\[
+(b - 0.10 \cdot b) - 0.05(b - 0.10 \cdot b)
+\]
+
+\[
+0.90 \cdot b - 0.05(0.90 \cdot b)
+\]
+
+\[
+0.90 \cdot b(1 - 0.05)
+\]
+
+\[
+0.855 \cdot b
+\]
 
 \clearpage
 
 \section*{Part II}
     \begin{verbatim}
         <employee> ::= <emp_id> <first_name> <last_name> <email> 
-                       <departmets> <skills> <certifications> 
+                       <departments> <skills> <certifications> 
                        <projects>
 
         <emp_id> ::= integer
@@ -197,7 +232,7 @@
 
         <skills> ::= <skillList>
         <skillList> ::= <skillInfo>
-    [10]<skillList> ::= <skillInfo> <skillList>
+    [9]<skillList> ::= <skillInfo> <skillList>
         <skillInfo> ::= <skill_name> <proficiency> <years_experience>
         <skill_name> ::= string
         <proficiency> ::= string
@@ -214,14 +249,32 @@
 
         <projects> ::= <projectList>
         <projectList> ::= <projectInfo>
-    [10]<projectList> ::= <projectInfo> <projectList>
+    [9]<projectList> ::= <projectInfo> <projectList>
         <projectInfo> ::= <project_id> <project_name> <role> <start_date> 
         <project_id> ::= integer
         <project_name> ::= string
         <role> ::= string
         <start_date> ::= date
     \end{verbatim}
-Where [10] indicates maxOccurs="unbounded", since testing cannot practically
-cover infinite sequences.
+
+Where [9] indicates maxOccurs="unbounded", since testing cannot practically cover infinite sequences.
+
+
+Where [n-1] is used, this corresponds to maxOccurs = n. The recursive rule
+is repeated at most n-1 times because the terminating base case contributes
+one final element. Therefore:
+
+\begin{center}
+    total elements = recursive repetitions + base case
+
+    = (n-1) + 1
+
+    = n
+\end{center}
+                   
+
+
+If the recursive production were repeated n times before reaching the base
+case, the grammar would generate n+1 elements instead.
 
 \end{document}
