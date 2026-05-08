@@ -361,40 +361,47 @@
 \contentsline {subsubsection}{\numberline {18.6.2}Svantaggi}{96}{}%
 \contentsline {section}{\numberline {19}Modelli di Servizio: IntServ vs.\ DiffServ}{96}{}%
 \contentsline {subsection}{\numberline {19.1}Classi di servizio offerte}{96}{}%
-\contentsline {section}{\numberline {20}Architettura dei Router in IntServ}{96}{}%
-\contentsline {section}{\numberline {21}RSVP (Resource Reservation Protocol)}{97}{}%
-\contentsline {subsection}{\numberline {21.1}Caratteristiche generali}{97}{}%
-\contentsline {subsection}{\numberline {21.2}Prenotazione delle risorse}{97}{}%
-\contentsline {section}{\numberline {22}Messaggio PATH}{97}{}%
-\contentsline {subsection}{\numberline {22.1}Stato di percorso (Path State)}{97}{}%
-\contentsline {subsection}{\numberline {22.2}Oggetti del messaggio PATH}{97}{}%
-\contentsline {subsubsection}{\numberline {22.2.1}TSPEC (Traffic SPECification)}{98}{}%
-\contentsline {subsubsection}{\numberline {22.2.2}ADSPEC (ADvertising SPECification) --- opzionale}{98}{}%
-\contentsline {section}{\numberline {23}Messaggio RESV}{98}{}%
-\contentsline {subsection}{\numberline {23.1}FLOWSPEC}{98}{}%
-\contentsline {section}{\numberline {24}Call Admission Control (CAC)}{98}{}%
-\contentsline {section}{\numberline {25}Traffic Control: Edge vs.\ Core Router}{99}{}%
-\contentsline {section}{\numberline {26}Soft State in RSVP}{99}{}%
-\contentsline {section}{\numberline {27}Tutti i messaggi RSVP}{100}{}%
-\contentsline {subsection}{\numberline {27.1}Formato del messaggio RSVP}{100}{}%
-\contentsline {subsection}{\numberline {27.2}Header del messaggio RSVP}{100}{}%
-\contentsline {subsection}{\numberline {27.3}Struttura degli oggetti RSVP}{101}{}%
-\contentsline {section}{\numberline {28}Allocazione delle Risorse}{101}{}%
-\contentsline {subsection}{\numberline {28.1}Guaranteed Service (RFC 2212)}{101}{}%
-\contentsline {subsubsection}{\numberline {28.1.1}Parametri}{101}{}%
-\contentsline {subsubsection}{\numberline {28.1.2}Workflow}{101}{}%
-\contentsline {subsection}{\numberline {28.2}Controlled Load Service (RFC 2211)}{102}{}%
-\contentsline {section}{\numberline {29}Problemi di IntServ}{102}{}%
-\contentsline {section}{\numberline {30}Differentiated Services (DiffServ)}{102}{}%
-\contentsline {subsection}{\numberline {30.1}Differentiated Services}{102}{}%
-\contentsline {subsection}{\numberline {30.2}Assenza di controllo sui micro-flussi}{103}{}%
-\contentsline {subsection}{\numberline {30.3}Architettura DiffServ}{103}{}%
-\contentsline {subsection}{\numberline {30.4}Differenziazione dei servizi}{103}{}%
-\contentsline {subsection}{\numberline {30.5}Edge Router in DiffServ}{103}{}%
-\contentsline {subsection}{\numberline {30.6}Core Router in DiffServ}{103}{}%
-\contentsline {subsection}{\numberline {30.7}Per-Hop Behaviour (PHB)}{103}{}%
-\contentsline {subsection}{\numberline {30.8}Expedited Forwarding (EF, RFC 2598)}{104}{}%
-\contentsline {subsection}{\numberline {30.9}Assured Forwarding (AF, RFC 2597)}{104}{}%
-\contentsline {subsubsection}{\numberline {30.9.1}Meccanismo di drop}{104}{}%
-\contentsline {subsection}{\numberline {30.10}Random Early Detection (RED)}{104}{}%
-\contentsline {subsection}{\numberline {30.11}Conclusione}{105}{}%
+\contentsline {subsection}{\numberline {19.2}Architettura dei Router in IntServ}{96}{}%
+\contentsline {subsection}{\numberline {19.3}RSVP (Resource Reservation Protocol)}{97}{}%
+\contentsline {subsubsection}{\numberline {19.3.1}Caratteristiche generali}{97}{}%
+\contentsline {subsubsection}{\numberline {19.3.2}Prenotazione delle risorse}{97}{}%
+\contentsline {subsubsection}{\numberline {19.3.3}Messaggio PATH}{97}{}%
+\contentsline {subsection}{\numberline {19.4}Stato di percorso (Path State)}{97}{}%
+\contentsline {subsection}{\numberline {19.5}Oggetti del messaggio PATH}{97}{}%
+\contentsline {subsubsection}{\numberline {19.5.1}TSPEC (Traffic SPECification)}{97}{}%
+\contentsline {subsubsection}{\numberline {19.5.2}ADSPEC (ADvertising SPECification) --- opzionale}{98}{}%
+\contentsline {subsubsection}{\numberline {19.5.3}Messaggio RESV}{98}{}%
+\contentsline {subsubsection}{\numberline {19.5.4}FLOWSPEC}{98}{}%
+\contentsline {subsection}{\numberline {19.6}Call Admission Control (CAC)}{98}{}%
+\contentsline {subsection}{\numberline {19.7}Traffic Control: Edge vs.\ Core Router}{99}{}%
+\contentsline {subsection}{\numberline {19.8}Soft State in RSVP}{99}{}%
+\contentsline {subsection}{\numberline {19.9}Tutti i messaggi RSVP}{100}{}%
+\contentsline {subsubsection}{\numberline {19.9.1}Formato del messaggio RSVP}{100}{}%
+\contentsline {subsubsection}{\numberline {19.9.2}Header del messaggio RSVP}{100}{}%
+\contentsline {subsubsection}{\numberline {19.9.3}Struttura degli oggetti RSVP}{101}{}%
+\contentsline {subsection}{\numberline {19.10}Allocazione delle Risorse}{101}{}%
+\contentsline {subsubsection}{\numberline {19.10.1}Guaranteed Service (RFC 2212)}{101}{}%
+\contentsline {subsubsection}{\numberline {19.10.2}Parametri}{101}{}%
+\contentsline {subsubsection}{\numberline {19.10.3}Workflow}{101}{}%
+\contentsline {subsubsection}{\numberline {19.10.4}Controlled Load Service (RFC 2211)}{102}{}%
+\contentsline {subsection}{\numberline {19.11}Problemi di IntServ}{102}{}%
+\contentsline {subsection}{\numberline {19.12}Differentiated Services (DiffServ)}{102}{}%
+\contentsline {subsubsection}{\numberline {19.12.1}Architettura della Rete e Nodi}{103}{}%
+\contentsline {subsubsection}{\numberline {19.12.2}Il Campo Differentiated Services (DS)}{103}{}%
+\contentsline {subsubsection}{\numberline {19.12.3}Modello Funzionale di un Nodo DiffServ}{104}{}%
+\contentsline {paragraph}{Funzioni principali}{104}{}%
+\contentsline {subsubsection}{\numberline {19.12.4}Per-Hop Behaviours (PHB)}{104}{}%
+\contentsline {paragraph}{Expedited Forwarding (EF)}{104}{}%
+\contentsline {paragraph}{Assured Forwarding (AF)}{104}{}%
+\contentsline {paragraph}{Codifiche DSCP delle classi AF}{105}{}%
+\contentsline {paragraph}{Best Effort (BE)}{105}{}%
+\contentsline {subsubsection}{\numberline {19.12.5}Gestione delle Code e Algoritmo RED}{105}{}%
+\contentsline {paragraph}{Funzionamento del RED}{105}{}%
+\contentsline {subsubsection}{\numberline {19.12.6}Assured Forwarding e Weighted RED (WRED)}{105}{}%
+\contentsline {paragraph}{Funzionamento del WRED}{106}{}%
+\contentsline {subsubsection}{\numberline {19.12.7}Meccanismi di Scheduling}{106}{}%
+\contentsline {subsubsection}{\numberline {19.12.8}Sintesi dei PHB}{106}{}%
+\contentsline {subsubsection}{\numberline {19.12.9}Vantaggi e Limiti di DiffServ}{106}{}%
+\contentsline {paragraph}{Vantaggi}{106}{}%
+\contentsline {paragraph}{Limiti}{106}{}%
+\contentsline {section}{\numberline {20}VoIP}{107}{}%

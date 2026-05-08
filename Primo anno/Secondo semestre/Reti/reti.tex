@@ -5653,7 +5653,7 @@ IntServ & Decisioni per-flusso & Sistema complesso \\
 \end{center}
  
 % ============================================================
-\section{Architettura dei Router in IntServ}
+\subsection{Architettura dei Router in IntServ}
 % ============================================================
  
 I router devono supportare funzionalità avanzate per garantire QoS per-flusso.
@@ -5713,10 +5713,10 @@ I router devono supportare funzionalità avanzate per garantire QoS per-flusso.
 \end{center}
  
 % ============================================================
-\section{RSVP (Resource Reservation Protocol)}
+\subsection{RSVP (Resource Reservation Protocol)}
 % ============================================================
  
-\subsection{Caratteristiche generali}
+\subsubsection{Caratteristiche generali}
  
 \begin{itemize}
   \item Protocollo di \textbf{livello 3}: utilizza gli stessi servizi di IP, ma i messaggi RSVP sono incapsulati in pacchetti IP con \textbf{Protocol ID = 46}.
@@ -5742,7 +5742,7 @@ I router devono supportare funzionalità avanzate per garantire QoS per-flusso.
 \end{tikzpicture}
 \end{center}
  
-\subsection{Prenotazione delle risorse}
+\subsubsection{Prenotazione delle risorse}
  
 RSVP scambia, lungo il percorso scelto, informazioni relative alla QoS e alle risorse da prenotare.
  
@@ -5753,7 +5753,7 @@ RSVP scambia, lungo il percorso scelto, informazioni relative alla QoS e alle ri
 \end{itemize}
  
 % ============================================================
-\section{Messaggio PATH}
+\subsubsection{Messaggio PATH}
 % ============================================================
  
 \begin{itemize}
@@ -5833,7 +5833,7 @@ Ogni router che riceve un messaggio PATH mantiene uno \textbf{stato di percorso}
 \end{itemize}
  
 % ============================================================
-\section{Messaggio RESV}
+\subsubsection{Messaggio RESV}
 % ============================================================
  
 \begin{itemize}
@@ -5866,7 +5866,7 @@ Ogni router che riceve un messaggio PATH mantiene uno \textbf{stato di percorso}
 \end{tikzpicture}
 \end{center}
  
-\subsection{FLOWSPEC}
+\subsubsection{FLOWSPEC}
  
 \begin{center}
 \begin{tikzpicture}[
@@ -5890,7 +5890,7 @@ Il FLOWSPEC specifica la prenotazione delle risorse da effettuare e include:
 \end{itemize}
  
 % ============================================================
-\section{Call Admission Control (CAC)}
+\subsection{Call Admission Control (CAC)}
 % ============================================================
  
 Il CAC viene eseguito \textbf{passo per passo} dai router sul percorso quando ricevono il messaggio RESV.
@@ -5931,7 +5931,7 @@ Ogni router:
 \end{enumerate}
  
 % ============================================================
-\section{Traffic Control: Edge vs.\ Core Router}
+\subsection{Traffic Control: Edge vs.\ Core Router}
 % ============================================================
  
 \begin{center}
@@ -5971,7 +5971,7 @@ Ogni router:
 \end{itemize}
  
 % ============================================================
-\section{Soft State in RSVP}
+\subsection{Soft State in RSVP}
 % ============================================================
  
 \begin{itemize}
@@ -6020,7 +6020,7 @@ Adattabilità ai cambiamenti di percorso & \\
 \end{center}
  
 % ============================================================
-\section{Tutti i messaggi RSVP}
+\subsection{Tutti i messaggi RSVP}
 % ============================================================
  
 \begin{center}
@@ -6039,7 +6039,7 @@ Adattabilità ai cambiamenti di percorso & \\
 \end{tabular}
 \end{center}
  
-\subsection{Formato del messaggio RSVP}
+\subsubsection{Formato del messaggio RSVP}
  
 \begin{center}
 \begin{tikzpicture}[
@@ -6062,7 +6062,7 @@ Adattabilità ai cambiamenti di percorso & \\
 \end{tikzpicture}
 \end{center}
  
-\subsection{Header del messaggio RSVP}
+\subsubsection{Header del messaggio RSVP}
  
 \begin{center}
 \begin{tikzpicture}[
@@ -6091,7 +6091,7 @@ Adattabilità ai cambiamenti di percorso & \\
   \item \textbf{RSVP Length}: lunghezza del messaggio in byte.
 \end{itemize}
  
-\subsection{Struttura degli oggetti RSVP}
+\subsubsection{Struttura degli oggetti RSVP}
  
 \begin{center}
 \begin{tikzpicture}[
@@ -6118,12 +6118,12 @@ Adattabilità ai cambiamenti di percorso & \\
 \end{itemize}
  
 % ============================================================
-\section{Allocazione delle Risorse}
+\subsection{Allocazione delle Risorse}
 % ============================================================
  
 Le risorse vengono allocate da RSVP in modo diverso per le due classi di servizio supportate.
  
-\subsection{Guaranteed Service (RFC 2212)}
+\subsubsection{Guaranteed Service (RFC 2212)}
  
 Il Guaranteed Service emula un \textbf{servizio a circuito con ritardi garantiti} e assicura:
 \begin{enumerate}
@@ -6181,7 +6181,7 @@ Il Guaranteed Service emula un \textbf{servizio a circuito con ritardi garantiti
 \end{tikzpicture}
 \end{center}
  
-\subsection{Controlled Load Service (RFC 2211)}
+\subsubsection{Controlled Load Service (RFC 2211)}
  
 Il CLS offre un servizio che \textbf{emula il Best Effort in una rete non congestionata}.
  
@@ -6225,7 +6225,7 @@ Complessità & alta & bassa \\
 \end{center}
  
 % ============================================================
-\section{Problemi di IntServ}
+\subsection{Problemi di IntServ}
 % ============================================================
  
 \begin{center}
@@ -6253,188 +6253,368 @@ Complessità & alta & bassa \\
   \item IntServ è stato quasi completamente sostituito da \textbf{DiffServ} (RFC 2474, 1998), che opera su aggregati di traffico anziché su singoli flussi.
 \end{itemize}
 
-\section{Differentiated Services (DiffServ)}
+Il modello \textbf{Differentiated Services (DiffServ)}, definito nella \textbf{RFC 2475}, nasce come una soluzione più semplice, scalabile ed economica rispetto a IntServ per la gestione della Qualità del Servizio (QoS) nelle reti IP[cite: 8, 35]. A differenza di IntServ, che opera su base "per-flow", DiffServ sostituisce il controllo dei singoli flussi con una gestione a grana grossa (\textit{coarse-grained technique}) basata su classi di traffico[cite: 10].
 
-\subsection{Differentiated Services}
+\subsection{Differentiated Services (DiffServ)}
 
-DiffServ è una soluzione più semplice, scalabile e meno costosa rispetto a IntServ.
+Il modello \textbf{Differentiated Services (DiffServ)}, formalizzato nella \textbf{RFC 2475}, rappresenta una soluzione scalabile ed efficiente per implementare la \textit{Quality of Service (QoS)} nelle reti IP.  
+A differenza del modello \textbf{Integrated Services (IntServ)}, DiffServ non mantiene informazioni sullo stato di ogni singolo flusso end-to-end, ma aggrega il traffico in classi di servizio, riducendo drasticamente la complessità nei router di core.
 
+L'idea fondamentale consiste nel separare le funzionalità:
 \begin{itemize}
-    \item Il controllo per-flusso viene sostituito da una gestione a grana grossa (coarse-grained)
-    \item Ogni classe di servizio viene trattata in modo aggregato all’interno dei router
-    \item La QoS è garantita in termini relativi (non assoluti)
+    \item i router di \textbf{edge} eseguono classificazione, controllo e marcatura del traffico;
+    \item i router di \textbf{core} applicano semplicemente il comportamento associato alla classe del pacchetto.
 \end{itemize}
 
-\textbf{Nota:} DiffServ può coesistere con IntServ, che può essere utilizzato per riservare risorse a singoli flussi tramite RSVP.
+Questo approccio rende DiffServ altamente scalabile anche nelle backbone ISP di grandi dimensioni.
 
-\subsection{Assenza di controllo sui micro-flussi}
+\subsubsection{Architettura della Rete e Nodi}
 
-\begin{itemize}
-    \item I micro-flussi non vengono gestiti singolarmente
-    \item Un eccesso di traffico in un micro-flusso degrada la QoS dell’intera classe
-\end{itemize}
-
-\textbf{Osservazione:} è comunque necessaria una forma di traffic regulation a livello di micro-flusso, ma non è definita da DiffServ e viene implementata nelle edge network.
-
-\subsection{Architettura DiffServ}
-
-La regolazione del traffico avviene esclusivamente ai bordi della rete.
+L'architettura DiffServ divide la rete in due tipologie funzionali di router:
 
 \begin{itemize}
-    \item \textbf{Edge router}: classificazione e regolazione del traffico
-    \item \textbf{Core router}: forwarding differenziato su classi aggregate
+    \item \textbf{Edge Router:} situati ai margini del dominio DiffServ, eseguono classificazione, marcatura, policing e shaping del traffico a livello di micro-flusso. Verificano inoltre il rispetto degli \textit{Service Level Agreement} (SLA).
+    
+    \item \textbf{Core Router:} presenti all'interno della backbone, non mantengono stato dei flussi. Applicano solamente il \textbf{Per-Hop Behaviour (PHB)} associato al valore DSCP del pacchetto.
 \end{itemize}
+
+% DIAGRAMMA ARCHITETTURA DI RETE
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[
+    font=\sffamily,
+    box/.style={
+        draw,
+        minimum height=0.9cm,
+        align=center
+    }
+    ]
+    % Dimensioni
+    \def\W{12} % larghezza totale
+    \def\H{0.9}
+    % Riga 1
+    \draw (0,0) rectangle (\W,-\H);
+    \draw (0.9,0) -- (0.9,-\H);
+    \draw (2.2,0) -- (2.2,-\H);
+    \node at (0.45,-0.45) {\small Ver};
+    \node at (1.55,-0.45) {\small HLEN};
+    % Evidenziato in rosso
+    \draw[red, very thick] (2.2,0) rectangle (4.8,-\H);
+    \node at (3.5,-0.45) {\small TOS};
+    \node at (6.8,-0.45) {\small Total length};
+    % Riga 2
+    \draw (0,-\H) rectangle (\W,-2*\H);
+    \draw (4.8,-\H) -- (4.8,-2*\H);
+    \draw (7.0,-\H) -- (7.0,-2*\H);
+    \node at (2.4,-1.35) {\small \quad \quad  Fragment Identification};
+    \node at (5.9,-1.35) {\small \quad  Flags};
+    \node at (7.9,-1.35) {\small \quad \quad Frag. Offset};
+    % Riga 3
+    \draw (0,-2*\H) rectangle (\W,-3*\H);
+    \draw (2.2,-2*\H) -- (2.2,-3*\H);
+    \draw (4.8,-2*\H) -- (4.8,-3*\H);
+    \node at (1.1,-2.25) {\small TTL};
+    \node at (3.5,-2.25) {\small Protocol};
+    \node at (6.4,-2.25) {\small Header Checksum};
+    % Riga 4
+    \draw (0,-3*\H) rectangle (\W,-4*\H);
+    \node at (6,-3) {\small Source address};
+    % Riga 5
+    \draw (0,-4*\H) rectangle (\W,-5*\H);
+    \node at (6,-4) {\small Destination address};
+    % Riga 6 (Options + Padding)
+    % Rettangolo esterno completo della riga 6
+    \draw (0,-5*\H) rectangle (\W,-7*\H);
+    % Divisore verticale tra Options e Padding (a metà altezza, solo nella metà inferiore)
+    \draw (8.5,-6*\H) -- (8.5,-7*\H);
+    % Rettangolo Padding: metà destra, metà inferiore della riga 6
+    \draw (8.5,-6*\H) rectangle (\W,-7*\H);
+    % Label IP Options
+    \node at (4.2,-5.5) {\small IP Options (if any)};
+    \node at (4.2,-6.5) {\small IP Options (if any)};
+    % Label Padding
+    \node at (10.25,-5.85) {\small Padding};
+    % Payload
+    \draw[fill=gray!15] (0,-7*\H) rectangle (\W,-10*\H);
+    \node at (6,-7.5) {\small Dati (Payload)};
+    % Header title
+    \node[above] at (6,0) {\Large Header};
+    % 32 bit label
+    \node[right] at (\W, 0.5) {\small 32 bit};
+    % 20 BYTE indication
+    \draw[<->] (\W+0.7,0) -- (\W+0.7,-5*\H);
+    \node[right] at (\W+0.9,-2.5*\H) {\small 20 BYTE};
+    \end{tikzpicture}
+\end{figure}
+
+Nel backbone, quindi, il traffico viene trattato come un insieme di \textit{aggregati}, evitando operazioni costose di gestione per-flusso.
+
+\subsubsection{Il Campo Differentiated Services (DS)}
+
+DiffServ utilizza il byte precedentemente noto come \textbf{Type of Service (ToS)} nell'header IPv4, oggi denominato \textbf{DS Field}.
 
 \begin{center}
-\begin{tikzpicture}[node distance=2cm, every node/.style={font=\small}]
-\node (edge) [draw, rectangle] {Edge Router};
-\node (core) [draw, rectangle, right of=edge, xshift=3cm] {Core Router};
+\begin{tabular}{|c|c|}
+\hline
+DSCP (6 bit) & CU/ECN (2 bit) \\
+\hline
+\end{tabular}
+\end{center}
 
-\draw[->] (edge) -- node[above]{regulated traffic} (core);
+\begin{itemize}
+    \item \textbf{DSCP (Differentiated Services Code Point):} identifica il PHB da applicare al pacchetto.
+    \item \textbf{CU/ECN bits:} originariamente inutilizzati (\textit{Currently Unused}), oggi spesso impiegati per \textbf{Explicit Congestion Notification (ECN)}.
+\end{itemize}
+
+Il valore DSCP viene impostato dagli edge router e interpretato da tutti i router del dominio DiffServ.
+
+\subsubsection{Modello Funzionale di un Nodo DiffServ}
+
+Ogni pacchetto che entra in un dominio DiffServ attraversa diverse fasi funzionali.  
+Questo processo è fondamentale per garantire che il traffico immesso nella rete rispetti il profilo concordato nello SLA.
+
+% DIAGRAMMA FUNZIONALE DEL NODO
+\begin{center}
+\begin{tikzpicture}[
+    node distance=1cm, 
+    block/.style={draw, rectangle, minimum width=2cm, minimum height=1cm, align=center, fill=blue!5},
+    arrow/.style={->, >=stealth, thick}
+]
+    % Nodi
+    \node (in) {Pacchetti in ingresso};
+    \node[block, right=of in] (classifier) {Classifier};
+    \node[block, right=of classifier] (meter) {Meter};
+    \node[block, right=0.8cm of meter] (marker) {Marker};
+    \node[block, below=0.8cm of marker] (shaper) {Shaper /\\Dropper};
+    \node[block, right=0.8cm of marker] (scheduler) {Scheduler /\\Queuing};
+    \node (out) [right=of scheduler] {Uscita};
+
+    % Connessioni
+    \draw[arrow] (in) -- (classifier);
+    \draw[arrow] (classifier) -- (meter);
+    \draw[arrow] (meter) -- (marker);
+    \draw[arrow] (marker) -- (scheduler);
+    \draw[arrow] (marker) -- (shaper);
+    \draw[arrow] (shaper) -| (scheduler);
+    \draw[arrow] (scheduler) -- (out);
+
+    % Note esplicative
+    \node[below=0.1cm of classifier, font=\tiny] {Identifica il flusso};
+    \node[below=0.1cm of meter, font=\tiny] {Verifica il profilo};
 \end{tikzpicture}
 \end{center}
 
-\subsection{Differenziazione dei servizi}
-
-Il campo DS (Differentiated Services) dell’header IP viene utilizzato per distinguere le classi di servizio.
+\paragraph{Funzioni principali}
 
 \begin{itemize}
-    \item 6 bit definiscono il \textbf{DSCP (Differentiated Services Code Point)}
-    \item 2 bit rimanenti non utilizzati
+    \item \textbf{Classifier:} identifica i pacchetti in base a indirizzi IP, porte TCP/UDP, protocollo o interfaccia di ingresso e li associa a una classe di traffico.
+    
+    \item \textbf{Meter:} misura il traffico nel tempo confrontandolo con il profilo concordato (\textit{traffic profile}). Stabilisce se i pacchetti sono:
+    \begin{itemize}
+        \item \textit{in-profile}
+        \item \textit{out-of-profile}
+    \end{itemize}
+    
+    \item \textbf{Marker:} imposta o modifica il valore DSCP del pacchetto.
+    
+    \item \textbf{Shaper:} ritarda i pacchetti in eccesso per adattare il traffico ai limiti imposti.
+    
+    \item \textbf{Dropper (Policer):} elimina direttamente i pacchetti fuori profilo quando necessario.
+    
+    \item \textbf{Scheduler / Queuing:} decide l'ordine di trasmissione dei pacchetti secondo la politica QoS configurata.
 \end{itemize}
 
-Il DSCP determina il \textbf{Per-Hop Behaviour (PHB)} applicato ai pacchetti.
+\subsubsection{Per-Hop Behaviours (PHB)}
 
-\subsection{Edge Router in DiffServ}
+Il comportamento dei router DiffServ è definito tramite i \textbf{Per-Hop Behaviours (PHB)}, cioè le politiche di forwarding applicate a ciascuna classe.
 
-Gli edge router:
+\paragraph{Expedited Forwarding (EF)}
 
+L'\textbf{EF PHB} (RFC 2598) fornisce un servizio assimilabile a una linea dedicata:
 \begin{itemize}
-    \item Verificano la conformità del traffico agli SLA/TCA
-    \item Eseguono classificazione e marcatura DSCP
-    \item Applicano regolazione del traffico (policing/shaping)
+    \item bassa latenza;
+    \item jitter minimo;
+    \item perdita ridotta.
 \end{itemize}
 
-\begin{center}
-\begin{tikzpicture}[node distance=2.5cm]
-\node (in) [draw, rectangle] {Packet Flow};
-\node (clf) [draw, rectangle, right of=in] {Classifier};
-\node (reg) [draw, rectangle, right of=clf] {Regulator};
-\node (out) [draw, rectangle, right of=reg] {Regulated Flow};
-
-\draw[->] (in) -- (clf);
-\draw[->] (clf) -- (reg);
-\draw[->] (reg) -- (out);
-\end{tikzpicture}
-\end{center}
-
-\subsection{Core Router in DiffServ}
-
-I core router gestiscono \textbf{aggregati di traffico} (macro-flussi).
-
+È utilizzato per traffico real-time sensibile ai ritardi:
 \begin{itemize}
-    \item Non mantengono stato per singolo flusso
-    \item Applicano PHB ai pacchetti in base al DSCP
-    \item Le condizioni locali (es. congestione) influenzano il forwarding
+    \item VoIP;
+    \item videoconferenza;
+    \item traffico industriale critico.
 \end{itemize}
 
-\subsection{Per-Hop Behaviour (PHB)}
+Generalmente viene implementato tramite \textbf{Priority Queuing (PQ)}.
 
-I principali PHB sono:
+\paragraph{Assured Forwarding (AF)}
 
+L'\textbf{AF PHB} (RFC 2597) introduce:
 \begin{itemize}
-    \item \textbf{Expedited Forwarding (EF)}: bassa latenza
-    \item \textbf{Assured Forwarding (AF)}: garanzie di consegna
-    \item \textbf{Best Effort (BE)}: nessuna garanzia
+    \item 4 classi di forwarding;
+    \item 3 livelli di probabilità di scarto per ciascuna classe.
 \end{itemize}
 
-\subsection{Expedited Forwarding (EF, RFC 2598)}
-
+Ogni classe AF ha quindi tre livelli di \textit{Drop Precedence}:
 \begin{itemize}
-    \item Emula una linea dedicata (servizio a circuito)
-    \item Bassa perdita e bassa latenza
-    \item Traffico strettamente controllato
-    \item DSCP: \texttt{101110}
+    \item Low Drop;
+    \item Medium Drop;
+    \item High Drop.
 \end{itemize}
 
-\subsection{Assured Forwarding (AF, RFC 2597)}
+\paragraph{Codifiche DSCP delle classi AF}
 
-AF definisce:
+\begin{table}[h!]
+\centering
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{Classe} & \textbf{Low Drop} & \textbf{Medium Drop} & \textbf{High Drop} \\ \midrule
+\textbf{Class 1} & AF11 (001010) & AF12 (001100) & AF13 (001110) \\
+\textbf{Class 2} & AF21 (010010) & AF22 (010100) & AF23 (010110) \\
+\textbf{Class 3} & AF31 (011010) & AF32 (011100) & AF33 (011110) \\
+\textbf{Class 4} & AF41 (100010) & AF42 (100100) & AF43 (100110) \\ \bottomrule
+\end{tabular}
+\end{table}
 
+\paragraph{Best Effort (BE)}
+
+Il traffico \textbf{Best Effort} non riceve alcuna garanzia:
 \begin{itemize}
-    \item 4 classi di priorità
-    \item 3 livelli di probabilità di drop per classe
+    \item nessuna priorità;
+    \item nessuna banda minima;
+    \item nessuna protezione dalla congestione.
 \end{itemize}
 
-\textbf{Obiettivo:} evitare congestione tramite drop controllato dei pacchetti.
+È il comportamento standard della rete IP tradizionale.
 
-\subsubsection{Meccanismo di drop}
+\subsubsection{Gestione delle Code e Algoritmo RED}
 
-Per ogni classe si definiscono soglie:
+Per evitare il fenomeno del \textbf{Tail Drop}, DiffServ utilizza algoritmi di gestione attiva delle code (\textit{Active Queue Management}), come il \textbf{Random Early Detection (RED)}.
 
+L'idea è iniziare a scartare alcuni pacchetti prima che la coda sia completamente piena, evitando:
 \begin{itemize}
-    \item $min\_th_i$
-    \item $max\_th_i$
+    \item sincronizzazione globale delle connessioni TCP;
+    \item congestione improvvisa;
+    \item oscillazioni di throughput.
 \end{itemize}
 
+% DIAGRAMMA RED
 \begin{center}
 \begin{tikzpicture}[scale=1]
-\draw[->] (0,0) -- (6,0) node[right]{Occupazione coda};
-\draw[->] (0,0) -- (0,4);
-
-\draw (1,0) -- (1,3) node[above]{min\_th};
-\draw (4,0) -- (4,3) node[above]{max\_th};
-
-\draw[thick] (0,0.5) -- (1,0.5);
-\draw[thick] (1,0.5) -- (4,2);
-\draw[thick] (4,2) -- (6,3);
-
-\node at (2.5,3.5) {Probabilità di drop crescente};
+    \draw[->] (0,0) -- (6,0) node[right] {Occupazione Media Coda};
+    \draw[->] (0,0) -- (0,3.5) node[above] {Prob. Scarto ($P$)};
+    
+    \draw[dashed] (1.5,0) -- (1.5,0.5) node[below] {$min_{th}$};
+    \draw[dashed] (4,0) -- (4,2.5) node[below] {$max_{th}$};
+    
+    \draw[very thick, red] (0,0) -- (1.5,0) -- (4,2.5) -- (4,3.2) -- (5.5,3.2);
+    
+    \node[font=\scriptsize, align=center] at (0.75, -0.4) {No Drop};
+    \node[font=\scriptsize, align=center] at (2.75, 1.5) {Random\\Drop};
+    \node[font=\scriptsize, align=center] at (4.75, 3.4) {Mandatory\\Drop};
 \end{tikzpicture}
 \end{center}
 
-\textbf{Strategia:} Random Early Discard (RED)
-
-\subsection{Random Early Detection (RED)}
-
-RED evita il tail drop:
+\paragraph{Funzionamento del RED}
 
 \begin{itemize}
-    \item Il drop avviene prima che la coda sia piena
-    \item La probabilità di drop cresce con la dimensione della coda
+    \item \textbf{No Drop:} se l'occupazione media della coda è inferiore a $min_{th}$, i pacchetti vengono sempre accettati.
+    
+    \item \textbf{Random Drop:} tra $min_{th}$ e $max_{th}$, i pacchetti vengono scartati con probabilità crescente.
+    
+    \item \textbf{Mandatory Drop:} oltre $max_{th}$, lo scarto diventa sistematico.
 \end{itemize}
 
+\subsubsection{Assured Forwarding e Weighted RED (WRED)}
+
+L'Assured Forwarding viene generalmente implementato tramite una variante del RED chiamata:
+\begin{itemize}
+    \item \textbf{Weighted RED (WRED)}
+    \item oppure \textbf{Multi-RED}
+\end{itemize}
+
+In questo caso:
+\begin{itemize}
+    \item ogni classe AF possiede una propria coda;
+    \item all'interno della stessa coda vengono applicate soglie diverse in base alla \textit{Drop Precedence}.
+\end{itemize}
+
+% DIAGRAMMA WRED / MULTI-RED
 \begin{center}
-\begin{tikzpicture}
-\draw[->] (0,0) -- (6,0) node[right]{Occupazione coda};
-\draw[->] (0,0) -- (0,4) node[above]{Drop prob.};
-
-\draw (1,0) -- (2,1);
-\draw (2,1) -- (4,3);
-\draw (4,3) -- (5,4);
-
-\draw[dashed] (2,0) -- (2,1);
-\draw[dashed] (4,0) -- (4,3);
-
-\node at (3,4.2) {RED: aumento graduale della probabilità di drop};
+\begin{tikzpicture}[scale=0.8]
+    % Assi
+    \draw[->] (0,0) -- (10,0) node[right] {Occupazione Media Coda};
+    \draw[->] (0,0) -- (0,5) node[above] {Prob. Scarto ($P$)};
+    
+    % Curve
+    \draw[thick, green!60!black] (0,0) -- (6,0) -- (9,3) node[right, font=\scriptsize] {Low Drop (AFx1)};
+    \draw[thick, orange] (0,0) -- (4,0) -- (7.5,3.5) node[right, font=\scriptsize] {Med Drop (AFx2)};
+    \draw[thick, red] (0,0) -- (2,0) -- (5.5,4) node[right, font=\scriptsize] {High Drop (AFx3)};
+    
+    % Soglie
+    \draw[dashed, red!50] (2,0) -- (2,0.5) node[below=2pt, font=\tiny, black] {$min_{th3}$};
+    \draw[dashed, red!50] (5.5,0) -- (5.5,4) node[below=2pt, font=\tiny, black] {$max_{th3}$};
 \end{tikzpicture}
 \end{center}
 
-\subsection{Conclusione}
+\paragraph{Funzionamento del WRED}
 
 \begin{itemize}
-    \item DiffServ elimina lo stato per-flusso nei core router
-    \item Aumenta scalabilità e semplicità
-    \item La QoS è gestita in modo aggregato per classe
+    \item I pacchetti con \textbf{High Drop Precedence} (es. AF13) iniziano ad essere scartati molto presto.
+    
+    \item I pacchetti con \textbf{Medium Drop Precedence} hanno soglie intermedie.
+    
+    \item I pacchetti con \textbf{Low Drop Precedence} (es. AF11) vengono preservati il più possibile e scartati solo in condizioni di congestione elevata.
 \end{itemize}
 
-\begin{center}
-\begin{tikzpicture}
-\node[draw, rounded corners, fill=gray!10, inner sep=10pt] {
-\textbf{DiffServ $\rightarrow$ scalabile, leggero, QoS per classi (non per flusso)}
-};
-\end{tikzpicture}
-\end{center}
+Questo meccanismo consente di proteggere il traffico più importante all'interno della stessa classe di servizio.
 
+\subsubsection{Meccanismi di Scheduling}
+
+Per applicare i PHB, i router DiffServ combinano diversi algoritmi di scheduling:
+
+\begin{itemize}
+    \item \textbf{FIFO (First In First Out):} politica base senza priorità.
+    
+    \item \textbf{Priority Queuing (PQ):} le code ad alta priorità vengono servite per prime.
+    
+    \item \textbf{Weighted Fair Queuing (WFQ):} assegna banda proporzionale ai pesi delle code.
+    
+    \item \textbf{Class-Based WFQ (CBWFQ):} estende WFQ introducendo code per classi di traffico.
+\end{itemize}
+
+\subsubsection{Sintesi dei PHB}
+
+\begin{table}[h!]
+\centering
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Servizio} & \textbf{PHB} & \textbf{Meccanismo di Coda} & \textbf{Obiettivo} \\ \midrule
+\textbf{Premium} & EF (Expedited) & Priority Queuing (PQ) & Latenza minima, jitter basso \\
+\textbf{Mission-Critical} & AF (Assured) & WRED + WFQ & Banda garantita, scarto controllato \\
+\textbf{Standard} & BE (Best Effort) & FIFO / Tail Drop & Nessuna garanzia \\ \bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{Vantaggi e Limiti di DiffServ}
+
+\paragraph{Vantaggi}
+\begin{itemize}
+    \item Elevata scalabilità;
+    \item basso overhead nei router core;
+    \item implementazione relativamente semplice;
+    \item compatibilità con le backbone ISP moderne.
+\end{itemize}
+
+\paragraph{Limiti}
+\begin{itemize}
+    \item Nessuna garanzia rigorosa end-to-end;
+    \item dipendenza dagli SLA tra domini amministrativi;
+    \item possibile starvation delle classi basse in caso di configurazioni errate.
+\end{itemize}
+
+DiffServ rappresenta oggi il modello QoS dominante nelle reti IP moderne grazie al buon compromesso tra complessità, costo e scalabilità.
+
+\section{VoIP}
 \end{document}
 
