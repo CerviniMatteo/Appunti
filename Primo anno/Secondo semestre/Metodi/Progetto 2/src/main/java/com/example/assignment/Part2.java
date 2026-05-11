@@ -1,4 +1,4 @@
-package com.example.lib;
+package com.example.assignment;
 
 import com.example.UI.IntegersPicker;
 import com.example.lib.utils.ArrayUtils;
@@ -12,9 +12,8 @@ import static com.example.lib.constants.ProjectHelperConstants.*;
 import static com.example.lib.utils.ArrayUtils.toDoubleArray;
 import static com.example.lib.utils.ImageUtils.*;
 
-public class ProjectHelper {
+public class Part2 {
 
-    static String image;
     // =========================
     // ENCODE
     // =========================
@@ -61,7 +60,7 @@ public class ProjectHelper {
     // =========================
 
     private static void compressBlock(int[][] signal, int i, int j, int F, int d) {
-        double[][] block = new double[F][F];
+        double[][] block;
         int[][] integerBlock = new int[F][F];
 
         DoubleDCT_2D dct = new DoubleDCT_2D(F, F);

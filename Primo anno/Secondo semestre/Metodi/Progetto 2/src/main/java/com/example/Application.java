@@ -1,24 +1,27 @@
 package com.example;
 
-import com.example.UI.ImagePicker;
-import com.example.lib.ProjectHelper;
+import com.example.assignment.Part1;
 
 public class Application {
 
     public static void main(String[] args) {
 
-        ImagePicker picker = new ImagePicker();
+        Part1 part1 = new Part1();
+
+        int[] sizes = {8, 16, 32, 64, 128, 256, 512, 1048};
+        part1.benchmark(sizes);
+
+       /*ImagePicker picker = new ImagePicker();
 
         picker.subscribe(imageInfo -> {
 
             System.out.println("Image arrived!");
 
-            ProjectHelper projectHelper = new ProjectHelper();
+            Part2 part2 = new Part2();
 
-            projectHelper.compress(imageInfo);
+            part2.compress(imageInfo);
         });
 
-        picker.showUI();
-
+        picker.showUI();*/
     }
 }

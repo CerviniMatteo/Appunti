@@ -8,7 +8,7 @@ public class DCT {
     // =========================================================
     // DCT 2D
     // =========================================================
-    public static SimpleMatrix DCT2(SimpleMatrix signal) {
+    public SimpleMatrix DCT2(SimpleMatrix signal) {
 
             int n = signal.getNumRows();
             int m = signal.getNumCols();
@@ -24,7 +24,7 @@ public class DCT {
     // =========================================================
     // IDCT 2D
     // =========================================================
-    public static SimpleMatrix IDCT2(SimpleMatrix signal) {
+    public SimpleMatrix IDCT2(SimpleMatrix signal) {
         int n = signal.getNumRows();
         int m = signal.getNumCols();
 
@@ -37,7 +37,7 @@ public class DCT {
     // =========================================================
     // D MATRIX
     // =========================================================
-    private static SimpleMatrix computeDMatrix(int size) {
+    private SimpleMatrix computeDMatrix(int size) {
 
         double[][] D = new double[size][size];
 

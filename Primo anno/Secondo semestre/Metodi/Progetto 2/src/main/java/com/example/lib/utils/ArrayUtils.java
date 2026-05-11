@@ -3,19 +3,21 @@ package com.example.lib.utils;
 import org.apache.commons.math3.analysis.UnivariateFunction;
 import org.ejml.simple.SimpleMatrix;
 
+import java.util.Arrays;
+
 public class ArrayUtils {
 
-    public static int[][] toIntArray(SimpleMatrix m) {
+    public static double[][] toDoubleArray(SimpleMatrix m) {
 
         int rows = m.getNumRows();
         int cols = m.getNumCols();
 
-        int[][] out = new int[rows][cols];
+        double[][] out = new double[rows][cols];
 
         for (int i = 0; i < rows; i++) {
             for (int j = 0; j < cols; j++) {
 
-                out[i][j] = (int) Math.round(m.get(i, j));
+                out[i][j] = Math.round(m.get(i, j));
             }
         }
 
@@ -51,6 +53,17 @@ public class ArrayUtils {
         return convertedArray;
     }
 
+    public static double[][] deepCopy(double[][] original) {
+
+        double[][] copy = new double[original.length][];
+
+        for (int i = 0; i < original.length; i++) {
+            copy[i] = Arrays.copyOf(original[i], original[i].length);
+        }
+
+        return copy;
+    }
+
 
     public static void shiftBlockBy255(int[][] block) {
         for (int y = 0; y < block.length; y++) {
@@ -58,5 +71,21 @@ public class ArrayUtils {
                 block[y][x] = Math.max(0, Math.min(255, block[y][x]));
             }
         }
+    }
+
+    public static boolean equalsWithTolerance(
+            double[][] a,
+            double[][] b,
+            double eps
+    ) {
+        for (int i = 0; i < a.length; i++) {
+            for (int j = 0; j < a[i].length; j++) {
+
+                if (Math.abs(a[i][j] - b[i][j]) > eps) {
+                    return false;
+                }
+            }
+        }
+        return true;
     }
 }
