@@ -4,6 +4,8 @@ import com.example.UI.ImagePicker;
 import com.example.assignment.Part1;
 import com.example.assignment.Part2;
 
+import static com.example.lib.constants.ProjectHelperConstants.IMG_ARRIVED;
+
 /**
  * Main entry point for the DCT-based image processing application.
  * <p>
@@ -46,7 +48,7 @@ public class Application {
 
        ImagePicker picker = new ImagePicker();
         picker.subscribe(imageInfo -> {
-            System.out.println("Image arrived!");
+            System.out.println(IMG_ARRIVED);
             Part2 part2 = new Part2();
             part2.compress(imageInfo);
         });

@@ -1,6 +1,7 @@
 package com.example.lib.constants;
 
 public class ProjectHelperConstants {
+    public final static String IMG_ARRIVED = "Image arrived!";
     public final static String COMPRESSING = "Compressing image: ";
     public final static String WORKING_WITH = "Working with a windows size of: ";
     public final static String COMPRESSION_FACTOR = " and a compression factor of: ";
