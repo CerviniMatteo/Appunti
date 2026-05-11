@@ -1,0 +1,127 @@
+<svg width="800" height="560" viewBox="0 0 800 560" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M2 1L8 5L2 9" fill="none" stroke="#000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <!-- ===== BLOCK DIAGRAM ===== -->
+  <line x1="20" y1="36" x2="88" y2="36" stroke="#000" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <rect x="90" y="18" width="110" height="36" rx="6" fill="#dce9f8" stroke="#2255aa" stroke-width="1"/>
+  <text x="145" y="36" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="bold" fill="#000">Sampler</text>
+  <line x1="200" y1="36" x2="248" y2="36" stroke="#000" stroke-width="1.2"/>
+  <g stroke="#000" stroke-width="1.1" fill="none">
+    <line x1="210" y1="36" x2="210" y2="23"/>
+    <line x1="220" y1="36" x2="220" y2="18"/>
+    <line x1="230" y1="36" x2="230" y2="24"/>
+    <line x1="240" y1="36" x2="240" y2="20"/>
+  </g>
+  <line x1="250" y1="36" x2="298" y2="36" stroke="#000" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <rect x="300" y="18" width="120" height="36" rx="6" fill="#dce9f8" stroke="#2255aa" stroke-width="1"/>
+  <text x="360" y="36" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="bold" fill="#000">Quantizer</text>
+  <line x1="420" y1="36" x2="510" y2="36" stroke="#000" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <text x="464" y="28" text-anchor="middle" font-size="11" fill="#000">…01110100…</text>
+
+  <!-- ===== QUANTIZATION CHART ===== -->
+  <!-- Axes -->
+  <line x1="430" y1="80" x2="430" y2="460" stroke="#000" stroke-width="1" marker-end="url(#arrow)"/>
+  <line x1="420" y1="450" x2="790" y2="450" stroke="#000" stroke-width="1" marker-end="url(#arrow)"/>
+  <text x="784" y="464" font-size="11" fill="#000">Time</text>
+
+  <!-- level spacing: (450-90)/15 = 24px per level -->
+  <!-- y(level n) = 450 - n*24 -->
+  <!-- Binary labels -->
+  <g font-size="10" fill="#000">
+    <text x="425" y="453" text-anchor="end">0000</text>
+    <text x="425" y="429" text-anchor="end">0001</text>
+    <text x="425" y="405" text-anchor="end">0010</text>
+    <text x="425" y="381" text-anchor="end">0011</text>
+    <text x="425" y="357" text-anchor="end">0100</text>
+    <text x="425" y="333" text-anchor="end">0101</text>
+    <text x="425" y="309" text-anchor="end">0110</text>
+    <text x="425" y="285" text-anchor="end">0111</text>
+    <text x="425" y="261" text-anchor="end">1000</text>
+    <text x="425" y="237" text-anchor="end">1001</text>
+    <text x="425" y="213" text-anchor="end">1010</text>
+    <text x="425" y="189" text-anchor="end">1011</text>
+    <text x="425" y="165" text-anchor="end">1100</text>
+    <text x="425" y="141" text-anchor="end">1101</text>
+    <text x="425" y="117" text-anchor="end">1110</text>
+    <text x="425" y="93" text-anchor="end">1111</text>
+  </g>
+
+  <!-- Numeric labels right side -->
+  <g font-size="10" fill="#000" text-anchor="start">
+    <text x="434" y="453">0</text>
+    <text x="434" y="429">1</text>
+    <text x="434" y="405">2</text>
+    <text x="434" y="381">3</text>
+    <text x="434" y="357">4</text>
+    <text x="434" y="333">5</text>
+    <text x="434" y="309">6</text>
+    <text x="434" y="285">7</text>
+    <text x="434" y="261">8</text>
+    <text x="434" y="237">9</text>
+    <text x="434" y="213">10</text>
+    <text x="434" y="189">11</text>
+    <text x="434" y="165">12</text>
+    <text x="434" y="141">13</text>
+    <text x="434" y="117">14</text>
+    <text x="434" y="93">15</text>
+  </g>
+
+  <!-- header labels -->
+  <text x="390" y="68" font-size="10" fill="#000">Binary equivalent</text>
+  <text x="400" y="80" font-size="10" fill="#000">Analog</text>
+
+  <!-- dashed reference lines at levels 6,8,12 -->
+  <line x1="430" y1="306" x2="780" y2="306" stroke="#000" stroke-width="0.4" stroke-dasharray="3 3" opacity="0.4"/>
+  <line x1="430" y1="258" x2="780" y2="258" stroke="#000" stroke-width="0.4" stroke-dasharray="3 3" opacity="0.4"/>
+  <line x1="430" y1="162" x2="780" y2="162" stroke="#000" stroke-width="0.4" stroke-dasharray="3 3" opacity="0.4"/>
+
+  <!-- Continuous analog signal (red) -->
+  <!-- rises from level ~6 (y=306) to level ~12 (y=162), then falls to level ~4 (y=354) -->
+  <path d="M435,306 C455,306 465,220 490,195 C515,170 535,158 555,163
+           C575,168 595,210 615,245 C635,280 650,320 670,352
+           C690,384 710,410 730,408 C750,406 762,390 775,385"
+        fill="none" stroke="#cc2222" stroke-width="1.8"/>
+  <text x="560" y="148" text-anchor="middle" font-size="10" fill="#000">Continuous analog signal</text>
+  <line x1="530" y1="150" x2="510" y2="163" stroke="#000" stroke-width="0.5" stroke-dasharray="2 2" fill="none"/>
+
+  <!-- Staircase approximation (teal) -->
+  <path d="M435,306
+    H452 V282 H468 V258 H484 V234 H498 V210 H512 V186 H526 V162
+    H540 V186 H554 V210 H566 V234 H578 V258 H590 V282 H602 V306
+    H616 V330 H630 V354 H644 V378 H660 V402 H780"
+        fill="none" stroke="#0f6e56" stroke-width="1.5"/>
+  <text x="700" y="128" text-anchor="middle" font-size="10" fill="#000">Stairstep</text>
+  <text x="700" y="140" text-anchor="middle" font-size="10" fill="#000">approximation</text>
+  <text x="700" y="152" text-anchor="middle" font-size="10" fill="#000">of analog signal</text>
+
+  <!-- Sample arrows -->
+  <g stroke="#000" stroke-width="1.1" fill="none">
+    <line x1="452" y1="450" x2="452" y2="285" marker-end="url(#arrow)"/>
+    <line x1="468" y1="450" x2="468" y2="261" marker-end="url(#arrow)"/>
+    <line x1="484" y1="450" x2="484" y2="237" marker-end="url(#arrow)"/>
+    <line x1="498" y1="450" x2="498" y2="213" marker-end="url(#arrow)"/>
+    <line x1="512" y1="450" x2="512" y2="189" marker-end="url(#arrow)"/>
+    <line x1="526" y1="450" x2="526" y2="165" marker-end="url(#arrow)"/>
+    <line x1="540" y1="450" x2="540" y2="165" marker-end="url(#arrow)"/>
+    <line x1="554" y1="450" x2="554" y2="189" marker-end="url(#arrow)"/>
+    <line x1="566" y1="450" x2="566" y2="213" marker-end="url(#arrow)"/>
+    <line x1="578" y1="450" x2="578" y2="237" marker-end="url(#arrow)"/>
+    <line x1="590" y1="450" x2="590" y2="261" marker-end="url(#arrow)"/>
+    <line x1="602" y1="450" x2="602" y2="285" marker-end="url(#arrow)"/>
+    <line x1="616" y1="450" x2="616" y2="309" marker-end="url(#arrow)"/>
+    <line x1="630" y1="450" x2="630" y2="333" marker-end="url(#arrow)"/>
+    <line x1="644" y1="450" x2="644" y2="357" marker-end="url(#arrow)"/>
+    <line x1="660" y1="450" x2="660" y2="381" marker-end="url(#arrow)"/>
+  </g>
+
+  <!-- ===== BOTTOM BANNER ===== -->
+  <rect x="30" y="490" width="740" height="34" rx="6" fill="#fde8a0" stroke="#c8a000" stroke-width="0.8"/>
+  <text x="400" y="511" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="bold" fill="#3a2800">High quality, low complexity, low delay, robustness to background noise</text>
+
+  <!-- Attribution -->
+  <text x="400" y="545" text-anchor="middle" font-size="10" font-style="italic" fill="#555">M. Savi – Telecommunication Systems and Services</text>
+</svg>

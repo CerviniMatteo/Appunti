@@ -1,0 +1,107 @@
+%% Creator: Inkscape 1.4.3 (0d15f75042, 2025-12-25), www.inkscape.org
+%% PDF/EPS/PS + LaTeX output extension by Johan Engelen, 2010
+%% Accompanies image file 'quantization.pdf' (pdf, eps, ps)
+%%
+%% To include the image in your LaTeX document, write
+%%   \input{<filename>.pdf_tex}
+%%  instead of
+%%   \includegraphics{<filename>.pdf}
+%% To scale the image, write
+%%   \def\svgwidth{<desired width>}
+%%   \input{<filename>.pdf_tex}
+%%  instead of
+%%   \includegraphics[width=<desired width>]{<filename>.pdf}
+%%
+%% Images with a different path to the parent latex file can
+%% be accessed with the `import' package (which may need to be
+%% installed) using
+%%   \usepackage{import}
+%% in the preamble, and then including the image with
+%%   \import{<path to file>}{<filename>.pdf_tex}
+%% Alternatively, one can specify
+%%   \graphicspath{{<path to file>/}}
+%% 
+%% For more information, please see info/svg-inkscape on CTAN:
+%%   http://tug.ctan.org/tex-archive/info/svg-inkscape
+%%
+\begingroup%
+  \makeatletter%
+  \providecommand\color[2][]{%
+    \errmessage{(Inkscape) Color is used for the text in Inkscape, but the package 'color.sty' is not loaded}%
+    \renewcommand\color[2][]{}%
+  }%
+  \providecommand\transparent[1]{%
+    \errmessage{(Inkscape) Transparency is used (non-zero) for the text in Inkscape, but the package 'transparent.sty' is not loaded}%
+    \renewcommand\transparent[1]{}%
+  }%
+  \providecommand\rotatebox[2]{#2}%
+  \newcommand*\fsize{\dimexpr\f@size pt\relax}%
+  \newcommand*\lineheight[1]{\fontsize{\fsize}{#1\fsize}\selectfont}%
+  \ifx\svgwidth\undefined%
+    \setlength{\unitlength}{591.66151428bp}%
+    \ifx\svgscale\undefined%
+      \relax%
+    \else%
+      \setlength{\unitlength}{\unitlength * \real{\svgscale}}%
+    \fi%
+  \else%
+    \setlength{\unitlength}{\svgwidth}%
+  \fi%
+  \global\let\svgwidth\undefined%
+  \global\let\svgscale\undefined%
+  \makeatother%
+  \begin{picture}(1,0.67171011)%
+    \lineheight{1}%
+    \setlength\tabcolsep{0pt}%
+    \put(0,0){\includegraphics[width=\unitlength,page=1]{quantization.pdf}}%
+    \put(0.15845208,0.6482592){\color[rgb]{0,0,0}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}\textbf{Sampler}\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=2]{quantization.pdf}}%
+    \put(0.43098967,0.6482592){\color[rgb]{0,0,0}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}\textbf{Quantizer}\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=3]{quantization.pdf}}%
+    \put(0.5628218,0.65840013){\color[rgb]{0,0,0}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}…01110100…\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=4]{quantization.pdf}}%
+    \put(0.96845914,0.10571926){\color[rgb]{0,0,0}\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}Time\end{tabular}}}}%
+    \put(0.51338475,0.11966304){\makebox(0,0)[rt]{\lineheight{1.25}\smash{\begin{tabular}[t]{r}0000\end{tabular}}}}%
+    \put(0.51338475,0.15008584){\makebox(0,0)[rt]{\lineheight{1.25}\smash{\begin{tabular}[t]{r}0001\end{tabular}}}}%
+    \put(0.51338475,0.18050865){\makebox(0,0)[rt]{\lineheight{1.25}\smash{\begin{tabular}[t]{r}0010\end{tabular}}}}%
+    \put(0.51338475,0.21093145){\makebox(0,0)[rt]{\lineheight{1.25}\smash{\begin{tabular}[t]{r}0011\end{tabular}}}}%
+    \put(0.51338475,0.24135425){\makebox(0,0)[rt]{\lineheight{1.25}\smash{\begin{tabular}[t]{r}0100\end{tabular}}}}%
+    \put(0.51338475,0.27177705){\makebox(0,0)[rt]{\lineheight{1.25}\smash{\begin{tabular}[t]{r}0101\end{tabular}}}}%
+    \put(0.51338475,0.30219985){\makebox(0,0)[rt]{\lineheight{1.25}\smash{\begin{tabular}[t]{r}0110\end{tabular}}}}%
+    \put(0.51338475,0.33262265){\makebox(0,0)[rt]{\lineheight{1.25}\smash{\begin{tabular}[t]{r}0111\end{tabular}}}}%
+    \put(0.51338475,0.36304545){\makebox(0,0)[rt]{\lineheight{1.25}\smash{\begin{tabular}[t]{r}1000\end{tabular}}}}%
+    \put(0.51338475,0.39346825){\makebox(0,0)[rt]{\lineheight{1.25}\smash{\begin{tabular}[t]{r}1001\end{tabular}}}}%
+    \put(0.51338475,0.42389105){\makebox(0,0)[rt]{\lineheight{1.25}\smash{\begin{tabular}[t]{r}1010\end{tabular}}}}%
+    \put(0.51338475,0.45431385){\makebox(0,0)[rt]{\lineheight{1.25}\smash{\begin{tabular}[t]{r}1011\end{tabular}}}}%
+    \put(0.51338475,0.48473665){\makebox(0,0)[rt]{\lineheight{1.25}\smash{\begin{tabular}[t]{r}1100\end{tabular}}}}%
+    \put(0.51338475,0.51515945){\makebox(0,0)[rt]{\lineheight{1.25}\smash{\begin{tabular}[t]{r}1101\end{tabular}}}}%
+    \put(0.51338475,0.54558225){\makebox(0,0)[rt]{\lineheight{1.25}\smash{\begin{tabular}[t]{r}1110\end{tabular}}}}%
+    \put(0.51338475,0.57600505){\makebox(0,0)[rt]{\lineheight{1.25}\smash{\begin{tabular}[t]{r}1111\end{tabular}}}}%
+    \put(0.5247933,0.11966304){\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}0\end{tabular}}}}%
+    \put(0.5247933,0.15008584){\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}1\end{tabular}}}}%
+    \put(0.5247933,0.18050865){\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}2\end{tabular}}}}%
+    \put(0.5247933,0.21093145){\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}3\end{tabular}}}}%
+    \put(0.5247933,0.24135425){\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}4\end{tabular}}}}%
+    \put(0.5247933,0.27177705){\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}5\end{tabular}}}}%
+    \put(0.5247933,0.30219985){\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}6\end{tabular}}}}%
+    \put(0.5247933,0.33262265){\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}7\end{tabular}}}}%
+    \put(0.5247933,0.36304545){\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}8\end{tabular}}}}%
+    \put(0.5247933,0.39346825){\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}9\end{tabular}}}}%
+    \put(0.5247933,0.42389105){\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}10\end{tabular}}}}%
+    \put(0.5247933,0.45431385){\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}11\end{tabular}}}}%
+    \put(0.5247933,0.48473665){\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}12\end{tabular}}}}%
+    \put(0.5247933,0.51515945){\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}13\end{tabular}}}}%
+    \put(0.5247933,0.54558225){\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}14\end{tabular}}}}%
+    \put(0.5247933,0.57600505){\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}15\end{tabular}}}}%
+    \put(0.46901817,0.60769546){\color[rgb]{0,0,0}\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}Binary equivalent\end{tabular}}}}%
+    \put(0.48169434,0.59248406){\color[rgb]{0,0,0}\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}Analog\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=5]{quantization.pdf}}%
+    \put(0.684513,0.50628613){\color[rgb]{0,0,0}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}Continuous analog signal\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=6]{quantization.pdf}}%
+    \put(0.86197934,0.53163846){\color[rgb]{0,0,0}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}Stairstep\end{tabular}}}}%
+    \put(0.86197934,0.51642706){\color[rgb]{0,0,0}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}approximation\end{tabular}}}}%
+    \put(0.86197933,0.50121566){\color[rgb]{0,0,0}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}of analog signal\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=7]{quantization.pdf}}%
+    \put(0.48169434,0.04614128){\color[rgb]{0.22745098,0.15686275,0}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}\textbf{High quality}\textbf{, }\textbf{low complexity}\textbf{, }\textbf{low delay}\textbf{, }\textbf{robustness to background noise}\end{tabular}}}}%
+  \end{picture}%
+\endgroup%

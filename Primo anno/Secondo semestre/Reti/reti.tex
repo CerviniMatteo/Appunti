@@ -47,6 +47,9 @@
 \definecolor{tddGradEnd}{RGB}{0,200,160}
 \definecolor{iporiginal}{RGB}{255, 204, 0}       % giallo
 \definecolor{ipencapsulated}{RGB}{0, 153, 255}   % blu
+\definecolor{slideblue}{RGB}{30,80,160}
+\definecolor{banneryellow}{RGB}{250,200,80}
+\definecolor{bannertext}{RGB}{58,40,0}
 
 % Section numbering depth
 \setcounter{secnumdepth}{3}
@@ -6615,6 +6618,831 @@ Per applicare i PHB, i router DiffServ combinano diversi algoritmi di scheduling
 
 DiffServ rappresenta oggi il modello QoS dominante nelle reti IP moderne grazie al buon compromesso tra complessità, costo e scalabilità.
 
-\section{VoIP}
+\section{Voice over IP (VoIP)}
+
+Il termine \textbf{Voice over IP (VoIP)} indica una tecnologia che consente di effettuare chiamate vocali utilizzando la rete Internet, invece della rete telefonica tradizionale denominata \textbf{Public Switched Telephone Network (PSTN)}.
+
+La differenza principale tra le due tecnologie riguarda il metodo di trasmissione:
+
+\begin{itemize}
+    \item La rete PSTN è una rete \textbf{circuit-switched} (a commutazione di circuito), nella quale viene instaurato un circuito dedicato tra i due utenti per tutta la durata della chiamata.
+    
+    \item Internet, invece, è una rete \textbf{packet-switched} (a commutazione di pacchetto), in cui le informazioni vengono suddivise in pacchetti trasmessi indipendentemente.
+\end{itemize}
+
+Nel VoIP la voce viene:
+\begin{enumerate}
+    \item digitalizzata;
+    \item compressa tramite codec vocali;
+    \item suddivisa in pacchetti IP;
+    \item trasmessa attraverso la rete Internet.
+\end{enumerate}
+
+Nella rete PSTN tradizionale, la trasmissione analogica è ancora presente nell’ultimo tratto della connessione verso l’utente, detto \textbf{last mile}, tramite il servizio \textbf{Plain Old Telephone Service (POTS)}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{images/VoIP.png}
+    
+\end{figure}
+
+\subsection{Operatori VoIP}
+
+Gli operatori VoIP possono essere classificati in due categorie principali:
+
+\begin{itemize}
+    \item \textbf{Over-The-Top VoIP (OTT VoIP)}: servizi che operano sopra la rete Internet pubblica senza controllare direttamente l’infrastruttura di rete.
+    
+    Esempi:
+    \begin{itemize}
+        \item Skype
+        \item WhatsApp Call
+        \item Zoom
+        \item Discord
+    \end{itemize}
+    
+    \item \textbf{Operatori di rete che adottano VoIP}: provider telefonici che integrano il VoIP all’interno delle proprie infrastrutture.
+\end{itemize}
+
+\subsection{Tipologie di comunicazione VoIP}
+
+Le comunicazioni VoIP possono avvenire in tre modalità principali.
+
+\subsubsection{VoIP--VoIP}
+
+La comunicazione avviene tra due terminali compatibili con VoIP, ad esempio:
+
+\begin{itemize}
+    \item PC;
+    \item smartphone;
+    \item telefoni IP;
+    \item softphone.
+\end{itemize}
+
+In questo caso:
+\begin{itemize}
+    \item tutta la comunicazione attraversa Internet;
+    \item la rete PSTN viene completamente bypassata.
+\end{itemize}
+
+\paragraph{Terminali adattati}
+
+Anche telefoni tradizionali PSTN possono essere utilizzati tramite adattatori VoIP, chiamati spesso:
+
+\begin{itemize}
+    \item ATA (Analog Telephone Adapter);
+    \item VoIP box.
+\end{itemize}
+
+L’adattatore converte il segnale analogico in pacchetti IP.
+
+\subsubsection{VoIP--PSTN}
+
+La comunicazione avviene tra:
+
+\begin{itemize}
+    \item un terminale VoIP;
+    \item un telefono tradizionale PSTN.
+\end{itemize}
+
+È necessario un punto di \textbf{interworking} tra:
+\begin{itemize}
+    \item rete IP;
+    \item rete telefonica tradizionale.
+\end{itemize}
+
+Questo compito è svolto da gateway VoIP-PSTN.
+
+\subsubsection{VoIP--Rete Mobile}
+
+La comunicazione avviene tra:
+\begin{itemize}
+    \item un dispositivo VoIP;
+    \item un telefono cellulare.
+\end{itemize}
+
+Anche in questo caso è necessario un sistema di interconnessione tra:
+\begin{itemize}
+    \item rete IP;
+    \item rete mobile.
+\end{itemize}
+
+Oggi questa integrazione è molto diffusa grazie alle reti:
+\begin{itemize}
+    \item 4G LTE;
+    \item 5G;
+    \item VoLTE (Voice over LTE).
+\end{itemize}
+
+\subsection{Perché utilizzare il VoIP}
+
+L’integrazione tra telefonia e reti IP permette di realizzare un sistema globale di comunicazione digitale.
+
+Poiché Internet rappresenta la rete dati universale, il VoIP consente:
+\begin{itemize}
+    \item convergenza tra voce e dati;
+    \item riduzione dei costi;
+    \item maggiore flessibilità dei servizi.
+\end{itemize}
+
+\subsubsection{Vantaggi per gli operatori}
+
+L’adozione del VoIP offre diversi vantaggi agli operatori di rete:
+
+\begin{itemize}
+    \item unificazione della gestione di voce e dati;
+    \item semplificazione dell’infrastruttura;
+    \item minori costi hardware;
+    \item maggiore facilità nello sviluppo di nuovi servizi;
+    \item migliore scalabilità della rete.
+\end{itemize}
+
+Inoltre, le reti IP moderne consentono una gestione centralizzata e virtualizzata dei servizi telefonici.
+
+\subsubsection{Vantaggi per gli utenti}
+
+Per gli utenti finali il VoIP introduce funzionalità avanzate:
+
+\begin{itemize}
+    \item inoltro intelligente delle chiamate;
+    \item voicemail integrata;
+    \item videoconferenze;
+    \item condivisione di file durante la chiamata;
+    \item integrazione con e-mail e messaggistica;
+    \item multi-device communication.
+\end{itemize}
+
+Un ulteriore vantaggio è che l’identità telefonica viene separata dalla posizione fisica dell’utente.
+
+Ciò permette:
+\begin{itemize}
+    \item portabilità del numero;
+    \item utilizzo dello stesso account su dispositivi differenti;
+    \item reperibilità indipendente dalla rete utilizzata.
+\end{itemize}
+
+\subsubsection{Qualità della comunicazione VoIP}
+
+La qualità delle chiamate VoIP dipende da diversi fattori della rete IP:
+
+\begin{itemize}
+    \item \textbf{latenza}: ritardo nella trasmissione;
+    \item \textbf{jitter}: variazione del ritardo tra pacchetti consecutivi;
+    \item \textbf{packet loss}: perdita di pacchetti;
+    \item \textbf{banda disponibile}.
+\end{itemize}
+
+Per migliorare la qualità vengono utilizzati:
+\begin{itemize}
+    \item codec efficienti;
+    \item buffer anti-jitter;
+    \item tecniche di Quality of Service (QoS).
+\end{itemize}
+
+\subsubsection{Codec vocali}
+
+I codec sono algoritmi utilizzati per comprimere la voce digitale.
+
+Tra i più diffusi:
+
+\begin{itemize}
+    \item \textbf{G.711}: alta qualità, elevato consumo di banda;
+    \item \textbf{G.729}: compressione elevata;
+    \item \textbf{Opus}: moderno, efficiente e molto usato nelle applicazioni WebRTC.
+\end{itemize}
+
+\subsection{Protocolli principali}
+
+Il VoIP utilizza differenti protocolli di rete:
+
+\begin{itemize}
+    \item \textbf{SIP (Session Initiation Protocol)}:
+    usato per instaurare, modificare e terminare le chiamate;
+    
+    \item \textbf{RTP (Real-time Transport Protocol)}:
+    usato per il trasporto del flusso audio/video;
+    
+    \item \textbf{RTCP (RTP Control Protocol)}:
+    usato per monitorare la qualità della trasmissione.
+\end{itemize}
+
+\subsection{Aspetti principali dello studio del VoIP}
+
+Gli aspetti fondamentali del VoIP includono:
+
+\begin{enumerate}
+    \item codifica della voce;
+    \item degradazione della qualità;
+    \item protocolli di segnalazione;
+    \item gestione della QoS;
+    \item sicurezza delle comunicazioni;
+    \item interoperabilità con PSTN e reti mobili.
+\end{enumerate}
+
+\subsection{Codifica della voce (Voice Encoding)}
+
+La \textbf{voice encoding} rappresenta il processo di trasformazione del segnale vocale analogico in una rappresentazione digitale, cioè in un \textbf{bit stream}.
+
+\subsubsection{Definizione e obiettivo}
+
+La codifica della voce consiste nella trasformazione del segnale audio in forma digitale al fine di:
+\begin{itemize}
+    \item consentire la trasmissione su reti IP;
+    \item ridurre la quantità di dati necessari;
+    \item mantenere una qualità accettabile del segnale riprodotto.
+\end{itemize}
+
+La rappresentazione ottenuta può essere più o meno fedele rispetto al segnale originale, in funzione del tipo di codec utilizzato.
+
+\subsubsection{Caratteristiche del segnale vocale}
+
+Il segnale vocale umano presenta le seguenti caratteristiche:
+
+\begin{itemize}
+    \item lo spettro in frequenza può estendersi fino a circa \textbf{20 kHz};
+    \item tuttavia, la maggior parte dell’energia del parlato è concentrata sotto i \textbf{4 kHz}.
+\end{itemize}
+
+Questo aspetto è fondamentale nella progettazione dei sistemi di telefonia, poiché consente di limitare la banda necessaria senza compromettere eccessivamente l’intelligibilità della voce.
+
+\subsubsection{Qualità della riproduzione e applicazioni}
+
+La qualità della riproduzione del segnale dipende dalla banda e dalla precisione della codifica:
+
+\begin{itemize}
+    \item \textbf{22 kHz (CD quality)}:
+    \begin{itemize}
+        \item riproduzione perfetta del segnale;
+        \item utilizzata in applicazioni multimediali.
+    \end{itemize}
+    
+    \item \textbf{4 kHz (telefonia tradizionale)}:
+    \begin{itemize}
+        \item riproduzione sufficiente per la comprensione del parlato;
+        \item utilizzata nei sistemi di telefonia classica.
+    \end{itemize}
+\end{itemize}
+
+\subsubsection{Voice encoders}
+
+I \textbf{voice encoder} sono dispositivi o algoritmi che trasformano il segnale vocale in formato digitale.
+
+Essi possono fornire rappresentazioni del segnale più o meno accurate a seconda del tipo di compressione utilizzata.
+
+\subsubsection{Tipologie di codec}
+
+I codec vocali si classificano in tre principali categorie:
+
+\begin{itemize}
+    \item \textbf{Waveform codecs}:
+    ricostruiscono la forma d’onda del segnale originale.
+    Esempi:
+    \begin{itemize}
+        \item PCM (Pulse Code Modulation)
+        \item DPCM (Differential PCM)
+        \item ADPCM (Adaptive DPCM)
+    \end{itemize}
+    
+    \item \textbf{Speech codecs (vocoders)}:
+    modellano il processo di produzione della voce umana invece della forma d’onda.
+    Sono molto efficienti in termini di bitrate.
+    
+    \item \textbf{Hybrid codecs}:
+    combinano approcci waveform e speech-based per ottenere un buon compromesso tra qualità e compressione.
+\end{itemize}
+
+\subsubsection{Definizione di codec}
+
+Il termine \textbf{codec} deriva da:
+\begin{itemize}
+    \item \textbf{COder}: componente che codifica il segnale;
+    \item \textbf{DECoder}: componente che decodifica il segnale.
+\end{itemize}
+
+Un codec permette quindi la compressione e decompressione del segnale vocale per la trasmissione efficiente nelle reti di comunicazione.
+
+\subsection{Waveform codecs}
+Il segnale viene codificato con la massima fedeltà possibile, senza perdita di informazione, tolto l'errore di quantizazzione.
+
+\subsubsection{Operazioni effettuate:}
+
+La catena ADC codifica un segnale con banda $B$ senza perdite
+(a parte l’errore di quantizzazione).
+Le due operazioni principali sono:
+
+\subsubsection{Operazioni effettuate}
+
+La catena ADC codifica un segnale con banda $B$ senza perdite
+(a parte l’errore di quantizzazione).
+Le due operazioni principali sono:
+
+\paragraph{Campionamento}
+
+Passaggio da una rappresentazione continua nel tempo a una rappresentazione discreta nel tempo del segnale.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{images/sampler.png}
+    \caption{Schema a blocchi dell’ADC e forma d’onda campionata.}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.4\linewidth]{images/quand_diag.png}
+    \caption{Schema a blocchi dell’ADC e forma d’onda campionata.}
+\end{figure}
+
+\begin{itemize}
+
+    \item \textbf{Teorema di Nyquist--Shannon:}
+    il campionamento a $2B$
+    (cioè alla \emph{frequenza di Nyquist})
+    garantisce l’assenza di perdita di informazione.
+
+    Formalmente, dato un segnale $x(t)$ limitato in banda a $B$\,Hz,
+    i campioni discreti
+
+    \[
+        x[i] = x\!\left(\frac{i}{2B}\right),
+        \qquad i \in \mathbb{Z}
+    \]
+
+    caratterizzano completamente $x(t)$.
+
+    L’intervallo di campionamento è
+
+    \[
+        T_s = \frac{1}{2B}.
+    \]
+
+    \item \textbf{Telefonia standard:}
+
+    $B = 4\,\mathrm{kHz}$,
+    quindi la frequenza di campionamento è
+
+    \[
+        f_s = 2B = 8\,\mathrm{kHz}
+    \]
+
+    (un campione ogni $125\,\mu\mathrm{s}$).
+
+\end{itemize}
+
+\paragraph{Quantizzazione}
+
+I valori dei campioni vengono rappresentati con un numero discreto e finito di livelli.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.4\linewidth]{images/waveform.png}
+    \caption{Livelli di quantizzazione e approssimazione a gradini.}
+\end{figure}
+
+Con $n$ bit per campione il numero di livelli è
+
+\[
+    L = 2^n.
+\]
+
+Per $n = 4$ bit otteniamo:
+
+\[
+    L = 16
+\]
+
+livelli
+(codici binari $0000$--$1111$,
+valori decimali $0$--$15$).
+
+\begin{itemize}
+
+    \item Operazione \textbf{irreversibile}
+    che genera un \emph{errore di quantizzazione}
+    (detto anche \emph{rumore di quantizzazione}):
+
+    \[
+        \epsilon[i] = \hat{x}[i] - x[i]
+    \]
+
+    dove:
+
+    \begin{itemize}
+        \item $\hat{x}[i]$ è il valore quantizzato;
+        \item $x[i]$ è il campione reale.
+    \end{itemize}
+
+    Per una quantizzazione uniforme con passo $\Delta$:
+
+    \[
+        |\epsilon[i]| \leq \frac{\Delta}{2}.
+    \]
+
+    \item La quantizzazione può essere:
+
+    \begin{itemize}
+
+        \item \textbf{uniforme};
+
+        \item \textbf{non uniforme:}
+        livelli più fitti dove è richiesta maggiore accuratezza
+        (ad esempio companding $\mu$-law e A-law
+        utilizzati nella telefonia).
+
+    \end{itemize}
+
+\end{itemize}
+
+\begin{center}
+\textbf{Alta qualità, bassa complessità, basso ritardo, robustezza al rumore di fondo}
+\end{center}
+
+\subsection{Pulse Code Modulation (PCM)}
+
+\begin{itemize}
+\item Standardizzato dall’ITU nel 1960: G.711
+
+\begin{itemize}
+  \item Considera $B = 4\,\mathrm{kHz}$ e una quantizzazione con $8\,\text{bit/campione}$
+
+  \[
+  f_s = 2B = 8\,\mathrm{kHz}
+  \]
+
+  \[
+  \text{Bitrate} = 8\,\frac{\text{bit}}{\text{campione}} \cdot 8\,\frac{\text{kcampioni}}{\text{s}}
+  = 64\,\text{kb/s}
+  \]
+
+  \item Viene adottata una quantizzazione logaritmica per raffinare la granularità
+  di quantizzazione quando le ampiezze del segnale sono più basse
+
+  \item La quantizzazione è ben adattata alla dinamica di intensità percepita
+  dall’orecchio umano
+\end{itemize}
+
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.4\textwidth]{images/waves.png}
+\end{figure}
+
+\subsection{Differential PCM (DPCM)}
+
+\begin{itemize}
+
+\item I campioni vocali temporalmente vicini sono correlati
+
+\begin{itemize}
+  \item I metodi di predizione possono essere utilizzati per stimare il campione successivo
+  a partire dai precedenti
+\end{itemize}
+
+\item Viene trasmessa solo la differenza tra il valore reale e quello predetto
+
+\item Motivazione: grazie alla correlazione, la varianza della differenza è piccola
+
+\begin{itemize}
+  \item È possibile codificarla con meno bit rispetto ai campioni individuali
+\end{itemize}
+
+\item Si utilizza quantizzazione uniforme per codificare la differenza
+
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{images/dpcm.png}    
+\end{figure}
+
+% ============================================================
+
+\subsection{Adaptive DPCM (ADPCM)}
+
+\begin{itemize}
+
+\item Le prestazioni migliorano se il quantizzatore è non lineare e adattivo
+
+\begin{itemize}
+  \item I livelli di quantizzazione vengono adattati in base all’andamento del segnale
+\end{itemize}
+
+\item ADPCM a 32 kbit/s: G.721
+
+\begin{itemize}
+  \item Standardizzato nel 1980 
+    \def\svgwidth{\linewidth}dall’ITU
+\end{itemize}
+
+\item Successivamente ADPCM a 40, 32, 24, 16 kbit/s
+
+\begin{itemize}
+  \item G.726 e G.727
+\end{itemize}
+
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{images/adpcm.png}
+\end{figure}
+
+\subsection{Speech codecs}
+
+\begin{itemize}
+
+\item Utilizzano modelli per riprodurre la voce umana basati sulle sue caratteristiche intrinseche,
+con l’obiettivo di rimuovere la ridondanza
+
+\item Caratteristiche:
+
+\begin{itemize}
+  \item Molto efficienti (bitrate dell’ordine di pochi kb/s)
+  \item Alta complessità
+  \item Ritardi medi elevati
+  \item Sensibili al rumore di fondo e a suoni non prodotti dalla voce umana
+\end{itemize}
+
+\item I codec vocali più utilizzati sono i \textbf{vocoder lineari (LPC)}
+
+\end{itemize}
+
+% ============================================================
+
+\subsubsection{Caratteristiche del segnale vocale}
+
+\begin{itemize}
+
+\item Il segnale vocale è composto da due tipi di suoni:
+
+\begin{itemize}
+  \item \textbf{Voiced (sonori):} tipici delle vocali, caratterizzati da una
+  struttura periodica legata alla frequenza fondamentale (pitch)
+
+  \item \textbf{Unvoiced (non sonori):} tipici delle consonanti, con ampiezza ridotta
+  e contenuto in alta frequenza
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.4\textwidth]{images/voice.png}    
+\end{figure}
+
+\end{itemize}
+
+% ============================================================
+
+\subsubsection{Produzione della voce}
+
+\begin{itemize}
+
+\item Il processo di produzione della voce può essere suddiviso in tre fasi:
+
+\begin{enumerate}
+  \item Produzione del respiro (aria espirata dai polmoni)
+  \item Generazione del suono (vibrazione delle corde vocali)
+  \item Modulazione del suono (risonanza del tratto vocale e degli articolatori)
+\end{enumerate}
+
+\item Questo processo viene modellato mediante un modello fonetico
+
+\begin{itemize}
+  \item \textbf{Fonema:} unità base del suono
+\end{itemize}
+
+\item Viene definito un filtro di riverbero caratterizzato da un insieme di parametri
+
+\end{itemize}
+
+\subsubsection{Phoneme model}
+
+\begin{itemize}
+
+\item Produzione del respiro e generazione del suono (fase di eccitazione)
+
+\begin{itemize}
+  \item Il segnale generato può essere:
+  \begin{itemize}
+    \item un treno di impulsi con pitch (suono voiced)
+    \item rumore bianco (suono unvoiced)
+  \end{itemize}
+\end{itemize}
+
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.4\textwidth]{images/voice_unvoice.png}    
+\end{figure}
+
+\noindent
+\textbf{Modulazione del suono}
+\begin{itemize}
+  \item Filtro di riverbero caratterizzato dai parametri $a_i$
+\end{itemize}
+
+
+% ============================================================
+
+\subsubsection{Linear Vocoders (LPC)}
+\paragraph{Analisi}
+
+\begin{itemize}
+
+\item A intervalli regolari (10--20 ms) vengono stimati e trasmessi i parametri:
+
+\begin{itemize}
+  \item Flag voiced (V) / unvoiced (NV)
+  \item Periodo di pitch oppure varianza del rumore
+  \item Coefficienti del filtro lineare $a_i$ (LPC: Linear Predictive Coding)
+  \item Guadagno $G$
+\end{itemize}
+
+\item L’obiettivo è minimizzare la funzione di errore:
+\[
+e(n) = |\hat{s}(n) - s(n)|
+\]
+
+\begin{itemize}
+  \item $s(n)$: segnale originale
+  \item $\hat{s}(n)$: segnale sintetizzato
+\end{itemize}
+
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.4\textwidth]{images/LPC_A.png}       
+\end{figure}
+
+\paragraph{Sintesi}
+
+\begin{itemize}
+
+\item Nella fase di decodifica al ricevitore, un sintetizzatore utilizza i parametri ricevuti
+per ricostruire il segnale (sintesi)
+
+\end{itemize}
+
+\begin{itemize}
+
+\item Svantaggi:
+\begin{itemize}
+  \item Ritardi elevati (segmentazione, analisi, sintesi)
+  \item Voce ricostruita intelligibile ma poco naturale
+  \item Problemi in presenza di rumore di fondo
+\end{itemize}
+
+\item Vantaggi:
+\begin{itemize}
+  \item Bitrate molto basso (< 5 kbit/s)
+\end{itemize}
+
+\end{itemize}
+% ============================================================
+
+\subsubsection{Esempio}
+
+\begin{itemize}
+
+\item Ogni 30 ms vengono trasmessi i seguenti parametri:
+
+\begin{itemize}
+  \item Guadagno $G$: 5 bit
+  \item Coefficienti $a_i$: 8 bit ciascuno $(i = 1, \dots, 10)$
+  \item Flag V / NV: 1 bit
+  \item Periodo di pitch / varianza del rumore: 6 bit
+\end{itemize}
+
+\item Numero totale di bit per frame:
+\[
+5 + (10 \cdot 8) + 1 + 6 = 92 \ \text{bit}
+\]
+
+\item Bitrate effettivo:
+\[
+\frac{92 \ \text{bit}}{30 \ \text{ms}} = 3.067 \ \text{kbit/s}
+\]
+
+\end{itemize}
+
+\subsection{Hybrid codecs}
+
+I codec ibridi utilizzano le stesse tecniche dei vocoder lineari, ma ottimizzano ulteriormente alcuni aspetti del modello
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.4\textwidth]{images/codeblock.png}    
+\end{figure}
+
+\subsubsection{MultiPulse-Excited Linear Prediction (MPELP)}
+
+\begin{itemize}
+
+\item Sequenza di $N$ impulsi non equispaziati con ampiezze variabili
+
+\begin{itemize}
+  \item Non esiste distinzione tra suoni voiced e unvoiced
+\end{itemize}
+
+\item La posizione e l’ampiezza di ogni impulso vengono determinate
+con l’obiettivo di minimizzare la funzione di errore $e(n)$
+
+\end{itemize}
+
+% ============================================================
+
+\subsubsection{GSM encoder (RPE-LTP)}
+
+\begin{itemize}
+
+\item I bit codificati appartengono a diversi livelli di protezione:
+\begin{itemize}
+  \item protezione massima
+  \item protezione media
+  \item nessuna protezione
+\end{itemize}
+
+\item Bitrate: $13\,\text{kbit/s}$
+
+\end{itemize}
+
+% ============================================================
+
+\subsubsection{Code Excited Linear Prediction (CELP)}
+
+\begin{itemize}
+
+\item La sequenza di eccitazione viene scelta da un insieme di sequenze
+(\textit{codebook})
+
+\item La scelta è finalizzata alla minimizzazione della funzione di errore $e(n)$
+
+\item Problema: ritardi elevati dovuti alla ricerca della migliore sequenza nel codebook
+
+\item Il metodo può essere semplificato tramite algoritmi di ricerca efficienti
+
+\begin{itemize}
+  \item G.728: low-delay CELP codec (16 kbit/s)
+  \item G.729: CS-ACELP codec (8 kbit/s)
+  \item G.723.1: ACELP (5.3 kbit/s)
+\end{itemize}
+
+\end{itemize}
+
+\subsection{Voice quality assessment}
+
+\begin{itemize}
+
+\item La principale metrica per valutare la qualità della codifica vocale è il
+\textbf{Mean Opinion Score (MOS)}
+
+\begin{itemize}
+  \item Misura soggettiva della chiarezza del parlato
+  \item Rappresenta la \textbf{Quality of Experience (QoE)}
+  \item Basato sulle opinioni di un grande numero di ascoltatori
+  \item Standardizzato nella raccomandazione ITU-T P.800
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{images/MOS.png}    
+\end{figure}
+
+\end{itemize}
+
+\begin{center}
+\textbf{MEAN OPINION SCORE (MOS)}
+\end{center}
+
+\vspace{0.5em}
+
+\begin{center}
+\begin{tabular}{c c}
+\toprule
+\textbf{Score} & \textbf{Qualità del parlato} \\
+\midrule
+5 & Eccellente \\
+4 & Buona \\
+3 & Discreta \\
+2 & Scarsa \\
+1 & Cattiva \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\vspace{1em}
+
+\begin{itemize}
+
+\item Limiti:
+
+\begin{itemize}
+  \item Metodo complesso e costoso
+  \item Metodo non continuo (valutazione “una tantum”)
+\end{itemize}
+
+\end{itemize}
+
 \end{document}
 
