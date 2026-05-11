@@ -1,55 +1,92 @@
 package com.example.lib;
 
+import com.example.UI.IntegersPicker;
+import com.example.lib.utils.ArrayUtils;
 import org.apache.commons.math3.util.Pair;
-import org.ejml.simple.SimpleMatrix;
+import org.jtransforms.dct.DoubleDCT_2D;
+
+import java.awt.*;
 import java.awt.image.BufferedImage;
-import java.io.*;
-import static com.example.lib.DCT.DCT2;
-import static com.example.lib.utils.ArrayUtils.*;
+
+import static com.example.lib.constants.ProjectHelperConstants.*;
+import static com.example.lib.utils.ArrayUtils.toDoubleArray;
 import static com.example.lib.utils.ImageUtils.*;
 
-public class JPEG {
+public class ProjectHelper {
 
     static String image;
-    static int q = 50;
-
-    static int[][] zigzagMatrix = {
-            {0,1,5,6,14,15,27,28},
-            {2,4,7,13,16,26,29,42},
-            {3,8,12,17,25,30,41,43},
-            {9,11,18,24,31,40,44,53},
-            {10,19,23,32,39,45,52,54},
-            {20,22,33,38,46,51,55,60},
-            {21,34,37,47,50,56,59,61},
-            {35,36,48,49,57,58,62,63}
-    };
-
     // =========================
     // ENCODE
     // =========================
-    public void compressWithJpeg(Pair<String, BufferedImage> imgPair) {
+    public void compress(Pair<String, BufferedImage> imgPair) {
 
-        image = imgPair.getFirst();
-        int origRows = imgPair.getSecond().getHeight();
-        int origCols = imgPair.getSecond().getWidth();
-        int[][] signal = convertImageToArray(imgPair.getSecond());
+        System.out.println(COMPRESSING + imgPair.getFirst());
 
-        int rows = signal.length;
-        int cols = signal[0].length;
+        IntegersPicker integersPicker = new IntegersPicker();
+
+        integersPicker.subscribe(integerIntegerPair -> {
+            System.out.println(WORKING_WITH + integerIntegerPair.getFirst() + COMPRESSION_FACTOR + integerIntegerPair.getSecond());
+            int[][] signal = convertImageToArray(imgPair.getSecond());
+
+            int F = integerIntegerPair.getFirst();
+            int d = integerIntegerPair.getSecond();
+
+            int rows = signal.length - signal.length % F;
+            int cols = signal[0].length - signal[0].length % F;
+
+
+            for (int i = 0; i < rows; i += F) {
+                for (int j = 0; j < cols; j += F) {
+                    compressBlock(signal, i, j, F, d);
+                }
+            }
+
+            BufferedImage img = convertArrayToImage(signal);
+            saveAsBMP(img, OUTPUT_PATH + imgPair.getFirst());
+            Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
+
+            showImage(img,COMPRESSED_IMAGE , 0, 0);
+
+            showImage(imgPair.getSecond(),
+                    ORIGINAL_IMAGE,
+                    screenSize.width - imgPair.getSecond().getWidth(),
+                    0);
+        });
+
+        integersPicker.showUI();
     }
 
     // =========================
     // BLOCK PIPELINE
     // =========================
 
-    /** Shift, DCT, quantize e zigzag di un blocco 8x8 → array di 64 coefficienti. */
-    private static int[] computeBlockCoefficients(int[][] signal, int row, int col, int[][] quantMatrix) {
-        double[][] block = new double[8][8];
-        shiftBlockBy128(block, signal, row, col);
+    private static void compressBlock(int[][] signal, int i, int j, int F, int d) {
+        double[][] block = new double[F][F];
+        int[][] integerBlock = new int[F][F];
 
-        double[][] dct = DCT2(new SimpleMatrix(block)).toArray2();
-        return new int[0];
+        DoubleDCT_2D dct = new DoubleDCT_2D(F, F);
+
+        for (int k = 0; k < F; k++) {
+            System.arraycopy(signal[i + k], j, integerBlock[k], 0, F);
+        }
+        block = toDoubleArray(integerBlock);
+        dct.forward(block, true);
+
+        for (int k = 0; k < F; k++) {
+            for (int l = 0; l < F; l++) {
+                if (k + l >= d) {
+                    block[k][l] = 0;
+                }
+            }
+        }
+
+        dct.inverse(block, true);
+
+        int[][] roundedArray = ArrayUtils.toIntArray(block);
+
+        ArrayUtils.shiftBlockBy255(roundedArray);
+
+        for (int k = 0; k < F; k++) {
+            System.arraycopy(roundedArray[k], 0, signal[i + k], j, F);};
     }
-
-
 }
