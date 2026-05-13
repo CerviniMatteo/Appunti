@@ -1,0 +1,85 @@
+\documentclass[11pt,a4paper]{article}
+
+% ---------- Base preamble ----------
+\PassOptionsToPackage{table}{xcolor} % <-- MUST BE FIRST
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=0.5in]{geometry}
+
+\usepackage{xcolor} % now safe
+
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{caption}
+\usepackage{tabularx}
+\usepackage{multirow}        
+\usepackage{pdfpages}
+\usepackage{float}
+\usepackage{amsmath}
+
+    \begin{document}
+
+    \begin{center}
+        W7A7 - Oracles - Matteo Cervini 902225
+    \end{center}
+
+    \section*{Metodo 1}
+    \subsection*{Pre-conditions}
+    \begin{center}
+        array != null  
+    \end{center}
+    \subsection*{Post-conditions}
+    \begin{center}
+        index >= 0 \&\& index < array.length ? true : false
+    \end{center}
+    \subsection*{Exception pre-conditions}
+    \begin{center}
+        array == null
+    \end{center}
+    
+    \section*{Metodo 2}
+    \subsection*{Pre-conditions}
+    \begin{center}
+        str != null  
+    \end{center}
+    \subsection*{Post-conditions}
+    \begin{center}
+        Integer.parseInt(str.trim())
+    \end{center}
+    \subsection*{Exception pre-conditions}
+    \begin{center}
+        str.trim().isEmpty() || !str.trim().matches("\\d+") || Integer.parseInt(str.trim()) < 0
+    \end{center}
+
+    \section*{Metodo 3}
+    \subsection*{Pre-conditions}
+    \begin{center}
+        list != null  
+    \end{center}
+    \subsection*{Post-conditions}
+    \begin{center}
+        result
+    \end{center}
+    \subsection*{Exception pre-conditions}
+    \begin{center}
+        list == null || capacity < 0
+    \end{center}
+
+    \section*{Metodo 4}
+    \subsection*{Pre-conditions}
+    \begin{center}
+        true  
+    \end{center}
+    \subsection*{Post-conditions}
+    \begin{center}
+        username != null \&\& username.length() >= 4 \&\& username.length() <= 12 \&\& Character.isLetter(username.charAt(0)) \&\& username.chars.stream().allMatch(c -> Character.isLetterOrDigit(c)) ? true : false
+    \end{center}
+    \subsection*{Exception pre-conditions}
+    \begin{center}
+        username == null
+    \end{center}
+
+\end{document}
