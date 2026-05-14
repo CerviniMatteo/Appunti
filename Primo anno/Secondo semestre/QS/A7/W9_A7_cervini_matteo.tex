@@ -117,7 +117,7 @@ public static int parsePositiveInt(String str) {
     \end{center}
     \subsection*{Post-conditions}
     \begin{center}
-        true;
+        true ? value == Integer.parseInt(trimmed) \&\& value > 0 : true;
     \end{center}
     \subsection*{Exception pre-conditions}
     \begin{center}
@@ -217,7 +217,7 @@ public static boolean isValidUsername(String username) {
     \end{center}
     \subsection*{Post-conditions}
     \begin{center}
-        true ? username.length() >= 4 \&\& username.length() <= 12 \&\& Character.isLetter(first) \&\& username.chars().allMatch(c -> Character.isLetterOrDigit(c) || c == '\_') : true;
+        true ? username != null \&\& username.length() >= 4 \&\& username.length() <= 12 \&\& Character.isLetter(first) \&\& username.chars().allMatch(c -> Character.isLetterOrDigit(c) || c == '\_') : true;
     \end{center}
     \subsection*{Exception pre-conditions}
     \begin{center}
