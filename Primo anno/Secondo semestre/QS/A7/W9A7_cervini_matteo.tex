@@ -29,57 +29,59 @@
     \section*{Metodo 1}
     \subsection*{Pre-conditions}
     \begin{center}
-        array != null  
+        array != null;  
     \end{center}
     \subsection*{Post-conditions}
     \begin{center}
-        index >= 0 \&\& index < array.length ? true : false
+        true ? result == index >= 0 \&\& index < array.length : true;
     \end{center}
     \subsection*{Exception pre-conditions}
     \begin{center}
-        array == null
+        array == null;
     \end{center}
     
     \section*{Metodo 2}
     \subsection*{Pre-conditions}
     \begin{center}
-        str != null  
+        str != null;  
     \end{center}
     \subsection*{Post-conditions}
     \begin{center}
-        Integer.parseInt(str.trim())
+        true;
     \end{center}
     \subsection*{Exception pre-conditions}
     \begin{center}
-        str.trim().isEmpty() || !str.trim().matches("\\d+") || Integer.parseInt(str.trim()) < 0
+        trimmed.isEmpty() || !trimmed.matches("\textbackslash \textbackslash d+") ||  value <= 0; 
     \end{center}
 
     \section*{Metodo 3}
     \subsection*{Pre-conditions}
     \begin{center}
-        list != null  
+        list != null;  
     \end{center}
     \subsection*{Post-conditions}
     \begin{center}
-        result
+       true ? result != null; 
+        \&\& result.stream().allMatch(num $\rightarrow$ num != null \&\& num \% 2 == 0)
+        \&\& result.size() <= capacity : true;    
     \end{center}
     \subsection*{Exception pre-conditions}
     \begin{center}
-        list == null || capacity < 0
+        list == null || capacity < 0;
     \end{center}
 
     \section*{Metodo 4}
     \subsection*{Pre-conditions}
     \begin{center}
-        true  
+        true;  
     \end{center}
     \subsection*{Post-conditions}
     \begin{center}
-        username != null \&\& username.length() >= 4 \&\& username.length() <= 12 \&\& Character.isLetter(username.charAt(0)) \&\& username.chars.stream().allMatch(c -> Character.isLetterOrDigit(c)) ? true : false
+        true ? username != null \&\& username.length() >= 4 \&\& username.length() <= 12 \&\& Character.isLetter(first) \&\& username.chars.stream().allMatch(c -> Character.isLetterOrDigit(c) ||47 c == '\_') : true;
     \end{center}
     \subsection*{Exception pre-conditions}
     \begin{center}
-        username == null
+        username == null;
     \end{center}
 
 \end{document}

@@ -1,0 +1,77 @@
+\documentclass[11pt,a4paper]{article}
+
+% ---------- Base preamble ----------
+\PassOptionsToPackage{table}{xcolor} % <-- MUST BE FIRST
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=0.5in]{geometry}
+
+\usepackage{xcolor} % now safe
+
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{caption}
+\usepackage{tabularx}
+\usepackage{multirow}        
+\usepackage{pdfpages}
+\usepackage{float}
+\usepackage{amsmath}
+
+    \begin{document}
+
+    \begin{center}
+        W9H8 Symbolic Execution - Matteo Cervini 902225
+    \end{center}
+
+    \section{Execution path}
+    \begin{align*}
+        1 &\rightarrow 2 \rightarrow 3 \rightarrow 4 \rightarrow 5 \rightarrow 6 
+        \underset{true}{\rightarrow} 7 \rightarrow 8 \rightarrow 9 \rightarrow 10 
+        \underset{false}{\rightarrow} 11 \rightarrow 12 \rightarrow 13 \rightarrow 14 \\
+        &\rightarrow 6 \underset{true}{\rightarrow} 7 \rightarrow 8 \rightarrow 9 
+        \rightarrow 10 \underset{true}{\rightarrow} 11 \rightarrow 12 \rightarrow 13 
+        \rightarrow 14 \\
+        &\rightarrow 6 \underset{false}{\rightarrow} 15 \rightarrow 8 \rightarrow 9 
+        \rightarrow 10 \underset{true}{\rightarrow} 11 \rightarrow 12 \rightarrow 13 
+        \rightarrow 14 \rightarrow 15 \underset{false}{\rightarrow} 17\\
+    \end{align*}    
+
+   \begin{table}[H]
+    \centering
+    \begin{tabular}{l l l l l l l l l}
+        \toprule
+        \textbf{} & \textbf{n} & \textbf{i} & \textbf{foundIndex} & \textbf{found} & \textbf{steps} & \textbf{current} & \textbf{isMatch} & \text{PC}\\
+        \midrule
+        1 & N & - & - & - & - & - & - & -\\
+        2 & N & I & - & - & - & - & - & -\\
+        3 & N & I & FI & - & - & - & - & -\\
+        4 & N & I & FI & F & - & - & - & -\\
+        5 & N & I & FI & F & S & - & - & I < N \&\& !F\\
+        6 & N & I & FI & F & S & - & - & -\\
+        7 & N & I & FI & F & S + 1 & - & - & -\\
+        8 & N & I & FI & F & S + 1 & C & - & -\\
+        9 & N & I & FI & F & S + 1 & C & IM & IM\\
+        10 & N & I  & FI & F & S + 1 & C & IM & -\\
+        11 & N & I + 1& FI & F & S + 1 & C & IM & I < N \&\& !F\\
+        12 & N & I + 1& FI & F & S + 1 & C & IM & -\\
+        13 & N & I + 1& FI & F & S + 1 & C & IM & -\\
+        14 & N & I + 1& FI & F & S + 2 & C & IM & -\\
+        15 & N & I + 1& FI & F & S + 2 & C & IM & -\\
+        16 & N & I + 1& FI & F & S + 2 & C & IM & -\\
+        \bottomrule
+    \end{tabular}
+    \end{table}
+
+    \subsection{Path condition and concrete values}
+    \subsubsection*{Path condition}
+    \[
+        PC = (I < N \land \lnot !F) \land (\lnot IM)
+    \]
+
+    \subsection{Concrete values}
+     current 
+
+\end{document}
