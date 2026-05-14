@@ -1,10 +1,10 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.2) (preloaded format=pdflatex 2026.4.30)  14 MAY 2026 21:48
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.2) (preloaded format=pdflatex 2026.4.30)  14 MAY 2026 22:05
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
  %&-line parsing enabled.
-**"c:/Users/matte/Documents/Magistrale/Primo anno/Secondo semestre/QS/A7/W9A7_cervini_matteo.tex"
-(c:/Users/matte/Documents/Magistrale/Primo anno/Secondo semestre/QS/A7/W9A7_cervini_matteo.tex
+**"c:/Users/matte/Documents/Magistrale/Primo anno/Secondo semestre/QS/A7/W9_A7_cervini_matteo.tex"
+(c:/Users/matte/Documents/Magistrale/Primo anno/Secondo semestre/QS/A7/W9_A7_cervini_matteo.tex
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-03-20>
 (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/latex/base\article.cls
@@ -352,8 +352,8 @@ File: t1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 ) (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/latex/l3backend\l3backend-pdftex.def
 File: l3backend-pdftex.def 2026-02-18 L3 backend support: PDF output (pdfTeX)
 \l__color_backend_stack_int=\count328
-) (W9A7_cervini_matteo.aux)
-\openout1 = `W9A7_cervini_matteo.aux'.
+) (W9_A7_cervini_matteo.aux)
+\openout1 = `W9_A7_cervini_matteo.aux'.
 
 LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 52.
 LaTeX Font Info:    ... okay on input line 52.
@@ -467,7 +467,7 @@ LaTeX Font Info:    Font shape `T1/lmtt/bx/n' in size <10> not available
 
 {C:/Users/matte/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}{C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-ec.enc}] [2] [3
 
-] (W9A7_cervini_matteo.aux)
+] (W9_A7_cervini_matteo.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-03-20>
@@ -475,14 +475,14 @@ L3 programming layer <2026-03-20>
  ) 
 Here is how much of TeX's memory you used:
  8793 strings out of 467691
- 140358 string characters out of 5414987
- 1028808 words of memory out of 5000000
+ 140371 string characters out of 5414987
+ 1028810 words of memory out of 5000000
  37729 multiletter control sequences out of 15000+600000
  650708 words of font info for 52 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 72i,5n,83p,326b,1245s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 72i,5n,83p,327b,1245s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx12.pfb><C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr10.pfb><C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr6.pfb><C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmtk10.pfb><C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmtt10.pfb>
-Output written on W9A7_cervini_matteo.pdf (3 pages, 152445 bytes).
+Output written on W9_A7_cervini_matteo.pdf (3 pages, 152445 bytes).
 PDF statistics:
  38 PDF objects out of 1000 (max. 8388607)
  0 named destinations out of 1000 (max. 500000)
