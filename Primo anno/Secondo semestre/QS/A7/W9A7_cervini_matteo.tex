@@ -9,6 +9,7 @@
 \usepackage[margin=0.5in]{geometry}
 
 \usepackage{xcolor} % now safe
+\usepackage{listings}
 
 \usepackage{booktabs}
 \usepackage{array}
@@ -20,13 +21,59 @@
 \usepackage{float}
 \usepackage{amsmath}
 
+% Definizione colori
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95, 0.92}
+
+% Stile Java
+\lstdefinestyle{javastyle}{
+    backgroundcolor=\color{backcolour},
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{blue}\bfseries,
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codepurple},
+    basicstyle=\ttfamily\small,
+    breaklines=true,
+    captionpos=b,
+    keepspaces=true,
+    numbers=left,
+    numbersep=8pt,
+    showspaces=false,
+    showstringspaces=false,
+    showtabs=false,
+    tabsize=4,
+    frame=single,
+    language=Java
+}
+\lstset{style=javastyle}
+
     \begin{document}
 
     \begin{center}
-        W7A7 - Oracles - Matteo Cervini 902225
+        W9A7 - Oracles - Matteo Cervini 902225
     \end{center}
 
-    \section*{Metodo 1}
+    \section*{Method 1}
+
+    \begin{lstlisting}[caption={Method 1 Java}]
+/**
+ * Checks if the specified index is within the bounds of the array.
+ * 
+ * @param array the array to check, not null
+ * @param index the index to check
+ * @return true if index is valid (0 <= index < array.length)
+ * @throws IllegalArgumentException if array is null
+ */
+public static boolean isValidIndex(Object[] array, int index) {
+    if (array == null) {
+        throw new IllegalArgumentException("Array cannot be null");
+    }
+    return index >= 0 && index < array.length;
+}
+    \end{lstlisting}
+
     \subsection*{Pre-conditions}
     \begin{center}
         array != null;  
@@ -40,7 +87,30 @@
         array == null;
     \end{center}
     
-    \section*{Metodo 2}
+    \section*{Method 2}
+
+        \begin{lstlisting}[caption={Method 2 Java}]
+/**
+ * Parses a positive integer from the string.
+ * Leading/trailing whitespace ignored.
+ * 
+ * @param str the string to parse, not null
+ * @return the integer value
+ * @throws NumberFormatException if not a valid positive integer
+ */
+public static int parsePositiveInt(String str) {
+    String trimmed = str.trim();
+    if (trimmed.isEmpty() || !trimmed.matches("\\d+")) {
+        throw new NumberFormatException("Invalid positive integer");
+    }
+    int value = Integer.parseInt(trimmed);
+    if (value <= 0) {
+        throw new NumberFormatException("Value must be positive");
+    }
+    return value;
+}
+    \end{lstlisting}
+
     \subsection*{Pre-conditions}
     \begin{center}
         str != null;  
@@ -54,15 +124,43 @@
         trimmed.isEmpty() || !trimmed.matches("\textbackslash \textbackslash d+") ||  value <= 0; 
     \end{center}
 
-    \section*{Metodo 3}
+    \section*{Method 3}
+
+        \begin{lstlisting}[caption={Method 3 Java}]
+/**
+ * Filters list to even numbers only.
+ * 
+ * @param list input list of integers, not null
+ * @param capacity max size of output list
+ * @return filtered list, never null
+ * @throws IllegalArgumentException if list null or capacity < 0
+ */
+public static List<Integer> filterEvens(List<Integer> list, int capacity) {
+    if (list == null || capacity < 0) {
+        throw new IllegalArgumentException("Invalid input");
+    }
+    List<Integer> result = new ArrayList<>();
+    for (Integer num : list) {
+        if (num != null && num % 2 == 0) {
+            if (result.size() < capacity) {
+                result.add(num);
+            } else {
+                break;
+            }
+        }
+    }
+    return result;
+}
+    \end{lstlisting}
+
     \subsection*{Pre-conditions}
     \begin{center}
         list != null;  
     \end{center}
     \subsection*{Post-conditions}
     \begin{center}
-       true ? result != null; 
-        \&\& result.stream().allMatch(num $\rightarrow$ num != null \&\& num \% 2 == 0)
+       true ? result != null
+        \&\& result.stream().allMatch(num -> num != null \&\& num \% 2 == 0)
         \&\& result.size() <= capacity : true;    
     \end{center}
     \subsection*{Exception pre-conditions}
@@ -70,18 +168,60 @@
         list == null || capacity < 0;
     \end{center}
 
-    \section*{Metodo 4}
+    \clearpage
+
+    \section*{Method 4}
+
+        \begin{lstlisting}[caption={Method 4 Java}]
+/**
+ * Validates a username for account creation.
+ *
+ * A valid username:
+ * - is not null
+ * - has length between 4 and 12 characters inclusive
+ * - starts with a letter
+ * - contains only letters, digits, or underscore
+ *
+ * @param username the username to validate
+ * @return true if the username is valid, false otherwise
+ * @throws IllegalArgumentException if username is null
+ */
+public static boolean isValidUsername(String username) {
+    if (username == null) {
+        throw new IllegalArgumentException("Username cannot be null");
+    }
+
+    if (username.length() < 4 || username.length() > 12) {
+        return false;
+    }
+
+    char first = username.charAt(0);
+    if (!Character.isLetter(first)) {
+        return false;
+    }
+
+    for (int i = 0; i < username.length(); i++) {
+        char c = username.charAt(i);
+        if (!(Character.isLetterOrDigit(c) || c == '_')) {
+            return false;
+        }
+    }
+
+    return true;
+}
+    \end{lstlisting}
+
     \subsection*{Pre-conditions}
     \begin{center}
         true;  
     \end{center}
     \subsection*{Post-conditions}
     \begin{center}
-        true ? username != null \&\& username.length() >= 4 \&\& username.length() <= 12 \&\& Character.isLetter(first) \&\& username.chars.stream().allMatch(c -> Character.isLetterOrDigit(c) ||47 c == '\_') : true;
+        true ? username.length() >= 4 \&\& username.length() <= 12 \&\& Character.isLetter(first) \&\& username.chars().allMatch(c -> Character.isLetterOrDigit(c) || c == '\_') : true;
     \end{center}
     \subsection*{Exception pre-conditions}
     \begin{center}
-        username == null;
+        username == null; 
     \end{center}
 
 \end{document}
