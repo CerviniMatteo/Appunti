@@ -8584,5 +8584,353 @@ Le principali caratteristiche sono:
 
 \section{Content Delivery Network (CDN)}
 
+I contenuti multimediali sul Web vengono distribuiti attraverso il World Wide Web,
+un sistema applicativo basato su protocolli di livello applicativo. L’approccio
+tradizionale prevede l’utilizzo di \textit{origin server} centralizzati, tipicamente
+collocati nella backbone Internet.
+
+\medskip
+\textbf{Problema principale}: la crescita del numero di utenti che accedono
+simultaneamente agli stessi contenuti genera un forte aumento del carico sugli
+origin server e sulla rete. Questo fenomeno è diventato particolarmente critico
+con l’espansione del traffico Internet negli ultimi anni.
+
+\medskip
+Per mitigare questo problema si utilizzano architetture distribuite e tecniche
+di replica, progettate per:
+
+\begin{itemize}
+  \item Ridurre la latenza percepita dagli utenti
+  \item Ottimizzare l’utilizzo della banda di rete
+  \item Distribuire il carico computazionale e di rete
+\end{itemize}
+
+\subsection{Proxy e Replica dei Contenuti}
+
+Un \textit{proxy} è un’entità di livello applicativo che si interpone tra client
+e server, con il compito di gestire e replicare contenuti. I proxy rappresentano
+una forma di \textit{cache distribuita} e si distinguono in due categorie principali:
+
+\begin{itemize}
+  \item \textbf{Forward proxy}
+  \item \textbf{Reverse proxy}
+\end{itemize}
+
+\subsubsection{Reverse Proxy}
+
+Un \textit{reverse proxy} si colloca frontalmente rispetto all’origin server,
+tipicamente all’interno della backbone, con l’obiettivo di:
+
+\begin{itemize}
+  \item Ridurre il carico sugli origin server tramite load balancing
+  \item Gestire richieste multiple in ingresso
+\end{itemize}
+
+Tuttavia, questa soluzione non riduce significativamente il traffico di rete,
+poiché i contenuti continuano a essere recuperati dalla backbone.
+
+\subsubsection{Forward Proxy}
+
+Un \textit{forward proxy} è posizionato vicino ai client (ad esempio in reti
+aziendali o presso ISP) e memorizza localmente contenuti frequentemente richiesti.
+
+I principali vantaggi sono:
+
+\begin{itemize}
+  \item Riduzione della latenza di accesso ai contenuti
+  \item Diminuzione del traffico verso la backbone
+  \item Migliore scalabilità della rete
+\end{itemize}
+
+Forward e reverse proxy sono spesso indicati in modo generico come \textit{cache}
+o \textit{replica server}.
+
+\subsection{Caching dei Contenuti}
+
+\subsubsection{Strategia di caching}
+
+Le cache hanno capacità limitata e devono quindi memorizzare selettivamente i
+contenuti. La strategia principale consiste nel replicare i \textit{contenuti popolari},
+cioè quelli caratterizzati da un’elevata frequenza di accesso.
+
+\begin{equation}
+\text{Popolarità} = \frac{\text{Numero di accessi a un contenuto}}{\text{Numero totale di accessi}}
+\end{equation}
+
+\subsubsection{Località degli accessi}
+
+Il comportamento degli utenti segue due principi fondamentali:
+
+\begin{itemize}
+  \item \textbf{Località temporale}: un contenuto recentemente richiesto ha alta probabilità
+        di essere richiesto nuovamente nel breve periodo.
+  \item \textbf{Località spaziale}: contenuti richiesti in una regione tendono a essere
+        richiesti anche in aree geografiche vicine.
+\end{itemize}
+
+\subsubsection{Coerenza delle repliche}
+
+La \textit{consistenza} garantisce che le copie di un contenuto siano allineate
+tra loro. Si distinguono due modelli:
+
+\begin{itemize}
+  \item \textbf{Strong consistency}: evita che vengano servite versioni non aggiornate.
+  \item \textbf{Weak consistency}: ammette temporanee incoerenze con bassa probabilità.
+\end{itemize}
+
+\subsection{Meccanismi di consistenza}
+
+\begin{itemize}
+  \item \textbf{Invalidazione}: le repliche scadono dopo un tempo prefissato definito
+        dall’origin server.
+  \item \textbf{Freshness}: una replica è considerata valida finché non diventa obsoleta.
+  \item \textbf{Validazione}: verifica dinamica della coerenza dopo la scadenza.
+\end{itemize}
+
+\subsection{Caching cooperativo}
+
+In caso di \textit{cache miss}, la richiesta può essere inoltrata ad altre cache
+anziché all’origin server.
+
+\begin{itemize}
+  \item \textbf{Architettura flat}: tutte le cache sono sullo stesso livello.
+  \item \textbf{Architettura gerarchica}: le cache sono organizzate ad albero e le
+        richieste vengono propagate verso i nodi superiori.
+\end{itemize}
+
+\subsection{Controllo del caching: HTTP e HTML}
+
+Il comportamento delle cache è regolato tramite direttive a livello HTTP e HTML.
+
+\subsubsection{Direttive HTML}
+
+Inserite nel codice della pagina web, sono semplici ma limitate:
+
+\begin{itemize}
+  \item \texttt{<meta http-equiv="pragma" content="no-cache">} forza il recupero dal server origin.
+\end{itemize}
+
+\subsubsection{Direttive HTTP}
+
+Le più utilizzate, agiscono tramite header:
+
+\begin{itemize}
+  \item \texttt{Cache-Control}
+  \item \texttt{Expires}
+  \item \texttt{If-Modified-Since}
+\end{itemize}
+
+\subsubsection{Direttive imperative}
+
+Hanno priorità assoluta:
+
+\begin{itemize}
+  \item \texttt{no-store}: impedisce la memorizzazione del contenuto
+  \item \texttt{no-transform}: vieta modifiche al contenuto
+  \item \texttt{only-if-cached}: usa solo contenuti già presenti in cache
+\end{itemize}
+
+\subsubsection{Gestione del ciclo di vita}
+
+\begin{itemize}
+  \item \texttt{Date}: timestamp di invio del contenuto
+  \item \texttt{Last-Modified}: ultima modifica del contenuto
+  \item \texttt{Age}: tempo trascorso in cache
+  \item \texttt{Expires}: scadenza prevista del contenuto
+\end{itemize}
+
+\subsection{Validazione dei contenuti}
+
+Quando un contenuto è potenzialmente obsoleto, la cache verifica la sua validità
+con l’origin server tramite:
+
+\begin{itemize}
+  \item \texttt{If-None-Match} (basato su ETag)
+  \item \texttt{If-Modified-Since} (basato su timestamp)
+\end{itemize}
+
+Il server risponde con:
+
+\begin{itemize}
+  \item \texttt{200 OK} se il contenuto è aggiornato
+  \item \texttt{304 Not Modified} se non è cambiato
+\end{itemize}
+
+\subsection{Content Delivery Network (CDN)}
+
+\subsubsection{Definizione}
+
+Una CDN è un’infrastruttura distribuita composta da numerosi replica server,
+progettata per ottimizzare la distribuzione dei contenuti.
+
+Gli obiettivi principali sono:
+
+\begin{itemize}
+  \item Riduzione della latenza
+  \item Riduzione del traffico sulla backbone
+  \item Miglioramento della scalabilità globale
+\end{itemize}
+
+\subsubsection{Architettura CDN}
+
+Una CDN è composta da:
+
+\begin{itemize}
+  \item \textbf{Content delivery}: origin e replica server
+  \item \textbf{Content distribution system}: replica e sincronizzazione dei contenuti
+  \item \textbf{Request routing system}: instradamento delle richieste
+  \item \textbf{Accounting system}: monitoraggio e analisi del traffico
+\end{itemize}
+
+\subsubsection{Request routing}
+Il \textbf{Domain Name System(DNS)} è usato per instradare una richiesta, da un client
+a uno specifico replica server DNS.
+Le principali tecniche sono:
+
+\begin{itemize}
+  \item DNS redirection
+  \item URL rewriting
+\end{itemize}
+
+\subsubsection{DNS redirection}
+Il DNS può reindirizzare le richieste verso server CDN tramite:
+
+\begin{itemize}
+  \item Delegazione del dominio a un server DNS gestito dal provider CDN
+  \item Risoluzione diretta verso una cache del provider CDN
+\end{itemize}
+
+\subsubsection{URL Rewriting}
+
+Il \textit{content provider} può modificare direttamente gli URL presenti nelle pagine HTML
+per indicare che alcuni oggetti incorporati (\textit{embedded objects}), tipicamente contenuti statici,
+devono essere distribuiti tramite CDN.
+
+In questo caso, gli URL originali vengono riscritti in modo da puntare ai domini della CDN.
+
+\paragraph{Esempio di riscrittura}
+\begin{center}
+https://my.origin-domain.com/path/to/img.jpg
+$\rightarrow$
+https://my.cdn-domain.com/path/to/img.jpg
+\end{center}
+
+Per ogni oggetto incorporato viene quindi effettuata una risoluzione del nome separata.
+Questo implica che diversi oggetti appartenenti alla stessa pagina HTML possono essere
+serviti da server replica differenti.
+
+A differenza del meccanismo di \textbf{DNS redirection}, nel caso dell’URL rewriting:
+
+\begin{itemize}
+  \item il \textit{content provider} non è coinvolto nel processo di risoluzione dei nomi;
+  \item la risoluzione viene gestita direttamente dalla CDN;
+  \item il client non contatta l’origin server per la risoluzione dell’hostname.
+\end{itemize}
+
+\subsection{Esempio di CDN: Akamai}
+
+Akamai è un’azienda statunitense fondata nel 1998 nel Massachusetts e rappresenta
+uno dei principali CDN provider a livello mondiale in termini di volume di traffico.
+
+La sua infrastruttura è tra le più capillari su Internet ed è utilizzata da numerosi
+content provider globali, tra cui Apple, Facebook e Google.
+
+\subsubsection{Architettura di Akamai}
+
+L’architettura di Akamai segue i principi generali delle CDN e include componenti per:
+
+\begin{itemize}
+  \item distribuzione dei contenuti;
+  \item request routing;
+  \item monitoraggio e accounting del traffico.
+\end{itemize}
+
+In particolare:
+
+\begin{itemize}
+  \item i \textbf{Parent server} svolgono il ruolo di \textit{reverse proxy} (replica server);
+  \item gli \textbf{Edge server} svolgono il ruolo di \textit{forward proxy} (replica server).
+\end{itemize}
+
+\subsubsection{URL Rewriting e Routing in Akamai}
+
+Un content provider che desidera distribuire contenuti tramite Akamai deve
+modificare gli URL dei contenuti incorporati utilizzando un prefisso specifico
+denominato \textit{Akamai Resource Locator (ARL)}.
+
+La risoluzione del nome di dominio verso un indirizzo IP di un server replica
+Akamai non è effettuata dal DNS tradizionale, ma dal sistema DNS di Akamai.
+
+La selezione del replica server avviene in base a due criteri principali:
+
+\begin{itemize}
+  \item vicinanza geografica al client;
+  \item stato di carico del server.
+\end{itemize}
+
+Akamai effettua continuamente misurazioni e test sulla rete e sui server replica
+per aggiornare dinamicamente le decisioni di routing.
+
+In questo modo, il DNS può indirizzare ogni richiesta verso il server ottimale
+per quello specifico utente e per quello specifico contenuto.
+
+\subsubsection{Akamai Resource Locator (ARL)}
+
+Akamai fornisce al content provider uno strumento per trasformare un URL originario
+in un \textit{ARL}, che consente l’accesso diretto agli edge server della CDN.
+
+In questo modo, il client non contatta più l’origin server, ma interagisce
+direttamente con i server della CDN.
+
+\paragraph{Struttura dell’ARL}
+
+Un ARL è composto da tre parti:
+
+\begin{itemize}
+  \item \textbf{Host part}: ad esempio \texttt{a212.g.akamai.net}
+  \item \textbf{Akamai control part}: parte interna di routing e identificazione
+  \item \textbf{Content URL}: percorso originale della risorsa
+\end{itemize}
+
+Esempio completo:
+
+\begin{verbatim}
+http://a212.g.akamai.net/7/620/16/259fdbf4ed29de/news.bbc.co.uk/i/22.gif
+\end{verbatim}
+
+\subsubsection{DNS Redirection a due livelli in Akamai}
+
+Akamai utilizza un meccanismo di DNS redirection gerarchico basato su due livelli:
+
+\begin{enumerate}
+  \item \textbf{Top-Level Name Server (TLNS)}
+  \begin{itemize}
+    \item È composto da nodi distribuiti globalmente (USA, Europa, Asia e cluster aggiuntivi).
+    \item Seleziona un Low-Level Name Server (LLNS) tra quelli più vicini all’utente.
+  \end{itemize}
+
+  \item \textbf{Low-Level Name Server (LLNS)}
+  \begin{itemize}
+    \item Effettua il bilanciamento del carico.
+    \item Instrada la richiesta verso il server edge più appropriato.
+  \end{itemize}
+\end{enumerate}
+
+\subsubsection{Esempio di DNS Redirection a due livelli}
+
+Il processo descritto corrisponde al \textit{Case 1} della DNS redirection,
+con la differenza che la risoluzione avviene su due livelli distinti
+(TLNS + LLNS).
+
+Nel caso in cui venga utilizzato l’\textbf{URL rewriting}, i passaggi intermedi
+di risoluzione DNS (tipicamente 4--7 nel modello classico) vengono eliminati.
+
+Questo comporta:
+
+\begin{itemize}
+  \item assenza di DNS redirection;
+  \item riduzione della latenza di risoluzione;
+  \item accesso più diretto agli edge server della CDN.
+\end{itemize}
 \end{document}
 
