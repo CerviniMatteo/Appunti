@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.2) (preloaded format=pdflatex 2026.4.30)  1 JUN 2026 19:46
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.2) (preloaded format=pdflatex 2026.4.30)  1 JUN 2026 19:51
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -564,36 +564,28 @@ LaTeX Font Info:    External font `lmex10' loaded for size
 (Font)              <6> on input line 34.
 LaTeX Font Info:    External font `lmex10' loaded for size
 (Font)              <10.95> on input line 38.
-
-
-LaTeX Warning: Citation `edpb_berlin_bank_ai_credit_2023' on page 1 undefined on input line 86.
-
-[1
+ [1
 
 {C:/Users/matte/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}{C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-ec.enc}] (W10_A9_cervini_matteo.bbl) [2] (W10_A9_cervini_matteo.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-03-20>
  ***********
-
-
-LaTeX Warning: There were undefined references.
-
 Package rerunfilecheck Info: File `W10_A9_cervini_matteo.out' has not changed.
 (rerunfilecheck)             Checksum: D41D8CD98F00B204E9800998ECF8427E;0.
  ) 
 Here is how much of TeX's memory you used:
- 14608 strings out of 467691
- 234140 string characters out of 5414987
- 667212 words of memory out of 5000000
- 43444 multiletter control sequences out of 15000+600000
+ 14610 strings out of 467691
+ 234187 string characters out of 5414987
+ 667254 words of memory out of 5000000
+ 43445 multiletter control sequences out of 15000+600000
  665679 words of font info for 62 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  75i,11n,83p,328b,451s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx10.pfb><C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx12.pfb><C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr10.pfb><C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr12.pfb><C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr17.pfb><C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmri10.pfb>
-Output written on W10_A9_cervini_matteo.pdf (2 pages, 166324 bytes).
+Output written on W10_A9_cervini_matteo.pdf (2 pages, 167542 bytes).
 PDF statistics:
- 77 PDF objects out of 1000 (max. 8388607)
- 16 named destinations out of 1000 (max. 500000)
+ 81 PDF objects out of 1000 (max. 8388607)
+ 17 named destinations out of 1000 (max. 500000)
  1 words of extra memory for PDF output out of 10000 (max. 10000000)
 
