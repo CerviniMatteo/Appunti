@@ -1,0 +1,122 @@
+\documentclass[11pt,a4paper]{article}
+
+% ---------- Base preamble ----------
+\PassOptionsToPackage{table}{xcolor} % <-- MUST BE FIRST
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=0.5in]{geometry}
+
+\usepackage{xcolor} % now safe
+\usepackage{listings}
+
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{caption}
+\usepackage{tabularx}
+\usepackage{multirow}        
+\usepackage{pdfpages}
+\usepackage{float}
+\usepackage{amsmath}
+\usepackage[colorlinks=true,
+            linkcolor=blue,
+            citecolor=blue,
+            urlcolor=blue]{hyperref}
+
+\author{Cervini Matteo}
+\title{W10.A9 - Ethical and legal issues}
+
+\begin{document}
+
+\maketitle
+
+The three ethical and legal issues with the most relevant impact on quality assurance are:
+\begin{table}[H]
+    \centering
+    \begin{tabular}{l l}
+        \toprule
+        \text{Issue} & \text{Description} \\
+        \midrule
+            Fairness  & No disparate impact on protected groups\\
+            Transparency & Interpretable explanations on decisions\\
+            Robustness & Stable performance under perturbations \\
+        \bottomrule
+    \end{tabular}
+    \caption{Ethical and Legal Issues in Quality Assurance}
+\end{table}
+
+\section*{Fairness}
+Fairness in AI quality assurance ensures that systems do not produce outputs that discriminate against 
+legally protected groups and remain aligned with legal and ethical standards.
+It also requires that outputs are correct within the social context in which they are used, not only 
+syntactically valid. Fairness must be robust and secure against adversarial prompts designed to challenge
+or manipulate system behavior into discriminatory patterns \cite{unimib_reply_ai_agent_challenge_2026}.
+Ambiguous, incomplete, or culturally/linguistically misaligned propmts must be processed carefully
+to avoid unintended outputs. 
+Fairness must translate ethical principles into measurable variables and operational metrics, consistent 
+with regulatory frameworks such as the EU AI Act (Regulation EU 2024/1689) \cite{eu_ai_act_2024_1689}.
+\paragraph{Example}
+Based on a Stanford University article \cite{stanford2026aihiringbias}, the research finds that AI-based 
+hiring systems from a third-party vendor show evidence of racial disparities in candidate screening. 
+Adverse impact is measured using the EEOC “four-fifths rule,” which identifies potential discrimination 
+when a group is selected at less than 80\% of the selection rate of the highest-performing group. 
+The study finds that Black and Asian applicants are recommended less often than white applicants, 
+with adverse impact detected in 26\% of cases for Black applicants and 15\% for Asian applicants. 
+It estimates that if selection rates were equal across groups, about 40{,}000 additional applications
+from Black and Asian candidates would have progressed to the next hiring stage.
+
+Conclusions about bias depend strongly on how the data is aggregated. 
+When all job applications are combined, discrimination can be hidden. However, analyzing each 
+job separately reveals clearer evidence of bias, because different job-level patterns can offset 
+each other and mask disparities in the overall average.
+
+\section*{Transparency}
+AI systems should provide clear, understandable explanations for their decisions so that users can see how those
+decisions are made \cite{papadouli2022transparency}. However, this is not always easy. Complex models like deep neural networks are often hard to 
+interpret because their internal processes isn't translatable into human-readable terms. This becomes even more 
+challenging with large language models (LLMs), which tend to produce outputs based on learned patterns in data 
+rather than explicit logic, making their behaviour less transparent.
+In this context, we define AI systems all those software systems including workflows, agents, 
+chatbots, and applications that integrate AI models, machine learning components, and large language models (LLMs), 
+as referenced in \cite{eu_ai_act_2024_1689}.
+
+\paragraph{Example}
+Based on a European Data Protection Board (EDPB) article \cite{edpb_berlin_bank_ai_credit_2023},
+a bank in Berlin used an automated decision system to reject a customer’s credit card application based on factors 
+like income, occupation, and external data. However, the applicant had a solid credit history and stable income, 
+and the bank could not clearly explain the rejection. The customer filed a complaint, and the data protection 
+authority found that the lack of transparency violated GDPR requirements for automated decision-making. 
+The case highlights how algorithmic credit systems can produce decisions that are difficult to interpret or 
+challenge, leaving individuals unaware of why they were flagged or rejected.
+
+\section*{Robustness}
+AI systems must maintain acceptable performance under perturbations and distribution shifts, as outlined in Article 
+15 on accuracy, robustness, and cybersecurity \cite{eu_ai_act_2024_1689}. Robustness is essential for handling
+real-world variability and adversarial inputs without major performance degradation. 
+
+High-risk AI systems should be designed to remain resilient against errors, faults, environmental changes, 
+and interaction issues. They must also prevent harmful feedback loops, especially in self-learning and adaptive models.
+In addition, systems should resist malicious attacks such as data poisoning. 
+Finally, appropriate benchmarks and metrics should be defined, and accuracy levels clearly exposed in user
+documentation.
+
+\paragraph{Example}
+Microsoft's Tay chatbot \cite{tay2016microsoftreport} is a strong real-world example of a robustness failure in AI
+systems under Article 15 of the EU AI Act on accuracy, robustness, and cybersecurity \cite{eu_ai_act_2024_1689}.
+Tay was deployed on social media to interact with users and learn from conversations.
+However, once released, it was exposed to a rapid distribution shift from controlled testing to an open environment.
+Users intentionally manipulated the system through adversarial inputs.
+This led Tay to generate increasingly offensive and unsafe content.
+The system was not robust to malicious interaction patterns or coordinated attacks.
+It also failed to prevent harmful feedback loops in its learning process.
+As a result, corrupted data directly influenced future outputs.
+This demonstrates a lack of resilience under real-world variability and adversarial conditions.
+
+Overall, Tay shows why high-risk AI systems must maintain robustness against distribution shifts and attacks as 
+required by Article 15.
+
+\bibliographystyle{IEEEtran}
+\bibliography{cite}
+\end{document}

@@ -1,0 +1,65 @@
+AI systems do not only fail due to software bugs or bad quality software, but also
+on words that for the computer scientist are well formed and know, but for the AI
+model aren't, and leads to unexpected output.
+
+MAJOR CHALLENGE: how to make comunication between AI models and Computer Scientist
+				100% fair, accurate and transparent.
+
+How can we adress that a model output is 90% accurate?
+
+How can we adress that a model output is actually correct in respect to the social
+contest in which it is used and asked to produce some output. We need o avoid legal
+errors, discrimation and more.
+
+Think twice when taking in account some variables, recognize them when a technical 
+desition is actually and ethical decition. We need to translate ethical principles
+into measurable non-etichal variables and metrics.
+
+AI systems: a collector of all the software, workflow, agents, chatbot, ect..
+			that integrates AI models, ML components, LLM and other -> these can be
+			taken from the AI act: UE 2024/1689.
+
+EU ethical board has to rule these AI systems, and has been release a 4 layer
+risk AI act on how software companies have to develope secures and ethicals
+AI based systems.
+
+BREAK OUT SESSION: 
+	1. Automatic systems need correct input, foreign or non-native speakers may
+		formulate non-complete, non-exhaustive, non-well-formed answer or question,
+		basically a non accurate input to the AI system.
+		 We are not talking only about speech input, we want to fully reduce 
+		 the risk of an in-accurate input:
+			i.e. Gender mismatch
+	2. The idea of being able to challenge decision is something we are not fully
+	   aware of. Those informations get encoded and transformed into matrices for
+	   example, that aren't natural language informations. Sometimes approaching 
+	   those systems with a critical eye could help in understanding them, and
+	   trust that at a correct risk level.
+	3. Oversight is required when AI systems are classified as 4 level risk by
+	   the AI act. Some systems are proibited in EU. And now on new voices in
+	   the regulation have been passed by the board and added to the AI act. 
+	   Emotion recognizion system i.e. are proibited in EU, and the list of those
+	   who are allowed is very short and those system need oversight.
+	   Human oversight is not very clear, and what are the correct steps of the
+	   process should be listed out.
+	   HUMAN-IN-THE-LOOP: a human overisght techinique in which in the AI pipeline
+	   human oversight is allways needed and mandatory. 
+	4. Who should decided what level of risk is acceptable in AI systems? 
+			-> We need a commetee of experts in every needed field of study and
+				resaerch. 
+				
+Automatic driver problems in software and enviornment:
+	1. Classification instability, when some object in miss-classified and 
+		re-classified, the trajectory is resetted and  re-calculated
+	2. The emergency braking volvo's treshhold system has been modified for
+		comfort rather than safety
+	3. The oversight drivers was watching the phone(0.7s delay)
+
+LAW AND TEXT IN GENERAL CANNOT BE 100% TRADUCED INTO SOME INFORMATIONS THAT IS
+UNDERSTANDABLE BY A AI SYSTEM.
+IF I USE AN EXTERNAL AI SYSTEM THAT IS NOT COMPLAINT WITH THE LAW, I CAN BE SUED
+IF I TRUST IT, OR I HAVE DONE ERRORS WHILE DOING RESEARCH ABOUT THE COMPLAINCE.
+
+see 1:14 hour of the registration
+
+
