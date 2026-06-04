@@ -7,8 +7,7 @@
 \providecommand{\BIBentrySTDinterwordspacing}{\spaceskip=0pt\relax}
 \providecommand{\BIBentryALTinterwordstretchfactor}{4}
 \providecommand{\BIBentryALTinterwordspacing}{\spaceskip=\fontdimen2\font plus
-\BIBentryALTinterwordstretchfactor\fontdimen3\font minus
-  \fontdimen4\font\relax}
+\BIBentryALTinterwordstretchfactor\fontdimen3\font minus \fontdimen4\font\relax}
 \providecommand{\BIBforeignlanguage}[2]{{%
 \expandafter\ifx\csname l@#1\endcsname\relax
 \typeout{** WARNING: IEEEtran.bst: No hyphenation pattern has been}%
@@ -23,51 +22,32 @@
 
 \bibitem{unimib_reply_ai_agent_challenge_2026}
 \BIBentryALTinterwordspacing
-{Università degli Studi di Milano-Bicocca}, ``Reply ai agent challenge 2026,''
-  2026, accessed: 2026-06-01. [Online]. Available:
-  \url{https://www.unimib.it/news/reply-ai-agent-challenge-2026}
+{Università degli Studi di Milano-Bicocca}, ``Reply ai agent challenge 2026,'' 2026, accessed: 2026-06-01. [Online]. Available: \url{https://www.unimib.it/news/reply-ai-agent-challenge-2026}
 \BIBentrySTDinterwordspacing
 
 \bibitem{eu_ai_act_2024_1689}
 \BIBentryALTinterwordspacing
-{European Parliament and Council of the European Union}, ``Regulation (eu)
-  2024/1689 of the european parliament and of the council laying down
-  harmonised rules on artificial intelligence (artificial intelligence act),''
-  Official Journal of the European Union, 2024, accessed: 2026-06-01. [Online].
-  Available: \url{https://eur-lex.europa.eu/eli/reg/2024/1689/oj}
+{European Parliament and Council of the European Union}, ``Regulation (eu) 2024/1689 of the european parliament and of the council laying down harmonised rules on artificial intelligence (artificial intelligence act),'' Official Journal of the European Union, 2024, accessed: 2026-06-01. [Online]. Available: \url{https://eur-lex.europa.eu/eli/reg/2024/1689/oj}
 \BIBentrySTDinterwordspacing
 
 \bibitem{stanford2026aihiringbias}
 \BIBentryALTinterwordspacing
-{Stanford Institute for Human-Centered AI}, ``Ai hiring tools can yield racial
-  bias and systemic rejection,'' May 2026, accessed: 2026-06-01. [Online].
-  Available:
-  \url{https://hai.stanford.edu/news/ai-hiring-tools-can-yield-racial-bias-and-systemic-rejection}
+{Stanford Institute for Human-Centered AI}, ``Ai hiring tools can yield racial bias and systemic rejection,'' May 2026, accessed: 2026-06-01. [Online]. Available: \url{https://hai.stanford.edu/news/ai-hiring-tools-can-yield-racial-bias-and-systemic-rejection}
 \BIBentrySTDinterwordspacing
 
 \bibitem{papadouli2022transparency}
 \BIBentryALTinterwordspacing
-V.~Papadouli, ``Transparency in artificial intelligence: A legal perspective,''
-  \emph{Journal of Ethics and Legal Technologies}, vol.~4, no.~1, pp. 25--40,
-  2022. [Online]. Available:
-  \url{https://jelt.padovauniversitypress.it/2022/1/3}
+V.~Papadouli, ``Transparency in artificial intelligence: A legal perspective,'' \emph{Journal of Ethics and Legal Technologies}, vol.~4, no.~1, pp. 25--40, 2022. [Online]. Available: \url{https://jelt.padovauniversitypress.it/2022/1/3}
 \BIBentrySTDinterwordspacing
 
 \bibitem{EDPB2023BerlinSA300k}
 \BIBentryALTinterwordspacing
-{European Data Protection Board}, ``Berlin sa imposes 300,000 euro fine against
-  bank after lack of transparency over automated rejection of credit card
-  application,'' 2023, national news item published on EDPB website; based on
-  decision of Berlin Data Protection Authority. [Online]. Available:
-  \url{https://www.edpb.europa.eu/news/national-news/2023/berlin-sa-imposes-300-000-euro-fine-against-bank-after-lack-transparency_en}
+{European Data Protection Board}, ``Berlin sa imposes 300,000 euro fine against bank after lack of transparency over automated rejection of credit card application,'' 2023, national news item published on EDPB website; based on decision of Berlin Data Protection Authority. [Online]. Available: \url{https://www.edpb.europa.eu/news/national-news/2023/berlin-sa-imposes-300-000-euro-fine-against-bank-after-lack-transparency_en}
 \BIBentrySTDinterwordspacing
 
 \bibitem{tay2016microsoftreport}
 \BIBentryALTinterwordspacing
-{Microsoft}, ``Learning from tay's introduction,'' 2016, report and public
-  statement on the Tay chatbot experiment and its shutdown after adversarial
-  user interaction. [Online]. Available:
-  \url{https://blogs.microsoft.com/ai/2016/03/25/learning-tays-introduction/}
+{Microsoft}, ``Learning from tay's introduction,'' 2016, report and public statement on the Tay chatbot experiment and its shutdown after adversarial user interaction. [Online]. Available: \url{https://blogs.microsoft.com/ai/2016/03/25/learning-tays-introduction/}
 \BIBentrySTDinterwordspacing
 
 \end{thebibliography}
