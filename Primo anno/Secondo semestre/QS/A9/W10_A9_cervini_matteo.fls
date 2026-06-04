@@ -216,6 +216,15 @@ INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/lm/rm-lmr10.tfm
 INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/lm/lmmi10.tfm
 INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/lm/lmsy10.tfm
 INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/lm/ec-lmri10.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/lm/ec-lmr8.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/lm/ec-lmr9.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/lm/rm-lmr9.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/lm/rm-lmr5.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/lm/lmmi9.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/lm/lmmi5.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/lm/lmsy9.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/lm/lmsy5.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/lm/ec-lmr6.tfm
 INPUT W10_A9_cervini_matteo.aux
 INPUT ./W10_A9_cervini_matteo.out
 INPUT ./W10_A9_cervini_matteo.out
@@ -224,4 +233,7 @@ INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/lm/lmbx12.pfb
 INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/lm/lmr10.pfb
 INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/lm/lmr12.pfb
 INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/lm/lmr17.pfb
+INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/lm/lmr6.pfb
+INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/lm/lmr8.pfb
+INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/lm/lmr9.pfb
 INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/lm/lmri10.pfb
