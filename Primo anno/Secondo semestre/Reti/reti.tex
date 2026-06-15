@@ -8932,5 +8932,819 @@ Questo comporta:
   \item riduzione della latenza di risoluzione;
   \item accesso più diretto agli edge server della CDN.
 \end{itemize}
+
+\section{Reti Radiomobili}
+
+\subsection{Introduzione}
+
+Le reti radiomobili consentono ai terminali mobili, detti \emph{User Equipment} (UE), di accedere a servizi di telefonia e trasmissione dati mediante collegamenti radio. Esse rappresentano una particolare categoria di reti wireless progettata per garantire la continuità del servizio anche durante gli spostamenti degli utenti.
+
+La rete radiomobile interconnette:
+\begin{itemize}
+    \item User Equipment (UE);
+    \item Radio Access Network (RAN);
+    \item Core Network (CN);
+    \item Infrastruttura telefonica (PSTN/IMS);
+    \item Infrastruttura dati (Internet).
+\end{itemize}
+
+\subsection{Generazioni delle Reti Radiomobili}
+
+L'evoluzione delle reti cellulari può essere suddivisa in diverse generazioni tecnologiche.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{|c|c|c|c|}
+\hline
+Generazione & Tecnologie principali & Periodo & Velocità tipica \\
+\hline
+2G & GSM, EDGE & 1990--2000 & fino a 100 kbit/s \\
+\hline
+3G & UMTS, HSPA, HSPA+ & 2000--2010 & fino a 10 Mbit/s \\
+\hline
+4G & LTE, LTE-Advanced & 2010--2020 & fino a 1 Gbit/s \\
+\hline
+5G & NR (New Radio) & 2020--oggi & oltre 1 Gbit/s \\
+\hline
+\end{tabular}
+\caption{Evoluzione delle tecnologie mobili}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\linewidth]{images/fig_generations.png}
+     \caption{Evoluzione delle reti radiomobili}
+    
+\end{figure}
+
+\subsection{Architettura di una Rete Radiomobile}
+
+Una rete radiomobile permette agli utenti di accedere a servizi telefonici e servizi Internet attraverso una specifica infrastruttura di rete.
+
+Gli elementi fondamentali sono:
+
+\begin{itemize}
+    \item User Equipment (UE);
+    \item Radio Access Network (RAN);
+    \item Core Network (CN);
+    \item Infrastruttura telefonica;
+    \item Infrastruttura dati e Internet.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\linewidth]{images/fig_mrn_arch.png}
+     \caption{Architettura di una rete radiomobile}
+    
+\end{figure}
+
+\subsubsection{Radio Access Network e Core Network}
+
+La rete mobile è composta da due sottosistemi principali:
+
+\begin{description}
+    \item[RAN (Radio Access Network)] gestisce la connettività radio tra terminali e rete.
+    
+    \item[CN (Core Network)] interconnette la RAN con le reti esterne e fornisce servizi di gestione della mobilità e della connettività.
+\end{description}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\linewidth]{images/fig_ran_core.png}
+     \caption{Architettura di una rete radiomobile con RAN e CN}
+    
+\end{figure}
+
+\subsection{Tipologie di Core Network}
+
+Storicamente si distinguono due tipologie di Core Network.
+
+\subsubsection{Circuit Switching}
+
+La commutazione di circuito crea un collegamento dedicato tra due utenti per tutta la durata della comunicazione.
+
+Caratteristiche:
+
+\begin{itemize}
+    \item utilizzata principalmente per la telefonia tradizionale;
+    \item presente nelle reti 2G e 3G;
+    \item garantisce banda riservata durante tutta la chiamata.
+\end{itemize}
+
+\subsubsection{Packet Switching}
+
+La commutazione di pacchetto suddivide i dati in pacchetti indipendenti.
+
+Caratteristiche:
+
+\begin{itemize}
+    \item utilizzata per i servizi dati;
+    \item presente in 2G, 3G, 4G e 5G;
+    \item nelle reti 4G e 5G supporta anche il servizio voce tramite tecnologie VoIP.
+\end{itemize}
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\linewidth]{images/fig_cn_types.png}
+     \caption{Tipologie di Core Network}
+    
+\end{figure}
+
+
+\subsection{Stazioni Radio Base}
+
+L'elemento fondamentale della RAN è la \emph{Base Station} (BS).
+
+Le stazioni radio base:
+
+\begin{itemize}
+    \item comunicano con gli UE tramite interfaccia radio;
+    \item richiedono antenne sia lato utente sia lato rete;
+    \item sono collegate al Core Network mediante una rete di backhaul.
+\end{itemize}
+
+\paragraph{Backhaul Network}
+Il collegamento tra le stazioni radio base e il Core Network prende il nome di
+\emph{backhaul network}. Esso può essere realizzato mediante:
+
+\begin{itemize}
+    \item fibra ottica;
+    \item ponti radio;
+    \item collegamenti satellitari.
+\end{itemize}
+
+La capacità del backhaul rappresenta spesso un fattore limitante per le prestazioni della rete.
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\linewidth]{images/fig_base_stations.png}
+     \caption{Stazioni Radio Base}
+    
+\end{figure}
+
+\subsection{Copertura Cellulare}
+
+L'area di servizio viene suddivisa in celle, ciascuna servita da una stazione radio base.
+
+Per semplicità analitica le celle vengono spesso rappresentate come esagoni regolari poiché consentono di tassellare il piano senza sovrapposizioni né vuoti.
+
+La gestione della mobilità si basa su quattro procedure principali:
+
+\begin{enumerate}
+    \item Cell Selection;
+    \item Location Update;
+    \item Paging;
+    \item Handover.
+\end{enumerate}
+
+La procedura adottata dipende dallo stato dell'utente:
+
+\begin{itemize}
+    \item \textbf{Idle Mobility}: nessuna comunicazione attiva; la rete conosce soltanto la
+    Location Area visitata.
+    \item \textbf{Active Mobility}: è presente una chiamata o una sessione dati attiva; la
+    rete conosce la cella specifica servente.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.4\linewidth]{images/fig_cellular_coverage.png}
+     \caption{Copertura Cellulare}
+    
+\end{figure}
+
+\subsection{Cell Selection}
+
+Quando il terminale si trova in stato idle, seleziona autonomamente la stazione radio base più conveniente.
+
+Il procedimento avviene mediante:
+
+\begin{enumerate}
+    \item ascolto dei segnali beacon trasmessi dalle BS;
+    \item misura della potenza ricevuta;
+    \item selezione della BS che fornisce il segnale più potente.
+\end{enumerate}
+
+Generalmente la BS selezionata è quella geograficamente più vicina.
+
+\subsection{Location Update}
+
+Per ridurre il carico di segnalazione, la posizione di un terminale inattivo non viene tracciata a livello di singola cella, ma a livello di \emph{Location Area} (LA).
+
+Una Location Area è un insieme di celle adiacenti identificato da un codice univoco chiamato \emph{Location Area Identifier} (LAI).
+
+Per ciascun utente viene mantenuta in un database una corrispondenza tra:
+
+\[
+\{\text{UE ID}, \text{LAI}\}
+\]
+
+dove:
+
+\begin{itemize}
+    \item \textbf{UE ID}: identificativo univoco dell'utente;
+    \item \textbf{LAI}: identificativo dell'area di localizzazione corrente.
+\end{itemize}
+
+Quando l'utente attraversa il confine tra due Location Area differenti, viene attivata la procedura di \emph{Location Update}.
+
+Durante tale procedura:
+
+\begin{enumerate}
+    \item il terminale rileva il nuovo LAI;
+    \item comunica il cambiamento alla rete;
+    \item il database aggiorna l'associazione tra utente e area visitata.
+\end{enumerate}
+
+L'informazione memorizzata viene successivamente utilizzata per instradare chiamate e sessioni dati verso il terminale.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.4\linewidth]{images/fig_location_update.png}
+     \caption{Location Update}
+    
+\end{figure}
+
+\subsection{Paging}
+
+Quando un utente in stato idle riceve una chiamata o una richiesta di connessione dati, la rete deve individuarne la posizione.
+
+Il procedimento è il seguente:
+
+\begin{enumerate}
+    \item viene consultato il database per ottenere il LAI associato all'utente;
+    \item tutte le stazioni radio base appartenenti a quella Location Area trasmettono un messaggio di paging;
+    \item il terminale riconosce il proprio identificativo e risponde;
+    \item la rete individua la cella effettiva e attiva la connessione.
+\end{enumerate}
+
+Il messaggio di paging contiene l'identificativo dell'utente destinatario.
+
+Una volta ricevuta la risposta, il terminale passa dallo stato idle allo stato attivo.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.4\linewidth]{images/fig_paging.png}
+     \caption{Paging}
+    
+\end{figure}
+
+\subsection{Dimensionamento delle Location Area}
+
+La scelta della dimensione delle Location Area rappresenta un compromesso tra due esigenze contrastanti.
+
+\subsubsection{Location Area di grandi dimensioni}
+
+Vantaggi:
+
+\begin{itemize}
+    \item minor numero di aggiornamenti di posizione;
+    \item riduzione del traffico di segnalazione dovuto ai Location Update.
+\end{itemize}
+
+Svantaggi:
+
+\begin{itemize}
+    \item maggiore traffico di paging;
+    \item più celle devono trasmettere il messaggio di ricerca.
+\end{itemize}
+
+\subsubsection{Location Area di piccole dimensioni}
+
+Vantaggi:
+
+\begin{itemize}
+    \item paging più efficiente;
+    \item minore numero di celle coinvolte nella ricerca.
+\end{itemize}
+
+Svantaggi:
+
+\begin{itemize}
+    \item aumento degli aggiornamenti di posizione;
+    \item maggiore traffico di controllo.
+\end{itemize}
+
+La dimensione ottimale dipende principalmente da:
+
+\begin{itemize}
+    \item mobilità media degli utenti;
+    \item frequenza delle chiamate e delle sessioni dati in ingresso.
+\end{itemize}
+
+\subsection{Handover}
+
+Quando il terminale è impegnato in una comunicazione attiva, la sua posizione viene monitorata a livello di singola cella.
+
+In questo contesto la mobilità viene gestita tramite la procedura di \emph{handover}.
+
+L'handover consiste nel trasferimento di una connessione attiva da una cella a un'altra senza interrompere il servizio.
+
+Il processo è controllato dalla rete e assistito dal terminale.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.4\linewidth]{images/fig_handover.png}
+     \caption{Handover}
+    
+\end{figure}
+
+\subsubsection{Funzionamento}
+
+Durante il movimento dell'utente:
+
+\begin{itemize}
+    \item il segnale proveniente dalla cella corrente diminuisce;
+    \item il segnale proveniente da una cella vicina aumenta;
+    \item la rete decide il momento opportuno per il trasferimento.
+\end{itemize}
+
+Le moderne reti implementano tipicamente una strategia detta:
+
+\[
+\text{Make Before Break}
+\]
+
+ovvero la nuova connessione viene stabilita prima che quella precedente venga rilasciata.
+
+Questo approccio riduce il rischio di interruzione della comunicazione.
+
+\subsection{Radio Planning}
+
+La progettazione radio (\emph{Radio Planning}) è il processo attraverso il quale vengono determinate:
+
+\begin{itemize}
+    \item le posizioni delle stazioni radio base;
+    \item le configurazioni delle antenne;
+    \item l'allocazione delle risorse radio.
+\end{itemize}
+
+Il processo si divide in due fasi principali:
+
+\begin{enumerate}
+    \item Coverage Planning;
+    \item Frequency Planning.
+\end{enumerate}
+
+\subsection{Coverage Planning}
+
+Il Coverage Planning ha l'obiettivo di garantire la copertura radio dell'area di servizio.
+
+Durante questa fase vengono prese decisioni riguardanti:
+
+\begin{itemize}
+    \item posizione delle stazioni radio base;
+    \item configurazione delle antenne;
+    \item potenza di trasmissione;
+    \item estensione delle celle.
+\end{itemize}
+
+L'attività si basa su quattro aspetti fondamentali:
+
+\begin{enumerate}
+    \item previsione della propagazione del segnale;
+    \item stima del traffico;
+    \item posizionamento delle stazioni radio base;
+    \item configurazione delle antenne.
+\end{enumerate}
+
+Nel Coverage Planning le interferenze non vengono considerate esplicitamente.
+Si assume che ogni cella possa utilizzare tutte le risorse radio disponibili.
+L'effetto delle interferenze verrà considerato successivamente durante il
+Frequency Planning
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\linewidth]{images/fig_coverage_planning.png}
+     \caption{Coverage Planning}
+    
+\end{figure}
+
+\subsection{Previsione della Propagazione}
+
+La previsione della propagazione del segnale permette di stimare l'area coperta da una stazione radio base.
+
+La potenza ricevuta dipende da diversi fattori:
+
+\begin{itemize}
+    \item potenza trasmessa;
+    \item attenuazione del canale (\emph{path loss});
+    \item fading multipath;
+    \item frequenza operativa;
+    \item morfologia del terreno;
+    \item densità urbana.
+\end{itemize}
+
+La copertura di una stazione radio base può essere definita come l'insieme dei punti in cui il segnale ricevuto risulta migliore rispetto a quello proveniente dalle stazioni vicine.
+
+\subsection{Stima del Traffico}
+
+La previsione del traffico rappresenta una delle attività più difficili nella pianificazione radio.
+
+I principali fattori che influenzano il traffico atteso sono:
+
+\begin{itemize}
+    \item popolazione residente;
+    \item densità abitativa;
+    \item urbanizzazione;
+    \item diffusione del servizio;
+    \item abitudini degli utenti.
+\end{itemize}
+
+Una stima accurata consente di evitare:
+
+\begin{itemize}
+    \item sovradimensionamenti costosi;
+    \item congestione della rete.
+\end{itemize}
+
+\subsection{Posizionamento delle Stazioni Radio Base}
+
+Viene definito un insieme di possibili siti candidati.
+
+La scelta finale dipende da aspetti:
+
+\subsubsection{Tecnici}
+
+\begin{itemize}
+    \item domanda di traffico;
+    \item morfologia del territorio;
+    \item copertura richiesta;
+    \item disponibilità di collegamenti di backhaul.
+\end{itemize}
+
+\subsubsection{Non Tecnici}
+
+\begin{itemize}
+    \item normative locali;
+    \item limiti elettromagnetici;
+    \item accordi con proprietari degli edifici;
+    \item vincoli paesaggistici e urbanistici.
+\end{itemize}
+
+\subsection{Configurazione delle Antenne}
+
+Le prestazioni di una rete dipendono fortemente dalla configurazione delle antenne.
+
+I parametri principali sono:
+
+\begin{itemize}
+    \item diagramma di radiazione;
+    \item tilt meccanico o elettrico;
+    \item altezza dell'antenna;
+    \item potenza massima trasmessa;
+    \item capacità della stazione radio base.
+\end{itemize}
+
+Configurazioni differenti possono generare coperture molto diverse pur utilizzando lo stesso sito radio.
+
+\subsection{Modello di Ottimizzazione per la Copertura}
+
+Per valutare la qualità di una soluzione progettuale si introduce un insieme discreto di punti di test (\emph{Test Points}, TP).
+
+Per ogni punto devono essere garantiti determinati requisiti prestazionali.
+
+Il problema viene formulato come un modello di ottimizzazione matematica avente tipicamente come obiettivo:
+
+\[
+\min \text{Costo di Deploy}
+\]
+
+soggetto ai vincoli di copertura dei punti di test.
+
+Durante questa fase si assume generalmente che non esistano interferenze tra celle.
+
+Questa ipotesi è ragionevole nelle reti moderne (3G, 4G e 5G), dove tutte le risorse radio possono essere teoricamente utilizzate da ogni cella.
+
+\subsection{Frequency Planning}
+
+Nelle reti cellulari di seconda generazione (2G), le risorse radio non possono essere utilizzate contemporaneamente da tutte le celle.
+
+L'utilizzo indiscriminato delle stesse frequenze provocherebbe infatti elevati livelli di interferenza co-canale.
+
+L'obiettivo del \emph{Frequency Planning} consiste nell'assegnare le frequenze disponibili alle diverse celle in modo da:
+
+\begin{itemize}
+    \item minimizzare le interferenze;
+    \item massimizzare la capacità della rete;
+    \item garantire un utilizzo efficiente dello spettro radio.
+\end{itemize}
+
+Poiché lo spettro disponibile è limitato, le stesse frequenze devono inevitabilmente essere riutilizzate in celle sufficientemente distanti.
+
+Questo principio prende il nome di \emph{Frequency Reuse}.
+
+\paragraph{Esempio GSM}
+
+Nel sistema GSM-900:
+
+\begin{itemize}
+    \item uplink: 890--915 MHz;
+    \item downlink: 935--960 MHz;
+    \item spaziatura tra portanti: 200 kHz;
+    \item numero totale di portanti: 125.
+\end{itemize}
+
+\subsection{Forma delle Celle}
+
+Nella realtà la forma delle celle non è regolare.
+
+La propagazione radio è infatti influenzata da:
+
+\begin{itemize}
+    \item edifici;
+    \item montagne;
+    \item vegetazione;
+    \item riflessioni e diffrazioni;
+    \item condizioni ambientali.
+\end{itemize}
+
+Di conseguenza, la copertura effettiva di una stazione radio base assume forme irregolari.
+
+Tuttavia, per semplificare l'analisi e la pianificazione delle frequenze, si utilizza comunemente una rappresentazione mediante celle esagonali regolari.
+
+L'esagono presenta infatti due importanti vantaggi:
+
+\begin{enumerate}
+    \item consente di approssimare una copertura circolare;
+    \item permette una tassellazione completa del piano senza sovrapposizioni.
+\end{enumerate}
+
+\subsection{Frequency Reuse}
+
+Per limitare le interferenze, celle adiacenti utilizzano gruppi di frequenze differenti.
+
+Un insieme di celle contigue che impiegano frequenze diverse prende il nome di \emph{cluster}.
+
+Una volta completato il cluster, lo schema di assegnazione viene ripetuto periodicamente sull'intera area di copertura.
+
+La dimensione del cluster è indicata con:
+
+\[
+K
+\]
+
+e rappresenta il numero di celle necessarie prima che una frequenza possa essere riutilizzata.
+
+\subsection{Esempio}
+
+\begin{itemize}
+    \item $K = 3$: elevato riutilizzo delle frequenze ma maggiori interferenze;
+    \item $K = 7$: minori interferenze ma minore capacità per cella.
+\end{itemize}
+
+Esiste quindi un compromesso tra:
+
+\begin{description}
+    \item[Capacità] favorita da cluster piccoli;
+    \item[Qualità radio] favorita da cluster grandi.
+\end{description}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\linewidth]{images/fig_freq_reuse.png}
+     \caption{Frequency Reuse}
+    
+\end{figure}
+
+\subsection{Efficienza di Riutilizzo}
+
+L'efficienza di riutilizzo delle frequenze è definita come:
+
+\[
+\eta = \frac{1}{K}
+\]
+
+dove:
+
+\begin{itemize}
+    \item $\eta$ rappresenta l'efficienza di riutilizzo;
+    \item $K$ rappresenta la dimensione del cluster.
+\end{itemize}
+
+Valori più piccoli di $K$ consentono una maggiore efficienza spettrale.
+
+\subsubsection{Caso $K=1$}
+
+Nelle tecnologie moderne (3G, 4G e 5G) è possibile utilizzare:
+
+\begin{itemize}
+    \item codici ortogonali (CDM);
+    \item sottoportanti ortogonali (OFDM).
+\end{itemize}
+
+Grazie a tali tecniche, tutte le celle possono teoricamente utilizzare l'intera banda disponibile:
+
+\[
+K = 1
+\]
+
+Per questo motivo il tradizionale problema di Frequency Planning risulta sostanzialmente superato nelle reti più recenti.
+
+\subsection{Valori Ammissibili del Cluster}
+
+Non tutti i valori di $K$ sono realizzabili.
+
+Nel modello esagonale una configurazione è valida soltanto se le sei celle co-canale più vicine risultano alla stessa distanza.
+
+I valori ammissibili sono ottenuti dalla relazione:
+
+\[
+K = i^2 + ij + j^2
+\]
+
+con
+
+\[
+i \geq 0,
+\qquad
+j \geq 0
+\]
+
+e $i,j \in \mathbb{N}$.
+
+I parametri $i$ e $j$ rappresentano gli spostamenti lungo due direzioni
+principali della griglia esagonale. Partendo da una cella, essi consentono
+di individuare la cella co-canale più vicina e quindi la dimensione del cluster.
+
+\paragraph{Esempi}
+
+\begin{center}
+\begin{tabular}{c c c}
+$i$ & $j$ & $K$ \\
+\hline
+1 & 0 & 1 \\
+1 & 1 & 3 \\
+2 & 0 & 4 \\
+2 & 1 & 7 \\
+3 & 0 & 9 \\
+3 & 1 & 13
+\end{tabular}
+\end{center}
+
+I valori più comuni sono:
+
+\[
+K \in \{1,3,4,7,9,12,13,\dots\}
+\]
+
+\subsection{Antenne Settoriali}
+
+Per aumentare ulteriormente la capacità della rete è possibile sostituire le antenne omnidirezionali con antenne settoriali.
+
+La configurazione più diffusa utilizza tre settori da:
+
+\[
+120^\circ
+\]
+
+ciascuno.
+
+I vantaggi principali sono:
+
+\begin{itemize}
+    \item riduzione delle interferenze;
+    \item aumento del riutilizzo delle frequenze;
+    \item incremento della capacità complessiva.
+\end{itemize}
+
+Con questa soluzione una singola stazione radio base copre tre celle logiche differenti.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.4\linewidth]{images/fig_sectorial.png}
+     \caption{Antenne settoriali}
+    
+\end{figure}
+
+\subsection{Vincoli di Assegnazione delle Frequenze}
+
+Anche dopo aver scelto il valore di $K$, l'assegnazione delle frequenze deve rispettare ulteriori vincoli.
+
+\subsubsection{Interferenza dovuta ai lobi secondari}
+
+Le antenne reali non irradiano energia esclusivamente nella direzione principale.
+
+Sono presenti anche:
+
+\begin{itemize}
+    \item lobo principale;
+    \item lobi laterali;
+    \item lobo posteriore.
+\end{itemize}
+
+Per questo motivo frequenze identiche non dovrebbero essere assegnate a:
+
+\begin{itemize}
+    \item settori appartenenti allo stesso sito;
+    \item celle fortemente accoppiate.
+\end{itemize}
+
+\subsection{Interferenza da Canale Adiacente}
+
+Due frequenze molto vicine possono generare interferenza reciproca a causa della sovrapposizione spettrale.
+
+Pertanto è opportuno evitare l'assegnazione di frequenze adiacenti:
+
+\begin{itemize}
+    \item allo stesso settore;
+    \item a settori appartenenti alla stessa stazione radio base.
+\end{itemize}
+
+\subsection{Layout Cellulari Differenziati}
+
+La densità delle celle può essere adattata alle caratteristiche dell'area servita.
+
+In zone ad alta domanda di traffico si utilizzano celle più piccole.
+
+Riducendo il raggio cellulare si ottiene:
+
+\begin{itemize}
+    \item maggiore densità di stazioni radio base;
+    \item maggiore capacità per unità di superficie;
+    \item miglior riutilizzo delle frequenze.
+\end{itemize}
+
+\subsection{Cell Splitting}
+
+Quando una rete già esistente non è più in grado di sostenere il traffico richiesto, è possibile suddividere una cella in più celle più piccole.
+
+Questa operazione prende il nome di:
+
+\[
+\text{Cell Splitting}
+\]
+
+Il processo consiste nel:
+
+\begin{enumerate}
+    \item installare nuove stazioni radio base;
+    \item ridurre il raggio delle celle esistenti;
+    \item ridistribuire il traffico tra le nuove celle.
+\end{enumerate}
+
+I principali vantaggi sono:
+
+\begin{itemize}
+    \item aumento della capacità;
+    \item migliore riutilizzo dello spettro;
+    \item riduzione della congestione.
+\end{itemize}
+
+Lo svantaggio principale è rappresentato dall'aumento dei costi di infrastruttura.
+
+\subsection{Effetti del Cell Splitting}
+
+La riduzione del raggio cellulare comporta un aumento significativo del numero di handover.
+
+Infatti gli utenti attraversano i confini tra celle con maggiore frequenza.
+
+Di conseguenza:
+
+\begin{itemize}
+    \item aumenta il traffico di segnalazione;
+    \item cresce il carico sui meccanismi di mobilità;
+    \item diventa più complessa la gestione degli utenti ad alta velocità.
+\end{itemize}
+
+\subsection{Umbrella Cells}
+
+Per limitare gli effetti negativi del Cell Splitting viene spesso introdotta una macro-cella sovrapposta alle celle di dimensioni ridotte.
+
+Questa struttura prende il nome di:
+
+\[
+\text{Umbrella Cell}
+\]
+
+L'idea consiste nel separare gli utenti in funzione della loro mobilità:
+
+\begin{itemize}
+    \item utenti a bassa velocità $\rightarrow$ celle piccole;
+    \item utenti ad alta velocità $\rightarrow$ umbrella cell.
+\end{itemize}
+
+I vantaggi principali sono:
+
+\begin{itemize}
+    \item riduzione del numero di handover;
+    \item migliore esperienza per utenti in movimento;
+    \item aumento della capacità complessiva.
+\end{itemize}
+
+\subsection{Nota: Tassellazioni Aperiodiche}
+
+Un problema matematico studiato per decenni riguarda l'esistenza di una singola figura geometrica capace di tassellare il piano senza produrre pattern periodici.
+
+Tale figura è chiamata \emph{aperiodic monotile}.
+
+Nel 2023 è stata scoperta una figura detta \emph{Hat} che soddisfa questa proprietà.
+
+Pochi mesi dopo è stata individuata una seconda figura chiamata \emph{Spectre}, in grado di generare tassellazioni aperiodiche mediante sole rotazioni e traslazioni.
+
+Sebbene questo argomento non abbia applicazioni dirette nella pianificazione cellulare, rappresenta un interessante collegamento matematico con il problema della tassellazione del piano tramite celle esagonali.
+
 \end{document}
 
