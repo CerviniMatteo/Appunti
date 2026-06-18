@@ -1,5 +1,5 @@
 # Fdb version 4
-["pdflatex"] 1781378245.44509 "c:/Users/matte/Documents/Magistrale/Primo anno/Secondo semestre/Reti/reti.tex" "reti.pdf" "reti" 1781378256.79012 0
+["pdflatex"] 1781539086.45632 "c:/Users/matte/Documents/Magistrale/Primo anno/Secondo semestre/Reti/reti.tex" "reti.pdf" "reti" 1781539096.26838 0
   "C:/Users/matte/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map" 1780332731 81088 29d6fa367ac022d1b69251d68c0742e6 ""
   "C:/Users/matte/AppData/Local/MiKTeX/fonts/pk/ljfour/jknappen/ec/dpi600/ecbx0500.pk" 1752752350 12628 0336341121150bf691191e3b1227268f ""
   "C:/Users/matte/AppData/Local/MiKTeX/fonts/pk/ljfour/jknappen/ec/dpi600/ecbx0800.pk" 1752752361 19872 72d6bc7185a88f2b2f4e820c5f06a593 ""
@@ -276,7 +276,7 @@
   "WAN_LL.tex" 1778005507 2281 d6c651bfe014dd0c1e2c1a10e484b24d ""
   "WAN_dedicata.tex" 1778005507 2150 7193f326e7eddb0ac0cf1ade7724ca8e ""
   "beams.tex" 1778005507 3572 3421ab0e9d22e738e3e89fad3369b21e ""
-  "c:/Users/matte/Documents/Magistrale/Primo anno/Secondo semestre/Reti/reti.tex" 1781378242 394538 ea6b2e2b46bde336b95264c949d7be20 ""
+  "c:/Users/matte/Documents/Magistrale/Primo anno/Secondo semestre/Reti/reti.tex" 1781539085 405398 7f42a8ade656d26959753f3d16c6b932 ""
   "delay_VoIP.pdf" 1779636565 13225 590ead4a2dd0b915c24046cf2afdb06f ""
   "diagrammi_SIP.pdf" 1779640138 51766 20881df73f39efe71617f6990254f307 ""
   "fct.tex" 1778005507 1620 f37425739a399d3936d2fd7cec7869b9 ""
@@ -355,9 +355,9 @@
   "qos_mechanisms_pipeline.pdf_tex" 1778005507 4479 2c64710e38815a5744d5838d3917a6ef ""
   "qos_overview_diagram.pdf" 1778005507 5013 d8823a818001e439213fe8a95a6864b7 ""
   "qos_overview_diagram.pdf_tex" 1778005507 6378 60b39bd1207a077715783373096d995c ""
-  "reti.aux" 1781378256 75246 3e7e315d49a392afebe265760d4c8c35 "pdflatex"
-  "reti.tex" 1781378242 394538 ea6b2e2b46bde336b95264c949d7be20 ""
-  "reti.toc" 1781378256 44212 dbc819276133027e83acfe69f3d1a45c "pdflatex"
+  "reti.aux" 1781539095 78337 7c1974cef5864a4716d04d8f2f460b56 "pdflatex"
+  "reti.tex" 1781539085 405398 7f42a8ade656d26959753f3d16c6b932 ""
+  "reti.toc" 1781539095 46196 c0fa4fa5ed04f93790666df844030130 "pdflatex"
   "router.tex" 1778005507 775 858d165dce4af3bfdb7da5d36fe2ba01 ""
   "router_details.tex" 1778005507 6316 128a15800806ec715a7dfaf3f616c58e ""
   "switch_details.tex" 1778005507 5952 89e5147ef7a5af52ee8ebb77f6a0e90a ""
