@@ -2207,6 +2207,8 @@ Questa soluzione rientra nelle cosiddette \textbf{reti di accesso ibride fibra-r
 \noindent
 Pertanto, le soluzioni ibride rappresentano un compromesso efficace tra \textbf{prestazioni} e \textbf{costi di implementazione}.
 
+\clearpage
+
 \section{Reti wireless ad accesso fisso - FWA (Fixed Wireless Access)}
 Le reti wireless ad accesso fisso sono reti di tipo FTTT(Fiber-To-The-Tower) oppure Hybrid fiber-radio, in cui la fibra ottica arriva fino a una torre di trasmissione, e da lì il segnale viene distribuito agli utenti finali tramite connessioni wireless. Questa soluzione è particolarmente utile in aree rurali o con bassa densità di popolazione, dove la posa della fibra ottica fino a ogni abitazione potrebbe essere economicamente non sostenibile. E' quindi più economica e flessibile rispetto alle soluzione fisse, ma offre prestazioni inferiori e può essere soggetta a interferenze e limitazioni di banda. Ottimo approccio per ridurre il \textbf{digital divide} in aree difficilmente raggiungibili con la fibra ottica. Tuttavia questa soluzione garantisce la banda che viene comunicata a contratto solo in condizioni ottimali, e non è garantita in tutte le condizioni di utilizzo.
 \subsection{Propagazione del segnale}
@@ -2218,6 +2220,9 @@ Le reti wireless ad accesso fisso sono reti di tipo FTTT(Fiber-To-The-Tower) opp
 \end{itemize}
 \subsubsection{Blackhaul}
 Il backhaul è la parte della rete che collega le torri di trasmissione (o altri punti di accesso) alla rete principale (core network). Nel contesto delle reti FWA, il backhaul può essere realizzato tramite connessioni in fibra ottica o tramite collegamenti wireless ad alta capacità. La scelta del tipo di backhaul dipende da vari fattori, tra cui la distanza, la topologia della rete e i costi di implementazione.
+
+\clearpage
+
 \section{Reti ad accesso satellitare}
 Offrono una copertura globale, rendendole ideali per aree remote o con infrastrutture limitate. Tuttavia, presentano latenza elevata e velocità di trasmissione inferiori rispetto alle reti terrestri, a causa della distanza che il segnale deve percorrere tra la Terra e il satellite. Le reti satellitari sono spesso utilizzate per servizi di comunicazione in aree rurali, per applicazioni marittime e aeronautiche, e per fornire connettività in situazioni di emergenza o disastri naturali. Tuttavia viene aggiunta latenza, le prestazioni possono essere influenzate da condizioni atmosferiche avverse, come pioggia intensa o tempeste, che possono causare attenuazione del segnale e interruzioni temporanee del servizio. Nonostante queste limitazioni, le reti satellitari continuano a svolgere un ruolo importante nel fornire connettività in aree difficilmente raggiungibili da altre tecnologie di rete.\\\\
 \begin{figure}[H]
@@ -2409,19 +2414,7 @@ Le antenne StarLink scaldano molto, tanto da essere considerate un potenziale ri
      \caption{Antenna StarLink, nota per il suo riscaldamento durante il funzionamento.}
 \end{figure}
 
-\section{Altri tipi di reti di accesso}
-
-\begin{itemize}
-    \item Reti radio mobili (2G/3G/4G/5G) $\leftarrow$ Verranno trattate più avanti nel corso
-    \item Reti ibride fibra/coassiale (HFC)
-    \begin{itemize}
-        \item Disponibili nei paesi con TV via cavo (ad esempio USA)
-    \end{itemize}
-    \item Laser
-    \begin{itemize}
-        \item Collegamento diretto (in aria) tra edifici a breve distanza (alcune centinaia di metri)
-    \end{itemize}
-\end{itemize}
+\clearpage
 
 \section{Servizi di connessione WAN}
 Le connessioni discusse in precedenza consentono agli utenti di interconnettere la propria rete locale (LAN) a Internet tramite l'assegnazione di un indirizzo IP pubblico, permettendo così l'accesso ai servizi di rete globali.
@@ -2519,6 +2512,9 @@ Una leased line è una connessione dedicata punto-punto fornita da un operatore 
     \item Soluzione più costosa rispetto alle connessioni condivise, ma offre maggiore affidabilità e prestazioni.
 \end{itemize}
 \input{WAN_LL.tex}
+
+\clearpage
+
 \section{MPLS (Multiprotocol Label Switching)}
 MPLS è una tecnologia di commutazione che consente di instradare i pacchetti di dati in base a etichette (label) anziché indirizzi IP. Questa tecnologia è ampiamente utilizzata nelle reti WAN aziendali per fornire connettività dedicata, garantire la qualità del servizio (QoS) e migliorare l'efficienza del routing. MPLS permette di creare percorsi virtuali all'interno della rete, offrendo flessibilità e scalabilità, ma richiede una gestione più complessa rispetto alle soluzioni tradizionali.
 \begin{itemize}
@@ -3469,6 +3465,8 @@ Complessità & Bassa & Media & Elevata \\
     \end{itemize}
 \end{itemize}
 
+\clearpage
+
 \section{Virtual Private Networks (VPN)}
 
 Le \textbf{Virtual Private Network (VPN)} sono reti private geograficamente estese, costruite come un \textit{overlay} su un'infrastruttura di rete pubblica (ad esempio Internet) oppure su una rete MPLS di un provider (ISP).
@@ -3621,6 +3619,8 @@ Il tunnelling IP è una tecnica utilizzata per trasportare pacchetti IP all'inte
     \item \textbf{Gestione MPLS:} la gestione dell'interconnessione è complessa con MPLS, che è solitamente gestito da un unico provider.
 \end{itemize}
 
+\clearpage
+
 \section{Virtual Local Area Network (VLAN)}
 Una \textbf{Virtual Local Area Network (VLAN)} è una rete logica che raggruppa un insieme di dispositivi all'interno di una rete locale (LAN) indipendentemente dalla loro posizione fisica. Le VLAN consentono di segmentare una rete in più domini di broadcast, migliorando la sicurezza e l'efficienza della rete.
 \subsection{VLAN Ethernet(IEEE 802.1Q)}
@@ -3652,6 +3652,8 @@ Il traffico delle diverse VLAN viene distinto tramite l’aggiunta di quattro by
         \item Miglioramento della sicurezza
     \end{itemize}
 \end{itemize}
+
+\clearpage
 
 \section{Dispositivi di Rete}
 
@@ -4091,6 +4093,8 @@ La figura seguente illustra l'architettura tipica di un sistema anti-DDoS ibrido
         \input{load_balancer.pdf_tex}
     }
 \end{figure}
+
+\clearpage
 
 \section{Tecnologie di Rete Avanzate (SDN, NFV)}
 Le tecnologie di rete avanzate, come Software Defined Networking (SDN) e Network Functions Virtualization (NFV), rappresentano un'evoluzione significativa nell'architettura e nella gestione delle reti di telecomunicazioni. Questi paradigmi introducono una maggiore flessibilità, programmabilità e scalabilità, consentendo agli operatori di rete di adattarsi rapidamente alle esigenze dinamiche del traffico e dei servizi.
@@ -4607,6 +4611,8 @@ Il funzionamento complessivo di una rete SDN può essere riassunto nei seguenti 
     \item Con P4, è possibile programmare il data plane per inserire informazioni di telemetria direttamente nei pacchetti, senza la necessità di strumenti esterni.
 \end{itemize}
 
+\clearpage
+
 \section{Network Function Virtualization (NFV)}
 
 \subsection{Introduzione}
@@ -4664,6 +4670,8 @@ L'integrazione tra NFV e SDN abilita:
     \item Automazione avanzata
     \item Gestione centralizzata e dinamica
 \end{itemize}
+
+\clearpage
 
 \section{Quality of Service (QoS)}
 
@@ -5348,6 +5356,8 @@ N_{DLB} > N_p
 \paragraph{Conclusione}
 Il DLB consente di multiplexare più flussi rispetto alla peak allocation mantenendo l’assenza di perdita, grazie alla conoscenza a priori del traffico regolato.
 
+\clearpage
+
 \section{Scheduling}
 \subsection{Tecniche di Scheduling}
 
@@ -5493,6 +5503,8 @@ Per collegamenti punto-punto a bassa velocità (ad esempio PPP, \textit{Point-to
 
 \textbf{Vantaggio:} maggiore efficienza rispetto alla frammentazione a livello IP, soprattutto su link lenti e congestionati.
 
+\clearpage
+
 \section{Call Admission Control}
 
 \subsection{Call Admission Control (CAC)}
@@ -5600,6 +5612,8 @@ In questa modalità, il CAC viene eseguito dai router di bordo (edge routers), c
         \item riservare le risorse di rete (es. RSVP)
     \end{itemize}
 \end{itemize}
+
+\clearpage
 
 % ============================================================
 \section{Modelli di Servizio: IntServ vs.\ DiffServ}
@@ -6619,6 +6633,8 @@ Per applicare i PHB, i router DiffServ combinano diversi algoritmi di scheduling
 \end{itemize}
 
 DiffServ rappresenta oggi il modello QoS dominante nelle reti IP moderne grazie al buon compromesso tra complessità, costo e scalabilità.
+
+\clearpage
 
 \section{Voice over IP (VoIP)}
 
@@ -8582,6 +8598,8 @@ Le principali caratteristiche sono:
     \item la segnalazione è basata sul protocollo SIP.
 \end{itemize}
 
+\clearpage
+
 \section{Content Delivery Network (CDN)}
 
 I contenuti multimediali sul Web vengono distribuiti attraverso il World Wide Web,
@@ -8932,6 +8950,8 @@ Questo comporta:
   \item riduzione della latenza di risoluzione;
   \item accesso più diretto agli edge server della CDN.
 \end{itemize}
+
+\clearpage
 
 \section{Reti Radiomobili}
 
@@ -9746,6 +9766,8 @@ Pochi mesi dopo è stata individuata una seconda figura chiamata \emph{Spectre},
 
 Sebbene questo argomento non abbia applicazioni dirette nella pianificazione cellulare, rappresenta un interessante collegamento matematico con il problema della tassellazione del piano tramite celle esagonali.
 
+\clearpage
+
 \section{Reti Radiomobili 2G}
 
 \subsection{Introduzione al GSM}
@@ -10087,6 +10109,8 @@ Nel caso Inter-BSC vengono prenotate nuove risorse radio nella BTS di destinazio
      \caption{Diagramma di sequenza per l'handover GSM}
 \end{figure}
 
+\clearpage
+
 \section{Reti Radiomobili 2G - GPRS}
 
 \subsection{GPRS (Servizio Radio Generale a Pacchetto)}
@@ -10141,7 +10165,7 @@ La rete mobile può essere collegata sia alla rete telefonica pubblica commutata
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\linewidth]
+    \includegraphics[width=0.8\linewidth]
     {images/GPRS.png}
      \caption{GPRS e EDGE}
 \end{figure}
@@ -10193,7 +10217,7 @@ L'inoltro dei pacchetti IP nelle reti GPRS si basa sull'utilizzo di tunnel.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.7\linewidth]
+    \includegraphics[width=\linewidth]
     {images/GPRS_forwarding.png}
      \caption{GPRS forwarding}
 \end{figure}
@@ -10232,6 +10256,8 @@ I tunnel consentono di adattare dinamicamente il percorso dei pacchetti in funzi
     {images/GPRS_tunnelling.png}
      \caption{GPRS tunnelling}
 \end{figure}
+
+\clearpage
 
 \section{Reti Radiomobili 3G - UMTS}
 
