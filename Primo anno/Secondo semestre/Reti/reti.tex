@@ -9791,24 +9791,24 @@ Le principali entità sono:
 \end{tikzpicture}
 \end{center}
 
-\subsection{Mobile Station e SIM}
+\subsubsection{Mobile Station e SIM}
 La Mobile Station è il dispositivo utilizzato dall'utente. È composta dal Terminal Equipment e dalla SIM. La SIM contiene le informazioni necessarie per identificare e autenticare l'abbonato sulla rete mobile.
 
-\subsection{BTS}
+\subsubsection{BTS}
 La Base Transceiver Station rappresenta la stazione radio base GSM. Gestisce le comunicazioni di livello fisico con i terminali mobili ed esegue i comandi di allocazione delle risorse ricevuti dal BSC.
 
-\subsection{BSC}
+\subsubsection{BSC}
 Il Base Station Controller gestisce le risorse radio delle BTS sotto il proprio controllo. Tutte le BTS controllate dallo stesso BSC appartengono alla medesima Location Area.
 
-\subsection{MSC}
+\subsubsection{MSC}
 Il Mobile Switching Center è responsabile dell'instradamento delle chiamate vocali e delle funzioni di controllo e segnalazione necessarie alla gestione delle chiamate e della mobilità. Dal punto di vista funzionale è assimilabile a una centrale telefonica PSTN.
 
-\subsection{VLR e GMSC}
+\subsubsection{VLR e GMSC}
 Il Visitor Location Register è un database associato a un MSC che memorizza informazioni temporanee sugli utenti presenti nell'area servita.
 
 Il Gateway MSC è l'elemento che collega la rete GSM alla PSTN o ad altre reti mobili e implementa le funzioni di interworking della segnalazione.
 
-\subsection{HLR e AUC}
+\subsubsection{HLR e AUC}
 L'HLR è il database centrale che contiene informazioni permanenti sugli utenti e informazioni dinamiche riguardanti la loro posizione corrente.
 
 L'AUC autentica le SIM che tentano di accedere alla rete GSM.
@@ -9820,20 +9820,57 @@ Lo spettro viene suddiviso in portanti radio mediante FDM. Su ciascuna portante 
 
 Le comunicazioni uplink e downlink sono separate in frequenza mediante Frequency Division Duplex (FDD).
 
-\subsection{Canali di traffico e controllo}
-I Traffic Channel (TCH) trasportano la voce.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\linewidth]{gsm_tdm_fdm.pdf}
+     \caption{Frequency Division Duplex in GSM}
+\end{figure}
 
-I principali canali di controllo sono:
+\subsection{Canali di traffico e controllo}
+I canali di traffico (TCH, \textit{Traffic Channels}) sono utilizzati per trasportare i dati vocali.
+
+Diversi canali di controllo vengono utilizzati per trasportare la segnalazione, tra cui:
 
 \begin{itemize}
-\item BCCH: trasmette informazioni generali della BTS, identificativo della rete e LAI.
-\item PCH: usato per il paging e la consegna degli SMS.
-\item RACH: utilizzato dai terminali per richiedere accesso alla rete.
-\item AGCH: canale di risposta alle richieste RACH.
-\item SDCCH: usato per procedure brevi come autenticazione, aggiornamento della posizione e SMS.
-\item SACCH: trasporta misure radio durante una connessione attiva.
-\item FACCH: utilizzato durante handover e setup delle chiamate.
+    \item \textbf{BCCH (Broadcast Control Channel)}: trasporta informazioni generali della BTS, tra cui l'ID della BTS, il Mobile Network Code (MNC) e la Location Area Identity (LAI) (downlink).
+    \begin{itemize}
+        \item Viene sempre trasmesso a piena potenza (funge anche da canale di beacon).
+    \end{itemize}
+
+    \item \textbf{PCH (Paging Channel)}: utilizzato dalla BTS per trasmettere il messaggio di paging quando una MS ha una chiamata in arrivo (downlink).
+    \begin{itemize}
+        \item È trasmesso da tutte le BTS appartenenti alla Location Area interessata.
+        \item È utilizzato anche per la consegna degli SMS.
+    \end{itemize}
+
+    \item \textbf{RACH (Random Access Channel)}: utilizzato dalle MS per accedere alla rete (nuova chiamata in uscita, aggiornamento di posizione, ecc.) (uplink).
+    \begin{itemize}
+        \item È basato su contesa (slotted ALOHA).
+    \end{itemize}
+
+    \item \textbf{AGCH (Access Grant Channel)}: utilizzato per rispondere alle richieste RACH (downlink).
+    \begin{itemize}
+        \item Fornisce informazioni sullo SDCCH da utilizzare.
+    \end{itemize}
+
+    \item \textbf{SDCCH (Stand-alone Dedicated Control Channel)}: assegnato durante lo scambio di messaggi RACH/AGCH per procedure a breve durata.
+    \begin{itemize}
+        \item Esempi: autenticazione, aggiornamento della posizione, SMS, ecc.
+    \end{itemize}
+
+    \item \textbf{SACCH (Slow Associated Control Channel)}: utilizzato per lo scambio di misurazioni durante la connessione tra MS e BTS.
+    \begin{itemize}
+        \item Esempio: potenza del segnale ricevuto.
+    \end{itemize}
+
+    \item \textbf{FACCH (Fast Associated Control Channel)}: trasporta segnalazioni generate durante l'handover e la fase di instaurazione della chiamata.
 \end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\linewidth]{images/control_channels.png}
+     \caption{Canali di traffico e controllo in GSM}
+\end{figure}
 
 \subsection{Esempio di instaurazione del collegamento radio}
 La BTS trasmette continuamente il BCCH. Il terminale utilizza il RACH per richiedere accesso. La rete risponde tramite AGCH assegnando un SDCCH. Dopo le procedure di segnalazione viene assegnato un TCH accompagnato dai canali SACCH e FACCH.
@@ -9870,7 +9907,19 @@ La rete invia RAND. SIM e rete calcolano indipendentemente la risposta SRES. Se 
 
 Un limite importante è che GSM autentica la SIM ma non autentica la rete; ciò rende possibili attacchi tramite IMSI catcher.
 
-\subsection{Accensione del terminale}
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.7\linewidth]{gsm_auth.pdf}
+     \caption{Registrazione del terminale}
+\end{figure}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.6\linewidth]{gsm_sim.pdf}
+     \caption{Autenticazione GSM}
+\end{figure}
+
+\subsection{Accensione del terminale GSM}
 All'accensione il terminale esegue la selezione della cella scegliendo la BTS che trasmette il BCCH con potenza maggiore.
 
 Successivamente viene effettuata la registrazione. Se il LAI coincide con quello già memorizzato nella SIM si esegue un IMSI Attach; in caso contrario viene avviata una procedura di Location Update.
@@ -9880,33 +9929,138 @@ Il Location Update può avvenire tra due aree appartenenti allo stesso MSC/VLR o
 
 Nel primo caso viene semplicemente aggiornato il LAI associato all'utente.
 
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.5\linewidth]{gsm_loc1.pdf}
+     \caption{Location Update senza cambio di MSC/VLR}
+\end{figure}
+
+
 Nel secondo caso il nuovo VLR richiede l'identità dell'utente, esegue l'autenticazione, assegna un nuovo TMSI e aggiorna l'HLR. Successivamente il vecchio VLR elimina le informazioni ormai obsolete.
 
-\subsection{Chiamate originate dal terminale}
-La procedura di instaurazione è molto simile a quella utilizzata nella PSTN. Inizialmente viene utilizzato il canale SDCCH per la segnalazione. Dopo le procedure di sicurezza viene impiegato il FACCH e successivamente assegnato un TCH per il traffico voce.
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.5\linewidth]{gsm_loc2.pdf}
+     \caption{Location Update con cambio di MSC/VLR}
+\end{figure}
 
-\subsection{Chiamate terminate verso un terminale GSM}
-Quando un utente PSTN compone il numero MSISDN:
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=\linewidth]{images/LU1.png}
+     \caption{Diagramma di sequenza per il Location Update}
+\end{figure}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=\linewidth]{images/LU2.png}
+     \caption{Diagramma di sequenza per il Location Update}
+\end{figure}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=\linewidth]{images/LU3.png}
+     \caption{Diagramma di sequenza per il Location Update}
+\end{figure}
+
+\subsection{Instaurazione della chiamata – Chiamata terminata su MS (MS Terminated Call)}
+
+Consideriamo il caso più generale:
+una chiamata proveniente dalla rete PSTN verso una MS appartenente a una specifica rete radiomobile.
+
+\subsection{Fasi di instaurazione della chiamata}
+
 \begin{enumerate}
-\item la chiamata raggiunge il GMSC corretto;
-\item il GMSC interroga l'HLR;
-\item l'HLR individua il VLR che serve il terminale;
-\item il VLR assegna un MSRN temporaneo;
-\item il GMSC instrada la chiamata verso il MSC corretto;
-\item viene eseguito il paging tramite PCH;
-\item il terminale risponde;
-\item vengono effettuate autenticazione e cifratura;
-\item viene assegnato un TCH e la chiamata viene instaurata.
+    \item L’utente della rete PSTN (chiamante) compone il MSISDN del destinatario.
+    
+    \item La rete PSTN analizza il numero e instrada la chiamata verso il GMSC della rete mobile corretta.
+    \begin{itemize}
+        \item Il GMSC viene identificato tramite il National Destination Code (NDC) presente nel MSISDN.
+    \end{itemize}
+    
+    \item Il GMSC riceve la richiesta di instaurazione della chiamata (segnalazione SS7).
 \end{enumerate}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{images/GSM_call1.png}
+     \caption{Diagramma di sequenza per il Location Update}
+\end{figure}
+
+\subsection{Scambio di segnalazione e dati}
+
+\begin{enumerate}
+    \setcounter{enumi}{3}
+    
+    \item Il GMSC interroga l’HLR per ottenere la posizione della MS.
+    
+    \item L’HLR analizza la richiesta e identifica nei propri record il VLR attualmente visitato dalla MS.
+    
+    \item L’HLR invia una \textit{routing information request} al VLR includendo l’IMSI dell’utente.
+    
+    \item Il VLR assegna temporaneamente un MSRN per la chiamata.
+    
+    \item Il MSRN viene inviato al GMSC.
+    
+    \item Il GMSC instrada la chiamata verso l’MSC utilizzando il MSRN (segnalazione SS7).
+    
+    \item L’MSC avvia la procedura di paging utilizzando il TMSI recuperato dal VLR.
+    \begin{itemize}
+        \item Identifica la Location Area (LA) attualmente servita (LAI memorizzato nel VLR insieme al TMSI).
+        \item Invia un comando di paging (includendo il TMSI del destinatario) al BSC associato alla LA.
+    \end{itemize}
+    
+    \item Il BSC inoltra il messaggio di paging alle BTS collegate.
+    \begin{itemize}
+        \item Le BTS trasmettono il messaggio di paging utilizzando il PCH (Paging Channel).
+    \end{itemize}
+    
+    \item La MS risponde al messaggio di paging ricevuto.
+    \begin{itemize}
+        \item Avvia una procedura di accesso (RACH/AGCH) e ottiene un SDCCH.
+    \end{itemize}
+    
+    \item La MS avvia le procedure di autenticazione e cifratura per l’assegnazione di un TCH, così da poter instaurare la chiamata.
+\end{enumerate}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth,    
+    trim=20mm 70mm 20mm 70mm,
+    clip]
+    {images/GSM_call2.png}
+     \caption{Diagramma di sequenza per il Location Update}
+\end{figure}
 
 \subsection{Roaming internazionale}
 Nel roaming internazionale intervengono International Switching Center che consentono l'instradamento di chiamate e segnalazione tra operatori appartenenti a paesi differenti.
 
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]
+    {images/TC1}
+     \caption{Diagramma di sequenza per la chiamata terminata su MS con ROAMING}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]
+    {images/TC2}
+     \caption{Diagramma di sequenza per la chiamata terminata su MS con ROAMING}
+\end{figure}
+
 \subsection{Mobile Number Portability}
 La portabilità del numero richiede database dedicati e una Signaling Relay Function che permette di individuare l'operatore destinatario effettivo mantenendo invariato il numero telefonico.
 
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]
+    {images/TC3}
+     \caption{Diagramma di sequenza per la chiamata terminata su MS con PORTABILITÀ DEL NUMERO}
+\end{figure}
+
 \subsection{Handover}
 L'handover GSM è network initiated ma mobile assisted.
+
 
 Il terminale misura la potenza dei segnali provenienti dalle BTS vicine e invia tali misure tramite SACCH. Il BSC analizza le informazioni ricevute e decide se avviare il trasferimento.
 
@@ -9919,43 +10073,167 @@ Le principali categorie sono:
 
 Nel caso Inter-BSC vengono prenotate nuove risorse radio nella BTS di destinazione, il terminale riceve il comando di handover e si collega alla nuova cella. Una volta completata l'operazione vengono liberate le risorse della cella precedente.
 
-\subsection{GPRS}
-GPRS (General Packet Radio Service) introduce la trasmissione dati a pacchetto sopra l'infrastruttura GSM.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]
+    {images/handover.png}
+     \caption{handover GSM}
+\end{figure}
 
-Alcuni canali radio vengono condivisi dinamicamente tra più utenti. La velocità massima teorica raggiunge circa 170 kbps.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]
+    {images/diagramma_seq_handover.png}
+     \caption{Diagramma di sequenza per l'handover GSM}
+\end{figure}
 
-Viene introdotto il Packet Data Traffic Channel (PDTCH) e nuovi canali di controllo dedicati ai servizi dati.
+\section{Reti Radiomobili 2G - GPRS}
 
-\subsection{EDGE}
-EDGE rappresenta un'evoluzione di GPRS basata principalmente su nuove tecniche di modulazione. Le velocità teoriche possono raggiungere circa 270 kbps.
+\subsection{GPRS (Servizio Radio Generale a Pacchetto)}
 
-\subsection{Architettura GPRS}
-Oltre agli elementi GSM tradizionali vengono introdotti:
+Il GPRS (\textit{General Packet Radio Service}) è un servizio dati a commutazione di pacchetto realizzato sopra la rete GSM.
+
 \begin{itemize}
-\item PCU (Packet Control Unit);
-\item SGSN (Serving GPRS Support Node);
-\item GGSN (Gateway GPRS Support Node).
+    \item Alcuni canali di traffico sono dedicati al GPRS e vengono condivisi dinamicamente in uplink e downlink da diverse stazioni mobili (MS) per la trasmissione e la ricezione di pacchetti.
+    \begin{itemize}
+        \item Accesso basato su contesa (ALOHA a slot).
+        \item Velocità massima fino a 170 kbps.
+    \end{itemize}
+
+    \item Viene introdotto un nuovo tipo di canale di traffico:
+    \begin{itemize}
+        \item \textbf{PDTCH (Canale di Traffico Dati a Pacchetto)}.
+    \end{itemize}
+
+    \item Vengono inoltre definiti nuovi canali di controllo per il trasporto della segnalazione durante il trasferimento dei pacchetti.
 \end{itemize}
 
-Il PCU svolge per il traffico dati un ruolo analogo a quello del BSC.
+\subsection{EDGE (Evoluzione GSM ad Alta Velocità)}
 
-Lo SGSN è un router IP responsabile dell'instradamento dei dati, della mobilità e dell'autenticazione.
+EDGE (\textit{Enhanced Data Rates for GSM Evolution}) rappresenta un'evoluzione del GPRS.
 
-Il GGSN rappresenta il gateway verso Internet.
-
-\subsection{Forwarding dei pacchetti}
-Il forwarding IP in GPRS utilizza meccanismi di tunneling.
-
-Sono presenti:
 \begin{itemize}
-\item un tunnel LLC tra terminale e SGSN;
-\item un tunnel GTP tra SGSN e GGSN.
+    \item Introduce miglioramenti principalmente a livello fisico.
+    \item Utilizza nuove tecniche di modulazione.
+    \item Consente velocità fino a 270 kbps.
 \end{itemize}
 
-Questo modello è stato successivamente mantenuto anche nelle reti 3G, 4G e 5G.
+\subsection{Architettura della rete GPRS/EDGE}
 
-\subsection{Mobilità e tunnel}
-Quando l'utente si sposta all'interno della rete, i tunnel vengono aggiornati per mantenere la continuità delle comunicazioni. Questo consente di preservare le sessioni dati attive anche durante il cambio di area servita.
+I principali elementi dell'architettura sono:
+
+\begin{itemize}
+    \item \textbf{MS} (Stazione Mobile)
+    \item \textbf{BTS} (Stazione Radio Base)
+    \item \textbf{BSC} (Controllore delle Stazioni Radio Base)
+    \item \textbf{PCU} (Unità di Controllo dei Pacchetti)
+    \item \textbf{SGSN} (Nodo di Supporto GPRS di Servizio)
+    \item \textbf{GGSN} (Nodo di Supporto GPRS di Gateway)
+    \item \textbf{HLR} (Registro Centrale degli Utenti)
+    \item \textbf{VLR} (Registro Temporaneo degli Utenti Visitatori)
+    \item \textbf{AUC} (Centro di Autenticazione)
+    \item \textbf{MSC} (Centro di Commutazione Mobile)
+    \item \textbf{GMSC} (Centro di Commutazione Mobile di Gateway)
+\end{itemize}
+
+La rete mobile può essere collegata sia alla rete telefonica pubblica commutata (PSTN) sia a Internet.
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]
+    {images/GPRS.png}
+     \caption{GPRS e EDGE}
+\end{figure}
+
+\subsection{Unità di Controllo dei Pacchetti (PCU)}
+
+La \textbf{PCU} è la controparte a commutazione di pacchetto del controllore delle stazioni radio base (BSC).
+
+\begin{itemize}
+    \item Gestisce le risorse radio dedicate alle comunicazioni dati.
+    \item Coordina l'utilizzo dei canali radio per il traffico a pacchetto.
+\end{itemize}
+
+\subsection{Nodo di Supporto GPRS di Servizio (SGSN)}
+
+Lo \textbf{SGSN} è un router IP che gestisce il traffico dati a commutazione di pacchetto all'interno della rete mobile.
+
+\begin{itemize}
+    \item Instrada i pacchetti tra la rete di accesso radio e il gateway.
+    \item Gestisce la mobilità degli utenti.
+    \item Esegue le procedure di autenticazione.
+\end{itemize}
+
+\subsection{Nodo di Supporto GPRS di Gateway (GGSN)}
+
+Il \textbf{GGSN} è un router IP che funge da punto di accesso tra la rete mobile e Internet.
+
+\begin{itemize}
+    \item Collega la rete GPRS alle reti IP esterne.
+    \item Instrada i pacchetti verso Internet e verso gli utenti mobili.
+\end{itemize}
+
+\subsection{Inoltro dei pacchetti}
+
+L'inoltro dei pacchetti IP nelle reti GPRS si basa sull'utilizzo di tunnel.
+
+\begin{itemize}
+    \item Questo meccanismo è stato mantenuto anche nelle tecnologie mobili successive (3G, 4G e 5G).
+
+    \item In GPRS/EDGE vengono utilizzati due tunnel:
+    \begin{enumerate}
+        \item Un tunnel di livello 2 tra la stazione mobile e lo SGSN, basato sul protocollo \textbf{Controllo Logico del Collegamento (LLC)}.
+        \item Un tunnel di livello 4 tra SGSN e GGSN, basato sul protocollo \textbf{Protocollo di Tunnelling GPRS (GTP)}.
+    \end{enumerate}
+
+    \item Lo stesso principio generale viene mantenuto nelle reti mobili di terza generazione.
+\end{itemize}
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\linewidth]
+    {images/GPRS_forwarding.png}
+     \caption{GPRS forwarding}
+\end{figure}
+
+\subsection{Incapsulamento dei pacchetti}
+
+Quando una stazione mobile invia un pacchetto IP verso un server su Internet:
+
+\begin{enumerate}
+    \item Viene generato un normale pacchetto IP con:
+    \begin{itemize}
+        \item indirizzo sorgente: stazione mobile;
+        \item indirizzo destinazione: server.
+    \end{itemize}
+
+    \item Tra la stazione mobile e lo SGSN il pacchetto viene incapsulato in una trama LLC.
+
+    \item Tra SGSN e GGSN il pacchetto viene ulteriormente incapsulato in un pacchetto GTP trasportato tramite UDP/IP.
+
+    \item Il GGSN rimuove gli incapsulamenti e inoltra il pacchetto IP originale verso Internet.
+\end{enumerate}
+
+\subsection{Tunnel per la gestione della mobilità}
+
+I tunnel consentono di adattare dinamicamente il percorso dei pacchetti in funzione degli spostamenti della stazione mobile.
+
+\begin{itemize}
+    \item Sono utilizzati quando la stazione mobile è nello stato attivo.
+    \item Permettono di mantenere la continuità della comunicazione durante il movimento dell'utente.
+    \item I nodi esterni non devono conoscere la posizione reale della stazione mobile, poiché il traffico viene automaticamente reindirizzato attraverso i tunnel appropriati.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\linewidth]
+    {images/GPRS_tunnelling.png}
+     \caption{GPRS tunnelling}
+\end{figure}
+
+\section{Reti Radiomobili 3G - UMTS}
 
 \end{document}
 

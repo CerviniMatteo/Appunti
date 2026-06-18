@@ -571,27 +571,34 @@
 \contentsline {section}{\numberline {23}Reti Radiomobili 2G}{162}{}%
 \contentsline {subsection}{\numberline {23.1}Introduzione al GSM}{162}{}%
 \contentsline {subsection}{\numberline {23.2}Architettura GSM}{162}{}%
-\contentsline {subsection}{\numberline {23.3}Mobile Station e SIM}{162}{}%
-\contentsline {subsection}{\numberline {23.4}BTS}{162}{}%
-\contentsline {subsection}{\numberline {23.5}BSC}{163}{}%
-\contentsline {subsection}{\numberline {23.6}MSC}{163}{}%
-\contentsline {subsection}{\numberline {23.7}VLR e GMSC}{163}{}%
-\contentsline {subsection}{\numberline {23.8}HLR e AUC}{163}{}%
-\contentsline {subsection}{\numberline {23.9}Livello fisico GSM}{163}{}%
-\contentsline {subsection}{\numberline {23.10}Canali di traffico e controllo}{163}{}%
-\contentsline {subsection}{\numberline {23.11}Esempio di instaurazione del collegamento radio}{163}{}%
-\contentsline {subsection}{\numberline {23.12}Identificatori GSM}{163}{}%
-\contentsline {subsection}{\numberline {23.13}Allocazione del TMSI}{164}{}%
-\contentsline {subsection}{\numberline {23.14}Autenticazione GSM}{164}{}%
-\contentsline {subsection}{\numberline {23.15}Accensione del terminale}{164}{}%
-\contentsline {subsection}{\numberline {23.16}Location Update}{164}{}%
-\contentsline {subsection}{\numberline {23.17}Chiamate originate dal terminale}{164}{}%
-\contentsline {subsection}{\numberline {23.18}Chiamate terminate verso un terminale GSM}{164}{}%
-\contentsline {subsection}{\numberline {23.19}Roaming internazionale}{165}{}%
-\contentsline {subsection}{\numberline {23.20}Mobile Number Portability}{165}{}%
-\contentsline {subsection}{\numberline {23.21}Handover}{165}{}%
-\contentsline {subsection}{\numberline {23.22}GPRS}{165}{}%
-\contentsline {subsection}{\numberline {23.23}EDGE}{165}{}%
-\contentsline {subsection}{\numberline {23.24}Architettura GPRS}{165}{}%
-\contentsline {subsection}{\numberline {23.25}Forwarding dei pacchetti}{165}{}%
-\contentsline {subsection}{\numberline {23.26}Mobilità e tunnel}{165}{}%
+\contentsline {subsubsection}{\numberline {23.2.1}Mobile Station e SIM}{162}{}%
+\contentsline {subsubsection}{\numberline {23.2.2}BTS}{162}{}%
+\contentsline {subsubsection}{\numberline {23.2.3}BSC}{163}{}%
+\contentsline {subsubsection}{\numberline {23.2.4}MSC}{163}{}%
+\contentsline {subsubsection}{\numberline {23.2.5}VLR e GMSC}{163}{}%
+\contentsline {subsubsection}{\numberline {23.2.6}HLR e AUC}{163}{}%
+\contentsline {subsection}{\numberline {23.3}Livello fisico GSM}{163}{}%
+\contentsline {subsection}{\numberline {23.4}Canali di traffico e controllo}{163}{}%
+\contentsline {subsection}{\numberline {23.5}Esempio di instaurazione del collegamento radio}{164}{}%
+\contentsline {subsection}{\numberline {23.6}Identificatori GSM}{164}{}%
+\contentsline {subsection}{\numberline {23.7}Allocazione del TMSI}{164}{}%
+\contentsline {subsection}{\numberline {23.8}Autenticazione GSM}{165}{}%
+\contentsline {subsection}{\numberline {23.9}Accensione del terminale GSM}{166}{}%
+\contentsline {subsection}{\numberline {23.10}Location Update}{166}{}%
+\contentsline {subsection}{\numberline {23.11}Instaurazione della chiamata – Chiamata terminata su MS (MS Terminated Call)}{166}{}%
+\contentsline {subsection}{\numberline {23.12}Fasi di instaurazione della chiamata}{166}{}%
+\contentsline {subsection}{\numberline {23.13}Scambio di segnalazione e dati}{168}{}%
+\contentsline {subsection}{\numberline {23.14}Roaming internazionale}{169}{}%
+\contentsline {subsection}{\numberline {23.15}Mobile Number Portability}{170}{}%
+\contentsline {subsection}{\numberline {23.16}Handover}{171}{}%
+\contentsline {section}{\numberline {24}Reti Radiomobili 2G - GPRS}{171}{}%
+\contentsline {subsection}{\numberline {24.1}GPRS (Servizio Radio Generale a Pacchetto)}{171}{}%
+\contentsline {subsection}{\numberline {24.2}EDGE (Evoluzione GSM ad Alta Velocità)}{172}{}%
+\contentsline {subsection}{\numberline {24.3}Architettura della rete GPRS/EDGE}{172}{}%
+\contentsline {subsection}{\numberline {24.4}Unità di Controllo dei Pacchetti (PCU)}{173}{}%
+\contentsline {subsection}{\numberline {24.5}Nodo di Supporto GPRS di Servizio (SGSN)}{173}{}%
+\contentsline {subsection}{\numberline {24.6}Nodo di Supporto GPRS di Gateway (GGSN)}{173}{}%
+\contentsline {subsection}{\numberline {24.7}Inoltro dei pacchetti}{173}{}%
+\contentsline {subsection}{\numberline {24.8}Incapsulamento dei pacchetti}{174}{}%
+\contentsline {subsection}{\numberline {24.9}Tunnel per la gestione della mobilità}{174}{}%
+\contentsline {section}{\numberline {25}Reti Radiomobili 3G - UMTS}{174}{}%
