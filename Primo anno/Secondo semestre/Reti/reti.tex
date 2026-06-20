@@ -37,6 +37,8 @@
 
 % Tables
 \usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
 
 % Custom colors
 \definecolor{potsGray}{RGB}{180,180,180}
@@ -3716,41 +3718,7 @@ Il Piano di Controllo gestisce i flussi di controllo e le operazioni che garanti
     \item Operazioni più complesse, con meno vincoli temporali e spesso richiedono coordinazione tra più dispositivi di rete.
 \end{itemize}
 
-\begin{figure}[H]
-    \centering
-    \resizebox{0.4\textwidth}{!}{%
-    \begin{tikzpicture}[
-    box/.style={rectangle, draw=black, fill=#1, text width=10em, align=center, minimum height=3em, rounded corners},
-    arrow/.style={-{Stealth[scale=1.2]}, thick}
-    ]
-
-    % Boxes
-    \node[box=yellow!70] (control) {%
-        \textbf{Piano di controllo} \\ 
-        Operazioni di controllo e scambio di messaggi \\ 
-        tra dispositivi
-    };
-
-    \node[box=blue!30, below=2cm of control] (data) {%
-        \textbf{Piano dati} \\
-        Movimento effettivo dei pacchetti dati
-    };
-
-    % Vertical arrow
-    \draw[<->] (control.south) -- (data.north);
-
-    % Horizontal arrows
-    \draw[<->] ([xshift=-2em]control.west) -- ++(-2em,0) node[left]{Messaggi di controllo};
-    \draw[<->] ([xshift=2em]control.east) -- ++(2em,0);
-
-    \draw[<->] ([xshift=-2em]data.west) -- ++(-2em,0) node[left]{Pacchetti};
-    \draw[<->] ([xshift=2em]data.east) -- ++(2em,0);
-
-\end{tikzpicture}
-    }
-    \caption{Rappresentazione del Control Plane e Data Plane in un dispositivo di rete: il Control Plane prende decisioni di instradamento e gestione, mentre il Data Plane si occupa del forwarding dei pacchetti.}
-\end{figure}
-
+\input{control_data_plane.tex}
 
 \subsection{Tecnologie di Rete Avanzate}
 
@@ -10260,6 +10228,1439 @@ I tunnel consentono di adattare dinamicamente il percorso dei pacchetti in funzi
 \clearpage
 
 \section{Reti Radiomobili 3G - UMTS}
+
+\subsection{Introduzione}
+UMTS (Universal Mobile Telecommunications System) rappresenta la prima tecnologia di terza generazione (3G).
+
+Rispetto al sistema GSM, la principale innovazione riguarda la rete di accesso radio (RAN). In particolare, UMTS introduce:
+\begin{itemize}
+\item una nuova interfaccia radio basata su CDMA,
+\item il supporto al soft handover, che consente una gestione più fluida della mobilità.
+\end{itemize}
+
+La Core Network rimane invece molto simile a quella di GSM/GPRS, sia dal punto di vista delle funzionalità sia delle procedure di segnalazione.
+
+In questo contesto viene inoltre introdotto il concetto di \textit{bearer services}, che permette una maggiore flessibilità nella gestione dei servizi offerti agli utenti.
+
+UMTS è anche la prima tecnologia sviluppata all’interno del processo di standardizzazione del 3GPP, che continuerà poi a definire tutte le evoluzioni successive delle reti mobili.
+
+\subsection{Architettura UMTS}
+L’architettura UMTS si basa su una nuova rete di accesso chiamata UTRAN (UMTS Terrestrial Radio Access Network), mentre la Core Network è progettata per evolvere progressivamente verso una soluzione completamente \textit{all-IP}.
+
+\begin{center}
+\begin{tabular}{c c c c c}
+HSS & UE & NodeB & RNC & SGSN \\
+GGSN & MGW & MSC + VLR & MGW & GMSC \\
+\end{tabular}
+\end{center}
+
+Di seguito alcune sigle principali:
+\\
+UE = User Equipment \\
+UTRAN = UMTS Radio Access Network \\
+RNC = Radio Network Controller \\
+IMS = IP Multimedia Subsystem \\
+HSS = Home Subscriber Server \\
+MGW = Media Gateway \\
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{images/3g_architecture.png}
+    \caption{Architettura UMTS}
+\end{figure}
+
+\subsection{Componenti della rete di accesso}
+Nel sistema UMTS, la rete di accesso introduce nuovi elementi rispetto a GSM.
+
+Il \textbf{User Equipment (UE)} corrisponde al Mobile Station (MS), mentre il \textbf{NodeB} svolge un ruolo analogo alla BTS.
+
+Un elemento fondamentale è il \textbf{Radio Network Controller (RNC)}, che corrisponde al BSC. Esso gestisce le risorse radio e alcune funzioni legate alla mobilità degli utenti, come il soft handover.
+
+\subsection{Core Network e servizi}
+Nella Core Network, il \textbf{Home Subscriber Server (HSS)} sostituisce HLR e AUC, centralizzando le informazioni relative agli utenti e all’autenticazione.
+
+Un altro elemento importante è l’\textbf{IP Multimedia Subsystem (IMS)}, che consente di instaurare sessioni multimediali tra terminali IP, come ad esempio chiamate vocali su IP. Il controllo delle sessioni avviene tramite il protocollo SIP.
+
+\subsection{Media Gateway (MGW)}
+Il \textbf{Media Gateway (MGW)} ha il compito di adattare e convertire i flussi multimediali tra differenti tecnologie e generazioni di rete (2G, 3G, packet-switched e circuit-switched).
+
+In alcuni casi, il MGW può essere coordinato da un Media Gateway Controller (MGC), che si occupa delle funzioni di segnalazione. Spesso queste funzionalità sono integrate direttamente nell’IMS.
+
+\subsection{Evoluzione delle prestazioni}
+Con UMTS diventa possibile supportare servizi dati a velocità molto più elevate rispetto alle generazioni precedenti.
+
+Nella prima release dello standard UMTS, la velocità massima raggiungibile era dell’ordine di 2 Mbit/s.
+
+Successivamente, con HSPA (High Speed Packet Access), le prestazioni migliorano sensibilmente, arrivando fino a:
+\begin{itemize}
+\item 14.4 Mbit/s in downlink,
+\item 5.76 Mbit/s in uplink.
+\end{itemize}
+
+Questo miglioramento è ottenuto grazie a ottimizzazioni di codifica, modulazione e protocolli.
+
+Un ulteriore passo evolutivo è rappresentato da HSPA+, che consente velocità fino a 42 Mbit/s in downlink. In questa fase vengono introdotti MIMO e il concetto di \textit{flat network}, che semplifica l’architettura di rete.
+
+\subsection{Evoluzione della rete e dei servizi}
+L’UTRAN e la Core Network possono allocare risorse ai canali dati con caratteristiche differenti, ad esempio maggiore banda, a seconda del servizio richiesto.
+
+Si rafforza così il concetto di \textit{bearer service} nella rete a commutazione di pacchetto.
+
+Le reti 3G sono quindi ottimizzate per servizi multimediali e applicazioni dati.
+
+\subsection{Bearer services}
+Il concetto di \textit{bearer} rappresenta un “tubo di bit” flessibile, stabilito:
+\begin{itemize}
+\item tra specifiche entità di rete,
+\item con determinati attributi di Quality of Service (QoS).
+\end{itemize}
+
+Ogni bearer appartiene a uno specifico \textit{bearer service}, definito dalle entità coinvolte.
+
+Le principali classi QoS sono:
+\begin{itemize}
+\item Conversational (tempo reale: voce/video),
+\item Streaming (contenuti continui),
+\item Interactive (web e applicazioni),
+\item Background (download e sincronizzazioni).
+\end{itemize}
+
+\subsection{QoS}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\linewidth]{images/3G_QoS.png}
+    \caption{Classi di QoS in UMTS}
+\end{figure}
+
+\subsection{Bearer – Attributi di Quality of Service}
+Gli attributi di QoS descrivono i diversi tipi di bearer.
+
+I principali parametri sono:
+\begin{itemize}
+\item classe di servizio QoS,
+\item bitrate massimo (kbps),
+\item bitrate garantito (kbps),
+\item ritardo di trasferimento (ms),
+\item probabilità di errore.
+\end{itemize}
+
+Non tutti i parametri devono essere sempre specificati: dipende dalla classe di servizio.
+
+Questi valori vengono poi tradotti in meccanismi a livello inferiore per garantire le prestazioni.
+
+\subsection{Tipologie di bearer services}
+I principali tipi di bearer sono:
+
+\begin{itemize}
+\item \textbf{Core Network (CN) Bearer Service}: tra SGSN e GGSN,
+\item \textbf{Radio Access Bearer (RAB)}: tra UE e SGSN,
+\item \textbf{Radio Bearer}: tra UE e RNC.
+\end{itemize}
+
+Il RAB deve essere sempre instaurato prima dello scambio dati con la rete ed è attivato su richiesta dell’SGSN.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\linewidth]{images/3G_bearer_services.png}
+    \caption{Tipologie di bearer in UMTS}
+\end{figure}
+
+\subsection{Soft Handover}
+Il soft handover consente a un UE di essere connesso simultaneamente a più NodeB (fino a sei).
+
+Lo stato è gestito dall’RNC.
+
+\subsubsection{Funzionamento}
+\begin{itemize}
+\item \textbf{Uplink}: più NodeB ricevono il segnale; l’RNC seleziona la copia corretta.
+\item \textbf{Downlink}: più NodeB trasmettono verso l’UE, che seleziona il segnale migliore.
+\end{itemize}
+
+\subsubsection{Vantaggi e svantaggi}
+Vantaggi: continuità di servizio e migliore qualità.
+
+Svantaggi: maggiore uso di risorse di rete.
+
+\subsection{Nuovo schema di autenticazione}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{images/3G_SIM.png}
+    \caption{Schema di autenticazione in UMTS}
+\end{figure}
+
+\clearpage
+
+\section{Reti Radiomobili 4G - LTE}
+
+\subsection{Introduzione}
+LTE (Long Term Evolution) rappresenta la tecnologia di quarta generazione (4G).
+
+Il sistema è stato completamente riprogettato secondo il paradigma \textit{all-IP}:
+\begin{itemize}
+\item sia il \textit{User Plane} sia il \textit{Control Plane} sono basati su IP,
+\item la commutazione di circuito non è più supportata.
+\end{itemize}
+
+\subsection{Architettura e rete flat}
+LTE introduce il concetto di \textit{flat network}, ovvero un’architettura di rete semplificata.
+
+La rete di accesso radio è composta da un unico elemento: l'\textbf{eNodeB}.
+
+In questo contesto, i piani utente e di controllo vengono separati:
+\begin{itemize}
+\item il \textbf{Control Plane} gestisce segnalazione e controllo tra dispositivi,
+\item il \textbf{User Plane} gestisce il trasporto dei dati utente.
+\end{itemize}
+
+Il traffico segue un percorso diretto con il minor numero possibile di nodi, riducendo latenza e complessità.
+
+\subsection{Evoluzione del livello fisico}
+LTE introduce importanti miglioramenti a livello fisico:
+\begin{itemize}
+\item modulazione multi-portante basata su OFDM/OFDMA,
+\item Adaptive Modulation and Coding (AMC),
+\item sistemi MIMO (Multiple Input Multiple Output).
+\end{itemize}
+
+\input{control_data_plane.tex}
+
+\subsection{Architettura LTE}
+
+La rete di accesso LTE è detta \textit{evolved UTRAN} (eUTRAN).
+
+Tutti i servizi, inclusa la voce (VoLTE), sono basati su infrastruttura IP e supportati da IMS (IP Multimedia Subsystem).
+
+LTE Advanced consente velocità fino a 1 Gbit/s.
+
+\subsubsection{Schema architetturale}
+
+\begin{center}
+\begin{tabular}{c c c c c}
+UE & eNodeB & SGW & PGW & Internet \\
+   & MME    & HSS & IMS  &  \\
+\end{tabular}
+\end{center}
+
+eNodeB = evolved NodeB \\
+eUTRAN = evolved UTRAN \\
+EPC = Evolved Packet Core \\
+MME = Mobility Management Entity \\
+SGW = Serving Gateway \\
+PGW = Packet Data Network Gateway \\
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\linewidth]{images/LTE_architecture.png}
+    \caption{Architettura LTE}
+\end{figure}
+
+\subsubsection{Componenti principali}
+\begin{itemize}
+\item \textbf{eNodeB}: stazione base evoluta che gestisce radio e mobilità.
+\item \textbf{SGW}: instrada e inoltra i pacchetti utente.
+\item \textbf{PGW}: punto di accesso verso reti esterne e gestione IP.
+\item \textbf{MME}: nodo principale del control plane.
+\end{itemize}
+
+\subsubsection{Interfacce principali}
+\begin{itemize}
+\item \textbf{S1}: eNodeB – EPC,
+\item \textbf{X2}: eNodeB – eNodeB,
+\item \textbf{S5}: SGW – PGW.
+\end{itemize}
+
+\subsection{Evoluzione verso Flat Network}
+L’evoluzione delle reti mobili porta alla semplificazione architetturale.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\linewidth]{images/flat_network_evolution.png}
+    \caption{Evoluzione verso flat network}
+\end{figure}
+
+Si osserva:
+\begin{itemize}
+\item GPRS/UMTS: percorso dati attraverso SGSN e GGSN,
+\item UMTS con Direct Tunnel: bypass parziale dei nodi core,
+\item LTE: architettura completamente flat.
+\end{itemize}
+
+\subsection{Evoluzione del core verso all-IP}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\linewidth]{images/core_network_evolution.png}
+    \caption{Evoluzione del core network}
+\end{figure}
+
+Evoluzione:
+\begin{itemize}
+\item GSM: circuito + PSTN,
+\item GPRS/UMTS: coesistenza circuito + pacchetto,
+\item UMTS + IMS: servizi IP multimediali,
+\item LTE: full IP + IMS.
+\end{itemize}
+
+\subsection{LTE – Avanzamenti}
+\begin{itemize}
+\item accorpamento RNC + NodeB in eNodeB,
+\item introduzione interfaccia X2,
+\item riduzione latenza fino a circa 10 ms,
+\item supporto VoIP e servizi real-time.
+\end{itemize}
+
+Voce tramite:
+\begin{itemize}
+\item VoLTE (IMS),
+\item fallback su 2G/3G.
+\end{itemize}
+
+\subsection{eUTRAN ed EPC}
+Gli eNodeB possono gestire autonomamente handover e coordinamento tramite X2, riducendo il carico del core network.
+
+\subsubsection{UE}
+Il UE include dispositivi eterogenei (smartphone, sensori, PC) e supporta più tecnologie (GSM, UMTS, LTE), con SIM e TE integrati.
+
+\subsubsection{eNodeB}
+Gestisce celle, radio, mobilità e paging. Integra funzionalità dell’RNC e instrada il traffico verso SGW.
+
+\subsubsection{EPC}
+Supporta reti eterogenee (LTE, UMTS, GSM, WLAN) e gestisce mobilità e routing IP.
+
+\subsubsection{MME}
+Gestisce control plane, autenticazione (con HSS), mobilità e bearer setup.
+
+\subsubsection{SGW}
+Gestisce S1 bearer e mobilità utente, inclusi buffering e paging.
+
+\subsubsection{PGW}
+Gestisce accesso IP, DHCP, charging e statistiche.
+
+\subsubsection{HSS}
+Gestisce profili utente e autenticazione multi-tecnologia.
+
+\subsection{Packet Forwarding}
+Il forwarding IP si basa su GTP.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{images/packet_forwarding_gtp.png}
+    \caption{Packet forwarding GTP}
+\end{figure}
+
+I pacchetti IP vengono incapsulati in tunnel GTP tra UE, eNodeB, SGW e PGW.
+
+\subsection{Bearer}
+\begin{itemize}
+\item Radio Bearer: UE–eNodeB
+\item S1 Bearer: eNodeB–SGW
+\item S5 Bearer: SGW–PGW
+\end{itemize}
+
+\subsection{Attach procedure}
+\begin{enumerate}
+\item autenticazione
+\item assegnazione IP (PGW)
+\item creazione EPS bearer
+\item comunicazione MME–HSS
+\end{enumerate}
+
+\subsection{Tracking Area Update}
+UE in idle è tracciato tramite Tracking Area. GUTI sostituisce TMSI e TAI sostituisce LAI.
+
+\subsection{Handover}
+\begin{itemize}
+\item X2: tra eNodeB (preferito)
+\item S1: coinvolge MME (fallback)
+\end{itemize}
+
+\subsection{Downlink packet handling}
+\begin{itemize}
+\item UE attivo: inoltro diretto
+\item UE idle: paging + buffering + setup bearer
+\end{itemize}
+
+\subsection{Servizi circuit-switched}
+Non supportati in LTE. Usato SGs per integrazione con reti legacy.
+
+\subsection{Fallback voce}
+\begin{enumerate}
+\item paging LTE
+\item handover a 2G/3G
+\item gestione tramite SGs
+\end{enumerate}
+
+\clearpage
+
+\section{Reti Radiomobili 4G - LTE - Il ruolo della virtualizzazione}
+
+\subsection{Introduzione}
+Uno dei principali percorsi evolutivi delle reti mobili, dal 2G fino al 4G, riguarda due aspetti fondamentali:
+
+\begin{enumerate}
+\item la definizione di una soluzione \textit{all-IP},
+\item la separazione tra \textit{User Plane} e \textit{Control Plane}, con l’ottimizzazione del percorso per il traffico utente (concetto di \textit{flat network}).
+\end{enumerate}
+
+A partire da questa separazione nasce l’idea di virtualizzare le funzionalità del Control Plane, con l’obiettivo di ridurre i costi e aumentare la flessibilità del sistema.
+
+In questo contesto si sviluppa il concetto di \textbf{vEPC (virtual Evolved Packet Core)}, basato sul paradigma della \textbf{Network Function Virtualization (NFV)}.
+
+\subsection{Virtualizzazione delle funzioni di rete}
+L’evoluzione recente porta alla suddivisione delle funzionalità di User Plane e Control Plane all’interno dei nodi dell’EPC.
+
+In particolare:
+\begin{itemize}
+\item il PGW viene separato in PGW-U (User Plane) e PGW-C (Control Plane),
+\item lo SGW viene separato in SGW-U (User Plane) e SGW-C (Control Plane).
+\end{itemize}
+
+Le funzioni di controllo, come SGW-C, PGW-C, MME e HSS, possono essere virtualizzate e implementate in ambienti cloud, dando origine al concetto di \textit{vEPC}.
+
+\subsection{Evoluzione verso il 5G}
+La virtualizzazione delle funzioni di rete rappresenta una tendenza sempre più importante anche nelle reti di quinta generazione (5G), dove diventa un elemento chiave dell’architettura di sistema.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth, trim=0 0 0 6, clip]{images/LTE_virtualization.png}
+     \caption{Virtualizzazione delle funzioni di rete in LTE}
+\end{figure}
+
+% =====================================================================
+% Sezione: Reti Radiomobili 2G/3G/4G - Diagrammi a sequenza
+% Da importare con \input{} o \include{} nel documento principale
+% Richiede nel preambolo: tikz (con librerie arrows.meta, positioning),
+%                          la classe deve avere \usetikzlibrary{arrows.meta,positioning}
+% =====================================================================
+
+\section{Reti Radiomobili 2G/3G/4G - Diagrammi di sequenza - Analisi di dettaglio: diagrammi a sequenza}
+
+% ---------------------------------------------------------------------
+% Macro di supporto per i diagrammi a sequenza
+% ---------------------------------------------------------------------
+% \entity{x}{etichetta}        -> definisce un'entità (linea di vita) in posizione x
+% \lifeline{x}{ytop}{ybot}     -> disegna la linea di vita verticale
+% \msg{x1}{x2}{y}{testo}       -> freccia singola da x1 a x2 all'altezza y (a destra se x1<x2)
+% \msgL{x1}{x2}{y}{testo}      -> freccia da x1 a x2 (a sinistra, stesso stile)
+% \msgwide{x1}{x2}{y}{y2}{testo} -> freccia "a doppia punta larga" (broadcast/dati)
+% ---------------------------------------------------------------------
+
+\newcommand{\seqtitle}[1]{\noindent\textbf{\large #1}\par\vspace{0.3cm}}
+
+% ============================================================
+% DIAGRAMMA 1 — Procedura di Attach, parte I
+% ============================================================
+\subsection{Procedura di Attach}
+\subsubsection{Diagramma 1}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=Stealth, font=\small]
+
+% Posizioni orizzontali delle entità
+\def\xUE{0}
+\def\xeNB{2.2}
+\def\xMME{4.6}
+\def\xHSS{7.0}
+\def\xSGW{9.2}
+\def\xPGW{11.2}
+
+\def\ytop{0}
+\def\ybot{-7.1}
+
+% Etichette entità in alto
+\foreach \x/\lab in {\xUE/UE, \xeNB/eNB, \xMME/MME, \xHSS/HSS, \xSGW/SGW, \xPGW/PGW} {
+  \node[font=\bfseries\large] at (\x,0.4) {\lab};
+  \draw[thick] (\x,\ytop) -- (\x,\ybot);
+}
+
+% --- Broadcast signal (eNB -> UE) ---
+\draw[->] (\xeNB,-0.6) -- (\xUE,-0.6) node[midway, above, font=\footnotesize] {Segnale di broadcast};
+
+% --- Random Access (doppia freccia larga) ---
+\draw[<->, line width=1pt] (\xUE,-1.3) -- (\xeNB,-1.3) node[midway, above, font=\footnotesize] {Accesso casuale (Random Access)};
+
+% --- Radio Conn. Req. ---
+\draw[->] (\xUE,-2.0) -- (\xeNB,-2.0) node[midway, above, font=\footnotesize] {Rich. connessione radio};
+
+% --- Radio Conn. Setup ---
+\draw[->] (\xeNB,-2.6) -- (\xUE,-2.6) node[midway, above, font=\footnotesize] {Setup connessione radio};
+
+% --- Attach Req. (UE -> MME, passa per eNB graficamente) ---
+\draw[->] (\xUE,-3.3) -- (\xMME,-3.3) node[midway, above, font=\footnotesize] {Rich. di Attach};
+
+% --- Authentication (MME <-> HSS, freccia larga fino a UE) ---
+\draw[<->, line width=1pt] (\xUE,-4.3) -- (\xHSS,-4.3) node[midway, above, font=\footnotesize] {Autenticazione};
+
+% --- UE Capability Req / Location Update Req ---
+\draw[->] (\xeNB,-5.1) -- (\xUE,-5.1) node[midway, above, font=\footnotesize] {Rich. capacità UE};
+\draw[->] (\xMME,-5.1) -- (\xHSS,-5.1) node[midway, above, font=\footnotesize] {Rich. aggiornamento posizione};
+
+% --- UE Capability Info / Location Update Ack ---
+\draw[->] (\xUE,-5.8) -- (\xeNB,-5.8) node[midway, above, font=\footnotesize] {Info capacità UE};
+\draw[->] (\xHSS,-5.8) -- (\xMME,-5.8) node[midway, above, font=\footnotesize] {Ack aggiornamento posizione};
+
+% --- UE Capability Info (eNB -> MME) ---
+\draw[->] (\xeNB,-6.6) -- (\xMME,-6.6) node[midway, above, font=\footnotesize] {Info capacità UE};
+
+\end{tikzpicture}
+\caption{Procedura di Attach -- Maggiori dettagli I}
+\end{figure}
+
+% ============================================================
+% DIAGRAMMA 2 — Procedura di Attach, parte II
+% ============================================================
+\subsubsection{Diagramma 2}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=Stealth, font=\small]
+
+\def\xUE{0}
+\def\xeNB{2.2}
+\def\xMME{4.6}
+\def\xHSS{7.0}
+\def\xSGW{9.2}
+\def\xPGW{11.4}
+
+\def\ytop{0}
+\def\ybot{-9.1}
+
+\foreach \x/\lab in {\xUE/UE, \xeNB/eNB, \xMME/MME, \xHSS/HSS, \xSGW/SGW, \xPGW/PGW} {
+  \node[font=\bfseries\large] at (\x,0.4) {\lab};
+  \draw[thick] (\x,\ytop) -- (\x,\ybot);
+}
+
+% Create Session Req (MME -> SGW -> PGW)
+\draw[->] (\xMME,-0.7) -- (\xPGW,-0.7) node[midway, above, font=\footnotesize] {Rich. creazione sessione};
+
+% Create Session Res (PGW -> MME)
+\draw[->] (\xPGW,-1.4) -- (\xMME,-1.4) node[midway, above, font=\footnotesize] {Risp. creazione sessione};
+
+% Initial Context Setup Req (MME -> eNB)
+\draw[->] (\xMME,-2.3) -- (\xeNB,-2.3) node[midway, above, font=\footnotesize] {Rich. setup contesto iniziale};
+
+% Radio Conn. Reconfig (eNB -> UE)
+\draw[->] (\xeNB,-3.1) -- (\xUE,-3.1) node[midway, above, font=\footnotesize] {Riconfigurazione connessione radio};
+
+% Radio Reconfig. Complete (UE -> eNB)
+\draw[->] (\xUE,-3.7) -- (\xeNB,-3.7) node[midway, above, font=\footnotesize] {Riconfigurazione completata};
+
+% Attach Complete (UE -> eNB)
+\draw[->] (\xUE,-4.3) -- (\xeNB,-4.3) node[midway, above, font=\footnotesize] {Attach completato};
+
+% Initial Context Setup Resp (eNB -> MME)
+\draw[->] (\xeNB,-5.0) -- (\xMME,-5.0) node[midway, above, font=\footnotesize] {Risp. setup contesto iniziale};
+
+% Attach Complete (eNB -> MME)
+\draw[->] (\xeNB,-5.7) -- (\xMME,-5.7) node[midway, above, font=\footnotesize] {Attach completato};
+
+% Modify Bearer Req (MME -> SGW)
+\draw[->] (\xMME,-6.5) -- (\xSGW,-6.5) node[midway, above, font=\footnotesize] {Rich. modifica bearer};
+
+% Modify Bearer Res (SGW -> MME)
+\draw[->] (\xSGW,-7.2) -- (\xMME,-7.2) node[midway, above, font=\footnotesize] {Risp. modifica bearer};
+
+% IP User Data (doppia freccia larga, UE <-> PGW)
+\draw[<->, line width=1pt] (\xUE,-8.5) -- (\xPGW,-8.5) node[midway, above, font=\footnotesize] {Dati utente IP};
+
+\end{tikzpicture}
+\caption{Procedura di Attach -- Maggiori dettagli II}
+\end{figure}
+
+% ============================================================
+% DIAGRAMMA 3 — Tracking Area Update (TAU), Inter MME, parte I
+% ============================================================
+\subsection{Procedura di Tracking Area Update (TAU) (Inter MME)}
+
+\subsubsection{Diagramma 1}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=Stealth, font=\small]
+
+\def\xUE{0}
+\def\xeNB{2.0}
+\def\xNMME{4.4}
+\def\xNSGW{6.8}
+\def\xOMME{9.0}
+\def\xHSS{11.2}
+\def\xPGW{13.4}
+
+\def\ytop{0}
+\def\ybot{-8.5}
+
+\foreach \x/\lab in {\xUE/UE, \xeNB/eNB, \xNMME/{New MME}, \xNSGW/{New SGW}, \xOMME/{Old MME}, \xHSS/HSS, \xPGW/PGW} {
+  \node[font=\bfseries, align=center] at (\x,0.4) {\lab};
+  \draw[thick] (\x,\ytop) -- (\x,\ybot);
+}
+
+% TAU Request UE -> eNB
+\draw[->] (\xUE,-0.9) -- (\xeNB,-0.9) node[midway, above, font=\footnotesize] {Rich. TAU};
+\node[font=\tiny] at (\xUE+0.9,-1.15) {(Vecchio GUTI, Nuovo TAI)};
+
+% TAU Request eNB -> New MME
+\draw[->] (\xeNB,-1.7) -- (\xNMME,-1.7) node[midway, above, font=\footnotesize] {Rich. TAU};
+\node[font=\tiny] at (\xeNB+1.2,-1.95) {(Vecchio GUTI, Nuovo TAI)};
+
+% Context Request New MME -> Old MME
+\draw[->] (\xNMME,-2.6) -- (\xOMME,-2.6) node[midway, above, font=\footnotesize] {Rich. contesto};
+\node[font=\tiny] at (\xNMME+1.1,-2.85) {(Vecchio GUTI)};
+
+% Context Response Old MME -> New MME
+\draw[->] (\xOMME,-3.4) -- (\xNMME,-3.4) node[midway, above, font=\footnotesize] {Risp. contesto};
+\node[font=\tiny] at (\xNMME+1.1,-3.65) {(Info utente/bearer/PGW)};
+
+% Authentication (UE <-> HSS, freccia larga)
+\draw[<->, line width=1pt] (\xUE,-4.4) -- (\xHSS,-4.4) node[midway, above, font=\footnotesize] {Autenticazione};
+
+% Context Ack (Old MME -> New SGW)
+\draw[->] (\xOMME,-5.2) -- (\xNSGW,-5.2) node[midway, above, font=\footnotesize] {Ack contesto (New SGW)};
+
+% Setup Bearer Req (New MME -> New SGW)
+\draw[->] (\xNMME,-6.0) -- (\xNSGW,-6.0) node[midway, above, font=\footnotesize] {Rich. setup bearer};
+\node[font=\tiny] at (\xNMME+1.2,-6.25) {(IMSI, info bearer)};
+
+% Update Bearer Req (New SGW -> PGW)
+\draw[->] (\xNSGW,-7.0) -- (\xPGW,-7.0) node[midway, above, font=\footnotesize] {Rich. aggiornamento bearer};
+\node[font=\tiny] at (\xNSGW+1.2,-7.25) {(Tipo di accesso radio)};
+
+% Update Bearer Res (PGW -> New SGW)
+\draw[->] (\xPGW,-7.9) -- (\xNSGW,-7.9) node[midway, above, font=\footnotesize] {Risp. aggiornamento bearer};
+
+\end{tikzpicture}
+\caption{Procedura di Tracking Area Update (TAU) (Inter MME) -- I}
+\end{figure}
+
+% ============================================================
+% DIAGRAMMA 4 — Tracking Area Update (TAU), Inter MME, parte II
+% ============================================================
+\subsubsection{Diagramma 2}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=Stealth, font=\small]
+
+\def\xUE{0}
+\def\xeNB{2.0}
+\def\xNMME{4.4}
+\def\xNSGW{6.8}
+\def\xOMME{9.0}
+\def\xHSS{11.2}
+\def\xPGW{13.4}
+
+\def\ytop{0}
+\def\ybot{-6.6}
+
+\foreach \x/\lab in {\xUE/UE, \xeNB/eNB, \xNMME/{New MME}, \xNSGW/{New SGW}, \xOMME/{Old MME}, \xHSS/HSS, \xPGW/PGW} {
+  \node[font=\bfseries, align=center] at (\x,0.4) {\lab};
+  \draw[thick] (\x,\ytop) -- (\x,\ybot);
+}
+
+% Setup Bearer Res (New SGW -> New MME)
+\draw[->] (\xNSGW,-0.9) -- (\xNMME,-0.9) node[midway, above, font=\footnotesize] {Risp. setup bearer};
+
+% Update Location (New MME -> HSS)
+\draw[->] (\xNMME,-1.8) -- (\xHSS,-1.8) node[midway, above, font=\footnotesize] {Aggiornamento posizione};
+\node[font=\tiny] at (\xNMME+1.4,-2.05) {(IMSI)};
+
+% Cancel Location (HSS -> Old MME)
+\draw[->] (\xHSS,-2.8) -- (\xOMME,-2.8) node[midway, above, font=\footnotesize] {Annullamento posizione};
+\node[font=\tiny] at (\xOMME-1.1,-3.05) {(IMSI)};
+
+% Cancel Location Ack (Old MME -> HSS)
+\draw[->] (\xOMME,-3.6) -- (\xHSS,-3.6) node[midway, above, font=\footnotesize] {Ack annullamento posizione};
+
+% Update Location Ack (HSS -> New MME)
+\draw[->] (\xHSS,-4.4) -- (\xNMME,-4.4) node[midway, above, font=\footnotesize] {Ack aggiornamento posizione};
+
+% TAU Accept (New MME -> eNB)
+\draw[->] (\xNMME,-5.3) -- (\xeNB,-5.3) node[midway, above, font=\footnotesize] {Accettazione TAU};
+
+% TAU Accept (eNB -> UE)
+\draw[->] (\xeNB,-6.0) -- (\xUE,-6.0) node[midway, above, font=\footnotesize] {Accettazione TAU};
+
+\end{tikzpicture}
+\caption{Procedura di Tracking Area Update (TAU) (Inter MME) -- II}
+\end{figure}
+
+% ============================================================
+% DIAGRAMMA 5 — Handover, interfaccia X2
+% ============================================================
+\subsection{Procedura di Handover -- Interfaccia X2}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=Stealth, font=\small]
+
+\def\xUE{0}
+\def\xOeNB{2.4}
+\def\xNeNB{5.0}
+\def\xMME{7.6}
+\def\xSGW{10.0}
+\def\xPGW{12.4}
+
+\def\ytop{0}
+\def\ybot{-10.4}
+
+\foreach \x/\lab in {\xUE/UE, \xOeNB/{Old eNB}, \xNeNB/{New eNB}, \xMME/MME, \xSGW/SGW, \xPGW/PGW} {
+  \node[font=\bfseries, align=center] at (\x,0.4) {\lab};
+  \draw[thick] (\x,\ytop) -- (\x,\ybot);
+}
+
+% Measurement report (UE -> Old eNB)
+\draw[->] (\xUE,-0.9) -- (\xOeNB,-0.9) node[midway, above, font=\footnotesize] {Rapporto di misura};
+
+% HO req (Old eNB -> New eNB)
+\draw[->] (\xOeNB,-1.7) -- (\xNeNB,-1.7) node[midway, above, font=\footnotesize] {Rich. Handover};
+
+% HO req ack (New eNB -> Old eNB)
+\draw[->] (\xNeNB,-2.4) -- (\xOeNB,-2.4) node[midway, above, font=\footnotesize] {Ack Rich. Handover};
+
+% HO command (Old eNB -> UE)
+\draw[->] (\xOeNB,-3.2) -- (\xUE,-3.2) node[midway, above, font=\footnotesize] {Comando di Handover};
+
+% Radio bearer resource allocation (doppia freccia larga UE <-> New eNB)
+\draw[<->, line width=1pt] (\xUE,-4.2) -- (\xNeNB,-4.2) node[midway, above, font=\footnotesize] {Allocazione risorse radio bearer};
+
+% Uplink user data (UE -> SGW, attraversa New eNB)
+\draw[->, line width=1pt] (\xUE,-4.9) -- (\xSGW,-4.9) node[midway, above, font=\footnotesize] {Dati utente uplink};
+
+% Downlink user data (SGW -> Old eNB)
+\draw[->, line width=1pt] (\xSGW,-5.6) -- (\xOeNB,-5.6) node[midway, above, font=\footnotesize] {Dati utente downlink};
+
+% Forwarding (Old eNB self-loop) + Downlink user data Old eNB -> New eNB
+\node[font=\tiny, align=center] at (\xOeNB-1.0,-6.55) {Forwarding};
+\draw[->] (\xOeNB,-6.9) -- (\xNeNB,-6.9) node[midway, above, font=\footnotesize] {Dati utente downlink};
+
+% Path switch req (New eNB -> MME)
+\draw[->] (\xNeNB,-7.7) -- (\xMME,-7.7) node[midway, above, font=\footnotesize] {Rich. cambio percorso};
+
+% Mod Bearer req (MME -> SGW)
+\draw[->] (\xMME,-8.4) -- (\xSGW,-8.4) node[midway, above, font=\footnotesize] {Rich. modifica bearer};
+
+% Mod Bearer req ack (SGW -> MME)
+\draw[->] (\xSGW,-9.1) -- (\xMME,-9.1) node[midway, above, font=\footnotesize] {Ack rich. modifica bearer};
+
+% Path switch req ack (MME -> New eNB)
+\draw[->] (\xMME,-9.8) -- (\xNeNB,-9.8) node[midway, above, font=\footnotesize] {Ack rich. cambio percorso};
+
+% Release resources (New eNB -> Old eNB)
+\draw[->] (\xNeNB,-10.5) -- (\xOeNB,-10.5) node[midway, above, font=\footnotesize] {Rilascio risorse};
+
+% Uplink/downlink user data (doppia freccia larga UE <-> PGW)
+\draw[<->, line width=1pt] (\xUE,-11.4) -- (\xPGW,-11.4) node[midway, above, font=\footnotesize] {Dati utente uplink/downlink};
+
+% Indicazione X2 / S1
+\draw[decorate, decoration={brace, amplitude=6pt}] (\xNeNB+0.15,-11.7) -- (\xOeNB-0.15,-11.7) node[midway, below=4pt, font=\bfseries\itshape] {X2};
+\draw[decorate, decoration={brace, amplitude=6pt}] (\xMME+0.15,-11.7) -- (\xNeNB+0.55,-11.7) node[midway, below=4pt, font=\bfseries\itshape] {S1};
+
+\end{tikzpicture}
+\caption{Procedura di Handover -- Interfaccia X2}
+\end{figure}
+
+% ============================================================
+% DIAGRAMMA 6 — Handover, interfaccia S1 (Intra-MME), parte I
+% ============================================================
+\subsection{Procedura di Handover -- Interfaccia S1 (Intra-MME)}
+
+\subsubsection{Diagramma Interfaccia 1}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=Stealth, font=\small]
+
+\def\xUE{0}
+\def\xOeNB{2.4}
+\def\xNeNB{5.0}
+\def\xMME{7.6}
+\def\xSGW{10.0}
+\def\xPGW{12.4}
+
+\def\ytop{0}
+\def\ybot{-10.6}
+
+\foreach \x/\lab in {\xUE/UE, \xOeNB/{Old eNB}, \xNeNB/{New eNB}, \xMME/MME, \xSGW/SGW, \xPGW/PGW} {
+  \node[font=\bfseries, align=center] at (\x,0.4) {\lab};
+  \draw[thick] (\x,\ytop) -- (\x,\ybot);
+}
+
+% Measurement report (UE -> Old eNB)
+\draw[->] (\xUE,-0.9) -- (\xOeNB,-0.9) node[midway, above, font=\footnotesize] {Rapporto di misura};
+
+% HO req (Old eNB -> MME)
+\draw[->] (\xOeNB,-1.7) -- (\xMME,-1.7) node[midway, above, font=\footnotesize] {Rich. Handover};
+
+% HO req (MME -> New eNB)
+\draw[->] (\xMME,-2.5) -- (\xNeNB,-2.5) node[midway, above, font=\footnotesize] {Rich. Handover};
+
+% HO req ack (New eNB -> MME)
+\draw[->] (\xNeNB,-3.2) -- (\xMME,-3.2) node[midway, above, font=\footnotesize] {Ack Rich. Handover};
+
+% Create Ind. Fwd Tunnel req (MME -> SGW)
+\draw[->] (\xMME,-3.9) -- (\xSGW,-3.9) node[midway, above, font=\footnotesize] {Rich. crea tunnel forwarding indiretto};
+
+% Create Ind. Fwd Tunnel req ack (SGW -> MME)
+\draw[->] (\xSGW,-4.6) -- (\xMME,-4.6) node[midway, above, font=\footnotesize] {Ack rich. crea tunnel forwarding indiretto};
+
+% HO command (MME -> Old eNB)
+\draw[->] (\xMME,-5.4) -- (\xOeNB,-5.4) node[midway, above, font=\footnotesize] {Comando di Handover};
+
+% HO command (Old eNB -> UE)
+\draw[->] (\xOeNB,-6.1) -- (\xUE,-6.1) node[midway, above, font=\footnotesize] {Comando di Handover};
+
+% Radio bearer resource allocation (doppia freccia larga UE <-> New eNB)
+\draw[<->, line width=1pt] (\xUE,-7.1) -- (\xNeNB,-7.1) node[midway, above, font=\footnotesize] {Allocazione risorse radio bearer};
+
+% Uplink user data (UE -> SGW)
+\draw[->, line width=1pt] (\xUE,-7.8) -- (\xSGW,-7.8) node[midway, above, font=\footnotesize] {Dati utente uplink};
+
+% Downlink user data (SGW -> Old eNB)
+\draw[->, line width=1pt] (\xSGW,-8.5) -- (\xOeNB,-8.5) node[midway, above, font=\footnotesize] {Dati utente downlink};
+
+% Forwarding (Old eNB self loop), Downlink user data -> New eNB
+\node[font=\tiny] at (\xOeNB-1.0,-9.0) {Forwarding};
+\draw[->] (\xOeNB,-9.2) -- (\xNeNB,-9.2) node[midway, above, font=\footnotesize] {Dati utente downlink};
+
+% Downlink user data (New eNB -> SGW), Forwarding
+\draw[->] (\xNeNB,-9.9) -- (\xSGW,-9.9) node[midway, above, font=\footnotesize] {Dati utente downlink};
+\node[font=\tiny] at (\xSGW+1.0,-10.4) {Forwarding};
+
+\end{tikzpicture}
+\caption{Procedura di Handover -- Interfaccia S1 I (Intra-MME)}
+\end{figure}
+
+% ============================================================
+% DIAGRAMMA 7 — Handover, interfaccia S1 (Intra-MME), parte II
+% ============================================================
+\subsubsection{Diagramma Interfaccia 2}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=Stealth, font=\small]
+
+\def\xUE{0}
+\def\xOeNB{2.4}
+\def\xNeNB{5.0}
+\def\xMME{7.6}
+\def\xSGW{10.0}
+\def\xPGW{12.4}
+
+\def\ytop{0}
+\def\ybot{-8.4}
+
+\foreach \x/\lab in {\xUE/UE, \xOeNB/{Old eNB}, \xNeNB/{New eNB}, \xMME/MME, \xSGW/SGW, \xPGW/PGW} {
+  \node[font=\bfseries, align=center] at (\x,0.4) {\lab};
+  \draw[thick] (\x,\ytop) -- (\x,\ybot);
+}
+
+% HO notify (New eNB -> MME)
+\draw[->] (\xNeNB,-0.9) -- (\xMME,-0.9) node[midway, above, font=\footnotesize] {Notifica Handover};
+
+% Mod Bearer req (MME -> SGW)
+\draw[->] (\xMME,-1.7) -- (\xSGW,-1.7) node[midway, above, font=\footnotesize] {Rich. modifica bearer};
+
+% Mod Bearer resp (SGW -> MME)
+\draw[->] (\xSGW,-2.4) -- (\xMME,-2.4) node[midway, above, font=\footnotesize] {Risp. modifica bearer};
+
+% Resource release (MME -> Old eNB)
+\draw[->] (\xMME,-3.2) -- (\xOeNB,-3.2) node[midway, above, font=\footnotesize] {Rilascio risorse};
+
+% Resource release ack (Old eNB -> MME)
+\draw[->] (\xOeNB,-3.9) -- (\xMME,-3.9) node[midway, above, font=\footnotesize] {Ack rilascio risorse};
+
+% Del Ind Tunnel req (MME -> SGW)
+\draw[->] (\xMME,-4.7) -- (\xSGW,-4.7) node[midway, above, font=\footnotesize] {Rich. elimina tunnel indiretto};
+
+% Del Ind Tunnel resp (SGW -> MME)
+\draw[->] (\xSGW,-5.4) -- (\xMME,-5.4) node[midway, above, font=\footnotesize] {Risp. elimina tunnel indiretto};
+
+% Uplink/downlink user data (doppia freccia larga UE <-> PGW)
+\draw[<->, line width=1pt] (\xUE,-6.3) -- (\xPGW,-6.3) node[midway, above, font=\footnotesize] {Dati utente uplink/downlink};
+
+% Indicazione S1 / S1
+\draw[decorate, decoration={brace, amplitude=6pt}] (\xMME+0.15,-7.0) -- (\xNeNB-0.15,-7.0) node[midway, below=4pt, font=\bfseries\itshape] {S1};
+\draw[decorate, decoration={brace, amplitude=6pt}] (\xMME+0.15,-7.8) -- (\xNeNB+0.4,-7.8) node[midway, below=4pt, font=\bfseries\itshape] {S1};
+
+\end{tikzpicture}
+\caption{Procedura di Handover -- Interfaccia S1 II (Intra-MME)}
+\end{figure}
+
+% ============================================================
+% DIAGRAMMA 8 — VoLTE, Registrazione
+% ============================================================
+\subsection{Voice over LTE (VoLTE) -- Registrazione}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=Stealth, font=\small]
+
+\def\xUE{0}
+\def\xEPC{3.5}
+\def\xIMS{7.0}
+\def\xHSS{10.5}
+
+\def\ytop{0}
+\def\ybot{-7.7}
+
+\foreach \x/\lab in {\xUE/UE, \xEPC/{LTE EPC}, \xIMS/IMS, \xHSS/HSS} {
+  \node[font=\bfseries, align=center] at (\x,0.4) {\lab};
+  \draw[thick] (\x,\ytop) -- (\x,\ybot);
+}
+
+% Establish Default Bearer (Internet) - doppia freccia larga UE <-> EPC
+\draw[<->, line width=1pt] (\xUE,-0.9) -- (\xEPC,-0.9) node[midway, above, font=\footnotesize] {Stabilisci bearer predefinito};
+\node[font=\tiny] at ({(\xUE+\xEPC)/2},-1.15) {(Internet)};
+
+% Establish Bearer (IMS) - doppia freccia larga UE <-> IMS
+\draw[<->, line width=1pt] (\xUE,-2.0) -- (\xIMS,-2.0) node[midway, above, font=\footnotesize] {Stabilisci bearer (IMS)};
+
+% SIP Register (UE -> IMS)
+\draw[->] (\xUE,-2.9) -- (\xIMS,-2.9) node[midway, above, font=\footnotesize] {SIP Register};
+
+% Get Authentication Info (IMS -> HSS)
+\draw[->] (\xIMS,-3.6) -- (\xHSS,-3.6) node[midway, above, font=\footnotesize] {Richiedi info autenticazione};
+
+% Send Authentication Info (HSS -> IMS)
+\draw[->] (\xHSS,-4.3) -- (\xIMS,-4.3) node[midway, above, font=\footnotesize] {Invia info autenticazione};
+
+% SIP 200 OK (IMS -> UE)
+\draw[->] (\xIMS,-5.0) -- (\xUE,-5.0) node[midway, above, font=\footnotesize] {SIP 200 OK};
+
+% SIP Subscribe (Registration State) (UE -> IMS)
+\draw[->] (\xUE,-5.7) -- (\xIMS,-5.7) node[midway, above, font=\footnotesize] {SIP Subscribe (Stato registrazione)};
+
+% SIP 200 OK
+\draw[->] (\xIMS,-6.3) -- (\xUE,-6.3) node[midway, above, font=\footnotesize] {SIP 200 OK};
+
+% SIP Notify (Registration State)
+\draw[->] (\xIMS,-6.9) -- (\xUE,-6.9) node[midway, above, font=\footnotesize] {SIP Notify (Stato registrazione)};
+
+% SIP 200 OK
+\draw[->] (\xUE,-7.5) -- (\xIMS,-7.5) node[midway, above, font=\footnotesize] {SIP 200 OK};
+
+\end{tikzpicture}
+\caption{Voice over LTE (VoLTE) -- Registrazione}
+\end{figure}
+
+% ============================================================
+% DIAGRAMMA 9 — VoLTE, esempio di setup chiamata SIP
+% ============================================================
+\subsection{Voice over LTE (VoLTE) -- Esempio di setup chiamata SIP}
+
+\subsubsection{Diagramma 1}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=Stealth, font=\small]
+
+\def\xUAA{0}
+\def\xProxyA{3.5}
+\def\xProxyB{7.0}
+\def\xUAB{10.5}
+
+\def\ytop{0}
+\def\ybot{-10.1}
+
+\foreach \x/\lab in {\xUAA/{UA A}, \xProxyA/{SIP Proxy A}, \xProxyB/{SIP Proxy B}, \xUAB/{UA B}} {
+  \node[font=\bfseries, align=center] at (\x,0.4) {\lab};
+  \draw[thick] (\x,\ytop) -- (\x,\ybot);
+}
+
+% Invite chain
+\draw[->] (\xUAA,-0.9) -- (\xProxyA,-0.9) node[midway, above, font=\footnotesize] {Invite};
+\draw[->] (\xProxyA,-1.6) -- (\xProxyB,-1.6) node[midway, above, font=\footnotesize] {Invite};
+\draw[->] (\xProxyB,-2.3) -- (\xUAB,-2.3) node[midway, above, font=\footnotesize] {Invite};
+
+% 100 Trying chain (reverse)
+\draw[->] (\xProxyA,-3.1) -- (\xUAA,-3.1) node[midway, above, font=\footnotesize] {100 Trying};
+\draw[->] (\xProxyB,-3.8) -- (\xProxyA,-3.8) node[midway, above, font=\footnotesize] {100 Trying};
+\draw[->] (\xUAB,-4.5) -- (\xProxyB,-4.5) node[midway, above, font=\footnotesize] {100 Trying};
+
+% 180 Ringing chain
+\draw[->] (\xUAB,-5.3) -- (\xProxyB,-5.3) node[midway, above, font=\footnotesize] {180 Ringing};
+\draw[->] (\xProxyB,-6.0) -- (\xProxyA,-6.0) node[midway, above, font=\footnotesize] {180 Ringing};
+\draw[->] (\xProxyA,-6.7) -- (\xUAA,-6.7) node[midway, above, font=\footnotesize] {180 Ringing};
+
+% 200 OK chain
+\draw[->] (\xUAB,-7.5) -- (\xProxyB,-7.5) node[midway, above, font=\footnotesize] {200 Ok};
+\draw[->] (\xProxyB,-8.2) -- (\xProxyA,-8.2) node[midway, above, font=\footnotesize] {200 Ok};
+\draw[->] (\xProxyA,-8.9) -- (\xUAA,-8.9) node[midway, above, font=\footnotesize] {200 Ok};
+
+% Ack chain
+\draw[->] (\xUAA,-9.6) -- (\xProxyA,-9.6) node[midway, above, font=\footnotesize] {Ack};
+
+\end{tikzpicture}
+\caption{Voice over LTE (VoLTE) -- Esempio di setup chiamata SIP (parte 1)}
+\end{figure}
+
+\subsubsection{Diagramma 2}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=Stealth, font=\small]
+
+\def\xUAA{0}
+\def\xProxyA{3.5}
+\def\xProxyB{7.0}
+\def\xUAB{10.5}
+
+\def\ytop{0}
+\def\ybot{-3}
+
+\foreach \x/\lab in {\xUAA/{UA A}, \xProxyA/{SIP Proxy A}, \xProxyB/{SIP Proxy B}, \xUAB/{UA B}} {
+  \node[font=\bfseries, align=center] at (\x,0.4) {\lab};
+  \draw[thick] (\x,\ytop) -- (\x,\ybot);
+}
+
+% Ack chain (continued)
+\draw[->] (\xProxyA,-0.9) -- (\xProxyB,-0.9) node[midway, above, font=\footnotesize] {Ack};
+\draw[->] (\xProxyB,-1.6) -- (\xUAB,-1.6) node[midway, above, font=\footnotesize] {Ack};
+
+% Voice call established (double headed wide arrow)
+\draw[<->, line width=1pt] (\xUAA,-2.4) -- (\xUAB,-2.4) node[midway, above, font=\footnotesize] {Chiamata vocale stabilita};
+
+\end{tikzpicture}
+\caption{Voice over LTE (VoLTE) -- Esempio di setup chiamata SIP (parte 2)}
+\end{figure}
+
+\clearpage
+
+\section{Reti radiomobili 5G}
+
+\subsection{Evoluzione verso il 5G}
+
+L'evoluzione delle reti mobili (2G → 3G → 4G → 5G) è stata guidata storicamente dal miglioramento delle prestazioni in termini di velocità di trasmissione.  
+
+Il 5G estende questo obiettivo includendo anche altri aspetti fondamentali:
+\begin{itemize}
+\item Latenza
+\item Affidabilità
+\item Densità di connessione
+\item Consumo energetico
+\end{itemize}
+
+L'ottimizzazione congiunta di questi parametri permette l'introduzione di nuovi servizi avanzati.
+
+\subsection{Requisiti principali del 5G}
+
+I principali requisiti del 5G sono:
+\begin{itemize}
+\item \textbf{Throughput / Capacità}
+\item \textbf{Densità di connessione}
+\item \textbf{Latenza e affidabilità}
+\end{itemize}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.7\textwidth]{images/5G_evolution.png}
+\caption{5G: evoluzione delle prestazioni rispetto alle generazioni precedenti}
+\end{figure}
+
+\subsection{Servizi 5G}
+
+Il 5G introduce tre principali classi di servizio:
+\begin{itemize}
+\item \textbf{eMBB} (enhanced Mobile Broadband)
+\item \textbf{mMTC} (massive Machine Type Communications)
+\item \textbf{URLLC} (Ultra-Reliable Low Latency Communications)
+\end{itemize}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.7\textwidth]{images/5G_classes.png}
+\caption{Classi di servizio 5G (eMBB, mMTC, URLLC)}
+\end{figure}
+
+\subsection{Network Slicing}
+
+La virtualizzazione ha un ruolo fondamentale nel 5G grazie a \textbf{NFV} e \textbf{SDN}, che permettono la creazione di reti virtuali separate dette \textit{network slice}.
+
+\begin{itemize}
+\item Ogni slice è una rete logica indipendente
+\item Le risorse sono allocate in modo dinamico
+\item Gli operatori possono “vendere” slice a tenant diversi
+\end{itemize}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.5\textwidth]{images/5G_slicing.png}
+\caption{Network slicing nel 5G}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.5\textwidth]{images/5G_edge_computing.png}
+\caption{Slicing nell'Edge Computing}
+\end{figure}
+
+\subsection{Edge Computing (MEC)}
+
+Il paradigma di Edge Computing porta risorse di calcolo vicino agli utenti:
+\begin{itemize}
+\item Riduzione della latenza
+\item Supporto a servizi innovativi
+\item Esecuzione di applicazioni e funzioni di rete nell’edge
+\end{itemize}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.5\textwidth]{images/5G_edge_computing2.png}
+\caption{Architettura di Edge Computing}
+\end{figure}
+
+\subsection{Tecnologia millimetrica (mmWave)}
+
+Le mmWave operano tra 24 GHz e 300 GHz e offrono:
+\begin{itemize}
+\item Ampia disponibilità di banda
+\item Alte velocità di trasmissione
+\end{itemize}
+
+Limiti principali:
+\begin{itemize}
+\item Elevata attenuazione di percorso
+\item Sensibilità a ostacoli e pioggia
+\item Copertura ridotta
+\end{itemize}
+
+Soluzione: celle piccole e alta densità di deployment.
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{3.2cm}|>{\raggedright\arraybackslash}p{3cm}|>{\raggedright\arraybackslash}p{7.5cm}|}
+\hline
+\rowcolor{gray!15}
+\textbf{} & \textbf{Internazionale} & \textbf{Asta Italia} \\
+\hline
+\multirow{2}{*}{Sotto 1 GHz} & 700 MHz & TIM, Fastweb+Vodafone, Iliad \\
+\cline{2-3}
+ & \multicolumn{2}{l|}{\textit{(2G, 3G, 4G: frequenze tra 900 MHz e 2,6 GHz)}} \\
+\hline
+\multirow{3}{*}{1 -- 6 GHz} & 3,4 -- 3,6 GHz & \\
+\cline{2-3}
+ & 3,6 -- 3,8 GHz & TIM, Iliad, WindTre, Fastweb+Vodafone \\
+\cline{2-3}
+ & 3,8 -- 4,2 GHz & \\
+\noalign{\hrule height 1.2pt}
+\multirow{3}{*}{Sopra 6 GHz} & 28 GHz & 26,5 -- 27,5 GHz: TIM, Iliad, Fastweb+Vodafone, WindTre \\
+\cline{2-3}
+ & 66 -- 76 GHz & \\
+\cline{2-3}
+ & 81 -- 86 GHz & \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.6}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{2.5cm}|>{\raggedright\arraybackslash}p{2.6cm}|>{\raggedright\arraybackslash}p{2cm}|>{\raggedright\arraybackslash}p{2.6cm}|>{\raggedright\arraybackslash}p{1.8cm}|>{\raggedright\arraybackslash}p{2.4cm}|>{\raggedright\arraybackslash}p{1.6cm}|}
+\hline
+\rowcolor{gray!15}
+\textcolor{white}{\textbf{Tipo di Small Cell}} & \textcolor{white}{\textbf{Raggio di copertura}} & \textcolor{white}{\textbf{Interno/ Esterno}} & \textcolor{white}{\textbf{Potenza di trasmissione}} & \textcolor{white}{\textbf{Numero di utenti}} & \textcolor{white}{\textbf{Tipo di backhaul}} & \textcolor{white}{\textbf{Costo}} \\
+\hline
+\textbf{Femtocelle} &
+9 -- 50 m &
+Interno &
+100 mW \newline 20 dBm &
+8 -- 16 &
+Cablato, Fibra &
+Basso \\
+\hline
+\textbf{Picocelle} &
+100 -- 250 m &
+Interno/ Esterno &
+250 mW \newline 24 dBm &
+32 -- 64 &
+Cablato, Fibra &
+Basso \\
+\hline
+\textbf{Microcelle} &
+500 -- 2500 m &
+Esterno &
+2000 -- 5000 mW \newline 33 -- 37 dBm &
+200 &
+Cablato, Fibra, Microonde &
+Medio \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Massive MIMO}
+
+Il Massive MIMO prevede l'uso di grandi array di antenne:
+\begin{itemize}
+\item Servizio simultaneo a molti utenti
+\item Uso di beamforming per dirigere il segnale
+\item Maggiore efficienza spettrale
+\end{itemize}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.3\textwidth]{images/5G_massive_MIMO.png}
+\caption{Massive MIMO e beamforming}
+\end{figure}
+
+\subsection{Architettura 5G (SBA)}
+
+Il 5G adotta una \textbf{Service-Based Architecture (SBA)} con forte separazione tra:
+\begin{itemize}
+\item Control Plane
+\item User Plane
+\end{itemize}
+
+Funzioni principali del core 5G:
+\begin{itemize}
+\item AMF (Access and Mobility Management Function)
+\item SMF (Session Management Function)
+\item UPF (User Plane Function)
+\item AUSF (Authentication Server Function)
+\item UDM (Unified Data Management)
+\item NRF (Network Repository Function)
+\item NEF (Network Exposure Function)
+\item NSSF (Network Slice Selection Function)
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{images/5G_SBA.png}
+\caption{Architettura 5G SBA}
+\end{figure}
+
+\subsection{5G RAN – Next Generation NB (gNB)}
+
+\begin{itemize}
+\item Sostituisce l’eNB (LTE)
+\item Gestisce la comunicazione radio con il terminale UE tramite l’interfaccia 5G New Radio (NR)
+\item Può essere suddiviso in due nodi funzionali:
+  \begin{itemize}
+  \item \textbf{gNB-DU}: responsabile del Livello 1 e del Livello 2 (sottolivello inferiore)
+  \item \textbf{gNB-CU}: responsabile del Livello 2 (sottolivello superiore) e del Livello 3
+  \end{itemize}
+\item Un singolo gNB-CU può servire più gNB-DU
+  \begin{itemize}
+  \item Ottimo candidato per virtualizzazione e cloudificazione $\rightarrow$ concetto di C-RAN (Cloud RAN)
+  \end{itemize}
+\item Il gNB-DU deve essere vicino all’antenna (entro 1 ms)
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.4\textwidth]{images/5G_RAN_architecture.png}
+\caption{Architettura RAN 5G}
+\end{figure}
+
+
+\subsection{5G RAN – SD-RAN}
+
+\begin{itemize}
+\item La RAN può essere implementata secondo i principi SDN $\rightarrow$ SD-RAN
+  \begin{itemize}
+  \item gNB, gNB-CU e gNB-DU sono controllati da un controller SD-RAN
+  \item Diverse applicazioni possono essere eseguite sopra il controller RAN
+    (es. slicing della RAN, handover, ecc.)
+  \end{itemize}
+\item Nota: C-RAN e SD-RAN sono concetti ortogonali
+\end{itemize}
+
+\subsection{Core 5G – Piano di Controllo}
+
+\subsubsection{Access \& Mobility Management Function (AMF)}
+\begin{itemize}
+\item Gestisce la mobilità tra UE e rete 5G
+\item Gestisce le funzionalità di mobilità equivalenti alla MME dell'EPC
+\end{itemize}
+
+\subsubsection{Session Management Function (SMF)}
+\begin{itemize}
+\item Gestisce la gestione delle sessioni e l'assegnazione degli indirizzi IP
+\item Una sessione nell'architettura SBA è l'estensione del concetto di bearer in LTE
+\item Corrisponde alle funzionalità di gestione dei bearer e della connettività IP del piano di controllo EPC (MME e SGW/PGW)
+\end{itemize}
+
+\subsubsection{Authentication Server Function (AUSF)}
+\begin{itemize}
+\item Esegue l'autenticazione con l'UE
+\item Implementa le funzioni di autenticazione dell'HSS nell'EPC
+\end{itemize}
+
+\subsubsection{Unified Data Management (UDM)}
+\begin{itemize}
+\item Repository unificato delle informazioni degli abbonati, utilizzato da più funzioni
+\item Analogo all'HSS dell'EPC, ma non esegue le funzioni di autenticazione
+\end{itemize}
+
+\subsubsection{Core 5G – Funzioni senza equivalente in EPC}
+
+\subsubsection{Network Repository Function (NRF)}
+\begin{itemize}
+\item Repository delle funzioni di rete disponibili
+\item Supporta i meccanismi di discovery tra le funzioni 5G
+\end{itemize}
+
+\subsubsection{Network Exposure Function (NEF)}
+\begin{itemize}
+\item Espone in modo sicuro i servizi della rete 5G verso sistemi esterni
+\item Fornisce API verso/da sistemi esterni (es. log chiamate, analisi, ecc.)
+\end{itemize}
+
+\subsubsection{Network Slice Selection Function (NSSF)}
+\begin{itemize}
+\item Seleziona la corretta istanza di Network Slice (NSI) durante l'attacco dell'UE
+\item Instrada il traffico verso la slice di rete appropriata
+\end{itemize}
+
+\subsection{Core 5G – Piano Utente}
+
+\subsubsection{User Plane Function (UPF)}
+\begin{itemize}
+\item Responsabile dell’instradamento e del forwarding dei pacchetti tra RAN e reti esterne
+\item Garantisce il rispetto della QoS
+\item Corrisponde alle funzioni user plane di PGW e SGW (PGW-U, SGW-U) nell'EPC
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.5\textwidth]{images/5G_data_and_control_plane.png}
+\caption{Piano di Controllo e Utente in 5G}
+\end{figure}
+
+\subsection{Architettura 4G vs 5G}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{images/4G_vs_5G_architecture.png}
+\caption{Architettura 4G vs 5G}
+\end{figure}
+
+\subsection{Architettura SBA 5G completa}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{images/5G_SBA_complete.png}
+\caption{Architettura SBA 5G completa}
+\end{figure}
+
+\subsection{Packet Forwarding}
+
+\begin{itemize}
+\item Protocollo di livello 4 (GTP)
+\item Tunnel GTP
+\item Data Radio Bearer
+\item UPF
+\end{itemize}
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{images/5G_forwarding.png}
+\caption{Packet Forwarding in 5G}
+\end{figure}
+
+\subsubsection{Flusso dei dati}
+
+\begin{itemize}
+\item Pacchetto IP dell’utente
+\item Header L2
+\item UE $\leftrightarrow$ gNB $\leftrightarrow$ UPF
+\item Pacchetto IP dell’utente
+\item Header GTP
+\item Header IP
+  \begin{itemize}
+  \item Sorgente: IP del gNB
+  \item Destinazione: IP dell’UPF
+  \end{itemize}
+\item Pacchetto IP dell’utente
+\item PDU Session
+\end{itemize}
+
+\subsection{Transizione da 4G a 5G – Opzioni di deployment}
+
+\begin{itemize}
+\item Due possibilità previste dal 3GPP:
+  \begin{enumerate}
+  \item \textbf{Stand-Alone (SA)}: deployment della rete 5G (NG-RAN + 5G-Core) da zero, mantenendo la rete separata dalla rete 4G
+  \item \textbf{Non-Stand Alone (NSA)}:
+    \begin{itemize}
+    \item Nuovi gNB collegati al core 4G esistente (NG-RAN su EPC 4G)
+    \item Il core network viene evoluto gradualmente (EPC $\rightarrow$ 5G-Core)
+    \end{itemize}
+  \end{enumerate}
+\item Rifattorizzazione dei componenti e aggiunta progressiva delle funzionalità tipiche del 5G-Core
+\end{itemize}
+
+\subsection{Recap delle principali innovazioni del 5G}
+
+\begin{itemize}
+\item L’evoluzione verso il 5G è guidata da tre concetti principali:
+  \begin{itemize}
+  \item \textbf{Disaggregazione}: suddivisione di moduli verticalmente integrati in funzioni indipendenti
+  \item \textbf{Virtualizzazione}: capacità di eseguire funzioni virtualizzate su hardware commodity
+  \item \textbf{Commoditizzazione}: capacità di scalare elasticamente le funzioni in base al carico di lavoro
+  \end{itemize}
+\item Il cloud computing ha un ruolo centrale nell’evoluzione verso il 5G
+  \begin{itemize}
+  \item La distinzione tra ``rete'' e ``cloud'' diventa sempre più sfumata
+  \end{itemize}
+\end{itemize}
+
+\subsection{Attori del 5G}
+
+\begin{itemize}
+\item Il 5G crea un nuovo ecosistema con diversi attori:
+  \begin{itemize}
+  \item Operatori telco
+  \item Operatori Over-The-Top (OTT)
+  \item Aziende che offrono servizi innovativi
+  \item Aziende che offrono tecnologie avanzate di virtualizzazione
+  \item ecc.
+  \end{itemize}
+\item Ampie opportunità di business
+\end{itemize}
+
+\subsection{Deployment del 5G – A che punto siamo?}
+
+\begin{itemize}
+\item I piani attuali di deployment si basano sui siti 4G già esistenti (opzione NSA)
+  \begin{itemize}
+  \item Gli operatori italiani offrono una copertura 5G diffusa
+  \item Il focus principale è ancora sulle prestazioni in termini di velocità (fino a 2 Gbps)
+  \item Solo attenzione marginale alla latenza (tramite Multi-Access Edge Computing)
+  \item Nessun vero focus sulla densificazione (small cell / mmWave)
+  \end{itemize}
+\item Frequenze utilizzate: 700 MHz e 3.6–3.8 GHz
+  \begin{itemize}
+  \item L’uso delle mmWave (28 GHz) è ancora poco chiaro
+  \end{itemize}
+\end{itemize}
+
+\subsection{Deployment del 5G – Situazione attuale}
+
+\begin{itemize}
+\item Non esistono ancora le condizioni per un rollout completo del 5G, soprattutto in Europa:
+  \begin{itemize}
+  \item Alcune tecnologie (es. mmWave) non sono ancora mature a causa dei costi di deployment
+  \item Sono necessari grandi investimenti infrastrutturali
+  \item Strategie di infrastruttura condivisa tra operatori, facilitate dalla virtualizzazione
+  \end{itemize}
+\end{itemize}
+
+\subsection{E il 6G?}
+
+\begin{itemize}
+\item Atteso intorno al 2028
+\item Principali caratteristiche previste:
+  \begin{itemize}
+  \item Supporto nativo all’AI (anche tema del 5G-Advanced)
+  \item Integrazione nativa con reti LEO (Low Earth Orbit)
+  \item Uso di frequenze più alte (>100 GHz)
+  \item Affidabilità più elevata (fino al 99.99999\%)
+  \item Picchi di velocità fino a 1 Tbps
+  \item Latenza nell’ordine dei microsecondi
+  \end{itemize}
+\item Visione pessimistica: ``Il 6G farà ciò che il 5G ha promesso''
+\end{itemize}
 
 \end{document}
 

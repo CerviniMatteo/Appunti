@@ -1,0 +1,34 @@
+\begin{figure}[H]
+    \centering
+    \resizebox{0.4\textwidth}{!}{%
+    \begin{tikzpicture}[
+    box/.style={rectangle, draw=black, fill=#1, text width=10em, align=center, minimum height=3em, rounded corners},
+    arrow/.style={-{Stealth[scale=1.2]}, thick}
+    ]
+
+    % Boxes
+    \node[box=yellow!70] (control) {%
+        \textbf{Piano di controllo} \\ 
+        Operazioni di controllo e scambio di messaggi \\ 
+        tra dispositivi
+    };
+
+    \node[box=blue!30, below=2cm of control] (data) {%
+        \textbf{Piano dati} \\
+        Movimento effettivo dei pacchetti dati
+    };
+
+    % Vertical arrow
+    \draw[<->] (control.south) -- (data.north);
+
+    % Horizontal arrows
+    \draw[<->] ([xshift=-2em]control.west) -- ++(-2em,0) node[left]{Messaggi di controllo};
+    \draw[<->] ([xshift=2em]control.east) -- ++(2em,0);
+
+    \draw[<->] ([xshift=-2em]data.west) -- ++(-2em,0) node[left]{Pacchetti};
+    \draw[<->] ([xshift=2em]data.east) -- ++(2em,0);
+
+\end{tikzpicture}
+    }
+    \caption{Rappresentazione del Control Plane e Data Plane in un dispositivo di rete: il Control Plane prende decisioni di instradamento e gestione, mentre il Data Plane si occupa del forwarding dei pacchetti.}
+\end{figure}
