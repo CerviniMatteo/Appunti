@@ -1,0 +1,1448 @@
+\section{Segnali}
+
+Un segnale rappresenta l'andamento di una o più grandezze fisiche in funzione
+di una o più variabili indipendenti.
+
+La grandezza fisica rappresentata dal segnale è detta variabile dipendente,
+mentre le grandezze rispetto alle quali essa varia sono dette variabili
+indipendenti.
+
+\subsection{Classificazione dei segnali}
+
+I segnali possono essere classificati in base al numero di variabili
+indipendenti necessarie per descriverli.
+
+\subsubsection{Segnali monodimensionali}
+
+I segnali monodimensionali sono funzioni di una sola variabile indipendente, generalmente il tempo.
+
+\paragraph{Segnale acustico}
+
+Il segnale acustico è un segnale monodimensionale \textbf{continuo} nel tempo:
+
+\begin{equation}
+    p(t)
+\end{equation}
+
+dove $p(t)$ rappresenta la pressione acustica in un punto dello spazio in funzione del tempo $t$.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.4\textwidth]{images/segnale_acustico.png}
+    \caption{Segnale acustico}
+    \label{fig:segnale_acustico}
+\end{figure}
+
+\paragraph{Segnale EEG - multicanale}
+Il singolo canale EEG (Elettroencefalogramma) è un segnale monodimensionale \textbf{continuo} nel tempo, mentre l'acquisizione complessiva può essere considerata multicanale:
+
+\begin{equation}
+    V(t)
+\end{equation}
+
+dove $V(t)$ rappresenta il potenziale elettrico misurato sullo scalpo in funzione del tempo.
+
+L'acquisizione del segnale EEG avviene mediante elettrodi posizionati sullo scalpo del soggetto in corrispondenza di specifiche aree cerebrali. Nei dispositivi indossabili (\textit{wearable}) il numero di elettrodi è generalmente inferiore rispetto ai sistemi utilizzati in ambito clinico.
+
+Ogni elettrodo acquisisce un segnale EEG distinto; l'insieme dei segnali provenienti da tutti gli elettrodi costituisce quindi un \textbf{segnale multicanale}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{images/segnale_EEG.png}
+    \caption{Segnale EEG multicanale}
+    \label{fig:segnale_EEG}
+\end{figure}
+
+All'istante $t$, il segnale registrato da ciascun elettrodo può risultare correlato ai segnali acquisiti dagli altri elettrodi, poiché tutti descrivono l'attività elettrica del cervello in aree differenti.
+
+Sebbene il segnale cerebrale sia continuo nel tempo, durante l'acquisizione viene campionato a intervalli temporali regolari. Di conseguenza, nella sua rappresentazione digitale non compare più la variabile continua $t$, bensì un indice discreto $n$, che identifica il numero di campioni acquisiti.
+
+Il segnale EEG viene quindi rappresentato come una successione di campioni, ciascuno associato a un preciso istante di acquisizione. L'intervallo di tempo che separa due campioni consecutivi è detto \textbf{passo di campionamento} ($T_s$) e rappresenta la distanza temporale tra un campione e il successivo. La sua inversa prende il nome di \textbf{frequenza di campionamento}
+
+\[
+f_s=\frac{1}{T_s}
+\]
+
+ed è espressa in Hertz (Hz).
+
+\subsubsection{Segnali bidimensionali}
+
+I segnali bidimensionali sono funzioni di due variabili indipendenti, generalmente rappresentate da due coordinate spaziali.
+
+\paragraph{Immagine digitale in scala di grigi}
+
+Un'immagine digitale monocromatica è un segnale bidimensionale descritto dalla funzione
+
+\begin{equation}
+    L(x,y)
+\end{equation}
+
+dove $L(x,y)$ rappresenta la luminosità del punto di coordinate spaziali $(x,y)$.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.4\textwidth]{images/lena.png}
+    \caption{Immagine in scala di grigi}
+    \label{fig:lena}
+\end{figure}
+
+In questo caso le variabili indipendenti sono le coordinate spaziali $(x,y)$, mentre la variabile dipendente è la luminosità.
+
+Nella rappresentazione digitale le coordinate spaziali vengono discretizzate in una griglia regolare di \textbf{pixel}. Ogni pixel corrisponde a una posizione dell'immagine ed è associato a un valore numerico che rappresenta il livello di grigio, cioè la sua intensità luminosa.
+
+Una fotocamera acquisisce una scena tridimensionale del mondo reale e ne produce una rappresentazione bidimensionale. Durante questo processo il segnale viene campionato nello spazio secondo una griglia di pixel.
+
+\subparagraph{Pixel}
+Il termine \textbf{pixel} deriva da \textit{picture element} ed è l'elemento fondamentale di un'immagine digitale.
+
+\paragraph{Immagine digitale a colori}
+
+Un'immagine a colori è ottenuta combinando tre immagini bidimensionali, corrispondenti ai canali:
+
+\begin{itemize}
+    \item Rosso (R);
+    \item Verde (G);
+    \item Blu (B).
+\end{itemize}
+
+Ogni canale è campionato sulla stessa griglia di pixel (ad esempio $1024\times1024$) e quantizzato, tipicamente con 8 bit per pixel, cioè 256 livelli di intensità compresi tra 0 e 255.
+
+L'immagine risultante può essere rappresentata come una matrice tridimensionale di dimensioni
+
+\[
+\text{altezza} \times \text{larghezza} \times 3
+\]
+
+dove la terza dimensione rappresenta i tre canali colore.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{images/immagine_a_colori.png}
+    \caption{Immagine digitale a colori}
+    \label{fig:immagine_a_colori}
+\end{figure}
+
+\subsubsection{Segnali tridimensionali}
+
+I segnali tridimensionali sono funzioni di tre variabili indipendenti, generalmente rappresentate dalle coordinate spaziali $(x,y,z)$.
+
+\paragraph{Immagini volumetriche}
+
+Le immagini volumetriche, come quelle ottenute mediante TAC o risonanza magnetica (MRI), rappresentano un volume tridimensionale.
+
+A ogni posizione del volume, detta \textbf{voxel}, è associato un valore numerico che descrive una proprietà fisica del tessuto, ad esempio la densità oppure l'intensità del segnale acquisito.
+
+Un'immagine tridimensionale può quindi essere vista come l'estensione di un'immagine bidimensionale, in cui ai pixel viene aggiunta una terza coordinata spaziale.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{images/segnale_3D.png}
+    \caption{Immagini tridimensionali}
+    \label{fig:segnale_3D}
+\end{figure}
+
+\subparagraph{Voxel}
+Il termine \textbf{voxel} deriva da \textit{volume element} ed è l'elemento fondamentale di un'immagine digitale tridimensionale.
+
+\paragraph{Segnale video}
+
+Un video digitale è un segnale tridimensionale composto da una successione di
+immagini bidimensionali, chiamate \textbf{frame}, acquisite a intervalli
+temporali regolari.
+
+Ogni frame rappresenta un'immagine e quindi è descritto dalle coordinate
+spaziali $(x,y)$ dei pixel e, nel caso di immagini a colori, dai tre canali
+RGB. La variabile indipendente del segnale video è quindi composta da tre
+dimensioni:
+
+\begin{itemize}
+    \item due coordinate spaziali $(x,y)$, che identificano la posizione dei
+    pixel nell'immagine;
+    \item il tempo $t$, che identifica l'istante in cui il frame viene
+    acquisito.
+\end{itemize}
+
+Un video può quindi essere rappresentato come:
+
+\begin{equation}
+    I(x,y,t)
+\end{equation}
+
+dove il valore della funzione rappresenta l'intensità luminosa del pixel nella
+posizione $(x,y)$ al tempo $t$.
+
+Nel caso di un video a colori viene aggiunta anche la dimensione relativa ai
+canali colore RGB:
+
+\begin{equation}
+    I(x,y,t,c)
+\end{equation}
+
+dove $c$ indica il canale colore, con $c \in \{R,G,B\}$.
+
+Durante l'acquisizione il video viene campionato sia nello spazio, tramite una
+griglia di pixel, sia nel tempo, tramite una frequenza di acquisizione espressa
+in frame al secondo (fps).
+
+\subsection{Campionamento e dominio delle frequenze}
+
+Fino ad ora i segnali sono stati descritti nel dominio del tempo o dello spazio,
+cioè in funzione della variabile indipendente rispetto alla quale vengono
+acquisiti.
+
+Tuttavia un segnale può essere rappresentato anche in altri domini. In
+particolare, nell'elaborazione dei segnali è spesso utile analizzare un
+segnale nel dominio delle frequenze, dove viene evidenziato il contenuto
+spettrale del segnale.
+
+Il passaggio dal dominio del tempo al dominio delle frequenze può essere
+effettuato mediante strumenti matematici come la trasformata di Fourier.
+
+Per un segnale campionato, il numero totale di campioni viene indicato con
+$N$. I campioni sono identificati mediante un indice discreto $n$, generalmente
+compreso nell'intervallo:
+
+\begin{equation}
+n=0,1,\dots,N-1
+\end{equation}
+
+Nei software di elaborazione numerica, come MATLAB, l'indicizzazione può
+invece partire da 1.
+
+Dopo il campionamento il segnale continuo viene trasformato in una sequenza
+discreta di valori. Il segnale campionato non contiene più direttamente
+l'informazione sulla variabile indipendente continua; per ricostruire la
+corrispondente rappresentazione temporale è necessario conoscere il passo di
+campionamento $T_s$.
+
+dove $f_{max}$ rappresenta la massima frequenza contenuta nel segnale.
+
+\subsection{Caratteristiche statistiche dei segnali}
+
+In generale un segnale è costituito da una variabile dipendente e da una o più
+variabili indipendenti.
+
+Il valore assunto dal segnale prende il nome di \textbf{ampiezza} ed è il
+valore assunto dalla variabile dipendente nel proprio codominio.
+
+La variabile indipendente definisce invece il \textbf{dominio} del segnale e
+viene rappresentata sull'asse delle ascisse, mentre l'ampiezza viene
+rappresentata sull'asse delle ordinate.
+
+Nei segnali monodimensionali la variabile indipendente è generalmente il tempo,
+mentre nei segnali bidimensionali o tridimensionali rappresenta una o più
+coordinate spaziali.
+
+Quando un segnale continuo viene campionato, il dominio continuo viene
+trasformato in un dominio discreto. Il segnale non è più descritto da una
+funzione continua $x(t)$, ma da una successione di campioni:
+
+\begin{equation}
+    x[n]
+\end{equation}
+
+dove $n$ rappresenta l'indice discreto del campione acquisito.
+
+L'indice $n$ non rappresenta direttamente il tempo, ma solamente la posizione
+del campione nella sequenza acquisita. La corrispondenza con il tempo reale è
+ottenuta tramite il passo di campionamento:
+
+\begin{equation}
+    t=nT_s
+\end{equation}
+
+dove $T_s$ rappresenta l'intervallo temporale tra due campioni consecutivi.
+
+Per questo motivo, una sequenza di campioni senza informazioni aggiuntive sul
+processo di acquisizione non permette di ricostruire il dominio originale del
+segnale.
+
+\subsubsection{Valore medio}
+
+Il valore medio di un segnale rappresenta il valore attorno al quale il segnale
+oscilla.
+
+Per un segnale continuo è definito come:
+
+\begin{equation}
+\mu =
+\lim_{T\rightarrow\infty}
+\frac{1}{T}
+\int_{-\frac{T}{2}}^{\frac{T}{2}} x(t)\,dt
+\end{equation}
+
+oppure, considerando un intervallo limitato:
+
+\begin{equation}
+\mu =
+\frac{1}{T_1-T_0}
+\int_{T_0}^{T_1}x(t)\,dt
+\end{equation}
+
+Per un segnale discreto costituito da $N$ campioni:
+
+\begin{equation}
+\mu =
+\frac{1}{N}
+\sum_{i=0}^{N-1}x[i]
+\end{equation}
+
+Il valore medio è anche chiamato \textbf{componente continua}, \textbf{componente
+DC} (\textit{Direct Current}), poiché rappresenta la parte costante del segnale.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.4\textwidth]{images/DC.png}
+    \caption{Componente continua di un segnale}
+\end{figure}
+
+\subsubsection{Varianza e deviazione standard}
+
+La variabilità di un segnale rispetto al proprio valore medio viene descritta
+tramite la varianza:
+
+\begin{equation}
+    \sigma^2 =
+    \frac{1}{N}
+    \sum_{i=0}^{N-1}(x[i]-\mu)^2
+\end{equation}
+
+La varianza rappresenta la media degli scarti quadratici dei campioni rispetto
+al valore medio $\mu$.
+
+Il termine $(x[i]-\mu)^2$ viene elevato al quadrato per evitare che gli scarti
+positivi e negativi si compensino tra loro. Infatti:
+
+\[
+\sum_{i=0}^{N-1}(x[i]-\mu)=0
+\]
+
+per definizione del valore medio.
+
+La varianza è quindi sempre positiva o nulla e assume valore nullo solamente
+quando tutti i campioni coincidono con il valore medio.
+
+Poiché la varianza è espressa nell'unità di misura del segnale elevata al
+quadrato, si introduce la deviazione standard:
+
+\begin{equation}
+    \sigma=\sqrt{\sigma^2}
+\end{equation}
+
+La deviazione standard misura la dispersione dei campioni rispetto alla media
+ed è espressa nella stessa unità di misura dell'ampiezza del segnale.
+
+La varianza può quindi essere interpretata come una misura della potenza della
+componente variabile del segnale rispetto al suo valore medio.
+
+\subsubsection{Ampiezza picco-picco}
+
+Nel caso di segnali periodici, come sinusoidi o onde quadre, la variazione
+rispetto al valore medio può essere descritta anche attraverso 
+l'\textbf{ampiezza picco-picco}. che è definita
+come la differenza tra il valore massimo e il valore minimo del segnale:
+
+\begin{equation}
+A_{pp}=x_{max}-x_{min}
+\end{equation}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.4\textwidth]{images/APP.png}
+    \caption{Ampiezza di picco a picco}
+\end{figure}
+
+\subsubsection{Differenza tra ampiezza picco-picco e deviazione standard}
+
+L'ampiezza picco-picco descrive solamente l'escursione massima del segnale,
+mentre la deviazione standard tiene conto della distribuzione di tutti i
+campioni rispetto al valore medio.
+
+Per questo motivo la deviazione standard fornisce una misura più generale della
+variabilità del segnale.
+
+Un segnale con deviazione standard ridotta ma con una grande ampiezza
+picco-picco può indicare la presenza di variazioni occasionali o rumore,
+poiché pochi campioni possono discostarsi molto dalla media senza modificare
+significativamente la dispersione complessiva.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{images/App_vs_DS.png}
+    \caption{Differenza tra ampiezza di picco a picco e deviazione standard}
+\end{figure}
+
+
+\subsubsection{Analisi di un segnale campionato}
+
+Un segnale discreto $x[n]$, ottenuto mediante una catena di acquisizione
+composta da sensore, amplificatore e convertitore Analogico-Digitale (ADC),
+può essere analizzato attraverso il valore medio e la deviazione standard.
+
+Conoscendo solamente queste grandezze è possibile ottenere informazioni sulla
+stabilità del segnale, anche senza osservarne direttamente l'andamento
+temporale.
+
+Se:
+
+\[
+\sigma \ll |\mu|
+\]
+
+la variabilità del segnale è piccola rispetto al valore medio e i campioni sono
+concentrati attorno a tale valore.
+
+Se invece:
+
+\[
+\sigma \approx |\mu|
+\]
+
+le variazioni del segnale sono confrontabili con il valore medio e il segnale
+presenta una maggiore dispersione.
+
+\paragraph{Confronto tra due segnali}
+
+Consideriamo due segnali descritti dai parametri:
+
+\[
+\mu_1=0.5,\qquad \sigma_1=1.0
+\]
+
+e
+
+\[
+\mu_2=3.0,\qquad \sigma_2=0.2
+\]
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{images/campioni.png}
+    \caption{Campioni di due segnali}
+    \label{fig:campioni}
+\end{figure}
+
+Nel primo caso la deviazione standard è maggiore del valore medio. I campioni
+presentano quindi una grande dispersione rispetto al valore medio e il segnale
+risulta maggiormente variabile.
+
+Nel secondo caso invece la deviazione standard è molto inferiore rispetto al
+valore medio. I campioni sono quindi concentrati attorno al valore $3.0$ e il
+segnale risulta più stabile.
+
+I primi due segnali sono pressoché segnali costanti.
+
+Nel terzo caso non ha un comportamento della media costante e contemporaneamente
+la deviazione standard è molto elevata. Il segnale risulta quindi molto variabile e
+instabile, in alcuni casi si presentano valori molto piccoli, in altri vediamo
+picchi di valori molto alti.
+
+Nel quarto caso la media cambia in maniera circa lineare e la deviazione standard è
+costante. Il segnale risulta quindi stabile, ma con un andamento circa crescente.
+
+\paragraph{Campionamento e quantizzazione}
+
+Nella rappresentazione digitale il segnale viene descritto mediante un numero
+finito di campioni. La distanza temporale tra campioni consecutivi dipende
+dalla frequenza di campionamento, mentre il numero di livelli disponibili per
+rappresentare l'ampiezza dipende dalla quantizzazione dell'ADC.
+
+\subsection{Segnali periodici}
+Un segnale periodico è un segnale che si ripete identico a se stesso dopo un certo
+intervallo di tempo, detto periodo $T$.
+La periodicità indica la ripetizione regolare del segnale rispetto alla variabile
+indipendente di una forma d'onda.
+Un segnale per essere periodico per definizione deve essere definito da -$\infty$ a 
+$+\infty$.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{images/segnale_periodico.png}
+    \caption{Segnale periodico}
+    \label{fig:periodico}
+\end{figure}
+
+La frequenza fondamentale di un segnale periodico è definita come l'inverso del 
+periodo:
+\begin{equation}
+    f_0 = \frac{1}{T}
+\end{equation}
+e si definisce forma d'onda la morfologia del segnale durante un periodo.\\
+In natura non esistono segnali perfettamente periodici, ma segnali che si ripetono 
+in maniera approssimata, oltreutto non può esistere un segnale perdiodico quando
+si passa dalla rappresentazione analogica a quella digitale.\\
+Per avere le informazioni complete di un segnale periodico è sufficiente
+osservare il segnale per un periodo, in quanto il segnale si ripete identico a se 
+stesso.
+\subsubsection{Segnale sinusoidale}
+Questo tipo di segnale è caratterizzato da un andamento sinusoidale, nel quale
+non faccciamo distinzione tra seno e coseno, in quanto sono la stessa funzione 
+sfasata di 90 gradi.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{images/segnale_sinusoidale.png}
+    \caption{Segnale sinusoidale}
+    \label{fig:sinusoidale}
+\end{figure}
+
+Un segnale sinusoidale può essere descritto dalla seguente equazione:
+\begin{equation}
+    A(t) = A_{med} + B \sin(2\pi f t + \phi_0)
+\end{equation}
+dove in quanto un segnale sinuisodale è un segnale che oscilla in maniera
+simmetrica attorno al valore medio, allora parliamo di $A_{med}$:
+\begin{equation}
+    A_{med} = \frac{1}{T} \overset{T}{\underset{0}{\int}} A(t) \, dt
+\end{equation} 
+come una quantità costante che normalmente è pari a zero, in quanto il segnale 
+oscilla attorno allo zero.\\
+L'informazione di un segnale analogico è contenuta nella variazione d'ampiezza
+in funzione del tempo(spazio): ampiezza istantanea A(t).
+B rappresenta infatti l'ampiezza del segnale, ci dice da dove a dove il segnale oscilla, quindi il massimo scostamento del segnale rispetto al valore medio.\\
+rispetto al valor medio, di conseguenza guardo il massimo e il minimo del segnale tra
+B e -B, quindi l'ampiezza picco-picco è pari a 2B. Dove B = $A_{max}$ e -B = $A_{min}$.\\
+Quindi l'ampiezza picco-picco è definita come:
+\begin{equation}
+    A_{pp} = A_{max} - A_{min} = 2B
+\end{equation}
+e allora
+\begin{equation}
+    B = \frac{A_{pp}}{2}
+\end{equation}
+
+Per segnali periodici di tipo sinusoidale, i parametri importanti sono frequenza
+$f$ che indica quanto velocemente varia il nostro segnale e quindi il valore del
+periodo e fase $\phi_0$ che indica lo sfasamento iniziale del segnale.\\
+\paragraph{Frequenza}
+La frequenza di un segnale periodico indica il numero di cicli completi che il
+segnale compie in un secondo ed è espressa in Hertz (Hz).\\
+La frequenza è l'inverso del periodo:
+\begin{equation}
+    f = \frac{1}{T} [s^{-1}]
+\end{equation}
+e rappresenta la rapidità con la quale varia l'ampiezza del segnale.\\
+Tra frequenza e periodo esiste una relazione inversa, quindi se il periodo è piccolo
+allora la frequenza è grande e viceversa:
+\begin{equation}
+    T = \frac{1}{f} [s]
+\end{equation}
+\paragraph{Pulsazione}
+La pulsazione di un segnale periodico indica la velocità con cui il segnale varia e
+è espressa in radianti al secondo (rad/s).\\
+La pulsazione è legata alla frequenza attraverso la relazione:
+\begin{equation}
+    \omega = 2\pi f
+\end{equation}
+e rappresenta la rapidità con la quale varia l'ampiezza del segnale.\\
+\paragraph{Fase}
+La fase di un segnale periodico indica lo sfasamento iniziale del segnale rispetto
+a un riferimento temporale e viene espressa in radianti (rad).\\
+La fase è una costante rappresentata da $\phi_0$ e segna l'alternarsi
+della positività e negatività del segnale:
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{images/fase.png}
+    \caption{Segnale sinusoidale con fase diversa}
+    \label{fig:fase}
+\end{figure}
+La fase indica il punto da cui iniziamo a leggere le variazioni della forma d’onda
+di base. Se la fase è nulla, cioè ($\phi$ = 0), significa che iniziamo a osservare la 
+sinusoide da (0) radianti; quindi il segnale parte dal valore zero e cresce verso 
+valori positivi.
+
+Se invece la fase è pari a ($\phi = \frac{\pi}{2}$), corrispondente a ($90^\circ$), 
+il segnale è traslato di un quarto di periodo e la sinusoide osservata diventa un 
+coseno. In questo caso il segnale parte dal suo valore massimo.
+
+\subsection{Energia e potenza dei segnali}
+
+I segnali continui sono segnali definiti per ogni istante di tempo e possono
+assumere qualsiasi valore all'interno di un intervallo continuo. Essi sono
+caratterizzati da due grandezze fondamentali: l'energia e la potenza.
+
+\subsubsection{Definizioni}
+
+L'energia di un segnale rappresenta la quantità totale di energia associata al
+segnale ed è definita come
+
+\begin{equation}
+    E_x = \int_{-\infty}^{+\infty} |x(t)|^2 \, dt.
+\end{equation}
+
+Se
+
+\begin{equation}
+    E_x < \infty,
+\end{equation}
+
+il segnale è detto \textbf{a energia finita}.
+
+La potenza istantanea del segnale è invece definita come
+
+\begin{equation}
+    p(t) = |x(t)|^2,
+\end{equation}
+
+e rappresenta la potenza del segnale nell'istante di tempo $t$.
+
+La potenza media è invece definita come
+
+\begin{equation}
+    P_x =
+    \lim_{T \to \infty}
+    \frac{1}{T}
+    \int_{-T/2}^{T/2}
+    |x(t)|^2 \, dt.
+\end{equation}
+
+\subsubsection{Classificazione dei segnali in base a energia e potenza}
+
+In base ai valori di energia e potenza media, i segnali possono essere
+classificati in due categorie: segnali a energia finita e segnali a potenza
+finita.
+
+In generale, un segnale definito su un intervallo finito (o a supporto
+compatto) e limitato possiede energia finita, poiché l'integrale di
+$|x(t)|^2$ è finito. Al contrario, un segnale periodico è definito su un
+intervallo temporale infinito e il contenuto energetico di ogni periodo si
+ripete indefinitamente; di conseguenza la sua energia è infinita, mentre la
+potenza media risulta finita.
+
+La componente continua (DC, \emph{Direct Current}) di un segnale è il suo
+valore medio e rappresenta la componente a frequenza nulla, cioè la parte
+costante del segnale.
+
+\paragraph{Segnali aperiodici}
+
+Un segnale aperiodico è generalmente caratterizzato da un'energia finita e da
+una potenza media nulla. In particolare,
+
+\begin{equation}
+    E_x < \infty
+\end{equation}
+
+e
+
+\begin{equation}
+    P_x =
+    \lim_{T \to \infty}
+    \frac{1}{T}
+    \int_{-T/2}^{T/2}
+    |x(t)|^2 \, dt
+    = 0.
+\end{equation}
+
+Il valore medio del segnale è definito come
+
+\begin{equation}
+    m =
+    \overline{x(t)}
+    =
+    \lim_{T \to \infty}
+    \frac{1}{T}
+    \int_{-T/2}^{T/2}
+    x(t)\,dt.
+\end{equation}
+
+Per molti segnali aperiodici di durata limitata il valore medio è nullo,
+poiché il contributo del segnale diventa trascurabile quando l'intervallo di
+osservazione tende all'infinito.
+
+\paragraph{Segnali periodici}
+
+In un segnale periodico il contenuto energetico di ciascun periodo si ripete 
+indefinitamente, l'energia complessiva del segnale risulta infinita:
+
+\begin{equation}
+    E_x = \infty.
+\end{equation}
+
+Per questo motivo i segnali periodici vengono caratterizzati mediante la
+potenza media, che può essere calcolata su un solo periodo:
+
+\begin{equation}
+    P_x =
+    \frac{1}{T_0}
+    \int_{-T_0/2}^{T_0/2}
+    |x(t)|^2\,dt.
+\end{equation}
+
+Il valore medio del segnale periodico è invece
+
+\begin{equation}
+    m =
+    \overline{x(t)}
+    =
+    \frac{1}{T_0}
+    \int_{-T_0/2}^{T_0/2}
+    x(t)\,dt.
+\end{equation}
+
+Il valore medio rappresenta la componente continua del segnale; se esso è
+nullo, il segnale non possiede una componente continua e oscilla attorno allo
+zero.
+
+\subsection{Decibel dB}
+
+Il decibel (dB) è un'unità di misura adimensionale logaritmica utilizzata per esprimere
+il rapporto tra due livelli o grandezze fisiche dello stesso tipo, come la
+potenza o l'ampiezza di un segnale. Il valore al denominatore rappresenta
+il livello di riferimento rispetto al quale viene effettuata la misura.
+
+Viene utilizzato frequentemente in elettronica, telecomunicazioni e acustica,
+poiché permette di rappresentare grandi variazioni di livello utilizzando una
+scala più compatta e intuitiva rispetto ad una scala lineare.
+
+Il decibel è una misura:
+\begin{itemize}
+    \item \textbf{Relativa}: esprime un rapporto rispetto ad un valore di
+    riferimento.
+    \item \textbf{Adimensionale}: non possiede una vera unità di misura,
+    poiché rappresenta il rapporto tra due grandezze aventi la stessa unità.
+    \item \textbf{Logaritmica}: utilizza una scala non lineare in base 10,
+    permettendo di rappresentare intervalli molto ampi di valori.
+\end{itemize}
+
+L'unità originaria è il \textbf{Bel} (B), definito come:
+
+\begin{equation}
+    B = \log_{10}\left(\frac{P_1}{P_2}\right)
+\end{equation}
+
+dove $P_1$ rappresenta la potenza misurata e $P_2$ la potenza di riferimento.
+Il decibel è un sottomultiplo del Bel pari a un decimo, quindi per convertire
+il rapporto in decibel si moltiplica il risultato per 10:
+
+\begin{equation}
+    dB = 10 \log_{10}\left(\frac{P_1}{P_2}\right)
+\end{equation}
+
+Nel caso in cui si considerino le ampiezze dei segnali, invece delle potenze,
+si utilizza la relazione:
+
+\begin{equation}
+    dB = 20 \log_{10}\left(\frac{A_1}{A_2}\right)
+\end{equation}
+
+Questo deriva dal fatto che la potenza è proporzionale al quadrato
+dell'ampiezza del segnale:
+
+\begin{equation}
+    P \propto A^2
+\end{equation}
+
+quindi:
+
+\begin{equation}
+    \frac{P_1}{P_2}=
+    \left(\frac{A_1}{A_2}\right)^2
+\end{equation}
+
+Sostituendo nella formula dei decibel si ottiene:
+
+\begin{equation}
+    dB = 10 \log_{10}
+    \left(\frac{A_1}{A_2}\right)^2
+    =
+    20 \log_{10}
+    \left(\frac{A_1}{A_2}\right)
+\end{equation}
+
+La scala logaritmica viene utilizzata perché molti fenomeni fisici e percettivi,
+come la percezione del suono da parte dell'uomo, non seguono una relazione
+lineare. In generale, il sistema percettivo umano risponde agli stimoli fisici
+in modo approssimativamente logaritmico: ciò significa che, se l'intensità di
+un fenomeno aumenta di un certo fattore, la sensazione percepita aumenta di un
+fattore inferiore.
+
+Ad esempio, un aumento significativo della potenza sonora non viene percepito
+dall'orecchio umano come un aumento proporzionale della sensazione di volume.
+Per questo motivo le scale logaritmiche, come quella dei decibel, risultano più
+adatte a descrivere fenomeni legati alla percezione umana.
+
+\subsection{Trasformazioni dei segnali}
+
+Le trasformazioni di dominio sono operazioni che modificano il modo in cui un
+segnale è rappresentato rispetto alla variabile indipendente, senza alterarne
+necessariamente la forma o l'ampiezza. Le principali trasformazioni sono la
+traslazione e il cambio di scala del segnale.
+
+\subsubsection{Traslazione di un segnale}
+
+La traslazione di un segnale consiste nello spostamento del segnale lungo
+l'asse della variabile indipendente, mantenendo invariata la sua forma e la
+sua ampiezza. Questa operazione permette di analizzare il comportamento di un
+segnale rispetto ad un diverso riferimento temporale o spaziale.
+
+Fissato un valore $t_0$, la traslazione di un segnale $x(t)$ è definita come:
+
+\begin{equation}
+    x(t - t_0)
+\end{equation}
+
+dove il segno di $t_0$ determina la direzione dello spostamento.
+
+\paragraph{Traslazione in ritardo}
+
+La traslazione in ritardo è definita come:
+
+\begin{equation}
+    x(t-t_0)
+\end{equation}
+
+con $t_0>0$. Essa rappresenta uno spostamento del segnale verso destra lungo
+l'asse del tempo, ovvero il segnale viene ritardato di un intervallo temporale
+pari a $t_0$.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.35\textwidth]{images/traslazione_ritardo.png}
+    \caption{Traslazione in ritardo di un segnale}
+    \label{fig:traslazione_ritardo}
+\end{figure}
+
+\paragraph{Traslazione in anticipo}
+
+La traslazione in anticipo è definita come:
+
+\begin{equation}
+    x(t+t_0)
+\end{equation}
+
+con $t_0>0$. Essa rappresenta uno spostamento del segnale verso sinistra lungo
+l'asse del tempo, ovvero il segnale viene anticipato di un intervallo temporale
+pari a $t_0$.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.35\textwidth]{images/traslazione_anticipo.png}
+    \caption{Traslazione in anticipo di un segnale}
+    \label{fig:traslazione_anticipo}
+\end{figure}
+
+
+\subsubsection{Cambio di scala di un segnale}
+
+Il cambio di scala consiste nella modifica dell'asse della variabile
+indipendente del segnale. Fissato un numero reale $a$, detto fattore di scala,
+la trasformazione viene definita come:
+
+\begin{equation}
+    x(at)
+\end{equation}
+
+Il valore del parametro $a$ determina il tipo di trasformazione:
+
+\begin{itemize}
+    \item $a>1$: il segnale viene compresso lungo l'asse delle ascisse,
+    poiché le variazioni avvengono in un intervallo temporale più piccolo;
+    
+    \item $0<a<1$: il segnale viene dilatato lungo l'asse delle ascisse,
+    poiché le variazioni avvengono in un intervallo temporale maggiore;
+    
+    \item $a<0$: il segnale viene prima riflesso rispetto all'origine
+    (ribaltamento temporale) e successivamente scalato in base al valore
+    assoluto di $a$.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.4\textwidth]{images/cambio_scala.png}
+    \caption{Cambio di scala di un segnale}
+    \label{fig:cambio_scala}
+\end{figure}
+
+\subsubsection{Inversione di un segnale}
+L'inversione di un segnale consiste nel ribaltamento del segnale rispetto
+all'asse delle ascisse, ottenuta mediante la sostituzione della variabile 
+indipendente $t$ con il suo opposto $-t$, si passa quindi da $f(t)$ a $f(-t)$.
+
+\paragraph{Funzione pari}
+
+Una funzione $f(t)$ è detta \textbf{pari} se soddisfa la condizione:
+
+\begin{equation}
+    f(-t)=f(t)
+\end{equation}
+
+Questo significa che il segnale presenta una simmetria rispetto all'asse delle
+ordinate. Un esempio di funzione pari è il coseno:
+
+\begin{equation}
+    cos(-t)=cos(t)
+\end{equation}
+
+
+\paragraph{Funzione dispari}
+
+Una funzione $f(t)$ è detta \textbf{dispari} se soddisfa la condizione:
+
+\begin{equation}
+    f(-t)=-f(t)
+\end{equation}
+
+Questo significa che il segnale presenta una simmetria rispetto all'origine.
+Un esempio di funzione dispari è il seno:
+
+\begin{equation}
+    sin(-t)=-sin(t)
+\end{equation}
+
+\subsection{Segnali continui notevoli}
+
+Ci sono alcuni segnali continui che vengono considerati notevoli per le loro
+caratteristiche e per la loro frequente applicazione nell'elaborazione dei segnali.
+
+\subsubsection{Segnale a gradino unitario}
+
+Il segnale a gradino unitario, indicato con $u(t)$, definito nell'intervallo
+da $-\infty$ a $+\infty$, è definito come:
+
+\begin{equation}
+    u(t)=
+    \begin{cases}
+        0 & \text{se } t<0\\
+        1 & \text{se } t\geq0
+    \end{cases}
+\end{equation}
+
+Il gradino unitario annulla tutti i valori per $t<0$ e assume valore unitario
+per $t\geq0$. Esso rappresenta l'attivazione istantanea di un segnale a partire
+dall'istante $t=0$.
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}
+        \begin{axis}[
+            axis lines=middle,
+            xlabel={$t$},
+            ylabel={$u(t)$},
+            xtick={-1,0,1,2},
+            ytick={0,1},
+            ymin=-0.5, ymax=1.5,
+            xmin=-1.5, xmax=2.5,
+            width=10cm,
+            height=6cm
+        ]
+        \addplot[domain=-1:0, samples=100, thick] {0};
+        \addplot[domain=0:2, samples=100, thick] {1};
+        \end{axis}
+    \end{tikzpicture}
+    \caption{Segnale a gradino unitario}
+    \label{fig:gradino_unitario}
+\end{figure}
+
+
+\subsubsection{Segnale a gradino traslato}
+
+Il segnale a gradino traslato è ottenuto spostando il gradino unitario lungo
+l'asse del tempo di un intervallo $t_0$. La sua espressione generale è:
+
+\begin{equation}
+    u(t-t_0)=
+    \begin{cases}
+        0 & \text{se } t<t_0\\
+        1 & \text{se } t\geq t_0
+    \end{cases}
+\end{equation}
+
+dove $t_0$ determina la posizione del salto:
+
+\begin{itemize}
+    \item $t_0>0$: il gradino è traslato in ritardo, quindi il salto avviene
+    in $t=t_0$;
+    \item $t_0<0$: il gradino è traslato in anticipo, quindi il salto avviene
+    prima dell'origine.
+\end{itemize}
+
+
+\paragraph{Traslazione in ritardo}
+
+Il segnale $u(t-t_0)$ con $t_0>0$ sposta il gradino verso destra:
+il salto avviene dopo $t_0$.
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}
+        \begin{axis}[
+            axis lines=middle,
+            xlabel={$t$},
+            ylabel={$u(t-0.7)$},
+            xtick={-1,0,0.7,1},
+            ytick={0,1},
+            ymin=-0.5, ymax=1.5,
+            xmin=-1, xmax=1.5,
+            width=10cm,
+            height=6cm
+        ]
+
+        \addplot[domain=-1:0.7, samples=100, thick] {0};
+        \addplot[domain=0.7:1.5, samples=100, thick] {1};
+
+        \addplot[mark=*, only marks] coordinates {(0.7,0) (0.7,1)};
+
+        \end{axis}
+    \end{tikzpicture}
+    \caption{Gradino unitario ritardato di $t_0=0.7$: $u(t-0.7)$}
+    \label{fig:gradino_ritardato}
+\end{figure}
+
+
+\paragraph{Traslazione in anticipo}
+
+Il segnale $u(t+t_0)$ con $t_0>0$ sposta il gradino verso sinistra:
+il salto avviene prima dell'origine.
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}
+        \begin{axis}[
+            axis lines=middle,
+            xlabel={$t$},
+            ylabel={$u(t+0.2)$},
+            xtick={-1,-0.2,0,1},
+            ytick={0,1},
+            ymin=-0.5, ymax=1.5,
+            xmin=-1, xmax=1.2,
+            width=10cm,
+            height=6cm
+        ]
+
+        \addplot[domain=-1:-0.2, samples=100, thick] {0};
+        \addplot[domain=-0.2:1.2, samples=100, thick] {1};
+
+        \addplot[mark=*, only marks] coordinates {(-0.2,0) (-0.2,1)};
+
+        \end{axis}
+    \end{tikzpicture}
+    \caption{Gradino unitario anticipato di $t_0=0.2$: $u(t+0.2)$}
+    \label{fig:gradino_anticipato}
+\end{figure}
+
+\subsubsection{Impulso rettangolare unitario}
+
+L'impulso rettangolare unitario è un segnale definito come un rettangolo di
+ampiezza costante e durata finita. Esso viene utilizzato per rappresentare un
+segnale presente solamente in un intervallo limitato di tempo.
+
+Nel caso di durata unitaria e centrato nell'origine è definito come:
+
+\begin{equation}
+    rect(t)=
+    \begin{cases}
+        1 & \text{se } |t|\leq\frac{1}{2}\\
+        0 & \text{altrimenti}
+    \end{cases}
+\end{equation}
+
+Il segnale presenta quindi ampiezza pari a 1 e durata unitaria.
+
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}
+        \begin{axis}[
+            axis lines=middle,
+            xlabel={$t$},
+            ylabel={$rect(t)$},
+            xtick={-1,-0.5,0,0.5,1},
+            ytick={0,1},
+            ymin=-0.5, ymax=1.5,
+            xmin=-1.5, xmax=1.5,
+            width=10cm,
+            height=6cm
+        ]
+
+        \addplot[domain=-1.5:-0.5, samples=100, thick] {0};
+        \addplot[domain=-0.5:0.5, samples=100, thick] {1};
+        \addplot[domain=0.5:1.5, samples=100, thick] {0};
+
+        \addplot[thick] coordinates {(-0.5,0) (-0.5,1)};
+        \addplot[thick] coordinates {(0.5,0) (0.5,1)};
+
+        \end{axis}
+    \end{tikzpicture}
+    \caption{Impulso rettangolare unitario}
+    \label{fig:impulso_rettangolare}
+\end{figure}
+
+
+L'impulso rettangolare può essere modificato tramite traslazioni e cambi di
+scala. La forma generale di un impulso rettangolare di durata $T$ e centrato
+in $t_0$ è:
+
+\begin{equation}
+    rect\left(\frac{t-t_0}{T}\right)
+\end{equation}
+
+dove:
+
+\begin{itemize}
+    \item $t_0$ rappresenta la posizione del centro dell'impulso sull'asse
+    temporale;
+    \item $T$ rappresenta la durata dell'impulso.
+\end{itemize}
+
+La traslazione $t_0$ permette di spostare l'impulso nel tempo, mentre il
+parametro $T$ modifica la durata attraverso una dilatazione o compressione
+dell'asse temporale.
+
+
+
+\paragraph{Moltiplicare un segnale per una finestra temporale}
+
+Moltiplicare un segnale per una finestra temporale significa limitare
+l'osservazione del segnale ad un determinato intervallo di tempo. Questa
+operazione viene effettuata moltiplicando il segnale $x(t)$ per una funzione
+finestra $w(t)$:
+
+\begin{equation}
+    y(t)=x(t)w(t)
+\end{equation}
+
+Nel caso della finestra rettangolare, $w(t)$ assume valore 1 nell'intervallo
+di interesse e valore 0 al di fuori di esso. In questo modo il segnale
+originale viene mantenuto solamente nella porzione temporale selezionata.
+
+Una finestra rettangolare di durata $T$ centrata in $t_0$ è definita come:
+
+\begin{equation}
+    w(t)=rect\left(\frac{t-t_0}{T}\right)
+\end{equation}
+
+quindi il segnale finestrato diventa:
+
+\begin{equation}
+    y(t)=x(t)rect\left(\frac{t-t_0}{T}\right)
+\end{equation}
+
+L'operazione di finestratura è molto utilizzata nell'elaborazione dei segnali,
+poiché permette di analizzare porzioni limitate di un segnale, ad esempio
+quando si applica la trasformata di Fourier su segnali non periodici.
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{images/molt_window.png}
+    \caption{Moltiplicazione di un segnale per una finestra temporale}
+    \label{fig:finestra}
+\end{figure}
+
+
+\subsection{Delta di Dirac e impulsi}
+Qui discuteremo un segnale molto particolare, chiamato impulso unitario o delta di
+Dirac e la sua rappresentazione continua e discreta.
+
+\subsubsection{Delta di Dirac}
+
+La funzione (più precisamente, distribuzione) delta di Dirac, indicata con
+$\delta(t)$, è un particolare segnale utilizzato per rappresentare fenomeni
+istantanei di durata infinitesima. Intuitivamente può essere pensata come il
+limite di un rettangolo di base infinitesima $\Delta$ e altezza infinita
+$1/\Delta$, in modo tale che l'area sottesa rimanga sempre unitaria:
+
+\begin{equation}
+    \int_{-\infty}^{+\infty} \delta(t)\,dt = 1
+\end{equation}
+
+La delta di Dirac è quindi definita come il limite di una finestra rettangolare
+quando la sua base tende a zero e la sua altezza tende a infinito:
+
+\begin{equation}
+    \delta(t)=
+    \lim_{\Delta \to 0}
+    \frac{1}{\Delta}rect\left(\frac{t}{\Delta}\right)
+\end{equation}
+
+La sua proprietà fondamentale è:
+
+\begin{equation}
+    \delta(t-x)=
+    \begin{cases}
+        0, & t\neq x\\
+        \infty, & t=x
+    \end{cases}
+\end{equation}
+
+con area complessiva pari a 1. La delta di Dirac centrata nell'istante
+$t=x$ viene indicata come un impulso unitario:
+
+\begin{equation}
+    \int_{-\infty}^{+\infty}\delta(t-x)\,dt=1
+\end{equation}
+
+Questa distribuzione viene introdotta per modellare fenomeni fisici che
+avvengono in un intervallo di tempo infinitesimo, come urti, impulsi
+meccanici o segnali elettrici di durata trascurabile.
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[scale=1.1]
+
+        % Assi
+        \draw[->] (-3,0) -- (3.6,0) node[right] {$t$};
+        \draw[->] (0,-0.2) -- (0,3.2) node[above] {$rect(\frac{1}{\Delta})$};
+
+        \draw[fill=gray!55] (-0.25,0) rectangle (0.25,2);    % Delta3=0.5, h=2
+
+        \draw[dashed, gray] (-3,2)   -- (0.25,2);
+
+        \node[below] at (0.4,-0.05) {$\frac{\Delta}{2}$};
+        \node[below] at (-0.4,-0.05) {$\frac{-\Delta}{2}$};
+
+        \node[left] at (-3,2)   {$\frac{1}{\Delta}$};
+
+        % Freccia verso il limite
+        \draw[->, thick] (1.3,1.5) -- (2.4,1.5)
+            node[midway, above] {$\Delta \to 0$};
+
+        % Impulso ideale: rappresentato come freccia (altezza infinita, area 1)
+        \draw[->, thick] (3,0) -- (3,4.5);
+        \draw[->, thick, color=red] (3,0) -- (3,3);
+
+    \end{tikzpicture}
+
+    \caption{Approssimazione della delta di Dirac tramite rettangoli di area
+    unitaria ($\Delta \cdot \frac{1}{\Delta}=1$) centrati in $t=0$, con base
+    decrescente e altezza crescente, che al limite convergono all'impulso
+    ideale (freccia di altezza infinita).}
+    \label{fig:delta_dirac}
+\end{figure}
+
+\subsubsection{Delta di Kronecker o funzione impulso unitario}
+E' la delta di dirac discreta, indicata con $\delta[n]$, ed è rappresentata
+con una freccia verticale di altezza o peso unitario, centrata nell'istante $n=0$. La delta di Kronecker è definita come:
+\begin{equation}
+    \delta[n]=
+    \begin{cases}
+        1, & n=0\\
+        0, & n\neq 0
+    \end{cases}
+\end{equation}  
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.4\textwidth]{images/delta_di_kronecker.png}
+    \caption{Delta di Kronecker o funzione impulso unitario}
+    \label{fig:delta_kronecker}
+\end{figure}
+
+\paragraph{Traslazione della delta di Kronecker}
+La traslazione della delta di Kronecker è ottenuta spostando l'impulso unitario
+lungo l'asse discreto. 
+Ad esempio, la funzione:
+\begin{equation}
+     \delta[n-n_0]
+\end{equation} 
+rappresenta un impulso unitario centrato in $n=n_0$.
+La delta di Kronecker traslata in esempio $4\delta(n) + 3 \delta(n-2)$ è
+rappresentata così:
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{images/delta_traslata.png}
+    \caption{Traslazione della delta di Kronecker}
+    \label{fig:delta_traslata}
+\end{figure}
+
+\subsubsection{Impulso e gradino discreto unitario}
+Due segnali discreti molto importanti sono 
+la delta di Kronecker $\delta[n]$:
+\begin{equation}
+    \delta[n]=
+    \begin{cases}
+        1, & n=0\\
+        0, & n\neq 0
+    \end{cases}
+\end{equation} 
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{images/kronecker.png}
+    \caption{Delta di Kronecker o funzione impulso unitario}
+    \label{fig:kronecker}
+\end{figure}
+
+e il gradino unitario discreto $u[n]$.
+\begin{equation}
+    u[n]=
+    \begin{cases}
+        1, & n\geq0\\
+        0, & n<0
+    \end{cases}
+\end{equation}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{images/gradino_discreto.png}
+    \caption{Gradino unitario discreto}
+    \label{fig:gradino_discreto}
+\end{figure}
+
+ed è definibile come la somma di tutte le delta di Kronecker a partire da $n=0$:
+\begin{equation}
+    u[n] = \sum_{k=0}^{n} \delta[k]
+\end{equation}
+ossia un treno di delta di Kronecker a partire da $n=0$.
+
+\subsubsection{Proprietà dell'impulso}
+Gli impulsi unitari, sia continui che discreti, possiedono alcune proprietà
+fondamentali che li rendono strumenti essenziali nell'analisi dei segnali 
+e dei sistemi. 
+\paragraph{Prodotto}
+\begin{equation}
+    x[n] * \delta[n] = x[0]
+\end{equation}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{images/prodotto_delta.png}
+    \caption{Prodotto tra un segnale discreto e la delta di Kronecker}
+    \label{fig:prodotto}
+\end{figure}
+
+\paragraph{Differenza impulso e delta traslata}
+\begin{equation}
+    x[n] * \delta[n-n_0] = x[n_0]
+\end{equation}
+
+\paragraph{Somme di delta traslate nel tempo}
+\begin{equation}
+    u[n] = \sum_{i=0}^{+\infty} \delta[n-i] 
+\end{equation}
+
+\paragraph{Differenza impulso unitario}
+\begin{equation}
+    \delta[n] = u[n] - u[n - 1]
+\end{equation}
+
+\subsection{Sequenze: definizioni}
+
+Un segnale a tempo discreto è un segnale definito solamente in determinati
+istanti temporali discreti. Esso viene rappresentato mediante una sequenza di
+valori indicata con:
+
+\begin{equation}
+    x[n]
+\end{equation}
+
+dove $n$ rappresenta l'indice intero della sequenza:
+
+\begin{equation}
+    n \in \mathbb{Z}
+\end{equation}
+
+A differenza dei segnali continui, una sequenza non è definita per ogni istante
+di tempo, ma solamente per valori discreti dell'indice $n$.
+
+
+\subsubsection{Segnali discreti e segnali digitali}
+
+Un segnale a tempo discreto è una sequenza $x[n]$ in cui il tempo è
+discretizzato, mentre l'ampiezza può assumere valori continui.
+
+Quando anche l'ampiezza del segnale viene discretizzata, ovvero può assumere
+solo un insieme finito o numerabile di valori, il segnale prende il nome di
+\textbf{segnale digitale}.
+
+Quindi:
+
+\begin{itemize}
+    \item segnale a tempo discreto:
+    \[
+        x[n], \quad n \in \mathbb{Z}
+    \]
+    con ampiezza continua;
+
+    \item segnale digitale:
+    \[
+        x_q[n]
+    \]
+    con tempo e ampiezza quantizzati.
+\end{itemize}
+
+
+\subsubsection{Sequenza causale}
+
+Una sequenza si definisce \textbf{causale} quando assume valori diversi da zero
+solo per indici non negativi:
+
+\begin{equation}
+    x[n]=0 \qquad n<0
+\end{equation}
+
+ovvero la sequenza è definita a partire dall'istante $n=0$.
+
+
+\subsubsection{Sequenza anticausale}
+
+Una sequenza si definisce \textbf{anticausale} quando assume valori diversi da
+zero solamente per indici negativi:
+
+\begin{equation}
+    x[n]=0 \qquad n\geq0
+\end{equation}
+
+cioè la sequenza è presente solamente nel passato rispetto all'origine
+temporale.
+
+
+\subsubsection{Sequenza pari}
+
+Una sequenza è detta \textbf{pari} se presenta simmetria rispetto all'origine
+degli indici:
+
+\begin{equation}
+    x[n]=x[-n]
+\end{equation}
+
+Quindi i valori della sequenza sono uguali a destra e a sinistra dell'origine.
+
+
+\subsubsection{Sequenza dispari}
+
+Una sequenza è detta \textbf{dispari} se presenta antisimmetria rispetto
+all'origine:
+
+\begin{equation}
+    x[n]=-x[-n]
+\end{equation}
+
+Per una sequenza dispari il valore nell'origine deve necessariamente essere
+nullo:
+
+\begin{equation}
+    x[0]=0
+\end{equation}
+
+
+\subsubsection{Sequenza periodica}
+
+Una sequenza è definita \textbf{periodica} se i suoi valori si ripetono dopo un
+intervallo costante di $N$ campioni, chiamato periodo:
+
+\begin{equation}
+    x[n]=x[n+N]
+\end{equation}
+
+con:
+
+\begin{equation}
+    N>0
+\end{equation}
+
+dove $N$ rappresenta il periodo fondamentale della sequenza.
+
+
+\subsubsection{Sequenza limitata}
+
+Una sequenza si definisce \textbf{limitata} quando esiste un valore finito
+$X_0$ tale che il modulo di ogni campione della sequenza non superi tale
+valore:
+
+\begin{equation}
+    |x[n]| \leq X_0 < \infty
+    \qquad \forall n
+\end{equation}
+
+In altre parole, una sequenza limitata non può assumere valori infinitamente
+grandi.

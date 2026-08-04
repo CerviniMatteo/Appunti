@@ -3,6 +3,8 @@
 % Lingua e codifica
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
+% Use scalable fonts to allow microtype font expansion
+\usepackage{lmodern}
 \usepackage[italian]{babel}
 
 \usepackage{microtype}
@@ -14,24 +16,50 @@
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{mathtools}
 
+\usepackage{float}
+
 \usepackage{graphicx}
 \usepackage{caption}
 \usepackage{subcaption}
+\usepackage{titlesec}
 
 \usepackage{listings}
 \usepackage{xcolor}
 \lstset{basicstyle=\ttfamily\small,breaklines=true}
 
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
 \usepackage[hidelinks]{hyperref}
 \usepackage{cleveref}
+\makeatletter
+
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}%
+                {-3.25ex\@plus -1ex \@minus -.2ex}%
+                {1.5ex \@plus .2ex}%
+                {\normalfont\normalsize\bfseries}}
+
+\renewcommand\paragraph{\@startsection{paragraph}{4}{0pt}%
+                {2ex \@plus .5ex \@minus .2ex}%
+                {0.5ex}%
+                {\normalfont\normalsize\bfseries}}
+
+\makeatother
+
+\setlength{\parindent}{0pt}
+
+\setcounter{secnumdepth}{4}
+\setcounter{tocdepth}{4}
 
 \title{Elaborazione di segnali per sistemi intelligenti}
-\author{Corso — Anno Accademico}
-\date{\today}
 
 \begin{document}
 \maketitle
+\clearpage
+\tableofcontents
+\clearpage
 
-
-
+\input{Segnali}
+\input{Frequenze_e_fourier.tex}
 \end{document}
