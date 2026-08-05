@@ -1,4 +1,4 @@
-\section{Analisi delle frequenze e della trasformata di Fourier}
+\section{Analisi delle frequenze e la trasformata di Fourier}
 
 Introduciamo il concetto di frequenza e la trasformata di Fourier,
 strumenti fondamentali per l'analisi dei segnali.
@@ -161,10 +161,11 @@ a_k \cos\left(\frac{2\pi}{N}kx\right)
 +
 b_k \sin\left(\frac{2\pi}{N}kx\right)
 \right]
+\label{eq:serie_fourier}
 \end{equation}
 
 dove $a_0$, $a_k$ e $b_k$ sono i coefficienti di Fourier che determinano
-l'ampiezza delle componenti armoniche del segnale, mentre $k$ rappresenta
+il peso delle componenti armoniche del segnale, mentre $k$ rappresenta
 l'indice dell'armonica considerata.
 
 Confrontando questa espressione con quella di un generico segnale sinusoidale:
@@ -203,6 +204,7 @@ b_k \sin(2\pi f_0kx)
 \right]
 \end{equation}
 
+
 \begin{figure}
     \centering
     \begin{minipage}{0.55\textwidth}
@@ -219,19 +221,32 @@ b_k \sin(2\pi f_0kx)
     \caption{Rappresentazione di un segnale periodico e della sua serie di Fourier.}
 \end{figure}
 
+
 È inoltre importante definire a cosa corrispondono i vari coefficienti della
 serie di Fourier.
 
-Il coefficiente $a_0$ rappresenta la componente continua (DC) del segnale ed è
-definito come il valore medio del segnale:
+Il coefficiente $a_0$ rappresenta la componente continua (DC) del segnale.
+Il valore medio del segnale è:
 
 \begin{equation}
-a_0 =
+\frac{a_0}{2}
+=
 \frac{1}{N}
-\int_{-\frac{N}{2}}^{\frac{N}{2}} f(x)\,dx
+\int_{-\frac{N}{2}}^{\frac{N}{2}}
+f(x)\,dx
 \end{equation}
 
-Il coefficiente $a_k$ rappresenta invece l'ampiezza della componente coseno
+quindi il coefficiente della componente continua risulta:
+
+\begin{equation}
+a_0=
+\frac{2}{N}
+\int_{-\frac{N}{2}}^{\frac{N}{2}}
+f(x)\,dx
+\end{equation}
+
+
+Il coefficiente $a_k$ rappresenta l'ampiezza della componente coseno
 associata alla frequenza $f_k$ ed è definito come:
 
 \begin{equation}
@@ -241,7 +256,9 @@ a_k =
 f(x)
 \cos\left(2\pi f_0kx\right)
 dx
+\label{eq:a_k}
 \end{equation}
+
 
 mentre il coefficiente $b_k$ rappresenta l'ampiezza della componente seno
 associata alla frequenza $f_k$ ed è definito come:
@@ -253,6 +270,7 @@ b_k =
 f(x)
 \sin\left(2\pi f_0kx\right)
 dx
+\label{eq:b_k}
 \end{equation}
 
 Nel caso della serie di Fourier applicata a segnali periodici, la
@@ -288,6 +306,13 @@ La relazione:
 rappresenta la pulsazione angolare della $k$-esima armonica, ovvero la velocità
 di variazione della fase del segnale sinusoidale associato.
 
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{images/coefficienti.png}
+    \caption{Rappresentazione dei coefficienti della serie di Fourier.}
+    \label{fig:coefficienti_fourier}
+\end{figure}
+
 Da notare che non tutte le frequenze armoniche sono necessariamente presenti
 in un segnale periodico: alcune componenti possono avere coefficiente nullo,
 mentre altre possono avere ampiezza molto piccola e risultare trascurabili
@@ -298,12 +323,6 @@ armoniche multiple della frequenza fondamentale, nella pratica solo un numero
 limitato di componenti contribuisce in maniera significativa alla sua
 ricostruzione.
 
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.8\textwidth]{images/coefficienti.png}
-    \caption{Rappresentazione dei coefficienti della serie di Fourier.}
-\end{figure}
-
 L'analisi di Fourier tramite la serie di Fourier permette quindi di scomporre
 un segnale periodico nelle sue componenti fondamentali, evidenziando due
 caratteristiche principali: la frequenza e l'ampiezza.
@@ -311,58 +330,208 @@ caratteristiche principali: la frequenza e l'ampiezza.
 In questo modo è possibile conoscere quali frequenze compongono il segnale e
 l'importanza relativa di ciascuna componente in base alla propria ampiezza.
 
+
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.8\textwidth]{images/tempo_vs_freq.png}
+    \includegraphics[width=0.7\textwidth]{images/tempo_vs_freq.png}
     \caption{Rappresentazione di un segnale nel dominio del tempo e della frequenza.}
+    \label{fig:tempo_freq}
 \end{figure}
 
-\subsection{Fourier e i suoni}
 
-I suoni elementari, chiamati anche \textbf{suoni puri}, hanno un andamento
-sinusoidale e sono caratterizzati da una singola frequenza.
-Una sinusoide ideale è definita per un intervallo temporale infinito,
-ovvero da $-\infty$ a $+\infty$, poiché un segnale periodico continua a
-ripetersi indefinitamente nel tempo.
+\subsubsection{Contributo dei termini seno e coseno}
 
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.4\textwidth]{images/suono.png}
-    \caption{Rappresentazione di un suono non puro.}
-\end{figure}
+Nella serie di Fourier un segnale periodico viene rappresentato come somma
+di componenti armoniche a diversa frequenza. Le funzioni seno e coseno
+costituiscono una base ortogonale per rappresentare il segnale e permettono
+di separare le sue componenti pari e dispari.
 
-Tuttavia, la maggior parte dei suoni presenti in natura non presenta un
-andamento puramente sinusoidale. I suoni reali sono infatti caratterizzati da
-forme d'onda più complesse, ottenute dalla sovrapposizione di più componenti
-sinusoidali.
+La presenza delle due famiglie di funzioni è legata alle proprietà di
+simmetria delle funzioni trigonometriche.
 
-Un suono puro contiene quindi una sola frequenza, mentre un suono complesso è
-costituito dalla somma di più sinusoidi aventi frequenze differenti e ampiezze
-diverse.
-
-Attraverso la serie di Fourier è possibile scomporre un segnale periodico
-complesso nelle sue componenti armoniche fondamentali. Ogni componente è una
-sinusoide caratterizzata da una determinata frequenza e da un determinato peso,
-rappresentato dal coefficiente di Fourier associato.
-
-Nel caso di un segnale periodico, le frequenze presenti sono multipli interi
-della frequenza fondamentale:
+Il coseno è una funzione pari:
 
 \begin{equation}
-f_k=kf_0
+\cos(-x)=\cos(x),
 \end{equation}
 
-dove $f_0$ rappresenta la frequenza fondamentale e $k$ indica l'ordine
-dell'armonica.
+mentre il seno è una funzione dispari:
 
-La frequenza fondamentale determina principalmente l'altezza percepita del
-suono, mentre il contributo delle armoniche superiori determina il timbro,
-ovvero la caratteristica che permette di distinguere suoni prodotti da sorgenti
-diverse anche quando hanno la stessa frequenza fondamentale.
+\begin{equation}
+\sin(-x)=-\sin(x).
+\end{equation}
 
-Un suono può quindi essere interpretato come una combinazione lineare di
-armoniche sinusoidali, ciascuna con una propria ampiezza e fase, che sommate
-ricostruiscono la forma d'onda originale.
+Questa caratteristica permette di determinare quali coefficienti della serie
+di Fourier possono essere diversi da zero analizzando la simmetria del segnale.
+
+\paragraph{Contributo dei termini in coseno}
+
+Consideriamo il coefficiente dei termini in coseno definiti dall'equazione \eqref{eq:a_k}:
+
+Se il segnale $f(x)$ è pari, il prodotto:
+
+\begin{equation}
+f(x)\cos(2\pi f_0kx)
+\end{equation}
+
+rimane una funzione pari, poiché:
+
+\[
+\text{pari}\cdot\text{pari}=\text{pari}.
+\]
+
+L'integrale di una funzione pari su un intervallo simmetrico può essere
+diverso da zero, quindi il coefficiente $a_k$ può assumere un valore
+significativo.
+
+Viceversa, se il segnale è dispari, il prodotto diventa dispari:
+
+\[
+\text{dispari}\cdot\text{pari}=\text{dispari}.
+\]
+Poiché l'integrale di una funzione dispari su un intervallo simmetrico è
+nullo, si ottiene:
+
+\begin{equation}
+a_k=0.
+\end{equation}
+
+Pertanto i termini in coseno descrivono principalmente la componente pari
+del segnale.
+
+Questa proprietà è molto utile nell'analisi dei segnali, poiché permette di
+ridurre il numero di componenti necessarie per rappresentare un segnale.
+Ad esempio, un segnale con simmetria pari può essere descritto senza
+utilizzare componenti sinusoidali, semplificando l'elaborazione e l'analisi
+nel dominio della frequenza.
+
+
+
+\paragraph{Contributo dei termini in seno}
+
+Consideriamo ora il coefficiente associato ai termini in seno definiti
+dall'equazione \eqref{eq:b_k}.
+
+Poiché la funzione seno è dispari:
+
+\begin{equation}
+\sin(-x)=-\sin(x),
+\end{equation}
+
+se il segnale $f(x)$ è pari, il prodotto:
+
+\begin{equation}
+f(x)\sin(2\pi f_0kx)
+\end{equation}
+
+risulta dispari:
+
+\[
+\text{pari}\cdot\text{dispari}=\text{dispari}.
+\]
+
+L'integrale di una funzione dispari calcolato su un intervallo simmetrico
+rispetto all'origine è nullo, quindi:
+
+\begin{equation}
+b_k=0.
+\end{equation}
+
+Di conseguenza, un segnale con simmetria pari non presenta componenti
+associate alle funzioni seno.
+
+Viceversa, se il segnale $f(x)$ è dispari, il prodotto tra il segnale e la
+funzione seno diventa pari:
+
+\[
+\text{dispari}\cdot\text{dispari}=\text{pari}.
+\]
+
+In questo caso l'integrale può essere diverso da zero e quindi i coefficienti
+$b_k$ possono assumere valori significativi.
+
+Pertanto i termini in seno descrivono principalmente la componente dispari
+del segnale.
+
+
+\paragraph{Caso particolare del coefficiente $b_0$}
+
+Nella serie trigonometrica di Fourier il coefficiente $b_0$ non compare
+formalmente, poiché la sommatoria delle componenti armoniche parte da:
+
+\begin{equation}
+k=1.
+\end{equation}
+
+Tuttavia, considerando la definizione del coefficiente seno anche nel caso
+particolare $k=0$, si ottiene:
+
+\begin{equation}
+b_0=
+\frac{2}{N}
+\int_{-\frac{N}{2}}{\frac{N}{2}}
+f(x)\sin(2\pi f_0 0 x)\,dx.
+\end{equation}
+
+che può essere riscritta come:
+
+\begin{equation}
+b_0=
+\frac{2}{N}
+\int_{-\frac{N}{2}}{\frac{N}{2}}
+f(x)\sin(0)\,dx.
+\end{equation}
+
+Poiché:
+
+\begin{equation}
+\sin(0)=0,
+\end{equation}
+
+l'integrale diventa:
+
+\begin{equation}
+b_0=
+\frac{2}{N}
+\int_{-\frac{N}{2}}^{\frac{N}{2}}
+0\,dx=0.
+\end{equation}
+
+Quindi il coefficiente $b_0$ risulta nullo non per una proprietà legata alla
+simmetria del segnale, ma perché la componente sinusoidale associata alla
+frequenza nulla è identicamente uguale a zero.
+
+La componente continua del segnale è invece rappresentata dal coefficiente
+$a_0$, che determina il valore medio del segnale.
+
+
+\paragraph{Applicazioni pratiche}
+
+La distinzione tra componenti seno e coseno è fondamentale nell'analisi dei
+segnali reali. La simmetria di un segnale permette infatti di prevedere quali
+armoniche saranno presenti nella sua rappresentazione in frequenza.
+
+Ad esempio, un segnale pari può essere rappresentato solamente attraverso
+componenti in coseno, mentre un segnale dispari può essere rappresentato
+solamente attraverso componenti in seno.
+
+Un caso importante è rappresentato dall'onda quadra, che presenta una
+struttura armonica composta principalmente da armoniche dispari della
+frequenza fondamentale. Questa proprietà viene sfruttata nell'analisi dei
+segnali periodici e nei sistemi elettronici.
+
+La conoscenza dei coefficienti di Fourier è inoltre fondamentale in numerosi
+ambiti applicativi:
+nell'elaborazione digitale dei segnali permette di analizzare e filtrare le
+componenti in frequenza, nell'audio consente di studiare il contenuto
+armonico dei suoni, mentre nelle telecomunicazioni permette di analizzare
+come le informazioni vengono distribuite sulle diverse frequenze.
+
+La serie di Fourier rappresenta quindi uno strumento fondamentale per passare
+dal dominio del tempo al dominio della frequenza, permettendo di identificare
+quali componenti armoniche costituiscono un segnale e quale contributo
+ciascuna di esse fornisce alla sua ricostruzione.
+
 \subsubsection{Suono complesso - Onda quadra}
 
 Un'onda quadra con periodo $T = 5\text{ ms}$ può essere ottenuta sommando onde
@@ -494,7 +663,7 @@ con ampiezza decrescente:
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.8\textwidth]{images/onda_sin.png}
+    \includegraphics[width=0.7\textwidth]{images/onda_sin.png}
     \caption{Rappresentazione dell'onda quadra nel dominio della frequenza,
     con evidenza delle armoniche dispari presenti e delle armoniche pari assenti.}
 \end{figure}
@@ -646,6 +815,12 @@ dove:
     \]
 \end{itemize}
 
+e
+
+\begin{equation}
+    i=\sqrt{-1}.
+\end{equation}
+
 Un numero complesso appartiene al campo dei numeri complessi, indicato con
 $\mathbb{C}$, e si scrive
 
@@ -758,7 +933,10 @@ risulta molto più comoda quando si analizzano segnali sinusoidali:
     \includegraphics[width=0.7\textwidth]{images/piano_argand_gauss.png}
     \caption{Rappresentazione di un numero complesso nel piano di Argand-Gauss.}
 \end{figure}
-Infine, la formula di Eulero permette di mettere in relazione le funzioni
+
+\subsubsection{Esponenziali complessi}
+
+La formula di Eulero permette di mettere in relazione le funzioni
 trigonometriche con gli esponenziali complessi.
 
 Partendo dalla forma
@@ -821,6 +999,8 @@ complesso può essere riscritta nella forma esponenziale compatta:
 z=\rho e^{i\theta}=|z|e^{i\theta}.
 \end{equation}
 
+\subsubsection{Esponenziali complessi con unità immaginaria $j$}
+
 Nel campo dell'elaborazione dei segnali è più comune utilizzare la lettera
 $j$ per indicare l'unità immaginaria, in modo da evitare ambiguità con 
 la corrente elettrica. La proprietà fondamentale dell'unità immaginaria è:
@@ -870,6 +1050,7 @@ Di conseguenza, le relazioni precedentemente ricavate diventano:
 \cos\theta=
 \frac{1}{2}
 \left(e^{j\theta}+e^{-j\theta}\right),
+\label{eq:cos_theta}
 \end{equation}
 
 e
@@ -878,6 +1059,7 @@ e
 \sin\theta=
 -\frac{j}{2}
 \left(e^{j\theta}-e^{-j\theta}\right).
+\label{eq:sin_theta}
 \end{equation}
 
 Queste relazioni permettono di trasformare una combinazione di seni e coseni
@@ -885,3 +1067,762 @@ in una combinazione di esponenziali complessi. Questa proprietà costituisce
 la base della rappresentazione complessa della serie di Fourier.
 
 \subsection{Serie di Fourier attraverso esponenziali complessi}
+
+Sfruttando le relazioni appena ricavate, è possibile riscrivere la serie di
+Fourier in forma complessa, utilizzando esponenziali complessi al posto di
+seni e coseni.
+
+Ricordando le equazioni \eqref{eq:cos_theta} e \eqref{eq:sin_theta}, e
+definendo
+
+\begin{equation}
+    \theta = 2\pi f_k x,
+\end{equation}
+
+le funzioni seno e coseno possono essere riscritte come:
+
+\begin{equation}
+    \cos(2\pi f_k x) =
+    \frac{1}{2}
+    \left(
+    e^{j2\pi f_k x}
+    +
+    e^{-j2\pi f_k x}
+    \right)
+    \label{eq:cos_esp_theta}
+\end{equation}
+
+e
+
+\begin{equation}
+    \sin(2\pi f_k x) =
+    -\frac{j}{2}
+    \left(
+    e^{j2\pi f_k x}
+    -
+    e^{-j2\pi f_k x}
+    \right)
+    \label{eq:sin_esp_theta}
+\end{equation}
+
+Partendo dalla forma trigonometrica della serie di Fourier definita 
+dall'equazione \eqref{eq:serie_fourier}, possiamo sostituire le espressioni,
+sostituiamo le espressioni del seno e del coseno ottenute dalla formula di
+Eulero riporate nell'equazioni precdenti \eqref{eq:cos_esp_theta} e \eqref{eq:sin_esp_theta},
+sostituendo nella serie si ottiene:
+
+\begin{equation}
+\begin{aligned}
+f(x)
+&=
+\frac{a_0}{2}
++
+\sum_{k=1}^{\infty}
+\left[
+a_k
+\frac{1}{2}
+\left(
+e^{j2\pi f_k x}
++
+e^{-j2\pi f_k x}
+\right)
+\right.
+\\
+&\qquad\qquad
+\left.
+-
+j b_k
+\frac{1}{2}
+\left(
+e^{j2\pi f_k x}
+-
+e^{-j2\pi f_k x}
+\right)
+\right].
+\end{aligned}
+\end{equation}
+
+Raccogliendo i termini associati agli stessi esponenziali complessi:
+
+\begin{equation}
+\begin{aligned}
+f(x)
+&=
+\frac{a_0}{2}
++
+\sum_{k=1}^{\infty}
+\left[
+\frac{a_k-jb_k}{2}
+e^{j2\pi f_k x}
+\right.
+\\
+&\qquad\qquad
+\left.
++
+\frac{a_k+jb_k}{2}
+e^{-j2\pi f_k x}
+\right].
+\end{aligned}
+\end{equation}
+
+A questo punto possiamo introdurre un unico indice intero $k$ che comprende
+sia le frequenze positive sia quelle negative. Definiamo quindi il
+coefficiente complesso:
+
+\begin{equation}
+    R_k=
+    \begin{cases}
+    \frac{a_k-jb_k}{2}, & k>0,\\[6pt]
+    \frac{a_0}{2}, & k=0,\\[6pt]
+    \frac{a_{|k|}+jb_{|k|}}{2}, & k<0.
+    \end{cases}
+\end{equation}
+
+La serie può quindi essere scritta in forma compatta come:
+
+\begin{equation}
+    f(x)=
+    \sum_{k=-\infty}^{\infty}
+    R_k e^{j2\pi f_k x}.
+\end{equation}
+
+Il passaggio dalla forma trigonometrica alla forma complessa consiste quindi
+nel sostituire ogni coppia di seni e coseni con due esponenziali complessi,
+uno associato alla frequenza positiva $f_k$ e uno associato alla frequenza
+negativa $-f_k$. In questo modo le due componenti vengono racchiuse in un
+unico coefficiente complesso $R_k$, che contiene contemporaneamente
+informazioni sull'ampiezza e sulla fase dell'armonica considerata.
+
+dove il coefficiente complesso $R_k$ contiene le informazioni relative
+all'ampiezza e alla fase della componente armonica associata alla frequenza
+$f_k$ ed è definito come:
+
+\begin{equation}
+    R_k =
+    \frac{1}{N}
+    \int_{-\frac{N}{2}}^{\frac{N}{2}}
+    f(x)e^{-j(2\pi f_k x)}dx.
+\end{equation}
+
+L'integrale permette di proiettare il segnale $f(x)$ sulla funzione base
+complessa $e^{-j(2\pi f_k x)}$, ottenendo il coefficiente $R_k$ relativo alla
+frequenza $f_k$. Ogni coefficiente rappresenta quindi il peso con cui la
+corrispondente componente complessa contribuisce alla ricostruzione del
+segnale.
+
+La rappresentazione complessa della serie di Fourier è particolarmente utile
+nell'analisi dei segnali, poiché permette di trattare in modo unificato le
+componenti sinusoidali e cosinusoidali, semplificando le operazioni
+matematiche e la manipolazione delle espressioni.
+
+La sommatoria varia da $k=-\infty$ a $k=+\infty$ perché la rappresentazione
+tramite esponenziali complessi include sia le frequenze positive sia quelle
+negative. Queste ultime non rappresentano nuove frequenze fisiche del segnale,
+ma sono una conseguenza matematica della rappresentazione complessa: gli
+esponenziali $e^{j\theta}$ ed $e^{-j\theta}$ descrivono infatti due direzioni
+opposte di rotazione nel piano complesso.
+
+Il coefficiente $R_k$ è quindi un peso che varia al variare dell'indice
+intero $k$ e della corrispondente frequenza $f_k$. La serie di Fourier
+complessa rappresenta il segnale come una combinazione lineare di infiniti
+esponenziali complessi, ciascuno associato a una frequenza discreta multipla
+della frequenza fondamentale $f_0$ e pesato dal relativo coefficiente
+complesso $R_k$.
+
+In altre parole, il segnale viene espresso come una somma di componenti
+elementari a frequenza discreta, dove la sommatoria compare perché le
+frequenze considerate sono multiple intere della frequenza fondamentale e
+l'indice $k$ assume soltanto valori interi.
+
+Ricordando l'immagine \ref{fig:coefficienti_fourier}, possiamo osservare 
+come il calcolo dei coefficienti cambi con la definizione con esponenziali complessi:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{images/coeff_esp.png}
+    \caption{Rappresentazione dei coefficienti a valori complessi della serie di Fourier.}
+    \label{fig:coefficienti_esp_fourier}
+\end{figure}
+
+Possiamo osservare la relazione tra dominio del tempo e dominio della frequenza:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{images/rel_biunivoca_dom.png}
+    \caption{Relazione biunivoca tra dominio del tempo e dominio della frequenza.}
+    \label{fig:relazione_biunivoca}
+\end{figure}
+
+dove per ciascun segnale nel dominio del tempo, otteniamo due componenti nel
+dominio della frequenza, una positiva e una negativa, che corrispondono 
+alla stessa frequenza, ma con fase opposta.
+Dove l'ampiezza della componente positiva e negativa è la stessa,
+mentre la fase è opposta, abbiamo quindi una rappresentazione simmetrica 
+rispetto all'asse delle frequenze.
+Da ciascuna delta, possiamo risalire al segnale nel dominio del tempo,
+mentre da ciascun segnale nel dominio del tempo, possiamo risalire alle 
+due componenti nel dominio della frequenza, abbiamo di fatti
+una relazione biunivoca tra dominio del tempo e dominio della frequenza la quale
+mantiene le informazioni su entrambi i domini.
+
+\subsection{Trasformata di Fourier (FT)}
+
+La trasformata di Fourier è un'estensione della serie di Fourier, che permette
+di analizzare segnali periodici e non periodici.
+
+Mentre la serie di Fourier rappresenta un segnale periodico come una somma di
+componenti sinusoidali a frequenze discrete, la trasformata di Fourier consente
+di rappresentare un segnale continuo e non periodico come un integrale continuo
+di esponenziali complessi.
+
+Ogni funzione continua $f(x)$ con area finita può essere espressa come un
+integrale di sinusoidi complesse opportunamente pesate. In questa
+rappresentazione, la variabile:
+
+\begin{equation}
+    u = \text{frequenza}
+\end{equation}
+
+indica la frequenza associata alle componenti sinusoidali del segnale.
+
+La trasformata di Fourier è definita come:
+
+\begin{equation}
+    F(u)
+    =
+    \mathcal{F}[f(x)]
+    =
+    \int_{-\infty}^{\infty}
+    f(x)e^{-j2\pi ux}dx
+\end{equation}
+
+e permette di trasformare un segnale dal dominio diretto, rappresentato dalla
+funzione $f(x)$, al dominio delle frequenze, rappresentato dalla funzione
+$F(u)$.
+
+L'operazione inversa, chiamata antitrasformata di Fourier, permette invece di
+ricostruire il segnale originale a partire dalla sua rappresentazione in
+frequenza:
+
+\begin{equation}
+    f(x)
+    =
+    \mathcal{F}^{-1}[F(u)]
+    =
+    \int_{-\infty}^{\infty}
+    F(u)e^{j2\pi ux}du
+\end{equation}
+
+che trasforma il segnale dal dominio delle frequenze $F(u)$ nuovamente nel
+dominio diretto $f(x)$.
+
+A differenza della serie di Fourier, la trasformata di Fourier utilizza un
+integrale continuo invece di una somma discreta, poiché un segnale non
+periodico può essere composto da un insieme continuo di frequenze.
+
+Infatti, l'antitrasformata di Fourier integra su tutte le frequenze possibili,
+poiché $F(u)$ è una funzione continua della frequenza. Essa calcola il
+contributo di ciascuna componente spettrale $F(u)$ alla ricostruzione del
+segnale originale $f(x)$.
+
+In questo modo ogni esponenziale complesso
+$e^{j2\pi ux}$ rappresenta una componente elementare del segnale alla
+frequenza $u$, mentre il coefficiente complesso $F(u)$ ne determina il peso,
+ovvero l'ampiezza e la fase. L'integrale continuo di tutte queste componenti
+permette quindi di ricostruire il segnale nel dominio diretto.
+
+Quindi, mentre nella serie di Fourier le frequenze sono multiple intere della
+frequenza fondamentale e sono rappresentate tramite un indice discreto $k$,
+a cui corrispondono le frequenze discrete $f_k$, nella trasformata di Fourier
+la frequenza $u$ varia continuamente da $-\infty$ a $+\infty$.
+
+Di conseguenza, il coefficiente complesso della serie $R_k$, associato a una
+specifica armonica, viene sostituito dalla funzione continua $F(u)$, che
+assume un valore per ogni possibile frequenza e descrive lo spettro del
+segnale.
+
+
+\subsubsection{Trasformata di Fourier 1D}
+
+La trasformata di Fourier 1D è un'operazione matematica che permette di
+trasformare un segnale unidimensionale dal dominio diretto (ad esempio il
+dominio del tempo) al dominio della frequenza. Essa consente di analizzare le
+componenti spettrali del segnale, identificando le frequenze presenti e le
+relative ampiezze e fasi.
+
+Nell'immagine \ref{fig:trasformata_antitrasformata} è rappresentata la
+trasformata di Fourier e la sua antitrasformata. La trasformata è mostrata
+solamente in modulo, poiché nella rappresentazione non è riportata la
+componente immaginaria, ma solamente l'ampiezza dello spettro.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{images/trasformata_e_anti.png}
+    \caption{Rappresentazione della trasformata di Fourier e della sua
+    antitrasformata.}
+    \label{fig:trasformata_antitrasformata}
+\end{figure}
+
+La trasformata di Fourier produce una funzione complessa della frequenza
+$u$, che può essere rappresentata attraverso una parte reale e una parte
+immaginaria:
+
+\begin{equation}
+    F(u)
+    =
+    \mathcal{R}(u)+j\mathcal{I}(u).
+\end{equation}
+
+La parte reale $\mathcal{R}(u)$ e la parte immaginaria $\mathcal{I}(u)$ non
+rappresentano direttamente il modulo e la fase, ma permettono di ricavare
+queste due quantità.
+
+Il modulo della trasformata, chiamato anche spettro di ampiezza del segnale,
+è definito come:
+
+\begin{equation}
+    |F(u)|
+    =
+    \sqrt{
+    \mathcal{R}(u)^2+\mathcal{I}(u)^2
+    }.
+\end{equation}
+
+La fase della trasformata è invece definita come:
+
+\begin{equation}
+    \phi(u)
+    =
+    \operatorname{tan}^{-1}
+    \left(
+    \mathcal{I}(u),
+    \mathcal{R}(u)
+    \right).
+\end{equation}
+
+Il modulo al quadrato della trasformata rappresenta lo spettro di potenza del
+segnale:
+
+\begin{equation}
+    |F(u)|^2
+    =
+    \mathcal{R}(u)^2+\mathcal{I}(u)^2.
+\end{equation}
+
+Utilizzando modulo e fase, la trasformata di Fourier può essere riscritta
+nella forma polare:
+
+\begin{equation}
+    F(u)
+    =
+    \mathcal{R}(u)+j\mathcal{I}(u)
+    =
+    |F(u)|e^{j\phi(u)}.
+\end{equation}
+
+Questa rappresentazione mostra che la trasformata di Fourier contiene due
+informazioni fondamentali: il modulo $|F(u)|$, che indica il contributo della
+componente alla frequenza $u$, e la fase $\phi(u)$, che descrive lo
+sfasamento associato a tale componente.
+
+Il modulo dello spettro permette quindi di individuare quali frequenze sono
+presenti nel segnale e con quale intensità, mentre la fase mantiene le
+informazioni necessarie per ricostruire correttamente il segnale originale.
+
+\subsubsection{Trasformata di Fourier 2D}
+Nella trasformata di Fourier 2D, l'operazione viene estesa a segnali 
+bidimensionali, come immagini o superfici. In questo caso, la trasformata 
+di Fourier analizza le frequenze spaziali presenti nel segnale, consentendo di
+identificare pattern, texture e dettagli a diverse scale.
+Quello che veniva effettuato in 1D, viene esteso a due dimensioni, effettuando
+due volte la stessa operazione in 1D:
+\begin{equation}
+    F(u,v)
+    =
+    \mathcal{F}[f(x,y)]
+    =
+    \int_{-\infty}^{\infty}
+    \int_{-\infty}^{\infty}
+    f(x,y)e^{-j2\pi (ux+vy)}dxdy
+\end{equation}
+e l'antitrasformata di Fourier 2D è definita come:
+\begin{equation}
+    f(x,y)
+    =
+    \mathcal{F}^{-1}[F(u,v)]
+    =
+    \int_{-\infty}^{\infty}
+    \int_{-\infty}^{\infty}
+    F(u,v)e^{j2\pi (ux+vy)}dudv
+\end{equation}
+allora lo spettro diventa:
+\begin{equation}
+    |F(u,v)|
+    =
+    \sqrt{
+    \mathcal{R}(u,v)^2+\mathcal{I}(u,v)^2
+    }
+\end{equation}
+la fase diventa:
+\begin{equation}
+    \phi(u,v)
+    =
+    \operatorname{tan}^{-1}
+    \left[\frac
+    {\mathcal{I}(u,v)}
+    {\mathcal{R}(u,v)}
+    \right]
+\end{equation}
+e la potenza spettrale diventa:
+\begin{equation}
+    |F(u,v)|^2
+    =
+    \mathcal{R}(u,v)^2+\mathcal{I}(u,v)^2
+\end{equation}
+
+\subsection{Trasformata a Tempo Discreto di Fourier (DTFT)}
+
+La trasformata a tempo discreto di Fourier (Discrete-Time Fourier Transform,
+DTFT) permette di analizzare segnali discreti, ottenuti campionando un segnale
+continuo, e di rappresentarli nel dominio della frequenza.
+
+Partendo dalla definizione della trasformata di Fourier continua:
+
+\begin{equation}
+    F(u)=\int_{-\infty}^{\infty} f(x)e^{-j2\pi ux}\,dx
+\end{equation}
+
+consideriamo un segnale continuo campionato con intervallo di campionamento
+$\Delta x$. I campioni del segnale discreto vengono indicati tramite un indice
+intero $i$:
+
+\begin{equation}
+    f[i]=f(i\Delta x)
+\end{equation}
+
+dove $i$ rappresenta l'indice del campione.
+
+Nel passaggio dal dominio continuo a quello discreto, l'integrale viene
+sostituito da una sommatoria. Si ottiene quindi la trasformata a tempo discreto
+di Fourier:
+
+\begin{equation}
+    F(u)=\sum_{i=-\infty}^{+\infty} f[i]e^{-j2\pi u \Delta xi}
+\end{equation}
+
+dove F(u) resta una funzione continua della frequenza $u$, 
+mentre il segnale $f[i]$ è discreto nel dominio del tempo.
+
+La DTFT trasforma quindi una sequenza discreta nel dominio del tempo in una
+funzione continua nel dominio della frequenza. La variabile di frequenza è
+continua, mentre il segnale analizzato è costituito da campioni discreti.
+
+\subsubsection{DTFT di una funzione discreta e limitata spazialmente}
+
+Consideriamo una funzione continua campionata in $N$ punti con passo di
+campionamento $\Delta x$. Se il dominio spaziale è normalizzato
+all'intervallo $[0,1)$, allora
+
+\begin{equation}
+\Delta x=\frac{1}{N}.
+\end{equation}
+
+I campioni della funzione vengono indicati come
+
+\begin{equation}
+f[i]=f(x_0+i\Delta x),
+\qquad i=0,1,\ldots,N-1.
+\end{equation}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{images/DTFT.png}
+    \caption{Campionamento di una funzione continua in una sequenza discreta di $N$ campioni, utilizzata come ingresso della DTFT.}
+\end{figure}
+
+Sostituendo i campioni nella definizione della trasformata, si ottiene
+
+\begin{equation}
+F(u)=\sum_{i=0}^{N-1}f[i]e^{-j2\pi u\,i\Delta x}.
+\end{equation}
+
+Poiché $\Delta x=\frac{1}{N}$,
+
+\begin{equation}
+F(u)=\sum_{i=0}^{N-1}
+f[i]e^{-j\frac{2\pi}{N}ui}.
+\end{equation}
+
+La variabile $u$ rappresenta una frequenza normalizzata, mentre il segnale
+nel dominio spaziale è costituito da un numero finito di campioni.
+
+\subsubsection{Periodicità della DTFT}
+
+La trasformata di una sequenza discreta è una funzione continua della
+frequenza ed è periodica.
+
+Nel caso in cui la frequenza sia normalizzata come nella precedente
+definizione, il periodo è pari a $N$:
+
+\begin{equation}
+F(u+N)=F(u).
+\end{equation}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{images/DTFT_periodica.png}
+    \caption{Spettro ottenuto mediante la DTFT. La trasformata di una sequenza discreta è continua e periodica nel dominio della frequenza.}
+\end{figure}
+
+La dimostrazione è immediata:
+
+\begin{align}
+F(u+N)
+&=\sum_{i=0}^{N-1}
+f[i]e^{-j\frac{2\pi}{N}(u+N)i}
+\\
+&=
+\sum_{i=0}^{N-1}
+f[i]
+e^{-j\frac{2\pi}{N}ui}
+e^{-j2\pi i}.
+\end{align}
+
+Poiché
+
+\begin{equation}
+e^{-j2\pi i}=1,
+\qquad
+\forall i\in\mathbb{Z},
+\end{equation}
+
+segue che
+
+\begin{equation}
+F(u+N)=
+\sum_{i=0}^{N-1}
+f[i]
+e^{-j\frac{2\pi}{N}ui}
+=F(u).
+\end{equation}
+
+La trasformata risulta quindi periodica: lo spettro è costituito da infinite
+repliche identiche che si ripetono ogni $N$ unità di frequenza normalizzata.
+
+\subsection{Trasformata discreta di Fourier (DFT)}
+
+La trasformata discreta di Fourier (Discrete Fourier Transform, DFT)
+è un caso particolare della DTFT, in cui anche il dominio della frequenza
+viene campionato. In questo modo, una sequenza discreta di $M$ campioni
+nel dominio spaziale viene trasformata in una sequenza discreta di $M$
+campioni nel dominio della frequenza:
+
+\begin{equation}
+f[x]=f(x_0+x\Delta x),
+\qquad x=0,1,\ldots,M-1.
+\end{equation}
+
+Il passo di campionamento spaziale è quindi:
+
+\begin{equation}
+\Delta x=\frac{1}{M}.
+\end{equation}
+
+Analogamente, il dominio della frequenza viene campionato in $M$ punti:
+
+\begin{equation}
+F[u]=F(u_0+u\Delta u),
+\qquad u=0,1,\ldots,M-1.
+\end{equation}
+
+dove il passo di campionamento in frequenza è:
+
+\begin{equation}
+\Delta u=\frac{1}{M\Delta x}.
+\end{equation}
+
+La DFT è definita come:
+
+\begin{equation}
+F[u]=\sum_{x=0}^{M-1}
+f[x]e^{-j\frac{2\pi}{M}ux},
+\qquad u=0,1,\ldots,M-1.
+\end{equation}
+
+dove $F[u]$ rappresenta il coefficiente della $u$-esima componente
+spettrale e $f[x]$ il campione del segnale all'indice $x$.
+
+L'antitrasformata della DFT è:
+
+\begin{equation}
+f[x]=\frac{1}{M}\sum_{u=0}^{M-1}
+F[u]e^{j\frac{2\pi}{M}ux},
+\qquad x=0,1,\ldots,M-1.
+\end{equation}
+
+La DFT permette quindi di trasformare un segnale discreto e finito nel
+dominio spaziale in una rappresentazione discreta e finita nel dominio
+della frequenza.
+
+Si noti come il fattore $\frac{1}{M}$ sia un fattore di normalizzazione.
+Esso può essere posto sia nella definizione della DFT sia in quella
+dell'IDFT. In alcuni testi, per mantenere la simmetria tra le due
+definizioni, il fattore di normalizzazione viene distribuito in entrambe
+le trasformate, ottenendo un coefficiente pari a:
+
+\begin{equation}
+\frac{1}{\sqrt{M}}.
+\end{equation}
+
+\subsubsection{Dualismo tra spazio diretto e spazio trasformato}
+
+Il dualismo tra spazio diretto e spazio trasformato è una proprietà
+fondamentale della DFT e descrive la corrispondenza tra il dominio spaziale
+e il dominio della frequenza. Ogni segnale discreto nel dominio diretto
+possiede una rappresentazione equivalente nel dominio trasformato e,
+attraverso l'antitrasformata, è possibile ricostruire il segnale originale.
+
+Questa relazione può essere espressa considerando il dualismo tra il dominio
+spaziale e il dominio della frequenza:
+
+\begin{equation}
+f[x]\ \text{campionata}
+\ \xleftrightarrow{\mathrm{DFT}}\
+F[u]\ \text{campionata e periodica},
+\qquad F[u+M]=F[u]
+\end{equation}
+
+e analogamente, applicando l'antitrasformata:
+
+\begin{equation}
+F[u]\ \text{campionata}
+\ \xleftrightarrow{\mathrm{IDFT}}\
+f[x]\ \text{campionata e periodica},
+\qquad f[x+M]=f[x].
+\end{equation}
+
+Ovvero, in forma compatta:
+
+\begin{equation}
+f(x_0+x\Delta x)
+\ \xleftrightarrow{\mathrm{DFT}}\
+F(u_0+u\Delta u).
+\end{equation}
+
+\subsubsection{Trasformata discreta di Fourier 2D}
+
+La trasformata discreta di Fourier bidimensionale (2D-DFT) è
+l'estensione della DFT al caso di segnali discreti definiti su due
+dimensioni. Essa viene utilizzata principalmente nell'elaborazione delle
+immagini, dove il segnale è rappresentato da una matrice di campioni.
+
+Un'immagine digitale può essere rappresentata come una funzione discreta
+$f[x,y]$, dove $x$ e $y$ indicano le coordinate spaziali dei pixel.
+Considerando un'immagine di dimensione $M \times N$, si ha:
+
+\begin{equation}
+f[x,y]=f(x_0+x\Delta x,y_0+y\Delta y),
+\qquad
+\begin{cases}
+x=0,1,\ldots,M-1\\
+y=0,1,\ldots,N-1
+\end{cases}
+\end{equation}
+
+La trasformata discreta di Fourier bidimensionale è definita come:
+
+\begin{equation}
+F[u,v]=
+\frac{1}{MN}
+\sum_{x=0}^{M-1}
+\sum_{y=0}^{N-1}
+f[x,y]
+e^{-j2\pi
+\left(
+\frac{ux}{M}+\frac{vy}{N}
+\right)},
+\end{equation}
+
+dove
+
+\begin{equation}
+u=0,1,\ldots,M-1,
+\qquad
+v=0,1,\ldots,N-1.
+\end{equation}
+
+Definendo la funzione nel dominio della frequenza come:
+
+\begin{equation}
+F[u,v]
+=
+F(u_0+u\Delta u,v_0+v\Delta v),
+\end{equation}
+
+dove
+
+\begin{equation}
+\begin{cases}
+u=0,1,\ldots,M-1\\
+v=0,1,\ldots,N-1
+\end{cases}
+\end{equation}
+
+si ottiene la rappresentazione discreta dello spettro.
+
+L'antitrasformata discreta di Fourier bidimensionale permette di ricostruire
+l'immagine originale:
+
+\begin{equation}
+f[x,y]=
+\sum_{u=0}^{M-1}
+\sum_{v=0}^{N-1}
+F[u,v]
+e^{j2\pi
+\left(
+\frac{ux}{M}+\frac{vy}{N}
+\right)}.
+\end{equation}
+
+dove $F[u,v]$ rappresenta il coefficiente della componente frequenziale
+di coordinate $(u,v)$, mentre $f[x,y]$ rappresenta il valore del pixel
+nella posizione spaziale $(x,y)$.
+
+La DFT 2D mantiene le proprietà della DFT 1D: la trasformata è discreta,
+finita e periodica. In particolare:
+
+\begin{equation}
+F[u+M,v]=F[u,v]
+\end{equation}
+
+e
+
+\begin{equation}
+F[u,v+N]=F[u,v].
+\end{equation}
+
+Analogamente, il segnale spaziale viene considerato periodico:
+
+\begin{equation}
+f[x+M,y]=f[x,y],
+\end{equation}
+
+\begin{equation}
+f[x,y+N]=f[x,y].
+\end{equation}
+
+e di conseguenza la DFT 2D è periodica in entrambe le direzioni:
+
+\begin{equation}
+    F[u+M,v+N]=F[u,v],
+\end{equation}
+
+
+\begin{equation}
+    f[x+M,y+N]=f[x,y],
+\end{equation}
+
+La DFT 2D permette quindi di passare da una rappresentazione spaziale
+dell'immagine, costituita dai valori dei pixel, a una rappresentazione
+nel dominio della frequenza, dove ogni punto descrive una particolare
+componente spaziale dell'immagine.

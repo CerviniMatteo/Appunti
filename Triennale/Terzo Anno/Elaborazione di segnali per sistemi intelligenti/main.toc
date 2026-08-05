@@ -1,76 +1,91 @@
 \babel@toc {italian}{}\relax 
 \babel@toc {italian}{}\relax 
-\contentsline {section}{\numberline {1}Segnali}{4}{section.1}%
-\contentsline {subsection}{\numberline {1.1}Classificazione dei segnali}{4}{subsection.1.1}%
-\contentsline {subsubsection}{\numberline {1.1.1}Segnali monodimensionali}{4}{subsubsection.1.1.1}%
-\contentsline {paragraph}{\numberline {1.1.1.1}Segnale acustico}{4}{paragraph.1.1.1.1}%
-\contentsline {paragraph}{\numberline {1.1.1.2}Segnale EEG - multicanale}{4}{paragraph.1.1.1.2}%
-\contentsline {subsubsection}{\numberline {1.1.2}Segnali bidimensionali}{6}{subsubsection.1.1.2}%
-\contentsline {paragraph}{\numberline {1.1.2.1}Immagine digitale in scala di grigi}{6}{paragraph.1.1.2.1}%
-\contentsline {subparagraph}{Pixel}{6}{subparagraph*.4}%
-\contentsline {paragraph}{\numberline {1.1.2.2}Immagine digitale a colori}{6}{paragraph.1.1.2.2}%
-\contentsline {subsubsection}{\numberline {1.1.3}Segnali tridimensionali}{7}{subsubsection.1.1.3}%
-\contentsline {paragraph}{\numberline {1.1.3.1}Immagini volumetriche}{7}{paragraph.1.1.3.1}%
-\contentsline {subparagraph}{Voxel}{8}{subparagraph*.7}%
-\contentsline {paragraph}{\numberline {1.1.3.2}Segnale video}{8}{paragraph.1.1.3.2}%
-\contentsline {subsection}{\numberline {1.2}Campionamento e dominio delle frequenze}{9}{subsection.1.2}%
-\contentsline {subsection}{\numberline {1.3}Caratteristiche statistiche dei segnali}{9}{subsection.1.3}%
-\contentsline {subsubsection}{\numberline {1.3.1}Valore medio}{10}{subsubsection.1.3.1}%
-\contentsline {subsubsection}{\numberline {1.3.2}Varianza e deviazione standard}{10}{subsubsection.1.3.2}%
-\contentsline {subsubsection}{\numberline {1.3.3}Ampiezza picco-picco}{11}{subsubsection.1.3.3}%
-\contentsline {subsubsection}{\numberline {1.3.4}Differenza tra ampiezza picco-picco e deviazione standard}{11}{subsubsection.1.3.4}%
-\contentsline {subsubsection}{\numberline {1.3.5}Analisi di un segnale campionato}{12}{subsubsection.1.3.5}%
-\contentsline {paragraph}{\numberline {1.3.5.1}Confronto tra due segnali}{13}{paragraph.1.3.5.1}%
-\contentsline {paragraph}{\numberline {1.3.5.2}Campionamento e quantizzazione}{13}{paragraph.1.3.5.2}%
-\contentsline {subsection}{\numberline {1.4}Segnali periodici}{14}{subsection.1.4}%
-\contentsline {subsubsection}{\numberline {1.4.1}Segnale sinusoidale}{14}{subsubsection.1.4.1}%
-\contentsline {paragraph}{\numberline {1.4.1.1}Frequenza}{16}{paragraph.1.4.1.1}%
-\contentsline {paragraph}{\numberline {1.4.1.2}Pulsazione}{16}{paragraph.1.4.1.2}%
-\contentsline {paragraph}{\numberline {1.4.1.3}Fase}{16}{paragraph.1.4.1.3}%
-\contentsline {subsection}{\numberline {1.5}Energia e potenza dei segnali}{17}{subsection.1.5}%
-\contentsline {subsubsection}{\numberline {1.5.1}Definizioni}{17}{subsubsection.1.5.1}%
-\contentsline {subsubsection}{\numberline {1.5.2}Classificazione dei segnali in base a energia e potenza}{17}{subsubsection.1.5.2}%
-\contentsline {paragraph}{\numberline {1.5.2.1}Segnali aperiodici}{18}{paragraph.1.5.2.1}%
-\contentsline {paragraph}{\numberline {1.5.2.2}Segnali periodici}{18}{paragraph.1.5.2.2}%
-\contentsline {subsection}{\numberline {1.6}Decibel dB}{18}{subsection.1.6}%
-\contentsline {subsection}{\numberline {1.7}Trasformazioni dei segnali}{20}{subsection.1.7}%
-\contentsline {subsubsection}{\numberline {1.7.1}Traslazione di un segnale}{20}{subsubsection.1.7.1}%
-\contentsline {paragraph}{\numberline {1.7.1.1}Traslazione in ritardo}{20}{paragraph.1.7.1.1}%
-\contentsline {paragraph}{\numberline {1.7.1.2}Traslazione in anticipo}{21}{paragraph.1.7.1.2}%
-\contentsline {subsubsection}{\numberline {1.7.2}Cambio di scala di un segnale}{21}{subsubsection.1.7.2}%
-\contentsline {subsubsection}{\numberline {1.7.3}Inversione di un segnale}{22}{subsubsection.1.7.3}%
-\contentsline {paragraph}{\numberline {1.7.3.1}Funzione pari}{22}{paragraph.1.7.3.1}%
-\contentsline {paragraph}{\numberline {1.7.3.2}Funzione dispari}{23}{paragraph.1.7.3.2}%
-\contentsline {subsection}{\numberline {1.8}Segnali continui notevoli}{23}{subsection.1.8}%
-\contentsline {subsubsection}{\numberline {1.8.1}Segnale a gradino unitario}{23}{subsubsection.1.8.1}%
-\contentsline {subsubsection}{\numberline {1.8.2}Segnale a gradino traslato}{24}{subsubsection.1.8.2}%
-\contentsline {paragraph}{\numberline {1.8.2.1}Traslazione in ritardo}{24}{paragraph.1.8.2.1}%
-\contentsline {paragraph}{\numberline {1.8.2.2}Traslazione in anticipo}{24}{paragraph.1.8.2.2}%
-\contentsline {subsubsection}{\numberline {1.8.3}Impulso rettangolare unitario}{25}{subsubsection.1.8.3}%
-\contentsline {paragraph}{\numberline {1.8.3.1}Moltiplicare un segnale per una finestra temporale}{25}{paragraph.1.8.3.1}%
-\contentsline {subsection}{\numberline {1.9}Delta di Dirac e impulsi}{26}{subsection.1.9}%
-\contentsline {subsubsection}{\numberline {1.9.1}Delta di Dirac}{26}{subsubsection.1.9.1}%
-\contentsline {subsubsection}{\numberline {1.9.2}Delta di Kronecker o impulso unitario discreto}{28}{subsubsection.1.9.2}%
-\contentsline {paragraph}{\numberline {1.9.2.1}Traslazione della delta di Kronecker}{28}{paragraph.1.9.2.1}%
-\contentsline {subsubsection}{\numberline {1.9.3}Impulso e gradino discreto unitario}{29}{subsubsection.1.9.3}%
-\contentsline {subsubsection}{\numberline {1.9.4}Proprietà dell'impulso}{30}{subsubsection.1.9.4}%
-\contentsline {paragraph}{\numberline {1.9.4.1}Prodotto con una sequenza}{30}{paragraph.1.9.4.1}%
-\contentsline {paragraph}{\numberline {1.9.4.2}Somma di impulsi traslati}{30}{paragraph.1.9.4.2}%
-\contentsline {subsection}{\numberline {1.10}Sequenze: definizioni}{30}{subsection.1.10}%
-\contentsline {subsubsection}{\numberline {1.10.1}Segnali discreti e segnali digitali}{31}{subsubsection.1.10.1}%
-\contentsline {section}{\numberline {2}Analisi delle frequenze e della trasformata di Fourier}{32}{section.2}%
-\contentsline {subsection}{\numberline {2.1}Analisi di Fourier}{32}{subsection.2.1}%
-\contentsline {subsection}{\numberline {2.2}Alte e basse frequenze nelle immagini}{33}{subsection.2.2}%
-\contentsline {subsubsection}{\numberline {2.2.1}Immagine: Tanica su Superficie Acquatica}{33}{subsubsection.2.2.1}%
-\contentsline {subsubsection}{\numberline {2.2.2}Immagine: Ventaglio di Foglia di Palma}{34}{subsubsection.2.2.2}%
-\contentsline {subsubsection}{\numberline {2.2.3}Immagine: Vetrina con Peluche e Cuscini}{34}{subsubsection.2.2.3}%
-\contentsline {subsubsection}{\numberline {2.2.4}Immagine: Facciata di Edifici con Portici e Balconi}{35}{subsubsection.2.2.4}%
-\contentsline {subsection}{\numberline {2.3}Rappresentazione in serie di Fourier}{35}{subsection.2.3}%
-\contentsline {subsection}{\numberline {2.4}Serie di Fourier}{36}{subsection.2.4}%
-\contentsline {subsection}{\numberline {2.5}Fourier e i suoni}{39}{subsection.2.5}%
-\contentsline {subsubsection}{\numberline {2.5.1}Suono complesso - Onda quadra}{40}{subsubsection.2.5.1}%
-\contentsline {subsubsection}{\numberline {2.5.2}Spettro di un suono complesso}{43}{subsubsection.2.5.2}%
-\contentsline {paragraph}{\numberline {2.5.2.1}Rappresentazione tramite delta discreta}{44}{paragraph.2.5.2.1}%
-\contentsline {subsection}{\numberline {2.6}Numeri complessi}{45}{subsection.2.6}%
-\contentsline {subsubsection}{\numberline {2.6.1}Definizione di numero complesso}{45}{subsubsection.2.6.1}%
-\contentsline {subsection}{\numberline {2.7}Serie di Fourier attraverso esponenziali complessi}{49}{subsection.2.7}%
+\contentsline {section}{\numberline {1}Segnali}{5}{section.1}%
+\contentsline {subsection}{\numberline {1.1}Classificazione dei segnali}{5}{subsection.1.1}%
+\contentsline {subsubsection}{\numberline {1.1.1}Segnali monodimensionali}{5}{subsubsection.1.1.1}%
+\contentsline {paragraph}{\numberline {1.1.1.1}Segnale acustico}{5}{paragraph.1.1.1.1}%
+\contentsline {paragraph}{\numberline {1.1.1.2}Segnale EEG - multicanale}{5}{paragraph.1.1.1.2}%
+\contentsline {subsubsection}{\numberline {1.1.2}Segnali bidimensionali}{7}{subsubsection.1.1.2}%
+\contentsline {paragraph}{\numberline {1.1.2.1}Immagine digitale in scala di grigi}{7}{paragraph.1.1.2.1}%
+\contentsline {subparagraph}{Pixel}{7}{subparagraph*.4}%
+\contentsline {paragraph}{\numberline {1.1.2.2}Immagine digitale a colori}{7}{paragraph.1.1.2.2}%
+\contentsline {subsubsection}{\numberline {1.1.3}Segnali tridimensionali}{8}{subsubsection.1.1.3}%
+\contentsline {paragraph}{\numberline {1.1.3.1}Immagini volumetriche}{8}{paragraph.1.1.3.1}%
+\contentsline {subparagraph}{Voxel}{9}{subparagraph*.7}%
+\contentsline {paragraph}{\numberline {1.1.3.2}Segnale video}{9}{paragraph.1.1.3.2}%
+\contentsline {subsection}{\numberline {1.2}Campionamento e dominio delle frequenze}{10}{subsection.1.2}%
+\contentsline {subsection}{\numberline {1.3}Caratteristiche statistiche dei segnali}{10}{subsection.1.3}%
+\contentsline {subsubsection}{\numberline {1.3.1}Valore medio}{11}{subsubsection.1.3.1}%
+\contentsline {subsubsection}{\numberline {1.3.2}Varianza e deviazione standard}{11}{subsubsection.1.3.2}%
+\contentsline {subsubsection}{\numberline {1.3.3}Ampiezza picco-picco}{12}{subsubsection.1.3.3}%
+\contentsline {subsubsection}{\numberline {1.3.4}Differenza tra ampiezza picco-picco e deviazione standard}{12}{subsubsection.1.3.4}%
+\contentsline {subsubsection}{\numberline {1.3.5}Analisi di un segnale campionato}{13}{subsubsection.1.3.5}%
+\contentsline {paragraph}{\numberline {1.3.5.1}Confronto tra due segnali}{14}{paragraph.1.3.5.1}%
+\contentsline {paragraph}{\numberline {1.3.5.2}Campionamento e quantizzazione}{14}{paragraph.1.3.5.2}%
+\contentsline {subsection}{\numberline {1.4}Segnali periodici}{15}{subsection.1.4}%
+\contentsline {subsubsection}{\numberline {1.4.1}Segnale sinusoidale}{15}{subsubsection.1.4.1}%
+\contentsline {paragraph}{\numberline {1.4.1.1}Frequenza}{17}{paragraph.1.4.1.1}%
+\contentsline {paragraph}{\numberline {1.4.1.2}Pulsazione}{17}{paragraph.1.4.1.2}%
+\contentsline {paragraph}{\numberline {1.4.1.3}Fase}{17}{paragraph.1.4.1.3}%
+\contentsline {subsection}{\numberline {1.5}Energia e potenza dei segnali}{18}{subsection.1.5}%
+\contentsline {subsubsection}{\numberline {1.5.1}Definizioni}{18}{subsubsection.1.5.1}%
+\contentsline {subsubsection}{\numberline {1.5.2}Classificazione dei segnali in base a energia e potenza}{18}{subsubsection.1.5.2}%
+\contentsline {paragraph}{\numberline {1.5.2.1}Segnali aperiodici}{19}{paragraph.1.5.2.1}%
+\contentsline {paragraph}{\numberline {1.5.2.2}Segnali periodici}{19}{paragraph.1.5.2.2}%
+\contentsline {subsection}{\numberline {1.6}Decibel dB}{19}{subsection.1.6}%
+\contentsline {subsection}{\numberline {1.7}Trasformazioni dei segnali}{21}{subsection.1.7}%
+\contentsline {subsubsection}{\numberline {1.7.1}Traslazione di un segnale}{21}{subsubsection.1.7.1}%
+\contentsline {paragraph}{\numberline {1.7.1.1}Traslazione in ritardo}{21}{paragraph.1.7.1.1}%
+\contentsline {paragraph}{\numberline {1.7.1.2}Traslazione in anticipo}{22}{paragraph.1.7.1.2}%
+\contentsline {subsubsection}{\numberline {1.7.2}Cambio di scala di un segnale}{22}{subsubsection.1.7.2}%
+\contentsline {subsubsection}{\numberline {1.7.3}Inversione di un segnale}{23}{subsubsection.1.7.3}%
+\contentsline {paragraph}{\numberline {1.7.3.1}Funzione pari}{23}{paragraph.1.7.3.1}%
+\contentsline {paragraph}{\numberline {1.7.3.2}Funzione dispari}{24}{paragraph.1.7.3.2}%
+\contentsline {subsection}{\numberline {1.8}Segnali continui notevoli}{24}{subsection.1.8}%
+\contentsline {subsubsection}{\numberline {1.8.1}Segnale a gradino unitario}{24}{subsubsection.1.8.1}%
+\contentsline {subsubsection}{\numberline {1.8.2}Segnale a gradino traslato}{25}{subsubsection.1.8.2}%
+\contentsline {paragraph}{\numberline {1.8.2.1}Traslazione in ritardo}{25}{paragraph.1.8.2.1}%
+\contentsline {paragraph}{\numberline {1.8.2.2}Traslazione in anticipo}{25}{paragraph.1.8.2.2}%
+\contentsline {subsubsection}{\numberline {1.8.3}Impulso rettangolare unitario}{26}{subsubsection.1.8.3}%
+\contentsline {paragraph}{\numberline {1.8.3.1}Moltiplicare un segnale per una finestra temporale}{26}{paragraph.1.8.3.1}%
+\contentsline {subsection}{\numberline {1.9}Delta di Dirac e impulsi}{27}{subsection.1.9}%
+\contentsline {subsubsection}{\numberline {1.9.1}Delta di Dirac}{27}{subsubsection.1.9.1}%
+\contentsline {subsubsection}{\numberline {1.9.2}Delta di Kronecker o impulso unitario discreto}{29}{subsubsection.1.9.2}%
+\contentsline {paragraph}{\numberline {1.9.2.1}Traslazione della delta di Kronecker}{29}{paragraph.1.9.2.1}%
+\contentsline {subsubsection}{\numberline {1.9.3}Impulso e gradino discreto unitario}{30}{subsubsection.1.9.3}%
+\contentsline {subsubsection}{\numberline {1.9.4}Proprietà dell'impulso}{31}{subsubsection.1.9.4}%
+\contentsline {paragraph}{\numberline {1.9.4.1}Prodotto con una sequenza}{31}{paragraph.1.9.4.1}%
+\contentsline {paragraph}{\numberline {1.9.4.2}Somma di impulsi traslati}{31}{paragraph.1.9.4.2}%
+\contentsline {subsection}{\numberline {1.10}Sequenze: definizioni}{31}{subsection.1.10}%
+\contentsline {subsubsection}{\numberline {1.10.1}Segnali discreti e segnali digitali}{32}{subsubsection.1.10.1}%
+\contentsline {section}{\numberline {2}Analisi delle frequenze e la trasformata di Fourier}{33}{section.2}%
+\contentsline {subsection}{\numberline {2.1}Analisi di Fourier}{33}{subsection.2.1}%
+\contentsline {subsection}{\numberline {2.2}Alte e basse frequenze nelle immagini}{34}{subsection.2.2}%
+\contentsline {subsubsection}{\numberline {2.2.1}Immagine: Tanica su Superficie Acquatica}{34}{subsubsection.2.2.1}%
+\contentsline {subsubsection}{\numberline {2.2.2}Immagine: Ventaglio di Foglia di Palma}{35}{subsubsection.2.2.2}%
+\contentsline {subsubsection}{\numberline {2.2.3}Immagine: Vetrina con Peluche e Cuscini}{35}{subsubsection.2.2.3}%
+\contentsline {subsubsection}{\numberline {2.2.4}Immagine: Facciata di Edifici con Portici e Balconi}{36}{subsubsection.2.2.4}%
+\contentsline {subsection}{\numberline {2.3}Rappresentazione in serie di Fourier}{36}{subsection.2.3}%
+\contentsline {subsection}{\numberline {2.4}Serie di Fourier}{37}{subsection.2.4}%
+\contentsline {subsubsection}{\numberline {2.4.1}Contributo dei termini seno e coseno}{40}{subsubsection.2.4.1}%
+\contentsline {paragraph}{\numberline {2.4.1.1}Contributo dei termini in coseno}{40}{paragraph.2.4.1.1}%
+\contentsline {paragraph}{\numberline {2.4.1.2}Contributo dei termini in seno}{41}{paragraph.2.4.1.2}%
+\contentsline {paragraph}{\numberline {2.4.1.3}Caso particolare del coefficiente $b_0$}{42}{paragraph.2.4.1.3}%
+\contentsline {paragraph}{\numberline {2.4.1.4}Applicazioni pratiche}{42}{paragraph.2.4.1.4}%
+\contentsline {subsubsection}{\numberline {2.4.2}Suono complesso - Onda quadra}{43}{subsubsection.2.4.2}%
+\contentsline {subsubsection}{\numberline {2.4.3}Spettro di un suono complesso}{46}{subsubsection.2.4.3}%
+\contentsline {paragraph}{\numberline {2.4.3.1}Rappresentazione tramite delta discreta}{47}{paragraph.2.4.3.1}%
+\contentsline {subsection}{\numberline {2.5}Numeri complessi}{48}{subsection.2.5}%
+\contentsline {subsubsection}{\numberline {2.5.1}Definizione di numero complesso}{48}{subsubsection.2.5.1}%
+\contentsline {subsubsection}{\numberline {2.5.2}Esponenziali complessi}{51}{subsubsection.2.5.2}%
+\contentsline {subsubsection}{\numberline {2.5.3}Esponenziali complessi con unità immaginaria $j$}{51}{subsubsection.2.5.3}%
+\contentsline {subsection}{\numberline {2.6}Serie di Fourier attraverso esponenziali complessi}{52}{subsection.2.6}%
+\contentsline {subsection}{\numberline {2.7}Trasformata di Fourier (FT)}{55}{subsection.2.7}%
+\contentsline {subsubsection}{\numberline {2.7.1}Trasformata di Fourier 1D}{56}{subsubsection.2.7.1}%
+\contentsline {subsubsection}{\numberline {2.7.2}Trasformata di Fourier 2D}{58}{subsubsection.2.7.2}%
+\contentsline {subsection}{\numberline {2.8}Trasformata a Tempo Discreto di Fourier (DTFT)}{58}{subsection.2.8}%
+\contentsline {subsubsection}{\numberline {2.8.1}DTFT di una funzione discreta e limitata spazialmente}{59}{subsubsection.2.8.1}%
+\contentsline {subsubsection}{\numberline {2.8.2}Periodicità della DTFT}{60}{subsubsection.2.8.2}%
+\contentsline {subsection}{\numberline {2.9}Trasformata discreta di Fourier (DFT)}{61}{subsection.2.9}%
+\contentsline {subsubsection}{\numberline {2.9.1}Dualismo tra spazio diretto e spazio trasformato}{62}{subsubsection.2.9.1}%
+\contentsline {subsubsection}{\numberline {2.9.2}Trasformata discreta di Fourier 2D}{62}{subsubsection.2.9.2}%

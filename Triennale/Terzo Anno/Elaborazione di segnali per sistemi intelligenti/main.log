@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.2) (preloaded format=pdflatex 2026.4.30)  5 AUG 2026 16:58
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.2) (preloaded format=pdflatex 2026.4.30)  5 AUG 2026 22:48
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -867,26 +867,26 @@ LaTeX Font Info:    External font `lmex10' loaded for size
 (Font)              <6> on input line 4.
  [2
 
-])
+] [3{C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathit.enc}{C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-rm.enc}])
 \tf@toc=\write5
 \openout5 = `main.toc'.
 
- [3] (Segnali.tex
-<images/segnale_acustico.png, id=382, 375.65344pt x 236.38312pt>
+ [4] (Segnali.tex
+<images/segnale_acustico.png, id=463, 375.65344pt x 236.38312pt>
 File: images/segnale_acustico.png Graphic file (type png)
 <use images/segnale_acustico.png>
 Package pdftex.def Info: images/segnale_acustico.png  used on input line 31.
 (pdftex.def)             Requested size: 182.09486pt x 114.58795pt.
- [4
+ [5
 
-{C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathit.enc}{C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-rm.enc} <./images/segnale_acustico.png>]
-<images/segnale_EEG.png, id=394, 626.34pt x 341.02406pt>
+ <./images/segnale_acustico.png>]
+<images/segnale_EEG.png, id=474, 626.34pt x 341.02406pt>
 File: images/segnale_EEG.png Graphic file (type png)
 <use images/segnale_EEG.png>
 Package pdftex.def Info: images/segnale_EEG.png  used on input line 51.
 (pdftex.def)             Requested size: 455.24411pt x 247.87355pt.
- [5 <./images/segnale_EEG.png>]
-<images/lena.png, id=403, 345.54094pt x 346.29375pt>
+ [6 <./images/segnale_EEG.png>]
+<images/lena.png, id=483, 345.54094pt x 346.29375pt>
 File: images/lena.png Graphic file (type png)
 <use images/lena.png>
 Package pdftex.def Info: images/lena.png  used on input line 84.
@@ -894,229 +894,274 @@ Package pdftex.def Info: images/lena.png  used on input line 84.
 LaTeX Font Info:    Trying to load font information for TS1+lmr on input line 103.
  (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/latex/lm\ts1lmr.fd
 File: ts1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
-) [6{C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-ts1.enc} <./images/lena.png>]
-<images/immagine_a_colori.png, id=413, 715.17188pt x 306.39468pt>
+) [7{C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-ts1.enc} <./images/lena.png>]
+<images/immagine_a_colori.png, id=494, 715.17188pt x 306.39468pt>
 File: images/immagine_a_colori.png Graphic file (type png)
 <use images/immagine_a_colori.png>
 Package pdftex.def Info: images/immagine_a_colori.png  used on input line 120.
 (pdftex.def)             Requested size: 364.19667pt x 156.03014pt.
-<images/segnale_3D.png, id=414, 679.03688pt x 378.66469pt>
+<images/segnale_3D.png, id=495, 679.03688pt x 378.66469pt>
 File: images/segnale_3D.png Graphic file (type png)
 <use images/segnale_3D.png>
 Package pdftex.def Info: images/segnale_3D.png  used on input line 139.
 (pdftex.def)             Requested size: 364.19667pt x 203.09496pt.
- [7{C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathsy.enc} <./images/immagine_a_colori.png>] [8 <./images/segnale_3D.png>] [9]
-<images/DC.png, id=437, 351.56343pt x 142.28156pt>
+ [8{C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathsy.enc} <./images/immagine_a_colori.png>] [9 <./images/segnale_3D.png>] [10]
+<images/DC.png, id=517, 351.56343pt x 142.28156pt>
 File: images/DC.png Graphic file (type png)
 <use images/DC.png>
 Package pdftex.def Info: images/DC.png  used on input line 295.
 (pdftex.def)             Requested size: 182.09486pt x 73.69374pt.
- [10{C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathex.enc} <./images/DC.png>]
-<images/APP.png, id=454, 339.51843pt x 121.95563pt>
+ [11{C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathex.enc} <./images/DC.png>]
+<images/APP.png, id=533, 339.51843pt x 121.95563pt>
 File: images/APP.png Graphic file (type png)
 <use images/APP.png>
 Package pdftex.def Info: images/APP.png  used on input line 351.
 (pdftex.def)             Requested size: 182.09486pt x 65.40843pt.
- [11 <./images/APP.png>]
-<images/App_vs_DS.png, id=464, 654.19406pt x 373.395pt>
+ [12 <./images/APP.png>]
+<images/App_vs_DS.png, id=543, 654.19406pt x 373.395pt>
 File: images/App_vs_DS.png Graphic file (type png)
 <use images/App_vs_DS.png>
 Package pdftex.def Info: images/App_vs_DS.png  used on input line 371.
 (pdftex.def)             Requested size: 364.19667pt x 207.8691pt.
- [12 <./images/App_vs_DS.png>]
-<images/campioni.png, id=471, 643.6547pt x 444.15938pt>
+ [13 <./images/App_vs_DS.png>]
+<images/campioni.png, id=551, 643.6547pt x 444.15938pt>
 File: images/campioni.png Graphic file (type png)
 <use images/campioni.png>
 Package pdftex.def Info: images/campioni.png  used on input line 420.
 (pdftex.def)             Requested size: 364.19667pt x 251.32326pt.
- [13 <./images/campioni.png>]
-<images/segnale_periodico.png, id=479, 337.26pt x 216.81pt>
+ [14 <./images/campioni.png>]
+<images/segnale_periodico.png, id=558, 337.26pt x 216.81pt>
 File: images/segnale_periodico.png Graphic file (type png)
 <use images/segnale_periodico.png>
 Package pdftex.def Info: images/segnale_periodico.png  used on input line 460.
 (pdftex.def)             Requested size: 227.62206pt x 146.3305pt.
-<images/segnale_sinusoidale.png, id=480, 564.60938pt x 254.45062pt>
+<images/segnale_sinusoidale.png, id=559, 564.60938pt x 254.45062pt>
 File: images/segnale_sinusoidale.png Graphic file (type png)
 <use images/segnale_sinusoidale.png>
 Package pdftex.def Info: images/segnale_sinusoidale.png  used on input line 484.
 (pdftex.def)             Requested size: 364.19667pt x 164.13298pt.
- [14 <./images/segnale_periodico.png>]
+ [15 <./images/segnale_periodico.png>]
 Underfull \hbox (badness 10000) in paragraph at lines 514--517
 
  []
 
-[15 <./images/segnale_sinusoidale.png>]
+[16 <./images/segnale_sinusoidale.png>]
 Underfull \hbox (badness 10000) in paragraph at lines 536--538
 
  []
 
-<images/fase.png, id=498, 389.20406pt x 161.85469pt>
+<images/fase.png, id=577, 389.20406pt x 161.85469pt>
 File: images/fase.png Graphic file (type png)
 <use images/fase.png>
 Package pdftex.def Info: images/fase.png  used on input line 545.
 (pdftex.def)             Requested size: 273.14923pt x 113.59633pt.
-[16 <./images/fase.png>] [17] [18] [19]
-<images/traslazione_ritardo.png, id=537, 333.49594pt x 444.15938pt>
+[17 <./images/fase.png>] [18] [19] [20]
+<images/traslazione_ritardo.png, id=616, 333.49594pt x 444.15938pt>
 File: images/traslazione_ritardo.png Graphic file (type png)
 <use images/traslazione_ritardo.png>
 Package pdftex.def Info: images/traslazione_ritardo.png  used on input line 800.
 (pdftex.def)             Requested size: 159.33821pt x 212.21136pt.
- [20]
-<images/traslazione_anticipo.png, id=544, 338.01282pt x 432.11438pt>
+ [21]
+<images/traslazione_anticipo.png, id=623, 338.01282pt x 432.11438pt>
 File: images/traslazione_anticipo.png Graphic file (type png)
 <use images/traslazione_anticipo.png>
 Package pdftex.def Info: images/traslazione_anticipo.png  used on input line 819.
 (pdftex.def)             Requested size: 159.33821pt x 203.70038pt.
- [21 <./images/traslazione_ritardo.png> <./images/traslazione_anticipo.png>]
-<images/cambio_scala.png, id=554, 321.45094pt x 513.41812pt>
+ [22 <./images/traslazione_ritardo.png> <./images/traslazione_anticipo.png>]
+<images/cambio_scala.png, id=633, 321.45094pt x 513.41812pt>
 File: images/cambio_scala.png Graphic file (type png)
 <use images/cambio_scala.png>
 Package pdftex.def Info: images/cambio_scala.png  used on input line 851.
 (pdftex.def)             Requested size: 182.09486pt x 290.84952pt.
- [22 <./images/cambio_scala.png>] [23] [24] [25]
-<images/molt_window.png, id=588, 658.71094pt x 405.01312pt>
+ [23 <./images/cambio_scala.png>] [24] [25] [26]
+<images/molt_window.png, id=667, 658.71094pt x 405.01312pt>
 File: images/molt_window.png Graphic file (type png)
 <use images/molt_window.png>
 Package pdftex.def Info: images/molt_window.png  used on input line 1127.
 (pdftex.def)             Requested size: 318.66948pt x 195.93672pt.
- [26 <./images/molt_window.png>] [27]
-<images/delta_di_kronecker.png, id=606, 280.04625pt x 213.04594pt>
+ [27 <./images/molt_window.png>] [28]
+<images/delta_di_kronecker.png, id=685, 280.04625pt x 213.04594pt>
 File: images/delta_di_kronecker.png Graphic file (type png)
 <use images/delta_di_kronecker.png>
 Package pdftex.def Info: images/delta_di_kronecker.png  used on input line 1243.
 (pdftex.def)             Requested size: 182.09486pt x 138.53348pt.
- [28 <./images/delta_di_kronecker.png>]
-<images/delta_traslata.png, id=616, 412.54124pt x 306.39468pt>
+ [29 <./images/delta_di_kronecker.png>]
+<images/delta_traslata.png, id=695, 412.54124pt x 306.39468pt>
 File: images/delta_traslata.png Graphic file (type png)
 <use images/delta_traslata.png>
 Package pdftex.def Info: images/delta_traslata.png  used on input line 1270.
 (pdftex.def)             Requested size: 227.62206pt x 169.05524pt.
-<images/gradino_discreto.png, id=617, 347.79938pt x 152.82094pt>
+<images/gradino_discreto.png, id=696, 347.79938pt x 152.82094pt>
 File: images/gradino_discreto.png Graphic file (type png)
 <use images/gradino_discreto.png>
 Package pdftex.def Info: images/gradino_discreto.png  used on input line 1303.
 (pdftex.def)             Requested size: 227.62206pt x 100.01564pt.
- [29 <./images/delta_traslata.png> <./images/gradino_discreto.png>] [30]) [31] (Frequenze_e_fourier.tex
-<images/spazio_frequenza.png, id=646, 723.45282pt x 349.305pt>
+ [30 <./images/delta_traslata.png> <./images/gradino_discreto.png>] [31]) [32] (Frequenze_e_fourier.tex
+<images/spazio_frequenza.png, id=725, 723.45282pt x 349.305pt>
 File: images/spazio_frequenza.png Graphic file (type png)
 <use images/spazio_frequenza.png>
 Package pdftex.def Info: images/spazio_frequenza.png  used on input line 31.
 (pdftex.def)             Requested size: 364.19667pt x 175.84598pt.
- [32
+ [33
 
  <./images/spazio_frequenza.png>]
-<images/tanica.png, id=653, 474.77374pt x 281.05pt>
+<images/tanica.png, id=732, 474.77374pt x 281.05pt>
 File: images/tanica.png Graphic file (type png)
 <use images/tanica.png>
 Package pdftex.def Info: images/tanica.png  used on input line 78.
 (pdftex.def)             Requested size: 227.62206pt x 134.74379pt.
- [33 <./images/tanica.png (PNG copy)>]
-<images/foglia.png, id=659, 395.4775pt x 381.425pt>
+ [34 <./images/tanica.png (PNG copy)>]
+<images/foglia.png, id=738, 395.4775pt x 381.425pt>
 File: images/foglia.png Graphic file (type png)
 <use images/foglia.png>
 Package pdftex.def Info: images/foglia.png  used on input line 94.
 (pdftex.def)             Requested size: 136.57462pt x 131.7198pt.
-<images/peluche.png, id=660, 446.66875pt x 240.9pt>
+<images/peluche.png, id=739, 446.66875pt x 240.9pt>
 File: images/peluche.png Graphic file (type png)
 <use images/peluche.png>
 Package pdftex.def Info: images/peluche.png  used on input line 111.
 (pdftex.def)             Requested size: 273.14923pt x 158.73349pt.
- [34 <./images/foglia.png (PNG copy)> <./images/peluche.png (PNG copy)>]
-<images/muri.png, id=669, 498.86375pt x 298.11375pt>
+ [35 <./images/foglia.png (PNG copy)> <./images/peluche.png (PNG copy)>]
+<images/muri.png, id=748, 498.86375pt x 298.11375pt>
 File: images/muri.png Graphic file (type png)
 <use images/muri.png>
 Package pdftex.def Info: images/muri.png  used on input line 128.
 (pdftex.def)             Requested size: 273.14923pt x 163.23524pt.
-<images/comb_arm.png, id=670, 745.28438pt x 390.70969pt>
+<images/comb_arm.png, id=749, 745.28438pt x 390.70969pt>
 File: images/comb_arm.png Graphic file (type png)
 <use images/comb_arm.png>
 Package pdftex.def Info: images/comb_arm.png  used on input line 140.
 (pdftex.def)             Requested size: 386.96027pt x 202.86018pt.
- [35 <./images/muri.png (PNG copy)> <./images/comb_arm.png>]
-<images/periodo.png, id=678, 419.31656pt x 243.15843pt>
+ [36 <./images/muri.png (PNG copy)> <./images/comb_arm.png>]
+<images/periodo.png, id=757, 419.31656pt x 243.15843pt>
 File: images/periodo.png Graphic file (type png)
 <use images/periodo.png>
-Package pdftex.def Info: images/periodo.png  used on input line 210.
+Package pdftex.def Info: images/periodo.png  used on input line 212.
 (pdftex.def)             Requested size: 250.38564pt x 142.19814pt.
-<images/serie_f.png, id=680, 305.64188pt x 350.05782pt>
+<images/serie_f.png, id=759, 305.64188pt x 350.05782pt>
 File: images/serie_f.png Graphic file (type png)
 <use images/serie_f.png>
-Package pdftex.def Info: images/serie_f.png  used on input line 217.
+Package pdftex.def Info: images/serie_f.png  used on input line 219.
 (pdftex.def)             Requested size: 182.09486pt x 190.6163pt.
- [36] [37 <./images/periodo.png> <./images/serie_f.png>]
-<images/coefficienti.png, id=704, 685.05937pt x 521.69907pt>
+ [37] [38 <./images/periodo.png> <./images/serie_f.png>]
+<images/coefficienti.png, id=784, 685.05937pt x 521.69907pt>
 File: images/coefficienti.png Graphic file (type png)
 <use images/coefficienti.png>
-Package pdftex.def Info: images/coefficienti.png  used on input line 303.
+Package pdftex.def Info: images/coefficienti.png  used on input line 311.
 (pdftex.def)             Requested size: 364.19667pt x 277.35892pt.
-<images/tempo_vs_freq.png, id=705, 720.44156pt x 349.305pt>
+<images/tempo_vs_freq.png, id=785, 720.44156pt x 349.305pt>
 File: images/tempo_vs_freq.png Graphic file (type png)
 <use images/tempo_vs_freq.png>
-Package pdftex.def Info: images/tempo_vs_freq.png  used on input line 316.
-(pdftex.def)             Requested size: 364.19667pt x 176.57617pt.
- [38 <./images/coefficienti.png>]
-<images/suono.png, id=712, 429.10312pt x 277.78781pt>
-File: images/suono.png Graphic file (type png)
-<use images/suono.png>
-Package pdftex.def Info: images/suono.png  used on input line 330.
-(pdftex.def)             Requested size: 182.09486pt x 117.88234pt.
- [39 <./images/tempo_vs_freq.png> <./images/suono.png>]
-<images/onda_quadra.png, id=721, 448.67625pt x 304.13625pt>
+Package pdftex.def Info: images/tempo_vs_freq.png  used on input line 336.
+(pdftex.def)             Requested size: 318.66948pt x 154.50482pt.
+ [39 <./images/coefficienti.png>] [40 <./images/tempo_vs_freq.png>]
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 457.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `subscript' on input line 457.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 457.
+
+[41] [42]
+<images/onda_quadra.png, id=820, 448.67625pt x 304.13625pt>
 File: images/onda_quadra.png Graphic file (type png)
 <use images/onda_quadra.png>
-Package pdftex.def Info: images/onda_quadra.png  used on input line 376.
+Package pdftex.def Info: images/onda_quadra.png  used on input line 545.
 (pdftex.def)             Requested size: 273.14923pt x 185.16086pt.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <10.95> on input line 382.
- [40 <./images/onda_quadra.png (PNG copy)>]
-<images/3f_0.png, id=731, 662.475pt x 290.58563pt>
+(Font)              <10.95> on input line 551.
+ [43 <./images/onda_quadra.png (PNG copy)>]
+<images/3f_0.png, id=830, 662.475pt x 290.58563pt>
 File: images/3f_0.png Graphic file (type png)
 <use images/3f_0.png>
-Package pdftex.def Info: images/3f_0.png  used on input line 465.
+Package pdftex.def Info: images/3f_0.png  used on input line 634.
 (pdftex.def)             Requested size: 455.24411pt x 199.684pt.
-<images/7f_0.png, id=732, 671.50874pt x 338.76563pt>
+<images/7f_0.png, id=831, 671.50874pt x 338.76563pt>
 File: images/7f_0.png Graphic file (type png)
 <use images/7f_0.png>
-Package pdftex.def Info: images/7f_0.png  used on input line 477.
+Package pdftex.def Info: images/7f_0.png  used on input line 646.
 (pdftex.def)             Requested size: 364.19667pt x 183.73192pt.
- [41 <./images/3f_0.png>]
-<images/onda_sin.png, id=739, 630.10406pt x 436.63126pt>
+ [44 <./images/3f_0.png>]
+<images/onda_sin.png, id=838, 630.10406pt x 436.63126pt>
 File: images/onda_sin.png Graphic file (type png)
 <use images/onda_sin.png>
-Package pdftex.def Info: images/onda_sin.png  used on input line 497.
-(pdftex.def)             Requested size: 364.19667pt x 252.37352pt.
- [42 <./images/7f_0.png> <./images/onda_sin.png>]
-<images/armoniche_dom_freq.png, id=748, 624.83438pt x 351.56343pt>
+Package pdftex.def Info: images/onda_sin.png  used on input line 666.
+(pdftex.def)             Requested size: 318.66948pt x 220.82016pt.
+ [45 <./images/7f_0.png> <./images/onda_sin.png>]
+<images/armoniche_dom_freq.png, id=847, 624.83438pt x 351.56343pt>
 File: images/armoniche_dom_freq.png Graphic file (type png)
 <use images/armoniche_dom_freq.png>
-Package pdftex.def Info: images/armoniche_dom_freq.png  used on input line 533.
+Package pdftex.def Info: images/armoniche_dom_freq.png  used on input line 702.
 (pdftex.def)             Requested size: 364.19667pt x 204.92079pt.
- [43 <./images/armoniche_dom_freq.png>] [44] [45] [46]
-<images/piano_argand_gauss.png, id=770, 462.97969pt x 336.50719pt>
+ [46 <./images/armoniche_dom_freq.png>] [47] [48] [49]
+<images/piano_argand_gauss.png, id=870, 462.97969pt x 336.50719pt>
 File: images/piano_argand_gauss.png Graphic file (type png)
 <use images/piano_argand_gauss.png>
-Package pdftex.def Info: images/piano_argand_gauss.png  used on input line 758.
+Package pdftex.def Info: images/piano_argand_gauss.png  used on input line 933.
 (pdftex.def)             Requested size: 318.66948pt x 231.62024pt.
- [47 <./images/piano_argand_gauss.png>] [48]) [49] (main.aux)
+ [50 <./images/piano_argand_gauss.png>]
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 1002.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 1002.
+
+[51] [52] [53]
+<images/coeff_esp.png, id=921, 519.44063pt x 480.29437pt>
+File: images/coeff_esp.png Graphic file (type png)
+<use images/coeff_esp.png>
+Package pdftex.def Info: images/coeff_esp.png  used on input line 1242.
+(pdftex.def)             Requested size: 318.66948pt x 294.65007pt.
+<images/rel_biunivoca_dom.png, id=922, 709.90219pt x 474.27188pt>
+File: images/rel_biunivoca_dom.png Graphic file (type png)
+<use images/rel_biunivoca_dom.png>
+Package pdftex.def Info: images/rel_biunivoca_dom.png  used on input line 1251.
+(pdftex.def)             Requested size: 455.24411pt x 304.14809pt.
+ [54 <./images/coeff_esp.png>] [55 <./images/rel_biunivoca_dom.png>] [56]
+<images/trasformata_e_anti.png, id=944, 1606.0pt x 869.2475pt>
+File: images/trasformata_e_anti.png Graphic file (type png)
+<use images/trasformata_e_anti.png>
+Package pdftex.def Info: images/trasformata_e_anti.png  used on input line 1360.
+(pdftex.def)             Requested size: 455.24411pt x 246.39848pt.
+ [57 <./images/trasformata_e_anti.png>] [58]
+<images/DTFT.png, id=964, 491.58656pt x 229.60782pt>
+File: images/DTFT.png Graphic file (type png)
+<use images/DTFT.png>
+Package pdftex.def Info: images/DTFT.png  used on input line 1539.
+(pdftex.def)             Requested size: 318.66948pt x 148.84741pt.
+ [59 <./images/DTFT.png>]
+<images/DTFT_periodica.png, id=976, 559.33969pt x 193.47281pt>
+File: images/DTFT_periodica.png Graphic file (type png)
+<use images/DTFT_periodica.png>
+Package pdftex.def Info: images/DTFT_periodica.png  used on input line 1573.
+(pdftex.def)             Requested size: 318.66948pt x 110.23045pt.
+ [60 <./images/DTFT_periodica.png>] [61] [62]) [63] [64] (main.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-03-20>
  ***********
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: CE261FD90A61E5FC3D604C021AB08C50;14961.
+(rerunfilecheck)             Checksum: 0E3B828551B671AFD905B8CF64D7FB6D;18774.
  ) 
 Here is how much of TeX's memory you used:
- 41312 strings out of 467691
- 931726 string characters out of 5414987
- 1470502 words of memory out of 5000000
- 69285 multiletter control sequences out of 15000+600000
- 710420 words of font info for 200 fonts, out of 8000000 for 9000
+ 41491 strings out of 467691
+ 934828 string characters out of 5414987
+ 1471953 words of memory out of 5000000
+ 69354 multiletter control sequences out of 15000+600000
+ 710748 words of font info for 204 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  84i,11n,94p,1109b,2054s stack positions out of 10000i,1000n,20000p,200000b,200000s
-<C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx10.pfb><C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx12.pfb><C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmex10.pfb><C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi10.pfb><C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi12.pfb><C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi6.pfb><C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi8.pfb><C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr10.pfb><C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr12.pfb><C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr17.pfb><C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr6.pfb><C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr8.pfb><C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmri12.pfb><C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy10.pfb><C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy8.pfb><C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/symbols/msbm10.pfb>
-Output written on main.pdf (49 pages, 4357731 bytes).
+<C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx10.pfb><C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx12.pfb><C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmex10.pfb><C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi10.pfb><C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi12.pfb><C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi6.pfb><C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi8.pfb><C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr10.pfb><C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr12.pfb><C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr17.pfb><C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr6.pfb><C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr8.pfb><C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmri12.pfb><C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy10.pfb><C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy6.pfb><C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy8.pfb><C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/symbols/msbm10.pfb>
+Output written on main.pdf (64 pages, 4705135 bytes).
 PDF statistics:
- 938 PDF objects out of 1000 (max. 8388607)
- 264 named destinations out of 1000 (max. 500000)
- 45843 words of extra memory for PDF output out of 51595 (max. 10000000)
+ 1188 PDF objects out of 1200 (max. 8388607)
+ 366 named destinations out of 1000 (max. 500000)
+ 45983 words of extra memory for PDF output out of 51595 (max. 10000000)
 
