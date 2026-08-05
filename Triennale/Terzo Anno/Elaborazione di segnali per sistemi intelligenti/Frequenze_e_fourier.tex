@@ -150,6 +150,8 @@ La serie di Fourier permette di rappresentare un segnale periodico continuo
 come somma delle sue componenti armoniche, ovvero come combinazione di funzioni
 seno e coseno a diverse frequenze.
 
+\subsubsection{Definizione della Serie di Fourier}
+
 Consideriamo un segnale periodico $f(x)$ avente periodo $N$. La serie di Fourier
 in forma trigonometrica è definita come:
 
@@ -308,7 +310,7 @@ di variazione della fase del segnale sinusoidale associato.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.8\textwidth]{images/coefficienti.png}
+    \includegraphics[width=0.7\textwidth]{images/coefficienti.png}
     \caption{Rappresentazione dei coefficienti della serie di Fourier.}
     \label{fig:coefficienti_fourier}
 \end{figure}
@@ -1270,6 +1272,8 @@ mantiene le informazioni su entrambi i domini.
 La trasformata di Fourier è un'estensione della serie di Fourier, che permette
 di analizzare segnali periodici e non periodici.
 
+\subsubsection{Definizione della trasformata di Fourier}
+
 Mentre la serie di Fourier rappresenta un segnale periodico come una somma di
 componenti sinusoidali a frequenze discrete, la trasformata di Fourier consente
 di rappresentare un segnale continuo e non periodico come un integrale continuo
@@ -1486,6 +1490,8 @@ La trasformata a tempo discreto di Fourier (Discrete-Time Fourier Transform,
 DTFT) permette di analizzare segnali discreti, ottenuti campionando un segnale
 continuo, e di rappresentarli nel dominio della frequenza.
 
+\subsubsection{Definizione della DTFT}
+
 Partendo dalla definizione della trasformata di Fourier continua:
 
 \begin{equation}
@@ -1608,14 +1614,19 @@ e^{-j\frac{2\pi}{N}ui}
 
 La trasformata risulta quindi periodica: lo spettro è costituito da infinite
 repliche identiche che si ripetono ogni $N$ unità di frequenza normalizzata.
-
 \subsection{Trasformata discreta di Fourier (DFT)}
 
 La trasformata discreta di Fourier (Discrete Fourier Transform, DFT)
-è un caso particolare della DTFT, in cui anche il dominio della frequenza
-viene campionato. In questo modo, una sequenza discreta di $M$ campioni
-nel dominio spaziale viene trasformata in una sequenza discreta di $M$
-campioni nel dominio della frequenza:
+è una versione campionata della trasformata discreta di Fourier nel tempo
+(DTFT). A differenza della DTFT, che produce uno spettro continuo e periodico
+in frequenza, la DFT considera un numero finito di campioni nel dominio
+discreto e valuta lo spettro in un insieme finito di frequenze discrete.
+
+\subsubsection{Definizione della DFT}
+
+Data una funzione continua $f(x)$ definita nel dominio spaziale, il
+campionamento con passo $\Delta x$ permette di ottenere una sequenza discreta
+di $M$ campioni:
 
 \begin{equation}
 f[x]=f(x_0+x\Delta x),

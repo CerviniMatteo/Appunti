@@ -1,5 +1,5 @@
 # Fdb version 4
-["pdflatex"] 1785962881.72357 "c:/Users/matte/Documents/Magistrale/Triennale/Terzo Anno/Elaborazione di segnali per sistemi intelligenti/main.tex" "main.pdf" "main" 1785962886.96051 0
+["pdflatex"] 1785963384.54392 "c:/Users/matte/Documents/Magistrale/Triennale/Terzo Anno/Elaborazione di segnali per sistemi intelligenti/main.tex" "main.pdf" "main" 1785963389.85551 0
   "C:/Users/matte/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map" 1785865491 81088 29d6fa367ac022d1b69251d68c0742e6 ""
   "C:/Users/matte/AppData/Local/MiKTeX/miktex/data/le/pdftex/pdflatex.fmt" 1777568151 13350272 bc0c1cc9caf4057c7ef93ad917b0ff34 ""
   "C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-ec.enc" 1256929440 2375 baa924870cfb487815765f9094cf3728 ""
@@ -251,7 +251,7 @@
   "C:/Users/matte/AppData/Local/Programs/MiKTeX/tex/latex/tools/calc.sty" 1761901070 10374 2ffd4f27c7f90b8a300608069537743c ""
   "C:/Users/matte/AppData/Local/Programs/MiKTeX/tex/latex/url/url.sty" 1388490452 12796 8edb7d69a20b857904dd0ea757c14ec9 ""
   "C:/Users/matte/AppData/Local/Programs/MiKTeX/tex/latex/xcolor/xcolor.sty" 1729265222 55384 b454dec21c2d9f45ec0b793f0995b992 ""
-  "Frequenze_e_fourier.tex" 1785962879 57097 9c59630d1c09f78278f88335d78ea564 ""
+  "Frequenze_e_fourier.tex" 1785963383 57502 d7e680027aaffed742cbed15d846836c ""
   "Segnali.tex" 1785933976 44623 7860c1c286a92382b0c1c17e6c04e3db ""
   "c:/Users/matte/Documents/Magistrale/Triennale/Terzo Anno/Elaborazione di segnali per sistemi intelligenti/main.tex" 1785934906 1545 cd2b250a6aa056785e88b185bf27552d ""
   "images/3f_0.png" 1785936847 64456 36c485c7f35964bb2b8fc476ad9b40a2 ""
@@ -294,10 +294,10 @@
   "images/trasformata_e_anti.png" 1785954690 112763 cb264fea9268d7734dcd6d0f1b25e488 ""
   "images/traslazione_anticipo.png" 1785864756 37435 f4967f044fd1f3ecd2030673fb2ef3c5 ""
   "images/traslazione_ritardo.png" 1785864590 39046 4afcefe3217ce63337ec001c1c2f6b9c ""
-  "main.aux" 1785962886 26404 bb8dfe7865a7e4e8458bdcf77c469a7b "pdflatex"
-  "main.out" 1785962886 18774 0e3b828551b671afd905b8cf64d7fb6d "pdflatex"
+  "main.aux" 1785963389 27047 a2ee7b01a1b515c2afa3c5acdd9e1c5e "pdflatex"
+  "main.out" 1785963389 19667 3efaee6a65bf60e02b37119fea0883dc "pdflatex"
   "main.tex" 1785934906 1545 cd2b250a6aa056785e88b185bf27552d ""
-  "main.toc" 1785962886 8976 49dcb8277b0228a607763715b4356e77 "pdflatex"
+  "main.toc" 1785963389 9401 f5bd2411b1de3118ce962ae96db89745 "pdflatex"
   (generated)
   "main.aux"
   "main.log"
