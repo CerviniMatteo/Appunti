@@ -1,1 +1,887 @@
-\section{Frequenze e Trasformata di Fourier}
+\section{Analisi delle frequenze e della trasformata di Fourier}
+
+Introduciamo il concetto di frequenza e la trasformata di Fourier,
+strumenti fondamentali per l'analisi dei segnali.
+
+La frequenza rappresenta il numero di oscillazioni che un segnale compie
+nell'unità di tempo ed è misurata in Hertz (Hz).
+
+La trasformata di Fourier consente di scomporre un segnale nelle sue
+componenti sinusoidali, ciascuna caratterizzata da una determinata
+frequenza, ampiezza e fase, facilitando così l'analisi del suo contenuto
+spettrale.
+
+\subsection{Analisi di Fourier}
+
+L'analisi di Fourier è una tecnica matematica che permette di rappresentare
+un segnale come somma di sinusoidi di diverse frequenze, ampiezze e fasi.
+
+Nel caso dei segnali periodici si utilizza la serie di Fourier, mentre per i
+segnali non periodici si utilizza la trasformata di Fourier. Affinché la
+trasformata esista, il segnale deve soddisfare opportune condizioni di
+integrabilità.
+
+L'analisi di Fourier permette di passare dal dominio del tempo (o dello
+spazio) al dominio della frequenza, ottenendo una rappresentazione che
+evidenzia il contributo delle diverse componenti armoniche che costituiscono
+il segnale.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{images/spazio_frequenza.png}
+    \caption{Rappresentazione di un segnale nel dominio del tempo e della frequenza.}
+\end{figure}
+
+L'obiettivo dell'analisi in frequenza è studiare il contributo di ciascuna
+componente sinusoidale alla formazione del segnale complessivo.
+
+Nel dominio della frequenza le componenti sono ordinate dalla frequenza più
+bassa alla più alta. La componente a frequenza nulla ($f = 0$), detta
+\textbf{componente continua (DC)}, rappresenta il valore medio del segnale.
+Le altre componenti descrivono invece le variazioni del segnale attorno a
+tale valore medio.
+
+L'importanza di una determinata frequenza è rappresentata dall'ampiezza della
+relativa componente spettrale: maggiore è l'ampiezza, maggiore è il contributo
+di quella frequenza alla ricostruzione del segnale.
+
+In molti segnali reali gran parte dell'energia è concentrata nelle basse
+frequenze, mentre le componenti ad alta frequenza descrivono variazioni più
+rapide e dettagli fini. Tuttavia, questo comportamento non costituisce una
+regola generale e dipende dalla natura del segnale analizzato.
+
+\subsection{Alte e basse frequenze nelle immagini}
+
+Il concetto di frequenza non si applica solamente ai segnali nel tempo, ma
+anche alle immagini. In questo caso si parla di \textbf{frequenze spaziali},
+che descrivono quanto rapidamente varia l'intensità dei pixel nello spazio.
+
+Le \textbf{basse frequenze} rappresentano variazioni lente e graduali dei
+colori e della luminosità. Esse descrivono la struttura generale
+dell'immagine, le forme principali e le superfici uniformi.
+
+Le \textbf{alte frequenze}, invece, corrispondono a variazioni molto rapide
+tra pixel adiacenti e descrivono dettagli fini, bordi, texture e piccoli
+particolari.
+
+% ------------------------------------------------------------------
+% IMMAGINE 1: BOA / TANICA
+% ------------------------------------------------------------------
+\subsubsection{Immagine: Tanica su Superficie Acquatica}
+\begin{itemize}
+    \item \textbf{Basse Frequenze (Predominanti):} Corrispondono alle ampie superfici uniformi dell'acqua scura e ai blocchi cromatici omogenei dei due oggetti gialli. Rappresentano la struttura globale, la luminanza media e lo sfondo della scena.
+    \item \textbf{Alte Frequenze:} Localizzate in corrispondenza dei contorni netti delle taniche, del riflesso speculare sull'acqua, delle sottili increspature della superficie marina e del filo/sagola pendente in basso a destra.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{images/tanica.png}
+    \caption{Immagine di una tanica su superficie acquatica, con evidenza delle componenti a basse e alte frequenze.}
+\end{figure}
+
+% ------------------------------------------------------------------
+% IMMAGINE 2: FOGLIA DI PALMA
+% ------------------------------------------------------------------
+\subsubsection{Immagine: Ventaglio di Foglia di Palma}
+\begin{itemize}
+    \item \textbf{Basse Frequenze:} Determinate dalla tonalit\`a generale di verde e dalla variazione graduale di illuminazione che attraversa la foglia dal centro verso la periferia.
+    \item \textbf{Alte Frequenze (Periodiche e Strutturate):} Presentano una forte \textbf{periodicit\`a spaziale}. I rapidi passaggi di contrasto tra luce e ombra prodotti dai segmenti pieghettati e dalle nervature generano componenti ad alta frequenza molto marcate, orientate prevalentemente in direzione ortogonale allo sviluppo delle venature.
+\end{itemize}
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.3\textwidth]{images/foglia.png}
+    \caption{Immagine di una foglia di palma, con evidenza delle componenti a basse e alte frequenze.}
+\end{figure}
+
+
+% ------------------------------------------------------------------
+% IMMAGINE 3: PELUCHE COLORATI
+% ------------------------------------------------------------------
+\subsubsection{Immagine: Vetrina con Peluche e Cuscini}
+\begin{itemize}
+    \item \textbf{Basse Frequenze:} Limitate ai volumi di base e alle campiture di colore uniforme dei singoli orsetti (blu, verde, giallo, rosso, viola).
+    \item \textbf{Alte Frequenze (Dominanti):} La scena presenta un'elevata \textbf{complessit\`a e variabilit\`a spaziale}. L'elevato numero di bordi, i dettagli dei pupazzi, le pieghe dei tessuti, le trame dei cuscini e i punti luce decorativi generano una ricca concentrazione di alte frequenze distribuite in tutte le direzioni.
+\end{itemize}
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth, trim=16 0 16 0, clip]{images/peluche.png}
+    \caption{Immagine di una vetrina con peluche e cuscini, con evidenza delle componenti a basse e alte frequenze.}
+\end{figure}
+
+
+% ------------------------------------------------------------------
+% IMMAGINE 4: EDIFICI URBANI
+% ------------------------------------------------------------------
+\subsubsection{Immagine: Facciata di Edifici con Portici e Balconi}
+\begin{itemize}
+    \item \textbf{Basse Frequenze:} Presenti nelle grandi superfici piane delle pareti e degli intonaci dei palazzi, che rappresentano le componenti a variazione lenta dell'immagine.
+    \item \textbf{Alte Frequenze (Orientate):} Fortemente \textbf{orientate lungo le direzioni cartesiane} (verticale e orizzontale). Sviluppate dai dettagli geometrici come i bordi delle finestre, i listelli delle persiane, le ringhiere in ferro battuto, i lampioncini e gli archi del porticato.
+\end{itemize}
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{images/muri.png}
+    \caption{Immagine di una facciata di edifici con portici e balconi, con evidenza delle componenti a basse e alte frequenze.}
+\end{figure}
+
+\subsection{Rappresentazione in serie di Fourier}
+
+Ogni funzione periodica a quadrato sommabile (ovvero con energia finita
+nell'intervallo di un periodo) può essere rappresentata come una somma infinita
+di funzioni seno e coseno, ovvero come combinazione di funzioni armoniche.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{images/comb_arm.png}
+    \caption{Esempio di combinazione di funzioni armoniche per ottenere un segnale periodico}
+\end{figure}
+
+Questa rappresentazione prende il nome di \textbf{serie di Fourier} e permette
+di scomporre un segnale periodico nelle sue componenti fondamentali in frequenza.
+
+\subsection{Serie di Fourier}
+
+La serie di Fourier permette di rappresentare un segnale periodico continuo
+come somma delle sue componenti armoniche, ovvero come combinazione di funzioni
+seno e coseno a diverse frequenze.
+
+Consideriamo un segnale periodico $f(x)$ avente periodo $N$. La serie di Fourier
+in forma trigonometrica è definita come:
+
+\begin{equation}
+f(x) = \frac{a_0}{2} +
+\sum_{k=1}^{\infty}
+\left[
+a_k \cos\left(\frac{2\pi}{N}kx\right)
++
+b_k \sin\left(\frac{2\pi}{N}kx\right)
+\right]
+\end{equation}
+
+dove $a_0$, $a_k$ e $b_k$ sono i coefficienti di Fourier che determinano
+l'ampiezza delle componenti armoniche del segnale, mentre $k$ rappresenta
+l'indice dell'armonica considerata.
+
+Confrontando questa espressione con quella di un generico segnale sinusoidale:
+
+\begin{equation}
+A(t)=A_{med}\cos(2\pi ft+\phi)
+\end{equation}
+
+si osserva che la frequenza fondamentale del segnale è:
+
+\begin{equation}
+f_0=\frac{1}{N}
+\end{equation}
+
+dove $N$ rappresenta il periodo del segnale.
+
+Le componenti armoniche hanno frequenze multiple della frequenza fondamentale:
+
+\begin{equation}
+f_k=k\cdot f_0=k\cdot\frac{1}{N}
+\end{equation}
+
+dove $k$ indica l'ordine dell'armonica e determina il numero di oscillazioni
+presenti all'interno del periodo del segnale.
+
+Di conseguenza possiamo riscrivere la serie di Fourier in termini della
+frequenza fondamentale:
+
+\begin{equation}
+f(x) = \frac{a_0}{2} +
+\sum_{k=1}^{\infty}
+\left[
+a_k \cos(2\pi f_0kx)
++
+b_k \sin(2\pi f_0kx)
+\right]
+\end{equation}
+
+\begin{figure}
+    \centering
+    \begin{minipage}{0.55\textwidth}
+        \centering
+        \includegraphics[width=\textwidth, trim=0 5 0 0, clip]{images/periodo.png}
+    \end{minipage}%
+    \hfill
+    {\color{red}$\Rightarrow$}
+    \hfill
+    \begin{minipage}{0.4\textwidth}
+        \centering
+        \includegraphics[width=\textwidth, trim=0 0 0 30, clip]{images/serie_f.png}
+    \end{minipage}
+    \caption{Rappresentazione di un segnale periodico e della sua serie di Fourier.}
+\end{figure}
+
+È inoltre importante definire a cosa corrispondono i vari coefficienti della
+serie di Fourier.
+
+Il coefficiente $a_0$ rappresenta la componente continua (DC) del segnale ed è
+definito come il valore medio del segnale:
+
+\begin{equation}
+a_0 =
+\frac{1}{N}
+\int_{-\frac{N}{2}}^{\frac{N}{2}} f(x)\,dx
+\end{equation}
+
+Il coefficiente $a_k$ rappresenta invece l'ampiezza della componente coseno
+associata alla frequenza $f_k$ ed è definito come:
+
+\begin{equation}
+a_k =
+\frac{2}{N}
+\int_{-\frac{N}{2}}^{\frac{N}{2}}
+f(x)
+\cos\left(2\pi f_0kx\right)
+dx
+\end{equation}
+
+mentre il coefficiente $b_k$ rappresenta l'ampiezza della componente seno
+associata alla frequenza $f_k$ ed è definito come:
+
+\begin{equation}
+b_k =
+\frac{2}{N}
+\int_{-\frac{N}{2}}^{\frac{N}{2}}
+f(x)
+\sin\left(2\pi f_0kx\right)
+dx
+\end{equation}
+
+Nel caso della serie di Fourier applicata a segnali periodici, la
+rappresentazione è definita come una sommatoria infinita rispetto all'indice
+$k$. Questo avviene perché le frequenze coinvolte non assumono valori
+arbitrari su un dominio continuo, ma sono multipli interi della frequenza
+fondamentale.
+
+Nel dominio delle frequenze si ottiene quindi una rappresentazione discreta,
+formata dalle armoniche:
+
+\[
+f_k=kf_0
+\]
+
+mentre il calcolo dei coefficienti $a_0$, $a_k$ e $b_k$ viene effettuato
+attraverso un integrale sul dominio continuo della variabile $x$.
+
+I coefficienti della serie di Fourier sono quindi costanti che determinano il
+peso delle diverse componenti armoniche e permettono di ottenere una
+rappresentazione discreta in frequenza del segnale periodico originale.
+
+La serie di Fourier descrive quindi un segnale continuo nel dominio del tempo
+attraverso una combinazione lineare di funzioni armoniche, ciascuna
+caratterizzata da una determinata frequenza e ampiezza.
+
+La relazione:
+
+\begin{equation}
+\omega_k = 2\pi f_k = \frac{2\pi}{N}k
+\end{equation}
+
+rappresenta la pulsazione angolare della $k$-esima armonica, ovvero la velocità
+di variazione della fase del segnale sinusoidale associato.
+
+Da notare che non tutte le frequenze armoniche sono necessariamente presenti
+in un segnale periodico: alcune componenti possono avere coefficiente nullo,
+mentre altre possono avere ampiezza molto piccola e risultare trascurabili
+nella ricostruzione del segnale.
+
+Anche se teoricamente un segnale periodico è formato da un numero infinito di
+armoniche multiple della frequenza fondamentale, nella pratica solo un numero
+limitato di componenti contribuisce in maniera significativa alla sua
+ricostruzione.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{images/coefficienti.png}
+    \caption{Rappresentazione dei coefficienti della serie di Fourier.}
+\end{figure}
+
+L'analisi di Fourier tramite la serie di Fourier permette quindi di scomporre
+un segnale periodico nelle sue componenti fondamentali, evidenziando due
+caratteristiche principali: la frequenza e l'ampiezza.
+
+In questo modo è possibile conoscere quali frequenze compongono il segnale e
+l'importanza relativa di ciascuna componente in base alla propria ampiezza.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{images/tempo_vs_freq.png}
+    \caption{Rappresentazione di un segnale nel dominio del tempo e della frequenza.}
+\end{figure}
+
+\subsection{Fourier e i suoni}
+
+I suoni elementari, chiamati anche \textbf{suoni puri}, hanno un andamento
+sinusoidale e sono caratterizzati da una singola frequenza.
+Una sinusoide ideale è definita per un intervallo temporale infinito,
+ovvero da $-\infty$ a $+\infty$, poiché un segnale periodico continua a
+ripetersi indefinitamente nel tempo.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.4\textwidth]{images/suono.png}
+    \caption{Rappresentazione di un suono non puro.}
+\end{figure}
+
+Tuttavia, la maggior parte dei suoni presenti in natura non presenta un
+andamento puramente sinusoidale. I suoni reali sono infatti caratterizzati da
+forme d'onda più complesse, ottenute dalla sovrapposizione di più componenti
+sinusoidali.
+
+Un suono puro contiene quindi una sola frequenza, mentre un suono complesso è
+costituito dalla somma di più sinusoidi aventi frequenze differenti e ampiezze
+diverse.
+
+Attraverso la serie di Fourier è possibile scomporre un segnale periodico
+complesso nelle sue componenti armoniche fondamentali. Ogni componente è una
+sinusoide caratterizzata da una determinata frequenza e da un determinato peso,
+rappresentato dal coefficiente di Fourier associato.
+
+Nel caso di un segnale periodico, le frequenze presenti sono multipli interi
+della frequenza fondamentale:
+
+\begin{equation}
+f_k=kf_0
+\end{equation}
+
+dove $f_0$ rappresenta la frequenza fondamentale e $k$ indica l'ordine
+dell'armonica.
+
+La frequenza fondamentale determina principalmente l'altezza percepita del
+suono, mentre il contributo delle armoniche superiori determina il timbro,
+ovvero la caratteristica che permette di distinguere suoni prodotti da sorgenti
+diverse anche quando hanno la stessa frequenza fondamentale.
+
+Un suono può quindi essere interpretato come una combinazione lineare di
+armoniche sinusoidali, ciascuna con una propria ampiezza e fase, che sommate
+ricostruiscono la forma d'onda originale.
+\subsubsection{Suono complesso - Onda quadra}
+
+Un'onda quadra con periodo $T = 5\text{ ms}$ può essere ottenuta sommando onde
+sinusoidali di opportuna frequenza, ampiezza e fase:
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}
+    % Sovrapposizione dell'immagine con nodo scalato
+    \node[anchor=south west, inner sep=0] (image) at (0,0) 
+    {\includegraphics[width=0.6\linewidth]{images/onda_quadra.png}};
+    
+    \begin{scope}[x={(image.south east)}, y={(image.north west)}]
+
+      % 1. AMPIEZZA (Rosso) -> Dalla linea zero (0) al picco positivo (80)
+      \draw[red, thick, <->, >=Stealth] (0.3, 0.43) -- (0.3, 0.83)
+        node[midway, right=1.4pt, font=\small\bfseries] {Ampiezza ($A$)};
+      \draw[red, dashed] (0.25, 0.42) -- (0.42, 0.42);
+
+      % 2. PERIODO e FREQUENZA (Blu)
+      \draw[blue, thick, <->, >=Stealth] (0.25, 0.86) -- (0.61, 0.86)
+        node[midway, above=2.1pt, font=\small\bfseries] {Periodo ($T = 5\text{ ms}$)};
+
+      \node[anchor=west, font=\small\bfseries, blue] at (0.65, 0.92)
+      {\color{orange} Frequenza ($f = 200\text{ Hz}$)};
+
+      % Linee guida verticali
+      \draw[blue, dotted, ultra thick] (0.25, 0.77) -- (0.25, 0.87);
+      \draw[blue, dotted, ultra thick] (0.61, 0.77) -- (0.61, 0.87);
+
+      % 3. FASE INIZIALE
+      \draw[green!60!black, thick] (0.254,0.365) circle (0.15cm);
+      \node[green!60!black, font=\small\bfseries, align=left, anchor=west]
+      at (0.14, 0.2) {Fase iniziale\\($t=0$)};
+
+    \end{scope}
+  \end{tikzpicture}
+  \caption{Onda quadra con indicazione di Ampiezza, Periodo e Fase.}
+\end{figure}
+
+
+Il primo e più rilevante contributo armonico è dato dalla sinusoide a frequenza
+fondamentale $f_0 = 200\text{ Hz}$, che determina il tono del suono percepito.
+Per costruire un'onda quadra sono necessarie anche altre componenti armoniche,
+caratterizzate da frequenze multiple della fondamentale.
+
+Queste componenti hanno frequenze:
+
+\[
+f_k = kf_0
+\]
+
+dove $k$ rappresenta l'indice dell'armonica. Nel caso dell'onda quadra ideale,
+però, non sono presenti tutte le armoniche, ma solamente quelle dispari:
+
+\[
+k = 1,3,5,7,\dots
+\]
+
+Questo significa che le armoniche pari non contribuiscono alla formazione
+dell'onda quadra, mentre quelle dispari determinano la caratteristica forma
+del segnale.
+
+Il motivo è legato alla simmetria dell'onda quadra ideale: essendo una funzione
+dispari, la sua serie di Fourier contiene solamente componenti sinusoidali.
+Di conseguenza, i coefficienti delle armoniche pari risultano nulli, lasciando
+solamente le armoniche dispari.
+
+Le prime componenti armoniche hanno quindi frequenza:
+
+\[
+f_1 = 1\cdot f_0 = 200\text{ Hz}
+\]
+
+\[
+f_3 = 3\cdot f_0 = 600\text{ Hz}
+\]
+
+\[
+f_5 = 5\cdot f_0 = 1000\text{ Hz} = 1\text{ kHz}
+\]
+
+\[
+f_7 = 7\cdot f_0 = 1400\text{ Hz} = 1.4\text{ kHz}
+\]
+
+e così via.
+
+La presenza di queste componenti armoniche superiori determina la caratteristica
+forma dell'onda quadra: più armoniche vengono aggiunte, più la ricostruzione del
+segnale si avvicina alla forma ideale.
+
+
+Se sommiamo la fondamentale $f_0$ alla terza armonica $3f_0 = f_3$, otteniamo
+un'onda che inizia a somigliare a un'onda quadra, ma con un andamento ancora
+piuttosto smussato:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{images/3f_0.png}
+    \caption{Rappresentazione dell'onda quadra ottenuta sommando
+    le prime due armoniche: $f_0$ e $3f_0$.}
+\end{figure}
+
+
+Man mano che aggiungiamo altre armoniche, come $5f_0$ e $7f_0$, la forma dell'onda
+diventa sempre più simile a quella di un'onda quadra ideale e quindi
+l'approssimazione migliora notevolmente:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{images/7f_0.png}
+    \caption{Rappresentazione dell'onda quadra ottenuta sommando
+    le armoniche $f_0$, $3f_0$, $5f_0$ e $7f_0$.}
+\end{figure}
+
+
+All'aumentare del numero di armoniche considerate, la forma dell'onda quadra
+diventa sempre più precisa e vicina a quella ideale.
+
+Se osserviamo la rappresentazione del segnale nel dominio della frequenza,
+possiamo notare come siano presenti solamente le armoniche dispari, con ampiezza
+decrescente all'aumentare della frequenza, mentre le armoniche pari risultano
+assenti.
+
+La seguente immagine mostra il comportamento delle componenti sinusoidali al
+variare della frequenza e mette in evidenza la presenza delle armoniche dispari
+con ampiezza decrescente:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{images/onda_sin.png}
+    \caption{Rappresentazione dell'onda quadra nel dominio della frequenza,
+    con evidenza delle armoniche dispari presenti e delle armoniche pari assenti.}
+\end{figure}
+
+
+In una rappresentazione matematica ideale, l'onda quadra può essere ricostruita
+esattamente sommando un numero infinito di armoniche.
+
+Tuttavia, nei sistemi reali è possibile utilizzare solamente un numero finito
+di componenti armoniche. Per questo motivo la forma ottenuta sarà sempre
+un'approssimazione dell'onda quadra ideale.
+
+Aggiungendo progressivamente armoniche superiori:
+
+\[
+\frac{\sin(9x)}{9},\frac{\sin(11x)}{11},
+\frac{\sin(13x)}{13},\dots
+\]
+
+la ricostruzione diventa sempre più precisa. 
+Quindi un'onda quadra reale non sarà mai perfettamente ideale, ma sarà sempre
+una sua approssimazione ottenuta tramite un numero limitato di armoniche.
+\subsubsection{Spettro di un suono complesso}
+
+Un'onda quadra è un esempio di suono complesso, poiché è composta da più
+componenti armoniche. Lo spettro del segnale permette di visualizzare le
+frequenze presenti nel suono e le relative ampiezze in un dominio discreto.
+
+La seguente immagine mostra la frequenza fondamentale nel dominio del tempo e
+nel dominio della frequenza, e successivamente lo spettro completo dell'onda
+quadra, dove sono presenti le armoniche superiori fino alla settima armonica,
+ovvero le componenti $f_0$, $3f_0$, $5f_0$ e $7f_0$.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{images/armoniche_dom_freq.png}
+    \caption{Rappresentazione dello spettro di un suono complesso (onda quadra).}
+\end{figure}
+
+L'immagine mostra come il primo grafico, relativo alla sola frequenza
+fondamentale nel dominio del tempo, corrisponda nel dominio delle frequenze a
+un unico picco, avente frequenza $f_0$ e ampiezza massima pari a $A=100$.
+
+Il secondo grafico rappresenta invece lo spettro dell'onda quadra completa,
+ottenuta sommando le armoniche dispari fino alla settima armonica. Sono quindi
+presenti i picchi corrispondenti alle frequenze:
+
+\[
+f_0 = 0.2\text{ kHz}
+\]
+
+\[
+3f_0 = 0.6\text{ kHz}
+\]
+
+\[
+5f_0 = 1.0\text{ kHz}
+\]
+
+\[
+7f_0 = 1.4\text{ kHz}
+\]
+
+con ampiezze progressivamente decrescenti:
+
+\[
+A_1 = 100
+\]
+
+\[
+A_3 = \frac{100}{3} \approx 33.3
+\]
+
+\[
+A_5 = \frac{100}{5} = 20
+\]
+
+\[
+A_7 = \frac{100}{7} \approx 14.3
+\]
+
+Questo mostra una caratteristica fondamentale dell'onda quadra: le armoniche
+superiori hanno frequenza crescente ma ampiezza sempre più piccola. Lo spettro
+presenta quindi solamente armoniche dispari, con un decadimento dell'ampiezza
+proporzionale all'inverso dell'indice armonico.
+
+\paragraph{Rappresentazione tramite delta discreta}
+
+Nel dominio delle frequenze discrete, ogni componente armonica può essere
+rappresentata come un impulso discreto, ovvero una delta di Kronecker.
+
+Essa permette di indicare la presenza di una componente solamente in una
+specifica posizione dello spettro discreto.
+
+Ogni armonica dell'onda quadra può quindi essere rappresentata come:
+
+\[
+X[k] = A_k \delta[k-k_k]
+\]
+
+dove $k_k$ rappresenta l'indice della posizione corrispondente all'armonica
+$f_k$, mentre $A_k$ rappresenta la sua ampiezza.
+
+Ad esempio, per l'onda quadra considerata, lo spettro contiene contributi
+solamente nelle posizioni:
+
+\[
+k = 1,3,5,7,\dots
+\]
+
+corrispondenti alle frequenze:
+
+\[
+f_0,\;3f_0,\;5f_0,\;7f_0,\dots
+\]
+
+mentre tutte le altre posizioni dello spettro hanno valore nullo.
+
+Questa rappresentazione evidenzia il fatto che un suono complesso periodico è
+costituito dalla somma di un insieme discreto di componenti armoniche.
+
+\subsection{Numeri complessi}
+
+Fino a questo punto abbiamo utilizzato la serie di Fourier per analizzare
+segnali periodici. Tuttavia, la maggior parte dei segnali reali non è
+periodica e quindi non può essere descritta mediante una serie di Fourier.
+
+Per estendere l'analisi anche ai segnali non periodici si introduce la
+trasformata di Fourier, la quale si basa sull'utilizzo dei numeri complessi.
+Prima di introdurre la trasformata è quindi necessario richiamare alcuni
+concetti fondamentali relativi ai numeri complessi.
+
+\subsubsection{Definizione di numero complesso}
+
+Un numero complesso è un numero della forma
+
+\begin{equation}
+z = a + bi
+\end{equation}
+
+dove:
+
+\begin{itemize}
+    \item $a$ rappresenta la parte reale;
+    \item $b$ rappresenta la parte immaginaria;
+    \item $i$ è l'unità immaginaria, definita come
+    \[
+    i^2=-1.
+    \]
+\end{itemize}
+
+Un numero complesso appartiene al campo dei numeri complessi, indicato con
+$\mathbb{C}$, e si scrive
+
+\begin{equation}
+z=a+ib \in \mathbb{C}.
+\end{equation}
+
+Il campo dei numeri complessi rappresenta un'estensione del campo dei numeri
+reali $\mathbb{R}$. Mentre un numero reale è identificato da un unico valore,
+un numero complesso è costituito dall'unione di due componenti indipendenti:
+
+\begin{itemize}
+    \item la \textbf{parte reale} $a$, appartenente all'insieme dei numeri
+    reali $\mathbb{R}$;
+    \item la \textbf{parte immaginaria} $b$, anch'essa appartenente a
+    $\mathbb{R}$, moltiplicata per l'unità immaginaria $i$.
+\end{itemize}
+
+Dal punto di vista matematico, un numero complesso può quindi essere visto come
+una coppia ordinata di numeri reali
+
+\[
+(a,b),
+\]
+
+che viene scritta in forma compatta come
+
+\[
+z=a+ib.
+\]
+
+Le due componenti descrivono due informazioni distinte e indipendenti: la parte
+reale individua la coordinata sull'asse orizzontale, mentre la parte
+immaginaria individua la coordinata sull'asse verticale. In questo modo ogni
+numero complesso può essere rappresentato come un punto del piano, anziché come
+un semplice punto su una retta numerica.
+
+Ogni numero reale appartiene anche al campo dei numeri complessi, poiché può
+essere espresso come
+
+\[
+a=a+i0,
+\]
+
+ossia come un numero complesso avente parte immaginaria nulla.
+
+Analogamente, se la parte reale è nulla,
+
+\[
+z=ib,
+\]
+
+il numero è detto \textbf{puramente immaginario}. Se invece entrambe le
+componenti sono diverse da zero, il numero è detto \textbf{complesso proprio}.
+
+Questa rappresentazione a due componenti è particolarmente importante
+nell'elaborazione dei segnali. Infatti, nella trasformata di Fourier ogni
+coefficiente è un numero complesso, in cui la parte reale e quella immaginaria
+concorrono a descrivere completamente una componente armonica del segnale.
+
+Un numero complesso può essere rappresentato geometricamente nel piano
+complesso, detto anche \textbf{piano di Argand-Gauss}, nel quale:
+
+\begin{itemize}
+    \item l'asse orizzontale rappresenta la parte reale;
+    \item l'asse verticale rappresenta la parte immaginaria.
+\end{itemize}
+
+In questa rappresentazione il numero complesso $z=a+ib$ corrisponde al punto di
+coordinate $(a,b)$.
+
+Oltre alla forma cartesiana, è molto utile rappresentare un numero complesso in
+forma polare, poiché questa mette direttamente in evidenza il modulo e la fase,
+grandezze fondamentali nell'analisi di Fourier.
+
+Il modulo del numero complesso è definito come
+
+\begin{equation}
+|z|=\sqrt{a^2+b^2}=\rho,
+\end{equation}
+
+e rappresenta la distanza del punto dall'origine del piano complesso.
+
+L'angolo formato dal segmento che unisce l'origine al punto $z$ con l'asse reale
+positivo prende invece il nome di \textbf{argomento} (o \textbf{fase}) ed è
+indicato con $\theta$.
+
+Utilizzando modulo e fase, il numero complesso può essere scritto nella forma
+polare:
+
+\begin{equation}
+z=\rho\left(\cos\theta+i\sin\theta\right).
+\end{equation}
+
+Le coordinate cartesiane e quelle polari sono legate dalle relazioni
+
+\begin{equation}
+a=\rho\cos(\theta),
+\qquad
+b=\rho\sin(\theta),
+\qquad
+\theta=\arctan\left(\frac{b}{a}\right).
+\end{equation}
+
+La forma polare è quindi completamente equivalente alla forma cartesiana, ma
+risulta molto più comoda quando si analizzano segnali sinusoidali:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{images/piano_argand_gauss.png}
+    \caption{Rappresentazione di un numero complesso nel piano di Argand-Gauss.}
+\end{figure}
+Infine, la formula di Eulero permette di mettere in relazione le funzioni
+trigonometriche con gli esponenziali complessi.
+
+Partendo dalla forma
+
+\begin{equation}
+e^{i\theta}=\cos\theta+i\sin\theta,
+\end{equation}
+
+e considerando anche l'esponenziale con esponente negativo,
+
+\begin{equation}
+e^{-i\theta}=\cos\theta-i\sin\theta,
+\end{equation}
+
+è possibile ricavare separatamente il coseno e il seno.
+
+Sommando membro a membro le due equazioni si ottiene:
+
+\begin{equation}
+\begin{aligned}
+e^{i\theta}+e^{-i\theta}
+&=(\cos\theta+i\sin\theta)
++(\cos\theta-i\sin\theta)\\
+&=2\cos\theta,
+\end{aligned}
+\end{equation}
+
+da cui segue:
+
+\begin{equation}
+\cos\theta=
+\frac{1}{2}
+\left(e^{i\theta}+e^{-i\theta}\right).
+\end{equation}
+
+Sottraendo invece le due equazioni si ha:
+
+\begin{equation}
+\begin{aligned}
+e^{i\theta}-e^{-i\theta}
+&=(\cos\theta+i\sin\theta)
+-(\cos\theta-i\sin\theta)\\
+&=2i\sin\theta,
+\end{aligned}
+\end{equation}
+
+e quindi:
+
+\begin{equation}
+\sin\theta=
+\frac{1}{2i}
+\left(e^{i\theta}-e^{-i\theta}\right).
+\end{equation}
+
+Le funzioni seno e coseno possono quindi essere espresse interamente mediante
+esponenziali complessi. Per questo motivo la forma polare di un numero
+complesso può essere riscritta nella forma esponenziale compatta:
+
+\begin{equation}
+z=\rho e^{i\theta}=|z|e^{i\theta}.
+\end{equation}
+
+Nel campo dell'elaborazione dei segnali è più comune utilizzare la lettera
+$j$ per indicare l'unità immaginaria, in modo da evitare ambiguità con 
+la corrente elettrica. La proprietà fondamentale dell'unità immaginaria è:
+
+\begin{equation}
+j^2=-1,
+\end{equation}
+
+che equivale alla consueta notazione matematica:
+
+\begin{equation}
+i^2=-1.
+\end{equation}
+
+si ha:
+
+\begin{equation}
+\frac{1}{j}=
+\frac{j}{j^2}
+=
+\frac{j}{-1}
+=
+-j.
+\end{equation}
+
+Pertanto la relazione per il seno può essere riscritta come:
+
+\begin{equation}
+\sin\theta=
+-\frac{j}{2}
+\left(e^{j\theta}-e^{-j\theta}\right).
+\end{equation}
+
+Le formule di Eulero vengono quindi scritte come:
+
+\begin{equation}
+e^{j\theta}=\cos\theta+j\sin\theta,
+\end{equation}
+
+\begin{equation}
+e^{-j\theta}=\cos\theta-j\sin\theta.
+\end{equation}
+
+Di conseguenza, le relazioni precedentemente ricavate diventano:
+
+\begin{equation}
+\cos\theta=
+\frac{1}{2}
+\left(e^{j\theta}+e^{-j\theta}\right),
+\end{equation}
+
+e
+
+\begin{equation}
+\sin\theta=
+-\frac{j}{2}
+\left(e^{j\theta}-e^{-j\theta}\right).
+\end{equation}
+
+Queste relazioni permettono di trasformare una combinazione di seni e coseni
+in una combinazione di esponenziali complessi. Questa proprietà costituisce
+la base della rappresentazione complessa della serie di Fourier.
+
+\subsection{Serie di Fourier attraverso esponenziali complessi}

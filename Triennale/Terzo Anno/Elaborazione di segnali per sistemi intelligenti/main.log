@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.2) (preloaded format=pdflatex 2026.4.30)  4 AUG 2026 21:01
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.2) (preloaded format=pdflatex 2026.4.30)  5 AUG 2026 16:58
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -540,13 +540,21 @@ File: pgfmodulematrix.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 \tikz@expandcount=\count343
  (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibrarytopaths.code.tex
 File: tikzlibrarytopaths.code.tex 2025-08-29 v3.1.11a (3.1.11a)
-))) (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/latex/pgfplots\pgfplots.sty (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplots.revision.tex)
+))) (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibrarycalc.code.tex
+File: tikzlibrarycalc.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+) (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries\pgflibraryarrows.meta.code.tex
+File: pgflibraryarrows.meta.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfarrowinset=\dimen305
+\pgfarrowlength=\dimen306
+\pgfarrowwidth=\dimen307
+\pgfarrowlinewidth=\dimen308
+) (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/latex/pgfplots\pgfplots.sty (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplots.revision.tex)
 Package: pgfplots 2021/05/15 v1.18.1 Data Visualization (1.18.1)
  (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplots.code.tex (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplotscore.code.tex
 \t@pgfplots@toka=\toks50
 \t@pgfplots@tokb=\toks51
 \t@pgfplots@tokc=\toks52
-\pgfplots@tmpa=\dimen305
+\pgfplots@tmpa=\dimen309
 \c@pgfplots@coordindex=\count344
 \c@pgfplots@scanlineindex=\count345
  (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/sys\pgfplotssysgeneric.code.tex)) (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/libs\pgfplotslibrary.code.tex) (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/oldpgfcompatib\pgfplotsoldpgfsupp_loader.code.tex (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries\pgflibraryfpu.code.tex)
@@ -562,24 +570,24 @@ Package pgfplots: loading complementary utilities for your pgf version...
 ) (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/liststructure\pgfplotsdeque.code.tex) (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/util\pgfplotsbinary.code.tex (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/util\pgfplotsbinary.data.code.tex)) (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/util\pgfplotsutil.verb.code.tex) (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/libs\pgflibrarypgfplots.surfshading.code.tex
 \c@pgfplotslibrarysurf@no=\count348
  (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/sys\pgflibrarypgfplots.surfshading.pgfsys-pdftex.def))) (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/util\pgfplotscolormap.code.tex (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/util\pgfplotscolor.code.tex)) (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplotsstackedplots.code.tex) (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplotsplothandlers.code.tex (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplotsmeshplothandler.code.tex (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplotsmeshplotimage.code.tex))) (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplots.scaling.code.tex) (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplotscoordprocessing.code.tex) (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplots.errorbars.code.tex) (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplots.markers.code.tex) (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplotsticks.code.tex) (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplots.paths.code.tex) (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibrarydecorations.code.tex (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgf/modules\pgfmoduledecorations.code.tex
-\pgfdecoratedcompleteddistance=\dimen306
-\pgfdecoratedremainingdistance=\dimen307
-\pgfdecoratedinputsegmentcompleteddistance=\dimen308
-\pgfdecoratedinputsegmentremainingdistance=\dimen309
-\pgf@decorate@distancetomove=\dimen310
+\pgfdecoratedcompleteddistance=\dimen310
+\pgfdecoratedremainingdistance=\dimen311
+\pgfdecoratedinputsegmentcompleteddistance=\dimen312
+\pgfdecoratedinputsegmentremainingdistance=\dimen313
+\pgf@decorate@distancetomove=\dimen314
 \pgf@decorate@repeatstate=\count349
-\pgfdecorationsegmentamplitude=\dimen311
-\pgfdecorationsegmentlength=\dimen312
+\pgfdecorationsegmentamplitude=\dimen315
+\pgfdecorationsegmentlength=\dimen316
 )
 \tikz@lib@dec@box=\box73
 ) (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibrarydecorations.pathmorphing.code.tex (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries/decorations\pgflibrarydecorations.pathmorphing.code.tex)) (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibrarydecorations.pathreplacing.code.tex (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries/decorations\pgflibrarydecorations.pathreplacing.code.tex)) (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/libs\tikzlibrarypgfplots.contourlua.code.tex)
 \pgfplots@numplots=\count350
-\pgfplots@xmin@reg=\dimen313
-\pgfplots@xmax@reg=\dimen314
-\pgfplots@ymin@reg=\dimen315
-\pgfplots@ymax@reg=\dimen316
-\pgfplots@zmin@reg=\dimen317
-\pgfplots@zmax@reg=\dimen318
+\pgfplots@xmin@reg=\dimen317
+\pgfplots@xmax@reg=\dimen318
+\pgfplots@ymin@reg=\dimen319
+\pgfplots@ymax@reg=\dimen320
+\pgfplots@zmin@reg=\dimen321
+\pgfplots@zmax@reg=\dimen322
 ) (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibraryplotmarks.code.tex
 File: tikzlibraryplotmarks.code.tex 2025-08-29 v3.1.11a (3.1.11a)
  (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries\pgflibraryplotmarks.code.tex
@@ -617,7 +625,7 @@ Package: kvoptions 2022-06-15 v3.15 Key value format for package options (HO)
 ) (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/stringenc\stringenc.sty
 Package: stringenc 2019/11/29 v1.12 Convert strings between diff. encodings (HO)
 )
-\@linkdim=\dimen319
+\@linkdim=\dimen323
 \Hy@linkcounter=\count352
 \Hy@pagecounter=\count353
  (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\pd1enc.def
@@ -646,15 +654,15 @@ Package hyperref Info: Bookmarks ON on input line 4466.
 Package: url 2013/09/16  ver 3.4  Verb mode for urls, etc.
 )
 LaTeX Info: Redefining \url on input line 4805.
-\XeTeXLinkMargin=\dimen320
+\XeTeXLinkMargin=\dimen324
  (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/bitset\bitset.sty
 Package: bitset 2019/12/09 v1.3 Handle bit-vector datatype (HO)
  (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/generic/bigintcalc\bigintcalc.sty
 Package: bigintcalc 2019/12/15 v1.5 Expandable calculations on big integers (HO)
 ))
 \Fld@menulength=\count356
-\Field@Width=\dimen321
-\Fld@charsize=\dimen322
+\Field@Width=\dimen325
+\Fld@charsize=\dimen326
 Package hyperref Info: Hyper figures OFF on input line 6091.
 Package hyperref Info: Link nesting OFF on input line 6096.
 Package hyperref Info: Hyper index ON on input line 6099.
@@ -696,7 +704,7 @@ Package cleveref Info: `amsthm' support loaded on input line 3026.
 Package cleveref Info: `listings' support loaded on input line 3131.
 )
 ==> First Aid for cleveref.sty applied!
-LaTeX Font Info:    Trying to load font information for T1+lmr on input line 57.
+LaTeX Font Info:    Trying to load font information for T1+lmr on input line 58.
 (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/latex/lm\t1lmr.fd
 File: t1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 ) (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/latex/l3backend\l3backend-pdftex.def
@@ -705,33 +713,33 @@ File: l3backend-pdftex.def 2026-02-18 L3 backend support: PDF output (pdfTeX)
 ) (main.aux)
 \openout1 = `main.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 57.
-LaTeX Font Info:    ... okay on input line 57.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 57.
-LaTeX Font Info:    ... okay on input line 57.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 57.
-LaTeX Font Info:    ... okay on input line 57.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 57.
-LaTeX Font Info:    ... okay on input line 57.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 57.
-LaTeX Font Info:    ... okay on input line 57.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 57.
-LaTeX Font Info:    ... okay on input line 57.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 57.
-LaTeX Font Info:    ... okay on input line 57.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 57.
-LaTeX Font Info:    ... okay on input line 57.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 57.
-LaTeX Font Info:    ... okay on input line 57.
-LaTeX Info: Redefining \it@ocap on input line 57.
-LaTeX Info: Redefining \it@ccap on input line 57.
-LaTeX Info: Redefining \microtypecontext on input line 57.
-Package microtype Info: Applying patch `item' on input line 57.
-Package microtype Info: Applying patch `toc' on input line 57.
-Package microtype Info: Applying patch `eqnum' on input line 57.
-Package microtype Info: Applying patch `footnote' on input line 57.
-Package microtype Info: Applying patch `verbatim' on input line 57.
-LaTeX Info: Redefining \microtypesetup on input line 57.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 58.
+LaTeX Font Info:    ... okay on input line 58.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 58.
+LaTeX Font Info:    ... okay on input line 58.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 58.
+LaTeX Font Info:    ... okay on input line 58.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 58.
+LaTeX Font Info:    ... okay on input line 58.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 58.
+LaTeX Font Info:    ... okay on input line 58.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 58.
+LaTeX Font Info:    ... okay on input line 58.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 58.
+LaTeX Font Info:    ... okay on input line 58.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 58.
+LaTeX Font Info:    ... okay on input line 58.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 58.
+LaTeX Font Info:    ... okay on input line 58.
+LaTeX Info: Redefining \it@ocap on input line 58.
+LaTeX Info: Redefining \it@ccap on input line 58.
+LaTeX Info: Redefining \microtypecontext on input line 58.
+Package microtype Info: Applying patch `item' on input line 58.
+Package microtype Info: Applying patch `toc' on input line 58.
+Package microtype Info: Applying patch `eqnum' on input line 58.
+Package microtype Info: Applying patch `footnote' on input line 58.
+Package microtype Info: Applying patch `verbatim' on input line 58.
+LaTeX Info: Redefining \microtypesetup on input line 58.
 Package microtype Info: Generating PDF output.
 Package microtype Info: Character protrusion enabled (level 2).
 Package microtype Info: Using default protrusion set `alltext'.
@@ -782,13 +790,13 @@ File: mt-cmr.cfg 2013/05/19 v2.2 microtype config. file: Computer Modern Roman (
 (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/context/base/mkii\supp-pdf.mkii
 [Loading MPS to PDF converter (version 2006.09.02).]
 \scratchcounter=\count363
-\scratchdimen=\dimen323
+\scratchdimen=\dimen327
 \scratchbox=\box74
 \nofMPsegments=\count364
 \nofMParguments=\count365
 \everyMPshowfont=\toks57
 \MPscratchCnt=\count366
-\MPscratchDim=\dimen324
+\MPscratchDim=\dimen328
 \MPnumerator=\count367
 \makeMPintoPDFobject=\count368
 \everyMPtoPDFconversion=\toks58
@@ -806,40 +814,40 @@ Package caption Info: End \AtBeginDocument code.
 
 Package pgfplots notification 'compat/show suggested version=true': document has been generated with the most recent feature set (\pgfplotsset{compat=1.18}).
 
-Package hyperref Info: Link coloring OFF on input line 57.
+Package hyperref Info: Link coloring OFF on input line 58.
 (main.out) (main.out)
 \@outlinefile=\write4
 \openout4 = `main.out'.
 
-LaTeX Font Info:    Trying to load font information for OT1+lmr on input line 59.
+LaTeX Font Info:    Trying to load font information for OT1+lmr on input line 60.
  (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/latex/lm\ot1lmr.fd
 File: ot1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
-LaTeX Font Info:    Trying to load font information for OML+lmm on input line 59.
+LaTeX Font Info:    Trying to load font information for OML+lmm on input line 60.
  (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/latex/lm\omllmm.fd
 File: omllmm.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
-LaTeX Font Info:    Trying to load font information for OMS+lmsy on input line 59.
+LaTeX Font Info:    Trying to load font information for OMS+lmsy on input line 60.
  (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/latex/lm\omslmsy.fd
 File: omslmsy.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
-LaTeX Font Info:    Trying to load font information for OMX+lmex on input line 59.
+LaTeX Font Info:    Trying to load font information for OMX+lmex on input line 60.
  (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/latex/lm\omxlmex.fd
 File: omxlmex.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <14.4> on input line 59.
+(Font)              <14.4> on input line 60.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <10> on input line 59.
+(Font)              <10> on input line 60.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <7> on input line 59.
-LaTeX Font Info:    Trying to load font information for U+msa on input line 59.
+(Font)              <7> on input line 60.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 60.
  (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 ) (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/latex/microtype\mt-msa.cfg
 File: mt-msa.cfg 2006/02/04 v1.1 microtype config. file: AMS symbols (a) (RS)
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 59.
+LaTeX Font Info:    Trying to load font information for U+msb on input line 60.
  (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 ) (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/latex/microtype\mt-msb.cfg
@@ -864,7 +872,7 @@ LaTeX Font Info:    External font `lmex10' loaded for size
 \openout5 = `main.toc'.
 
  [3] (Segnali.tex
-<images/segnale_acustico.png, id=347, 375.65344pt x 236.38312pt>
+<images/segnale_acustico.png, id=382, 375.65344pt x 236.38312pt>
 File: images/segnale_acustico.png Graphic file (type png)
 <use images/segnale_acustico.png>
 Package pdftex.def Info: images/segnale_acustico.png  used on input line 31.
@@ -872,13 +880,13 @@ Package pdftex.def Info: images/segnale_acustico.png  used on input line 31.
  [4
 
 {C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathit.enc}{C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-rm.enc} <./images/segnale_acustico.png>]
-<images/segnale_EEG.png, id=359, 626.34pt x 341.02406pt>
+<images/segnale_EEG.png, id=394, 626.34pt x 341.02406pt>
 File: images/segnale_EEG.png Graphic file (type png)
 <use images/segnale_EEG.png>
 Package pdftex.def Info: images/segnale_EEG.png  used on input line 51.
 (pdftex.def)             Requested size: 455.24411pt x 247.87355pt.
  [5 <./images/segnale_EEG.png>]
-<images/lena.png, id=368, 345.54094pt x 346.29375pt>
+<images/lena.png, id=403, 345.54094pt x 346.29375pt>
 File: images/lena.png Graphic file (type png)
 <use images/lena.png>
 Package pdftex.def Info: images/lena.png  used on input line 84.
@@ -887,47 +895,47 @@ LaTeX Font Info:    Trying to load font information for TS1+lmr on input line 10
  (C:\Users\matte\AppData\Local\Programs\MiKTeX\tex/latex/lm\ts1lmr.fd
 File: ts1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 ) [6{C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-ts1.enc} <./images/lena.png>]
-<images/immagine_a_colori.png, id=378, 715.17188pt x 306.39468pt>
+<images/immagine_a_colori.png, id=413, 715.17188pt x 306.39468pt>
 File: images/immagine_a_colori.png Graphic file (type png)
 <use images/immagine_a_colori.png>
 Package pdftex.def Info: images/immagine_a_colori.png  used on input line 120.
 (pdftex.def)             Requested size: 364.19667pt x 156.03014pt.
-<images/segnale_3D.png, id=379, 679.03688pt x 378.66469pt>
+<images/segnale_3D.png, id=414, 679.03688pt x 378.66469pt>
 File: images/segnale_3D.png Graphic file (type png)
 <use images/segnale_3D.png>
 Package pdftex.def Info: images/segnale_3D.png  used on input line 139.
 (pdftex.def)             Requested size: 364.19667pt x 203.09496pt.
  [7{C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathsy.enc} <./images/immagine_a_colori.png>] [8 <./images/segnale_3D.png>] [9]
-<images/DC.png, id=402, 351.56343pt x 142.28156pt>
+<images/DC.png, id=437, 351.56343pt x 142.28156pt>
 File: images/DC.png Graphic file (type png)
 <use images/DC.png>
 Package pdftex.def Info: images/DC.png  used on input line 295.
 (pdftex.def)             Requested size: 182.09486pt x 73.69374pt.
  [10{C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathex.enc} <./images/DC.png>]
-<images/APP.png, id=419, 339.51843pt x 121.95563pt>
+<images/APP.png, id=454, 339.51843pt x 121.95563pt>
 File: images/APP.png Graphic file (type png)
 <use images/APP.png>
 Package pdftex.def Info: images/APP.png  used on input line 351.
 (pdftex.def)             Requested size: 182.09486pt x 65.40843pt.
  [11 <./images/APP.png>]
-<images/App_vs_DS.png, id=429, 654.19406pt x 373.395pt>
+<images/App_vs_DS.png, id=464, 654.19406pt x 373.395pt>
 File: images/App_vs_DS.png Graphic file (type png)
 <use images/App_vs_DS.png>
 Package pdftex.def Info: images/App_vs_DS.png  used on input line 371.
 (pdftex.def)             Requested size: 364.19667pt x 207.8691pt.
  [12 <./images/App_vs_DS.png>]
-<images/campioni.png, id=436, 643.6547pt x 444.15938pt>
+<images/campioni.png, id=471, 643.6547pt x 444.15938pt>
 File: images/campioni.png Graphic file (type png)
 <use images/campioni.png>
 Package pdftex.def Info: images/campioni.png  used on input line 420.
 (pdftex.def)             Requested size: 364.19667pt x 251.32326pt.
  [13 <./images/campioni.png>]
-<images/segnale_periodico.png, id=444, 337.26pt x 216.81pt>
+<images/segnale_periodico.png, id=479, 337.26pt x 216.81pt>
 File: images/segnale_periodico.png Graphic file (type png)
 <use images/segnale_periodico.png>
 Package pdftex.def Info: images/segnale_periodico.png  used on input line 460.
 (pdftex.def)             Requested size: 227.62206pt x 146.3305pt.
-<images/segnale_sinusoidale.png, id=445, 564.60938pt x 254.45062pt>
+<images/segnale_sinusoidale.png, id=480, 564.60938pt x 254.45062pt>
 File: images/segnale_sinusoidale.png Graphic file (type png)
 <use images/segnale_sinusoidale.png>
 Package pdftex.def Info: images/segnale_sinusoidale.png  used on input line 484.
@@ -942,83 +950,173 @@ Underfull \hbox (badness 10000) in paragraph at lines 536--538
 
  []
 
-<images/fase.png, id=463, 389.20406pt x 161.85469pt>
+<images/fase.png, id=498, 389.20406pt x 161.85469pt>
 File: images/fase.png Graphic file (type png)
 <use images/fase.png>
 Package pdftex.def Info: images/fase.png  used on input line 545.
 (pdftex.def)             Requested size: 273.14923pt x 113.59633pt.
 [16 <./images/fase.png>] [17] [18] [19]
-<images/traslazione_ritardo.png, id=502, 333.49594pt x 444.15938pt>
+<images/traslazione_ritardo.png, id=537, 333.49594pt x 444.15938pt>
 File: images/traslazione_ritardo.png Graphic file (type png)
 <use images/traslazione_ritardo.png>
 Package pdftex.def Info: images/traslazione_ritardo.png  used on input line 800.
 (pdftex.def)             Requested size: 159.33821pt x 212.21136pt.
  [20]
-<images/traslazione_anticipo.png, id=509, 338.01282pt x 432.11438pt>
+<images/traslazione_anticipo.png, id=544, 338.01282pt x 432.11438pt>
 File: images/traslazione_anticipo.png Graphic file (type png)
 <use images/traslazione_anticipo.png>
 Package pdftex.def Info: images/traslazione_anticipo.png  used on input line 819.
 (pdftex.def)             Requested size: 159.33821pt x 203.70038pt.
  [21 <./images/traslazione_ritardo.png> <./images/traslazione_anticipo.png>]
-<images/cambio_scala.png, id=519, 321.45094pt x 513.41812pt>
+<images/cambio_scala.png, id=554, 321.45094pt x 513.41812pt>
 File: images/cambio_scala.png Graphic file (type png)
 <use images/cambio_scala.png>
 Package pdftex.def Info: images/cambio_scala.png  used on input line 851.
 (pdftex.def)             Requested size: 182.09486pt x 290.84952pt.
  [22 <./images/cambio_scala.png>] [23] [24] [25]
-<images/molt_window.png, id=553, 658.71094pt x 405.01312pt>
+<images/molt_window.png, id=588, 658.71094pt x 405.01312pt>
 File: images/molt_window.png Graphic file (type png)
 <use images/molt_window.png>
 Package pdftex.def Info: images/molt_window.png  used on input line 1127.
-(pdftex.def)             Requested size: 364.19667pt x 223.9321pt.
- [26 <./images/molt_window.png>]
-<images/delta_di_kronecker.png, id=562, 280.04625pt x 213.04594pt>
+(pdftex.def)             Requested size: 318.66948pt x 195.93672pt.
+ [26 <./images/molt_window.png>] [27]
+<images/delta_di_kronecker.png, id=606, 280.04625pt x 213.04594pt>
 File: images/delta_di_kronecker.png Graphic file (type png)
 <use images/delta_di_kronecker.png>
-Package pdftex.def Info: images/delta_di_kronecker.png  used on input line 1225.
+Package pdftex.def Info: images/delta_di_kronecker.png  used on input line 1243.
 (pdftex.def)             Requested size: 182.09486pt x 138.53348pt.
- [27]
-<images/delta_traslata.png, id=573, 412.54124pt x 306.39468pt>
+ [28 <./images/delta_di_kronecker.png>]
+<images/delta_traslata.png, id=616, 412.54124pt x 306.39468pt>
 File: images/delta_traslata.png Graphic file (type png)
 <use images/delta_traslata.png>
-Package pdftex.def Info: images/delta_traslata.png  used on input line 1242.
+Package pdftex.def Info: images/delta_traslata.png  used on input line 1270.
 (pdftex.def)             Requested size: 227.62206pt x 169.05524pt.
-<images/kronecker.png, id=574, 320.69812pt x 146.79843pt>
-File: images/kronecker.png Graphic file (type png)
-<use images/kronecker.png>
-Package pdftex.def Info: images/kronecker.png  used on input line 1260.
-(pdftex.def)             Requested size: 227.62206pt x 104.19624pt.
- [28 <./images/delta_di_kronecker.png> <./images/delta_traslata.png>]
-<images/gradino_discreto.png, id=585, 347.79938pt x 152.82094pt>
+<images/gradino_discreto.png, id=617, 347.79938pt x 152.82094pt>
 File: images/gradino_discreto.png Graphic file (type png)
 <use images/gradino_discreto.png>
-Package pdftex.def Info: images/gradino_discreto.png  used on input line 1276.
+Package pdftex.def Info: images/gradino_discreto.png  used on input line 1303.
 (pdftex.def)             Requested size: 227.62206pt x 100.01564pt.
-<images/prodotto_delta.png, id=586, 378.66469pt x 153.57375pt>
-File: images/prodotto_delta.png Graphic file (type png)
-<use images/prodotto_delta.png>
-Package pdftex.def Info: images/prodotto_delta.png  used on input line 1298.
-(pdftex.def)             Requested size: 318.66948pt x 129.24242pt.
- [29 <./images/kronecker.png> <./images/gradino_discreto.png>] [30 <./images/prodotto_delta.png>] [31]) (Frequenze_e_fourier.tex) [32] (main.aux)
+ [29 <./images/delta_traslata.png> <./images/gradino_discreto.png>] [30]) [31] (Frequenze_e_fourier.tex
+<images/spazio_frequenza.png, id=646, 723.45282pt x 349.305pt>
+File: images/spazio_frequenza.png Graphic file (type png)
+<use images/spazio_frequenza.png>
+Package pdftex.def Info: images/spazio_frequenza.png  used on input line 31.
+(pdftex.def)             Requested size: 364.19667pt x 175.84598pt.
+ [32
+
+ <./images/spazio_frequenza.png>]
+<images/tanica.png, id=653, 474.77374pt x 281.05pt>
+File: images/tanica.png Graphic file (type png)
+<use images/tanica.png>
+Package pdftex.def Info: images/tanica.png  used on input line 78.
+(pdftex.def)             Requested size: 227.62206pt x 134.74379pt.
+ [33 <./images/tanica.png (PNG copy)>]
+<images/foglia.png, id=659, 395.4775pt x 381.425pt>
+File: images/foglia.png Graphic file (type png)
+<use images/foglia.png>
+Package pdftex.def Info: images/foglia.png  used on input line 94.
+(pdftex.def)             Requested size: 136.57462pt x 131.7198pt.
+<images/peluche.png, id=660, 446.66875pt x 240.9pt>
+File: images/peluche.png Graphic file (type png)
+<use images/peluche.png>
+Package pdftex.def Info: images/peluche.png  used on input line 111.
+(pdftex.def)             Requested size: 273.14923pt x 158.73349pt.
+ [34 <./images/foglia.png (PNG copy)> <./images/peluche.png (PNG copy)>]
+<images/muri.png, id=669, 498.86375pt x 298.11375pt>
+File: images/muri.png Graphic file (type png)
+<use images/muri.png>
+Package pdftex.def Info: images/muri.png  used on input line 128.
+(pdftex.def)             Requested size: 273.14923pt x 163.23524pt.
+<images/comb_arm.png, id=670, 745.28438pt x 390.70969pt>
+File: images/comb_arm.png Graphic file (type png)
+<use images/comb_arm.png>
+Package pdftex.def Info: images/comb_arm.png  used on input line 140.
+(pdftex.def)             Requested size: 386.96027pt x 202.86018pt.
+ [35 <./images/muri.png (PNG copy)> <./images/comb_arm.png>]
+<images/periodo.png, id=678, 419.31656pt x 243.15843pt>
+File: images/periodo.png Graphic file (type png)
+<use images/periodo.png>
+Package pdftex.def Info: images/periodo.png  used on input line 210.
+(pdftex.def)             Requested size: 250.38564pt x 142.19814pt.
+<images/serie_f.png, id=680, 305.64188pt x 350.05782pt>
+File: images/serie_f.png Graphic file (type png)
+<use images/serie_f.png>
+Package pdftex.def Info: images/serie_f.png  used on input line 217.
+(pdftex.def)             Requested size: 182.09486pt x 190.6163pt.
+ [36] [37 <./images/periodo.png> <./images/serie_f.png>]
+<images/coefficienti.png, id=704, 685.05937pt x 521.69907pt>
+File: images/coefficienti.png Graphic file (type png)
+<use images/coefficienti.png>
+Package pdftex.def Info: images/coefficienti.png  used on input line 303.
+(pdftex.def)             Requested size: 364.19667pt x 277.35892pt.
+<images/tempo_vs_freq.png, id=705, 720.44156pt x 349.305pt>
+File: images/tempo_vs_freq.png Graphic file (type png)
+<use images/tempo_vs_freq.png>
+Package pdftex.def Info: images/tempo_vs_freq.png  used on input line 316.
+(pdftex.def)             Requested size: 364.19667pt x 176.57617pt.
+ [38 <./images/coefficienti.png>]
+<images/suono.png, id=712, 429.10312pt x 277.78781pt>
+File: images/suono.png Graphic file (type png)
+<use images/suono.png>
+Package pdftex.def Info: images/suono.png  used on input line 330.
+(pdftex.def)             Requested size: 182.09486pt x 117.88234pt.
+ [39 <./images/tempo_vs_freq.png> <./images/suono.png>]
+<images/onda_quadra.png, id=721, 448.67625pt x 304.13625pt>
+File: images/onda_quadra.png Graphic file (type png)
+<use images/onda_quadra.png>
+Package pdftex.def Info: images/onda_quadra.png  used on input line 376.
+(pdftex.def)             Requested size: 273.14923pt x 185.16086pt.
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <10.95> on input line 382.
+ [40 <./images/onda_quadra.png (PNG copy)>]
+<images/3f_0.png, id=731, 662.475pt x 290.58563pt>
+File: images/3f_0.png Graphic file (type png)
+<use images/3f_0.png>
+Package pdftex.def Info: images/3f_0.png  used on input line 465.
+(pdftex.def)             Requested size: 455.24411pt x 199.684pt.
+<images/7f_0.png, id=732, 671.50874pt x 338.76563pt>
+File: images/7f_0.png Graphic file (type png)
+<use images/7f_0.png>
+Package pdftex.def Info: images/7f_0.png  used on input line 477.
+(pdftex.def)             Requested size: 364.19667pt x 183.73192pt.
+ [41 <./images/3f_0.png>]
+<images/onda_sin.png, id=739, 630.10406pt x 436.63126pt>
+File: images/onda_sin.png Graphic file (type png)
+<use images/onda_sin.png>
+Package pdftex.def Info: images/onda_sin.png  used on input line 497.
+(pdftex.def)             Requested size: 364.19667pt x 252.37352pt.
+ [42 <./images/7f_0.png> <./images/onda_sin.png>]
+<images/armoniche_dom_freq.png, id=748, 624.83438pt x 351.56343pt>
+File: images/armoniche_dom_freq.png Graphic file (type png)
+<use images/armoniche_dom_freq.png>
+Package pdftex.def Info: images/armoniche_dom_freq.png  used on input line 533.
+(pdftex.def)             Requested size: 364.19667pt x 204.92079pt.
+ [43 <./images/armoniche_dom_freq.png>] [44] [45] [46]
+<images/piano_argand_gauss.png, id=770, 462.97969pt x 336.50719pt>
+File: images/piano_argand_gauss.png Graphic file (type png)
+<use images/piano_argand_gauss.png>
+Package pdftex.def Info: images/piano_argand_gauss.png  used on input line 758.
+(pdftex.def)             Requested size: 318.66948pt x 231.62024pt.
+ [47 <./images/piano_argand_gauss.png>] [48]) [49] (main.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-03-20>
  ***********
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: 596CC8F6C62856BBBF3E58AD8DD7E84C;12658.
+(rerunfilecheck)             Checksum: CE261FD90A61E5FC3D604C021AB08C50;14961.
  ) 
 Here is how much of TeX's memory you used:
- 40667 strings out of 467691
- 916494 string characters out of 5414987
- 1460020 words of memory out of 5000000
- 68759 multiletter control sequences out of 15000+600000
- 692343 words of font info for 168 fonts, out of 8000000 for 9000
+ 41312 strings out of 467691
+ 931726 string characters out of 5414987
+ 1470502 words of memory out of 5000000
+ 69285 multiletter control sequences out of 15000+600000
+ 710420 words of font info for 200 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  84i,11n,94p,1109b,2054s stack positions out of 10000i,1000n,20000p,200000b,200000s
-<C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx12.pfb><C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmex10.pfb><C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi12.pfb><C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi6.pfb><C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi8.pfb><C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr12.pfb><C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr17.pfb><C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr6.pfb><C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr8.pfb><C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmri12.pfb><C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy10.pfb><C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy8.pfb><C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/symbols/msbm10.pfb>
-Output written on main.pdf (32 pages, 2454437 bytes).
+<C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx10.pfb><C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx12.pfb><C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmex10.pfb><C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi10.pfb><C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi12.pfb><C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi6.pfb><C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi8.pfb><C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr10.pfb><C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr12.pfb><C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr17.pfb><C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr6.pfb><C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr8.pfb><C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmri12.pfb><C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy10.pfb><C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy8.pfb><C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/symbols/msbm10.pfb>
+Output written on main.pdf (49 pages, 4357731 bytes).
 PDF statistics:
- 734 PDF objects out of 1000 (max. 8388607)
- 202 named destinations out of 1000 (max. 500000)
- 35454 words of extra memory for PDF output out of 35830 (max. 10000000)
+ 938 PDF objects out of 1000 (max. 8388607)
+ 264 named destinations out of 1000 (max. 500000)
+ 45843 words of extra memory for PDF output out of 51595 (max. 10000000)
 

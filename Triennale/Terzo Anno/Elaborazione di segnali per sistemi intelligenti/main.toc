@@ -50,20 +50,27 @@
 \contentsline {paragraph}{\numberline {1.8.3.1}Moltiplicare un segnale per una finestra temporale}{25}{paragraph.1.8.3.1}%
 \contentsline {subsection}{\numberline {1.9}Delta di Dirac e impulsi}{26}{subsection.1.9}%
 \contentsline {subsubsection}{\numberline {1.9.1}Delta di Dirac}{26}{subsubsection.1.9.1}%
-\contentsline {subsubsection}{\numberline {1.9.2}Delta di Kronecker o funzione impulso unitario}{27}{subsubsection.1.9.2}%
+\contentsline {subsubsection}{\numberline {1.9.2}Delta di Kronecker o impulso unitario discreto}{28}{subsubsection.1.9.2}%
 \contentsline {paragraph}{\numberline {1.9.2.1}Traslazione della delta di Kronecker}{28}{paragraph.1.9.2.1}%
-\contentsline {subsubsection}{\numberline {1.9.3}Impulso e gradino discreto unitario}{28}{subsubsection.1.9.3}%
-\contentsline {subsubsection}{\numberline {1.9.4}Proprietà dell'impulso}{29}{subsubsection.1.9.4}%
-\contentsline {paragraph}{\numberline {1.9.4.1}Prodotto}{29}{paragraph.1.9.4.1}%
-\contentsline {paragraph}{\numberline {1.9.4.2}Differenza impulso e delta traslata}{30}{paragraph.1.9.4.2}%
-\contentsline {paragraph}{\numberline {1.9.4.3}Somme di delta traslate nel tempo}{30}{paragraph.1.9.4.3}%
-\contentsline {paragraph}{\numberline {1.9.4.4}Differenza impulso unitario}{30}{paragraph.1.9.4.4}%
+\contentsline {subsubsection}{\numberline {1.9.3}Impulso e gradino discreto unitario}{29}{subsubsection.1.9.3}%
+\contentsline {subsubsection}{\numberline {1.9.4}Proprietà dell'impulso}{30}{subsubsection.1.9.4}%
+\contentsline {paragraph}{\numberline {1.9.4.1}Prodotto con una sequenza}{30}{paragraph.1.9.4.1}%
+\contentsline {paragraph}{\numberline {1.9.4.2}Somma di impulsi traslati}{30}{paragraph.1.9.4.2}%
 \contentsline {subsection}{\numberline {1.10}Sequenze: definizioni}{30}{subsection.1.10}%
-\contentsline {subsubsection}{\numberline {1.10.1}Segnali discreti e segnali digitali}{30}{subsubsection.1.10.1}%
-\contentsline {subsubsection}{\numberline {1.10.2}Sequenza causale}{31}{subsubsection.1.10.2}%
-\contentsline {subsubsection}{\numberline {1.10.3}Sequenza anticausale}{31}{subsubsection.1.10.3}%
-\contentsline {subsubsection}{\numberline {1.10.4}Sequenza pari}{31}{subsubsection.1.10.4}%
-\contentsline {subsubsection}{\numberline {1.10.5}Sequenza dispari}{31}{subsubsection.1.10.5}%
-\contentsline {subsubsection}{\numberline {1.10.6}Sequenza periodica}{32}{subsubsection.1.10.6}%
-\contentsline {subsubsection}{\numberline {1.10.7}Sequenza limitata}{32}{subsubsection.1.10.7}%
-\contentsline {section}{\numberline {2}Frequenze e Trasformata di Fourier}{32}{section.2}%
+\contentsline {subsubsection}{\numberline {1.10.1}Segnali discreti e segnali digitali}{31}{subsubsection.1.10.1}%
+\contentsline {section}{\numberline {2}Analisi delle frequenze e della trasformata di Fourier}{32}{section.2}%
+\contentsline {subsection}{\numberline {2.1}Analisi di Fourier}{32}{subsection.2.1}%
+\contentsline {subsection}{\numberline {2.2}Alte e basse frequenze nelle immagini}{33}{subsection.2.2}%
+\contentsline {subsubsection}{\numberline {2.2.1}Immagine: Tanica su Superficie Acquatica}{33}{subsubsection.2.2.1}%
+\contentsline {subsubsection}{\numberline {2.2.2}Immagine: Ventaglio di Foglia di Palma}{34}{subsubsection.2.2.2}%
+\contentsline {subsubsection}{\numberline {2.2.3}Immagine: Vetrina con Peluche e Cuscini}{34}{subsubsection.2.2.3}%
+\contentsline {subsubsection}{\numberline {2.2.4}Immagine: Facciata di Edifici con Portici e Balconi}{35}{subsubsection.2.2.4}%
+\contentsline {subsection}{\numberline {2.3}Rappresentazione in serie di Fourier}{35}{subsection.2.3}%
+\contentsline {subsection}{\numberline {2.4}Serie di Fourier}{36}{subsection.2.4}%
+\contentsline {subsection}{\numberline {2.5}Fourier e i suoni}{39}{subsection.2.5}%
+\contentsline {subsubsection}{\numberline {2.5.1}Suono complesso - Onda quadra}{40}{subsubsection.2.5.1}%
+\contentsline {subsubsection}{\numberline {2.5.2}Spettro di un suono complesso}{43}{subsubsection.2.5.2}%
+\contentsline {paragraph}{\numberline {2.5.2.1}Rappresentazione tramite delta discreta}{44}{paragraph.2.5.2.1}%
+\contentsline {subsection}{\numberline {2.6}Numeri complessi}{45}{subsection.2.6}%
+\contentsline {subsubsection}{\numberline {2.6.1}Definizione di numero complesso}{45}{subsubsection.2.6.1}%
+\contentsline {subsection}{\numberline {2.7}Serie di Fourier attraverso esponenziali complessi}{49}{subsection.2.7}%

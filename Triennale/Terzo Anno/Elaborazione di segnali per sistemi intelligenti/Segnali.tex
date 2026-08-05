@@ -1124,119 +1124,147 @@ quando si applica la trasformata di Fourier su segnali non periodici.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.8\textwidth]{images/molt_window.png}
+    \includegraphics[width=0.7\textwidth]{images/molt_window.png}
     \caption{Moltiplicazione di un segnale per una finestra temporale}
     \label{fig:finestra}
 \end{figure}
 
 
 \subsection{Delta di Dirac e impulsi}
-Qui discuteremo un segnale molto particolare, chiamato impulso unitario o delta di
-Dirac e la sua rappresentazione continua e discreta.
+
+In questa sezione viene introdotto un segnale molto particolare, chiamato
+\textbf{impulso unitario} o \textbf{delta di Dirac}, analizzandone sia la
+rappresentazione continua sia quella discreta.
 
 \subsubsection{Delta di Dirac}
 
 La funzione (più precisamente, distribuzione) delta di Dirac, indicata con
-$\delta(t)$, è un particolare segnale utilizzato per rappresentare fenomeni
-istantanei di durata infinitesima. Intuitivamente può essere pensata come il
-limite di un rettangolo di base infinitesima $\Delta$ e altezza infinita
-$1/\Delta$, in modo tale che l'area sottesa rimanga sempre unitaria:
+$\delta(t)$, è un particolare oggetto matematico utilizzato per rappresentare
+fenomeni istantanei di durata infinitesima.
+
+Dal punto di vista intuitivo, la delta di Dirac può essere pensata come il
+limite di un impulso rettangolare avente base infinitesima $\Delta$ e altezza
+tendente a infinito, in modo tale che l'area complessiva rimanga sempre unitaria:
 
 \begin{equation}
-    \int_{-\infty}^{+\infty} \delta(t)\,dt = 1
+    \int_{-\infty}^{+\infty}\delta(t)\,dt=1
 \end{equation}
 
-La delta di Dirac è quindi definita come il limite di una finestra rettangolare
-quando la sua base tende a zero e la sua altezza tende a infinito:
+Considerando una finestra rettangolare di area unitaria, essa può essere
+espressa come:
 
 \begin{equation}
-    \delta(t)=
-    \lim_{\Delta \to 0}
     \frac{1}{\Delta}rect\left(\frac{t}{\Delta}\right)
 \end{equation}
 
-La sua proprietà fondamentale è:
+dove la base dell'impulso è $\Delta$ e l'altezza è $1/\Delta$. Facendo tendere
+la base a zero si ottiene la rappresentazione ideale della delta di Dirac:
 
 \begin{equation}
-    \delta(t-x)=
-    \begin{cases}
-        0, & t\neq x\\
-        \infty, & t=x
-    \end{cases}
+    \delta(t)=
+    \lim_{\Delta\rightarrow0}
+    \frac{1}{\Delta}rect\left(\frac{t}{\Delta}\right)
 \end{equation}
 
-con area complessiva pari a 1. La delta di Dirac centrata nell'istante
-$t=x$ viene indicata come un impulso unitario:
+Questa interpretazione è utile per comprendere intuitivamente il comportamento
+della delta, tuttavia la delta di Dirac non è una funzione ordinaria, ma una
+distribuzione definita attraverso il suo comportamento negli integrali.
+
+La proprietà fondamentale della delta di Dirac è infatti la proprietà di
+campionamento:
 
 \begin{equation}
-    \int_{-\infty}^{+\infty}\delta(t-x)\,dt=1
+    \int_{-\infty}^{+\infty}f(t)\delta(t-t_0)\,dt=f(t_0)
 \end{equation}
 
-Questa distribuzione viene introdotta per modellare fenomeni fisici che
-avvengono in un intervallo di tempo infinitesimo, come urti, impulsi
-meccanici o segnali elettrici di durata trascurabile.
+ovvero la delta permette di estrarre il valore della funzione nel punto in cui
+essa è centrata.
+
+In particolare:
+
+\begin{equation}
+    \int_{-\infty}^{+\infty}\delta(t-t_0)\,dt=1
+\end{equation}
+
+e la distribuzione $\delta(t-t_0)$ rappresenta un impulso unitario centrato
+nell'istante $t=t_0$.
+
+La delta di Dirac viene utilizzata per modellare fenomeni fisici che avvengono
+in un intervallo di tempo infinitesimo, come urti, impulsi meccanici o segnali
+elettrici di durata trascurabile.
 
 \begin{figure}[H]
     \centering
     \begin{tikzpicture}[scale=1.1]
 
-        % Assi
         \draw[->] (-3,0) -- (3.6,0) node[right] {$t$};
-        \draw[->] (0,-0.2) -- (0,3.2) node[above] {$rect(\frac{1}{\Delta})$};
+        \draw[->] (0,-0.2) -- (0,3.2) node[above] {$rect(\frac{t}{\Delta})$};
 
-        \draw[fill=gray!55] (-0.25,0) rectangle (0.25,2);    % Delta3=0.5, h=2
+        \draw[fill=gray!55] (-0.25,0) rectangle (0.25,2);
 
-        \draw[dashed, gray] (-3,2)   -- (0.25,2);
+        \draw[dashed, gray] (-3,2) -- (0.25,2);
 
         \node[below] at (0.4,-0.05) {$\frac{\Delta}{2}$};
-        \node[below] at (-0.4,-0.05) {$\frac{-\Delta}{2}$};
+        \node[below] at (-0.4,-0.05) {$-\frac{\Delta}{2}$};
 
-        \node[left] at (-3,2)   {$\frac{1}{\Delta}$};
+        \node[left] at (-3,2) {$\frac{1}{\Delta}$};
 
-        % Freccia verso il limite
         \draw[->, thick] (1.3,1.5) -- (2.4,1.5)
-            node[midway, above] {$\Delta \to 0$};
+        node[midway, above] {$\Delta\rightarrow0$};
 
-        % Impulso ideale: rappresentato come freccia (altezza infinita, area 1)
         \draw[->, thick] (3,0) -- (3,4.5);
-        \draw[->, thick, color=red] (3,0) -- (3,3);
+        \draw[-, thick, color=red] (3,0) -- (3,2);
 
     \end{tikzpicture}
 
-    \caption{Approssimazione della delta di Dirac tramite rettangoli di area
-    unitaria ($\Delta \cdot \frac{1}{\Delta}=1$) centrati in $t=0$, con base
-    decrescente e altezza crescente, che al limite convergono all'impulso
-    ideale (freccia di altezza infinita).}
-    \label{fig:delta_dirac}
+    \caption{Approssimazione della delta di Dirac tramite impulsi rettangolari
+    di area unitaria, con base tendente a zero e altezza tendente a infinito.}
 \end{figure}
 
-\subsubsection{Delta di Kronecker o funzione impulso unitario}
-E' la delta di dirac discreta, indicata con $\delta[n]$, ed è rappresentata
-con una freccia verticale di altezza o peso unitario, centrata nell'istante $n=0$. La delta di Kronecker è definita come:
+
+\subsubsection{Delta di Kronecker o impulso unitario discreto}
+
+La delta di Kronecker rappresenta l'analogo discreto della delta di Dirac.
+È indicata con $\delta[n]$ ed è rappresentata mediante una sequenza con un
+solo valore non nullo, di ampiezza unitaria, centrato nell'origine $n=0$.
+
+La delta di Kronecker è definita come:
+
 \begin{equation}
     \delta[n]=
     \begin{cases}
         1, & n=0\\
-        0, & n\neq 0
+        0, & n\neq0
     \end{cases}
-\end{equation}  
+\end{equation}
+
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.4\textwidth]{images/delta_di_kronecker.png}
-    \caption{Delta di Kronecker o funzione impulso unitario}
+    \caption{Delta di Kronecker o impulso unitario discreto}
     \label{fig:delta_kronecker}
 \end{figure}
 
+
 \paragraph{Traslazione della delta di Kronecker}
-La traslazione della delta di Kronecker è ottenuta spostando l'impulso unitario
-lungo l'asse discreto. 
-Ad esempio, la funzione:
+
+La delta di Kronecker può essere traslata lungo l'asse discreto. La sequenza:
+
 \begin{equation}
-     \delta[n-n_0]
-\end{equation} 
-rappresenta un impulso unitario centrato in $n=n_0$.
-La delta di Kronecker traslata in esempio $4\delta(n) + 3 \delta(n-2)$ è
-rappresentata così:
+    \delta[n-n_0]
+\end{equation}
+
+rappresenta un impulso unitario centrato nell'indice $n=n_0$.
+
+Ad esempio, la sequenza:
+
+\begin{equation}
+    4\delta[n]+3\delta[n-2]
+\end{equation}
+
+rappresenta due impulsi distinti: il primo di ampiezza 4 centrato in $n=0$ e
+il secondo di ampiezza 3 centrato in $n=2$.
+
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.5\textwidth]{images/delta_traslata.png}
@@ -1244,30 +1272,29 @@ rappresentata così:
     \label{fig:delta_traslata}
 \end{figure}
 
+
 \subsubsection{Impulso e gradino discreto unitario}
-Due segnali discreti molto importanti sono 
-la delta di Kronecker $\delta[n]$:
+
+Due segnali discreti fondamentali sono la delta di Kronecker e il gradino
+unitario discreto.
+
+La delta di Kronecker è definita come:
+
 \begin{equation}
     \delta[n]=
     \begin{cases}
-        1, & n=0\\
-        0, & n\neq 0
+        1,&n=0\\
+        0,&n\neq0
     \end{cases}
-\end{equation} 
+\end{equation}
 
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.5\textwidth]{images/kronecker.png}
-    \caption{Delta di Kronecker o funzione impulso unitario}
-    \label{fig:kronecker}
-\end{figure}
+mentre il gradino unitario discreto $u[n]$ è definito come:
 
-e il gradino unitario discreto $u[n]$.
 \begin{equation}
     u[n]=
     \begin{cases}
-        1, & n\geq0\\
-        0, & n<0
+        1,&n\geq0\\
+        0,&n<0
     \end{cases}
 \end{equation}
 
@@ -1278,61 +1305,79 @@ e il gradino unitario discreto $u[n]$.
     \label{fig:gradino_discreto}
 \end{figure}
 
-ed è definibile come la somma di tutte le delta di Kronecker a partire da $n=0$:
+Il gradino unitario può essere interpretato come la somma cumulativa di impulsi
+unitari traslati:
+
 \begin{equation}
-    u[n] = \sum_{k=0}^{n} \delta[k]
+    u[n]=\sum_{k=0}^{+\infty}\delta[n-k]
 \end{equation}
-ossia un treno di delta di Kronecker a partire da $n=0$.
+
+ovvero come un insieme di impulsi unitari applicati a partire dall'origine.
+
+Inoltre la relazione inversa permette di ottenere l'impulso unitario come
+differenza tra due gradini consecutivi:
+
+\begin{equation}
+    \delta[n]=u[n]-u[n-1]
+\end{equation}
+
 
 \subsubsection{Proprietà dell'impulso}
-Gli impulsi unitari, sia continui che discreti, possiedono alcune proprietà
-fondamentali che li rendono strumenti essenziali nell'analisi dei segnali 
-e dei sistemi. 
-\paragraph{Prodotto}
+
+Gli impulsi unitari, sia continui che discreti, possiedono proprietà
+fondamentali che li rendono strumenti essenziali nell'analisi dei segnali e
+dei sistemi.
+
+\paragraph{Prodotto con una sequenza}
+
+Moltiplicando una sequenza per una delta di Kronecker si ottiene:
+
 \begin{equation}
-    x[n] \delta[n] = x[0]
+    x[n]\delta[n]=x[0]\delta[n]
 \end{equation}
 
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.7\textwidth]{images/prodotto_delta.png}
-    \caption{Prodotto tra un segnale discreto e la delta di Kronecker}
-    \label{fig:prodotto}
-\end{figure}
+ovvero viene mantenuto solamente il valore della sequenza nell'origine.
 
-\paragraph{Differenza impulso e delta traslata}
+Più in generale:
+
 \begin{equation}
-    x[n]  \delta[n-n_0] = x[n_0]
+    x[n]\delta[n-n_0]=x[n_0]\delta[n-n_0]
 \end{equation}
 
-\paragraph{Somme di delta traslate nel tempo}
+cioè la delta seleziona il valore della sequenza nell'istante in cui è
+centrata.
+
+
+\paragraph{Somma di impulsi traslati}
+
+Una sequenza discreta può essere rappresentata come somma di impulsi
+traslati:
+
 \begin{equation}
-    u[n] = \sum_{i=0}^{+\infty} \delta[n-i] 
+    x[n]=\sum_{k=-\infty}^{+\infty}x[k]\delta[n-k]
 \end{equation}
 
-\paragraph{Differenza impulso unitario}
-\begin{equation}
-    \delta[n] = u[n] - u[n - 1]
-\end{equation}
+Questa proprietà mostra come ogni sequenza possa essere vista come una
+combinazione di impulsi elementari.
+
 
 \subsection{Sequenze: definizioni}
 
 Un segnale a tempo discreto è un segnale definito solamente in determinati
-istanti temporali discreti. Esso viene rappresentato mediante una sequenza di
-valori indicata con:
+istanti temporali discreti. Esso viene rappresentato mediante una sequenza:
 
 \begin{equation}
     x[n]
 \end{equation}
 
-dove $n$ rappresenta l'indice intero della sequenza:
+dove:
 
 \begin{equation}
-    n \in \mathbb{Z}
+    n\in\mathbb{Z}
 \end{equation}
 
-A differenza dei segnali continui, una sequenza non è definita per ogni istante
-di tempo, ma solamente per valori discreti dell'indice $n$.
+A differenza dei segnali continui, una sequenza non è definita per ogni
+istante di tempo, ma solamente per valori discreti dell'indice $n$.
 
 
 \subsubsection{Segnali discreti e segnali digitali}
@@ -1340,109 +1385,21 @@ di tempo, ma solamente per valori discreti dell'indice $n$.
 Un segnale a tempo discreto è una sequenza $x[n]$ in cui il tempo è
 discretizzato, mentre l'ampiezza può assumere valori continui.
 
-Quando anche l'ampiezza del segnale viene discretizzata, ovvero può assumere
-solo un insieme finito o numerabile di valori, il segnale prende il nome di
-\textbf{segnale digitale}.
+Quando anche l'ampiezza viene discretizzata, il segnale prende il nome di
+segnale digitale.
 
 Quindi:
 
 \begin{itemize}
     \item segnale a tempo discreto:
     \[
-        x[n], \quad n \in \mathbb{Z}
+    x[n],\quad n\in\mathbb{Z}
     \]
     con ampiezza continua;
 
     \item segnale digitale:
     \[
-        x_q[n]
+    x_q[n]
     \]
     con tempo e ampiezza quantizzati.
 \end{itemize}
-
-
-\subsubsection{Sequenza causale}
-
-Una sequenza si definisce \textbf{causale} quando assume valori diversi da zero
-solo per indici non negativi:
-
-\begin{equation}
-    x[n]=0 \qquad n<0
-\end{equation}
-
-ovvero la sequenza è definita a partire dall'istante $n=0$.
-
-
-\subsubsection{Sequenza anticausale}
-
-Una sequenza si definisce \textbf{anticausale} quando assume valori diversi da
-zero solamente per indici negativi:
-
-\begin{equation}
-    x[n]=0 \qquad n\geq0
-\end{equation}
-
-cioè la sequenza è presente solamente nel passato rispetto all'origine
-temporale.
-
-
-\subsubsection{Sequenza pari}
-
-Una sequenza è detta \textbf{pari} se presenta simmetria rispetto all'origine
-degli indici:
-
-\begin{equation}
-    x[n]=x[-n]
-\end{equation}
-
-Quindi i valori della sequenza sono uguali a destra e a sinistra dell'origine.
-
-
-\subsubsection{Sequenza dispari}
-
-Una sequenza è detta \textbf{dispari} se presenta antisimmetria rispetto
-all'origine:
-
-\begin{equation}
-    x[n]=-x[-n]
-\end{equation}
-
-Per una sequenza dispari il valore nell'origine deve necessariamente essere
-nullo:
-
-\begin{equation}
-    x[0]=0
-\end{equation}
-
-
-\subsubsection{Sequenza periodica}
-
-Una sequenza è definita \textbf{periodica} se i suoi valori si ripetono dopo un
-intervallo costante di $N$ campioni, chiamato periodo:
-
-\begin{equation}
-    x[n]=x[n+N]
-\end{equation}
-
-con:
-
-\begin{equation}
-    N>0
-\end{equation}
-
-dove $N$ rappresenta il periodo fondamentale della sequenza.
-
-
-\subsubsection{Sequenza limitata}
-
-Una sequenza si definisce \textbf{limitata} quando esiste un valore finito
-$X_0$ tale che il modulo di ogni campione della sequenza non superi tale
-valore:
-
-\begin{equation}
-    |x[n]| \leq X_0 < \infty
-    \qquad \forall n
-\end{equation}
-
-In altre parole, una sequenza limitata non può assumere valori infinitamente
-grandi.
