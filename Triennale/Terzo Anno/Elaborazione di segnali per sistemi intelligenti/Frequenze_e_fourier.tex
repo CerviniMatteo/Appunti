@@ -108,7 +108,7 @@ particolari.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.6\textwidth, trim=16 0 16 0, clip]{images/peluche.png}
+    \includegraphics[width=0.5\textwidth, trim=16 0 16 0, clip]{images/peluche.png}
     \caption{Immagine di una vetrina con peluche e cuscini, con evidenza delle componenti a basse e alte frequenze.}
 \end{figure}
 
@@ -137,7 +137,7 @@ di funzioni seno e coseno, ovvero come combinazione di funzioni armoniche.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.85\textwidth]{images/comb_arm.png}
+    \includegraphics[width=0.7\textwidth]{images/comb_arm.png}
     \caption{Esempio di combinazione di funzioni armoniche per ottenere un segnale periodico}
 \end{figure}
 
@@ -1250,7 +1250,7 @@ Possiamo osservare la relazione tra dominio del tempo e dominio della frequenza:
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth]{images/rel_biunivoca_dom.png}
+    \includegraphics[width=0.8\textwidth]{images/rel_biunivoca_dom.png}
     \caption{Relazione biunivoca tra dominio del tempo e dominio della frequenza.}
     \label{fig:relazione_biunivoca}
 \end{figure}
@@ -1361,7 +1361,7 @@ componente immaginaria, ma solamente l'ampiezza dello spettro.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth]{images/trasformata_e_anti.png}
+    \includegraphics[width=0.8\textwidth]{images/trasformata_e_anti.png}
     \caption{Rappresentazione della trasformata di Fourier e della sua
     antitrasformata.}
     \label{fig:trasformata_antitrasformata}
@@ -1542,7 +1542,7 @@ f[i]=f(x_0+i\Delta x),
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.7\textwidth]{images/DTFT.png}
+    \includegraphics[width=0.6\textwidth]{images/DTFT.png}
     \caption{Campionamento di una funzione continua in una sequenza discreta di $N$ campioni, utilizzata come ingresso della DTFT.}
 \end{figure}
 
@@ -1622,7 +1622,7 @@ La trasformata discreta di Fourier (Discrete Fourier Transform, DFT)
 in frequenza, la DFT considera un numero finito di campioni nel dominio
 discreto e valuta lo spettro in un insieme finito di frequenze discrete.
 
-\subsubsection{Definizione della DFT}
+\subsubsection{Definizione della DFT 1D}
 
 Data una funzione continua $f(x)$ definita nel dominio spaziale, il
 campionamento con passo $\Delta x$ permette di ottenere una sequenza discreta
@@ -1719,6 +1719,113 @@ f(x_0+x\Delta x)
 \ \xleftrightarrow{\mathrm{DFT}}\
 F(u_0+u\Delta u).
 \end{equation}
+
+\subsubsection{Rappresentazione DFT 1D}
+
+Consideriamo la funzione continua
+
+\begin{equation}
+f(x)=
+\begin{cases}
+2, & 0 \leq x \leq 10,\\
+0, & \text{altrimenti}.
+\end{cases}
+\end{equation}
+
+Essa rappresenta un segnale rettangolare di ampiezza $2$ e larghezza $10$.
+Campionando il segnale in $M = 256$ punti si ottiene la sua versione discreta
+$f[x]$, costituita da 256 campioni.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{images/camp_rett_256.png}
+    \caption{Segnale rettangolare campionato in $M = 256$ punti.}
+\end{figure}
+
+Applicando la DFT alla sequenza discreta si ottengono $N = 256$ coefficienti
+complessi, uno per ciascun indice di frequenza discreta. Il numero di
+coefficienti prodotti dalla DFT coincide infatti con il numero di campioni
+del segnale in ingresso.
+
+Lo spettro ottenuto è quindi rappresentato mediante 256 campioni nel dominio
+della frequenza. Il passo tra due frequenze consecutive dipende dalla durata
+dell'intervallo osservato e dal numero di campioni utilizzati. A parità di
+frequenza di campionamento, aumentando il numero di campioni aumenta la
+durata del segnale analizzato e si ottiene una maggiore risoluzione spettrale.
+
+Se, ad esempio, il segnale fosse stato campionato in soli $11$ punti, la DFT
+avrebbe prodotto soltanto $11$ coefficienti. Lo spettro sarebbe quindi
+rappresentato mediante un numero inferiore di frequenze discrete, fornendo una
+descrizione meno dettagliata del contenuto spettrale.
+
+Come discusso in precedenza, applicando la DFT a un segnale discreto $f[x]$
+si ottiene una trasformata $F[u]$ anch'essa discreta e periodica, come
+illustrato in Figura~\ref{fig:DFT_1D}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{images/DFT_1D.png}
+    \caption{Trasformata discreta di Fourier 1D del segnale rettangolare campionato.}
+    \label{fig:DFT_1D}
+\end{figure}
+
+La trasformata discreta di Fourier è una funzione periodica con periodo $N$,
+dove $N$ rappresenta il numero di punti della DFT. Nel caso in esame, essendo
+$N = 256$, lo spettro si ripete ogni 256 indici di frequenza discreta.
+
+Il coefficiente corrispondente a $u=0$ rappresenta la componente continua
+(DC) del segnale, che risulta elevata poiché il segnale rettangolare possiede
+un valore medio positivo.
+
+Per una DFT con numero pari di campioni, gli indici compresi tra
+
+\[
+u=0,\dots,\frac{N}{2}-1
+\]
+
+rappresentano le frequenze positive, mentre gli indici
+
+\[
+u=\frac{N}{2},\dots,N-1
+\]
+
+corrispondono alle frequenze negative, rappresentate attraverso la periodicità
+dello spettro discreto.
+
+Nel caso considerato, il campione $u=128$ rappresenta la frequenza di Nyquist,
+mentre i coefficienti successivi descrivono la parte dello spettro relativa
+alle frequenze negative. Raggiunto l'indice $u=256$, lo spettro ricomincia
+identico al precedente, poiché vale la proprietà di periodicità
+
+\[
+F[u]=F[u+N]
+\]
+
+In figura sono rappresentate soltanto alcune repliche dello spettro per motivi
+grafici, mentre matematicamente esse si estendono all'infinito sia verso le
+frequenze positive sia verso quelle negative.
+
+Data la proprietà di periodicità della F e la proprietà di simmetria del suo
+spettro rispetto all’origine, è preferibile scegliere il periodo dello spettro
+centrato sull’origine, usando in Matlab il comando \texttt{fftshift}:
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{images/fftshift.png}
+    \caption{Shift della DFT per centrare lo spettro sull'origine.}
+    \label{fig:fftshift}
+\end{figure}
+
+In questo modo Le frequenze aumentano in valore assoluto allontanandosi 
+dalla componente continua centrale.
+
+Lasciando a sinistra le frequenze negative e a destra quelle positive,
+si ottiene una rappresentazione più intuitiva dello spettro, 
+che evidenzia la simmetria della DFT rispetto all'origine e permette di 
+analizzare più facilmente le componenti spettrali del segnale.
+
+Applicando la IDFT alla DFT si ottiene il segnale originale, 
+ma periodicizzato, quindi per ottenere il segnale originale è
+necessario considerare soltanto un periodo.
 
 \subsubsection{Trasformata discreta di Fourier 2D}
 
@@ -1837,3 +1944,545 @@ La DFT 2D permette quindi di passare da una rappresentazione spaziale
 dell'immagine, costituita dai valori dei pixel, a una rappresentazione
 nel dominio della frequenza, dove ogni punto descrive una particolare
 componente spaziale dell'immagine.
+
+\subsubsection{Dualismo tra spazio diretto e spazio trasformato nella DFT 2D}
+Presa l'immagine di Lena, rappresentata in figura \ref{fig:lena2}:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.3\textwidth]{images/lena.png}
+    \caption{Immagine di Lena, utilizzata come esempio per la 
+    trasformata discreta di Fourier 2D.}
+    \label{fig:lena2}
+\end{figure}
+
+possiamo effettuara sull'immagine la DFT 2D senza perdita di informazioni,
+ottenendo lo spettro di frequenza e la fase rappresentati in 
+figura \ref{fig:lena_dft}:
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{images/spettro_fase_lena.png}
+    \caption{Spettro di frequenza e fase dell'immagine di Lena, ottenuti
+    mediante la DFT 2D.}
+    \label{fig:lena_dft}
+\end{figure}
+che corrispondono alle componenti reali e immaginarie della trasformata, 
+rispettivamente:
+\begin{equation}
+    F(u,v) = |F(u,v)|e^{j\phi(u,v)} = \mathcal{R}(u,v)+j\mathcal{I}(u,v)
+\end{equation}
+Il centro dello spettro corrisponde alla componente continua, 
+mentre le frequenze più alte sono rappresentate agli estremi dello spettro.
+Applicando la IDFT 2D, possiamo ricostruire l'immagine originale, come
+mostrato in figura \ref{fig:lena2}.
+
+\subsection{La componente continua}
+
+Il coefficiente $F(0,0)$ rappresenta la componente continua (DC)
+dell'immagine. Utilizzando la definizione normalizzata della DFT 2D,
+nel caso monodimensionale si ha:
+
+\begin{equation}
+F(0)=
+\frac{1}{N}
+\sum_{i=0}^{N-1}
+f[i]e^{-j2\pi \frac{0}{N}i}
+=
+\frac{1}{N}
+\sum_{i=0}^{N-1}f[i].
+\end{equation}
+
+Poiché per $u=0$ il termine esponenziale vale 1, il coefficiente DC
+corrisponde al valore medio del segnale discreto.
+
+Nel caso bidimensionale, applicando lo stesso principio, il coefficiente
+$F(0,0)$ rappresenta il valore medio dei pixel dell'immagine:
+
+\begin{equation}
+F(0,0)=
+\frac{1}{MN}
+\sum_{x=0}^{M-1}
+\sum_{y=0}^{N-1}
+f[x,y].
+\end{equation}
+
+\subsubsection{Rappresentazione della componente continua nella DFT 2D}
+
+Nella Figura~\ref{fig:fftshift} a destra è possibile osservare come,
+dopo l'applicazione dell'operazione di shift dello spettro tramite
+\texttt{fftshift}, la componente continua venga spostata al centro dello
+spettro e rappresentata come il picco di maggiore intensità.
+
+Le componenti a frequenza più elevata si trovano invece allontanandosi
+dalla componente DC centrale, fino ai bordi dello spettro.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.2\textwidth]{images/DC_2D.png}
+    \caption{Rappresentazione della componente continua (DC) nella DFT 2D.}
+\end{figure}
+
+Prima dell'applicazione di \texttt{fftshift}, la componente continua della
+DFT 2D si trova nell'indice $(0,0)$, ovvero nell'angolo superiore sinistro
+dello spettro. Poiché la DFT è periodica, lo spettro presenta infinite
+repliche identiche nelle direzioni orizzontale e verticale.
+
+In ciascuna replica, la componente continua è sempre localizzata
+nell'origine dello spettro discreto, corrispondente all'indice $(0,0)$.
+Dopo l'applicazione di \texttt{fftshift}, invece, questa componente viene
+traslata al centro dell'immagine dello spettro, rendendo più intuitiva
+l'analisi delle frequenze.
+
+Per leggibilità (e utilità) si preferisce traslare lo spettro per avere (0,0)
+al centro, come mostrato in figura:
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{images/DC_2D_centrata.png}
+    \caption{Rappresentazione della componente continua (DC) nella DFT 2D
+    dopo l'applicazione di \texttt{fftshift}.}
+\end{figure}
+dove abbiamo messo in evidenza la componente continua (DC) al centro dello spettro,
+mentre le frequenze più alte si trovano agli estremi dello spettro, e le
+basse frequenze si trovano vicino al centro. In questo modo, la rappresentazione
+dello spettro risulta più intuitiva e facilita l'analisi delle componenti
+spettrali dell'immagine.
+
+Effettuando quindi una DFT 2D su Lena \ref{fig:lena2} otteniamo la seguente 
+rappresentazione dello spettro, dove la componente continua (DC) è
+centrata:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{images/DFT_lena.png}
+    \caption{Rappresentazione dello spettro della DFT 2D di Lena,
+    con la componente continua (DC) centrata.}
+\end{figure}
+
+\subsubsection{Analisi della DFT 2D di pattern periodici}
+
+La figura seguente mostra due immagini costituite da pattern periodici
+binari, composti da bande verticali alternate di pixel neri e bianchi,
+insieme al modulo della loro trasformata discreta di Fourier bidimensionale
+(DFT 2D).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{images/strisce_dft.png}
+    \caption{Pattern periodici e corrispondente spettro in frequenza ottenuto
+    tramite DFT 2D.}
+    \label{fig:strisce_dft}
+\end{figure}
+
+Consideriamo un'immagine digitale come una funzione discreta
+$f(x,y)$, dove ogni pixel assume un valore di intensità compreso
+generalmente tra 0 e 255. Nel caso considerato, l'immagine è composta
+da pixel bianchi e neri, quindi:
+
+\begin{equation}
+f(x,y)=
+\begin{cases}
+0, & \text{pixel nero}\\
+255, & \text{pixel bianco}
+\end{cases}
+\end{equation}
+
+Le immagini presentano variazioni di intensità principalmente lungo
+l'asse orizzontale $x$, mentre lungo l'asse verticale $y$ il valore dei
+pixel rimane pressoché costante. Di conseguenza, la funzione può essere
+considerata principalmente dipendente dalla sola coordinata $x$:
+
+\begin{equation}
+f(x,y)\approx f(x).
+\end{equation}
+
+Poiché le variazioni sono presenti solamente nella direzione orizzontale,
+la DFT 2D contiene componenti significative lungo la corrispondente
+direzione delle frequenze spaziali. Nel dominio della frequenza, infatti,
+le strutture verticali dell'immagine generano dei picchi orientati
+orizzontalmente, perpendicolari rispetto all'orientamento delle bande.
+
+\paragraph{Pattern con bande più fitte}
+
+Nella prima immagine le bande verticali sono più strette e quindi il valore
+dei pixel cambia più rapidamente lungo la direzione $x$. Un possibile profilo
+orizzontale dell'immagine è:
+
+\begin{equation}
+0,\ 255,\ 0,\ 255,\ 0,\ 255,\dots
+\end{equation}
+
+dove il passaggio tra pixel neri e bianchi avviene frequentemente.
+
+Indicando con $T_x$ il periodo spaziale del pattern, la frequenza associata
+è:
+
+\begin{equation}
+f_x=\frac{1}{T_x}.
+\end{equation}
+
+Poiché in questo caso il periodo spaziale è piccolo, la frequenza spaziale
+risulta elevata. Per questo motivo i picchi nello spettro della DFT sono
+posizionati più lontano dal centro dello spettro, che rappresenta la
+componente continua:
+
+\begin{equation}
+F(0,0).
+\end{equation}
+
+\paragraph{Pattern con bande più larghe}
+
+Nella seconda immagine le bande verticali risultano invece più larghe. 
+Dal punto di vista dei pixel, il valore di intensità rimane costante per un 
+numero maggiore di campioni prima di subire una variazione. Ad esempio, una 
+riga orizzontale del pattern può essere rappresentata come:
+
+\begin{equation}
+0,\ 0,\ 0,\ 0,\ 255,\ 255,\ 255,\ 255,\dots
+\end{equation}
+
+Rispetto al caso precedente, la distanza spaziale tra due transizioni
+successive aumenta, quindi aumenta il periodo spaziale del pattern:
+
+\begin{equation}
+T_x^{(2)} > T_x^{(1)}.
+\end{equation}
+
+Poiché la frequenza spaziale è definita come l'inverso del periodo spaziale:
+
+\begin{equation}
+f_x = \frac{1}{T_x},
+\end{equation}
+
+si ottiene:
+
+\begin{equation}
+f_x^{(2)}=\frac{1}{T_x^{(2)}}<
+\frac{1}{T_x^{(1)}}=f_x^{(1)}.
+\end{equation}
+
+Pertanto, un pattern con bande più larghe contiene componenti di frequenza
+spaziale più basse. Nel dominio della frequenza, dopo lo spostamento dello
+spettro tramite l'operazione di centratura (\textit{fftshift}), i picchi
+corrispondenti risultano più vicini all'origine dello spettro, che rappresenta
+la componente continua e le basse frequenze.
+
+In generale, un pattern caratterizzato da bande più strette presenta variazioni
+più rapide dell'intensità tra pixel consecutivi e quindi richiede componenti a
+frequenza spaziale più elevate. Di conseguenza, i picchi principali della DFT 2D
+risultano più distanti dal centro dello spettro e la distribuzione delle
+componenti spettrali si estende maggiormente lungo l'asse della frequenza.
+
+Al contrario, bande più larghe corrispondono a variazioni spaziali più lente:
+il periodo del pattern aumenta e le componenti principali della trasformata si
+spostano verso frequenze più basse, concentrandosi vicino all'origine dello
+spettro.
+
+Nel caso ideale di un pattern sinusoidale perfettamente periodico, la DFT
+presenterebbe pochi coefficienti non nulli localizzati nelle frequenze
+corrispondenti, analogamente a impulsi spettrali isolati. Un pattern a bande,
+avendo una forma simile a un'onda quadra, introduce invece componenti armoniche
+dovute alle brusche transizioni tra pixel chiari e scuri. Queste armoniche sono
+più evidenti per bande strette, poiché le variazioni rapide generano una
+distribuzione spettrale più ampia.
+
+\paragraph{Interpretazione dello spettro}
+
+Il grafico tridimensionale rappresenta il modulo della DFT 2D:
+
+\begin{equation}
+|F(u,v)|
+\end{equation}
+
+dove $u$ e $v$ rappresentano le frequenze spaziali lungo le due direzioni
+dell'immagine, mentre l'altezza dei picchi rappresenta l'ampiezza della
+componente spettrale.
+
+La presenza di bande verticali implica che non vi siano variazioni
+significative lungo la direzione verticale. Pertanto, le componenti in
+frequenza associate all'asse $v$ risultano trascurabili e lo spettro presenta
+picchi concentrati lungo una sola direzione.
+
+Inoltre, poiché l'immagine nel dominio spaziale è reale, la DFT presenta la
+simmetria coniugata:
+
+\begin{equation}
+F(u,v)=F^*(-u,-v),
+\end{equation}
+
+per cui ogni componente spettrale presenta un corrispondente simmetrico
+rispetto al centro dello spettro.
+
+Questo esempio mostra il legame diretto tra dominio spaziale e dominio della
+frequenza: variazioni rapide tra pixel consecutivi generano componenti ad alta
+frequenza, mentre variazioni lente producono componenti a bassa frequenza.
+
+\subsubsection{Componente continua in pattern periodici visualizzata dall'alto}
+
+Osservando la DFT 2D dei precedenti pattern dall'alto, le componenti
+spettrali vengono proiettate sul piano delle frequenze, permettendo di
+analizzare la loro distribuzione spaziale.
+
+\paragraph{DFT 2D di un pattern periodico dall'alto senza rumore}
+
+L'immagine seguente mostra la DFT 2D di un pattern periodico privo di rumore:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{images/DFT_alto.png}
+    \caption{DFT 2D di un pattern periodico senza rumore, visualizzata dall'alto.}
+    \label{fig:DFT_alto}
+\end{figure}
+
+Nel dominio della frequenza, la componente continua (DC) è rappresentata dal
+picco centrale, corrispondente alla frequenza nulla:
+
+\begin{equation}
+F(0,0).
+\end{equation}
+
+L'intensità di tale componente è proporzionale al valore medio dell'immagine.
+Allontanandosi dal centro lungo le direzioni delle frequenze spaziali in cui il
+pattern presenta variazioni, compaiono i picchi associati alle componenti
+periodiche del segnale. Le zone prive di componenti significative presentano
+un modulo della DFT molto basso e risultano quindi scure.
+
+\paragraph{DFT 2D di un'immagine con rumore totale}
+
+L'immagine seguente mostra un'immagine composta solamente da rumore, sulla
+quale è stata calcolata la DFT 2D:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{images/DFT_alto_noise.png}
+    \caption{DFT 2D di un'immagine con rumore, visualizzata dall'alto.}
+    \label{fig:DFT_alto_noise}
+\end{figure}
+
+In questo caso la componente continua rimane visibile come un picco centrale,
+poiché rappresenta il valore medio dell'immagine. Il rumore, invece, introduce
+energia distribuita su un'ampia regione dello spettro, generando un fondo
+diffuso di bassa intensità.
+
+Poiché non sono presenti strutture periodiche, non compaiono picchi spettrali
+localizzati associati a frequenze specifiche. L'energia risulta quindi
+distribuita nel dominio della frequenza e il pattern originale non è più
+riconoscibile.
+
+\paragraph{DFT 2D di un pattern periodico dall'alto con rumore parziale}
+
+L'immagine seguente mostra un pattern ottenuto dalla somma tra il pattern
+periodico originale e il rumore precedentemente analizzato, sul quale è stata
+calcolata la DFT 2D:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{images/DFT_alto_periodo_noise.png}
+    \caption{DFT 2D di un pattern periodico con rumore parziale, visualizzata dall'alto.}
+    \label{fig:DFT_alto_noise_periodico}
+\end{figure}
+
+In questo caso lo spettro rappresenta la combinazione tra la trasformata del
+pattern originale e quella del rumore aggiunto. La componente continua rimane
+visibile come un picco centrale, mentre il rumore introduce un fondo diffuso
+su tutte le frequenze.
+
+A differenza del caso con rumore totale, le componenti periodiche del pattern
+rimangono distinguibili. Questo comportamento è dovuto alla proprietà di
+linearità della trasformata discreta di Fourier: se l'immagine rumorosa è
+ottenuta come somma tra il pattern originale e il rumore,
+
+\begin{equation}
+g(x,y)=f(x,y)+n(x,y),
+\end{equation}
+
+allora la relativa trasformata è data dalla somma delle due trasformate:
+
+\begin{equation}
+G(u,v)=F(u,v)+N(u,v).
+\end{equation}
+
+Di conseguenza, lo spettro finale contiene contemporaneamente le componenti
+periodiche caratteristiche del pattern e le componenti diffuse introdotte dal
+rumore. Se l'energia del rumore non è sufficiente a mascherare tali componenti,
+i picchi associati alla struttura periodica rimangono visibili.
+
+La struttura principale dello spettro, rappresentata dalla striscia verticale
+centrata sull'origine e associata alle bande verticali del dominio spaziale,
+è quindi ancora riconoscibile, anche se presenta perturbazioni dovute al
+rumore.
+
+Lo spettro ottenuto rappresenta quindi un caso intermedio tra quello del
+pattern ideale e quello completamente rumoroso.
+
+\paragraph{Osservazione sulla rimozione del rumore}
+
+Un'ulteriore osservazione riguarda la possibilità di ricostruire
+artificialmente un segnale più pulito quando il rumore presente è noto o può
+essere stimato. Se un'immagine rumorosa è rappresentata come la somma del
+segnale originale e di una componente di rumore:
+
+\begin{equation}
+g(x,y)=f(x,y)+n(x,y),
+\end{equation}
+
+e il rumore $n(x,y)$ può essere modellato, ad esempio, come rumore bianco,
+gaussiano o rosa, è possibile stimarne il contributo e sottrarlo:
+
+\begin{equation}
+\hat{f}(x,y)=g(x,y)-\hat{n}(x,y).
+\end{equation}
+
+Nel dominio della frequenza questa operazione equivale a separare le
+componenti spettrali associate al segnale da quelle introdotte dal rumore.
+Poiché il pattern periodico presenta componenti concentrate in specifiche
+frequenze, mentre il rumore tende a distribuire la propria energia su una
+regione più ampia dello spettro, è possibile attenuare le componenti rumorose
+preservando quelle caratteristiche del segnale originale.
+
+Tale procedimento può quindi produrre un'immagine artificialmente più pulita,
+anche se non rappresenta una ricostruzione perfetta del segnale iniziale:
+l'efficacia della rimozione dipende dalla corretta stima del modello di rumore
+e dal rapporto tra energia del segnale e energia del rumore.
+
+\subsubsection{Rappresentazione della DFT 2D di immagini reali}
+
+Consideriamo l'immagine di un edificio caratterizzato da una struttura
+fortemente geometrica su uno sfondo chiaro e analizziamo la rappresentazione
+del modulo della sua DFT 2D.
+
+Ricordando che un'immagine digitale è una funzione discreta definita sui
+pixel, la DFT 2D permette di rappresentare l'immagine nel dominio delle
+frequenze spaziali, ovvero descrive come variano le intensità dei pixel nelle
+diverse direzioni spaziali.
+
+Applicando la DFT 2D a un'immagine campionata, si ottiene uno spettro
+periodico nelle due dimensioni della frequenza. Per questo motivo il modulo
+della trasformata presenta repliche periodiche dello stesso spettro. Dopo
+l'operazione di centratura dello spettro tramite \textit{fftshift}, la
+componente continua (DC) viene portata al centro dell'immagine,
+che rappresenta il valore medio dell'immagine:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{images/modulo_DFT_edificio.png}
+    \caption{DFT 2D di un edificio geometrico su sfondo chiaro.}
+    \label{fig:moduli_DFT_edificio}
+\end{figure}
+
+Poiché l'immagine presenta strutture geometriche con orientamenti ben definiti,
+come i bordi inclinati del tetto, tali strutture producono componenti spettrali
+orientate nella direzione perpendicolare rispetto ai bordi presenti nel dominio
+spaziale. Di conseguenza, nel modulo della DFT compaiono direzioni preferenziali
+associate alla geometria dell'edificio.
+
+Dal punto di vista delle frequenze spaziali, le componenti a bassa frequenza
+contengono la maggior parte dell'energia dell'immagine e sono localizzate vicino
+al centro dello spettro. Esse rappresentano le variazioni lente dell'intensità,
+come lo sfondo chiaro, il cielo e le regioni uniformi dell'edificio.
+
+Al contrario, le componenti ad alta frequenza sono associate a variazioni
+rapide tra pixel consecutivi, come bordi netti, contorni del tetto e dettagli
+ad alto contrasto. Queste componenti si trovano più lontano dal centro dello
+spettro, verso le zone periferiche della rappresentazione della DFT 2D.
+
+
+\subsection{Reversibilità del modulo e della fase}
+L'immagine seguente mostra due immagini prima dell'applicazione della DFT 2D:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth, trim=0 320 0 0, clip]{images/riso_man.png}
+    \caption{Rappresentazione di chicchi di riso e uomo.}
+    \label{fig:riso_man}
+\end{figure}
+
+e la seguente  il modulo e la fase della trasformata discreta di Fourier
+2D:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth, trim=0 0 0 145, clip]{images/riso_man.png}
+    \caption{Rappresentazione del modulo e della fase della DFT 2D
+     dell'immagine del riso e dell'uomo.}
+    \label{fig:riso_man_dft}
+\end{figure}
+
+In generale, le componenti a bassa frequenza dello spettro sono quelle che
+contengono la maggior parte dell'energia dell'immagine, poiché rappresentano
+variazioni lente dell'intensità luminosa, come le regioni uniformi e le
+variazioni graduali di luminosità.\\
+
+Osservando il modulo della DFT relativa all'immagine dell'uomo sulla destra,
+sono visibili alcune linee ben definite. Questo comportamento è dovuto alla
+presenza di strutture con orientamento predominante nell'immagine. In
+particolare, il treppiede presenta bordi netti e un forte contrasto rispetto
+allo sfondo: una variazione di intensità lungo una direzione specifica genera
+componenti spettrali concentrate lungo la direzione perpendicolare a quella
+del bordo. Per questo motivo nel modulo compaiono linee luminose e ben
+distinguibili.\\
+
+Nel caso dell'immagine contenente il riso, invece, lo spettro risulta più
+diffuso e meno strutturato. I chicchi presentano forme simili ma sono
+distribuiti casualmente rispetto allo sfondo, senza una direzione dominante.
+Di conseguenza, le componenti in frequenza risultano distribuite in modo più
+uniforme e il modulo della DFT non presenta pattern lineari marcati.\\
+
+La fase della DFT contiene invece informazioni relative alla posizione delle
+componenti spaziali nell'immagine. Essa può apparire più complessa rispetto
+al modulo, poiché anche piccoli cambiamenti nella disposizione degli oggetti
+producono variazioni significative nella fase.
+
+\subsubsection{Ricostruzione di due immagini scambiando tra loro le fasi}
+La fase contiene le informazioni essenziali relative alla struttura
+dell'immagine e alla disposizione spaziale degli elementi che la compongono.
+In particolare, essa determina la posizione relativa delle componenti
+sinusoidali presenti nel segnale.
+
+Il modulo (o ampiezza) della DFT, invece, descrive principalmente la quantità
+di energia associata a ciascuna componente in frequenza, indicando la presenza
+e l'intensità delle diverse strutture nell'immagine, ma senza fornire
+informazioni sulla loro posizione.
+
+Per questo motivo, mantenendo il modulo della trasformata e modificando la
+fase è possibile ottenere immagini con caratteristiche spettrali simili,
+ma con una struttura spaziale differente. Al contrario, preservando la fase
+originale e modificando il modulo, l'immagine ricostruita tende a mantenere
+una struttura riconoscibile, anche se con variazioni nel contrasto e nella
+distribuzione dell'energia.
+
+Per evidenziare questa proprietà, consideriamo le due immagini riportate
+precedentemente in Figura~\ref{fig:riso_man}. Applichiamo quindi la
+trasformata inversa di Fourier bidimensionale (IDFT 2D) alle trasformate
+discrete di Fourier delle due immagini, scambiando tra loro le fasi:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{images/riso_man_fasi.png}
+    \caption{Rappresentazione delle immagini ottenute scambiando
+    le fasi delle DFT 2D.}
+    \label{fig:riso_man_fasi}
+\end{figure}
+
+Poiché la fase contiene le informazioni essenziali relative alla struttura
+spaziale dell'immagine, dopo lo scambio delle fasi si osserva che le immagini
+ricostruite mantengono principalmente la disposizione geometrica degli
+elementi presenti nell'immagine da cui è stata presa la fase.
+
+Nel caso dell'immagine contenente il riso, utilizzando la fase dell'immagine
+dell'uomo, la ricostruzione presenta la struttura spaziale dell'uomo e del
+treppiede. Tuttavia, la distribuzione dell'intensità luminosa non corrisponde
+più a quella dell'immagine originale, quindi caratteristiche come il forte
+contrasto della giacca nera dell'uomo non vengono preservate correttamente.
+
+Viceversa, nell'immagine contenente l'uomo, utilizzando la fase dell'immagine
+del riso, vengono mantenute le caratteristiche spaziali associate ai chicchi
+di riso, mentre la distribuzione delle intensità deriva dall'altra immagine.
+Per questo motivo possono comparire regioni con luminosità non presenti
+nell'immagine originale, come la zona scura associata alla giacca dell'uomo.
+
+Questo esperimento evidenzia quindi il ruolo fondamentale della fase nella
+ricostruzione della struttura geometrica dell'immagine: anche utilizzando un
+modulo appartenente a un'immagine diversa, la fase permette di preservare
+l'organizzazione spaziale degli elementi principali.
+
+\subsection{Istrogramma della DFT 2D}

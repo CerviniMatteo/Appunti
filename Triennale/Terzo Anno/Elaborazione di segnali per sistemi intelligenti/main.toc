@@ -86,10 +86,27 @@
 \contentsline {subsubsection}{\numberline {2.7.2}Trasformata di Fourier 1D}{56}{subsubsection.2.7.2}%
 \contentsline {subsubsection}{\numberline {2.7.3}Trasformata di Fourier 2D}{58}{subsubsection.2.7.3}%
 \contentsline {subsection}{\numberline {2.8}Trasformata a Tempo Discreto di Fourier (DTFT)}{58}{subsection.2.8}%
-\contentsline {subsubsection}{\numberline {2.8.1}Definizione della DTFT}{59}{subsubsection.2.8.1}%
+\contentsline {subsubsection}{\numberline {2.8.1}Definizione della DTFT}{58}{subsubsection.2.8.1}%
 \contentsline {subsubsection}{\numberline {2.8.2}DTFT di una funzione discreta e limitata spazialmente}{59}{subsubsection.2.8.2}%
 \contentsline {subsubsection}{\numberline {2.8.3}Periodicità della DTFT}{60}{subsubsection.2.8.3}%
 \contentsline {subsection}{\numberline {2.9}Trasformata discreta di Fourier (DFT)}{61}{subsection.2.9}%
-\contentsline {subsubsection}{\numberline {2.9.1}Definizione della DFT}{61}{subsubsection.2.9.1}%
+\contentsline {subsubsection}{\numberline {2.9.1}Definizione della DFT 1D}{61}{subsubsection.2.9.1}%
 \contentsline {subsubsection}{\numberline {2.9.2}Dualismo tra spazio diretto e spazio trasformato}{62}{subsubsection.2.9.2}%
-\contentsline {subsubsection}{\numberline {2.9.3}Trasformata discreta di Fourier 2D}{63}{subsubsection.2.9.3}%
+\contentsline {subsubsection}{\numberline {2.9.3}Rappresentazione DFT 1D}{62}{subsubsection.2.9.3}%
+\contentsline {subsubsection}{\numberline {2.9.4}Trasformata discreta di Fourier 2D}{65}{subsubsection.2.9.4}%
+\contentsline {subsubsection}{\numberline {2.9.5}Dualismo tra spazio diretto e spazio trasformato nella DFT 2D}{66}{subsubsection.2.9.5}%
+\contentsline {subsection}{\numberline {2.10}La componente continua}{67}{subsection.2.10}%
+\contentsline {subsubsection}{\numberline {2.10.1}Rappresentazione della componente continua nella DFT 2D}{67}{subsubsection.2.10.1}%
+\contentsline {subsubsection}{\numberline {2.10.2}Analisi della DFT 2D di pattern periodici}{69}{subsubsection.2.10.2}%
+\contentsline {paragraph}{\numberline {2.10.2.1}Pattern con bande più fitte}{70}{paragraph.2.10.2.1}%
+\contentsline {paragraph}{\numberline {2.10.2.2}Pattern con bande più larghe}{70}{paragraph.2.10.2.2}%
+\contentsline {paragraph}{\numberline {2.10.2.3}Interpretazione dello spettro}{71}{paragraph.2.10.2.3}%
+\contentsline {subsubsection}{\numberline {2.10.3}Componente continua in pattern periodici visualizzata dall'alto}{72}{subsubsection.2.10.3}%
+\contentsline {paragraph}{\numberline {2.10.3.1}DFT 2D di un pattern periodico dall'alto senza rumore}{72}{paragraph.2.10.3.1}%
+\contentsline {paragraph}{\numberline {2.10.3.2}DFT 2D di un'immagine con rumore totale}{73}{paragraph.2.10.3.2}%
+\contentsline {paragraph}{\numberline {2.10.3.3}DFT 2D di un pattern periodico dall'alto con rumore parziale}{73}{paragraph.2.10.3.3}%
+\contentsline {paragraph}{\numberline {2.10.3.4}Osservazione sulla rimozione del rumore}{74}{paragraph.2.10.3.4}%
+\contentsline {subsubsection}{\numberline {2.10.4}Rappresentazione della DFT 2D di immagini reali}{75}{subsubsection.2.10.4}%
+\contentsline {subsection}{\numberline {2.11}Reversibilità del modulo e della fase}{76}{subsection.2.11}%
+\contentsline {subsubsection}{\numberline {2.11.1}Ricostruzione di due immagini scambiando tra loro le fasi}{77}{subsubsection.2.11.1}%
+\contentsline {subsection}{\numberline {2.12}Istrogramma della DFT 2D}{78}{subsection.2.12}%
