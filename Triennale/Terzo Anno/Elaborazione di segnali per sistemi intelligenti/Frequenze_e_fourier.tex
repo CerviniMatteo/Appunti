@@ -368,7 +368,8 @@ di Fourier possono essere diversi da zero analizzando la simmetria del segnale.
 
 \paragraph{Contributo dei termini in coseno}
 
-Consideriamo il coefficiente dei termini in coseno definiti dall'equazione \eqref{eq:a_k}:
+Consideriamo il coefficiente dei termini in coseno definiti dall'equazione 
+\eqref{eq:a_k}:
 
 Se il segnale $f(x)$ è pari, il prodotto:
 
@@ -2391,7 +2392,7 @@ L'immagine seguente mostra due immagini prima dell'applicazione della DFT 2D:
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.9\textwidth, trim=0 320 0 0, clip]{images/riso_man.png}
+    \includegraphics[width=0.8\textwidth, trim=0 320 0 0, clip]{images/riso_man.png}
     \caption{Rappresentazione di chicchi di riso e uomo.}
     \label{fig:riso_man}
 \end{figure}
@@ -2401,7 +2402,7 @@ e la seguente  il modulo e la fase della trasformata discreta di Fourier
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.9\textwidth, trim=0 0 0 145, clip]{images/riso_man.png}
+    \includegraphics[width=0.8\textwidth, trim=0 0 0 145, clip]{images/riso_man.png}
     \caption{Rappresentazione del modulo e della fase della DFT 2D
      dell'immagine del riso e dell'uomo.}
     \label{fig:riso_man_dft}
@@ -2457,7 +2458,7 @@ discrete di Fourier delle due immagini, scambiando tra loro le fasi:
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.7\textwidth]{images/riso_man_fasi.png}
+    \includegraphics[width=0.6\textwidth]{images/riso_man_fasi.png}
     \caption{Rappresentazione delle immagini ottenute scambiando
     le fasi delle DFT 2D.}
     \label{fig:riso_man_fasi}
@@ -2485,4 +2486,669 @@ ricostruzione della struttura geometrica dell'immagine: anche utilizzando un
 modulo appartenente a un'immagine diversa, la fase permette di preservare
 l'organizzazione spaziale degli elementi principali.
 
-\subsection{Istrogramma della DFT 2D}
+\subsection{Istrogramma di un'immagine a livelli di grigio}
+Un istogramma di un immagine a livelli di grigio è una funzione discreta:
+\begin{equation}
+    h_r(r_k)=n_k,
+\end{equation}
+dove $r_k$ rappresenta il k-esimo livello di grigio e $n_k$ il numero di pixel
+con intensità pari a $r_k$. 
+Un pixel può assumere valori nell'intervallo $[0,255]$,
+quindi l'istogramma è definito per $k=0,1,\ldots,255$.
+L'asse delle ascisse distribuisce quindi i livelli di grigio su 256 valori discreti,
+mentre l'asse delle ordinate rappresenta il numero di pixel per ciascun livello di
+grigio, cosi a creare un istogramma discreto che approssima la distribuzione
+continua dell'istogramma:
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{images/istogramma_macaco.png}
+    \caption{Istogramma di un'immagine di un macaco a livelli di grigio.}
+\end{figure}
+
+Un istogramma è uno strumento che descrive la distribuzione dei livelli di 
+grigio di un'immagine, indicando quanti pixel sono associati a ciascun 
+livello di intensità. Tuttavia, esso non fornisce informazioni sulla posizione 
+dei pixel nell'immagine né sulla loro disposizione spaziale, ma esclusivamente 
+sulla loro frequenza complessiva.\\
+E' utile per analizzare la equidistribuzione dei livelli di grigio, 
+per valutare il contrasto dell'immagine.
+
+\subsubsection{Istogrammi di immagini simili in contesto ma con distribuzione
+di oggetti diversa}
+Prendiamo in considerazione due immagini simili per contesto, ma con distribuzione
+differente degli oggetti. La prima immagine rappresenta un gruppo disordinato
+di fiammiferi, mentre la seconda immagine mostra un gruppo di fiammiferi ordinati
+in modo regolare. Entrambe le immagini presentano un contesto simile, ma la
+distribuzione degli oggetti varia notevolmente. \\
+Tuttavia gli oggetti sono gli stessi quindi la distribuzione dei livelli di grigio 
+è simile, e quindi anche gli istogrammi delle due immagini risultano simili,
+come mostrato in figura:
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth, trim = 0 0 0 35, clip]{images/istogramma_fiammiferi.png}
+    \caption{Confronto tra le immagini di fiammiferi disordinati e ordinati,
+     con i rispettivi istogrammi.}
+\end{figure}
+gli istogrammi infatti non sono identifici ma molto molto simili,
+e non è possibile ricondurli a una immagine piuttosto che all'altra,
+poiché non contengono informazioni sulla disposizione spaziale dei pixel, 
+ma solo sulla frequenza dei livelli di grigio.
+
+
+\subsubsection{Modulo della DFT 2D di immagini simili in contesto ma con
+ distribuzione
+di oggetti diversa}
+
+Prese le due immagini di prima, possiamo calcolare la DFT 2D di entrambe e
+confrontarne il modulo:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]
+    {images/DFT_2D_fiammiferi.png}
+    \caption{Confronto tra le immagini di fiammiferi disordinati e ordinati,
+        con i rispettivi moduli della DFT 2D.}
+\end{figure}
+
+È intuitivo che l'immagine con i fiammiferi ordinati
+presenti una distribuzione dei pixel più regolare e periodica, analoga a quella
+di un pattern a bande bianche e nere. Di conseguenza, il modulo della DFT 2D
+mostrerà pochi picchi ben definiti, disposti in modo regolare e simmetrico
+rispetto all'origine dello spettro, corrispondenti alle frequenze spaziali
+dominanti dell'immagine.
+
+Al contrario, nell'immagine con i fiammiferi disordinati la distribuzione dei
+pixel risulta molto meno regolare e la periodicità è sostanzialmente assente.
+Per questo motivo il modulo della DFT 2D non presenterà picchi netti e
+ordinati, ma un'energia distribuita su un intervallo più ampio di frequenze,
+producendo uno spettro più diffuso e meno strutturato.
+
+Qualora fossero ancora presenti gruppi di fiammiferi con un orientamento
+prevalente, nello spettro potrebbero comparire massimi disposti lungo una
+direzione perpendicolare a quella dei fiammiferi stessi, poiché la trasformata
+di Fourier enfatizza le variazioni di intensità ortogonali alle strutture
+presenti nell'immagine. Tuttavia, tali massimi descrivono l'orientamento e la
+periodicità delle strutture, non la loro posizione nello spazio, che è invece
+codificata principalmente nella fase della trasformata.
+\\
+E' inoltre possibile rappresentare il modulo della DFT 2D in un immagine 
+tridimensionale, dove l'asse verticale rappresenta l'ampiezza della 
+omponente spettrale, mentre gli assi orizzontali rappresentano le 
+frequenze spaziali lungo le due direzioni dell'immagine. 
+In questo modo, è possibile visualizzare chiaramente 
+la distribuzione delle componenti spettrali e identificare 
+eventuali picchi o pattern presenti nello spettro:
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]
+    {images/DFT_2D_fiammiferi_3D.png}
+    \caption{Rappresentazione tridimensionale del modulo della DFT 2D delle
+    immagini di fiammiferi disordinati e ordinati.}
+\end{figure}
+
+I picchi in entrambi i moduli sono dati dalla componente continua (DC) al centro 
+dello spettro, che rappresenta il valore medio dei pixel dell'immagine.
+Invece intorno alla componente continua, i picchi sono dovuti dal pattern
+dello tessuto della tovaglia sullo sfondo.
+
+Per capire correttamente a cosa siano dovuti effettuiamo un ritaglio dell'immagine 
+originale, prendendo una zona con solo  tovaglia e ne calcoliamo la DFT 2D, 
+ottenendo il seguente modulo.\\
+
+Il quale presenta uno spettro meno definito rispetto ai moduli delle immagini
+complete, poiché il ritaglio riduce il numero di campioni spaziali disponibili.
+Passando da un'immagine di circa $600 \times 600$ pixel ad una di
+$180 \times 120$ pixel diminuisce infatti la risoluzione in frequenza:
+la distanza tra due campioni adiacenti dello spettro ($\Delta f$) aumenta e
+lo spettro appare più grossolano. Le componenti spettrali principali,
+tuttavia, rimangono presenti, poiché il contenuto in frequenza della
+tovaglia non viene modificato, ma soltanto campionato con una risoluzione
+inferiore:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]
+    {images/DFT_2D_tovaglia.png}
+    \caption{Modulo della DFT 2D della tovaglia sullo sfondo delle immagini
+    di fiammiferi.}
+\end{figure}
+
+Il pattern regolare osservato in precedenza è ancora chiaramente visibile;
+possiamo quindi concludere che tali componenti spettrali sono dovute alla
+texture della tovaglia e non alla disposizione dei fiammiferi.
+
+Questo esempio mostra come il modulo della DFT 2D descriva efficacemente la
+distribuzione delle frequenze spaziali presenti nell'immagine, permettendo di
+evidenziare differenze tra immagini aventi strutture differenti, pur non
+contenendo informazioni sulla posizione spaziale dei singoli oggetti.
+
+\subsubsection{Fase della DFT 2D di immagini simili in contesto ma con distribuzione
+di oggetti diversa}
+Analizzando la fase della DFT 2D delle due immagini di fiammiferi,
+a prima vista le due rappresentazioni della fase appaiono molto simili e
+difficilmente interpretabili dall'occhio umano. In realtà esse contengono le
+informazioni fondamentali sulla disposizione spaziale delle strutture presenti
+nell'immagine e sono indispensabili per una corretta ricostruzione del segnale:
+
+Infatti, se tutti i fiammiferi venissero traslati della stessa quantità
+all'interno dell'immagine, il modulo della DFT rimarrebbe invariato, mentre la
+fase subirebbe una variazione lineare. Questa proprietà evidenzia come il
+modulo descriva principalmente la distribuzione delle frequenze spaziali,
+mentre la fase codifichi la posizione relativa delle strutture
+nell'immagine.
+
+Per questo motivo due immagini possono avere moduli molto simili ma apparire
+completamente differenti se le rispettive fasi sono diverse:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]
+    {images/DFT_2D_fase_fiammiferi.png}
+    \caption{Fase della DFT 2D delle immagini di fiammiferi disordinati e ordinati.}
+\end{figure}
+
+
+\subsection{Elaborazione di immagini nel dominio delle frequenze}
+
+Presa un'immagine digitale di esempio contenente una porzione degli anelli di
+Saturno, è evidente la presenza di bande bianche orizzontali periodiche.
+Tale struttura è riconducibile alla presenza di un rumore periodico introdotto
+durante la fase di acquisizione del segnale:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]
+    {images/anelli_saturno.png}
+    \caption{Immagine digitale di una porzione degli anelli di Saturno
+    contenente rumore periodico.}
+\end{figure}
+
+Analizzando il modulo della DFT 2D dell'immagine, è possibile osservare la
+presenza di due picchi spettrali simmetrici rispetto all'origine. Questi picchi
+rappresentano le componenti in frequenza associate al rumore periodico.
+
+Poiché il rumore produce delle bande orientate orizzontalmente nel dominio
+spaziale, le corrispondenti componenti frequenziali risultano localizzate lungo
+la direzione verticale dello spettro. Questa relazione è dovuta alla proprietà
+di dualità tra orientamento spaziale e orientamento delle frequenze nella
+trasformata di Fourier.
+
+Per rimuovere il rumore periodico è quindi necessario applicare un filtro
+elimina-banda localizzato (notch filter), progettato in modo da annullare
+solamente le componenti spettrali associate ai picchi del rumore, preservando
+invece le frequenze contenenti l'informazione strutturale dell'immagine:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]
+    {images/maschera.png}
+    \caption{Maschera notch per la rimozione delle componenti spettrali
+    associate al rumore periodico.}
+\end{figure}
+
+La filtrazione viene effettuata moltiplicando la DFT 2D dell'immagine
+$F(u,v)$ per una maschera $H(u,v)$:
+
+\begin{equation}
+G(u,v)=H(u,v)F(u,v)
+\end{equation}
+
+dove la maschera assume valore nullo in corrispondenza dei picchi del rumore
+periodico e valore unitario nelle altre regioni dello spettro. Successivamente,
+applicando la trasformata inversa discreta di Fourier 2D (IDFT), è possibile
+ricostruire l'immagine filtrata:
+
+\begin{equation}
+g(x,y)=IDFT\{G(u,v)\}
+\end{equation}
+
+
+
+Come si può osservare, il rapporto segnale-rumore (SNR, Signal-to-Noise
+Ratio) dell'immagine filtrata risulta notevolmente migliorato:
+
+\begin{equation}
+SNR=\frac{S}{N}
+\end{equation}
+
+poiché le componenti spettrali indesiderate associate al rumore periodico
+sono state eliminate dal filtro notch, mentre le componenti contenenti
+l'informazione strutturale dell'immagine originale sono state preservate.
+Di conseguenza, la potenza del rumore diminuisce rispetto alla potenza del
+segnale utile, aumentando il rapporto complessivo segnale-rumore.
+\\
+Se invece consideriamo la maschera complementare del filtro notch,
+$1-H(u,v)$, e la applichiamo alla DFT dell'immagine originale, otteniamo
+solamente le componenti spettrali che sono state eliminate durante il
+filtraggio:
+
+\begin{equation}
+R(u,v)=(1-H(u,v))F(u,v)
+\end{equation}
+
+Applicando successivamente la trasformata inversa discreta di Fourier 2D:
+
+\begin{equation}
+r(x,y)=IDFT\{R(u,v)\}
+\end{equation}
+
+è possibile ricostruire la componente di rumore periodico rimossa
+dall'immagine originale. Il risultato presenta nuovamente le bande bianche
+orizzontali, mostrando che le componenti eliminate dal filtro notch
+corrispondono effettivamente al rumore periodico presente nel segnale.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]
+    {images/IDFT_noise.png}
+    \caption{Immagine risultante dalla antitrasformata della parte di rumore rimossa.}
+\end{figure}
+
+\subsection{Manipolazione dello spettro sfruttando la potenza spettrale}
+
+Ricordando che la potenza spettrale di un segnale è definita come il quadrato
+del modulo della sua trasformata di Fourier, è possibile analizzare e
+manipolare le componenti frequenziali di un'immagine per ottenere effetti
+specifici. La potenza spettrale fornisce infatti informazioni sulla
+distribuzione dell'energia nelle diverse frequenze spaziali e permette di
+individuare quali frequenze contribuiscono maggiormente alla rappresentazione
+dell'immagine e quali, invece, possono essere attenuate o rimosse:
+
+\begin{equation}
+P(u,v)=|F(u,v)|^2 =
+\mathcal{R}{F(u,v)}^2 +
+\mathcal{I}{F(u,v)}^2
+\end{equation}
+
+Considerando lo spettro centrato, le circonferenze rosse mostrate
+nell'immagine seguente racchiudono rispettivamente il 90\%, il 93\%, il 95\%,
+il 99\% e il 99.5\% della potenza spettrale complessiva:
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.5\textwidth]
+{images/potenza_spettrale.png}
+\caption{Rappresentazione della potenza spettrale di un'immagine, con
+circonferenze che indicano diverse percentuali cumulative della potenza
+spettrale.}
+\end{figure}
+
+Si osserva che la maggior parte della potenza spettrale è concentrata nelle
+basse frequenze, localizzate in prossimità del centro dello spettro. Le
+frequenze più elevate, progressivamente più lontane dal centro, contribuiscono
+in misura minore alla potenza complessiva. Questo non significa, tuttavia,
+che le alte frequenze siano prive di informazione: esse sono particolarmente
+importanti per rappresentare i dettagli fini e le variazioni rapide
+dell'immagine, come bordi, contorni e piccoli particolari.
+
+\subsubsection{Ricostruzione dell'immagine mantenendo una percentuale della
+potenza spettrale}
+
+Per studiare l'effetto della rimozione delle alte frequenze, è possibile
+costruire una maschera passa-basso circolare che mantenga soltanto le
+componenti comprese entro una determinata distanza dal centro dello spettro.
+La soglia della maschera viene scelta in modo che la potenza spettrale
+contenuta nella regione mantenuta corrisponda alla percentuale desiderata.
+
+In questo modo, per una determinata percentuale $p$, si considera una maschera
+$H_p(u,v)$ definita come:
+
+\begin{equation}
+H_p(u,v)=
+\begin{cases}
+1 & \text{se } (u,v) \text{ appartiene alla regione mantenuta},\\
+0 & \text{altrimenti}.
+\end{cases}
+\end{equation}
+
+Lo spettro filtrato è quindi ottenuto mediante:
+
+\begin{equation}
+G_p(u,v)=F(u,v)H_p(u,v),
+\end{equation}
+
+e l'immagine ricostruita viene ottenuta applicando la trasformata inversa:
+
+\begin{equation}
+g_p(x,y)=\mathcal{F}^{-1}{G_p(u,v)}.
+\end{equation}
+
+È importante osservare che la percentuale indicata si riferisce alla
+\emph{potenza spettrale mantenuta} e non direttamente alla percentuale di
+pixel dell'immagine. Una piccola regione dello spettro può infatti contenere
+una grande parte della potenza complessiva.
+
+\paragraph{Ricostruzione mantenendo il 90\% della potenza spettrale}
+
+Se viene mantenuto il 90\% della potenza spettrale, l'immagine conserva
+principalmente le componenti a bassa frequenza. Il contenuto generale
+dell'immagine rimane riconoscibile, ma la perdita delle componenti a frequenza
+più elevata comporta una marcata riduzione dei dettagli fini.
+
+L'effetto principale è quindi una forte sfocatura: i bordi diventano meno
+netti e le variazioni locali vengono attenuate.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]
+{images/spettro_90.png}
+\caption{Immagine ricostruita mantenendo il 90\% della potenza spettrale.}
+\end{figure}
+
+\paragraph{Ricostruzione mantenendo il 93\% della potenza spettrale}
+
+Mantenendo il 93\% della potenza spettrale, una quantità maggiore di
+componenti frequenziali viene conservata. L'immagine risulta quindi meno
+sfocata rispetto al caso precedente e il contenuto diventa più chiaramente
+riconoscibile.
+
+Nonostante il miglioramento, alcune componenti ad alta frequenza vengono
+ancora eliminate e, di conseguenza, i dettagli più fini e i bordi non
+risultano ancora completamente nitidi.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]
+{images/spettro_93.png}
+\caption{Immagine ricostruita mantenendo il 93\% della potenza spettrale.}
+\end{figure}
+
+\paragraph{Ricostruzione mantenendo il 95\% della potenza spettrale}
+
+Aumentando la potenza spettrale mantenuta al 95\%, vengono recuperate
+ulteriori componenti a frequenza medio-alta. L'immagine appare quindi
+ulteriormente più definita e il contenuto risulta praticamente riconoscibile
+nel suo complesso.
+
+Permane tuttavia una certa perdita dei dettagli più fini, dovuta alle
+componenti ad alta frequenza ancora escluse dalla maschera.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]
+{images/spettro_95.png}
+\caption{Immagine ricostruita mantenendo il 95\% della potenza spettrale.}
+\end{figure}
+
+\paragraph{Ricostruzione mantenendo il 99\% della potenza spettrale}
+
+Quando viene mantenuto il 99\% della potenza spettrale, la maggior parte
+delle componenti dell'immagine viene conservata. L'immagine appare quindi
+nitida e il contenuto è completamente riconoscibile.
+
+Tuttavia, è possibile osservare alcuni artefatti in prossimità dei bordi,
+in particolare attorno al cappello, alla spalla e nelle regioni caratterizzate
+da contorni curvi o variazioni marcate di intensità:
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]
+{images/spettro_99.png}
+\caption{Immagine ricostruita mantenendo il 99\% della potenza spettrale.}
+\end{figure}
+
+Questi artefatti sono riconducibili al fenomeno di \emph{ringing}. Il
+ringing consiste nella comparsa di oscillazioni artificiali in prossimità
+delle discontinuità e dei bordi dell'immagine. Nel caso considerato, il
+fenomeno è particolarmente evidente attorno al cappello, vicino alla spalla
+e nelle altre regioni in cui sono presenti bordi netti o archi.
+
+\paragraph{Il ringing e il ruolo della maschera}
+
+Il ringing non è dovuto semplicemente alla rimozione delle alte frequenze,
+ma è fortemente legato al modo in cui queste frequenze vengono rimosse.
+Nel caso considerato, la maschera passa-basso presenta infatti una transizione
+ideale e molto brusca tra le frequenze mantenute e quelle eliminate:
+
+\begin{equation}
+H_p(u,v)=
+\begin{cases}
+1 & \text{se } (u,v) \text{ appartiene alla regione mantenuta},\\
+0 & \text{altrimenti}.
+\end{cases}
+\end{equation}
+
+Questa discontinuità della maschera nel dominio delle frequenze produce,
+nel dominio spaziale, una risposta del filtro caratterizzata da oscillazioni.
+Quando tale risposta viene applicata a un'immagine contenente bordi netti,
+le oscillazioni possono manifestarsi come bande chiare e scure attorno ai
+bordi stessi.
+
+Il fenomeno è quindi particolarmente evidente proprio nelle regioni in cui
+l'immagine presenta variazioni rapide di intensità.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.5\textwidth]
+{images/ringing.png}
+\caption{Esempio di ringing visibile in prossimità dei bordi del cappello
+e della spalla.}
+\end{figure}
+
+\paragraph{Ricostruzione mantenendo il 99.5\% della potenza spettrale}
+
+Mantenendo il 99.5\% della potenza spettrale, viene conservata una quantità
+ancora maggiore di componenti ad alta frequenza. L'immagine risulta quindi
+più vicina all'originale e il ringing risulta meno evidente rispetto al caso
+precedente:
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]
+{images/spettro_99.5.png}
+\caption{Immagine ricostruita mantenendo il 99.5\% della potenza spettrale.}
+\end{figure}
+
+Il miglioramento è dovuto al fatto che vengono eliminate meno componenti
+ad alta frequenza, consentendo di conservare una maggiore quantità di
+informazione relativa ai dettagli e ai bordi dell'immagine. Il risultato
+rimane tuttavia leggermente diverso dall'immagine originale, poiché alcune
+componenti dello spettro sono comunque state rimosse.
+
+\paragraph{Maschera passa-basso ideale e maschera gaussiana}
+
+Per ridurre ulteriormente il ringing è possibile intervenire sulla forma
+della maschera utilizzata nel dominio delle frequenze. Una maschera
+passa-basso ideale presenta una transizione brusca tra la banda passante e
+la banda attenuata. È proprio questa transizione netta a favorire la
+comparsa delle oscillazioni nel dominio spaziale.
+
+Una possibile alternativa consiste nell'utilizzare una maschera con una
+transizione più graduale, come un filtro passa-basso gaussiano. Un esempio
+delle due tipologie di maschera è mostrato nella figura seguente:
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]
+{images/maschere_passa_basso_ideale_gaussiana.png}
+\caption{Confronto tra una maschera passa-basso ideale e una maschera
+passa-basso gaussiana.}
+\end{figure}
+
+Nel caso della maschera ideale, le frequenze al di sotto della frequenza di
+taglio vengono mantenute mentre quelle al di sopra vengono completamente
+eliminate. La transizione è quindi discontinua.
+
+Nel filtro gaussiano, invece, l'attenuazione delle frequenze avviene in modo
+progressivo. Una possibile espressione della maschera è:
+
+\begin{equation}
+H_G(u,v)=
+\exp\left(
+-\frac{D^2(u,v)}{2\sigma^2}
+\right),
+\end{equation}
+
+dove $D(u,v)$ rappresenta la distanza del punto $(u,v)$ dal centro dello
+spettro e $\sigma$ controlla l'ampiezza della regione di frequenze che viene
+mantenuta.
+
+La transizione graduale riduce la presenza di discontinuità nella maschera
+e, di conseguenza, limita le oscillazioni introdotte nel dominio spaziale.
+Il filtro gaussiano tende quindi a produrre un'immagine più naturale, anche
+se può comportare una maggiore attenuazione progressiva delle alte frequenze.
+
+In generale, esiste quindi un compromesso tra conservazione dei dettagli e
+riduzione degli artefatti: una maschera ideale permette di controllare in
+modo netto quali frequenze vengono mantenute, ma può introdurre ringing;
+una maschera più morbida, come quella gaussiana, riduce il ringing ma
+attenua gradualmente anche le frequenze vicine alla zona di transizione.
+
+\paragraph{Riduzione dei dati e compressione}
+
+Il risultato ottenuto mostra inoltre come sia possibile rappresentare
+un'immagine utilizzando un numero molto inferiore di coefficienti
+spettrali rispetto a quelli necessari per rappresentare l'intera DFT.
+Nel caso considerato, una piccola porzione dei coefficienti della DFT è
+sufficiente a conservare una percentuale molto elevata della potenza
+spettrale e a produrre un'immagine visivamente molto simile all'originale.
+
+È importante però distinguere la percentuale di potenza spettrale mantenuta
+dalla percentuale di dati necessari per memorizzare l'immagine. Conservare
+il 99.5\% della potenza non significa automaticamente utilizzare lo 0.5\%
+dei dati originali: il rapporto dipende dal numero di coefficienti
+selezionati, dalla loro rappresentazione e dalle informazioni necessarie per
+memorizzare la posizione e il valore dei coefficienti.
+
+Un approccio alternativo sarebbe quello di ridurre direttamente la risoluzione
+spaziale dell'immagine mediante sottocampionamento. In questo caso, tuttavia,
+la riduzione della frequenza di campionamento può introdurre sfocatura e
+aliasing, rendendo impossibile recuperare esattamente l'immagine originale.
+
+La rappresentazione nel dominio delle frequenze permette invece di
+selezionare direttamente le componenti che contribuiscono maggiormente alla
+rappresentazione dell'immagine. Attraverso una successiva trasformazione
+inversa è quindi possibile ricostruire un'immagine alla stessa risoluzione
+spaziale, ma con una quantità ridotta di informazione spettrale.
+
+Questo principio è alla base di molte tecniche di compressione delle immagini.
+Un esempio particolarmente importante è JPEG, che sfrutta la diversa
+importanza percettiva delle componenti a diversa frequenza per ridurre la
+quantità di informazione necessaria a rappresentare l'immagine. In generale,
+la riduzione delle componenti ad alta frequenza permette di diminuire i dati
+da memorizzare, a fronte di una perdita di dettaglio che può risultare
+poco evidente dal punto di vista percettivo.
+
+\subsubsection{Ricostruzione dell'immagine mediante le alte frequenze dello spettro}
+
+Ora manipoliamo lo spettro mantenendo soltanto le componenti ad alta
+frequenza, ovvero quelle più lontane dal centro dello spettro. Si considera
+quindi la porzione dello spettro complementare rispetto alla regione
+mantenuta nel caso precedente.
+
+In questo caso, la maschera passa-alto circolare può essere definita come:
+
+\begin{equation}
+H_{gc}(u,v)=1-H_p(u,v)
+\end{equation}
+
+dove $H_p(u,v)$ rappresenta la maschera utilizzata nel caso precedente.
+La nuova maschera annulla quindi le componenti a bassa frequenza e mantiene
+quelle ad alta frequenza.
+
+\paragraph{Ricostruzione mantenendo il 5\% della potenza spettrale}
+
+Supponiamo di mantenere circa il 5\% della potenza spettrale, corrispondente
+alla regione esterna della maschera utilizzata nel caso precedente:
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]
+{images/spettro_95_c.png}
+\end{figure}
+
+Si può notare come l'immagine ricostruita sia molto diversa dall'originale.
+Eliminando le basse frequenze vengono infatti perse le componenti che
+descrivono le variazioni lente di intensità e l'andamento globale
+dell'immagine. Rimangono invece prevalentemente le componenti ad alta
+frequenza, associate ai bordi, ai contorni e alle variazioni più rapide.
+
+L'immagine conserva quindi alcune informazioni sulla struttura e sui bordi,
+ma perde gran parte dell'informazione relativa alla luminosità e al
+contenuto a variazione lenta. Il risultato può apparire come una sorta di
+rappresentazione in negativo o comunque fortemente alterata rispetto
+all'immagine originale.
+
+\paragraph{Ricostruzione mantenendo lo 0.5\% della potenza spettrale}
+
+Riducendo ulteriormente la quantità di potenza mantenuta allo 0.5\%, vengono
+selezionate soltanto le componenti più esterne dello spettro, corrispondenti
+alle frequenze spaziali più elevate:
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]
+{images/spettro_99.5_c.png}
+\end{figure}
+
+Rispetto al caso precedente, l'immagine contiene una quantità ancora
+maggiore di dettagli ad alta frequenza in rapporto alla componente globale,
+ma l'informazione relativa alle basse frequenze è quasi completamente
+assente. Il risultato conserva principalmente bordi e variazioni molto
+rapide di intensità, mentre la luminosità e il contrasto globale
+dell'immagine risultano fortemente alterati.
+
+Questo esempio mostra come una quantità molto piccola della potenza
+spettrale possa comunque contenere informazioni relative alla struttura
+locale dell'immagine, pur non essendo sufficiente a ricostruirne il
+contenuto visivo complessivo.
+
+\subsubsection{Ricostruzione dell'immagine mantenendo corone circolari dello spettro}
+
+È possibile modificare ulteriormente la selezione delle frequenze
+considerando non più una regione circolare completa, ma soltanto una corona
+circolare concentrica. In questo modo è possibile selezionare una specifica
+banda di frequenze spaziali, eliminando sia le frequenze più basse sia quelle
+più alte.
+
+La maschera può quindi essere interpretata come una maschera passa-banda:
+vengono mantenute soltanto le frequenze comprese tra un determinato raggio
+interno e un determinato raggio esterno.
+
+In questo caso, l'immagine ricostruita risulta difficilmente riconoscibile:
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]
+{images/spettro_corona.png}
+\end{figure}
+
+La perdita delle componenti a bassa frequenza elimina infatti gran parte
+dell'informazione relativa alla struttura globale dell'immagine e alle
+variazioni lente di intensità. Allo stesso tempo, vengono eliminate anche
+le frequenze più elevate al di fuori della corona.
+
+Rimangono quindi soltanto le componenti appartenenti alla specifica banda
+selezionata. L'immagine risultante non rappresenta più direttamente gli
+oggetti presenti nell'immagine originale, ma evidenzia principalmente le
+variazioni spaziali associate alle frequenze della banda selezionata.
+
+Se si considera una corona circolare più stretta e spostata verso la parte
+esterna dello spettro, vengono selezionate frequenze ancora più elevate:
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth, trim = 0 40 0 0, clip]
+{images/spettro_corona_p.png}
+\end{figure}
+
+In questo caso l'immagine risulta ancora meno riconoscibile. La banda
+selezionata contiene infatti soltanto una porzione molto limitata delle
+componenti frequenziali dell'immagine e, in particolare, non contiene le
+componenti a bassa frequenza necessarie a descriverne la struttura globale.
+
+Il risultato è quindi dominato da dettagli locali e variazioni rapide di
+intensità. Questo può produrre strutture apparentemente intricate e
+difficilmente riconducibili agli oggetti dell'immagine originale. Nel caso
+considerato, queste strutture assumono l'aspetto di forme allungate e
+ingarbugliate, che diventano ancora più numerose e difficili da interpretare
+quando la corona viene spostata verso le frequenze più alte.
+
+Questa osservazione permette quindi di evidenziare il diverso ruolo delle
+frequenze spaziali: le basse frequenze contribuiscono principalmente alla
+struttura globale e alle variazioni lente dell'immagine, mentre le alte
+frequenze descrivono prevalentemente bordi, contorni e dettagli fini.
+Una singola banda di frequenze, presa isolatamente, contiene quindi soltanto
+una parte dell'informazione necessaria alla ricostruzione dell'immagine
+originale.
+
+\subsection{Proprietà della DFT}
