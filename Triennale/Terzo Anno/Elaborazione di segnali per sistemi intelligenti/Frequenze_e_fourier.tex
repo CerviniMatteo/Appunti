@@ -3152,3 +3152,939 @@ una parte dell'informazione necessaria alla ricostruzione dell'immagine
 originale.
 
 \subsection{Proprietà della DFT}
+
+La DFT possiede alcune proprietà fondamentali che ne caratterizzano il
+comportamento e la sua applicazione.
+
+\subsubsection{Linearità}
+
+La DFT (così come la FT e la DTFT) è una trasformata lineare,
+per cui la trasformata di una somma di segnali è uguale alla somma delle
+trasformate dei singoli segnali:
+\begin{equation}
+F(f[x]+g[x]) = F(f[x])+F(g[x]) = F[u]+G[u].
+\end{equation}
+
+Analogamente, la trasformata di un segnale moltiplicato per una costante
+è uguale alla trasformata del segnale moltiplicata per la stessa costante:
+\begin{equation}
+F(Af[x]) = AF(f[x]) = AF[u].
+\end{equation}
+
+
+\subsubsection{Traslazione nello spazio}
+
+La DFT (così come la FT e la DTFT) presenta una proprietà di traslazione
+che descrive come lo spostamento di un segnale nel dominio spaziale o
+temporale influisca sulla sua rappresentazione nel dominio delle frequenze.
+
+In particolare, se un segnale $f[x]$ viene traslato di $x_0$ campioni,
+ottenendo
+\[
+g[x] = f[x-x_0],
+\]
+la DFT del segnale traslato è data da
+\begin{equation}
+G[u] = e^{-j2\pi u x_0}F[u],
+\end{equation}
+dove $F[u]$ rappresenta la DFT di $f[x]$, $G[u]$ la DFT del segnale
+traslato, $u$ rappresenta la frequenza normalizzata e $x_0$ lo spostamento
+espresso in campioni.
+
+Pertanto, una traslazione nel dominio spaziale non modifica il modulo
+della DFT, poiché
+\[
+|G[u]| = |F[u]|,
+\]
+ma modifica la fase dello spettro attraverso il fattore complesso
+\[
+e^{-j2\pi u x_0}.
+\]
+
+In altre parole, uno spostamento nel dominio spaziale equivale a una
+modulazione lineare della fase nel dominio delle frequenze. Il modulo dello
+spettro rimane quindi invariato, mentre la fase cambia in funzione della
+frequenza.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]
+    {images/traslazione_DFT.png}
+    \caption{Effetto della traslazione di un segnale nel dominio spaziale
+    sulla sua rappresentazione nel dominio delle frequenze.}
+\end{figure}
+
+
+\subsubsection{Traslazione nelle frequenze}
+
+La DFT presenta una proprietà duale rispetto alla traslazione nello spazio.
+Una traslazione del segnale nel dominio delle frequenze equivale infatti
+a una modulazione del segnale nel dominio spaziale mediante un esponenziale
+complesso.
+
+In particolare, una traslazione dello spettro di una quantità $\omega_0$
+può essere espressa come
+\begin{equation}
+G[u] = F[u-\omega_0],
+\end{equation}
+e nel dominio spaziale corrisponde a
+\begin{equation}
+g[x] = f[x]e^{j2\pi\omega_0 x}.
+\end{equation}
+
+Analogamente, una traslazione nella direzione opposta dello spettro
+corrisponde alla moltiplicazione per l'esponenziale complesso con segno
+opposto:
+\begin{equation}
+F^{-1}[F(u\pm\omega_0)]
+=
+f[x]e^{\mp j2\pi\omega_0 x}.
+\end{equation}
+
+
+\subsubsection{Scala}
+
+La proprietà di scala descrive la relazione tra una variazione della scala
+del segnale nel dominio spaziale e la corrispondente variazione nel dominio
+delle frequenze.
+
+Per la trasformata di Fourier continua, una scalatura del segnale è
+espressa dalla relazione
+\begin{equation}
+F[f(Ax)] =
+\frac{1}{|A|}
+F\left(\frac{u}{A}\right).
+\end{equation}
+
+In due dimensioni, considerando fattori di scala distinti $A$ e $B$ lungo
+le due coordinate spaziali, si ottiene
+\begin{equation}
+F[f(Ax,By)]
+=
+\frac{1}{|A||B|}
+F\left(\frac{u}{A},\frac{v}{B}\right).
+\end{equation}
+
+Questa proprietà evidenzia che una compressione del segnale nel dominio
+spaziale comporta un'espansione della sua rappresentazione nel dominio
+delle frequenze, mentre un'espansione spaziale comporta una compressione
+dello spettro.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.55\textwidth, trim = 0 180 0 10, clip]
+    {images/scaling_DFT.png}
+\end{figure}
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.55\textwidth, trim = 0 10 0 180, clip]
+    {images/scaling_DFT.png}
+    \caption{Effetto della scalatura di un segnale nel dominio spaziale
+    sulla sua rappresentazione nel dominio delle frequenze.}
+\end{figure}
+
+
+\subsubsection{Inversione}
+
+La DFT presenta una proprietà di inversione secondo la quale l'inversione
+del segnale nel dominio spaziale determina un'inversione dello spettro
+nel dominio delle frequenze.
+
+Se
+\[
+g[x] = f[-x],
+\]
+allora
+\begin{equation}
+G[u] = F[-u].
+\end{equation}
+
+Pertanto, l'inversione del segnale rispetto all'origine produce
+un'inversione della sua rappresentazione spettrale.
+
+
+\subsubsection{Simmetria}
+
+Per un segnale reale, la DFT presenta una simmetria Hermitiana. In
+particolare, lo spettro soddisfa la relazione
+\begin{equation}
+F[-u] = F^*[u],
+\end{equation}
+dove $F^*[u]$ indica il complesso coniugato di $F[u]$.
+
+Di conseguenza, la parte reale e il modulo dello spettro sono funzioni
+pari, mentre la parte immaginaria e la fase sono funzioni dispari rispetto
+all'origine.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]
+    {images/simmetria_DFT.png}
+    \caption{Esempio di simmetria Hermitiana di un segnale reale e della
+    sua DFT.}
+\end{figure}
+
+
+\subsubsection{Periodicità}
+
+La DFT presenta una proprietà di periodicità. Poiché il segnale considerato
+è discreto e contiene un numero finito $N$ di campioni, la sua rappresentazione
+nel dominio delle frequenze è periodica.
+
+\paragraph{Periodicità della DFT}
+
+La periodicità della DFT è una proprietà fondamentale che afferma che
+lo spettro di un segnale discreto si ripete con periodo pari alla lunghezza
+$N$ della DFT:
+\begin{equation}
+F[u+N] = F[u].
+\end{equation}
+
+Se si utilizza la frequenza normalizzata, il passo tra due campioni
+successivi dello spettro è
+\begin{equation}
+\Delta u = \frac{1}{N}.
+\end{equation}
+
+Se invece la frequenza viene espressa in Hertz, indicando con $f_s$ la
+frequenza di campionamento, il passo in frequenza è
+\begin{equation}
+\Delta f = \frac{f_s}{N}.
+\end{equation}
+
+\paragraph{Periodicità della IDFT}
+
+Analogamente, la periodicità della IDFT deriva dalla natura discreta della
+DFT. La sequenza ricostruita mediante la trasformata inversa è periodica
+con periodo pari al numero $N$ di campioni considerati. Pertanto:
+\begin{equation}
+f[x+N] = f[x].
+\end{equation}
+
+Di conseguenza, sia il segnale nel dominio spaziale sia il suo spettro
+nel dominio delle frequenze possono essere considerati periodici. In
+particolare, la DFT e la IDFT lavorano su sequenze periodiche di periodo
+$N$, permettendo di rappresentare un segnale mediante un numero finito
+di campioni.
+
+\subsubsection{Coppia DFT e IDFT}
+Diversamente dalla trasformata di Fourier continua, la DFT e la IDFT sono
+strettamente legate tra loro e formano una coppia di trasformate inverse.
+
+\subsubsection{Separabilità}
+
+La DFT (così come la FT e la DTFT) è una trasformata separabile, il che
+significa che la trasformata di una funzione a due dimensioni può essere
+calcolata applicando successivamente due trasformate a una dimensione,
+una lungo ciascuna delle due dimensioni spaziali:
+\begin{equation}
+f[x,y] \Rightarrow F[x,v] \Rightarrow F[u,v].
+\end{equation}
+
+In particolare, considerando la definizione della DFT bidimensionale:
+\begin{equation}
+F[u,v] =
+\frac{1}{NM}
+\sum_{x=0}^{N-1}
+\sum_{y=0}^{M-1}
+f[x,y]
+e^{-j2\pi\left(
+\frac{ux}{N}+
+\frac{vy}{M}
+\right)},
+\end{equation}
+è possibile sfruttare la proprietà
+\[
+e^{a+b}=e^a e^b
+\]
+per separare l'esponenziale in un prodotto di due esponenziali:
+\begin{equation}
+F[u,v] =
+\frac{1}{N}
+\sum_{x=0}^{N-1}
+\left(
+\frac{1}{M}
+\sum_{y=0}^{M-1}
+f[x,y]
+e^{-j2\pi\frac{vy}{M}}
+\right)
+e^{-j2\pi\frac{ux}{N}}.
+\end{equation}
+
+La trasformazione può quindi essere eseguita in due passaggi. Nel primo
+passaggio viene calcolata una DFT unidimensionale lungo la direzione $y$,
+ottenendo una trasformazione intermedia $F[x,v]$:
+\begin{equation}
+F[x,v] =
+\frac{1}{M}
+\sum_{y=0}^{M-1}
+f[x,y]
+e^{-j2\pi\frac{vy}{M}}.
+\end{equation}
+
+Successivamente, viene calcolata una seconda DFT unidimensionale lungo la
+direzione $x$:
+\begin{equation}
+F[u,v] =
+\frac{1}{N}
+\sum_{x=0}^{N-1}
+F[x,v]
+e^{-j2\pi\frac{ux}{N}}.
+\end{equation}
+
+La separabilità diventa particolarmente importante all'aumentare delle
+dimensioni del segnale, poiché consente di calcolare una DFT 2D attraverso
+due insiemi di DFT 1D. Questo permette di ridurre significativamente il
+numero di operazioni necessarie, soprattutto quando si utilizzano
+algoritmi efficienti come la Fast Fourier Transform (FFT).
+
+Infatti, il calcolo diretto della DFT 2D richiede, per ogni coppia
+$(u,v)$, una somma su tutti gli $N M$ campioni spaziali. Poiché sono
+presenti $N M$ coefficienti di frequenza, la complessità computazionale
+complessiva è:
+\begin{equation}
+O(N^2M^2).
+\end{equation}
+
+Utilizzando invece la proprietà di separabilità, è possibile calcolare
+prima $N$ DFT lungo la dimensione $y$, ciascuna di lunghezza $M$, e
+successivamente $M$ DFT lungo la dimensione $x$, ciascuna di lunghezza
+$N$. La complessità diventa quindi:
+\begin{equation}
+O(NM^2) + O(MN^2)
+=
+O(NM(N+M)).
+\end{equation}
+
+Nel caso particolare di un'immagine quadrata, con $N=M$, si ottiene:
+\begin{equation}
+O(N^4)
+\quad\longrightarrow\quad
+O(N^3).
+\end{equation}
+
+La separabilità consente quindi una riduzione significativa della
+complessità computazionale della DFT 2D. Il vantaggio diventa ancora
+maggiore utilizzando la FFT, che riduce ulteriormente la complessità delle
+singole DFT 1D.
+
+\subsubsection{Reversibilità}
+La DFT (così come la FT e la DTFT) è una trasformata reversibile, il che significa 
+che è possibile ricostruire il segnale originale a partire dalla sua rappresentazione
+nel dominio delle frequenze. La trasformata inversa discreta di Fourier (IDFT) permette
+di ottenere il segnale spaziale originale a partire dai coefficienti della DFT,
+garantendo che nessuna informazione venga persa durante la trasformazione, a meno
+di modifiche introdotte durante il processo di campionamento o quantizzazione:
+\begin{equation}
+    F^{-1}[F[x,y]] = f[x,y]
+\end{equation}
+più in generale:
+\begin{equation}
+    \text{Dominio dello spazio(tempo, immagini, etc)} \rightleftarrows \text{Dominio delle frequenze}
+\end{equation}
+
+\subsubsection{Valore medio e DC}
+La DFT (così come la FT e la DTFT) presenta una relazione diretta tra il valore medio 
+del segnale nel dominio spaziale e il coefficiente DC (Direct Current) della DFT. 
+Il coefficiente DC rappresenta la componente a frequenza zero dello spettro e corrisponde 
+alla media dei valori del segnale originale:
+\begin{equation}
+    F[0] = \frac{1}{M} \sum_{x=0}^{M-1} f[x] = \bar{f}[x]
+\end{equation}
+
+\subsection{Osservazioni}
+Presa la definizione della trasformata di Fourier continua:
+\begin{equation}
+    F(u) = \int_{-\infty}^{+\infty} f(x)e^{-j2\pi ux}\,dx,
+\end{equation}
+\subsubsection{Trasformata di Fourier di un'onda complessa}
+Sappiamo che $F(u_0)$ rappresenta il peso con il quale l'onda complessa
+$e^{j2\pi u_0x}$, di frequenza $u_0$, contribuisce alla composizione del
+segnale $f(x)$.
+
+Per tale definizione, consideriamo il caso particolare in cui $f(x)$ sia
+un'onda complessa di ampiezza $A$ e frequenza $u_0$:
+\begin{equation}
+    f(x)=Ae^{j2\pi u_0x}.
+\end{equation}
+
+Applicando la trasformata di Fourier si ottiene:
+\begin{align}
+    F(u)
+    &= \int_{-\infty}^{+\infty}
+    Ae^{j2\pi u_0x}e^{-j2\pi ux}\,dx \\
+    &= A\int_{-\infty}^{+\infty}
+    e^{j2\pi(u_0-u)x}\,dx.
+\end{align}
+
+L'integrale precedente può essere interpretato, in senso distribuzionale,
+attraverso la proprietà della delta di Dirac:
+\begin{equation}
+    \int_{-\infty}^{+\infty}
+    e^{j2\pi(u_0-u)x}\,dx
+    = \delta(u-u_0).
+\end{equation}
+
+Pertanto, la trasformata di Fourier dell'onda complessa è:
+\begin{equation}
+    F(u)=A\delta(u-u_0).
+\end{equation}
+
+La trasformata è quindi nulla per tutte le frequenze diverse da $u_0$ e
+presenta un impulso di ampiezza $A$ in corrispondenza della frequenza
+$u_0$. Questo risultato mostra come un'onda complessa costituita da una
+singola frequenza sia rappresentata nel dominio delle frequenze da una
+singola componente spettrale.\\\\
+In generale, considerando un'onda complessa di ampiezza $A_k$ e frequenza
+$u_k$:
+\begin{equation}
+    f_k(x)=A_k e^{j2\pi u_kx},
+\end{equation}
+la sua trasformata di Fourier è:
+\begin{align}
+    F_k(u)
+    &= \int_{-\infty}^{+\infty}
+    A_k e^{j2\pi u_kx}e^{-j2\pi ux}\,dx \\
+    &= A_k\int_{-\infty}^{+\infty}
+    e^{j2\pi(u_k-u)x}\,dx.
+\end{align}
+
+Utilizzando la proprietà della delta di Dirac:
+\begin{equation}
+    \int_{-\infty}^{+\infty}
+    e^{j2\pi(u_k-u)x}\,dx
+    = \delta(u-u_k),
+\end{equation}
+si ottiene:
+\begin{equation}
+    F_k(u)=A_k\delta(u-u_k).
+\end{equation}
+
+Pertanto, la trasformata di Fourier di un'onda complessa di frequenza
+$u_k$ è nulla per tutte le frequenze diverse da $u_k$ e presenta un
+impulso di ampiezza $A_k$ in corrispondenza di tale frequenza.
+
+Questo risultato può essere esteso a un segnale composto da più onde
+complesse. Se
+\begin{equation}
+    f(x)=\sum_k A_k e^{j2\pi u_kx},
+\end{equation}
+per la proprietà di linearità della trasformata di Fourier si ottiene:
+\begin{equation}
+    F(u)=\sum_k A_k\delta(u-u_k).
+\end{equation}
+
+Di conseguenza, ogni componente $A_k$ del segnale determina una componente
+spettrale concentrata nella corrispondente frequenza $u_k$. La trasformata
+di Fourier permette quindi di rappresentare il segnale nel dominio delle
+frequenze evidenziando direttamente le frequenze che lo compongono e il
+relativo peso.
+
+\subsubsection{Trasformata di Fourier data la formula di Eulero}
+
+La formula di Eulero permette di esprimere un esponenziale complesso in
+termini di funzioni trigonometriche:
+\begin{equation}
+    e^{j\theta} = \cos(\theta) + j\sin(\theta).
+\end{equation}
+
+Da questa relazione, considerando anche il caso con esponente negativo,
+\begin{equation}
+    e^{-j\theta} = \cos(\theta) - j\sin(\theta),
+\end{equation}
+è possibile ricavare le rappresentazioni esponenziali delle funzioni
+trigonometriche.
+
+\paragraph{Trasformata di Fourier del coseno}
+
+Sommando le due espressioni si ottiene:
+\begin{equation}
+    e^{j\theta}+e^{-j\theta}=2\cos(\theta),
+\end{equation}
+da cui:
+\begin{equation}
+    \cos(\theta)
+    =
+    \frac{1}{2}
+    \left(
+    e^{j\theta}+e^{-j\theta}
+    \right).
+\end{equation}
+
+Ponendo
+\[
+\theta = 2\pi u_0x,
+\]
+si ottiene:
+\begin{equation}
+    \cos(2\pi u_0x)
+    =
+    \frac{1}{2}
+    \left(
+    e^{j2\pi u_0x}
+    +
+    e^{-j2\pi u_0x}
+    \right).
+\end{equation}
+
+Consideriamo quindi un'onda cosinusoidale reale di ampiezza $A$ e
+frequenza $u_0$:
+\begin{equation}
+    f(x)=A\cos(2\pi u_0x).
+\end{equation}
+
+Utilizzando la rappresentazione esponenziale del coseno, il segnale può
+essere riscritto come somma di due onde complesse:
+\begin{equation}
+    f(x)
+    =
+    \frac{A}{2}
+    \left(
+    e^{j2\pi u_0x}
+    +
+    e^{-j2\pi u_0x}
+    \right).
+\end{equation}
+
+Applicando la trasformata di Fourier si ottiene:
+\begin{equation}
+    F(u)
+    =
+    \int_{-\infty}^{+\infty}
+    A\cos(2\pi u_0x)
+    e^{-j2\pi ux}\,dx.
+\end{equation}
+
+Sostituendo la rappresentazione esponenziale del coseno:
+\begin{equation}
+    F(u)
+    =
+    \frac{A}{2}
+    \int_{-\infty}^{+\infty}
+    \left(
+    e^{j2\pi u_0x}
+    +
+    e^{-j2\pi u_0x}
+    \right)
+    e^{-j2\pi ux}\,dx.
+\end{equation}
+
+Per linearità della trasformata di Fourier, è possibile separare i due
+termini:
+\begin{equation}
+    F(u)
+    =
+    \frac{A}{2}
+    \int_{-\infty}^{+\infty}
+    e^{j2\pi(u_0-u)x}\,dx
+    +
+    \frac{A}{2}
+    \int_{-\infty}^{+\infty}
+    e^{-j2\pi(u_0+u)x}\,dx.
+\end{equation}
+
+Utilizzando la proprietà della delta di Dirac:
+\begin{equation}
+    \int_{-\infty}^{+\infty}
+    e^{j2\pi ax}\,dx
+    =
+    \delta(a),
+\end{equation}
+si ottiene:
+\begin{equation}
+    F(u)
+    =
+    \frac{A}{2}\delta(u-u_0)
+    +
+    \frac{A}{2}\delta(u+u_0).
+\end{equation}
+
+La trasformata di Fourier di un coseno reale è quindi costituita da due
+impulsi di Dirac, posti simmetricamente alle frequenze $+u_0$ e $-u_0$,
+ciascuno di ampiezza $A/2$.
+
+Questo risultato evidenzia una caratteristica fondamentale della
+rappresentazione in frequenza dei segnali reali: una sinusoide reale di
+frequenza $u_0$ contiene due componenti spettrali, una alla frequenza
+positiva $+u_0$ e una alla frequenza negativa $-u_0$.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]
+    {images/delta_dirac_coseno.png}
+    \caption{Trasformata di Fourier di un'onda cosinusoidale reale.}
+\end{figure}
+
+
+\paragraph{Trasformata di Fourier del seno}
+
+In modo analogo, è possibile ricavare la trasformata di Fourier di
+un'onda sinusoidale reale. Sottraendo le due forme della formula di Eulero:
+\begin{equation}
+    e^{j\theta}-e^{-j\theta}=2j\sin(\theta),
+\end{equation}
+si ricava:
+\begin{equation}
+    \sin(\theta)
+    =
+    \frac{1}{2j}
+    \left(
+    e^{j\theta}-e^{-j\theta}
+    \right).
+\end{equation}
+
+Ponendo nuovamente
+\[
+\theta=2\pi u_0x,
+\]
+si ottiene:
+\begin{equation}
+    \sin(2\pi u_0x)
+    =
+    \frac{1}{2j}
+    \left(
+    e^{j2\pi u_0x}
+    -
+    e^{-j2\pi u_0x}
+    \right).
+\end{equation}
+
+Consideriamo quindi un'onda sinusoidale reale di ampiezza $A$ e
+frequenza $u_0$:
+\begin{equation}
+    f(x)=A\sin(2\pi u_0x).
+\end{equation}
+
+Utilizzando la rappresentazione esponenziale del seno:
+\begin{equation}
+    f(x)
+    =
+    \frac{A}{2j}
+    \left(
+    e^{j2\pi u_0x}
+    -
+    e^{-j2\pi u_0x}
+    \right).
+\end{equation}
+
+Applicando la trasformata di Fourier:
+\begin{equation}
+    F(u)
+    =
+    \int_{-\infty}^{+\infty}
+    A\sin(2\pi u_0x)
+    e^{-j2\pi ux}\,dx.
+\end{equation}
+
+Sostituendo la rappresentazione esponenziale del seno:
+\begin{equation}
+    F(u)
+    =
+    \frac{A}{2j}
+    \int_{-\infty}^{+\infty}
+    \left(
+    e^{j2\pi u_0x}
+    -
+    e^{-j2\pi u_0x}
+    \right)
+    e^{-j2\pi ux}\,dx.
+\end{equation}
+
+Separando i due termini:
+\begin{equation}
+    F(u)
+    =
+    \frac{A}{2j}
+    \int_{-\infty}^{+\infty}
+    e^{j2\pi(u_0-u)x}\,dx
+    -
+    \frac{A}{2j}
+    \int_{-\infty}^{+\infty}
+    e^{-j2\pi(u_0+u)x}\,dx.
+\end{equation}
+
+Utilizzando la proprietà della delta di Dirac:
+\begin{equation}
+    F(u)
+    =
+    \frac{A}{2j}\delta(u-u_0)
+    -
+    \frac{A}{2j}\delta(u+u_0).
+\end{equation}
+
+Poiché
+\[
+\frac{1}{j}=-j,
+\]
+la trasformata può essere riscritta nella forma:
+\begin{equation}
+    F(u)
+    =
+    -j\frac{A}{2}\delta(u-u_0)
+    +
+    j\frac{A}{2}\delta(u+u_0).
+\end{equation}
+
+La trasformata di Fourier di un seno reale è quindi costituita da due
+impulsi di Dirac posti simmetricamente alle frequenze $+u_0$ e $-u_0$.
+A differenza del coseno, le due componenti sono puramente immaginarie e
+presentano segno opposto.
+
+In particolare, alla frequenza positiva $+u_0$ è associato il coefficiente
+$-jA/2$, mentre alla frequenza negativa $-u_0$ è associato il coefficiente
+$jA/2$. Il modulo dei due impulsi è comunque pari ad $A/2$:
+\begin{equation}
+    |F(u_0)|=|F(-u_0)|=\frac{A}{2}.
+\end{equation}
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]
+    {images/delta_dirac_seno.png}
+    \caption{Trasformata di Fourier di un'onda sinusoidale reale.}
+\end{figure}
+
+\paragraph{Differnza seno e coseno}
+
+La differenza tra le trasformate del coseno e del seno risiede quindi
+nella fase delle componenti spettrali. Nel caso del coseno, le due
+componenti hanno fase nulla, mentre nel caso del seno presentano una
+fase di segno opposto, pari a $-\pi/2$ alla frequenza positiva e
+$+\pi/2$ alla frequenza negativa.
+
+\subsubsection{Reciprocità}
+
+La proprietà di reciprocità della trasformata di Fourier stabilisce una
+relazione di dualità tra il dominio spaziale e il dominio delle frequenze.\\
+
+Come visto precedentemente, la sua trasformata di Fourier è costituita
+da due impulsi di Dirac, posti alle frequenze $+u_0$ e $-u_0$:
+\begin{equation}
+    F(u)
+    =
+    \frac{K}{2}\delta(u-u_0)
+    +
+    \frac{K}{2}\delta(u+u_0).
+\end{equation}
+
+Se poniamo $u_0=0$, le due componenti spettrali vengono a trovarsi nella
+stessa posizione. Le due delta coincidono e, per la proprietà di linearità
+della trasformata, si sommano:
+\begin{equation}
+    F(u)
+    =
+    \frac{K}{2}\delta(u)
+    +
+    \frac{K}{2}\delta(u)
+    =
+    K\delta(u).
+\end{equation}
+
+Nel dominio spaziale, ponendo $u_0=0$, il coseno diventa una costante:
+\begin{equation}
+    f(x)=K\cos(0)=K.
+\end{equation}
+
+Si ottiene quindi la coppia fondamentale:
+\begin{equation}
+    K
+    \longleftrightarrow
+    K\delta(u).
+\end{equation}
+
+In altre parole, una costante nel dominio spaziale presenta tutta la
+propria energia nella componente continua, ovvero nella frequenza
+$u=0$. Viceversa, un impulso di Dirac nel dominio spaziale presenta uno
+spettro costante:
+\begin{equation}
+    K\delta(x)
+    \longleftrightarrow
+    K.
+\end{equation}
+
+La proprietà di reciprocità permette quindi di interpretare la relazione
+tra queste due coppie di segnali come una vera e propria dualità tra
+dominio spaziale e dominio delle frequenze, quini se parto da una costante nel dominio 
+spaziale ottengo un impulso di Dirac nel dominio delle frequenze e in maniera
+reciproca, se nel dominio delle frequenze ho una delta, trasformandola otterro
+una costante:
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]
+    {images/coseno_0.png}
+    \caption{Coppie di trasformate di Fourier relative alla costante e alla
+    delta di Dirac.}
+\end{figure}
+\subsubsection{Localizzazione e frequenze}
+Un segnale che presenta un unico contributo nel dominio delle frequenze,
+come una delta di Dirac centrata in $u=0$, corrisponde nel dominio spaziale
+a una sinusoide di frequenza nulla, ovvero a una costante. Infatti:
+\begin{equation}
+    K\delta(u)
+    \longleftrightarrow
+    K.
+\end{equation}
+
+Viceversa, un impulso di Dirac nel dominio spaziale o temporale è
+infinitamente localizzato e presenta quindi componenti a tutte le
+frequenze. La sua trasformata di Fourier è pertanto costante:
+\begin{equation}
+    K\delta(x)
+    \longleftrightarrow
+    K.
+\end{equation}
+
+In altre parole, maggiore è la localizzazione di un segnale nel dominio
+spaziale o temporale, maggiore è l'estensione delle frequenze necessarie
+per rappresentarlo. Nel caso limite della delta di Dirac, essendo il
+segnale completamente localizzato in un singolo punto, sono necessarie
+tutte le frequenze e lo spettro risulta costante.
+
+\subsubsection{Trasformata e finitezza del segnale}
+
+La funzione finestra è molto importante nell'analisi dei segnali, poiché permette
+di selezionare una porzione limitata del segnale e di analizzarla. Quando infatti
+analizziamo un segnale considerando un intervallo di tempo finito, invece di
+valutarlo da $-\infty$ a $+\infty$, stiamo implicitamente moltiplicando il segnale
+per una funzione finestra.
+
+Consideriamo, ad esempio, una finestra rettangolare di durata $T$, definita come:
+
+\begin{equation}
+w(t) =
+\begin{cases}
+1 & |t| \leq \frac{T}{2} \\
+0 & \text{altrimenti}.
+\end{cases}
+\end{equation}
+
+La sua trasformata di Fourier è una funzione di tipo sinc:
+
+\begin{equation}
+W(f) =
+T \frac{\sin(\pi f T)}{\pi f T}
+= T\,\operatorname{sinc}(fT).
+\end{equation}
+
+La trasformata presenta quindi un massimo in corrispondenza di $f=0$ e i primi
+zeri si trovano in:
+
+\begin{equation}
+f = \pm \frac{1}{T}.
+\end{equation}
+
+Questo risultato permette di comprendere il rapporto tra la durata della
+finestra nel dominio temporale e l'estensione della sua trasformata nel dominio
+della frequenza. Una finestra più corta produce una sinc più larga, mentre una
+finestra più lunga produce una sinc più stretta.
+
+Infatti, al diminuire di $T$, la distanza tra gli zeri
+$\pm\frac{1}{T}$ aumenta e quindi la trasformata si estende maggiormente nel
+dominio delle frequenze. Al contrario, aumentando $T$, gli zeri si avvicinano
+all'origine e la sinc diventa progressivamente più stretta.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]
+{images/sinc.png}
+\caption{Trasformata di Fourier di una finestra rettangolare.}
+\end{figure}
+
+Nel limite in cui la durata della finestra tende all'infinito,
+
+\begin{equation}
+T \rightarrow \infty,
+\end{equation}
+
+si ha
+
+\begin{equation}
+\frac{1}{T} \rightarrow 0,
+\end{equation}
+
+e la sinc tende, in senso distribuzionale, a una delta di Dirac centrata
+nell'origine:
+
+\begin{equation}
+W(f) \rightarrow \delta(f).
+\end{equation}
+
+Questo permette di comprendere perché un segnale sinusoidale ideale,
+considerato per un tempo infinito, presenti una componente spettrale concentrata
+in corrispondenza della propria frequenza. Quando invece il segnale viene
+osservato solamente per un intervallo di durata finita, la componente spettrale
+non rimane concentrata in un singolo punto, ma viene distribuita attorno alla
+frequenza del segnale.
+
+È importante osservare che la finestratura non è quindi indipendente dal
+contenuto in frequenza del segnale. Se un segnale $x(t)$ viene moltiplicato per
+una finestra $w(t)$,
+
+\begin{equation}
+x_w(t) = x(t)w(t),
+\end{equation}
+
+nel dominio della frequenza si ottiene:
+
+\begin{equation}
+X_w(f) = X(f) * W(f),
+\end{equation}
+
+dove $*$ indica la convoluzione. La finestratura modifica quindi lo spettro del
+segnale, distribuendo l'energia delle sue componenti attorno alle frequenze
+originarie. Questo fenomeno è alla base del cosiddetto \textit{spectral
+leakage}.
+
+La relazione tra una funzione rettangolare e una sinc vale anche nel verso
+opposto. Se consideriamo infatti una funzione sinc nel dominio temporale, la
+sua trasformata di Fourier è una funzione rettangolare nel dominio delle
+frequenze:
+
+\begin{equation}
+\operatorname{sinc}(t)
+\quad \xleftrightarrow{\mathcal{F}} \quad
+\operatorname{rect}(f).
+\end{equation}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]
+{images/sinc2.png}
+\caption{Trasformata di Fourier di una funzione sinc.}
+\end{figure}
+
+Anche in questo caso vale una relazione di reciprocità tra le dimensioni delle
+due funzioni. Se una funzione rettangolare viene allargata nel dominio
+temporale, la sua trasformata diventa più stretta nel dominio delle frequenze.
+Viceversa, se la finestra temporale viene ristretta, la trasformata diventa più
+larga.
+
+Analogamente, comprimendo una funzione sinc nel dominio temporale, la sua
+trasformata rettangolare si allarga nel dominio delle frequenze, mentre
+allargando la sinc nel tempo, la trasformata si restringe.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]
+{images/sinc3.png}
+\caption{Allargamento della finestra temporale e restringimento della
+trasformata nel dominio delle frequenze.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]
+{images/sinc4.png}
+\caption{Restringimento della finestra temporale e allargamento della
+trasformata nel dominio delle frequenze.}
+\end{figure}
+
+Si osserva quindi un'importante proprietà generale della trasformata di
+Fourier: una maggiore localizzazione nel dominio temporale corrisponde a una
+minore localizzazione nel dominio della frequenza, e viceversa. Questo
+compromesso è fondamentale nell'analisi dei segnali reali, poiché osservare un
+segnale per un intervallo di tempo limitato comporta inevitabilmente una perdita
+di precisione nella localizzazione delle sue componenti in frequenza.
