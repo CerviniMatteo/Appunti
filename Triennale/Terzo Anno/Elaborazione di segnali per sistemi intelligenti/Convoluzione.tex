@@ -1,1 +1,501 @@
 \section{Convoluzione}
+
+La convoluzione è un'operazione che permette di combinare due segnali per
+produrre un terzo segnale. 
+\subsection{Convoluzione nel dominio continuo}
+La convoluzione di due funzioni \(f(t)\) e \(g(t)\),
+definite nel dominio continuo, è definita come:
+
+\begin{equation}
+    (f*g)(t)=\int_{-\infty}^{+\infty}f(s)g(t-s)\,ds
+\end{equation}
+
+Per comprendere graficamente questa operazione, si può considerare la funzione
+\(g\) e procedere in due passaggi. Innanzitutto, la funzione viene riflessa
+rispetto all'asse verticale:
+
+\begin{equation}
+    g(t) \rightarrow g(-t)
+\end{equation}
+
+Successivamente, la funzione riflessa viene traslata lungo l'asse temporale.
+Indicando con \(t\) la quantità di traslazione, si ottiene:
+
+\begin{equation}
+    g(-t) \rightarrow g(t-s)
+\end{equation}
+
+Per ogni valore di \(t\), la funzione traslata viene moltiplicata punto per
+punto per \(f(s)\). Il risultato viene quindi integrato rispetto a \(s\),
+ottenendo l'area algebrica del prodotto tra i due segnali:
+
+\begin{equation}
+    (f*g)(t)=\int_{-\infty}^{+\infty}f(s)g(t-s)\,ds
+\end{equation}
+
+Ripetendo questa operazione per tutti i valori di \(t\), si ottiene il segnale
+risultante dalla convoluzione.
+
+\subsection{Convoluzione nel dominio discreto}
+
+Nel dominio discreto, i segnali sono definiti per valori interi dell'indice.
+La convoluzione discreta di due segnali \(f\) e \(h\) è definita come:
+
+\begin{equation}
+    g(n) = (f*h)(n)
+    = \sum_{m=-\infty}^{+\infty} f(m)h(n-m)
+\end{equation}
+
+Anche nel caso discreto, la convoluzione può essere interpretata
+graficamente come lo scorrimento di un segnale sopra l'altro. In particolare,
+si considera il segnale \(h\), che viene prima riflesso rispetto all'origine:
+
+\begin{equation}
+    h(m) \rightarrow h(-m)
+\end{equation}
+
+Successivamente, il segnale riflesso viene traslato lungo l'asse degli indici.
+Indicando con \(n\) la quantità di traslazione, si ottiene:
+
+\begin{equation}
+    h(-m) \rightarrow h(n-m)
+\end{equation}
+
+Per ogni valore di \(n\), vengono moltiplicati gli elementi corrispondenti
+dei due segnali e i prodotti vengono sommati:
+
+\begin{equation}
+    g(n) = \sum_m f(m)h(n-m)
+\end{equation}
+
+Quando i segnali sono definiti solamente su un intervallo finito, possono
+essere considerati nulli al di fuori dell'intervallo in cui sono definiti.
+Di conseguenza, nella somma contribuiscono solamente gli elementi per i quali
+i due segnali si sovrappongono.
+
+La convoluzione è un operatore lineare attraverso il quale vengono descritti
+i filtraggi lineari nel dominio spaziale. In questo contesto, il segnale
+\(f\) rappresenta l'ingresso, mentre \(h\), chiamato \textit{kernel} o
+\textit{filtro}, viene fatto scorrere lungo \(f\). Per ogni posizione viene
+calcolata la somma dei prodotti tra gli elementi di \(f\) e i coefficienti
+di \(h\).
+
+Nel caso di un filtro di dimensione finita, \(h\) può essere interpretato
+come una \textit{finestra} che, durante lo scorrimento, considera solamente
+una porzione del segnale \(f\).
+\subsubsection{Passaggi per la convoluzione}
+I passaggi sono:
+    \begin{itemize}
+        \item La funzione \(h\) viene riflessa:
+        \begin{equation}
+            h(m) \rightarrow h(-m)
+        \end{equation}
+
+        \begin{figure}[H]
+            \centering
+                \centering
+                \includegraphics[width=0.5\textwidth, trim=0 210 0 0, clip]{images/convoluzione.png}
+        \end{figure}
+        
+        \item \(h\) viene fatta scorrere sopra la \(f\) con shift \(n\):
+        \begin{equation}
+            h(-m) \rightarrow h(n-m)
+        \end{equation}
+
+        \begin{figure}[H]
+            \centering
+                \centering
+                \includegraphics[width=0.5\textwidth, trim=0 100 0 350, clip]{images/convoluzione.png}
+        \end{figure}
+
+        \item Per ogni shift \(n\) vengono sommati tutti i prodotti
+        fra \(f\) e \(h\):
+        \begin{equation}
+            (f*h)(n) = \sum_m f(m)h(n-m)
+        \end{equation}
+        
+        \begin{figure}[H]
+            \centering
+                \centering
+                \includegraphics[width=0.5\textwidth, trim=0 0 0 400, clip]{images/convoluzione.png}
+        \end{figure}
+    \end{itemize}
+
+
+\subsection{Teorema della convoluzione}
+
+Applicando la definizione di trasformata di Fourier, si può dimostrare il
+seguente fondamentale teorema della convoluzione:
+
+\begin{center}
+    La trasformata della convoluzione di due funzioni è uguale al prodotto
+    delle trasformate delle due funzioni.
+\end{center}
+
+Ossia, indicando con \(g(x)\) la convoluzione tra \(f(x)\) e \(h(x)\):
+
+\begin{equation}
+    g(x) = f(x) * h(x)
+\end{equation}
+
+e definendo $\mathcal{F}$ come l'operatore di trasformata di Fourier, si ha:
+
+\begin{equation}
+    G(u) = \mathcal{F}\{g(x)\}
+    = \mathcal{F}\{f(x) * h(x)\}
+    = F(u)H(u)
+\end{equation}
+
+dove \(F(u)\) e \(H(u)\) rappresentano rispettivamente le trasformate di
+Fourier di \(f(x)\) e \(h(x)\), mentre \(G(u)\) è la trasformata di Fourier
+della loro convoluzione.\\
+
+Quindi, è possibile trasformare separatamente le due funzioni nel dominio
+delle frequenze e moltiplicare le rispettive trasformate per effettuare
+l'applicazione del filtro. Successivamente, applicando la trasformata inversa
+di Fourier al risultato, si ottiene la funzione con il filtro applicato.
+Questo risultato è equivalente a quello che si otterrebbe effettuando la
+convoluzione direttamente nel dominio spaziale.
+
+\subsubsection{Dimostrazione del teorema della convoluzione}
+
+Per dimostrare il teorema della convoluzione, partiamo dalla definizione della
+trasformata di Fourier della convoluzione tra due funzioni \(f(x)\) e \(h(x)\):
+
+\begin{equation}
+    \mathcal{F}\{f*h\}
+    =
+    \int_{-\infty}^{+\infty}
+    (f*h)(x)e^{-i2\pi ux}\,dx
+\end{equation}
+
+Sostituendo nella precedente espressione la definizione di convoluzione:
+
+\begin{equation}
+    \mathcal{F}\{f*h\}
+    =
+    \int_{-\infty}^{+\infty}
+    \left[
+    \int_{-\infty}^{+\infty}
+    f(s)h(x-s)\,ds
+    \right]
+    e^{-i2\pi ux}\,dx
+\end{equation}
+
+È possibile scambiare l'ordine di integrazione:
+
+\begin{equation}
+    \mathcal{F}\{f*h\}
+    =
+    \int_{-\infty}^{+\infty}
+    f(s)
+    \left[
+    \int_{-\infty}^{+\infty}
+    h(x-s)e^{-i2\pi ux}\,dx
+    \right]
+    ds
+\end{equation}
+
+A questo punto effettuiamo il cambio di variabile:
+
+\begin{equation}
+    y=x-s
+\end{equation}
+
+da cui:
+
+\begin{equation}
+    x=y+s
+\end{equation}
+
+e quindi:
+
+\begin{equation}
+    \mathcal{F}\{f*h\}
+    =
+    \int_{-\infty}^{+\infty}
+    f(s)
+    \left[
+    \int_{-\infty}^{+\infty}
+    h(y)e^{-i2\pi u(y+s)}\,dy
+    \right]
+    ds
+\end{equation}
+
+Utilizzando la proprietà dell'esponenziale:
+
+\begin{equation}
+    e^{-i2\pi u(y+s)}
+    =
+    e^{-i2\pi uy}e^{-i2\pi us}
+\end{equation}
+
+si ottiene:
+
+\begin{equation}
+    \mathcal{F}\{f*h\}
+    =
+    \int_{-\infty}^{+\infty}
+    f(s)e^{-i2\pi us}
+    \left[
+    \int_{-\infty}^{+\infty}
+    h(y)e^{-i2\pi uy}\,dy
+    \right]
+    ds
+\end{equation}
+
+Il termine contenuto tra parentesi quadre corrisponde alla trasformata di
+Fourier di \(h(y)\):
+
+\begin{equation}
+    H(u)
+    =
+    \int_{-\infty}^{+\infty}
+    h(y)e^{-i2\pi uy}\,dy
+\end{equation}
+
+Pertanto:
+
+\begin{equation}
+    \mathcal{F}\{f*h\}
+    =
+    H(u)
+    \int_{-\infty}^{+\infty}
+    f(s)e^{-i2\pi us}\,ds
+\end{equation}
+
+Anche l'integrale rimanente corrisponde alla trasformata di Fourier di
+\(f(s)\):
+
+\begin{equation}
+    F(u)
+    =
+    \int_{-\infty}^{+\infty}
+    f(s)e^{-i2\pi us}\,ds
+\end{equation}
+
+Si ottiene quindi:
+
+\begin{equation}
+    \boxed{
+    \mathcal{F}\{f*h\}=F(u)H(u)
+    }
+\end{equation}
+
+Pertanto, la trasformata di Fourier della convoluzione di due funzioni è
+uguale al prodotto delle loro trasformate di Fourier.
+
+Di conseguenza, la convoluzione nel dominio spaziale può essere effettuata
+nel dominio delle frequenze attraverso una semplice moltiplicazione:
+
+\begin{equation}
+    f(x)*h(x)
+    =
+    \mathcal{F}^{-1}
+    \left\{
+        F(u)H(u)
+    \right\}
+\end{equation}
+
+Questa proprietà è particolarmente importante nell'elaborazione delle
+immagini, poiché permette di effettuare un filtraggio nel dominio delle
+frequenze moltiplicando la trasformata dell'immagine per la trasformata del
+filtro e applicando successivamente la trasformata inversa.
+
+\subsection{Proprietà della convoluzione}
+Ci sono alcune proprietà della convoluzione che sono importanti da conoscere.
+\subsubsection{Commutatività}
+Una delle proprietà fondamentali della convoluzione è la
+commutatività:
+
+\begin{equation}
+    (f*g)(t)=(g*f)(t)
+\end{equation}
+
+Pertanto, l'ordine con cui vengono convoluti i due segnali non modifica il
+risultato finale.
+
+\subsubsection{Relazione con la trasformata di Fourier}
+Per la corrispondenza fra dominio spaziale e dominio delle frequenze si hanno 
+le seguenti relazioni:
+\begin{equation}
+   \overset{\text{Dominio spaziale}}{g(x) = f(x) * h(x)} 
+   \quad \overset{FT}{\longleftrightarrow} 
+   \quad \overset{\text{Dominio delle frequenze}}{G(u) = F(u)H(u)}
+\end{equation}
+\begin{equation}
+   \overset{\text{Dominio spaziale}}{g(x) = f(x) h(x)} 
+   \quad \overset{FT}{\longleftrightarrow} 
+   \quad \overset{\text{Dominio delle frequenze}}{G(u) = F(u) * H(u)}
+\end{equation}
+
+\subsubsection{Operatore lineare}
+La convoluzione è un operatore lineare, si può verificare attraverso la 
+definizione stessa di linearità:
+\begin{equation}
+    f(x) * [\alpha g_1(x) + \beta g_2(x)] = \alpha [f(x) * g_1(x)] + \beta [f(x) * g_2(x)]
+\end{equation}
+
+\subsection{EsercizO applicativi}
+
+Riportiamo alcuni esempi applicativi dei concetti introdotti in precedenza, 
+ia per quanto riguarda il calcolo della convoluzione nel dominio discreto,
+sia per quanto riguarda l'uso della trasformata di Fourier.\\
+Si considerino le due sequenze finite:
+
+\begin{equation}
+    h(m) = \{1,\ \underset{\Uparrow}{2},\ 1,\ -1\},
+    \qquad
+    x(m) = \{\underset{\Uparrow}{1},\ 2,\ 3,\ 1\}
+\end{equation}
+dove, come indicato dalla freccia sotto il primo elemento, il campione
+evidenziato corrisponde all'indice $m=0$
+
+Si vuole calcolare la convoluzione:
+
+\begin{equation}
+    y(n) = \sum_{m=-\infty}^{+\infty} x(m)\,h(n-m).
+\end{equation}
+
+Seguendo il procedimento descritto in precedenza, il calcolo si articola nei
+seguenti passaggi.
+
+\subsubsection{Passo 1: riflessione del kernel}
+Il segnale $h(m)$ viene ribaltato rispetto all'origine, ottenendo $h(-m)$:
+
+\begin{equation}
+    h(m) \rightarrow h(-m)
+\end{equation}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.4\textwidth]{images/convoluzione_riflessione.png}
+    \caption{Riflessione di $h(m)$ rispetto all'origine, che produce $h(-m)$.}
+\end{figure}
+
+\subsubsection{Passo 2: traslazione e prodotto scalare}
+Il segnale riflesso viene traslato per ogni valore di $n = -\infty,\dots,+\infty$,
+ottenendo $h(n-m)$. Per ciascuna posizione, i campioni di $x(m)$ vengono
+moltiplicati per i campioni sovrapposti di $h(n-m)$ e i prodotti vengono
+sommati:
+
+\begin{equation}
+    h(-m) \rightarrow h(n-m)
+\end{equation}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{images/convoluzione_traslazione.png}
+    \caption{Traslazione di $h(-m)$ sovrapposta a $x(m)$ per diversi valori di $n$.}
+\end{figure}
+
+Per $n \le -2$ le due sequenze non si sovrappongono in alcun punto, quindi:
+
+\begin{equation}
+    y(n) = 0 \qquad \forall\, n \le -2
+\end{equation}
+
+Da $n=-1$ in poi le sequenze iniziano a sovrapporsi parzialmente, e il valore
+di $y(n)$ si ottiene sommando i prodotti dei campioni corrispondenti:
+
+\begin{itemize}
+    \item $y(-1)$: unico termine non nullo, per $m=0$:
+    \begin{equation}
+        y(-1) = \underbrace{x(0)}_{1} \cdot \underbrace{h(-1)}_{1} = 1
+    \end{equation}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.4\textwidth]{images/h-1.png}
+        \caption{Shift della finestra $h(-1-m)$}
+    \end{figure}
+
+    \item $y(0)$: due termini non nulli, per $m=0,1$; si noti che al crescere di $m$ l'indice di $x$ cresce ($0\to1$) mentre l'indice di $h$ decresce ($0\to-1$):
+    \begin{equation}
+        y(0) = \underbrace{x(0)}_{1}\cdot\underbrace{h(0)}_{2} \;+\; \underbrace{x(1)}_{2}\cdot\underbrace{h(-1)}_{1} = 1\cdot 2 + 2\cdot 1 = 4
+    \end{equation}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.4\textwidth]{images/h0.png}
+        \caption{Shift della finestra $h(0-m)$}
+    \end{figure}
+
+    \item $y(1)$: tre termini non nulli, per $m=0,1,2$:
+    \begin{equation}
+        y(1) = \underbrace{x(0)}_{1}\cdot\underbrace{h(1)}_{1} \;+\; \underbrace{x(1)}_{2}\cdot\underbrace{h(0)}_{2} \;+\; \underbrace{x(2)}_{3}\cdot\underbrace{h(-1)}_{1} = 1\cdot 1 + 2\cdot 2 + 3\cdot 1 = 8
+    \end{equation}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.4\textwidth]{images/h1.png}
+        \caption{Shift della finestra $h(1-m)$}
+    \end{figure}
+
+    \item $y(2)$: sovrapposizione massima, quattro termini non nulli, per $m=0,1,2,3$:
+    \begin{equation}
+        y(2) = \underbrace{x(0)}_{1}\cdot\underbrace{h(2)}_{-1} \;+\; \underbrace{x(1)}_{2}\cdot\underbrace{h(1)}_{1} \;+\; \underbrace{x(2)}_{3}\cdot\underbrace{h(0)}_{2} \;+\; \underbrace{x(3)}_{1}\cdot\underbrace{h(-1)}_{1} = -1 + 2 + 6 + 1 = 8
+    \end{equation}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.4\textwidth]{images/h2.png}
+        \caption{Shift della finestra $h(2-m)$}
+    \end{figure}
+
+    \item $y(3)$: la finestra $h$ inizia a uscire dal supporto di $x$; restano solo tre termini non nulli, per $m=1,2,3$:
+    \begin{equation}
+        y(3) = \underbrace{x(1)}_{2}\cdot\underbrace{h(2)}_{-1} \;+\; \underbrace{x(2)}_{3}\cdot\underbrace{h(1)}_{1} \;+\; \underbrace{x(3)}_{1}\cdot\underbrace{h(0)}_{2} = -2 + 3 + 2 = 3
+    \end{equation}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.4\textwidth]{images/h3.png}
+        \caption{Shift della finestra $h(3-m)$}
+    \end{figure}
+
+    \item $y(4)$: due termini non nulli, per $m=2,3$:
+    \begin{equation}
+        y(4) = \underbrace{x(2)}_{3}\cdot\underbrace{h(2)}_{-1} \;+\; \underbrace{x(3)}_{1}\cdot\underbrace{h(1)}_{1} = -3 + 1 = -2
+    \end{equation}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.4\textwidth]{images/h4.png}
+        \caption{Shift della finestra $h(4-m)$}
+    \end{figure}
+
+    \item $y(5)$: unico termine non nullo, per $m=3$:
+    \begin{equation}
+        y(5) = \underbrace{x(3)}_{1}\cdot\underbrace{h(2)}_{-1} = -1
+    \end{equation}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.4\textwidth]{images/h5.png}
+        \caption{Shift della finestra $h(5-m)$}
+    \end{figure}
+
+    \item $y(6)$: nessun valore di $m\in\{0,1,2,3\}$ produce sovrapposizione con $h(6-m)$, quindi:
+    \begin{equation}
+        y(6) = 0
+    \end{equation}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.4\textwidth]{images/h6.png}
+        \caption{Shift della finestra $h(6-m)$}
+    \end{figure}
+\end{itemize}
+
+Per $n \ge 6$ le due sequenze non si sovrappongono più (il supporto di
+$h(n-m)$ è ormai completamente al di fuori del supporto di $x(m)$), quindi:
+
+\begin{equation}
+    y(n) = 0 \qquad \forall\, n \ge 6
+\end{equation}
+
+\subsubsection{Risultato finale}
+Il risultato completo della convoluzione, ottenuto raccogliendo tutti i
+valori calcolati, è quindi la sequenza:
+
+\begin{equation}
+    y(n) = \{\dots,\, 0,\, 0,\, 1,\, 4,\, 8,\, 8,\, 3,\, -2,\, -1,\, 0,\, 0,\, \dots\}
+\end{equation}
+
+Si osservi che la lunghezza della sequenza risultante è pari alla somma
+delle lunghezze delle due sequenze di partenza meno uno: essendo $h(m)$ ed
+$x(m)$ entrambe composte da $4$ campioni, il risultato $y(n)$ è composto da
+$4+4-1=7$ campioni non nulli, coerentemente con quanto ottenuto.
