@@ -1,0 +1,377 @@
+\section{Campionamento}
+Dato un segnala analogico in input, dobbiamo decidere il passso
+di campionamento al fine di poter utilizzare la seguente pipeline 
+di elaborazione del segnale:
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{images/campionamento.png}
+    \caption{Pipeline per il campionamento di un'immagine}
+\end{figure}
+\subsection{Introduzione al campionamento}
+
+Un campionatore può essere idealizzato come un "interruttore" che si apre e si chiude ad una
+frequenza di campionamento $f_s$, che è inversamente proporzionale
+al passo di campionamento $T_s$:
+\begin{equation}
+f_s = \frac{1}{T_s}
+\end{equation}
+secondo il seguente schema:
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{images/campionatore.png}
+\caption{Schema del campionatore}
+\end{figure}
+
+Per campionamento si intende quindi il processo mediante il quale viene prelevato un valore
+del segnale analogico in ingresso ogni $T_s$ secondi, ottenendo così una sequenza discreta
+di valori che rappresentano il segnale analogico originale.
+
+\subsection{Frequenza di campionamento e spettro}
+
+Dobbiamo quindi stabilire come scegliere il passo di campionamento $T_s$ in modo tale
+da poter ricostruire correttamente il segnale analogico in ingresso a partire dai valori
+discreti campionati.
+
+Presa l'immagine d'esempio:
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.5\textwidth]{images/sinusoide.png}
+\caption{Sinusoide campionata}
+\end{figure}
+
+è evidente come il campionamento, rappresentato dai punti rossi discreti, non sia sufficiente
+a descrivere correttamente il segnale analogico originale. Questo è osservabile anche dalla
+curva tratteggiata, che rappresenta la ricostruzione del segnale a partire dai campioni acquisiti
+e che presenta un andamento significativamente diverso da quello della sinusoide originale.
+Una frequenza di campionamento ancora più bassa avrebbe potuto portare, per esempio, ad una
+ricostruzione apparentemente costante, come quella rappresentata dalla linea gialla.
+
+In questo caso, la frequenza di campionamento è troppo bassa rispetto alla frequenza del segnale.\\
+
+Se infatti consideriamo un passo di campionamento troppo alto: $\Delta x'$:
+\begin{equation}
+    \Delta x' = \frac{1}{M} > \Delta x = \frac{1}{N}
+\end{equation}
+abbiamo una bassa frequenza di campionamento e le repliche dello spettro si sovrappongono, 
+e non è più possibile ricostruire il segnale originale a partire dai campioni acquisiti:
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{images/passo_alto.png}
+\caption{Passo di campionamento troppo alto}
+\end{figure}
+
+Il nostro obbiettivo è quindi quello di scegliere un passo di campionamento $T_s$ abbastanza
+alto da poter descrivere correttamente il segnale analogico originale, ma non troppo alto
+da generare un numero eccessivo di campioni, che comporterebbe un aumento della 
+quantità di dati da memorizzare e da elaborare.\\
+\subsection{Teorema del campionamento di Nyquist-Shannon}
+
+Per ottenere una ricostruzione corretta, la frequenza di campionamento deve essere scelta in
+relazione alla massima frequenza presente nel segnale. In particolare, secondo il teorema del
+campionamento di Nyquist-Shannon, data la frequenza massima del segnale $f_{\max}$, 
+la frequenza di campionamento $f_s$ deve seguire la seguente condizione:
+
+\begin{equation}
+f_s \geq 2f_{\max},
+\end{equation}
+ossia, la frequenza di campionamento deve essere almeno il doppio della massima 
+frequenza presente nel segnale, detta anche \textit{frequenza di Nyquist}:
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{images/freq_camp.png}
+\caption{Frequenza di campionamento}
+\end{figure}
+\subsubsection{Compromesso tra frequenza di campionamento e quantità di dati}
+La scelta della frequenza di campionamento rappresenta quindi un compromesso, una frequenza
+di campionamento elevata permette di descrivere il segnale con un numero maggiore di campioni
+e, rispettando il criterio di Nyquist-Shannon, consente di ricostruirlo correttamente.
+Tuttavia, un numero maggiore di campioni comporta una maggiore quantità di dati da memorizzare
+e da elaborare.\\
+
+Al contrario, una frequenza di campionamento troppo bassa riduce la quantità di dati acquisiti,
+ma può comportare una perdita di informazione. Se la frequenza di campionamento scende al di
+sotto del limite imposto dal teorema di Nyquist-Shannon, si verifica il fenomeno
+dell'\textit{aliasing}:
+le componenti ad alta frequenza del segnale vengono interpretate come componenti a frequenza
+più bassa, rendendo impossibile ricostruire univocamente il segnale originale a partire dai
+campioni acquisiti.
+
+\subsubsection{Filtraggio passabasso}
+Se avessi delle frequenze troppo alte nel segnale, e il mio dispotivo ha dei limiti
+di mermoia/banda mi adeguo.
+Potrei rimuovere quelle fretuenze alte che andando a sottocampionare introdurebbero
+artefatti e potrei filtrarle prima di campionare il segnale, 
+in modo da poter campionare a frequenze più basse senza incorrere nel fenomeno dell'aliasing.
+Questa alternativa è un preventivo filtraggio passabasso per limitare le frequenze
+(ridurre la frequenza massima) e permettere una frequenza di campionamento minore
+(passo di campionamento più grande, numero inferiore di campioni).
+
+\subsection{Aliasing}
+Se il campionamento non rispetta il teorema di Nyquist-Shannon, si verifica il
+fenomeno dell'\textit{aliasing}, in cui le componenti ad alta frequenza del segnale 
+vengono interpretate come componenti a frequenza più bassa. Questo rende impossibile
+ricostruire univocamente il segnale originale a partire dai campioni acquisiti.
+Nell'immagine seguente:
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{images/aliasing.png}
+\caption{Frequenza di campionamento}
+\end{figure}
+la frequenza massima $f_{\max}$ è $\frac{7}{8}$, quindi la frequenza di Nyquist è:
+\begin{equation}
+f_N = 2f_{\max} = 2 \cdot \frac{7}{8} = \frac{14}{8} =\frac{7}{4},
+\end{equation}
+di conseguenza una frequenza di campionamento di 2Hz andrebbe benissimo.
+Al contrario, una frequenza di campionamento di 1Hz non rispetta il teorema di Nyquist-Shannon,
+e infatti la curva a frequenza minore è quella ricostruita a partire dai campioni acquisiti, 
+che non corrisponde al segnale originale.
+
+L'aliasing è detto anche errore di equivocazione, in quanto le frequenze più alte vengono
+interpretate ugualmente come frequenze più basse,
+
+\subsubsection{Aliasing nelle immagini}
+
+Un dispositivo di imaging con $N \times N$ pixel può essere considerato, in condizioni 
+ideali, come un sistema di campionamento spaziale. La dimensione dei pixel determina 
+quindi la minima dimensione delle strutture che possono essere rappresentate correttamente 
+nell'immagine.
+
+\paragraph{Scacchiera}
+
+Consideriamo, per esempio, una scacchiera composta da quadrati alternati bianchi e neri
+Nell'immagine originale, mostrata a sinistra, ogni quadrato della scacchiera occupa
+$16$ pixel. La struttura della scacchiera è quindi rappresentata con un numero di
+campioni sufficientemente elevato da distinguere chiaramente i singoli quadrati.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{images/aliasing_NxN.png}
+\caption{Aliasing nelle immagini}
+\end{figure}
+
+Successivamente, l'immagine viene ricampionata ad una risoluzione spaziale inferiore.
+Nel caso mostrato a sinistra, il ricampionamento porta ad una frequenza di campionamento
+insufficiente rispetto alla frequenza spaziale della scacchiera. 
+I singoli quadrati non vengono quindi più rappresentati correttamente e il risultato è 
+un'immagine caratterizzata da un pattern differente rispetto a quello originale. 
+
+Nel caso mostrato a destra, la scacchiera originale, 
+nella quale ogni quadrato occupava $6$ pixel, viene rappresentata con una risoluzione tale 
+per cui un singolo quadrato dell'immagine risultante corrisponde a 4 quadrati della 
+scacchiera originale. A prima vista, il risultato può sembrare una scacchiera corretta, 
+poiché viene mantenuta l'alternanza tra quadrati bianchi e neri. Tuttavia, la scala spaziale
+non è più quella dell'immagine originale: un singolo quadrato rappresentato contiene infatti 
+l'informazione relativa a più quadrati della scacchiera iniziale.
+
+\paragraph{Texture a quadri}
+Se prendiamo un immagine che presenta delle texture a quadri:
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]{images/aliasing_texture.png}
+\caption{Aliasing nelle immagini}
+\end{figure}
+e osserviamo la tovaglia oppore i vestiti che hanno delle texture a quadri e 
+campioniamo l'immagine con un alto passo di campionamento, otteniamo un'immagine
+che non rappresenta correttamente la texture originale:
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]{images/aliasing_texture_camp.png}
+\caption{Aliasing nelle immagini}
+\end{figure}
+
+\subsubsection{Aliasing nei video}
+L'aliasing può verificarsi anche nei video, in particolare quando la frequenza di 
+campionamento del video (cioè il numero di fotogrammi al secondo) non è sufficientemente 
+alta rispetto alla frequenza di movimento degli oggetti presenti nella scena.
+
+\paragraph{Wagon-wheel effect}
+Questo può portare a effetti visivi indesiderati, come il fenomeno del 
+"wagon-wheel effect", in cui le ruote di un veicolo sembrano girare all'indietro o
+fermarsi completamente.\\
+Presa la seguente ruota:
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.2\textwidth]{images/ruota.png}
+\caption{Aliasing nei video}
+\end{figure}
+e osserviamo il raggio rosso come punto di riferiremo nel moto e la facciamo
+girare in senso orario.
+Se campiono correttamente, ottengo un video nel quale la ruota gira in senso orario.
+Se al contrario campiono con un passo troppo alto, ottengo un video dove la ruota
+gira in senso opposto, come se la ruota stesse girando all'indietro. Questo perchè
+campionando con un passo troppo alto, la ruota ha fatto più di un giro tra due campioni 
+successivi.
+
+\paragraph{Movimento pale di un elicottero}
+Se osserviamo le pale di un elicottero che girano, e registriamo un video con una 
+videocamera che ha un altro numero di FPS (frame per secondo) e il numero di FPS
+è pari alla velocità di rotazione (RPM) della ruota, il video mostrerà un elicottero
+a pale ferme, come se non stesse girando. Questo perchè la videocamera ha campionato
+il movimento delle pale in modo tale che tra due frame successivi le pale si trovano
+nella stessa posizione, e quindi il video mostra un elicottero a pale ferme.
+
+\subsubsection{Filtro anti-aliasing}
+Abbiamo ipotizzato che il segnale in ingresso sia limitato in banda, ossia che non 
+contenga frequenze superiori ad una certa frequenza massima $f_{\max}$ e inferiori
+a una certa frequenza minima $f_{\min}$. Tuttavia, nella pratica,  i segnali non sono 
+limitati in frequenza, ma sono limitati nel tempo(spazio). I segnali reali 
+possono contenere componenti ad alta frequenza che superano questa soglia. 
+Per evitare il fenomeno dell'aliasing, è possibile utilizzare un filtro anti-aliasing, 
+che è un filtro passa-basso progettato per attenuare le componenti ad alta frequenza
+del segnale prima del campionamento.\\
+Prendiamo come esempio un'immagine digitale di una farfalla, ossia un'immagine 
+correttamente campionata:
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.25\textwidth]{images/farfalla.png}
+\caption{Farfalla correttamente campionata}
+\end{figure}
+ora se invece sottocampionassimo l'immagine senza un filtro anti-aliasing, 
+otterremmo un'immagine con aliasing:
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.25\textwidth]{images/farfalla_sub.png}
+\caption{Farfalla con aliasing}
+\end{figure}
+infatti la farfalla ora risulta altamente sfocata e non è più possibile distinguere 
+i dettagli dell'immagine originale.
+Per evitare questo fenomeno, e quindi evitare di introdurre artefatti indesiderati, 
+è possibile applicare un filtro passa-basso all'immagine prima del campionamento,
+ossia rimuoviamo le frequenze più alte del segnale, in modo da poter campionare a
+frequenze più basse senza incorrere nel fenomeno dell'aliasing:
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.25\textwidth]{images/farfalla_PB.png}
+\caption{Farfalla con filtro anti-aliasing}
+\end{figure}
+Si noti che l'immagine originale è una versione digitale rispetto alla vera immagine 
+analogica della farfalla, quindi è già stata campionata, filtrata e potrebbe aver
+introdotto artefatti o almeno non essere completamente fedele all'originale, ma
+è comunque una rappresentazione più accurata rispetto a quella ottenuta senza il filtro,
+la quale è un'immagine ottenuta sottocampionando quella digitale, quindi l'introduzione
+di artefatti è più marcata.
+
+\subsection{Segnal sinusoidale a tempo discreto}
+Quando il segnale è campionato la variabile tempo/spazio non è più esplicita e la frequenza
+$f_N$ rappresenta il numero di cicli per campione:
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]{images/segnale_campionato.png}
+\caption{Segnale campionato}
+\end{figure}
+dove l'unità di misura della frequenza sono gli Hz, dove in un un segnale analogico 
+viene interpetata come cicli per secondo, mentre la frequenza del segnale
+campionato è interpreta come numero di campioni per secondo.\\
+Quindi non avendo più i secondi, la variabile indipendente sono i campioni e
+quindi $f_N$ rappresenta i cicli al campione. \\
+Nell'immagine sopra la frequenza di campionamento è:
+\begin{equation}
+    f_N = \frac{1}{12} \text{ cicli/campione }
+\end{equation}
+
+ricordando che un segnale campionato può essere ottenuto da infiniti segnali analogici
+campionati a frequenze diverse, quindi la frequenza di campionamento non è più 
+univocamente definita, ma è definita a partire dal segnale analogico originale.
+Senza la frequenza di campionamento non è possibile ricondurre il sengale
+campionto al suo segnale analogico originale.\\
+La pulsazione invece è:
+\begin{equation}
+    \omega = 2 \pi f_N = 2 \pi \frac{1}{12} = \frac{\pi}{6} \text{ rad/campione }
+\end{equation}
+invece lo sfasamento $\phi$ osservando l'immagine è di due campioni e in rad/campione è:
+\begin{equation}
+    \phi = 2 \text{ campioni } \rightarrow 2 \pi : 12 = \theta : 2 \rightarrow 
+    \theta = \frac{2 \ 2 \pi}{12} = \frac{4 \pi}{12} = \frac{\pi}{3} \text{ rad/campione }
+\end{equation}
+sapendo ora che la frequenza di campionamento è $f_s = 1Hz$ campione/secondo, 
+possiamo ricondurre il segnale campionato al suo segnale analogico originale, 
+quindi la frequenza del segnale analogico originale è:
+\begin{equation}
+    f = f_c \cdot f_N = 1 \text{campione/secondo}\cdot \frac{1}{12} \text{cicli/campione} =
+     \frac{1}{12} \text{ cicli/secondo}
+\end{equation}
+sapendo invece che la frequenza di campionamento è $f_s = 2Hz$, allora la frequenza del segnale 
+analogico originale è:
+\begin{equation}
+    f = f_c \cdot f_N = 2 \text{campione/secondo}\cdot \frac{1}{12} \text{cicli/campione} =
+     \frac{2}{12} \text{ cicli/secondo} = \frac{1}{6} \text{ cicli/secondo}
+\end{equation}
+
+\subsection{Esempi}
+Ora vediamo alcuni esempi di segnali campionati 
+\subsubsection{Frequenza minima di oscillazione}
+La frequenza minima di oscillazione più bassa che si può avere è 0Hz, ossia un 
+segnale costante:
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]{images/freq_min.png}
+\caption{Frequenza minima di oscillazione}
+\end{figure}
+\subsubsection{Frequenza massima di oscillazione}
+La frequenza massima di oscillazione rispetto al segnale campionato è 0.5Hz,
+ossia un segnale che oscilla tra due valori:
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]{images/freq_max.png}
+\caption{Frequenza massima di oscillazione}
+\end{figure}
+\subsubsection{Frequenza di oscillazione intermedia}
+Presa una sinusoide campionata con frequenza di oscillazione intermedia,
+come quella in figura:
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{images/freq_q.png}
+\caption{Frequenza massima di oscillazione}
+\end{figure}
+guardando l'immagine, qual'è la frequenza di oscillazione del segnale campionato?
+Vedendo che in un periodo ci sono 4 campioni, e sapendo che la frequenza
+di oscillazione è 0.25Hz, ossia un quarto di ciclo per campione ossia $\frac{1}{4}Hz$.
+
+\subsection{Proprietà dei segnali a tempo discreto}
+Discutiamo alcune proprietà dei segnali a tempo discreto.
+\subsubsection{Proprietà delle pulsazioni}
+Presa la forma generica di un segnale a tempo discreto:
+\begin{equation}
+    x[n] = A \cdot sin(\omega n + \phi)
+\end{equation}
+possiamo definire come proprietà:
+\begin{center}
+    Segnali sinusoidali a tempo discreto con
+    pulsazioni separate da multipli di 2$\pi$ sono identici:
+\end{center}
+infatti:
+\begin{equation}
+    cos((\omega + 2k\pi)n + \theta) = cos(\omega n + 2k\pi n + \phi) = cos((\omega + 2k\pi)n + \theta), \quad k \in \mathbb{Z}
+\end{equation}
+poiché sinusoidi a tempo discreto separate da 2$\pi$ sono identiche, considereremo solo 
+intervalli di pulsazione $-\pi$ e $+\pi$, oppure $0\pi$ e $2\pi$ che corrispondono a 
+frequenza f: 0 e 1 oppure f: -1/2 e 1/2.
+\subsubsection{Proprietà della periodicità}
+Presa la forma generica di un segnale a tempo discreto:
+\begin{equation}
+    x[n] = A \cdot sin(2 \pi f n + \phi)
+\end{equation}
+possiamo definire come proprietà:
+\begin{center}
+    Un segnale è periodico solo se la sua frequenza f è un numero razionale
+\end{center}
+infatti:
+\begin{equation}
+    x[n + N] = x[n]
+\end{equation}
+allora:
+\begin{equation}
+    cos(2 \pi f(n + N) + \theta) = 
+    cos(2 \pi f n + \theta) 
+    \rightarrow 
+    2 \pi f N = 2 \pi k, \quad k \in \mathbb{Z}
+\end{equation}
+e quindi:
+\begin{equation}
+    f = \frac{k}{N}, \quad k \in \mathbb{Z}
+\end{equation}

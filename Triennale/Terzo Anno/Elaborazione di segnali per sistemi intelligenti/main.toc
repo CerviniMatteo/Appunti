@@ -151,4 +151,26 @@
 \contentsline {subsubsection}{\numberline {2.16.3}Reciprocità}{107}{subsubsection.2.16.3}%
 \contentsline {subsubsection}{\numberline {2.16.4}Localizzazione e frequenze}{109}{subsubsection.2.16.4}%
 \contentsline {subsubsection}{\numberline {2.16.5}Trasformata e finitezza del segnale}{109}{subsubsection.2.16.5}%
-\contentsline {section}{\numberline {3}Teorema del campionamento e convoluzione}{113}{section.3}%
+\contentsline {section}{\numberline {3}Campionamento}{113}{section.3}%
+\contentsline {subsection}{\numberline {3.1}Introduzione al campionamento}{113}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3.2}Frequenza di campionamento e spettro}{114}{subsection.3.2}%
+\contentsline {subsection}{\numberline {3.3}Teorema del campionamento di Nyquist-Shannon}{115}{subsection.3.3}%
+\contentsline {subsubsection}{\numberline {3.3.1}Compromesso tra frequenza di campionamento e quantità di dati}{115}{subsubsection.3.3.1}%
+\contentsline {subsubsection}{\numberline {3.3.2}Filtraggio passabasso}{116}{subsubsection.3.3.2}%
+\contentsline {subsection}{\numberline {3.4}Aliasing}{116}{subsection.3.4}%
+\contentsline {subsubsection}{\numberline {3.4.1}Aliasing nelle immagini}{117}{subsubsection.3.4.1}%
+\contentsline {paragraph}{\numberline {3.4.1.1}Scacchiera}{117}{paragraph.3.4.1.1}%
+\contentsline {paragraph}{\numberline {3.4.1.2}Texture a quadri}{118}{paragraph.3.4.1.2}%
+\contentsline {subsubsection}{\numberline {3.4.2}Aliasing nei video}{119}{subsubsection.3.4.2}%
+\contentsline {paragraph}{\numberline {3.4.2.1}Wagon-wheel effect}{119}{paragraph.3.4.2.1}%
+\contentsline {paragraph}{\numberline {3.4.2.2}Movimento pale di un elicottero}{119}{paragraph.3.4.2.2}%
+\contentsline {subsubsection}{\numberline {3.4.3}Filtro anti-aliasing}{119}{subsubsection.3.4.3}%
+\contentsline {subsection}{\numberline {3.5}Segnal sinusoidale a tempo discreto}{121}{subsection.3.5}%
+\contentsline {subsection}{\numberline {3.6}Esempi}{122}{subsection.3.6}%
+\contentsline {subsubsection}{\numberline {3.6.1}Frequenza minima di oscillazione}{122}{subsubsection.3.6.1}%
+\contentsline {subsubsection}{\numberline {3.6.2}Frequenza massima di oscillazione}{122}{subsubsection.3.6.2}%
+\contentsline {subsubsection}{\numberline {3.6.3}Frequenza di oscillazione intermedia}{123}{subsubsection.3.6.3}%
+\contentsline {subsection}{\numberline {3.7}Proprietà dei segnali a tempo discreto}{123}{subsection.3.7}%
+\contentsline {subsubsection}{\numberline {3.7.1}Proprietà delle pulsazioni}{123}{subsubsection.3.7.1}%
+\contentsline {subsubsection}{\numberline {3.7.2}Proprietà della periodicità}{123}{subsubsection.3.7.2}%
+\contentsline {section}{\numberline {4}Convoluzione}{125}{section.4}%
