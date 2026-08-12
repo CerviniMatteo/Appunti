@@ -1,0 +1,363 @@
+\section{Quantizzazione}
+Per la conversione di un segnale analogico in un segnale digitale,
+è necessario effettuare tre operazioni fondamentali:
+\begin{itemize}
+    \item Campionamento: genera a partire da un segnale analogico un segnale a
+        tempo discreto. I segnali a tempo discreto possono essere riconvertiti in
+        segnali analogici attraverso un’operazione detta interpolazione.
+    \item Quantizzazione: i segnali a tempo discreto sono convertiti in segnali a
+        tempo e a valore discreto. Ciascuno di questi valori appartiene ad un set
+        limitato di possibili valori. 
+    \item Codifica: ciascun valore quantizzato è espresso attraverso ad una
+        sequenza binaria di b-bit.
+\end{itemize}
+
+\subsection{Introduzione}
+La quantizzazione è l’operazione tramite la quale un campione reale che
+necessita ipoteticamente di un numero infinito di bit per essere
+rappresentato, è espresso su un numero finito di bit: \textbf{Risoluzione}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{images/AD_converter.png}
+    \caption{Quantizzazione di un segnale analogico.}
+    \label{fig:quantizzazione}
+\end{figure}
+
+E' un processo di discretizzazione dell'ampiezza, che consiste nel mappare ciascun 
+valore del segnale in ingresso ad un valore discreto appartenente ad un insieme 
+finito di valori. La quantizzazione introduce inevitabilmente un errore, noto come 
+\textbf{errore di quantizzazione}, che è la differenza tra il valore originale e 
+il valore quantizzato. Infatti l'operazione di quantizzazione è irreversibile,
+in quanto viene compresso l'input con perdita di informazione.\\
+\subsection{Curva di quantizzazione}
+La curva di quantizzazione è una curva non lineare (a gradini)
+caratteristica di un quantizzatore.
+Per tutti i valori di input che appartengono ad uno degli intervalli su cui sono definiti i
+gradini, l’output assume il valore del gradino corrispondente (discretizzazione dell’input)
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{images/curva_q.png}
+    \caption{Curva di quantizzazione.}
+    \label{fig:errore_quantizzazione}
+\end{figure}
+Presa l'immagine di esempio, possiamo notare che i valori delle ascisse s,
+in un intervallo di ampiezza che va da $0 \ a \ s_1$, viene mappato un unico valore
+$t_1$, per l'intervallo che va da $s_1 \ a \ s_2$ viene mappato un unico valore $t_2$ 
+e così via, seppure tra $t_1$ e $t_2$ vi siano infiniti valori di input, tutti questi 
+vengono mappati allo stesso valore di output $t_1$ o $t_2$.\\
+Questo quantizzatore non è un quantizzatore uniforme rispetto all'input.
+
+\subsection{Quantizzatore uniforme}
+Il quantizzatore è uniforme se tutti i livelli sono ugualmente
+distribuiti rispetto all’asse delle ascisse (valori di input):
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{images/quantizzatore_uniforme.png}
+    \caption{Quantizzatore uniforme.}
+    \label{fig:quantizzatore_uniforme}
+\end{figure}
+La dinamica [-V, V] = 2V che contiene il segnale viene suddivisa uniformemente in un
+numero di sottointervalli L=2n. Dove n (numero finito di bit) è la risoluzione. 
+Ogni intervallo ha ampiezza $\Delta =2V/L$ ( passo diquantizzazione).\\
+Il processo di quantizzazione consiste nell’associare a ciascun campione x(m) il
+numero binario su n bit $x_q (m)$, corrispondente al livello quantizzato dell’intervallo
+in cui cade x(m) secondo quanto indicato dalla relazione ingresso uscita del tipo
+in figura.
+\subsubsection{Esempio di quantizzazione uniforme}
+L'immagine sotto mostra un esempio di quantizzazione uniforme:
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{images/q_vs_q.png}
+    \caption{Campionatore e quantizzatore uniforme.}
+\end{figure}
+Dove:
+\begin{itemize}
+    \item L'intervallo di quantizzazione è quanti valori discreti può assumere il segnale
+    in uscita, in questo caso da 0.0 a 1.0, quindi 10 valori discreti.
+    \item Il passo di quantizzazione è la distanza tra due valori discreti, in questo
+        caso 0.1.
+    \item La risoluzione è il numero di bit necessari per rappresentare un valore discreto, in
+        questo caso 4 bit.
+\end{itemize}
+
+\subsection{Saturazione}
+In alcuni casi il segnale può assumere valori che escono dalla dinamica del quantizzatore, 
+in questo caso il valore di uscita sarà il valore massimo o minimo del quantizzatore, 
+questo fenomeno è detto saturazione:
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{images/saturazione.png}
+    \caption{Saturazione del quantizzatore.}
+    \label{fig:saturazione}
+\end{figure}
+\subsection{Range dinamico di un quantizzatore}
+Un quantizzatore è caratterizzato dalla sua risoluzione (n bit) e dal passo di
+quantizzazione ($\Delta$).
+L’intervallo di valori che può coprire è allora dato da:
+\begin{equation}
+    D_q = \Delta L = \Delta 2^n
+\end{equation}
+Il \textbf{range dinamico di un quantizzatore} rappresenta il rapporto fra il numero
+minimo (1) e massimo di valori rappresentabili. Dipende cioè dalla
+risoluzione (numero bit) e quindi da quanti livelli L ammette.
+Ad esempio se abbiamo a disposizione 8 bit possiamo rappresentare 256 valori (livelli).\\
+Il range dinamico (in dB) ed è definito come:
+\begin{equation}
+    20 \log_{10} L
+\end{equation}
+se la risoluzione è di 16 bit, $L=2^{16}$, il range dinamico è
+\begin{equation}
+    20 \log_{10} (2^{16}) = 20 \cdot 16 \log_{10} 2 \approx 96 \text{ dB}
+\end{equation}
+
+\subsection{Errore di quantizzazione}
+Si definisce errore di quantizzazione (o rumore di quantizzazione) la
+differenza fra il valore quantizzato ed il valore reale del campione:
+\begin{equation}
+    \varepsilon_q(n) = x_q(n) - x(n)
+\end{equation}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth, trim = 0 0 0 280, clip]{images/q_vs_q.png}
+    \caption{Quantizzatore uniforme.}
+\end{figure}
+supponendo di volere approssimare una funzione a valori reali tra 0 e 1 con una
+sola cifra decimale,come l'immagine sopra, ossia la  funzione x(t)=0.9t, otteniamo
+la seguente tabella:
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.4\textwidth]{images/tabella_q.png}
+    \caption{Tabella di quantizzazione.}
+\end{figure}
+e possiamo notare che il troncamento e l'approssimazione introducono un errore di 
+quantizzazione diverso, come inoltre mostrato in quest'altra figura:
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{images/approx_vs_trc.png}
+    \caption{Approssimazione vs Troncamento.}
+\end{figure}
+\begin{equation}
+    \overset{\text{Approssimazione}}
+    {
+    \text{max}\mid \varepsilon_q(n) \mid= \text{max} \mid x_q(n) - x(n) \mid = \frac{\Delta}{2} 
+    }
+    \qquad 
+        \overset{\text{Troncamento}}
+    {
+    \text{max}\mid \varepsilon_q(n) \mid= \text{max} \mid x_q(n) - x(n) \mid = \Delta
+    }
+\end{equation}
+Per segnali con ampiezza nella dinamica del quantizzatore, l’errore di quantizzazione 
+$\varepsilon$ è una variabile casuale che ha una distribuzione uniforme tra 
+$\frac{\Delta}{2}$ e $-\frac{\Delta}{2}$ con valor medio nullo:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.45\textwidth]{images/densità_prop_e.png}
+    \caption{Distribuzione dell'errore di quantizzazione.}
+\end{figure}
+
+
+
+\subsection{Rapporto segnale rumore(SNR)}
+Il processo di quantizzazione è irreversibile, possiamo quindi quantificare il rumore
+che ho introdotto cona la quantizzazione, definendo il rapporto segnale rumore (SNR) in
+decibel come:
+\begin{equation}
+    SNR_q = 10 \log_{10} \frac{P_s}{P_n}
+\end{equation}
+La qualità del segnale quantizzato si esprime come rapporto della potenza $P_s$
+media del segnale a tempo discreto x(n) e la potenza media dell’errore di
+quantizzazione $P_n$.
+Dove $P_s$ è definito come:
+\begin{equation}
+    P_s = \frac{1}{N} \sum_{n=0}^{N-1} \mid x(n)^2 \mid
+\end{equation}
+e $P_n$ è definito come:
+\begin{equation}
+    P_N = \frac{1}{N} \sum_{n=0}^{N-1} \mid \varepsilon_q(n)^2 \mid
+\end{equation}
+La potenza del rumore di quantizzazione è uguale all avarianza della variabie
+casuale $\varepsilon$:
+\begin{equation}
+    P_N = \sigma^2_\varepsilon = \int_{-\frac{\Delta}{2}}^{\frac{\Delta}{2}} 
+    (\varepsilon - \mu)^2 \ f(\varepsilon) \ d\varepsilon
+\end{equation}
+dove il valor medio $\mu$ è nullo, quindi:
+\begin{equation}
+    P_n = \sigma^2_\varepsilon
+    = \int_{-\frac{\Delta}{2}}^{\frac{\Delta}{2}}
+    \varepsilon^2 f(\varepsilon)\,d\varepsilon
+    = \int_{-\frac{\Delta}{2}}^{\frac{\Delta}{2}}
+    \varepsilon^2 \frac{1}{\Delta}\,d\varepsilon
+    = \frac{1}{\Delta}
+    \left. \frac{\varepsilon^3}{3}
+    \right|_{-\frac{\Delta}{2}}^{\frac{\Delta}{2}}
+    = \frac{\Delta^2}{12}
+\end{equation}
+ricordando che $\Delta$ è il passo di quantizzazione, meno bit ho a disposizione per rappresentare il segnale, più $\Delta$ è grande, e quindi più il rumore di quantizzazione è elevato.\\
+Possiamo quindi riscrivere $P_N$ come: \begin{equation}
+    P_N = \sigma^2_\varepsilon = \frac{\Delta^2}{12}
+\end{equation}
+e dato un segnale sinusoidale generico:
+\begin{equation}
+    x(n) = A \cos(\omega_0 + \phi)
+\end{equation}
+possiamo calcolare $P_s$ come:
+\begin{equation}
+    P_s = \frac{1}{T} \int_0^T \mid x_a(t)^2 \mid dt = \frac{1}{T} \int_0^T A^2 \cos^2(\omega_0 t + \phi) dt = \frac{A^2}{2}
+\end{equation}
+e analogamente se il segnale fosse campionato, avremmo:
+\begin{equation}
+    P_s = \frac{1}{N} \sum_{n=0}^{N-1} \mid x(n)^2 \mid = \frac{1}{N} \sum_{n=0}^{N-1} A^2 \cos^2(\omega_0 n + \phi) = \frac{A^2}{2}
+\end{equation}
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}
+        \begin{axis}[
+            width=14cm,
+            height=6.5cm,
+            axis lines=middle,
+            xmin=0,
+            xmax=4*pi,
+            ymin=-1.2,
+            ymax=1.25,
+            xtick=\empty,
+            ytick={-1,0,1},
+            yticklabels={$-A$,$0$,$A$},
+            samples=400,
+            domain=0:4*pi,
+            smooth,
+            clip=false,
+            scale = 0.9
+        ]
+
+        % Segnale originale
+        \addplot[
+            red,
+            thick
+        ] {cos(deg(x))};
+
+        % Segnale al quadrato
+        \addplot[
+            blue,
+            thick
+        ] {cos(deg(x))^2};
+
+        % Asse A
+        \draw[dashed]
+            (axis cs:0,1)
+            -- (axis cs:4*pi,1);
+
+        % Asse 0
+        \draw[dashed]
+            (axis cs:0,0)
+            -- (axis cs:4*pi,0);
+
+        % Etichetta segnale originale
+        \node[
+            red,
+            fill=white,
+            inner sep=2pt
+        ] at (axis cs:1.2*pi,1.05)
+        {$x(t)=A\cos(\omega_0t+\phi)$};
+
+        % Etichetta segnale al quadrato
+        \node[
+            blue,
+            fill=white,
+            inner sep=2pt
+        ] at (axis cs:2.8*pi,0.65)
+        {$x^2(t)=A^2\cos^2(\omega_0t+\phi)$};
+
+        % Freccia che mostra il quadrato
+        \draw[
+            ->,
+            thick
+        ]
+        (axis cs:0.8*pi,-0.75)
+        to[bend right=50]
+        node[
+            below,
+            align=center
+        ] {la parte negativa\\diventa positiva}
+        (axis cs:0.55*pi,0.55);
+
+        \end{axis}
+    \end{tikzpicture}
+    \caption{Elevamento al quadrato di un segnale sinusoidale.}
+\end{figure}
+e quindi l'integrale o la sommatoria rappresentano la media del segnale
+elevato al quadrato, calcolata rispettivamente sull'intervallo $[0,T]$
+o sui campioni $[0,N-1]$. Questa quantità corrisponde alla \textbf{potenza
+media del segnale}.\\
+Avendo ricavato $P_s$ come:
+\begin{equation}
+    P_s = \frac{A^2}{2}
+\end{equation}
+e $P_n$ come:
+\begin{equation}
+    P_n = \frac{\sigma_n^2}{2}
+\end{equation}
+possiamo calcolare il rapporto segnale rumore come:
+\begin{equation}
+    \boxed{
+    SNR_q = 10 \log_{10} \frac{P_s}{P_n} = 10 \log_{10} \frac{A^2/2}{\Delta^2/12} = 10 \log_{10} \frac{6A^2}{\Delta^2}
+    }
+\end{equation}
+un altra forma di scrivere il rapporto segnale rumore è:
+\begin{align}
+    SNR_q
+    &= 10\log_{10}\left(\frac{P_s}{\Delta^2/12}\right)\\
+    &= 10\log_{10}\left(\frac{12P_s}{\Delta^2}\right)\\
+    &= 20\log_{10}\left(\frac{\sqrt{P_s}}{\Delta}\right)
+       +10\log_{10}(12).
+\end{align}
+
+Poiché la dinamica del quantizzatore è definita come
+\begin{equation}
+    D_q = L\Delta = 2^b\Delta,
+\end{equation}
+possiamo ricavare il passo di quantizzazione:
+\begin{equation}
+    \Delta = \frac{D_q}{2^b}.
+\end{equation}
+
+Sostituendo $\Delta$ nell'espressione dello $SNR_q$:
+\begin{align}
+    SNR_q
+    &= 20\log_{10}\left(
+        \frac{\sqrt{P_s}}{D_q/2^b}
+       \right)
+       +10\log_{10}(12)\\
+    &= 20\log_{10}\left(
+        \frac{\sqrt{P_s}}{D_q}
+       \right)
+       +20\log_{10}(2^b)
+       +10\log_{10}(12)\\
+    &= 20\log_{10}\left(
+        \frac{\sqrt{P_s}}{D_q}
+       \right)
+       +20b\log_{10}(2)
+       +10\log_{10}(12).
+\end{align}
+
+Utilizzando i valori
+\begin{equation}
+    \log_{10}(2)\approx0.301
+    \qquad\text{e}\qquad
+    \log_{10}(12)\approx1.079,
+\end{equation}
+si ottiene infine:
+\begin{equation}
+    \boxed{
+    SNR_q =
+    20\log_{10}\left(
+        \frac{\sqrt{P_s}}{D_q}
+    \right)
+    +6.02b+10.8
+    }
+\end{equation}
+dove la radice della potenza media del segnale $\sqrt{P_s}$ è l’ampiezza efficace del segnale, mentre $D_q$ è la dinamica del quantizzatore. E' chiaro che un accordo tra questi due 
+intervalli deve essere tale da avere un basso rapporto segnale rumore. Ma anche avere 
+un range del quantizzatore molto ampio, rispetto all'occupazione che ne fa il segnale, non è una buona scelta, in quanto il quantizzatore è sprecato. Ci vuole un compromesso tra il range del quantizzatore e l'ampiezza del segnale, in modo da avere un buon rapporto segnale rumore.\\
