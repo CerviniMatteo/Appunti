@@ -158,59 +158,155 @@ $\frac{\Delta}{2}$ e $-\frac{\Delta}{2}$ con valor medio nullo:
 \end{figure}
 
 
+\subsection{Rapporto segnale-rumore di quantizzazione (SNR)}
 
-\subsection{Rapporto segnale rumore(SNR)}
-Il processo di quantizzazione è irreversibile, possiamo quindi quantificare il rumore
-che ho introdotto cona la quantizzazione, definendo il rapporto segnale rumore (SNR) in
-decibel come:
+Il processo di quantizzazione è irreversibile e introduce quindi una perdita di
+informazione. È possibile quantificare il rumore introdotto dalla quantizzazione
+attraverso il \textbf{rapporto segnale-rumore} (Signal-to-Noise Ratio, SNR),
+espresso in decibel come:
 \begin{equation}
-    SNR_q = 10 \log_{10} \frac{P_s}{P_n}
+    SNR_q = 10\log_{10}\left(\frac{P_s}{P_n}\right)
 \end{equation}
-La qualità del segnale quantizzato si esprime come rapporto della potenza $P_s$
-media del segnale a tempo discreto x(n) e la potenza media dell’errore di
-quantizzazione $P_n$.
-Dove $P_s$ è definito come:
+dove $P_s$ rappresenta la potenza media del segnale e $P_n$ la potenza media
+del rumore di quantizzazione.
+
+\subsubsection{Definizione del rapporto segnale-rumore}
+
+Per un segnale a tempo discreto $x(n)$, la potenza media del segnale è definita
+come:
 \begin{equation}
-    P_s = \frac{1}{N} \sum_{n=0}^{N-1} \mid x(n)^2 \mid
+    P_s = \frac{1}{N}\sum_{n=0}^{N-1}x^2(n).
 \end{equation}
-e $P_n$ è definito come:
+
+Analogamente, indicando con $\varepsilon_q(n)$ l'errore di quantizzazione,
+la potenza media del rumore di quantizzazione è:
 \begin{equation}
-    P_N = \frac{1}{N} \sum_{n=0}^{N-1} \mid \varepsilon_q(n)^2 \mid
+    P_n = \frac{1}{N}\sum_{n=0}^{N-1}\varepsilon_q^2(n).
 \end{equation}
-La potenza del rumore di quantizzazione è uguale all avarianza della variabie
-casuale $\varepsilon$:
+
+Lo SNR misura quindi il rapporto tra la potenza del segnale utile e la potenza
+del rumore introdotto dal processo di quantizzazione. Un valore elevato di
+$SNR_q$ indica una maggiore qualità del segnale quantizzato, poiché la potenza
+del rumore risulta piccola rispetto a quella del segnale.
+
+\subsubsection{Potenza del rumore di quantizzazione}
+
+Per un quantizzatore uniforme, assumendo che il segnale sia sufficientemente
+distribuito all'interno degli intervalli di quantizzazione, l'errore di
+quantizzazione può essere modellato come una variabile casuale $\varepsilon$
+uniformemente distribuita nell'intervallo:
 \begin{equation}
-    P_N = \sigma^2_\varepsilon = \int_{-\frac{\Delta}{2}}^{\frac{\Delta}{2}} 
-    (\varepsilon - \mu)^2 \ f(\varepsilon) \ d\varepsilon
+    -\frac{\Delta}{2}\leq\varepsilon\leq\frac{\Delta}{2},
 \end{equation}
-dove il valor medio $\mu$ è nullo, quindi:
+dove $\Delta$ è il passo di quantizzazione.
+
+La densità di probabilità dell'errore è quindi:
 \begin{equation}
-    P_n = \sigma^2_\varepsilon
-    = \int_{-\frac{\Delta}{2}}^{\frac{\Delta}{2}}
-    \varepsilon^2 f(\varepsilon)\,d\varepsilon
-    = \int_{-\frac{\Delta}{2}}^{\frac{\Delta}{2}}
-    \varepsilon^2 \frac{1}{\Delta}\,d\varepsilon
-    = \frac{1}{\Delta}
-    \left. \frac{\varepsilon^3}{3}
-    \right|_{-\frac{\Delta}{2}}^{\frac{\Delta}{2}}
-    = \frac{\Delta^2}{12}
+    f(\varepsilon)=\frac{1}{\Delta},
+    \qquad
+    -\frac{\Delta}{2}\leq\varepsilon\leq\frac{\Delta}{2}.
 \end{equation}
-ricordando che $\Delta$ è il passo di quantizzazione, meno bit ho a disposizione per rappresentare il segnale, più $\Delta$ è grande, e quindi più il rumore di quantizzazione è elevato.\\
-Possiamo quindi riscrivere $P_N$ come: \begin{equation}
-    P_N = \sigma^2_\varepsilon = \frac{\Delta^2}{12}
-\end{equation}
-e dato un segnale sinusoidale generico:
+
+Poiché la distribuzione è simmetrica rispetto allo zero, il valor medio
+dell'errore è nullo:
 \begin{equation}
-    x(n) = A \cos(\omega_0 + \phi)
+    \mu_\varepsilon = 0.
 \end{equation}
-possiamo calcolare $P_s$ come:
+
+La potenza del rumore di quantizzazione coincide quindi con la varianza
+dell'errore:
 \begin{equation}
-    P_s = \frac{1}{T} \int_0^T \mid x_a(t)^2 \mid dt = \frac{1}{T} \int_0^T A^2 \cos^2(\omega_0 t + \phi) dt = \frac{A^2}{2}
+    P_n=\sigma_\varepsilon^2
+    =\int_{-\frac{\Delta}{2}}^{\frac{\Delta}{2}}
+    (\varepsilon-\mu_\varepsilon)^2
+    f(\varepsilon)\,d\varepsilon.
 \end{equation}
-e analogamente se il segnale fosse campionato, avremmo:
+
+Essendo $\mu_\varepsilon=0$, si ottiene:
+\begin{align}
+    P_n
+    &=\sigma_\varepsilon^2\\
+    &=\int_{-\frac{\Delta}{2}}^{\frac{\Delta}{2}}
+    \varepsilon^2 f(\varepsilon)\,d\varepsilon\\
+    &=\int_{-\frac{\Delta}{2}}^{\frac{\Delta}{2}}
+    \varepsilon^2\frac{1}{\Delta}\,d\varepsilon\\
+    &=\frac{1}{\Delta}
+    \left[
+    \frac{\varepsilon^3}{3}
+    \right]_{-\frac{\Delta}{2}}^{\frac{\Delta}{2}}\\
+    &=\boxed{\frac{\Delta^2}{12}}.
+\end{align}
+
+Pertanto, la potenza del rumore di quantizzazione è:
 \begin{equation}
-    P_s = \frac{1}{N} \sum_{n=0}^{N-1} \mid x(n)^2 \mid = \frac{1}{N} \sum_{n=0}^{N-1} A^2 \cos^2(\omega_0 n + \phi) = \frac{A^2}{2}
+    \boxed{
+    P_n=\sigma_\varepsilon^2=\frac{\Delta^2}{12}
+    }.
 \end{equation}
+
+Da questa relazione si osserva che la potenza del rumore cresce con il quadrato
+del passo di quantizzazione. Poiché il passo $\Delta$ aumenta quando diminuisce
+il numero di bit disponibili per rappresentare il segnale, una risoluzione
+minore comporta un aumento del rumore di quantizzazione.
+
+\subsubsection{Potenza media di un segnale sinusoidale}
+
+Consideriamo ora un segnale sinusoidale generico:
+\begin{equation}
+    x(t)=A\cos(\omega_0t+\phi),
+\end{equation}
+dove $A$ è l'ampiezza, $\omega_0$ la pulsazione e $\phi$ la fase iniziale.
+
+La potenza media del segnale può essere calcolata come la media del quadrato
+del segnale su un periodo $T$:
+\begin{equation}
+    P_s
+    =\frac{1}{T}\int_0^T x^2(t)\,dt.
+\end{equation}
+
+Sostituendo l'espressione del segnale sinusoidale:
+\begin{equation}
+    P_s
+    =\frac{1}{T}
+    \int_0^T
+    A^2\cos^2(\omega_0t+\phi)\,dt.
+\end{equation}
+
+Poiché la media di $\cos^2(\omega_0t+\phi)$ su un periodo è pari a $1/2$,
+si ottiene:
+\begin{equation}
+    \boxed{
+    P_s=\frac{A^2}{2}
+    }.
+\end{equation}
+
+Lo stesso risultato può essere ottenuto considerando il segnale campionato:
+\begin{equation}
+    x(n)=A\cos(\omega_0 n+\phi).
+\end{equation}
+
+In questo caso la potenza media è:
+\begin{equation}
+    P_s
+    =\frac{1}{N}
+    \sum_{n=0}^{N-1}x^2(n)
+    =\frac{1}{N}
+    \sum_{n=0}^{N-1}
+    A^2\cos^2(\omega_0 n+\phi).
+\end{equation}
+
+Assumendo che i campioni coprano un numero intero di periodi del segnale,
+la media di $\cos^2(\omega_0n+\phi)$ è pari a $1/2$ e quindi:
+\begin{equation}
+    \boxed{
+    P_s=\frac{A^2}{2}
+    }.
+\end{equation}
+
+L'integrale e la sommatoria rappresentano quindi la media del segnale elevato
+al quadrato, calcolata rispettivamente nel dominio continuo e nel dominio
+discreto. Questa quantità corrisponde alla \textbf{potenza media del segnale}.
+
 \begin{figure}[H]
     \centering
     \begin{tikzpicture}
@@ -229,7 +325,7 @@ e analogamente se il segnale fosse campionato, avremmo:
             domain=0:4*pi,
             smooth,
             clip=false,
-            scale = 0.9
+            scale=0.9
         ]
 
         % Segnale originale
@@ -287,62 +383,104 @@ e analogamente se il segnale fosse campionato, avremmo:
     \end{tikzpicture}
     \caption{Elevamento al quadrato di un segnale sinusoidale.}
 \end{figure}
-e quindi l'integrale o la sommatoria rappresentano la media del segnale
-elevato al quadrato, calcolata rispettivamente sull'intervallo $[0,T]$
-o sui campioni $[0,N-1]$. Questa quantità corrisponde alla \textbf{potenza
-media del segnale}.\\
-Avendo ricavato $P_s$ come:
+
+\subsubsection{Derivazione dello SNR di quantizzazione}
+
+Abbiamo ricavato le due grandezze necessarie per il calcolo del rapporto
+segnale-rumore:
 \begin{equation}
-    P_s = \frac{A^2}{2}
+    P_s=\frac{A^2}{2}
 \end{equation}
-e $P_n$ come:
+e
 \begin{equation}
-    P_n = \frac{\sigma_n^2}{2}
+    P_n=\frac{\Delta^2}{12}.
 \end{equation}
-possiamo calcolare il rapporto segnale rumore come:
-\begin{equation}
-    \boxed{
-    SNR_q = 10 \log_{10} \frac{P_s}{P_n} = 10 \log_{10} \frac{A^2/2}{\Delta^2/12} = 10 \log_{10} \frac{6A^2}{\Delta^2}
-    }
-\end{equation}
-un altra forma di scrivere il rapporto segnale rumore è:
+
+Sostituendo queste espressioni nella definizione dello SNR si ottiene:
 \begin{align}
     SNR_q
-    &= 10\log_{10}\left(\frac{P_s}{\Delta^2/12}\right)\\
-    &= 10\log_{10}\left(\frac{12P_s}{\Delta^2}\right)\\
-    &= 20\log_{10}\left(\frac{\sqrt{P_s}}{\Delta}\right)
-       +10\log_{10}(12).
+    &=10\log_{10}\left(\frac{P_s}{P_n}\right)\\
+    &=10\log_{10}
+    \left(
+    \frac{A^2/2}{\Delta^2/12}
+    \right)\\
+    &=\boxed{
+    10\log_{10}
+    \left(
+    \frac{6A^2}{\Delta^2}
+    \right)
+    }.
 \end{align}
 
-Poiché la dinamica del quantizzatore è definita come
-\begin{equation}
-    D_q = L\Delta = 2^b\Delta,
-\end{equation}
-possiamo ricavare il passo di quantizzazione:
-\begin{equation}
-    \Delta = \frac{D_q}{2^b}.
-\end{equation}
-
-Sostituendo $\Delta$ nell'espressione dello $SNR_q$:
+Utilizzando direttamente la potenza media del segnale, è possibile riscrivere
+la precedente espressione in una forma più generale:
 \begin{align}
     SNR_q
-    &= 20\log_{10}\left(
-        \frac{\sqrt{P_s}}{D_q/2^b}
-       \right)
-       +10\log_{10}(12)\\
-    &= 20\log_{10}\left(
-        \frac{\sqrt{P_s}}{D_q}
-       \right)
-       +20\log_{10}(2^b)
-       +10\log_{10}(12)\\
-    &= 20\log_{10}\left(
-        \frac{\sqrt{P_s}}{D_q}
-       \right)
-       +20b\log_{10}(2)
-       +10\log_{10}(12).
+    &=10\log_{10}
+    \left(
+    \frac{P_s}{\Delta^2/12}
+    \right)\\
+    &=10\log_{10}
+    \left(
+    \frac{12P_s}{\Delta^2}
+    \right)\\
+    &=20\log_{10}
+    \left(
+    \frac{\sqrt{P_s}}{\Delta}
+    \right)
+    +10\log_{10}(12).
 \end{align}
 
-Utilizzando i valori
+La quantità $\sqrt{P_s}$ rappresenta il valore efficace, o RMS
+(\textit{Root Mean Square}), del segnale. Per un segnale sinusoidale vale infatti:
+\begin{equation}
+    \sqrt{P_s}=\frac{A}{\sqrt{2}}.
+\end{equation}
+
+\subsubsection{SNR in funzione della risoluzione e della dinamica}
+
+La dinamica del quantizzatore è definita come:
+\begin{equation}
+    D_q=L\Delta.
+\end{equation}
+
+Poiché un quantizzatore con risoluzione pari a $b$ bit dispone di:
+\begin{equation}
+    L=2^b
+\end{equation}
+livelli di quantizzazione, la dinamica può essere espressa come:
+\begin{equation}
+    D_q=2^b\Delta.
+\end{equation}
+
+Da questa relazione è possibile ricavare il passo di quantizzazione:
+\begin{equation}
+    \Delta=\frac{D_q}{2^b}.
+\end{equation}
+
+Sostituendo $\Delta$ nell'espressione dello SNR si ottiene:
+\begin{align}
+    SNR_q
+    &=20\log_{10}
+    \left(
+    \frac{\sqrt{P_s}}{D_q/2^b}
+    \right)
+    +10\log_{10}(12)\\
+    &=20\log_{10}
+    \left(
+    \frac{\sqrt{P_s}}{D_q}
+    \right)
+    +20\log_{10}(2^b)
+    +10\log_{10}(12)\\
+    &=20\log_{10}
+    \left(
+    \frac{\sqrt{P_s}}{D_q}
+    \right)
+    +20b\log_{10}(2)
+    +10\log_{10}(12).
+\end{align}
+
+Utilizzando i valori:
 \begin{equation}
     \log_{10}(2)\approx0.301
     \qquad\text{e}\qquad
@@ -351,13 +489,192 @@ Utilizzando i valori
 si ottiene infine:
 \begin{equation}
     \boxed{
-    SNR_q =
-    20\log_{10}\left(
-        \frac{\sqrt{P_s}}{D_q}
+    SNR_q=
+    20\log_{10}
+    \left(
+    \frac{\sqrt{P_s}}{D_q}
     \right)
     +6.02b+10.8
+    }.
+\end{equation}
+
+Questa relazione mostra che, a parità di dinamica del quantizzatore e di
+potenza del segnale, un aumento della risoluzione di un bit comporta un
+incremento dello SNR di circa $6.02$ dB.
+
+La relazione evidenzia inoltre l'importanza di scegliere opportunamente la
+dinamica del quantizzatore. Se la dinamica $D_q$ è troppo piccola rispetto
+all'ampiezza del segnale, una parte del segnale può uscire dall'intervallo
+rappresentabile, causando saturazione. Al contrario, una dinamica
+eccessivamente grande rispetto all'ampiezza del segnale comporta uno
+sfruttamento inefficiente dei livelli di quantizzazione e quindi un
+peggioramento dello SNR.
+
+È quindi necessario trovare un compromesso tra la dinamica del quantizzatore
+e l'ampiezza del segnale, in modo da sfruttare il maggior numero possibile di
+livelli di quantizzazione evitando, allo stesso tempo, fenomeni di saturazione.
+
+\subsubsection{SNR ottimo}
+Data la dinamica $D_q$ del rapporto segnale rumore $SNR_Q$, definiamo la dinamica
+di un segnale sinuisodale come $D_s$ come:
+\begin{equation}
+    D_s = 2A
+\end{equation}
+e imponiamo la relazione: 
+\begin{equation}
+    D_s = D_q
+\end{equation}
+quindi se vogliamo impostare un certo numero di bit, e quindi di livello,
+sapendo che il numero di livelli di quantizzazione segue la legge:
+\begin{equation}
+    L = 2^b
+\end{equation}
+con b numeri di bit, il passo di quantizzazione sarà:
+\begin{equation}
+    \boxed{
+    \Delta = \frac{D_q}{L} = \frac{D_s}{2^b} = \frac{2A}{2^b} = \frac{A}{2^{b-1}}
     }
 \end{equation}
-dove la radice della potenza media del segnale $\sqrt{P_s}$ è l’ampiezza efficace del segnale, mentre $D_q$ è la dinamica del quantizzatore. E' chiaro che un accordo tra questi due 
-intervalli deve essere tale da avere un basso rapporto segnale rumore. Ma anche avere 
-un range del quantizzatore molto ampio, rispetto all'occupazione che ne fa il segnale, non è una buona scelta, in quanto il quantizzatore è sprecato. Ci vuole un compromesso tra il range del quantizzatore e l'ampiezza del segnale, in modo da avere un buon rapporto segnale rumore.\\
+dove questa pipeline di calcolo ci permette di calcolare il passo di quantizzazioneù
+in funzione della dinamica del segnale e del numero di bit utilizzati per la 
+quantizzazione. Quindi stiamo scegliendo le carateristice del nostro quantizzatore
+in funzione del segnale che vogliamo quantizzare, al fine di creare un quantizzatore
+che viene sfruttato al meglio, un numero di bit progettato seconda una logica, e 
+quindi un segnale quantizzato ce ha un $SNR_q$ ottimale.\\
+Ora fissata la $\Delta$ possiamo calcolare la potenza del rumore di quantizzazione
+$P_N$:
+\begin{equation}
+    P_N = \sigma_{\varepsilon}^2 = \frac{\Delta^2}{12} = \frac{(A/2^{b-1})^2}{12} = \frac{A^2}{12\cdot 2^{2(b-1)}} = \frac{A^2}{12 \cdot 2^{2b-2}} = \frac{A^2}{\frac{12 \cdot 2^{2b}}{2^2}} = \frac{A^2}{\frac{12 \cdot 2^{2b}}{4}} =  \frac{A^2}{3\cdot 2^{2b}}    
+\end{equation}
+quindi $P_N$ vale:
+\begin{equation}
+    \boxed{
+        P_N = \sigma\varepsilon^2 = \frac{A^2}{3\cdot 2^{2b}}
+    }
+\end{equation}
+possiamo ora calcolare la potenza del segnale $P_s$:
+\begin{equation}
+    P_s = \sigma_s^2 = \frac{1}{T} \int_0^T \mid x_a(t) \mid^2 \ dt = \frac{1}{T} \int_0^T \mid A \cos(\omega_0 t + \phi) \mid^2 \ dt = \frac{A^2}{2}
+\end{equation}
+quindi $P_s$ vale:
+\begin{equation}
+    \boxed{
+        P_s = \sigma_s^2 = \frac{A^2}{2}
+    }
+\end{equation}
+a questo punto sostituiamo le due potenze nella formula dello $SNR_q$:
+\begin{align}
+    SNR_q
+    &= 10 \log_{10}\left(\frac{P_s}{P_N}\right)\\
+    &= 10 \log_{10}
+    \left(
+        \frac{\dfrac{A^2}{2}}
+        {\dfrac{A^2}{3\cdot 2^{2b}}}
+    \right)\\
+    &= 10 \log_{10}
+    \left(
+        \frac{3\cdot 2^{2b}}{2}
+    \right)\\
+    &= 10 \log_{10}
+    \left(
+        \frac{3}{2}\,2^{2b}
+    \right)\\
+    &= 10 \log_{10}\left(\frac{3}{2}\right)
+       + 10 \log_{10}\left(2^{2b}\right)\\
+    &= 10 \log_{10}\left(\frac{3}{2}\right)
+       + 20 \log_{10}\left(2^b\right)\\
+    &= 10 \log_{10}\left(\frac{3}{2}\right)
+       + 20b\log_{10}(2).
+\end{align}
+
+Quindi lo $SNR_q$ ottimale vale:
+
+\begin{equation}
+    \boxed{
+        SNR_q =
+        10 \log_{10}\left(\frac{3}{2}\right)
+        + 20b\log_{10}(2)
+    }
+\end{equation}
+
+sapendo che:
+\begin{equation}
+    10\log_{10}(\frac{3}{2}) \approx 1.76 
+    \qquad\text{e}\qquad
+    20\log_{10}(2) \approx 6.02 
+\end{equation}
+allora riscriviamo lo $SNR_q$ ottimale come:
+\begin{equation}
+    \boxed{
+        SNR_q = 1.76 + 6.02b 
+    }
+\end{equation}
+\begin{center}
+    \fbox{
+        \begin{minipage}{0.9\textwidth}
+        Lo $SNR_q$ ottimale è composto da due termini: il primo è una
+        costante, pari a circa $1.76$ dB, mentre il secondo dipende dal
+        numero di bit utilizzati per la quantizzazione ed è pari a $6.02b$ dB.
+
+        All'aumentare del numero di bit aumenta quindi lo $SNR_q$ ottimale
+        e, di conseguenza, migliora la qualità del segnale quantizzato.
+        Si tratta di una dipendenza lineare rispetto al numero di bit:
+        per ogni bit aggiuntivo, lo $SNR_q$ aumenta di circa $6.02$ dB.\\
+        Fissato il numero di bit, il valore dello $SNR_q$ dipende 
+        direttamente da $6.02 \cdot b$. L'unica informazione importante è il
+        numero di bit.
+        \end{minipage}
+    }
+\end{center}
+
+Si può dimostrare che per un insieme di segnali più ampio che si distribuisce
+sull'intero range dinamico del quantizzatore, lo SNR ottimale è dato da:
+\begin{equation}
+    \boxed{
+        SNR_q = 1.25 + 6.02b 
+    }
+\end{equation}
+e viene mantenuta la dipendenza lineare tra SNR e numero di bit, 
+con la stessa costante 6.02 e cambia la costante indipendente
+da 1.76 a 1.25.
+
+\subsubsection{Recap sulla quantizzazione}
+La quanizzazione:
+\begin{itemize}
+    \item E' una distorsione del segnale che provoca una perdita irreversibile d'informazione,
+        quindi il segnale d'uscita manifesta una distorsione o errore di quantizzazione
+    \item E' un processo di discretizzazione dell'ampiezza
+    \item E' importante stabilire in quali condizioni la distorsione introdotta è minima
+    \item Maggiore è la risoluzione (numero di bit) maggiore è lo SNR e quindi migliore è la qualità del segnale
+        quantizzato che si avvicina al segnale originale, qindi minore è la perdita 
+        d'informazione
+    \item Progettare un quantizzatore ottimo consiste nella scelta del numero di 
+        livelli e nella determinazione dei rispettivi valori, che rendano minima la 
+        distorsione, cioè equivale a trovare la curva caratteristica ottima.
+\end{itemize}
+
+La conversione D/A può invertire solo l'operazione di campionamento
+$\rightarrow$ interpolazione, ma non quella di quantizzazione in quanto
+è irreversibile:
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{images/AD.png}
+    \caption{Quantizzazione.}
+\end{figure}
+e quindi per l'effetto dell'errore di quantizzazione,
+collegando in cascata una A/D e una D/A, il segnale in uscita non sarà uguale al 
+segnale in ingresso:
+\begin{equation}
+    x_r(t) \neq x(t)
+\end{equation}
+dove l'operazione che permette di ricostruire il segnale analogico $x(t)$ a partire dalla
+sequenza $x(nT_c)$ è detta \textbf{ricostruzione}.\\
+La ricostruzione fedele è possibile solo se:
+\begin{itemize}
+    \item Non c'è quantizzazione
+    \item Il campionamento è avvenuto nel rispetto del teorema di Shannon
+\end{itemize}  
+Nei convertitori digitale/analogico i punti del segnale digitale vengono
+interpolati tra loro per generare il segnale analogico ricostruito.
+L'accuratezza della ricostruzione dipende dalla qualità
+del processo di conversione analogico/digitale.
