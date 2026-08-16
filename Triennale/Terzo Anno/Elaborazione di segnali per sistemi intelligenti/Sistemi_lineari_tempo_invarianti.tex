@@ -1,1 +1,1980 @@
 \section{Sistemi lineari tempo invarianti}
+I sistemi lineari tempo invarianti (LTI) sono una classe di sistemi che soddisfano 
+due proprietà fondamentali: linearità e invarianza nel tempo.
+\subsection{Definizione di sistema}
+Un sistema fisico è un apparato che riceve un segnale in ingresso e produce un 
+nuovo segnale in uscita. Un sistema è un processo per il quale esiste una
+relazione di input/output(I/O) o anche causa effetto.
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[>=stealth]
+    \node (x) at (0,0) {$x(t)$};
+    \node[draw, rectangle, minimum width=2.5cm, minimum height=1.2cm,
+          ] (S) at (3,0) {$S$};
+    \node (y) at (6,0) {$y(t)$};
+
+    \draw[->] (x) -- (S);
+    \draw[->] (S) -- (y);
+\end{tikzpicture}
+\caption{Rappresentazione di un sistema}
+\end{figure}
+y(t) è la risposta del sistema S al segnale in ingresso x(t):
+\begin{equation}
+    y(t) = S[x(t)]
+\end{equation}
+\subsubsection{Campionatore}
+Un esempio di sistema è il campionatore di periodo $\tau$(o frequenza di campionamento 
+$f_s = \frac{1}{\tau}$) che riceve in ingresso un segnale a tempo continuto f(t) e 
+produce in uscita un segnale a tempo discreto f[n] campionando il segnale in ingresso.
+\subsubsection{Quantizzatore}
+Un altro esempio di sistema è il quantizzatore.
+Dato un insieme finito V=$\{v_1, v_2, ..., v_M\}$ di valori discreti, consideriamo
+la funzione Q che a ogni reale x associa l'elemento di V più vicino a x.\\
+Il sistema quantizzatore associa al segnale continuo nel tempo f(t) il segnale discreto
+a valori finiti f[n] ottenuto quantizzando f(t): Q[f(t)].
+Un esempio banale di quantizzatore è il quantizzatore segno, che associa a ogni numero
+reale il suo segno tramite V=$\{-1, 1\}$.:
+\begin{equation}
+    g(t) = sign(f(t))
+\end{equation}
+
+\subsection{Sistemi a input/output multipli}
+I sistemi possono avere due ingressi e/o più uscire:
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[>=stealth]
+
+        % Ingressi
+        \node (x1) at (0,1) {$f_1(t)$};
+        \node (xc) at (0,0) {$\vdots$};
+        \node (xn) at (0,-1) {$f_n(t)$};
+
+        % Sistema
+        \node[
+            draw,
+            rectangle,
+            minimum width=2.5cm,
+            minimum height=2cm
+        ] (S) at (3,0) {$S$};
+
+        % Uscite
+        \node (y1) at (6,1) {$g_1(t)$};
+        \node (yc) at (6,0) {$\vdots$};
+        \node (ym) at (6,-1) {$g_m(t)$};
+
+        % Collegamenti
+        \draw[->] (x1) -- (S);
+        \draw[->] (xc) -- (S);
+        \draw[->] (xn) -- (S);
+
+        \draw[->] (S) -- (y1);
+        \draw[->] (S) -- (yc);
+        \draw[->] (S) -- (ym);
+
+    \end{tikzpicture}
+    \caption{Rappresentazione di un sistema con $n$ ingressi e $m$ uscite}
+\end{figure}
+
+Un esempio di sistema a più ingressi e una sola uscita è il sistema somma, 
+che riceve in ingresso n segnali f1(t), f2(t), ..., fn(t) e produce in uscita la loro somma:
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[>=stealth]
+
+        % Ingressi
+        \node (x1) at (0,1) {$f_1(t)$};
+        \node (xc) at (0,0) {$\vdots$};
+        \node (xn) at (0,-1) {$f_n(t)$};
+
+        % Rettangolo del sistema
+        \node[
+            draw,
+            rectangle,
+            dashed,
+            minimum width=2.5cm,
+            minimum height=2cm
+        ] (S) at (3,0) {};
+
+        % Sommatore
+        \node[
+            draw,
+            circle,
+            minimum size=1cm
+        ] (sum) at (3,0) {$+$};
+
+        % Uscita
+        \node (y) at (6,0) {$y(t)$};
+
+        % Collegamenti
+        \draw[->] (x1) -- (sum);
+        \draw[->] (xc) -- (sum);
+        \draw[->] (xn) -- (sum);
+
+        \draw[->] (sum) -- (y);
+
+    \end{tikzpicture}
+    \caption{Rappresentazione di un sistema somma}
+\end{figure}
+\subsection{Sistemi complessi}
+I sistemi complessi sono costituiti da più sistemi semplici, e lo si studia a partire
+dalle componenti elementari, secondo l'approccio modulare. Un sistema complesso si costruisce 
+applicando operazioni che trasformano due o più sistemi in un nuovo sistema.
+Le operazioni fondamentali sono:
+\begin{itemize}
+    \item Composizione sequenziale o in cascata
+    \item Composizione parallela
+    \item Composizione retroazionata
+\end{itemize}
+\subsubsection{Composizione sequenziale o in cascata}
+Dati due sistemi $S_1$: $F_1$ $\rightarrow$ $F_2$ e $S_2$: $F_2$ $\rightarrow$ $F_3$, la composizione 
+sequenziale o in cascata dei due sistemi è il sistema $S_3$: $F_1$ $\rightarrow$ $F_3$, 
+ponendo in ingresso a $S_2$ l'uscita di $S_1$. 
+La composizione sequenziale è rappresentata graficamente come segue:
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[>=stealth]
+
+        % Ingresso
+        \node (x) at (0,0) {$f$};
+
+        % Rettangolo del sistema complessivo
+        \node[
+            draw,
+            rectangle,
+            dashed,
+            minimum width=4cm,
+            minimum height=2cm
+        ] (S) at (3,0) {};
+
+        % Sottosistema S1
+        \node[
+            draw,
+            rectangle,
+            minimum size=1cm
+        ] (S1) at (2,0) {$S_1$};
+
+        % Sottosistema S2
+        \node[
+            draw,
+            rectangle,
+            minimum size=1cm
+        ] (S2) at (4,0) {$S_2$};
+
+        % Uscita
+        \node (y) at (6,0) {$g$};
+
+        % Collegamenti
+        \draw[->] (x) -- (S1);
+        \draw[->] (S1) -- (S2);
+        \draw[->] (S2) -- (y);
+
+    \end{tikzpicture}
+    \caption{Rappresentazione di un sistema composto da due sottosistemi in cascata}
+\end{figure}
+Un esempio di sistema in cascata è il sistema ADC (Analog to Digital Converter) che 
+riceve in ingresso un segnale analogico e produce in uscita un segnale digitale
+mettendo in cascata un campionatore e un quantizzatore:
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[>=stealth]
+
+        % Ingresso
+        \node (x) at (0,0) {$f(t)$};
+
+        % Rettangolo del sistema complessivo
+        \node[
+            draw,
+            rectangle,
+            dashed,
+            minimum width=8cm,
+            minimum height=2.5cm
+        ] (S) at (5,0) {};
+
+        % Sottosistema S1
+        \node[
+            draw,
+            rectangle,
+            minimum width=1.8cm,
+            minimum height=1cm
+        ] (S1) at (2.7,0) {Campionatore};
+
+        % Sottosistema S2
+        \node[
+            draw,
+            rectangle,
+            minimum width=1.8cm,
+            minimum height=1cm
+        ] (S2) at (6.5,0) {Quantizzatore};
+
+        % Uscita
+        \node (y) at (10,0) {$x(n)$};
+
+        % Collegamenti
+        \draw[->] (x) -- (S1);
+        \draw[->] (S1) -- (S2);
+        \draw[->] (S2) -- (y);
+
+    \end{tikzpicture}
+    \caption{Rappresentazione di un ADC come composizione in cascata di un campionatore e un quantizzatore}
+\end{figure}
+
+\subsubsection{Composizione parallela}
+Dati due sistemi $S_1$: $F_1$ $\rightarrow$ $F_2$ e $S_2$: $F_2$ $\rightarrow$ $F_3$, 
+la composizione parallela dei due sistemi è il sistema $+$ che ha come risposta
+la somma delle risposte di $S_1$ e $S_2$ al segnale in ingresso:
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[>=stealth]
+
+        % Ingresso
+        \node (x) at (0,0) {$f$};
+
+        % Rettangolo del sistema complessivo
+        \node[
+            draw,
+            rectangle,
+            dashed,
+            minimum width=5.5cm,
+            minimum height=3.5cm
+        ] (S) at (3.5,0) {};
+
+        % Sottosistema S1
+        \node[
+            draw,
+            rectangle,
+            minimum width=1.5cm,
+            minimum height=1cm
+        ] (S1) at (3,1) {$S_1$};
+
+        % Sottosistema S2
+        \node[
+            draw,
+            rectangle,
+            minimum width=1.5cm,
+            minimum height=1cm
+        ] (S2) at (3,-1) {$S_2$};
+
+        % Sommatore
+        \node[
+            draw,
+            circle,
+            minimum size=0.7cm
+        ] (sum) at (5.5,0) {$+$};
+
+        % Uscita
+        \node (y) at (7,0) {$g$};
+
+        % Collegamento ingresso ai due sottosistemi
+        \draw[->] (x) -- (1.5,0);
+        \draw (1.5,0) -- (1.5,1);
+        \draw[->] (1.5,1) -- (S1);
+
+        \draw (1.5,0) -- (1.5,-1);
+        \draw[->] (1.5,-1) -- (S2);
+
+        % Collegamento dei sottosistemi al sommatore
+        \draw[->] (S1) -- (sum);
+        \draw[->] (S2) -- (sum);
+
+        % Uscita
+        \draw[->] (sum) -- (y);
+
+    \end{tikzpicture}
+    \caption{Rappresentazione di una composizione parallela di due sistemi}
+\end{figure}
+perchè si possa definire la composizione parallela dei due sistemi è necessario che 
+la somma dei due segnali in $F_2$ sia ancora un segnale in $F_2$.\\
+In questo caso non abbiamo solamente effettuato una composizione parallela dei due sistemi, 
+a anche una composizione sequenziale con il sommatore.\\
+
+\subsubsection{Composizione retroazionata}
+Dati due sistemi $S_1$: $F_1$ $\rightarrow$ $F_2$ e $S_2$: $F_2$ $\rightarrow$ $F_3$, il 
+sistema ottenuto per retroazione è il sistema $S_3$: $F_1$ $\rightarrow$ $F_3$, che 
+riceve in ingresso un segnale f e produce in uscita un segnale g, ponendo in ingresso a 
+$S_1$ la differenza tra f e la replica di $S_2$ a g:
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[>=stealth]
+
+        % Ingresso
+        \node (f) at (0,0) {$f$};
+
+        % Rettangolo del sistema complessivo
+        \node[
+            draw,
+            rectangle,
+            dashed,
+            minimum width=5cm,
+            minimum height=4cm
+        ] (S) at (4,-1) {};
+
+        % Sommatore
+        \node[
+            draw,
+            circle,
+            minimum size=0.8cm
+        ] (sum) at (2.2,0) {$+$};
+
+        % Sistema S1
+        \node[
+            draw,
+            rectangle,
+            minimum width=1.8cm,
+            minimum height=1cm
+        ] (S1) at (4.2,0) {$S_1$};
+
+        % Sistema S2
+        \node[
+            draw,
+            rectangle,
+            minimum width=1.8cm,
+            minimum height=1cm
+        ] (S2) at (4.2,-2) {$S_2$};
+
+        % Uscita
+        \node (g) at (7,0) {$g$};
+
+        % Ramo diretto
+        \draw[->] (f) -- (sum);
+        \draw[->] (sum) -- (S1);
+        \draw[->] (S1) -- (g);
+
+        % Ramo di retroazione
+        \draw[->] (S1.east) -- ++(1,0) |- (S2.east);
+        \draw[->] (S2.west) -| (sum.south);
+
+        % Segno meno al sommatore
+        \node at (2.5,-0.5) {$-$};
+        \node at (1.8,0.5) {$+$};
+
+    \end{tikzpicture}
+    \caption{Rappresentazione di un sistema ottenuto per retroazione}
+\end{figure}
+Al primo istante, prima che inizi l'interazione tra i sistemi, non è ancora disponibile il risultato della retroazione attraverso $S_2$. Il segnale di ingresso $f$ viene quindi elaborato da $S_1$, producendo il segnale di uscita $g$. Successivamente, l'uscita $g$ viene elaborata da $S_2$, ottenendo il segnale di retroazione. Quest'ultimo viene riportato all'ingresso e combinato con il segnale $f$, modificando così l'ingresso effettivo di $S_1$ all'istante successivo. Il processo si ripete iterativamente, realizzando il meccanismo di retroazione.
+
+\subsection{Sistemi a tempo discreto}
+Un sistema a tempo discreto è un sistema che riceve in ingresso un segnale discreto nel tempo
+e produce in uscita un segnale discreto nel tempo. Trasforma una sequenza x[n] in una sequenza y[n]
+attraverso un operatore \(L[\cdot]\) (relazione input/output):
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[>=stealth]
+    \node (x) at (0,0) {$x[n]$};
+    \node[draw, rectangle, minimum width=2.5cm, minimum height=1.2cm,
+          ] (S) at (3,0) {$L[\cdot]$};
+    \node (y) at (6,0) {$y[n]$};
+
+    \draw[->] (x) -- (S);
+    \draw[->] (S) -- (y);
+\end{tikzpicture}
+\caption{Rappresentazione di un sistema a tempo discreto}
+\end{figure}
+dove le proprietà del sistema dipendono dalla natura dell'operatore \(L[\cdot]\).\\
+\subsubsection{Esempio}
+Dato il segnale bilaterale di esempio:
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{images/esempio_segnale.png}
+    \caption{Segnale di esempio.}
+\end{figure}
+vediamo come interagisce con le seguenti relazioni di I/O:
+\begin{itemize}
+    \item Sistema identità: \(y[n] = x[n]\) 
+    rimane invariato: 
+    $y[n] = \{\cdots, 0, 0, 3, 2, 1, \underset{\Uparrow}{0}, 1, 2, 3, 0, 0, \cdots\}$
+    \item Sistema anticipo: \(y[n] = x[n+1]\), 
+    viene traslato di un campione a sinistra: 
+    $y[n] = \{\cdots, 0, 0, 3, 2, 1, 0, \underset{\Uparrow}{1}, 2, 3, 0, 0, \cdots\}$
+    \item Sistema ritardo: \(y[n] = x[n-1]\), 
+    viene traslato di un campione a destra: 
+    $y[n] = \{\cdots, 0, 0, 3, 2, \underset{\Uparrow}{1}, 0, 1, 2, 3, 0, 0, \cdots\}$
+    \item Sistema mediana: \(y[n] = [(x[n+1];x[n];x[n-1])]\), 
+    viene calcolata la media dei campioni adiacenti: 
+    $y[n] = \{\cdots, 0, 0, 2, 2, 1, \underset{\Uparrow}{1}, 1, 2, 2, 0, 0, \cdots\}$
+\end{itemize}
+
+\subsection{Sistemi lineari}
+
+Un sistema \(L\) è lineare se soddisfa il \textbf{principio di sovrapposizione},
+che comprende le proprietà di additività e omogeneità.\\
+In particolare dato il sistema:
+\begin{equation}
+    x[n] = \alpha_1 x_1[n] + \alpha_2 x_2[n]
+\end{equation}
+
+\begin{equation}
+    L[x[n]] = 
+    L\{\alpha_1 x_1[n] + \alpha_2 x_2[n]\}
+    =
+    \alpha_1L\{x_1[n]\} + \alpha_2L\{x_2[n]\}
+\end{equation}
+
+dove \(\alpha_1, \alpha_2 \in \mathbb{R}\) sono due costanti.
+
+Il principio di sovrapposizione può essere rappresentato graficamente come:
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[
+        >=stealth,
+        node distance=1.5cm and 1.8cm
+    ]
+
+        % Ingressi
+        \node (x1) {$x_1[n]$};
+        \node (a1) [right=1.2cm of x1] {$\alpha_1$};
+
+        \node (x2) [below=1.8cm of x1] {$x_2[n]$};
+        \node (a2) [right=1.2cm of x2] {$\alpha_2$};
+
+        % Sommatore
+        \node (sum) [
+            draw,
+            circle,
+            right=1.5cm of a1,
+            yshift=-1.2cm
+        ] {$+$};
+
+        % Sistema
+        \node (L) [
+            draw,
+            rectangle,
+            minimum width=1.5cm,
+            minimum height=1cm,
+            right=1.8cm of sum
+        ] {$L$};
+
+        % Uscita
+        \node (y) [
+            right=1.8cm of L
+        ] {$L\{\alpha_1x_1[n]+\alpha_2x_2[n]\}$};
+
+        % Collegamenti
+        \draw[->] (x1) -- (a1);
+        \draw[->] (a1) -| (sum);
+
+        \draw[->] (x2) -- (a2);
+        \draw[->] (a2) -| (sum);
+
+        \draw[->] (sum) -- (L);
+        \draw[->] (L) -- (y);
+
+    \end{tikzpicture}
+    \caption{Somma pesata degli ingressi prima dell'applicazione del sistema.}
+    \label{fig:sovrapposizione_input}
+\end{figure}
+
+Il sistema è lineare se il risultato ottenuto sommando prima gli ingressi
+e applicando successivamente il sistema è uguale alla somma delle uscite
+ottenute applicando il sistema separatamente:
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[
+        >=stealth,
+        node distance=1.5cm and 1.8cm
+    ]
+
+        % Primo ramo
+        \node (x1) {$x_1[n]$};
+
+        \node (a1) [
+            draw,
+            rectangle,
+            minimum width=1.5cm,
+            minimum height=1cm,
+            right=1.5cm of x1
+        ] {$L$};
+
+        \node (L1) [
+            draw,
+            rectangle,            
+            minimum width=1.2cm,
+            minimum height=0.7cm,
+            right=1.5cm of a1
+        ] {$\alpha_1$};
+
+        % Secondo ramo
+        \node (x2) [
+            below=2.5cm of x1
+        ] {$x_2[n]$};
+
+        \node (a2) [
+            draw,
+            rectangle,
+            minimum width=1.5cm,
+            minimum height=1cm,
+            right=1.5cm of x2
+        ] {$L$};
+
+        \node (L2) [
+            draw,
+            rectangle,
+            minimum width=1.2cm,
+            minimum height=0.7cm,
+            right=1.5cm of a2
+        ] {$\alpha_2$};
+
+        % Sommatore finale
+        \node (sum) [
+            draw,
+            circle,
+            right=2.5cm of L1,
+            yshift=-1.5cm
+        ] {$+$};
+
+        % Uscita finale
+        \node (out) [
+            right=2cm of sum
+        ] {$\alpha_1L\{x_1[n]\}+\alpha_2L\{x_2[n]\}$};
+
+        % Collegamenti
+        \draw[->] (x1) -- (a1);
+        \draw[->] (a1) -- (L1);
+        \draw[->] (L1) -| node[above, pos=0.75, sloped]{} (sum);
+        \draw[->] (L2) -| node[below, pos=0.75, sloped]{} (sum);
+        \draw[->] (x2) -- (a2);
+        \draw[->] (a2) -- (L2);<
+
+        \draw[->] (sum) -- (out);
+
+    \end{tikzpicture}
+    \caption{Seconda forma del principio di sovrapposizione.}
+    \label{fig:sovrapposizione_output}
+\end{figure}
+
+Pertanto, per verificare la linearità di un sistema è necessario verificare
+che valga:
+
+\begin{equation}
+    \boxed{
+    L\{x_1[n]+x_2[n]\}
+    =
+    L\{x_1[n]\}+L\{x_2[n]\}
+    }
+\end{equation}
+
+e, più in generale, che:
+
+\begin{equation}
+    \boxed{
+    L\{\alpha_1 x_1[n]+\alpha_2 x_2[n]\}
+    =
+    \alpha_1L\{x_1[n]\}+\alpha_2L\{x_2[n]\}
+    }
+\end{equation}
+quindi prendendo i seguenti sistemi come esempi:
+\begin{itemize}
+    \item Sistema identità:
+    \[
+        y[n] = x[n]
+    \]
+    \textbf{Sì}, è lineare.
+
+    \item Sistema anticipo:
+    \[
+        y[n] = x[n+1]
+    \]
+    \textbf{Sì}, è lineare.
+
+    \item Sistema ritardo:
+    \[
+        y[n] = x[n-1]
+    \]
+    \textbf{Sì}, è lineare.
+
+    \item Sistema mediana:
+    \[
+        y[n] =
+        \operatorname{med}
+        \left\{
+            x[n+1],x[n],x[n-1]
+        \right\}
+    \]
+    \textbf{No}, non è lineare perché non soddisfa il principio di
+    sovrapposizione:
+    \begin{equation}
+        L\{x_1[n]+x_2[n]\}
+        \neq
+        L\{x_1[n]\}+L\{x_2[n]\}.
+    \end{equation}
+\end{itemize}
+
+\subsubsection{Sistema lineare discreto}
+Un sistema lineare discreto è un sistema che riceve in ingresso un segnale discreto nel tempo
+e produce in uscita un segnale discreto nel tempo, e soddisfa il principio di sovrapposizione:
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{images/sistemi_lineari_discreti.png}
+    \caption{Rappresentazione di un sistema lineare discreto.}
+\end{figure}
+
+\subsection{Sistemi tempo invarianti o stazionari}
+In un sistema tempo invariante, la risposta del sistema a un segnale in ingresso 
+non dipende dal tempo in cui il segnale viene applicato ma solamente della
+forma del segnale:
+\begin{equation}
+    \boxed{
+    L\{x[n-n_0]\} = y[n-n_0]
+    }
+\end{equation} In altre parole, se un segnale 
+di ingresso viene ritardato o anticipato di un certo intervallo di tempo, 
+la risposta del sistema
+sarà semplicemente la stessa risposta ritardata o anticipata dello stesso intervallo di tempo:
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{images/sistema_stazionario.png}
+    \caption{Rappresentazione di un sistema tempo invariante.}
+\end{figure}
+
+\subsection{Sistemi causali}
+I sistemi possono essere classificati in base alla loro dipendenza dai valori passati, 
+presenti o futuri dell’ingresso. In particolare, possiamo distinguere tra sistemi 
+causali e anticausali.
+
+\subsubsection{Definizione di sistemi causali}
+Un sistema causale è un sistema in cui la risposta corrente,
+y(n), non dipende dai valori futuri dell’ingresso, cioè da
+termini del tipo $x(n + n_0)$, dove $n_0$ é una costante intera
+qualsiasi e strettamente positiva $(n_0 > 0)$.
+\subsubsection{Definizione di sistemi causali}
+Sistemi anticausali: sono i sistemi in cui la risposta
+corrente, y(n), non dipende dai valori passati dell’ingresso,
+cioè da termini del tipo $x(n - n_0)$, dove $n_0$ é una costante
+intera qualsiasi e strettamente positiva $(n_0 > 0)$.\\
+
+\boxed{\text{Un sistema per essere fisicamente realizzabile deve essere
+causale}}
+
+\subsubsection{Esempi di sistemi causali e anticausali}
+
+Il sistema caratterizzato dalla relazione I/O:
+\begin{equation}
+    y(n) = x(n^4) \cdot \cos(2\pi f_0 n)
+\end{equation}
+non è causale, poiché la sequenza di uscita $y(n)$ dipende da valori futuri
+della sequenza di ingresso $x(n)$. Ad esempio, considerando $n_0 = 2$, per
+calcolare $y(2)$ è necessario conoscere il campione:
+\begin{equation}
+    x(n_0^4) = x(2^4) = x(16),
+\end{equation}
+che appartiene a un istante futuro rispetto all'istante corrente, infatti
+$16 > 2$. Il sistema non è quindi causale.
+
+Il sistema caratterizzato dalla relazione I/O:
+\begin{equation}
+    y(n) = x(n) - x(n-n_0)
+\end{equation}
+è, per ogni $n_0 > 0$, causale, poiché la sequenza di uscita $y(n)$ dipende
+solamente dal valore corrente $x(n)$ e da un valore passato dell'ingresso
+$x(n-n_0)$. Infatti, essendo $n_0 > 0$, si ha:
+\begin{equation}
+    n-n_0 < n.
+\end{equation}
+Pertanto, per calcolare l'uscita all'istante $n$ non è necessario conoscere
+alcun valore futuro dell'ingresso.
+
+\subsection{Sistemi con memoria}
+Un sistema con memoria è un sistema per cui la risposta corrente, y(n), dipende
+dai valori dell’ingresso negli istanti di tempo precedenti a quello corrente n. Se la
+sequenza d’uscita y(n) dipende solo dal valore dell’ingresso nel medesimo istante
+di tempo n, il sistema si dice senza memoria o statico.
+\subsubsection{Esempi di sistemi con memoria e senza memoria}
+Il sistema caratterizzato dalla relazione I/O:
+\begin{equation}
+    y(n) = 3x(n-4)
+\end{equation}
+ha memoria pari a 4.
+Il sistema caratterizzato dalla relazione I/O:
+\begin{equation}
+    y(n) = 2x(n) - 3x(n - 1)
+\end{equation}
+ha memoria pari a 1.
+Il sistema caratterizzato dalla relazione I/O:
+\begin{equation}
+    y(n) = x(n + 4) - 3x(n - 3)
+\end{equation}
+non è causale ed ha memoria pari a 3.
+
+\subsection{Sistemi passivi}
+I sistemi passivi sono sistemi che non generano energia propria, ma possono solo 
+dissipare o immagazzinare l'energia fornita dall'ingresso. In altre parole, 
+un sistema passivo non può produrre più energia di quella che riceve.\\
+In termini matematici, un sistema passivo è tale che, per ogni segnale di
+ingresso x(n) con energia finita $E_x$, risponde con un segnale y(n) con
+energia $E_y \leq E_x < \infty$. 
+In altri termini, deve essere verificata la condizione:
+\begin{equation}
+    \sum_{n=-\infty}^{+\infty} |y(n)|^2 \leq \sum_{n=-\infty}^{+\infty} |x(n)|^2 < \infty
+\end{equation}
+Se la relazione precedente vale con il segno di uguaglianza, allora il
+sistema è detto senza perdite in quanto conserva l’energia del segnale di
+ingresso.
+
+\subsection{Sistemi lineari tempo invariante}
+I sistemi lineari tempo invarianti (LTI) sono una classe di sistemi che soddisfano
+sia la proprietà di linearità che  quella di stazionarietà nel tempo. In altre parole
+\subsubsection{Equazioni alle differenze a coefficienti costanti}
+Il comportamento di un sistema LTI può essere descritto da equazioni alle differenze 
+a coefficienti cosstanti:
+\begin{equation}
+    y[n] =
+    -\alpha_1 y[n-1] - \alpha_2 y[n-2] - ... - \alpha_M y[n-M] 
+    + 
+    \beta_0 x[n] + \beta_1 x[n-1] + \beta_2 x[n-2] + ... + \beta_N x[n-N]
+\end{equation}
+l'uscita y[n] dipende linearmente dai valori passati dell'uscita stessa e 
+dai valori presenti e passati dell'ingresso x[n]. \\
+Riscrivendo l'equazione precedente in forma più compatta otteniamo:
+\begin{equation}
+    y[n] = \sum_{k=0}^{N} \beta_k x[n-k] - \sum_{j=0}^{M} \alpha_j y[n-j]
+\end{equation}
+I coefficienti \(\alpha_i\) e \(\beta_j\) sono termini costanti indipendenti
+dal tempo che determinano le caratteristiche del sistema.\\
+L'equazione alle differenze è detta ricorsiva se almeno un coefficiente
+\(\alpha_j\) è diverso da zero, altrimenti se tutti i coefficienti
+\(\alpha_j\) sono nulli, l'equazione è detta non ricorsiva.
+\subsubsection{Risposta impulsiva}
+L'analisi di un LTI può essere ricondotta all'analisi della risposte del sistema a un 
+impulso unitario, noto come risposta impulsiva. \\
+\begin{center}
+    \boxed{
+        \text{Permette di valutare la risposta a regime.}
+    }
+\end{center}
+Dove una sequenza è rappresentabile come somma di funzioni $\delta$ traslate in corrispondenza
+delle posizioni dei punti campionati e pesate per il valore della sequenza in quel punto:
+\begin{equation}
+    x[n] = \sum_{i=-\infty}^{+\infty} x[i] \delta[n-i]
+\end{equation}
+Per la prorietà di sovrapposizione e stazionarietà:
+\begin{equation}
+    y[n] =
+    L\left[\sum_{i=-\infty}^{+\infty} x[i] \delta[n-i]\right] =
+    \sum_{i=-\infty}^{+\infty} x[i] L\left[\delta[n-i]\right] =
+    \sum_{i=-\infty}^{+\infty} x[i] h[n-i] =
+    x[n] * h[n]
+\end{equation}
+Dove \(h[n-i] = L[\delta[n-i]]\) e, per la proprietà di invarianza temporale,
+\(L[x[n-n_0]] = y[n-n_0]\).\\
+h[n] è la risposta del sistema all'impulso unitario, e la convoluzione tra x[n] e h[n] 
+fornisce la risposta del sistema a qualsiasi segnale di ingresso x[n].\\
+\begin{center}
+    \boxed{
+        \parbox{0.9\textwidth}{
+            La risposta di un sistema LTI ad un qualsiasi segnale $x[n]$
+            può essere ricavata attraverso l'operazione di convoluzione
+            lineare discreta tra il segnale d'ingresso e la sequenza
+            risposta all'impulso.
+        }
+    }
+\end{center}
+
+\subsubsection{LTI causali}
+Se il sistema LTI è causale, la risposta impulsiva h[n] è nulla per tutti gli istanti
+di tempo negativi:
+\begin{equation}
+    h[n] = 0, \quad n < 0
+\end{equation}
+L'uscita dipende dal valore corrente del segnale d'ingresso x[n] e dai campioni
+di x[n] già entrati negli istanti precedenti a n:
+\begin{equation}
+    y[n] = x[n] * h[n] = \sum_{i=0}^{+\infty} h[i] x[n-i]
+\end{equation}
+Se la risposta all'impulso h[n] ha supporto temporale finito, $N_h$,
+l'uscita del sistema LTI è:
+\begin{equation}
+    y[n] = x[n] * h[n] = \sum_{i=0}^{N_h-1} h[i] x[n-i]
+\end{equation}
+
+\subsubsection{Proprietà della convoluzione}
+
+L'operazione di convoluzione tra due sequenze discrete $x[n]$ e $h[n]$ gode
+di alcune proprietà fondamentali.
+
+\paragraph{Commutatività}
+
+La convoluzione tra due sequenze è commutativa, ovvero l'ordine delle
+sequenze non influisce sul risultato. Pertanto:
+\begin{equation}
+    y[n] = x[n] * h[n] = h[n] * x[n].
+\end{equation}
+
+
+Di conseguenza, è possibile scambiare tra loro le due sequenze senza
+modificare il risultato della convoluzione.
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[
+        >=stealth,
+        node distance=1.5cm
+    ]
+
+        % Primo percorso
+        \node (x1) at (0,1.5) {$x[n]$};
+        \node[draw, rectangle, minimum width=2.5cm, minimum height=1.2cm]
+            (h1) at (3,1.5) {$*\,h[n]$};
+        \node (y1) at (6,1.5) {$y[n]$};
+
+        \draw[->] (x1) -- (h1);
+        \draw[->] (h1) -- (y1);
+
+        % Secondo percorso
+        \node (h2) at (0,-1.5) {$h[n]$};
+        \node[draw, rectangle, minimum width=2.5cm, minimum height=1.2cm]
+            (x2) at (3,-1.5) {$*\,x[n]$};
+        \node (y2) at (6,-1.5) {$y[n]$};
+
+        \draw[->] (h2) -- (x2);
+        \draw[->] (x2) -- (y2);
+
+        % Uguale
+        \node at (3,0) {$\Longleftrightarrow$};
+
+    \end{tikzpicture}
+    \caption{Rappresentazione grafica della proprietà commutativa della convoluzione.}
+\end{figure}
+
+\paragraph{Associatività}
+
+La convoluzione gode della proprietà associativa. Ciò significa che, date
+tre sequenze $x[n]$, $h[n]$ e $g[n]$, il risultato non dipende dal modo in
+cui vengono raggruppate le convoluzioni:
+\begin{equation}
+    \boxed{
+        (x[n] * h[n]) * g[n]
+        =
+        x[n] * (h[n] * g[n])
+    }
+\end{equation}
+
+Graficamente, i due possibili raggruppamenti possono essere rappresentati
+come segue:
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[
+        >=stealth,
+        node distance=1.2cm
+    ]
+
+        % Primo percorso
+        \node (x1) at (0,1.5) {$x[n]$};
+        \node[draw, rectangle, minimum width=2cm, minimum height=1cm]
+            (h1) at (2.5,1.5) {$*\,h[n]$};
+        \node[draw, rectangle, minimum width=2cm, minimum height=1cm]
+            (g1) at (5.5,1.5) {$*\,g[n]$};
+        \node (y1) at (8,1.5) {$y[n]$};
+
+        \draw[->] (x1) -- (h1);
+        \draw[->] (h1) -- (g1);
+        \draw[->] (g1) -- (y1);
+
+        % Secondo percorso
+        \node (h2) at (0,-1.5) {$h[n]$};
+        \node[draw, rectangle, minimum width=2cm, minimum height=1cm]
+            (g2) at (2.5,-1.5) {$*\,g[n]$};
+        \node[draw, rectangle, minimum width=2cm, minimum height=1cm]
+            (x2) at (5.5,-1.5) {$*\,x[n]$};
+        \node (y2) at (8,-1.5) {$y[n]$};
+
+        \draw[->] (h2) -- (g2);
+        \draw[->] (g2) -- (x2);
+        \draw[->] (x2) -- (y2);
+
+        % Uguale
+        \node at (4,0) {$\Longleftrightarrow$};
+
+    \end{tikzpicture}
+    \caption{Rappresentazione grafica della proprietà associativa della convoluzione.}
+\end{figure}
+
+In particolare, la proprietà associativa permette di concatenare più
+sistemi LTI senza che il risultato dipenda dal modo in cui vengono
+raggruppate le convoluzioni.
+
+\paragraph{Distributività}
+
+La convoluzione gode inoltre della proprietà distributiva rispetto alla
+somma. Date tre sequenze $x[n]$, $h_1[n]$ e $h_2[n]$, vale:
+\begin{equation}
+    \boxed{
+        x[n] * \left(h_1[n] + h_2[n]\right)
+        =
+        x[n] * h_1[n] + x[n] * h_2[n]
+    }
+\end{equation}
+
+La proprietà può essere rappresentata graficamente considerando due
+percorsi paralleli che vengono successivamente sommati:
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[>=stealth]
+
+        % =========================
+        % SISTEMA SUPERIORE
+        % =========================
+
+        % Ingresso
+        \node (x1) at (0,0) {$x[n]$};
+
+        % Primo ramo
+        \node[draw, rectangle, minimum width=2cm, minimum height=1cm]
+            (h1) at (3,1.5) {$*\,h_1[n]$};
+
+        % Secondo ramo
+        \node[draw, rectangle, minimum width=2cm, minimum height=1cm]
+            (h2) at (3,-1.5) {$*\,h_2[n]$};
+
+        % Sommatore
+        \node[draw, circle, minimum size=0.7cm]
+            (sum1) at (6,0) {$+$};
+
+        % Uscita
+        \node (y1) at (8,0) {$y[n]$};
+
+        % Collegamenti
+        \draw[->] (x1) -- (h1);
+        \draw[->] (x1) -- (h2);
+
+        \draw[->] (h1) -- (sum1);
+        \draw[->] (h2) -- (sum1);
+
+        \draw[->] (sum1) -- (y1);
+
+
+        % =========================
+        % SE E SOLO SE
+        % =========================
+
+        \node at (4,-3) {$\Longleftrightarrow$};
+
+
+        % =========================
+        % SISTEMA INFERIORE
+        % =========================
+
+        % Ingresso
+        \node (x2) at (0,-4) {$x[n]$};
+
+        % Sistema equivalente
+        \node[draw, rectangle, minimum width=3cm, minimum height=1cm]
+            (hsum) at (4,-4) {$*\,(h_1[n]+h_2[n])$};
+
+        % Uscita
+        \node (y2) at (8,-4) {$y[n]$};
+
+        % Collegamenti
+        \draw[->] (x2) -- (hsum);
+        \draw[->] (hsum) -- (y2);
+
+    \end{tikzpicture}
+    \caption{Rappresentazione grafica della proprietà distributiva della convoluzione.}
+\end{figure}
+
+\subsection{Analisi di sistemi LTI nel dominio delle frequenze}
+Ipotizziamo che sia la sequenza di ingresso $x[n]$ che la sequenza di risposta all'impulso 
+$h[n]$ siano trasformabili mediante DTFT.\\
+Per il teorema della convoluzione:
+\begin{equation}
+    y[n] = x[n] * h[n] \quad \Longleftrightarrow \quad Y[f] = X[f] \cdot H[f]
+\end{equation}
+dove:
+\begin{equation}
+    H[f] = \frac{1}{M} \sum_{n=0}^{M-1} h[n] e^{-j\frac{2\pi}{M}fn}
+\end{equation}
+oppure con notazione alternativa esprimendo la frequenza attraverso
+l'esponenziale complesso:
+\begin{equation}
+    y[n] = x[n] * h[n] \quad \Longleftrightarrow \quad Y(e^{j\omega}) = X(e^{j\omega}) \cdot H(e^{j\omega})
+\end{equation}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{images/LTI_complesso.png}
+    \caption{Rappresentazione di un sistema LTI nel dominio delle frequenze.}
+\end{figure}
+
+\subsubsection{Risposta in frequenza di un sistema LTI}
+
+La risposta in frequenza di un sistema LTI discreto è la trasformata di Fourier
+della risposta all'impulso del sistema:
+
+\begin{equation}
+    H(e^{j\omega})=\mathrm{DTFT}\{h[n]\}.
+\end{equation}
+
+Indicando con $X(e^{j\omega})$ e $Y(e^{j\omega})$ gli spettri di ingresso e di
+uscita, la risposta in frequenza può essere anche scritta come:
+
+\begin{equation}
+    H(e^{j\omega})
+    =\frac{Y(e^{j\omega})}{X(e^{j\omega})}.
+\end{equation}
+
+La risposta in frequenza è in generale una funzione complessa della variabile
+$\omega$ e può essere rappresentata in forma cartesiana come:
+
+\begin{equation}
+    H(e^{j\omega})
+    =\mathcal{R}\!\left(H(e^{j\omega})\right)
+    +j\,\mathcal{I}\!\left(H(e^{j\omega})\right).
+\end{equation}
+
+Equivalentemente, può essere espressa in forma polare come:
+
+\begin{equation}
+    H(e^{j\omega})
+    =
+    \underbrace{|H(e^{j\omega})|}_{\text{modulo}}
+    e^{j\underbrace{\phi(H(e^{j\omega}))}_{\text{fase}}}.
+\end{equation}
+
+Il modulo è dato da:
+
+\begin{equation}
+    |H(e^{j\omega})|
+    =
+    \sqrt{
+        \mathcal{R}^2\!\left(H(e^{j\omega})\right)
+        +
+        \mathcal{I}^2\!\left(H(e^{j\omega})\right)
+    }.
+\end{equation}
+
+La fase è invece:
+
+\begin{equation}
+    \phi(H(e^{j\omega}))
+    =
+    \tan^{-1}\!\left(
+        \frac{\mathcal{I}\!\left(H(e^{j\omega})\right)}
+             {\mathcal{R}\!\left(H(e^{j\omega})\right)}
+    \right).
+\end{equation}
+
+\subsubsection{Filtro a media mobile}
+Sia
+\begin{equation}
+    h[n] = \frac{1}{N}\left[u[n] - u[n-N]\right]
+\end{equation}
+la risposta all'impulso di un sistema LTI.
+
+La risposta all'impulso può essere riscritta come:
+\begin{equation}
+    h[n] =
+    \begin{cases}
+        \dfrac{1}{N}, & 0 \leq n \leq N-1,\\[6pt]
+        0, & \text{altrimenti}.
+    \end{cases}
+\end{equation}
+e può essere rappresentata graficamente come:
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{images/finestra_LTI.png}
+    \caption{Risposta all'impulso di un sistema LTI.}
+\end{figure}    
+
+Essendo il sistema LTI, la sequenza di uscita $y[n]$ è data dalla
+convoluzione tra la sequenza di ingresso $x[n]$ e la risposta all'impulso
+$h[n]$:
+\begin{equation}
+    y[n] = x[n] * h[n].
+\end{equation}
+
+Per definizione di convoluzione:
+\begin{equation}
+    y[n]
+    =
+    \sum_{k=-\infty}^{+\infty} x[k]h[n-k].
+\end{equation}
+
+Sostituendo l'espressione di $h[n-k]$ si ottiene:
+\begin{equation}
+    y[n]
+    =
+    \frac{1}{N}
+    \sum_{k=-\infty}^{+\infty}
+    x[k]
+    \left[
+        u[n-k]-u[n-k-N]
+    \right].
+\end{equation}
+
+Il termine tra parentesi è diverso da zero quando:
+\begin{equation}
+    0 \leq n-k \leq N-1,
+\end{equation}
+da cui:
+\begin{equation}
+    n-N+1 \leq k \leq n.
+\end{equation}
+
+Pertanto, l'espressione analitica della sequenza di uscita è:
+\begin{equation}
+    \boxed{
+        y[n]
+        =
+        \frac{1}{N}
+        \sum_{k=n-N+1}^{n}x[k]
+    }
+\end{equation}
+
+ovvero:
+\begin{equation}
+    \boxed{
+        y[n]
+        =
+        \frac{x[n]+x[n-1]+\dots+x[n-N+1]}{N}
+    }
+\end{equation}
+
+Il sistema calcola quindi, per ogni istante $n$, la media aritmetica degli
+ultimi $N$ valori della sequenza di ingresso $x[n]$. Per questa ragione, tale
+sistema è detto \textbf{filtro a media mobile}.
+
+\subsection{Filtri nei sistemi LTI}
+Un filtro é un sistema LTI che taglia alcune componenti in frequenza nel segnale
+d’ingresso x(n), e ne lascia passare altre, secondo quanto specificato attraverso la
+relativa risposta in frequenza.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{images/filtro.png}
+    \caption{Rappresentazione di un filtro ideale passabasso.}
+\end{figure}    
+Dove l'immagine è un filtro ideale (passabasso) il cui scopo é di lasciar
+passare inalterate le componenti frequenziali di x(n) che cadono
+nell’intervallo di frequenze $| \omega | \leq \omega_t$ e di annullare tutte quelle che cadono
+in $\omega_t \leq |\omega| < \pi$.
+\subsubsection{Esempi di filtri}
+Per filtrare un segnale in ingresso, si possono utilizzare diversi tipi di filtri,
+in base alle frequenze che si vogliono lasciare passare o attenuare. 
+\paragraph{Filtro passa basso}
+Un filtro passa basso è un sistema LTI che lascia passare le componenti
+a bassa frequenza del segnale d’ingresso e attenua o elimina le componenti ad alta frequenza:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{images/filtro_passabasso.png}
+    \caption{Rappresentazione di un filtro passabasso.}
+\end{figure}    
+descrivibile matematicamente come:
+\begin{equation}
+    | H(e^{j\omega}) | =
+    \begin{cases}
+        1, & |\omega| \leq \omega_t,\\[2pt]
+        0, & \omega_t < |\omega| < \pi,
+    \end{cases}
+\end{equation}
+
+\paragraph{Filtro passa alto}
+Un filtro passa alto è un sistema LTI che lascia passare le componenti
+a alta frequenza del segnale d’ingresso e attenua o elimina le componenti a bassa frequenza:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{images/filtro_passaalto.png}
+    \caption{Rappresentazione di un filtro passa alto.}
+\end{figure}    
+descrivibile matematicamente come:
+\begin{equation}
+    | H(e^{j\omega}) | =
+    \begin{cases}
+        0, & |\omega| \leq \omega_t,\\[2pt]
+        1, & \omega_t < |\
+        omega| < \pi,
+    \end{cases}
+\end{equation}
+
+\paragraph{Filtro passa banda}
+Un filtro passa banda è un sistema LTI che lascia passare le componenti
+a frequenze comprese nell'intervallo tra $-\omega_2$ e $-\omega_1$ e 
+tra $\omega_1$ e $\omega_2$:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{images/filtro_passabanda.png}
+    \caption{Rappresentazione di un filtro passa banda.}
+\end{figure}    
+descrivibile matematicamente come:
+\begin{equation}
+    | H(e^{j\omega}) | =
+    \begin{cases}
+        0, & |\omega| \leq \omega_1,\\[2pt]
+        1, & \omega_1 < |
+        \omega| < \omega_2,\\[2pt]
+        0, & \omega_2 \leq |\omega| < \pi,
+    \end{cases}
+\end{equation}
+
+\paragraph{Filtro attenua banda}
+Un filtro attenua banda è un sistema LTI che lascia passare le componenti
+a frequenze comprese nell'intervallo tra $-\pi$ e $-\omega_2$, tra $-\omega_1$ e $\omega_1$ e 
+tra $\omega_2$ e $\pi$:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{images/filtro_attenuabanda.png}
+    \caption{Rappresentazione di un filtro attenua banda.}
+\end{figure}    
+descrivibile matematicamente come:
+\begin{equation}
+    | H(e^{j\omega}) | =
+    \begin{cases}
+        1, & |\omega| \leq \omega_1,\\[2pt]
+        0, & \omega_1 < |
+        \omega| < \omega_2,\\[2pt]
+        1, & \omega_2 \leq |\omega| < \pi,
+    \end{cases}
+\end{equation}
+
+\paragraph{Filtraggio: analisi in frequenza attraverso la risposta all'impulso}
+
+Consideriamo un filtro ideale passabasso, la cui risposta all'impulso è
+rappresentata da una sequenza sinc bilatera. La sua trasformata di Fourier
+è una funzione rettangolare che rappresenta la risposta in frequenza del
+filtro:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.4\textwidth]{images/filtro_passabasso.png}
+    \caption{Rappresentazione della risposta in frequenza di un filtro ideale passabasso.}
+\end{figure}
+
+La risposta all'impulso del filtro può essere descritta matematicamente come:
+\begin{equation}
+    h[n]
+    =
+    \frac{\omega_t}{\pi}
+    \operatorname{sinc}(\omega_t n)
+    =
+    \frac{\sin(\omega_t n)}{\pi n},
+    \qquad n \neq 0,
+\end{equation}
+con
+\begin{equation}
+    h[0] = \frac{\omega_t}{\pi}.
+\end{equation}
+
+La sequenza $h[n]$ è definita per tutti gli istanti
+$n\in\mathbb{Z}$, quindi è una \textbf{sequenza bilatera}. In particolare,
+essa si estende infinitamente sia per $n>0$ sia per $n<0$ e non è nulla per
+$n<0$. Per questa ragione, il filtro ideale descritto da tale risposta
+all'impulso non è fisicamente realizzabile in forma causale, poiché per
+calcolare l'uscita all'istante $n$ richiederebbe anche campioni futuri
+dell'ingresso.
+
+Convolvendo la risposta all'impulso con una generica sequenza di ingresso
+$x[n]$, si ottiene:
+\begin{equation}
+    y[n] = x[n] * h[n]
+    =
+    \sum_{k=-\infty}^{+\infty}x[k]h[n-k].
+\end{equation}
+
+Nel dominio della frequenza, la convoluzione corrisponde al prodotto:
+\begin{equation}
+    Y(e^{j\omega})
+    =
+    X(e^{j\omega})H(e^{j\omega}).
+\end{equation}
+
+Poiché la risposta in frequenza del filtro ideale passabasso è:
+\begin{equation}
+    H(e^{j\omega}) =
+    \begin{cases}
+        1, & |\omega| \leq \omega_t,\\
+        0, & \omega_t < |\omega| \leq \pi,
+    \end{cases}
+\end{equation}
+il filtro lascia inalterate le componenti del segnale comprese nella banda
+passante e annulla idealmente quelle al di sopra della frequenza di
+taglio $\omega_t$.
+
+La sequenza sinc rappresenta quindi la risposta all'impulso di un
+\textbf{filtro ideale passabasso teorico}, mentre la sua natura bilatera e
+di durata infinita ne impedisce la realizzazione fisica esatta.\\
+Degli esempi grafici della funzione sinc al variare della frequenza di taglio $\omega_t$ 
+sono riportati nelle figure seguenti:
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth, trim = 0 1 0 0, clip]{images/sinc_omega.png}
+    \caption{Rappresentazione della funzione sinc al variare di $\omega_t$.}
+\end{figure}
+
+\subsubsection{Stabilità e realizzabilità dei sistemi LTI}
+
+I sistemi LTI a tempo discreto devono soddisfare alcune condizioni specifiche
+per poter essere impiegati nelle diverse applicazioni. Una di queste
+condizioni riguarda la \textbf{stabilità}.
+
+La condizione di stabilità più utilizzata nella pratica è la stabilità
+\textbf{BIBO}, acronimo di \textit{Bounded-Input Bounded-Output}. Un sistema
+a tempo discreto è detto BIBO stabile se e solo se, per ogni ingresso
+limitato, anche la sequenza di uscita assume ampiezza limitata.
+
+Una condizione necessaria e sufficiente per garantire la stabilità BIBO
+coinvolge la risposta all'impulso $h[n]$ del sistema LTI.
+
+\paragraph{Teorema di stabilità BIBO.}
+Un sistema LTI a tempo discreto è stabile secondo la definizione BIBO
+se e solo se la sua risposta all'impulso $h[n]$ è \textbf{sommabile in
+modulo}, ovvero se è verificata la condizione:
+
+\begin{equation}
+    \boxed{
+        \sum_{n=-\infty}^{+\infty} |h[n]| < +\infty
+    }
+\end{equation}
+
+Un sistema LTI si dice invece \textbf{fisicamente realizzabile} se possiede
+una risposta all'impulso reale e causale. La condizione di causalità si
+formalizza imponendo:
+
+\begin{equation}
+    \boxed{
+        h[n] = 0, \qquad \forall n < 0
+    }
+\end{equation}
+
+Pertanto, la risposta all'impulso di un sistema fisicamente realizzabile
+deve essere nulla per tutti gli istanti precedenti a $n=0$.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{images/causalita.png}
+    \caption{Esempio di risposta all'impulso causale e non causale.}
+\end{figure}
+
+\paragraph{Esempio.}
+Il filtro ideale passabasso è un esempio di sistema non fisicamente
+realizzabile, poiché la sua risposta all'impulso è una sequenza sinc
+bilatera e quindi non è causale:
+
+\begin{equation}
+    h[n] \neq 0, \qquad \text{per alcuni } n < 0.
+\end{equation}
+
+Inoltre, il filtro ideale passabasso è anche \textbf{instabile secondo la
+definizione BIBO}, poiché la sua risposta all'impulso non è sommabile in
+modulo:
+
+\begin{equation}
+    \sum_{n=-\infty}^{+\infty}|h[n]| = +\infty.
+\end{equation}
+
+Di conseguenza, il filtro ideale passabasso non è né causalmente
+realizzabile né BIBO stabile.
+
+\subsubsection{Filtri ideali e filtri reali}
+
+La funzione di trasferimento $H(\nu)$ nel dominio delle frequenze di un
+filtro ideale passa-basso possiede le seguenti caratteristiche:
+
+\begin{enumerate}
+    \item il modulo $|H(\nu)|$ è costante nella banda passante e
+    identicamente nullo nella banda proibita;
+    
+    \item la banda passante e la banda proibita sono confinanti e sono
+    separate dalla frequenza di taglio $\nu_c$.
+\end{enumerate}
+
+Un filtro ideale non è fisicamente realizzabile e può quindi essere soltanto
+approssimato mediante un filtro reale. Per descrivere il grado di
+approssimazione rispetto al comportamento ideale, si introducono alcuni
+parametri caratteristici.
+
+\paragraph{Filtro reale.}
+
+\begin{enumerate}
+    \item \textbf{Banda passante:} il modulo $|H(\nu)|$ non è perfettamente
+    costante all'interno della banda passante. Il filtro non presenta quindi
+    un guadagno perfettamente costante e possono essere presenti oscillazioni
+    di ampiezza non trascurabile, indicate con $\delta_1$.
+
+    \item \textbf{Banda proibita:} il modulo $|H(\nu)|$ non è identicamente
+    nullo nella banda proibita. Un parametro importante è l'\textbf{attenuazione},
+    definita come:
+
+    \begin{equation}
+        A = -20\log_{10}(\delta_2)\ \mathrm{dB},
+    \end{equation}
+
+    dove $\delta_2$ rappresenta l'ampiezza della massima oscillazione
+    presente nella banda proibita.
+
+    \item \textbf{Banda di transizione:} la banda passante e la banda proibita
+    non sono direttamente confinanti, ma sono separate da una regione
+    denominata \textbf{banda di transizione}.
+
+    La banda di transizione inizia alla frequenza di taglio $\nu_c$ e termina
+    alla frequenza di stop $\nu_s$. La sua ampiezza è quindi:
+
+    \begin{equation}
+        \Delta\nu = \nu_s-\nu_c.
+    \end{equation}
+\end{enumerate}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{images/filtro_reale.png}
+    \caption{Rappresentazione della risposta in frequenza di un filtro reale passabasso.}
+\end{figure}
+
+La banda di transizione rappresenta quindi la regione nella quale il filtro
+passa gradualmente dal comportamento della banda passante a quello della
+banda proibita. Quanto più questa banda è stretta, tanto più la risposta del
+filtro reale si avvicina a quella del filtro ideale.
+
+\subsubsection{Frequenza di taglio}
+
+Con frequenza di taglio si intende usualmente la frequenza alla quale si
+ha un guadagno in potenza pari al $50\%$ di quello presente in banda
+passante.
+
+Se, ad esempio, si considera un filtro normalizzato per il quale
+$|H(\nu)|^2 \approx 1$ in banda passante, la frequenza di taglio $\nu_c$
+è la frequenza per cui:
+
+\begin{equation}
+    |H(\nu_c)|^2 = \frac{1}{2}.
+\end{equation}
+
+Equivalentemente:
+
+\begin{equation}
+    |H(\nu_c)| = \frac{1}{\sqrt{2}}.
+\end{equation}
+
+La frequenza $\nu_c$ è detta anche \textbf{frequenza di taglio a $3$ dB},
+poiché il guadagno in decibel alla frequenza di taglio vale:
+
+\begin{equation}
+    10\log_{10}\left(\frac{1}{2}\right)
+    \approx -3\,\mathrm{dB}.
+\end{equation}
+
+\subsubsection{Filtro passabasso: specifiche}
+
+Le principali specifiche di un filtro passabasso reale sono:
+
+\begin{enumerate}
+    \item la \textbf{frequenza di taglio} $\nu_c$, che identifica la fine
+    della banda passante, e la \textbf{frequenza di stop} $\nu_s$, che
+    identifica l'inizio della banda proibita;
+
+    \item le \textbf{massime oscillazioni ammesse} $\delta_1$ e $\delta_2$,
+    rispettivamente nella banda passante e nella banda proibita.
+\end{enumerate}
+
+La banda di transizione è quindi compresa tra $\nu_c$ e $\nu_s$ e ha
+ampiezza:
+
+\begin{equation}
+    \Delta\nu = \nu_s-\nu_c.
+\end{equation}
+
+\subsection{Interconnessione di sistemi LTI}
+
+I sistemi di elaborazione dei segnali sono molto spesso costituiti
+dall'interconnessione di più sistemi LTI. Gli schemi di interconnessione
+più impiegati sono la \textbf{connessione in serie (o cascata)}, la
+\textbf{connessione in parallelo} e la \textbf{connessione in retroazione}.
+
+\subsubsection{Interconnessione in serie}
+
+Nell'interconnessione in serie, o cascata, l'uscita di un sistema
+costituisce l'ingresso del sistema successivo. Consideriamo una cascata
+generica di $N$ sistemi LTI, caratterizzati dalle risposte all'impulso
+$h_1[n], h_2[n], \ldots, h_N[n]$:
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[
+        >=stealth,
+        node distance=1.2cm
+    ]
+
+        % Ingresso
+        \node (x) {$x[n]$};
+
+        % Primo sistema
+        \node[draw, rectangle, minimum width=1.6cm, minimum height=0.9cm,
+              right=of x] (h1) {$h_1[n]$};
+
+        % Primo segnale intermedio
+        \node[right=0.8cm of h1] (y1) {$y_1[n]$};
+
+        % Secondo sistema
+        \node[draw, rectangle, minimum width=1.6cm, minimum height=0.9cm,
+              right=0.8cm of y1] (h2) {$h_2[n]$};
+
+        % Secondo segnale intermedio
+        \node[right=0.8cm of h2] (y2) {$y_2[n]$};
+
+        % Puntini
+        \node[right=0.6cm of y2] (dots) {$\cdots$};
+
+        % Ultimo sistema
+        \node[draw, rectangle, minimum width=1.6cm, minimum height=0.9cm,
+              right=0.7cm of dots] (hN) {$h_N[n]$};
+
+        % Uscita
+        \node[right=0.8cm of hN] (yN) {$y_N[n]$};
+
+        % Collegamenti
+        \draw[->] (x) -- (h1);
+        \draw[->] (h1) -- (y1);
+        \draw[->] (y1) -- (h2);
+        \draw[->] (h2) -- (y2);
+        \draw[->] (y2) -- (dots);
+        \draw[->] (dots) -- (hN);
+        \draw[->] (hN) -- (yN);
+
+    \end{tikzpicture}
+    \caption{Interconnessione in serie di $N$ sistemi LTI.}
+\end{figure}
+
+Indicando con $y_i[n]$ l'uscita del generico sistema $i$-esimo, si ha:
+
+\begin{equation}
+    y_1[n] = x[n] * h_1[n],
+\end{equation}
+
+e, per i sistemi successivi:
+
+\begin{equation}
+    y_i[n] = y_{i-1}[n] * h_i[n],
+    \qquad i=2,\ldots,N.
+\end{equation}
+
+In particolare, l'uscita dell'ultimo sistema è:
+
+\begin{equation}
+    y_N[n] = y_{N-1}[n] * h_N[n].
+\end{equation}
+
+Applicando ripetutamente la proprietà associativa della convoluzione,
+l'uscita complessiva può essere espressa direttamente in funzione
+dell'ingresso:
+
+\begin{equation}
+    y_N[n]
+    =
+    x[n] * h_1[n] * h_2[n] * \cdots * h_N[n].
+\end{equation}
+
+Pertanto, la risposta all'impulso equivalente del sistema complessivo è:
+
+\begin{equation}
+    \boxed{
+        h[n]
+        =
+        h_1[n] * h_2[n] * \cdots * h_N[n]
+    }
+\end{equation}
+
+Nel dominio della frequenza, la proprietà della convoluzione si traduce
+nel prodotto delle rispettive risposte in frequenza. Si ottiene quindi:
+
+\begin{equation}
+    \boxed{
+        H(e^{j\omega})
+        =
+        \prod_{i=1}^{N} H_i(e^{j\omega})
+    }
+\end{equation}
+
+e, di conseguenza:
+
+\begin{equation}
+    Y_N(e^{j\omega})
+    =
+    X(e^{j\omega})
+    \prod_{i=1}^{N} H_i(e^{j\omega}).
+\end{equation}
+
+
+\subsubsection{Interconnessione in parallelo}
+
+Nell'interconnessione in parallelo, lo stesso segnale di ingresso viene
+applicato contemporaneamente a più sistemi LTI e le rispettive uscite
+vengono sommate. Consideriamo $N$ sistemi LTI, caratterizzati dalle
+risposte all'impulso $h_1[n],h_2[n],\ldots,h_N[n]$:
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[
+        >=stealth,
+        node distance=1cm
+    ]
+
+        % Ingresso
+        \node (x) at (0,0) {$x[n]$};
+
+        % Nodo di diramazione
+        \coordinate (split) at (1.5,0);
+
+        % Sistemi
+        \node[draw, rectangle, minimum width=1.8cm, minimum height=0.8cm]
+            (h1) at (4,3) {$h_1[n]$};
+
+        \node[draw, rectangle, minimum width=1.8cm, minimum height=0.8cm]
+            (h2) at (4,1.5) {$h_2[n]$};
+
+        \node at (4,0.5) {$\vdots$};
+
+        \node[draw, rectangle, minimum width=1.8cm, minimum height=0.8cm]
+            (hLast) at (4,-0.5) {$h_N[n]$};
+
+        % Uscite intermedie
+        \node[right=0.8cm of h1] (y1) {$y_1[n]$};
+        \node[right=0.8cm of h2] (y2) {$y_2[n]$};
+        \node[right=0.8cm of hLast] (yN) {$y_N[n]$};
+
+        % Sommatore
+        \node[draw, circle, minimum size=0.9cm] (sum) at (8,1.5) {$+$};
+
+        % Uscita
+        \node (y) at (10,0) {$y[n]$};
+
+        % Ingresso
+        \draw[->] (x) -- (split);
+
+        % Diramazioni
+        \draw (split) |- (h1.west);
+        \draw (split) |- (h2.west);
+        \draw (split) |- (hLast.west);
+
+        % Uscite dei sistemi
+        \draw[->] (h1.east) -- (y1);
+        \draw[->] (h2.east) -- (y2);
+        \draw[->] (hLast.east) -- (yN);
+
+        % Collegamento al sommatore
+        \draw[->] (y1) -| (sum.north);
+        \draw[->] (y2) -| (sum.north);
+        \draw[->] (yN) -| (sum.south);
+
+        % Uscita
+        \draw[->] (sum) -- (y);
+
+    \end{tikzpicture}
+    \caption{Interconnessione in parallelo di $N$ sistemi LTI.}
+\end{figure}
+
+Indicando con $y_i[n]$ l'uscita del generico sistema $i$-esimo, si ha:
+
+\begin{equation}
+    y_i[n] = x[n] * h_i[n],
+    \qquad i=1,\ldots,N.
+\end{equation}
+
+L'uscita complessiva del sistema è ottenuta sommando tutte le uscite
+dei singoli sistemi:
+
+\begin{equation}
+    y[n]
+    =
+    \sum_{i=1}^{N} y_i[n].
+\end{equation}
+
+Sostituendo l'espressione delle singole uscite:
+
+\begin{equation}
+    y[n]
+    =
+    \sum_{i=1}^{N}
+    \left(x[n] * h_i[n]\right).
+\end{equation}
+
+Applicando la proprietà distributiva della convoluzione:
+
+\begin{equation}
+    y[n]
+    =
+    x[n] *
+    \left(
+        \sum_{i=1}^{N} h_i[n]
+    \right).
+\end{equation}
+
+Pertanto, la risposta all'impulso equivalente del sistema complessivo è:
+
+\begin{equation}
+    \boxed{
+        h[n]
+        =
+        \sum_{i=1}^{N}h_i[n]
+    }
+\end{equation}
+
+ovvero:
+
+\begin{equation}
+    h[n]
+    =
+    h_1[n]+h_2[n]+\cdots+h_N[n].
+\end{equation}
+
+Nel dominio della frequenza, la risposta in frequenza equivalente è:
+
+\begin{equation}
+    \boxed{
+        H(e^{j\omega})
+        =
+        \sum_{i=1}^{N}H_i(e^{j\omega})
+    }
+\end{equation}
+
+ovvero:
+
+\begin{equation}
+    H(e^{j\omega})
+    =
+    H_1(e^{j\omega})
+    +H_2(e^{j\omega})
+    +\cdots
+    +H_N(e^{j\omega}).
+\end{equation}
+
+\subsubsection{Interconnessione in retroazione}
+
+Nell'interconnessione in retroazione, una parte dell'uscita del sistema
+viene riportata all'ingresso attraverso un secondo sistema. Nel caso di
+retroazione negativa, il segnale di retroazione viene sottratto dal
+segnale di ingresso.
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[
+        >=stealth,
+        node distance=1.5cm
+    ]
+
+        % Ingresso
+        \node (x) at (0,0) {$x[n]$};
+
+        % Sommatore
+        \node[draw, circle, minimum size=0.8cm] (sum) at (2,0) {$+$};
+
+        % Sistema diretto
+        \node[draw, rectangle, minimum width=2.2cm, minimum height=1cm]
+            (h1) at (5,0) {$H_1[n]$};
+
+        % Uscita
+        \node (y) at (8,0) {$y[n]$};
+
+        % Sistema di retroazione
+        \node[draw, rectangle, minimum width=2.2cm, minimum height=1cm]
+            (h2) at (5,-2) {$H_2[n]$};
+
+        % Collegamento ingresso
+        \draw[->] (x) -- (sum);
+
+        % Collegamento diretto
+        \draw[->] (sum) -- (h1);
+        \draw[->] (h1) -- (y);
+
+        % Retroazione
+        \draw[->] (y) -- (8,-2)
+                   -- (h2.east);
+
+        \draw[->] (h2.west) -- (2,-2)
+                   -- (sum.south);
+
+        % Segni del sommatore
+        \node at (1.5, 0.4) {$+$};
+        \node at (2.25,-0.45) {$-$};
+
+    \end{tikzpicture}
+    \caption{Interconnessione in retroazione negativa.}
+\end{figure}
+
+Indicando con $H_1(e^{j\omega})$ la funzione di trasferimento del ramo
+diretto e con $H_2(e^{j\omega})$ quella del ramo di retroazione possiamo definire
+la retroazione negativa e positiva.
+\paragraph{Retroazione negativa}
+
+Nel caso di retroazione negativa, dal nodo sommatore si ha:
+
+\begin{equation}
+    E(e^{j\omega})
+    =
+    X(e^{j\omega})
+    -
+    Y(e^{j\omega})H_2(e^{j\omega}).
+\end{equation}
+
+L'uscita del sistema diretto è:
+
+\begin{equation}
+    Y(e^{j\omega})
+    =
+    E(e^{j\omega})H_1(e^{j\omega}).
+\end{equation}
+
+Sostituendo la prima relazione nella seconda:
+
+\begin{equation}
+    Y(e^{j\omega})
+    =
+    \left[
+        X(e^{j\omega})
+        -
+        Y(e^{j\omega})H_2(e^{j\omega})
+    \right]
+    H_1(e^{j\omega}).
+\end{equation}
+
+Sviluppando il prodotto:
+
+\begin{equation}
+    Y(e^{j\omega})
+    =
+    X(e^{j\omega})H_1(e^{j\omega})
+    -
+    Y(e^{j\omega})H_1(e^{j\omega})H_2(e^{j\omega}).
+\end{equation}
+
+Portando tutti i termini contenenti $Y(e^{j\omega})$ al primo membro:
+
+\begin{equation}
+    Y(e^{j\omega})
+    +
+    Y(e^{j\omega})H_1(e^{j\omega})H_2(e^{j\omega})
+    =
+    X(e^{j\omega})H_1(e^{j\omega}).
+\end{equation}
+
+Raccogliendo $Y(e^{j\omega})$:
+
+\begin{equation}
+    Y(e^{j\omega})
+    \left[
+        1+
+        H_1(e^{j\omega})H_2(e^{j\omega})
+    \right]
+    =
+    X(e^{j\omega})H_1(e^{j\omega}).
+\end{equation}
+
+Dividendo per $X(e^{j\omega})$:
+
+\begin{equation}
+    \frac{Y(e^{j\omega})}{X(e^{j\omega})}
+    =
+    \frac{H_1(e^{j\omega})}
+    {1+
+    H_1(e^{j\omega})H_2(e^{j\omega})}.
+\end{equation}
+
+Poiché la funzione di trasferimento complessiva è definita come:
+
+\begin{equation}
+    H(e^{j\omega})
+    =
+    \frac{Y(e^{j\omega})}{X(e^{j\omega})},
+\end{equation}
+
+si ottiene:
+
+\begin{equation}
+    \boxed{
+        H(e^{j\omega})
+        =
+        \frac{H_1(e^{j\omega})}
+        {1+
+        H_1(e^{j\omega})H_2(e^{j\omega})}
+    }
+\end{equation}
+
+
+\paragraph{Retroazione positiva}
+
+Nel caso di retroazione positiva, dal nodo sommatore si ha invece:
+
+\begin{equation}
+    E(e^{j\omega})
+    =
+    X(e^{j\omega})
+    +
+    Y(e^{j\omega})H_2(e^{j\omega}).
+\end{equation}
+
+Poiché:
+
+\begin{equation}
+    Y(e^{j\omega})
+    =
+    E(e^{j\omega})H_1(e^{j\omega}),
+\end{equation}
+
+sostituendo $E(e^{j\omega})$ si ottiene:
+
+\begin{equation}
+    Y(e^{j\omega})
+    =
+    \left[
+        X(e^{j\omega})
+        +
+        Y(e^{j\omega})H_2(e^{j\omega})
+    \right]
+    H_1(e^{j\omega}).
+\end{equation}
+
+Sviluppando:
+
+\begin{equation}
+    Y(e^{j\omega})
+    =
+    X(e^{j\omega})H_1(e^{j\omega})
+    +
+    Y(e^{j\omega})H_1(e^{j\omega})H_2(e^{j\omega}).
+\end{equation}
+
+Portando i termini contenenti $Y(e^{j\omega})$ al primo membro:
+
+\begin{equation}
+    Y(e^{j\omega})
+    -
+    Y(e^{j\omega})H_1(e^{j\omega})H_2(e^{j\omega})
+    =
+    X(e^{j\omega})H_1(e^{j\omega}).
+\end{equation}
+
+Raccogliendo $Y(e^{j\omega})$:
+
+\begin{equation}
+    Y(e^{j\omega})
+    \left[
+        1-
+        H_1(e^{j\omega})H_2(e^{j\omega})
+    \right]
+    =
+    X(e^{j\omega})H_1(e^{j\omega}).
+\end{equation}
+
+Dividendo per $X(e^{j\omega})$:
+
+\begin{equation}
+    \frac{Y(e^{j\omega})}{X(e^{j\omega})}
+    =
+    \frac{H_1(e^{j\omega})}
+    {1-
+    H_1(e^{j\omega})H_2(e^{j\omega})}.
+\end{equation}
+
+Pertanto:
+
+\begin{equation}
+    \boxed{
+        H(e^{j\omega})
+        =
+        \frac{H_1(e^{j\omega})}
+        {1-
+        H_1(e^{j\omega})H_2(e^{j\omega})}
+    }
+\end{equation}
