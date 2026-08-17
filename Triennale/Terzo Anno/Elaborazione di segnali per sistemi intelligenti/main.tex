@@ -28,8 +28,24 @@
 \lstset{basicstyle=\ttfamily\small,breaklines=true}
 
 \usepackage{tikz}
-\usetikzlibrary{positioning}
-\usetikzlibrary{calc, arrows.meta}
+\usetikzlibrary{arrows.meta, positioning, calc, arrows.meta, fit}
+\tikzset{
+    sum/.style={
+        draw,
+        circle,
+        minimum size=0.7cm,
+        inner sep=0pt,
+        font=\large
+    },
+    delay/.style={
+        draw,
+        rectangle,
+        minimum width=0.9cm,
+        minimum height=0.7cm
+    }
+}
+\usepackage{amsmath}
+\usepackage[italian]{babel}
 \usepackage{pgfplots}
 \pgfplotsset{compat=1.18}
 
@@ -75,4 +91,6 @@
 \input{Sistemi_lineari_tempo_invarianti.tex}
 \clearpage
 \input{Equazioni_alle_differenze.tex}
+\clearpage
+\input{Trasformata_zeta.tex}
 \end{document}

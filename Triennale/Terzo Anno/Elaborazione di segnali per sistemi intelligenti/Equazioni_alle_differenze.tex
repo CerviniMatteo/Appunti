@@ -1,1 +1,1112 @@
 \section{Equazioni alle differenze}
+I sistemi lineari tempo invarianti (LTI) sono una classe di sistemi che soddisfano
+sia la proprietà di linearità che  quella di stazionarietà nel tempo.\\
+Il comportamento di un sistema LTI può essere descritto da equazioni alle differenze 
+a coefficienti cosstanti:
+\begin{equation}
+    y[n] =
+    -a_1 y[n-1] - a_2 y[n-2] - ... - a_M y[n-M] 
+    + 
+    b_0 x[n] + b_1 x[n-1] + b_2 x[n-2] + ... + b_N x[n-N]
+\end{equation}
+l'uscita y[n] dipende linearmente dai valori passati dell'uscita stessa e 
+dai valori presenti e passati dell'ingresso x[n]. \\
+Riscrivendo l'equazione precedente in forma più compatta otteniamo:
+\begin{equation}
+    y[n] = \sum_{k=0}^{N} b_k x[n-k] - \sum_{j=0}^{M} a_j y[n-j]
+\end{equation}
+I coefficienti \(a_i\) e \(b_j\) sono termini costanti indipendenti
+dal tempo che determinano le caratteristiche del sistema.\\
+L'equazione alle differenze è detta ricorsiva se almeno un coefficiente
+\(a_j\) è diverso da zero, altrimenti se tutti i coefficienti
+\(a_j\) sono nulli, l'equazione è detta non ricorsiva.\\
+M è l'ordine dell'equazione alle differenze oppure ordine del sistema.\\
+Esempi di sistemi sono:
+\begin{itemize}
+    \item Sistema identità: \(y[n] = x[n]\)
+    \item Sistema ritardo unitario(non ricorsivo e causale): \(y[n] = x[n+1]\)
+    \item Sistema anticipo unitario(non ricorsivo e non causale): \(y[n] = x[n-1]\)
+    \item Sistema media mobile(non ricorsivo e causale): \(y[n] = \frac{1}{2}(x[n] + x[n-1])\)
+    \item Sistema accumulatore(ricorsivo e causale): \(y[n] = \sum_{k=-\infty}^{n} x[k]\)
+\end{itemize}
+
+\subsection{Accumulatore}
+
+Un accumulatore è un sistema LTI causale e ricorsivo che somma
+progressivamente i valori dell'ingresso. Partendo dalla forma generale
+dell'equazione alle differenze di un sistema LTI ricorsivo:
+
+\begin{equation}
+    y[n]
+    =
+    \sum_{k=0}^{N} b_k x[n-k]
+    -
+    \sum_{j=1}^{M} a_j y[n-j]
+\end{equation}
+
+nel caso dell'accumulatore si ha $N=0$, $M=1$, $b_0=1$ e $a_1=-1$.
+Sostituendo tali valori si ottiene:
+
+\begin{equation}
+    \begin{aligned}
+        y[n]
+        &= b_0x[n] - a_1y[n-1] \\
+        &= x[n] - (-1)y[n-1] \\
+        &= x[n] + y[n-1].
+    \end{aligned}
+\end{equation}
+
+Pertanto, l'equazione alle differenze dell'accumulatore è:
+
+\begin{equation}
+    \boxed{y[n] = x[n] + y[n-1]}
+\end{equation}
+
+Assumendo condizioni iniziali nulle, $y[-1]=0$, è possibile espandere
+ricorsivamente l'equazione:
+
+\begin{equation}
+    \begin{aligned}
+        y[n]
+        &= x[n] + y[n-1] \\
+        &= x[n] + x[n-1] + y[n-2] \\
+        &= \dots \\
+        &= \sum_{k=0}^{n} x[k].
+    \end{aligned}
+\end{equation}
+
+Quindi l'uscita dell'accumulatore al tempo $n$ corrisponde alla somma di
+tutti i valori dell'ingresso fino all'istante considerato.\\
+In maniera equivalente l'output al generico istante n dipende dall'input
+all'istante n e dall'output al tempo precedente n-1.\\
+Per conoscere l'uscita al tempo n è necessario conoscere non solo
+la sequenza di ingresso x[n], ma anche le condizioni iniziali y[n-1].\\
+Se il sistema non ha subito alcuna eccitazione prima dell'istante n, allora le 
+condizioni iniziali sono nulle e si dice che il sistema è scarico.\\
+Di solito si assume che ogni sistema sia scarico all'istante $n=-\infty$.\\
+\subsection{Diagrammi a blocchi}
+Possiamo sfruttare i diagrammi a blocchi per rappresentare graficamente le equazioni 
+le differenze dei sistemi LTI.
+
+\subsubsection{Diagramma a blocchi di alcuni sistemi LTI}
+Descrizione dei blocchi elementari che rappresentano alcune operazioni fondamentali nei sistemi LTI:
+\begin{itemize}
+
+    % Sommatore
+    \item Sommatore:
+    \begin{equation}
+        y[n] = x_1[n] + x_2[n]
+    \end{equation}
+
+    \begin{center}
+    \begin{tikzpicture}[
+        >=stealth,
+        node distance=1.5cm,
+        block/.style={
+            draw,
+            circle,
+            minimum size=0.8cm,
+            inner sep=0pt
+        }
+    ]
+        \node (x1) {$x_1[n]$};
+        \node (sum) [block, right=1.5cm of x1] {$+$};
+        \node (y) [right=1.5cm of sum] {$y[n]$};
+        \node (x2) [below=1.2cm of sum] {$x_2[n]$};
+
+        \draw[->] (x1) -- (sum);
+        \draw[->] (x2) -- (sum);
+        \draw[->] (sum) -- (y);
+    \end{tikzpicture}
+    \end{center}
+
+        % Moltiplicatore scalare
+    \item Moltiplicatore scalare:
+    \begin{equation}
+        y[n] = a x[n]
+    \end{equation}
+
+    \begin{center}
+    \begin{tikzpicture}[
+        >=stealth,
+        block/.style={
+            draw,
+            rectangle,
+            minimum width=1.5cm,
+            minimum height=0.9cm
+        }
+    ]
+        \node (x) {$x[n]$};
+        \node (mul) [block, right=1.5cm of x] {$\times b$};
+        \node (y) [right=1.5cm of mul] {$y[n]$};
+
+        \draw[->] (x) -- (mul);
+        \draw[->] (mul) -- (y);
+    \end{tikzpicture}
+    \end{center}
+
+
+    % Moltiplicatore di sequenze
+    \item Moltiplicatore di sequenze:
+    \begin{equation}
+        y[n] = x_1[n] \times x_2[n]
+    \end{equation}
+
+    \begin{center}
+    \begin{tikzpicture}[
+        >=stealth,
+        block/.style={
+            draw,
+            circle,
+            minimum size=0.8cm,
+            inner sep=0pt
+        }
+    ]
+        \node (x1) {$x_1[n]$};
+        \node (mul) [block, right=1.5cm of x1] {$\times$};
+        \node (y) [right=1.5cm of mul] {$y[n]$};
+        \node (x2) [below=1.2cm of mul] {$x_2[n]$};
+
+        \draw[->] (x1) -- (mul);
+        \draw[->] (x2) -- (mul);
+        \draw[->] (mul) -- (y);
+    \end{tikzpicture}
+    \end{center}
+
+
+    % Ritardo unitario
+    \item Ritardo unitario:
+    \begin{equation}
+        y[n] = x[n-1]
+    \end{equation}
+
+    \begin{center}
+    \begin{tikzpicture}[
+        >=stealth,
+        block/.style={
+            draw,
+            rectangle,
+            minimum width=1.5cm,
+            minimum height=0.9cm
+        }
+    ]
+        \node (x) {$x[n]$};
+        \node (delay) [block, right=1.5cm of x] {$z^{-1}$};
+        \node (y) [right=1.5cm of delay] {$y[n] = x[n-1]$};
+
+        \draw[->] (x) -- (delay);
+        \draw[->] (delay) -- (y);
+    \end{tikzpicture}
+    \end{center}
+
+
+    % Ritardo di due campioni
+    \item Ritardo di due campioni:
+    \begin{equation}
+        y[n] = x[n-2]
+    \end{equation}
+
+    \begin{center}
+    \begin{tikzpicture}[
+        >=stealth,
+        block/.style={
+            draw,
+            rectangle,
+            minimum width=1.5cm,
+            minimum height=0.9cm
+        }
+    ]
+        \node (x) {$x[n]$};
+        \node (d1) [block, right=1.2cm of x] {$z^{-1}$};
+        \node (d2) [block, right=1.2cm of d1] {$z^{-1}$};
+        \node (y) [right=1.2cm of d2] {$y[n] = x[n-2]$};
+
+        \draw[->] (x) -- (d1);
+        \draw[->] (d1) -- (d2);
+        \draw[->] (d2) -- (y);
+    \end{tikzpicture}
+    \end{center}
+
+
+    % Ritardo di n campioni
+    \item Ritardo di $N$ campioni:
+    \begin{equation}
+        y[n] = x[n-N]
+    \end{equation}
+
+    \begin{center}
+    \begin{tikzpicture}[
+        >=stealth,
+        block/.style={
+            draw,
+            rectangle,
+            minimum width=1.5cm,
+            minimum height=0.9cm
+        }
+    ]
+        \node (x) {$x[n]$};
+        \node (delay) [block, right=1.5cm of x] {$z^{-N}$};
+        \node (y) [right=1.5cm of delay] {$y[n] = x[n-N]$};
+
+        \draw[->] (x) -- (delay);
+        \draw[->] (delay) -- (y);
+    \end{tikzpicture}
+    \end{center}
+
+
+    % Anticipo unitario
+    \item Anticipo unitario:
+    \begin{equation}
+        y[n] = x[n+1]
+    \end{equation}
+
+    \begin{center}
+    \begin{tikzpicture}[
+        >=stealth,
+        block/.style={
+            draw,
+            rectangle,
+            minimum width=1.5cm,
+            minimum height=0.9cm
+        }
+    ]
+        \node (x) {$x[n]$};
+        \node (advance) [block, right=1.5cm of x] {$z$};
+        \node (y) [right=1.5cm of advance] {$y[n] = x[n+1]$};
+
+        \draw[->] (x) -- (advance);
+        \draw[->] (advance) -- (y);
+    \end{tikzpicture}
+    \end{center}
+\end{itemize}
+\subsubsection{Diagramma a blocchi di sistemi ricorsivi}
+Possiamo combinare i blocchi precedenti per rappresentare sistemi LTI ricorsivi:
+\begin{itemize}
+\item Sistema ricorsivo di primo ordine:
+\begin{equation}
+    y[n]
+    =
+    0.5\,x[n]
+    +
+    0.5\,x[n-1]
+    +
+    0.25\,y[n-1]
+\end{equation}
+
+\begin{center}
+% Diagramma 1
+\begin{tikzpicture}[
+    >=Stealth,
+    sum/.style={draw, circle, minimum size=0.6cm, inner sep=0pt, font=\large},
+    delay/.style={draw, rectangle, minimum width=0.8cm, minimum height=0.6cm, font=\small}
+]
+
+    % Nodi principali
+    \node (x) at (0,0) {$x(n)$};
+    \node[sum] (sum1) at (3.5,0) {$+$};
+    \node[delay] (z1) at (1.8,1.0) {$z^{-1}$};
+    \node[sum] (sum2) at (5.2,0) {$+$};
+    \node (y) at (7.8,0) {$y(n)$};
+
+    % Connessioni FIR
+    \draw[fill] (1.0,0) circle (1.2pt);
+    \draw (1.0,0) |- (z1.west);
+    \draw[->] (z1.east) -| node[above, pos=0.4] {$0.5$} (sum1.north);
+    \draw[->] (x) -- node[above, pos=0.7] {$0.5$} (sum1.west);
+
+    % Connessione tra sommatori
+    \draw[->] (sum1.east) -- (sum2.west);
+
+    % Connessioni IIR
+    \node[delay] (z2) at (6.2,-1.0) {$z^{-1}$};
+    \draw[fill] (6.8,0) circle (1.2pt);
+    \draw (6.8,0) |- (z2.east);
+    \draw[->] (z2.west) -| node[below, pos=0.4] {$0.25$} (sum2.south);
+    \draw[->] (sum2.east) -- (y);
+
+\end{tikzpicture}
+
+\item Applicando la proprietà di linearità, possiamo riscrivere l'equazione precedente come:
+\begin{equation}
+    y[n]
+    =
+    0.5\left(x[n] + x[n-1]\right)
+    +
+    0.25\,y[n-1]
+\end{equation}
+
+% Diagramma 2
+\begin{tikzpicture}[
+    >=Stealth,
+    sum/.style={draw, circle, minimum size=0.6cm, inner sep=0pt, font=\large},
+    delay/.style={draw, rectangle, minimum width=0.8cm, minimum height=0.6cm, font=\small}
+]
+
+    % Nodi principali
+    \node (x) at (0,0) {$x(n)$};
+    \node[sum] (sum1) at (2.8,0) {$+$};
+    \node[delay] (z1) at (1.8,0.9) {$z^{-1}$};
+    \node[sum] (sum2) at (4.8,0) {$+$};
+    \node (y) at (7.2,0) {$y(n)$};
+
+    % Connessioni FIR
+    \draw[fill] (1.0,0) circle (1.2pt);
+    \draw (1.0,0) |- (z1.west);
+    \draw[->] (z1.east) -| (sum1.north);
+    \draw[->] (x) -- (sum1.west);
+
+    % Guadagno intermedio 0.5
+    \draw[->] (sum1.east) -- node[above] {$0.5$} (sum2.west);
+
+    % Connessioni IIR
+    \node[delay] (z2) at (5.7,-1.0) {$z^{-1}$};
+    \draw[fill] (6.3,0) circle (1.2pt);
+    \draw (6.3,0) |- (z2.east);
+    \draw[->] (z2.west) -| node[below, pos=0.4] {$0.25$} (sum2.south);
+    \draw[->] (sum2.east) -- (y);
+\end{tikzpicture}
+
+\item Raccogliendo il fattore 0.5, possiamo riscrivere l'equazione come:
+\begin{equation}
+    y[n]
+    =
+    0.5
+    \left(
+        0.25(x[n])
+        +
+        x[n-1]
+        +
+        ,y[n-1]
+    \right)
+\end{equation}
+
+% Diagramma 3
+\begin{tikzpicture}[
+    >=Stealth,
+    sum/.style={draw, circle, minimum size=0.6cm, inner sep=0pt, font=\large},
+    delay/.style={draw, rectangle, minimum width=0.8cm, minimum height=0.6cm, font=\small}
+]
+
+    % Nodi principali
+    \node (x) at (0,0) {$x(n)$};
+    \node[sum] (sum1) at (1.8,0) {$+$};
+    \node[sum] (sum2) at (5.2,0) {$+$};
+    \node (y) at (7.2,0) {$y(n)$};
+
+    % Connessione Ingresso a Sommatore Ricorsivo
+    \draw[->] (x) -- (sum1.west);
+
+    % Anello di retroazione IIR
+    \node[delay] (z1) at (2.5,-1.0) {$z^{-1}$};
+    \draw[fill] (3.1,0) circle (1.2pt);
+    \draw (3.1,0) |- (z1.east);
+    \draw[->] (z1.west) -| node[below, pos=0.4] {$0.25$} (sum1.south);
+    \draw[-] (sum1.east) -- (sum2.west);
+
+    % Blocco FIR a valle
+    \node[delay] (z2) at (4.2,0.9) {$z^{-1}$};
+    \draw (3.1,0) |- (z2.west);
+    \draw[->] (z2.east) -| (sum2.north);
+    \draw[->] (3.1,0) -- (sum2.west);
+
+    % Guadagno finale 0.5
+    \draw[->] (sum2.east) -- node[above] {$0.5$} (y);
+\end{tikzpicture}
+\end{center}
+\end{itemize}
+\subsubsection{Media cumulativa attraverso diagrammi a blocchi}
+La media cumulativa è un sistema LTI causale, ricorsivo e non stazionario, in quanto 
+la funzione che descrive il sistema dipende dall'istante considerato,
+che calcola la media dei valori dell'ingresso fino all'istante considerato:
+\begin{equation}
+    y[n] = \frac{1}{n+1} \sum_{k=0}^{n} x[k]
+\end{equation}
+Il calcolo di y[n] richiede la conoscenza di tutti i valori passati dell'ingresso x[n]
+da 0 a n.\\
+In realtà $y[n]$ può essere calcolato semplicemente a partire dal valore
+precedente $y[n-1]$ e dal nuovo campione di ingresso $x[n]$.
+Infatti:
+\begin{equation}
+    y[n]
+    =
+    \frac{1}{n+1}
+    \left(
+        \sum_{k=0}^{n-1} x[k] + x[n]
+    \right)
+\end{equation}
+
+Moltiplicando entrambi i membri per $(n+1)$:
+\begin{equation}
+    (n+1)y[n]
+    =
+    \sum_{k=0}^{n-1}x[k] + x[n].
+\end{equation}
+
+Consideriamo ora la definizione di $y[n-1]$:
+\begin{equation}
+    y[n-1]
+    =
+    \frac{1}{(n-1)+1}
+    \sum_{k=0}^{n-1}x[k].
+\end{equation}
+
+Semplificando il denominatore:
+\begin{equation}
+    y[n-1]
+    =
+    \frac{1}{n}
+    \sum_{k=0}^{n-1}x[k].
+\end{equation}
+
+Moltiplicando entrambi i membri per $n$:
+\begin{equation}
+    n\,y[n-1]
+    =
+    n
+    \left(
+        \sum_{k=0}^{n-1}x[k]
+    \right).
+\end{equation}
+
+Sostituendo questa espressione nell'equazione
+\begin{equation}
+    (n+1)y[n]
+    =
+    \sum_{k=0}^{n-1}x[k] + x[n],
+\end{equation}
+si ottiene:
+\begin{equation}
+    (n+1)y[n]
+    =
+    n\,y[n-1] + x[n].
+\end{equation}
+
+Dividendo entrambi i membri per $(n+1)$:
+\begin{equation}
+    \frac{(n+1)y[n]}{n+1}
+    =
+    \frac{n\,y[n-1] + x[n]}{n+1}.
+\end{equation}
+
+Semplificando il primo membro:
+\begin{equation}
+    y[n]
+    =
+    \frac{n\,y[n-1] + x[n]}{n+1}.
+\end{equation}
+
+Applicando la proprietà di distribuzione della divisione:
+\begin{equation}
+    y[n]
+    =
+    \frac{n\,y[n-1]}{n+1}
+    +
+    \frac{x[n]}{n+1}.
+\end{equation}
+
+Infine:
+\begin{equation}
+    \boxed{
+        y[n]
+        =
+        \frac{n}{n+1}y[n-1]
+        +
+        \frac{1}{n+1}x[n]
+    }
+\end{equation}
+Pertanto, per calcolare il valore corrente $y[n]$ è sufficiente conoscere
+il valore precedente $y[n-1]$ e il nuovo campione di ingresso $x[n]$,
+senza dover ricalcolare l'intera somma dei campioni precedenti.
+Il sistema presenta quindi una struttura ricorsiva.\\
+Possiamo allora disegnare il diagramma a blocchi della media cumulativa:
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{images/media_cumulativa.png}
+    \caption{Diagramma a blocchi della media cumulativa}
+\end{figure}
+
+\subsubsection{Radice quadrata attraverso diagrammi a blocchi}
+L'immagine sotto riportata è un sistema che calcola la radice quadrata in maniera ricorsiva a
+partire da una condizione iniziale y(-1) che approssima anche
+grossolanamente il valore cercato. Al crescere di n la stima del valore
+della radice quadrata migliora, secondo la formula:
+\begin{equation}
+    y[n] = \frac{1}{2}\left(\frac{x[n]}{y[n-1]} + y[n-1]\right)
+\end{equation}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{images/square_root.png}
+    \caption{Diagramma a blocchi della radice quadrata}
+\end{figure}
+
+\subsection{Sistemi ricorsivi e non ricorsivi}
+In un sistema ricorsivo l'output deve essere calolato in ordine, invece in un
+sistema non ricorsivo l'output può essere calcolato in qualsiasi ordine.
+\subsubsection{Risposta all'impulso}
+Il comportamento dei sistemi LTI può essere descritto attraverso la risposta del
+sistema stesso all’impulso attraverso un prodotto di convoluzione: 
+\begin{center}
+\begin{tikzpicture}[
+    >=stealth,
+    block/.style={
+        draw,
+        rectangle,
+        minimum width=1.5cm,
+        minimum height=0.9cm
+    }
+]
+    \node (x) {$x[n]$};
+    \node (mul) [block, right=1.5cm of x] {$h[n]$};
+    \node (y) [right=1.5cm of mul] {$y[n] = x[n] * h[n]$};
+
+    \draw[->] (x) -- (mul);
+    \draw[->] (mul) -- (y);
+\end{tikzpicture}
+\end{center}
+Un sistema può essere di vari tipi:
+\begin{itemize}
+    \item A tempo discreto: 
+    \begin{equation}
+        y[n] = x[n] * h[n] = \sum_{i=-\infty}^{\infty} h[i] x[n-i]
+    \end{equation}
+    \item Causale + anticausale: 
+    \begin{equation}
+        y[n] = x[n] * h[n] = \sum_{i=-\infty}^{-1} h[i] x[n-i] + \sum_{i=0}^{\infty} h[i] x[n-i]
+    \end{equation}
+    \item Causale:
+            \begin{equation}
+        y[n] = x[n] * h[n] =  \sum_{i=0}^{\infty} h[i] x[n-i]
+    \end{equation}
+\end{itemize}
+
+\subsubsection{Tipi di filtri}
+
+In base alla durata della risposta all'impulso, i sistemi LTI possono essere suddivisi in due
+grossi gruppi: **FIR** (Finite Impulse Response) e **IIR** (Infinite Impulse Response).
+
+\paragraph{Finite Impulse Response -- FIR}
+
+In un sistema FIR la risposta all'impulso ha durata finita. Per un sistema FIR causale,
+possiamo quindi scrivere:
+
+\begin{equation}
+h[n] 
+\begin{cases}
+\neq 0, & 0 \leq n \leq M-1 \\
+= 0, & n < 0 \ \text{e}\ n \geq M
+\end{cases}
+\end{equation}
+
+La risposta di un sistema LTI ad un generico segnale di ingresso è data dalla convoluzione:
+
+\begin{equation}
+y[n]
+=
+x[n] * h[n]
+=
+\sum_{i=0}^{\infty} h[i],x[n-i]
+\end{equation}
+
+Poiché la risposta all'impulso di un FIR è diversa da zero solamente per
+$(0 \leq i \leq M-1)$, la sommatoria si riduce a:
+
+\begin{equation}
+\boxed{
+y[n]
+=
+\sum_{i=0}^{M-1} h[i],x[n-i]
+}
+\end{equation}
+
+Pertanto, l'uscita ad ogni istante (n) è ottenuta come una combinazione lineare
+pesata degli ultimi (M) campioni dell'ingresso:
+
+\begin{equation}
+y[n]
+=
+h[0]x[n]
++
+h[1]x[n-1]
++
+\dots
++
+h[M-1]x[n-(M-1)]
+\end{equation}
+
+Il sistema utilizza quindi una finestra di (M) campioni dell'ingresso e non
+dipende dai valori passati dell'uscita. Per questo motivo è detto \textbf{non ricorsivo}.
+
+Un sistema FIR può infatti essere realizzato mediante la seguente equazione alle
+differenze:
+
+\begin{equation}
+\boxed{
+y[n]
+=
+\sum_{k=0}^{M-1} b_k,x[n-k]
+}
+\end{equation}
+
+dove i coefficienti $(b_k)$ rappresentano i coefficienti del filtro e coincidono
+con i campioni della risposta all'impulso:
+
+\begin{equation}
+b_k = h[k]
+\end{equation}
+
+Non essendo presenti termini dipendenti da campioni passati dell'uscita,
+il sistema non presenta alcuna parte ricorsiva.
+
+In generale, un sistema LTI può essere descritto mediante un'equazione alle
+differenze del tipo:
+
+\begin{equation}
+y[n]
+=
+\sum_{k=0}^{N} b_k,x[n-k]
+-
+\sum_{j=1}^{M} a_j,y[n-j]
+\end{equation}
+
+Il primo termine rappresenta la \textbf{parte non ricorsiva}, che dipende dai campioni
+dell'ingresso, mentre il secondo rappresenta la \textbf{parte ricorsiva}, che dipende
+dai campioni passati dell'uscita.
+
+Nel caso di un filtro FIR, la parte ricorsiva è assente, quindi:
+
+\begin{equation}
+a_j = 0
+\qquad \forall j
+\end{equation}
+
+e l'equazione si riduce a:
+
+\begin{equation}
+y[n]
+=
+\sum_{k=0}^{N} b_k,x[n-k]
+\end{equation}
+
+con un numero finito di coefficienti.
+
+\paragraph{Infinite Impulse Response -- IIR}
+
+In un sistema IIR la risposta all'impulso ha durata infinita. Questo significa che,
+anche dopo un numero arbitrariamente grande di campioni, la risposta all'impulso
+può continuare ad assumere valori diversi da zero:
+
+\begin{equation}
+h[n] 
+\begin{cases}
+\neq 0, & n \geq n_0\\
+= 0, & n < n_0
+\end{cases}
+\end{equation}
+
+La risposta di un sistema IIR ad un generico segnale di ingresso è ancora data dalla
+convoluzione:
+
+\begin{equation}
+y[n]
+=
+x[n] * h[n]
+=
+\sum_{i=0}^{\infty} h[i],x[n-i]
+\end{equation}
+
+A differenza del caso FIR, la sommatoria non può essere limitata ad un numero finito
+di termini, poiché la risposta all'impulso può essere diversa da zero per un numero
+infinito di campioni.
+
+Un sistema IIR può essere realizzato mediante un'equazione alle differenze che
+contiene sia campioni dell'ingresso sia campioni passati dell'uscita:
+
+\begin{equation}
+\boxed{
+y[n]
+=
+\sum_{k=0}^{N} b_k,x[n-k]
+-
+\sum_{j=1}^{M} a_j,y[n-j]
+}
+\end{equation}
+
+Il secondo termine introduce una \textbf{retroazione} dell'uscita e rende il sistema
+\textbf{ricorsivo}. Infatti, per calcolare l'uscita corrente (y[n]), non sono sufficienti
+solamente i campioni dell'ingresso, ma è necessario conoscere anche alcuni valori
+passati dell'uscita:
+
+\begin{equation}
+y[n-1],\ y[n-2],\ \ldots,\ y[n-M]
+\end{equation}
+
+La presenza della parte ricorsiva fa sì che un campione dell'ingresso possa avere
+un effetto sull'uscita anche a distanza di un numero arbitrariamente grande di
+campioni. Per questo motivo la risposta all'impulso può avere durata infinita.
+
+\subsection{Strutture LTI}
+
+L'ordine di un sistema LTI descritto da un'equazione alle differenze è
+determinato dal massimo ritardo presente nell'equazione, considerando
+sia i campioni dell'ingresso sia quelli dell'uscita.
+
+\subsubsection{Prima forma diretta}
+
+Un esempio di equazione lineare alle differenze a coefficienti costanti
+di primo ordine è il seguente:
+
+\begin{equation}
+    y[n]
+    =
+    -a_1 y[n-1]
+    +
+    b_0 x[n]
+    +
+    b_1 x[n-1].
+\end{equation}
+
+L'equazione può essere separata introducendo un segnale intermedio
+$v[n]$:
+
+\begin{equation}
+    v[n]
+    =
+    b_0 x[n]
+    +
+    b_1 x[n-1]
+\end{equation}
+
+e successivamente:
+
+\begin{equation}
+    y[n]
+    =
+    v[n]
+    -
+    a_1 y[n-1].
+\end{equation}
+
+Il sistema può quindi essere rappresentato mediante il seguente
+diagramma a blocchi:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{images/eq_primo_ord.png}
+    \caption{Diagramma a blocchi della prima forma diretta}
+\end{figure}
+
+Questa realizzazione è detta \textbf{prima forma diretta}. Essa presenta
+due unità di ritardo distinte, appartenenti a due rami differenti:
+una per il ramo non ricorsivo e una per il ramo ricorsivo.
+
+Il blocco $z^{-1}$ rappresenta un'unità di ritardo, che consente di
+memorizzare il campione precedente del segnale in ingresso al blocco.
+In particolare:
+
+\begin{equation}
+    z^{-1}x[n] = x[n-1]
+\end{equation}
+
+e analogamente:
+
+\begin{equation}
+    z^{-1}y[n] = y[n-1].
+\end{equation}
+
+Possiamo quindi considerare separatamente le due parti che costituiscono
+la prima forma diretta:
+
+\begin{enumerate}
+    \item Sistema di primo ordine non ricorsivo:
+    \begin{equation}
+        y[n]
+        =
+        b_0 x[n]
+        +
+        b_1 x[n-1]
+    \end{equation}
+
+    \item Sistema di primo ordine ricorsivo:
+    \begin{equation}
+        y[n]
+        =
+        -a_1 y[n-1]
+        +
+        b_0 x[n].
+    \end{equation}
+\end{enumerate}
+
+La combinazione delle due parti permette di ottenere un sistema LTI
+di primo ordine più generale, caratterizzato dalla presenza sia di
+una parte non ricorsiva sia di una parte ricorsiva.
+
+\subsubsection{Seconda forma diretta}
+
+Consideriamo ora il sistema LTI descritto dalle seguenti equazioni:
+
+\begin{equation}
+    v[n]
+    =
+    b_0 x[n]
+    +
+    b_1 x[n-1]
+\end{equation}
+
+e
+
+\begin{equation}
+    y[n]
+    =
+    v[n]
+    -
+    a_1 y[n-1].
+\end{equation}
+
+Il sistema può essere rappresentato mediante il seguente diagramma
+a blocchi:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{images/eq_vn.png}
+    \caption{Prima forma diretta del sistema LTI}
+\end{figure}
+
+È possibile commutare i blocchi del sistema sfruttando la proprietà
+di commutazione dei sistemi lineari. Si ottiene così una struttura
+equivalente:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{images/eq_vn_comm.png}
+    \caption{Struttura ottenuta dalla commutazione dei blocchi}
+\end{figure}
+
+Nella struttura ottenuta viene introdotto il segnale interno
+$\omega[n]$. Osservando il diagramma, il primo sommatore fornisce:
+
+\begin{equation}
+    \boxed{
+        \omega[n]
+        =
+        x[n]
+        -
+        a_1 \omega[n-1]
+    }
+\end{equation}
+
+mentre il secondo sommatore fornisce l'uscita:
+
+\begin{equation}
+    \boxed{
+        y[n]
+        =
+        b_0 \omega[n]
+        +
+        b_1 \omega[n-1].
+    }
+\end{equation}
+
+Per verificare che la nuova struttura sia equivalente a quella
+precedente, possiamo sostituire nella seconda equazione l'espressione
+di $\omega[n]$ ottenuta dalla prima:
+
+\begin{equation}
+    y[n]
+    =
+    b_0
+    \left(
+        x[n]
+        -
+        a_1\omega[n-1]
+    \right)
+    +
+    b_1\omega[n-1].
+\end{equation}
+
+Sviluppando i termini:
+
+\begin{equation}
+    y[n]
+    =
+    b_0x[n]
+    -
+    a_1b_0\omega[n-1]
+    +
+    b_1\omega[n-1].
+\end{equation}
+
+Raccogliendo i termini contenenti $\omega[n-1]$:
+
+\begin{equation}
+    y[n]
+    =
+    b_0x[n]
+    +
+    \left(
+        b_1-a_1b_0
+    \right)
+    \omega[n-1].
+\end{equation}
+
+La nuova struttura rappresenta quindi una diversa realizzazione
+dello stesso sistema LTI, ottenuta spostando i blocchi di ritardo
+e i coefficienti attraverso i punti di somma.
+
+Osserviamo inoltre che le due unità di ritardo presenti nella seconda
+struttura hanno entrambe in ingresso lo stesso segnale $\omega[n]$.
+Di conseguenza, entrambe producono lo stesso segnale:
+
+\begin{equation}
+    z^{-1}\omega[n]
+    =
+    \omega[n-1].
+\end{equation}
+
+È quindi possibile sostituire le due unità di ritardo con una sola
+unità di ritardo, come mostrato nella struttura canonica.
+
+In questo modo, il segnale $\omega[n]$ entra in un'unica unità di
+ritardo, il cui output è $\omega[n-1]$. Tale segnale viene poi
+utilizzato sia nel ramo ricorsivo sia nel ramo non ricorsivo.
+
+Si ottiene così una struttura equivalente che utilizza una sola
+unità di ritardo anziché due.
+
+Questa realizzazione è detta \textbf{seconda forma diretta} o
+\textbf{forma diretta canonica}. Essa è particolarmente conveniente
+nelle applicazioni pratiche poiché richiede una quantità minore
+di memoria rispetto alla prima forma diretta:
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{images/eq_II.png}
+    \caption{Seconda forma diretta del sistema LTI}
+\end{figure}
+\subsubsection{Forme dirette di ordine superiore}
+
+Il passaggio dalla prima forma diretta alla seconda forma diretta può essere
+esteso ai sistemi LTI di ordine superiore. Consideriamo il seguente sistema
+descritto dall'equazione alle differenze:
+\begin{equation}
+    y[n]
+    =
+    \sum_{k=0}^{N} b_k x[n-k]
+    -
+    \sum_{j=1}^{M} a_j y[n-j].
+\end{equation}
+
+La prima forma diretta implementa separatamente la parte non ricorsiva e la
+parte ricorsiva del sistema. Per realizzarla sono necessari:
+\begin{itemize}
+    \item $N$ unità di ritardo per la parte non ricorsiva;
+    \item $M$ unità di ritardo per la parte ricorsiva;
+    \item $N+1$ moltiplicazioni per i coefficienti $b_k$;
+    \item $M$ moltiplicazioni per i coefficienti $a_j$.
+\end{itemize}
+
+Pertanto, il numero totale di unità di ritardo è
+\begin{equation}
+    \boxed{N+M}
+\end{equation}
+mentre il numero totale di moltiplicazioni è
+\begin{equation}
+    \boxed{N+M+1}.
+\end{equation}
+
+Graficamente, utilizzando i diagrammi a blocchi, possiamo rappresentare
+la prima forma diretta di ordine superiore come segue:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{images/eq_N_I.png}
+    \caption{Prima forma diretta di ordine superiore del sistema LTI}
+\end{figure}
+
+Le due catene di ritardi presenti nella prima forma diretta possono però
+essere condivise. Riordinando opportunamente i blocchi, si ottiene la
+seconda forma diretta.
+
+Graficamente, la seconda forma diretta può essere rappresentata come segue:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth, trim = 3 0 0 0, clip]{images/eq_N_II.png}
+    \caption{Seconda forma diretta di ordine superiore del sistema LTI}
+\end{figure}
+
+La seconda forma diretta può essere interpretata come la cascata di due
+sistemi: un sistema ricorsivo seguito da un sistema non ricorsivo.
+
+Il primo sistema è un sistema ricorsivo descritto da
+\begin{equation}
+    \omega[n]
+    =
+    x[n]
+    -
+    \sum_{j=1}^{M} a_j \omega[n-j],
+\end{equation}
+mentre il secondo è un sistema non ricorsivo descritto da
+\begin{equation}
+    y[n]
+    =
+    \sum_{k=0}^{N} b_k \omega[n-k].
+\end{equation}
+
+In questa struttura le due catene di ritardo vengono condivise. Di
+conseguenza, il numero complessivo di unità di ritardo non è più $N+M$,
+ma diventa
+\begin{equation}
+    \boxed{\max(N,M)}.
+\end{equation}
+
+Il numero di moltiplicazioni, invece, rimane invariato:
+\begin{equation}
+    \boxed{N+M+1}.
+\end{equation}
+
+La seconda forma diretta permette quindi di ottenere la stessa relazione
+ingresso--uscita della prima forma diretta utilizzando un numero minore
+di unità di ritardo, soprattutto quando le due parti del sistema hanno
+ordini differenti.\\
+
+Vediamo ora degli esempi
+\paragraph{Equazione alle differenze non ricorsiva con memoria 2}
+Costruiamo un'equazione di ordine 0(non ricorsiva) con memoria 2:
+\begin{enumerate}
+    \item Poniamo $a_i = 0 \ \forall i$
+    \item $y[n] = b_0 x[n] + b_1 x[n-1] + b_2 x[n-2]$
+    \item Diventa un caso particolare di sistema FIR, che media su tre valori di input
+     \begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{images/eq_0.png}
+    \caption{Sistema FIR di orinde 0}
+\end{figure}
+\end{enumerate}
+\paragraph{Equazione alle differenze puramente ricorsiva di ordine 2}
+Costruiamo un'equazione di ordine 2 puramente ricorsiva:
+\begin{enumerate}
+    \item Poniamo $b_1 = 0 $ e $b_2 = 0$, dove manteniamo $b_0$ in quanto
+        necessitiamo della sequenza di input.
+
+    \item $y[n] = - a_1 y[n-1] - a_2 y[n-2] + b_0 x[n]$
+    \item Diventa un caso particolare di sistema FIR, che media su tre valori di input
+     \begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{images/eq_2_R.png}
+    \caption{Sistema puramente ricorsivo di ordine 2}
+\end{figure}
+    \item La sua memoria è infinita
+\end{enumerate}
+\paragraph{Equazione alle differenze di ordine 2 mista}
+Scegliamo un'equazione del secondo ordine mista:
+
+\begin{equation}
+    y[n] = - a_1 y[n-1] + a_2 y[n-2] + b_0 x[n] + b_1 x[n-1] + b_2 x[n-2]
+\end{equation}
+
+e la rapprenstiamo con un diagramma a blocchi:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{images/eq_o_2.png}
+    \caption{Sistema del secondo ordine}
+\end{figure}
