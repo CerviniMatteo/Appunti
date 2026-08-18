@@ -274,4 +274,20 @@
 \contentsline {paragraph}{\numberline {7.4.3.1}Equazione alle differenze non ricorsiva con memoria 2}{191}{paragraph.7.4.3.1}%
 \contentsline {paragraph}{\numberline {7.4.3.2}Equazione alle differenze puramente ricorsiva di ordine 2}{191}{paragraph.7.4.3.2}%
 \contentsline {paragraph}{\numberline {7.4.3.3}Equazione alle differenze di ordine 2 mista}{192}{paragraph.7.4.3.3}%
-\contentsline {section}{\numberline {8}Trasformata zeta}{193}{section.8}%
+\contentsline {section}{\numberline {8}Trasformata Z}{193}{section.8}%
+\contentsline {subsection}{\numberline {8.1}Definizione}{193}{subsection.8.1}%
+\contentsline {subsection}{\numberline {8.2}Condizioni di esistenza}{194}{subsection.8.2}%
+\contentsline {subsection}{\numberline {8.3}ROC}{195}{subsection.8.3}%
+\contentsline {subsubsection}{\numberline {8.3.1}ROC per la sequenza delta}{197}{subsubsection.8.3.1}%
+\contentsline {subsubsection}{\numberline {8.3.2}ROC per una sequenza bilatera}{197}{subsubsection.8.3.2}%
+\contentsline {paragraph}{\numberline {8.3.2.1}Blocchi di ritardo e anticipo}{198}{paragraph.8.3.2.1}%
+\contentsline {subsubsection}{\numberline {8.3.3}ROC per la sequenza gradino unitario}{199}{subsubsection.8.3.3}%
+\contentsline {subsubsection}{\numberline {8.3.4}ROC per la sequenza gradino unitario anticausale}{200}{subsubsection.8.3.4}%
+\contentsline {subsubsection}{\numberline {8.3.5}Osservazioni}{201}{subsubsection.8.3.5}%
+\contentsline {subsection}{\numberline {8.4}Sequenze finite}{202}{subsection.8.4}%
+\contentsline {subsubsection}{\numberline {8.4.1}ROC per sequenze finite}{202}{subsubsection.8.4.1}%
+\contentsline {subsubsection}{\numberline {8.4.2}Poli e zeri di una sequenza finita}{203}{subsubsection.8.4.2}%
+\contentsline {subsection}{\numberline {8.5}Sequenze infinite}{205}{subsection.8.5}%
+\contentsline {subsubsection}{\numberline {8.5.1}ROC per sequenze infinite}{206}{subsubsection.8.5.1}%
+\contentsline {subsubsection}{\numberline {8.5.2}Esempio: sequenza infinita causale}{207}{subsubsection.8.5.2}%
+\contentsline {subsection}{\numberline {8.6}Trasformata Z razionale}{208}{subsection.8.6}%

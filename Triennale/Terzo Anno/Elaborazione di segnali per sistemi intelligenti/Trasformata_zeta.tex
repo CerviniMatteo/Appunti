@@ -1,1 +1,991 @@
-\section{Trasformata zeta}
+\section{Trasformata Z}
+
+La trasformata Z è l'estensione, nel caso discreto, della trasformata di Laplace:
+
+\begin{itemize}
+
+    \item Permette di studiare i sistemi LTI discreti. La DTFT (Discrete Time Fourier
+    Transform), infatti, non esiste per tutti i segnali discreti, mentre la trasformata Z
+    permette di analizzare una classe più ampia di sequenze, purché la sua regione di
+    convergenza sia non vuota.
+
+    \item Quando la DTFT esiste, essa permette di descrivere il comportamento in frequenza
+    di un sistema LTI discreto in condizioni iniziali nulle.
+
+    \item La trasformata Z permette di studiare una classe di sequenze più ampia rispetto
+    alla DTFT, grazie alla presenza del fattore $\rho^{-n}$ che può garantire la convergenza
+    della serie anche quando la DTFT non converge.
+
+    \item Consente l'analisi di sistemi LTI anche in presenza di condizioni iniziali non nulle.
+
+    \item Permette di mettere immediatamente in luce alcune caratteristiche importanti
+    dei sistemi LTI, quali la stabilità e la causalità.
+
+\end{itemize}
+
+\subsection{Definizione}
+
+Data una sequenza bilatera $x[n]$, definita per $n\in\mathbb{Z}$, la trasformata Z
+è definita come:
+
+\begin{equation}
+    X(z)
+    =
+    Z\{x[n]\}
+    =
+    \sum_{n=-\infty}^{+\infty} x[n]z^{-n}
+\end{equation}
+
+dove $z\in\mathbb{C}$ è detta variabile complessa.
+
+La trasformata Z stabilisce una corrispondenza tra la sequenza $x[n]$ e la funzione
+$X(z)$, all'interno della regione di convergenza.
+
+La variabile $z$ può essere rappresentata in termini di modulo e fase come:
+
+\begin{equation}
+    z = \rho e^{j\omega}
+\end{equation}
+
+dove:
+
+\begin{itemize}
+    \item $\rho = |z|$ rappresenta il modulo;
+    \item $\omega = \arg(z)$ rappresenta la fase.
+\end{itemize}
+
+L'immagine della trasformata Z nel piano complesso è costituita da una serie di circonferenze
+di raggio $\rho$ centrata nell'origine, con $\omega$ che varia da $-\pi$ a $\pi$:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.4\textwidth]{images/z.png}
+    \caption{Rappresentazione della variabile complessa $z$.}
+\end{figure}
+
+osservando la circonferenza unitaria, si nota che il modulo $\rho$
+rimane costante e pari a $1$, mentre variando la posizione lungo la
+circonferenza varia la fase $\omega$.
+
+Partendo dal punto $z=1$, corrispondente a $\omega=0$, muovendosi in
+senso antiorario la frequenza $\omega$ aumenta fino a raggiungere
+$\pi$ nel punto $z=-1$:
+
+\begin{equation}
+    0 \leq \omega \leq \pi.
+\end{equation}
+
+Muovendosi invece in senso orario, la frequenza assume valori negativi,
+da $0$ fino a $-\pi$:
+
+\begin{equation}
+    -\pi \leq \omega \leq 0.
+\end{equation}
+
+La variabile $z$ generalizza il concetto di frequenza, permettendo di considerare
+anche un fattore di crescita o attenuazione del segnale.
+
+Il dominio della variabile $z$ è il piano complesso.
+
+La trasformata Z è una serie infinita di potenze. I valori di $z$ per i quali
+la serie converge costituiscono la \textbf{regione di convergenza} (ROC).
+
+La ROC è quindi definita come l'insieme dei valori di $z$ per i quali la serie
+
+\begin{equation}
+    \sum_{n=-\infty}^{+\infty} x[n]z^{-n}
+\end{equation}
+
+converge ad un valore finito.
+
+All'interno della regione di convergenza, la trasformata Z $X(z)$ è una funzione
+analitica di $z$, cioè infinitamente derivabile rispetto alla variabile complessa $z$.
+
+\subsection{Condizioni di esistenza}
+
+Possiamo mettere in relazione la trasformata Z con la DTFT considerando la
+rappresentazione polare della variabile complessa:
+
+\begin{equation}
+    z = \rho e^{j\omega}.
+\end{equation}
+
+Sostituendo tale espressione nella definizione della trasformata Z si ottiene:
+
+\begin{align}
+    X(z)
+    &=
+    \sum_{n=-\infty}^{+\infty} x[n]z^{-n}
+    \\
+    &=
+    \sum_{n=-\infty}^{+\infty}
+    x[n](\rho e^{j\omega})^{-n}
+    \\
+    &=
+    \sum_{n=-\infty}^{+\infty}
+    x[n]\rho^{-n}e^{-j\omega n}.
+\end{align}
+
+Si può quindi definire la sequenza
+
+\begin{equation}
+    x_\rho[n] = x[n]\rho^{-n},
+\end{equation}
+
+ottenendo:
+
+\begin{equation}
+    X(\rho e^{j\omega})
+    =
+    \sum_{n=-\infty}^{+\infty}
+    x_\rho[n]e^{-j\omega n}.
+\end{equation}
+
+L'espressione ottenuta è la DTFT della sequenza $x_\rho[n]$.
+
+Affinché tale DTFT sia garantita esistente e finita, è sufficiente che la sequenza
+$x_\rho[n]$ sia assolutamente sommabile, ossia:
+
+\begin{equation}
+    \sum_{n=-\infty}^{+\infty}
+    |x_\rho[n]| < \infty.
+\end{equation}
+
+Sostituendo $x_\rho[n] = x[n]\rho^{-n}$ si ottiene:
+
+\begin{equation}
+    \boxed{
+    \sum_{n=-\infty}^{+\infty}
+    |x[n]|\rho^{-n} < \infty
+    }
+\end{equation}
+
+Questa condizione corrisponde alla convergenza assoluta della trasformata Z
+sulla circonferenza di raggio $\rho$ del piano complesso:
+
+\begin{equation}
+    |z| = \rho.
+\end{equation}
+
+Di conseguenza, la regione di convergenza della trasformata Z è costituita
+dall'insieme dei valori di $\rho$ per i quali la precedente condizione è verificata.\\
+Quindi la trasformata Z non dipende da $\omega$, ma solo da $\rho$.
+
+\subsection{ROC}
+
+La regione di convergenza (ROC) della trasformata Z dipende solamente
+dal modulo $\rho$ della variabile complessa $z$ e non dalla fase $\omega$.
+
+Ponendo
+
+\begin{equation}
+    z = \rho e^{j\omega},
+\end{equation}
+
+si ha:
+
+\begin{equation}
+    \boxed{
+    X(z)
+    =
+    \sum_{n=-\infty}^{+\infty} x[n]z^{-n}
+    =
+    \sum_{n=-\infty}^{+\infty}
+    x[n]\rho^{-n}e^{-j\omega n}
+    }
+\end{equation}
+
+La condizione di convergenza assoluta è quindi:
+
+\begin{equation}
+    \sum_{n=-\infty}^{+\infty}
+    |x[n]|\rho^{-n}<\infty.
+\end{equation}
+
+Poiché tale condizione dipende solamente da $\rho = |z|$, la ROC è
+costituita da regioni del piano complesso delimitate da circonferenze
+centrare nell'origine.
+
+Ponendo $\rho=1$ si ottiene la circonferenza unitaria:
+
+\begin{equation}
+    z=e^{j\omega},
+    \qquad |z|=1,
+\end{equation}
+
+e la trasformata Z diventa:
+
+\begin{equation}
+    X(e^{j\omega})
+    =
+    \sum_{n=-\infty}^{+\infty}
+    x[n]e^{-j\omega n},
+\end{equation}
+
+che coincide con la DTFT di $x[n]$:
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{images/DTFT_Z.png}
+    \caption{Rappresentazione della trasformata Z e della DTFT.}
+\end{figure}
+Quindi, un certo valore di frequenza della DTFT corrisponde ad un
+certo punto della trasformata Z sulla circonferenza unitaria del
+piano complesso.
+
+Quando studiamo la componente continua di un segnale, ci interessa
+la frequenza $\omega=0$. Dalla rappresentazione polare della variabile
+complessa:
+
+\begin{equation}
+    z = \rho e^{j\omega}
+\end{equation}
+
+si ha:
+
+\begin{equation}
+    \omega = 0
+    \quad\Rightarrow\quad
+    z = \rho.
+\end{equation}
+
+Sulla circonferenza unitaria $\rho=1$, quindi:
+
+\begin{equation}
+    \omega=0
+    \quad\Rightarrow\quad
+    z=1.
+\end{equation}
+
+Pertanto, il valore della trasformata Z nel punto $z=1$ corrisponde
+al valore della DTFT alla frequenza $\omega=0$:
+
+\begin{equation}
+    \boxed{
+    X(1)=X(e^{j0})
+    }
+\end{equation}
+
+che rappresenta la componente continua del segnale.
+
+\subsubsection{ROC per la sequenza delta}
+
+Preso l'impulso $x[n]=\delta[n]$, la sua trasformata Z è data da:
+
+\begin{equation}
+    X(z)
+    =
+    \sum_{n=-\infty}^{+\infty}
+    \delta[n]z^{-n}
+    =
+    1.
+\end{equation}
+
+in quanto la delta di Kronecker è nulla per ogni $n\neq 0$ e vale $1$ per $n=0$.\\
+
+La trasformata converge per ogni valore finito di $z$, compreso
+$z=0$. Pertanto, la ROC è costituita da tutto il piano complesso:
+
+\begin{equation}
+    \boxed{\mathrm{ROC}: \quad 0 \leq |z| < +\infty}
+\end{equation}
+
+\subsubsection{ROC per una sequenza bilatera}
+
+Presa la sequenza bilatera limitata:
+
+\begin{equation}
+    x[n] = 2\delta[n+1] + \delta[n] + 4\delta[n-2]
+\end{equation}
+
+la sua trasformata Z è data da:
+
+\begin{align}
+    X(z)
+    &=
+    \sum_{n=-\infty}^{+\infty}
+    \left(
+        2\delta[n+1] + \delta[n] + 4\delta[n-2]
+    \right)z^{-n}
+    \\
+    &=
+    2 \sum_{n=-\infty}^{+\infty}
+        \delta[n+1] z^{-n} +  
+    \sum_{n=-\infty}^{+\infty}
+        \delta[n] z^{-n} + 
+    4 \sum_{n=-\infty}^{+\infty}
+        \delta[n-2] z^{-n}
+    \\
+    &=
+    2z^{-(-1)} + z^{-0} + 4z^{-2}
+    \\
+    &=
+    2z + 1 + \frac{4}{z^2}.
+\end{align}
+
+Essendo una sequenza finita, la trasformata Z converge per ogni
+valore di $z$ diverso da zero. Pertanto, la regione di convergenza è:
+
+\begin{equation}
+    \boxed{
+        \mathrm{ROC}: |z| > 0
+    }
+\end{equation}
+
+ossia tutto il piano complesso esclusa l'origine.\\
+\paragraph{Blocchi di ritardo e anticipo}
+
+Il simbolo $z$ presente nei diagrammi a blocchi deriva dalla
+trasformata Z.
+
+Un singolo blocco di ritardo $z^{-1}$ corrisponde ad un ritardo
+di un campione:
+
+\begin{center}
+\begin{tikzpicture}[>=stealth]
+    \node (x) at (0,0) {$x[n]$};
+    \node[draw, rectangle, minimum width=1.5cm, minimum height=0.8cm]
+        (delay) at (2.2,0) {$z^{-1}$};
+    \node (y) at (4.4,0) {$x[n-1]$};
+
+    \draw[->] (x) -- (delay);
+    \draw[->] (delay) -- (y);
+\end{tikzpicture}
+\end{center}
+
+Infatti:
+
+\begin{equation}
+    z^{-1}x[n] \quad\longleftrightarrow\quad x[n-1].
+\end{equation}
+
+Analogamente, un singolo blocco di anticipo $z$ corrisponde ad un
+anticipo di un campione:
+
+\begin{center}
+\begin{tikzpicture}[>=stealth]
+    \node (x) at (0,0) {$x[n]$};
+    \node[draw, rectangle, minimum width=1.5cm, minimum height=0.8cm]
+        (advance) at (2.2,0) {$z$};
+    \node (y) at (4.4,0) {$x[n+1]$};
+
+    \draw[->] (x) -- (advance);
+    \draw[->] (advance) -- (y);
+\end{tikzpicture}
+\end{center}
+
+Infatti:
+
+\begin{equation}
+    zx[n] \quad\longleftrightarrow\quad x[n+1].
+\end{equation}
+
+In generale, un blocco $z^{-k}$ introduce un ritardo di $k$ campioni:
+
+\begin{center}
+\begin{tikzpicture}[>=stealth]
+    \node (x) at (0,0) {$x[n]$};
+    \node[draw, rectangle, minimum width=1.5cm, minimum height=0.8cm]
+        (delay) at (2.2,0) {$z^{-k}$};
+    \node (y) at (4.4,0) {$x[n-k]$};
+
+    \draw[->] (x) -- (delay);
+    \draw[->] (delay) -- (y);
+\end{tikzpicture}
+\end{center}
+
+Ad esempio, per $k=2$:
+
+\begin{center}
+\begin{tikzpicture}[>=stealth]
+    \node (x) at (0,0) {$x[n]$};
+    \node[draw, rectangle, minimum width=1.5cm, minimum height=0.8cm]
+        (delay) at (2.2,0) {$z^{-2}$};
+    \node (y) at (4.4,0) {$x[n-2]$};
+
+    \draw[->] (x) -- (delay);
+    \draw[->] (delay) -- (y);
+\end{tikzpicture}
+\end{center}
+
+e quindi:
+
+\begin{equation}
+    z^{-2}x[n] \quad\longleftrightarrow\quad x[n-2].
+\end{equation}
+
+tuttavia di norma blocchi con n > 1 vengono scomposti in più blocchi di ritardo unitario, 
+in modo da ottenere un diagramma a blocchi più chiaro e leggibile:
+\begin{center}
+\begin{tikzpicture}[>=stealth]
+    \node (x) at (0,0) {$x[n]$};
+
+    \node[draw, rectangle, minimum width=1.5cm, minimum height=0.8cm]
+        (delay1) at (2,0) {$z^{-1}$};
+
+    \node[draw, rectangle, minimum width=1.5cm, minimum height=0.8cm]
+        (delay2) at (4.5,0) {$z^{-1}$};
+
+    \node (y) at (6.8,0) {$x[n-2]$};
+
+    \draw[->] (x) -- (delay1);
+    \draw[->] (delay1) -- (delay2);
+    \draw[->] (delay2) -- (y);
+\end{tikzpicture}
+\end{center}
+
+I due blocchi di ritardo in cascata introducono complessivamente un
+ritardo di due campioni:
+
+\begin{equation}
+    z^{-1}z^{-1}x[n]
+    =
+    z^{-2}x[n]
+    \quad\longleftrightarrow\quad
+    x[n-2].
+\end{equation}
+
+\subsubsection{ROC per la sequenza gradino unitario}
+
+Preso il gradino unitario $x[n]=u[n]$, si tratta di una sequenza
+infinita, non limitata e causale. Per definizione:
+
+\begin{equation}
+    u[n] =
+    \begin{cases}
+        1, & n\geq 0\\
+        0, & n<0
+    \end{cases}
+\end{equation}
+
+La sua trasformata Z è quindi:
+
+\begin{align}
+    X(z)
+    &=
+    \sum_{n=-\infty}^{+\infty} u[n]z^{-n}
+    \\
+    &=
+    \sum_{n=0}^{+\infty} z^{-n}
+    \\
+    &=
+    \sum_{n=0}^{+\infty} \left(z^{-1}\right)^n
+    \\
+    &=
+    1+z^{-1}+z^{-2}+\cdots
+    \\
+    &=
+    \frac{1}{1-z^{-1}}.
+\end{align}
+Si tratta di una serie geometrica di ragione q = $z^{-1}$:
+\begin{equation}
+    X(z)
+    =
+    \sum_{n=-\infty}^{+\infty} q^{n}
+\end{equation}
+che converge quando:
+
+\begin{equation}
+    |z^{-1}| = q  < 1
+\end{equation}
+
+ossia:
+
+\begin{equation}
+    |z|>1.
+\end{equation}
+
+Pertanto:
+
+\begin{equation}
+    \boxed{
+        X(z)=\frac{1}{1-z^{-1}}
+    }
+\end{equation}
+
+con regione di convergenza:
+
+\begin{equation}
+    \boxed{
+        \mathrm{ROC}: |z|>1
+    }
+\end{equation}
+quindi non solo escludiamo $-\infty$, $+\infty$ e il punto $z=0$, 
+ma anche la circonferenza unitaria $|z|=1$.
+
+\subsubsection{ROC per la sequenza gradino unitario anticausale}
+
+Preso il gradino unitario anticausale $x[n]=-u[-n-1]$, si tratta di una
+sequenza infinita, non limitata e anticausale.
+
+La sua trasformata Z è quindi:
+
+\begin{align}
+    X(z)
+    &=
+    \sum_{n=-\infty}^{+\infty}
+    -u[-n-1]z^{-n}
+    \\
+    &=
+    -\sum_{n=-\infty}^{+\infty}
+    u[-n-1]z^{-n}
+    \\
+    &=
+    -\sum_{n=-\infty}^{-1} z^{-n}
+    \\
+    &\overset{m=-n}{=}
+    -\sum_{m=+\infty}^{1} z^m
+    \\
+    &=
+    -\sum_{m=1}^{+\infty} z^m
+    \\
+    &=
+    -(z+z^2+z^3+\cdots)
+    \\
+    &=
+    -\frac{z}{1-z}
+    \\
+    &=
+    \frac{1}{1-z^{-1}}.
+\end{align}
+
+Nel passaggio precedente è stato effettuato il cambio di variabile:
+
+\begin{equation}
+    m=-n.
+\end{equation}
+
+Di conseguenza, gli estremi della sommatoria cambiano nel seguente modo:
+
+\begin{equation}
+    n=-\infty
+    \quad\Rightarrow\quad
+    m=+\infty
+\end{equation}
+
+e
+
+\begin{equation}
+    n=-1
+    \quad\Rightarrow\quad
+    m=1.
+\end{equation}
+
+Pertanto:
+
+\begin{equation}
+    -\sum_{m=+\infty}^{1}z^m
+    =
+    -\sum_{m=1}^{+\infty}z^m.
+\end{equation}
+
+Si tratta di una serie geometrica di ragione $z$, che converge quando:
+
+\begin{equation}
+    |z|<1.
+\end{equation}
+
+Pertanto:
+
+\begin{align}
+    X(z)
+    &=
+    -\frac{z}{1-z}
+    \\
+    &=
+    \frac{1}{1-z^{-1}}.
+\end{align}
+
+Quindi:
+
+\begin{equation}
+    \boxed{
+        X(z)=\frac{1}{1-z^{-1}}
+    }
+\end{equation}
+
+con regione di convergenza:
+
+\begin{equation}
+    \boxed{
+        \mathrm{ROC}: |z|<1
+    }
+\end{equation}
+
+\subsubsection{Osservazioni}
+Poniamo alcune osservazioni:
+\begin{itemize}
+
+    \item La trasformata Z definisce una relazione biunivoca tra la sequenza
+    $x[n]$ e una funzione della variabile complessa $z$.
+
+    \item La biunivocità è garantita solo specificando, oltre all'espressione
+    analitica della trasformata $X(z)$, anche la relativa regione di convergenza
+    (ROC).
+
+    \item Esistono relazioni specifiche tra la tipologia di una generica
+    sequenza $x[n]$ e la ROC della relativa trasformata Z.
+
+    \begin{itemize}
+        \item Le sequenze \textbf{bilatere} hanno supporto che si estende sia
+        su istanti di tempo discreto negativi ($n<0$), sia su istanti positivi
+        ($n>0$).
+
+        \item Le sequenze \textbf{causali} possiedono coefficienti
+        identicamente nulli per gli istanti di tempo negativi ($n<0$).
+
+        \item Le sequenze \textbf{anticausali} possiedono coefficienti
+        identicamente nulli per gli istanti di tempo positivi ($n>0$).
+    \end{itemize}
+
+\end{itemize}
+
+\subsection{Sequenze finite}
+Le sequenze con supporto finito sono segnali a tempo discreto che possiedono
+un numero finito di coefficienti non nulli.\\
+Queste sequenze ammettono sempre una trasformata X(z) esprimibile in forma chiusa,
+come un polinomio composto da un numero finito di variabili del tipo $z^{k}$ e $z^{-k}$, 
+con $k$ intero:
+\begin{equation}
+    X(z)
+    =
+    \sum_{n=-M}^{L} x[n]z^{-n}
+\end{equation}
+e la loro regione di convergenza è costituita da tutto il piano complesso eccetto
+l'origine se esistono termini del tipo  $z^{-k}$ con k>0, oppure eccetto l'infinito
+se esistono termini del tipo $z^{k}$ con k > 0.\\
+\subsubsection{ROC per sequenze finite}
+Graficamente la ROC per sequenze finite può essere rappresentata come segue:
+\begin{itemize}
+    \item Per segnali di durata finita bilateri è l’intero piano
+        complesso zeta tranne i punti 0 e $\infty$
+        \begin{figure}[H]
+            \centering
+            \includegraphics[width=0.6\textwidth]{images/ROC_b.png}
+            \caption{ROC per sequenze finite bilateri.}
+        \end{figure}
+    \item Se la sequenza è finita e causale, è l’intero piano
+        complesso zeta tranne il punto 0
+        \begin{figure}[H]
+            \centering
+            \includegraphics[width=0.6\textwidth]{images/ROC_f_c.png}
+            \caption{ROC per sequenze finite causali.}
+        \end{figure}
+    \item Se la sequenza è finita e anticausale, è l’intero piano
+        complesso zeta tranne il punto $\infty$.
+        \begin{figure}[H]
+            \centering
+            \includegraphics[width=0.6\textwidth]{images/ROC_f_a.png}
+            \caption{ROC per sequenze finite anticausali.}
+        \end{figure}
+    \end{itemize}
+
+\subsubsection{Poli e zeri di una sequenza finita}
+
+Prendiamo una sequenza finita causale:
+
+\begin{equation}
+    x[n] = \alpha^n [u[n] - u[n-N]]
+\end{equation}
+
+dove $N$ è un intero positivo e $\alpha$ è un parametro reale.\\\\
+
+La sua trasformata Z è data da:
+
+\begin{align}
+    X(z)
+    &=
+    \sum_{n=-\infty}^{+\infty} x[n]z^{-n}
+    \\
+    &=
+    \sum_{n=0}^{N-1} \alpha^n z^{-n}
+    \\
+    &=
+    \sum_{n=0}^{N-1} \left(\alpha z^{-1}\right)^n
+    \\
+    &=
+    1+\alpha z^{-1}+\alpha^2z^{-2}
+    +\cdots+\alpha^{N-1}z^{-(N-1)}
+    \\
+    &=
+    \frac{1-\alpha^N z^{-N}}
+         {1-\alpha z^{-1}}.
+\end{align}
+
+Essendo una sequenza finita, la trasformata Z converge per ogni
+valore di $z$ diverso da zero. Pertanto, la regione di convergenza è:
+
+\begin{equation}
+    \boxed{\mathrm{ROC}: |z|>0}
+\end{equation}
+
+Per individuare poli e zeri, moltiplichiamo numeratore e denominatore
+per $z^N$:
+
+\begin{align}
+    X(z)
+    &=
+    \frac{z^N-\alpha^N}
+         {z^N-\alpha z^{N-1}}
+    \\
+    &=
+    \frac{z^N-\alpha^N}
+         {z^{N-1}(z-\alpha)}.
+\end{align}
+
+Il polinomio di ordine $N$
+
+\begin{equation}
+    z^N-\alpha^N
+\end{equation}
+
+al numeratore possiede $N$ zeri disposti uniformemente su una
+circonferenza di raggio $|\alpha|$.
+
+Le radici del polinomio si trovano nelle pulsazioni complesse:
+
+\begin{equation}
+    z_k
+    =
+    \alpha e^{j\frac{2\pi k}{N}},
+    \qquad
+    k=0,1,\ldots,N-1.
+\end{equation}
+
+Tra queste radici, per $k=0$ si ottiene:
+
+\begin{equation}
+    z_0=\alpha.
+\end{equation}
+
+Tale zero viene compensato dal fattore $(z-\alpha)$ presente al
+denominatore:
+
+\begin{align}
+    X(z)
+    &=
+    \frac{
+        (z-\alpha)
+        \displaystyle\sum_{k=0}^{N-1}
+        z^{N-1-k}\alpha^k
+    }
+    {z^{N-1}(z-\alpha)}
+    \\
+    &=
+    \frac{
+        \displaystyle\sum_{k=0}^{N-1}
+        z^{N-1-k}\alpha^k
+    }
+    {z^{N-1}}.
+\end{align}
+
+La radice $z=\alpha$ del denominatore è quindi fittizia e viene
+compensata dallo zero del numeratore nella medesima posizione.
+
+La trasformata $X(z)$ possiede pertanto un polo di ordine $N-1$
+nell'origine e $N-1$ zeri:
+
+\begin{equation}
+    \boxed{
+        z_k
+        =
+        \alpha e^{j\frac{2\pi k}{N}},
+        \qquad
+        k=1,\ldots,N-1
+    }
+\end{equation}
+
+e
+
+\begin{equation}
+    \boxed{
+        z=0
+        \qquad
+        \text{polo di ordine }N-1.
+    }
+\end{equation}
+Ponendo $N=8$, la trasformata presenta un polo di ordine $7$
+nell'origine e $7$ zeri disposti uniformemente su una circonferenza
+di raggio $|\alpha|$.
+
+La disposizione di poli e zeri è quindi la seguente:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{images/poli_zeri.png}
+    \caption{Disposizione di poli e zeri della trasformata Z di una sequenza finita causale.}
+\end{figure}
+
+dove una soluzione reale positiva $\alpha$ corrisponde ad uno zero sulla semiasse reale positivo, 
+mentre una soluzione reale negativa $-\alpha$ corrisponde ad uno zero sulla semiasse reale negativo.
+Le altre soluzioni complesse coniugate, ossia hanno stessa parte reale e parte immaginaria
+con segno opposto e sono disposte simmetricamente rispetto all'asse reale.
+
+\subsection{Sequenze infinite}
+
+Le sequenze $x[n]$ illimitate sono segnali a tempo discreto che
+possiedono un supporto temporale infinito.
+
+Per le sequenze causali, la regione di convergenza è del tipo:
+
+\begin{equation}
+    \boxed{|z|> d_M}
+\end{equation}
+
+dove $\rho_M$ è il modulo del polo più distante dall'origine $z=0$.
+
+Ad esempio, per il gradino unitario causale:
+
+\begin{equation}
+    x[n]=u[n]
+\end{equation}
+
+si ha:
+
+\begin{equation}
+    X(z)
+    =
+    \sum_{n=0}^{+\infty}z^{-n}
+    =
+    \frac{1}{1-z^{-1}}
+\end{equation}
+
+con:
+
+\begin{equation}
+    \boxed{\mathrm{ROC}: |z|>1}
+\end{equation}
+
+Per le sequenze anticausali, la regione di convergenza è invece del tipo:
+
+\begin{equation}
+    \boxed{|z|<d_m}
+\end{equation}
+
+dove $\rho_m$ è il modulo del polo più vicino all'origine $z=0$.
+
+Ad esempio, per il gradino unitario anticausale:
+
+\begin{equation}
+    x[n]=-u[-n-1]
+\end{equation}
+
+si ha:
+
+\begin{equation}
+    X(z)
+    =
+    \frac{1}{1-z^{-1}}
+\end{equation}
+
+con:
+
+\begin{equation}
+    \boxed{\mathrm{ROC}: |z|<1}
+\end{equation}
+
+\begin{center}
+    \boxed{\text{Per definizione, la regione di convergenza non può contenere poli.
+}}
+\end{center}
+
+\subsubsection{ROC per sequenze infinite}
+DI seguito sono riportate le ROC per sequenze infinite causali e anticausali:
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth, trim = 0 0 0 5, clip]{images/ROC_inf.png}
+    \caption{ROC per sequenze infinite causali e anticausali.}
+\end{figure}
+
+\begin{itemize}
+    \item \textbf{Caso (a) - Sequenza Causale ($x(n) = u(n)$):}
+    \begin{itemize}
+        \item \textbf{Espressione:} $X(z) = \sum_{n=0}^{+\infty} z^{-n} = \frac{1}{1 - z^{-1}} = \frac{z}{z - 1}$
+        \item \textbf{Condizione di convergenza:} Serie geometrica di ragione $q = z^{-1}$, convergente per $|z^{-1}| < 1 \implies |z| > 1$
+        \item \textbf{ROC:} Esterno del cerchio di raggio $d_M = 1$, ossia $|z| > d_M$
+    \end{itemize}
+
+    \item \textbf{Caso (b) - Sequenza Anticausale ($x(n) = -u(-n-1)$):}
+    \begin{itemize}
+        \item \textbf{Espressione:} $X(z) = \sum_{n=-\infty}^{-1} -z^{-n} = -z \sum_{k=0}^{+\infty} z^k = \frac{z}{z - 1}$
+        \item \textbf{Condizione di convergenza:} Serie geometrica di ragione $q = z$, convergente per $|z| < 1$
+        \item \textbf{ROC:} Interno del cerchio di raggio $d_m = 1$, ossia $|z| < d_m$
+    \end{itemize}
+
+    \item \textbf{Caso (c) - Sequenza Bilatera ($x(n)$ con componenti per $n \ge 0$ e $n < 0$):}
+    \begin{itemize}
+        \item \textbf{Espressione:} $X(z) = \sum_{n=0}^{+\infty} x_1(n) z^{-n} + \sum_{n=-\infty}^{-1} x_2(n) z^{-n}$
+        \item \textbf{Condizione di convergenza:} Intersezione tra la regione causale ($|z| > d_M$) e quella anticausale ($|z| < d_m$)
+        \item \textbf{ROC:} Corona circolare $d_M < |z| < d_m$ (con la condizione di esistenza $d_M < d_m$)
+    \end{itemize}
+\end{itemize}
+
+\subsubsection{Esempio: sequenza infinita causale}
+
+Consideriamo la sequenza:
+
+\begin{equation}
+    x[n]=\left(\frac{1}{2}\right)^n u[n].
+\end{equation}
+
+La sua trasformata Z è:
+
+\begin{align}
+    X(z)
+    &=
+    \sum_{n=0}^{+\infty}
+    \left(\frac{1}{2}\right)^n z^{-n}
+    \\
+    &=
+    \sum_{n=0}^{+\infty}
+    \left(\frac{1}{2}z^{-1}\right)^n.
+\end{align}
+
+Si tratta di una serie geometrica infinita di ragione:
+
+\begin{equation}
+    q=\frac{1}{2}z^{-1}.
+\end{equation}
+
+La serie geometrica converge quando:
+
+\begin{equation}
+    |q|<1,
+\end{equation}
+
+quindi:
+
+\begin{equation}
+    \left|\frac{1}{2}z^{-1}\right|<1.
+\end{equation}
+
+Poiché:
+
+\begin{equation}
+    \frac{1}{2|z|}<1,
+\end{equation}
+
+si ottiene:
+
+\begin{equation}
+    |z|>\frac{1}{2}.
+\end{equation}
+
+Pertanto:
+
+\begin{equation}
+    \boxed{
+        \mathrm{ROC}: |z|>\frac{1}{2}
+    }
+\end{equation}
+
+e la trasformata Z è:
+
+\begin{equation}
+    \boxed{
+        X(z)
+        =
+        \frac{1}{1-\frac{1}{2}z^{-1}}
+    }.
+\end{equation}
+
+\subsection{Trasformata Z razionale}
