@@ -988,4 +988,616 @@ e la trasformata Z è:
     }.
 \end{equation}
 
-\subsection{Trasformata Z razionale}
+\subsection{Trasformata Zeta razionale}
+
+Nei casi pratici di interesse, la funzione $X(z)$ può essere espressa come il rapporto tra due polinomi nella variabile $z^{-1}$:
+
+\begin{equation}
+    X(z)
+    =
+    \frac{N(z)}{D(z)}
+    =
+    \frac{b_0+b_1z^{-1}+\cdots+b_Mz^{-M}}
+         {a_0+a_1z^{-1}+\cdots+a_Nz^{-N}}.
+\end{equation}
+
+In particolare, $N(z)$ e $D(z)$ sono polinomi nella variabile $z^{-1}$ di grado $p_n$ e $p_d$, rispettivamente. Pertanto,
+
+\begin{equation}
+    p_n=M,
+    \qquad
+    p_d=N.
+\end{equation}
+
+I coefficienti $b_k$ rappresentano i coefficienti del polinomio al numeratore, mentre i coefficienti $a_k$ rappresentano quelli del polinomio al denominatore.
+
+Gli \textbf{zeri} della funzione $X(z)$ sono i valori di $z$ per i quali il numeratore si annulla, cioè
+
+\begin{equation}
+    N(z)=0,
+\end{equation}
+
+purché tali valori non siano contemporaneamente radici del denominatore dopo eventuali semplificazioni. In corrispondenza di uno zero, infatti, la funzione $X(z)$ si annulla:
+
+\begin{equation}
+    X(z)=0.
+\end{equation}
+
+Nell'intorno di uno zero, il modulo della funzione assume valori piccoli e, avvicinandosi allo zero, tende a zero:
+
+\begin{equation}
+    |X(z)| \rightarrow 0.
+\end{equation}
+
+I \textbf{poli} della funzione $X(z)$, invece, sono i valori di $z$ per i quali il denominatore si annulla, cioè
+
+\begin{equation}
+    D(z)=0,
+\end{equation}
+
+sempre considerando la funzione nella sua forma semplificata. In corrispondenza di un polo, il denominatore tende a zero mentre il numeratore rimane non nullo; di conseguenza, la funzione diverge. Pertanto, avvicinandosi a un polo, il modulo della funzione tende all'infinito:
+
+\begin{equation}
+    |X(z)| \rightarrow \infty.
+\end{equation}
+
+Gli zeri e i poli costituiscono quindi elementi fondamentali per descrivere il comportamento della trasformata Zeta nel piano complesso: gli zeri individuano le posizioni in cui $X(z)$ si annulla, mentre i poli individuano le posizioni in cui $X(z)$ diverge.\\
+I coefficenti $a_d$ e $b_n$ seguono la stessa
+formulazione delle equazioni alle differenze lineari a coefficienti costanti.\\
+
+Esprimendo in termini di potenze positive di z
+e fattorizzando i due polinomi in termini delle
+rispettive radici elementari, si ottiene:
+\begin{equation}
+    X(z) = \frac{b_0}{a_0} (z^{p_d-p_n}) +
+    \frac
+    {\prod_{i=1}^{p_n} (z-c_i)}
+    {\prod_{i=1}^{p_d} (z-d_i)}
+\end{equation}
+dove:
+\begin{itemize}
+    \item I coefficienti $c_i \ \forall i=1,\ldots,p_n$ rappresentano le radici del polinomio al numeratore, ossia gli zeri della funzione $X(z)$.
+    \item I coefficienti $d_i \ \forall i=1,\ldots,p_d$ rappresentano le radici del polinomio al denominatore, ossia i poli della funzione $X(z)$.
+    \item Ci sono $p_n-p_d$ poli nell'origine se $p_n>p_d$, oppure $p_d-p_n$ zeri nell'origine se $p_d>p_n$.
+\end{itemize}
+Abbiamo visto che i sistemi LTI a tempo discreto possono essere descritti
+da equazioni alle differenze lineari a coefficienti costanti:
+
+\begin{equation}
+\begin{aligned}
+    y[n] ={}&
+    -a_1 y[n-1] - a_2 y[n-2] - \cdots - a_M y[n-M] \\
+    &+ b_0 x[n] + b_1 x[n-1] + b_2 x[n-2]
+    + \cdots + b_N x[n-N].
+\end{aligned}
+\end{equation}
+
+Applicando la DTFT a ogni termine dell'equazione, si ottiene:
+
+\begin{equation}
+\begin{aligned}
+Y(e^{j\omega}) ={}&
+-a_1 e^{-j\omega}Y(e^{j\omega})
+-a_2 e^{-j2\omega}Y(e^{j\omega})
+-\cdots
+-a_M e^{-jM\omega}Y(e^{j\omega}) \\
+&+ b_0X(e^{j\omega})
++ b_1e^{-j\omega}X(e^{j\omega})
++ b_2e^{-j2\omega}X(e^{j\omega})
++\cdots
++ b_Ne^{-jN\omega}X(e^{j\omega}).
+\end{aligned}
+\end{equation}
+
+Ricordando la proprietà di traslazione temporale della DTFT:
+
+\begin{equation}
+    x[n-n_0]
+    \xleftrightarrow{\mathrm{DTFT}}
+    e^{-j\omega n_0}X(e^{j\omega}),
+\end{equation}
+
+si comprende quindi la presenza dei fattori $e^{-j\omega}$,
+$e^{-j2\omega}$, \ldots, $e^{-jN\omega}$ associati ai termini ritardati
+rispettivamente di $1$, $2$, \ldots, $N$ campioni.\\
+Raccogliendo tutti i termini contenenti $Y(e^{j\omega})$ e $X(e^{j\omega})$, si ottiene:
+\begin{equation}
+\begin{aligned}
+Y\left(e^{j\omega}\right)
+\Big(
+1 + a_1 e^{-j\omega}
++ a_2 e^{-j2\omega}
++ \cdots
++ a_M e^{-jM\omega}
+\Big)
+&={} \\[2mm]
+X\left(e^{j\omega}\right)
+\Big(
+b_0 + b_1 e^{-j\omega}
++ b_2 e^{-j2\omega}
++ \cdots
++ b_N e^{-jN\omega}
+\Big).
+\end{aligned}
+\end{equation}
+Poichè per il teorema della convuluzione vale:  
+\begin{equation}
+    y[n] = x[n] * h[n]
+    \quad\Longleftrightarrow\quad
+    Y(e^{j\omega}) = X(e^{j\omega})H(e^{j\omega}),
+\end{equation}
+la risposta in frequenza $H(e^{j\omega})$ del sistema LTI a tempo discreto espresso tramite le equazioni alle differenze è quindi data da:
+\begin{equation}
+    H(e^{j\omega})= \frac{Y(e^{j\omega})}{X(e^{j\omega})} = \frac{(b_0 + b_1e^{-j\omega} + \cdots + b_Ne^{-j\omega N})}{(1 + a_1e^{-j\omega} + \cdots + a_Me^{-j\omega M})}.
+\end{equation}
+per la relazione che lega la DTFT alla trasformata Z:
+\begin{equation}
+    \sum_{n=-\infty}^{+\infty} x[n] z^{-n} = \sum_{n=-\infty}^{+\infty} (x[n] \rho^{-n})e^{-j\omega n} 
+\end{equation}
+e applicando il teorema della convoluzione, si ha che la risposta del sistemaa in frequenza complessa z è data da:
+\begin{equation}
+    Y(z) = Z[x[n] * h[n]] = X(z)H(z)
+\end{equation}
+La regione di convergenza della funziona Y(z) coince, nel caso più generale possibile, quando non avvengono cancellazioni tra i poli e gli zeri in X(z) e H(z)., con l'intersezione tra le ROC di X(z) e H(z).
+
+\subsection{FIR attraverso la trasformata Z}
+
+Un sistema LTI causale e non ricorsivo di tipo FIR è descritto
+dalla seguente equazione alle differenze:
+
+\begin{equation}
+    y[n] = \sum_{k=0}^{N} b_k x[n-k].
+\end{equation}
+
+Applicando la trasformata Z ad entrambi i membri e assumendo
+condizioni iniziali nulle, si ottiene:
+
+\begin{equation}
+    Y(z) = \sum_{k=0}^{N} b_k z^{-k} X(z).
+\end{equation}
+
+Pertanto, la funzione di trasferimento del sistema è:
+
+\begin{equation}
+    \boxed{
+    H(z) = \frac{Y(z)}{X(z)}
+    = \sum_{k=0}^{N} b_k z^{-k}
+    }.
+\end{equation}
+
+Il sistema può essere rappresentato tramite il seguente
+diagramma a blocchi:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{images/FIR_z.png}
+    \caption{Diagramma a blocchi di un sistema LTI causale e non ricorsivo di tipo FIR.}
+\end{figure}
+
+Nel diagramma, i triangoli rappresentano i moltiplicatori associati
+ai coefficienti $b_k$, mentre i blocchi rettangolari rappresentano
+unità di ritardo $z^{-1}$.
+
+La funzione di trasferimento di un sistema FIR è quindi un polinomio
+nella variabile $z^{-1}$. Non essendo presenti termini dipendenti
+dall'uscita passata, il sistema è non ricorsivo.
+
+
+\subsection{IIR attraverso la trasformata Z}
+
+Un sistema LTI causale e ricorsivo di tipo IIR è descritto dalla
+seguente equazione alle differenze:
+
+\begin{equation}
+    y[n]
+    =
+    x[n]
+    -
+    \sum_{j=1}^{M} a_j y[n-j].
+\end{equation}
+
+Applicando la trasformata Z ad entrambi i membri, assumendo condizioni
+iniziali nulle, si ottiene:
+
+\begin{equation}
+    Y(z)
+    =
+    X(z)
+    -
+    \sum_{j=1}^{M} a_j z^{-j} Y(z).
+\end{equation}
+
+Portando tutti i termini contenenti $Y(z)$ al primo membro:
+
+\begin{equation}
+    Y(z)
+    \left(
+        1 + \sum_{j=1}^{M} a_j z^{-j}
+    \right)
+    =
+    X(z).
+\end{equation}
+
+Pertanto, la funzione di trasferimento del sistema è:
+
+\begin{equation}
+    \boxed{
+    H(z)
+    =
+    \frac{Y(z)}{X(z)}
+    =
+    \frac{1}
+    {1 + \displaystyle\sum_{j=1}^{M} a_j z^{-j}}
+    }.
+\end{equation}
+
+In questo caso il termine di ingresso è solamente $x[n]$ e quindi
+abbiamo un unico coefficiente al numeratore, ovvero $b_0=1$.
+Non sono infatti presenti termini ritardati dell'ingresso, come
+$x[n-1]$, $x[n-2]$, ecc.
+
+Di conseguenza, nella funzione di trasferimento il numeratore è un
+polinomio di grado zero nella variabile $z^{-1}$ e coincide con la
+costante unitaria:
+
+\begin{equation}
+    N(z) = 1.
+\end{equation}
+
+Il denominatore, invece, è un polinomio di grado $M$ nella variabile
+$z^{-1}$:
+
+\begin{equation}
+    D(z)
+    =
+    1 + a_1 z^{-1}
+    + a_2 z^{-2}
+    + \cdots
+    + a_M z^{-M}.
+\end{equation}
+
+Il termine $1$ presente nel denominatore non deriva dalla somma dei
+coefficienti $a_j$, ma dal termine $Y(z)$ corrispondente all'istante
+corrente, cioè al termine senza ritardo $z^0$. Per questo motivo il
+denominatore presenta la forma:
+
+\begin{equation}
+    D(z)
+    =
+    1 + \sum_{j=1}^{M} a_j z^{-j}.
+\end{equation}
+
+Il sistema può essere rappresentato tramite il seguente
+diagramma a blocchi:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{images/IIR_z.png}
+    \caption{Diagramma a blocchi di un sistema LTI causale e ricorsivo di tipo IIR.}
+\end{figure}
+
+Nel diagramma, i triangoli rappresentano i moltiplicatori associati
+ai coefficienti $a_j$, i quali presentano segno negativo perché il
+diagramma fa riferimento direttamente all'equazione alle differenze
+espressa in funzione di $y[n]$, e non direttamente alla funzione di
+trasferimento. In particolare, l'equazione alle differenze è:
+
+\begin{equation}
+    y[n]
+    =
+    x[n]
+    -
+    \sum_{j=1}^{M} a_j y[n-j].
+\end{equation}
+
+I blocchi rettangolari rappresentano invece unità di ritardo
+$z^{-1}$, ciascuna delle quali introduce un ritardo di un campione.
+
+A differenza di un sistema FIR, la funzione di trasferimento di un
+sistema IIR è costituita dal rapporto tra due polinomi nella variabile
+$z^{-1}$. Nel caso considerato, il numeratore è una costante unitaria,
+mentre il denominatore è associato alla parte ricorsiva del sistema e
+determina la posizione dei poli della funzione di trasferimento.
+
+In generale, gli zeri della funzione di trasferimento sono determinati
+dalle radici del polinomio al numeratore, mentre i poli sono determinati
+dalle radici del polinomio al denominatore.
+
+\subsection{LTI: caso generale}
+
+Nel caso generale, un sistema LTI può contenere sia una parte non
+ricorsiva, associata ai campioni dell'ingresso, sia una parte
+ricorsiva, associata ai campioni passati dell'uscita.
+
+La funzione di trasferimento è:
+
+\begin{equation}
+    \boxed{
+    H(z)
+    =
+    \frac{
+        b_0 + b_1 z^{-1} + \cdots + b_N z^{-N}
+    }{
+        1 + a_1 z^{-1} + \cdots + a_M z^{-M}
+    }
+    }.
+\end{equation}
+
+La parte relativa al numeratore rappresenta il sistema non ricorsivo:
+
+\begin{equation}
+    H_N(z)
+    =
+    b_0 + b_1 z^{-1} + \cdots + b_N z^{-N},
+\end{equation}
+
+mentre la parte relativa al denominatore rappresenta il sistema
+ricorsivo:
+
+\begin{equation}
+    H_R(z)
+    =
+    \frac{1}{
+        1 + a_1 z^{-1} + \cdots + a_M z^{-M}
+    }.
+\end{equation}
+
+Il sistema complessivo può quindi essere visto come la cascata delle
+due parti:
+
+\begin{equation}
+    H(z) = H_N(z)H_R(z).
+\end{equation}
+
+L'equazione alle differenze associata al sistema è:
+
+\begin{equation}
+    y[n]
+    =
+    \sum_{k=0}^{N} b_k x[n-k]
+    -
+    \sum_{j=1}^{M} a_j y[n-j].
+\end{equation}
+ed è rappresentata dal seguente diagramma a blocchi:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth, trim=0 0 0 50, clip]{images/LTI_z.png}
+    \caption{Diagramma a blocchi di un sistema LTI causale e ricorsivo di tipo generale.}
+\end{figure}
+
+\subsection{LTI e trasformata Z}
+
+La funzione di trasferimento $H(z)$ può essere espressa in termini
+delle radici del polinomio al numeratore e del polinomio al
+denominatore, ossia in termini degli zeri e dei poli della funzione
+di trasferimento:
+
+\begin{equation}
+    H(z)
+    =
+    \frac{b_0}{a_0}
+    z^{p_d-p_n}
+    \frac{
+        \displaystyle\prod_{i=1}^{p_n}(z-c_i)
+    }{
+        \displaystyle\prod_{i=1}^{p_d}(z-d_i)
+    }.
+\end{equation}
+
+La risposta di un sistema LTI viene analizzata attraverso la posizione
+dei poli e degli zeri della funzione di trasferimento $H(z)$ e
+attraverso la regione di convergenza (ROC).
+
+Consideriamo il seguente sistema LTI:
+
+\begin{equation}
+    H(z)
+    =
+    \frac{1}{1-az^{-1}}
+    =
+    \frac{z}{z-a}.
+\end{equation}
+
+La funzione di trasferimento presenta quindi un polo in:
+
+\begin{equation}
+    z=a,
+\end{equation}
+
+e uno zero in:
+
+\begin{equation}
+    z=0.
+\end{equation}
+
+La regione di convergenza si ottiene imponendo la condizione di
+convergenza:
+
+\begin{equation}
+    |az^{-1}| < 1.
+\end{equation}
+
+Da cui:
+
+\begin{equation}
+    |z| > |a|.
+\end{equation}
+
+La ROC è quindi la regione esterna alla circonferenza di raggio
+$|a|$ e, in particolare, non contiene il polo $z=a$.
+
+Consideriamo ora diversi valori del parametro $a$.
+
+\subsubsection{Caso 1: $a>0$}
+
+In questo caso il polo $z=a$ si trova sull'asse reale positivo. La regione di convergenza è
+
+\begin{equation}
+|z|>|a|.
+\end{equation}
+
+Osservando l'immagine delle ROC al variare di $a$:
+
+
+\begin{enumerate}
+
+\item In questo caso $a=\frac{1}{2}$, quindi il polo si trova all'interno del cerchio unitario, sull'asse reale positivo. La ROC è quindi esterna al cerchio di raggio $\frac{1}{2}$ e contiene il cerchio unitario. La successione è positiva e tende a zero per $n\to\infty$.
+
+\item In questo caso $a=1$, quindi il polo si trova sul cerchio unitario, nel punto $z=1$. La ROC è quindi esterna al cerchio di raggio $1$ e non contiene il cerchio unitario. La successione è costante e vale $1$ per ogni $n\geq0$.
+
+\item In questo caso $a=\frac{3}{2}$, quindi il polo si trova all'esterno del cerchio unitario, sull'asse reale positivo. La ROC è quindi esterna al cerchio di raggio $\frac{3}{2}$ e non contiene il cerchio unitario. La successione è positiva e diverge per $n\to\infty$.
+
+\end{enumerate}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth, trim=0 10 0 0, clip]{images/LTI_a_pos.png}
+\caption{ROC al variare di $a>0$.}
+\end{figure}
+
+\subsubsection{Caso 2: $a<0$}
+
+In questo caso il polo $z=a$ si trova sull'asse reale negativo. Anche in questo caso la regione di convergenza è
+
+\begin{equation}
+|z|>|a|.
+\end{equation}
+
+Osservando l'immagine delle ROC al variare di $a$:
+
+\begin{enumerate}
+
+\item In questo caso $a=-\frac{1}{2}$, quindi il polo si trova all'interno del cerchio unitario, sull'asse reale negativo. La ROC è quindi esterna al cerchio di raggio $\frac{1}{2}$ e contiene il cerchio unitario. La successione parte dal valore $1$ per $n=0$, assume valori alternativamente positivi e negativi e tende a zero per $n\to\infty$.
+
+\item In questo caso $a=-1$, quindi il polo si trova sul cerchio unitario, nel punto $z=-1$. La ROC è quindi esterna al cerchio di raggio $1$ e non contiene il cerchio unitario. La successione assume alternativamente i valori $1$ e $-1$ e continua a oscillare per $n\to\infty$, senza convergere.
+
+\item In questo caso $a=-\frac{3}{2}$, quindi il polo si trova all'esterno del cerchio unitario, sull'asse reale negativo. La ROC è quindi esterna al cerchio di raggio $\frac{3}{2}$ e non contiene il cerchio unitario. La successione assume valori alternativamente positivi e negativi, con ampiezza crescente, e diverge per $n\to\infty$.
+
+\end{enumerate}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{images/LTI_a_neg.png}
+\caption{ROC al variare di $a<0$.}
+\end{figure}
+
+In entrambi i casi, il valore assoluto di $a$ determina la distanza del polo dall'origine, mentre il segno di $a$ determina la posizione del polo sull'asse reale. In particolare, per $a>0$ il polo si trova sull'asse reale positivo, mentre per $a<0$ si trova sull'asse reale negativo.
+
+\subsubsection{Caso 3: $a=\cos\left(4\pi\frac{n}{4}\right)$}
+
+In questo caso il sistema presenta una risposta oscillatoria. A differenza dei casi precedenti, la funzione di trasferimento è caratterizzata dalla presenza di due poli complessi coniugati e di due zeri.
+
+La presenza dei poli complessi coniugati è legata al fatto che la successione contiene una componente cosinusoidale. Utilizzando la formula di Eulero, infatti, il coseno può essere espresso come combinazione di due esponenziali complessi coniugati. Di conseguenza, nel piano $z$ compaiono due poli complessi coniugati, simmetrici rispetto all'asse reale.
+
+La funzione di trasferimento presenta quindi:
+
+\begin{itemize}
+
+\item due poli complessi coniugati;
+
+\item due zeri;
+
+\item una risposta temporale di tipo oscillatorio.
+
+\end{itemize}
+
+I due poli complessi coniugati possono essere rappresentati nella forma
+
+\begin{equation}
+p_{1,2}=\rho e^{\pm j\theta},
+\end{equation}
+
+dove $\rho$ rappresenta il modulo dei poli, ovvero la loro distanza dall'origine, mentre $\theta$ rappresenta l'angolo dei poli rispetto all'asse reale positivo.
+
+La regione di convergenza è determinata dal modulo $\rho$ dei poli e, per una risposta causale, è data da
+
+\begin{equation}
+|z|>\rho.
+\end{equation}
+
+In questo caso consideriamo gli stessi valori di $a$ utilizzati nei casi precedenti, ossia $a=\frac{1}{2}$, $a=1$ e $a=\frac{3}{2}$. Il modulo dei poli è quindi rispettivamente
+
+\begin{equation}
+\rho=\frac{1}{2},\qquad
+\rho=1,\qquad
+\rho=\frac{3}{2}.
+\end{equation}
+
+Osservando l'immagine delle ROC:
+
+\begin{enumerate}
+
+\item In questo caso $a=\frac{1}{2}$, quindi i due poli complessi coniugati hanno modulo
+
+\begin{equation}
+\rho=\frac{1}{2}.
+\end{equation}
+
+I due poli si trovano quindi all'interno del cerchio unitario, sulla circonferenza di raggio $\frac{1}{2}$. La ROC è esterna a tale circonferenza:
+
+\begin{equation}
+|z|>\frac{1}{2}.
+\end{equation}
+
+Il modulo $\rho<1$ determina un'ampiezza dell'oscillazione decrescente. La successione oscilla quindi tra valori positivi e negativi con ampiezza sempre più piccola e tende a zero per $n\to\infty$.
+
+\item In questo caso $a=1$, quindi i due poli complessi coniugati hanno modulo
+
+\begin{equation}
+\rho=1.
+\end{equation}
+
+I due poli si trovano quindi sul cerchio unitario. La ROC è esterna al cerchio di raggio $1$:
+
+\begin{equation}
+|z|>1.
+\end{equation}
+
+Poiché $\rho=1$, l'ampiezza dell'oscillazione rimane costante nel tempo. La successione presenta quindi un comportamento periodico ed è, a tutti gli effetti, una cosinusoide di ampiezza costante. Il valore massimo raggiunto dalla successione è pari a $1$, mentre il valore minimo è pari a $-1$.
+
+\item In questo caso $a=\frac{3}{2}$, quindi i due poli complessi coniugati hanno modulo
+
+\begin{equation}
+\rho=\frac{3}{2}.
+\end{equation}
+
+I due poli si trovano quindi all'esterno del cerchio unitario, sulla circonferenza di raggio $\frac{3}{2}$. La ROC è esterna a tale circonferenza:
+
+\begin{equation}
+|z|>\frac{3}{2}.
+\end{equation}
+
+Poiché $\rho>1$, l'ampiezza dell'oscillazione cresce esponenzialmente. La successione oscilla quindi tra valori positivi e negativi di ampiezza crescente e diverge per $n\to\infty$.
+
+\end{enumerate}
+
+\begin{figure}
+\centering
+\includegraphics[width=0.8\textwidth]{images/LTI_a_complex.png}
+\caption{ROC in presenza di poli complessi coniugati e di due zeri.}
+
+\end{figure}
+
+I due zeri corrispondono ai valori di $z$ per i quali la funzione di trasferimento $H(z)$ si annulla. La loro posizione contribuisce a determinare la risposta in frequenza del sistema, mentre la posizione dei poli determina il comportamento della successione e la regione di convergenza.
+
+In particolare, il modulo $\rho$ dei poli determina l'evoluzione dell'ampiezza della successione: per $\rho<1$ l'oscillazione è smorzata, per $\rho=1$ l'oscillazione mantiene ampiezza costante, mentre per $\rho>1$ l'oscillazione cresce nel tempo.
+
+L'angolo $\theta$ dei poli complessi coniugati determina invece la frequenza dell'oscillazione. Pertanto, rispetto ai casi con un solo polo reale, la presenza di due poli complessi coniugati introduce un comportamento oscillatorio, mentre il loro modulo $\rho$ determina se tale oscillazione è smorzata, costante oppure crescente.
+
+\subsubsection{Immagini di ROC di sequenze generiche}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{images/ROC_1.png}
+\caption{ROC di sequenze generiche.}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{images/ROC_2.png}
+\caption{ROC di sequenze generiche.}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{images/ROC_3.png}
+\caption{ROC di sequenze generiche.}
+\end{figure}

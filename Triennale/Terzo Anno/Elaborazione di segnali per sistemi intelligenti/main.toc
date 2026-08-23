@@ -290,4 +290,13 @@
 \contentsline {subsection}{\numberline {8.5}Sequenze infinite}{205}{subsection.8.5}%
 \contentsline {subsubsection}{\numberline {8.5.1}ROC per sequenze infinite}{206}{subsubsection.8.5.1}%
 \contentsline {subsubsection}{\numberline {8.5.2}Esempio: sequenza infinita causale}{207}{subsubsection.8.5.2}%
-\contentsline {subsection}{\numberline {8.6}Trasformata Z razionale}{208}{subsection.8.6}%
+\contentsline {subsection}{\numberline {8.6}Trasformata Zeta razionale}{208}{subsection.8.6}%
+\contentsline {subsection}{\numberline {8.7}FIR attraverso la trasformata Z}{211}{subsection.8.7}%
+\contentsline {subsection}{\numberline {8.8}IIR attraverso la trasformata Z}{212}{subsection.8.8}%
+\contentsline {subsection}{\numberline {8.9}LTI: caso generale}{213}{subsection.8.9}%
+\contentsline {subsection}{\numberline {8.10}LTI e trasformata Z}{214}{subsection.8.10}%
+\contentsline {subsubsection}{\numberline {8.10.1}Caso 1: $a>0$}{215}{subsubsection.8.10.1}%
+\contentsline {subsubsection}{\numberline {8.10.2}Caso 2: $a<0$}{216}{subsubsection.8.10.2}%
+\contentsline {subsubsection}{\numberline {8.10.3}Caso 3: $a=\cos \left (4\pi \frac {n}{4}\right )$}{217}{subsubsection.8.10.3}%
+\contentsline {subsubsection}{\numberline {8.10.4}Immagini di ROC di sequenze generiche}{220}{subsubsection.8.10.4}%
+\contentsline {section}{\numberline {9}LTI e Trasformata Zeta}{222}{section.9}%

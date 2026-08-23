@@ -4,10 +4,11 @@ sia la proprietà di linearità che  quella di stazionarietà nel tempo.\\
 Il comportamento di un sistema LTI può essere descritto da equazioni alle differenze 
 a coefficienti cosstanti:
 \begin{equation}
-    y[n] =
-    -a_1 y[n-1] - a_2 y[n-2] - ... - a_M y[n-M] 
-    + 
-    b_0 x[n] + b_1 x[n-1] + b_2 x[n-2] + ... + b_N x[n-N]
+\begin{aligned}
+    y[n] ={}&
+    -a_1 y[n-1] - a_2 y[n-2] - \cdots - a_M y[n-M] \\
+    &+ b_0 x[n] + b_1 x[n-1] + b_2 x[n-2] + \cdots + b_N x[n-N].
+\end{aligned}
 \end{equation}
 l'uscita y[n] dipende linearmente dai valori passati dell'uscita stessa e 
 dai valori presenti e passati dell'ingresso x[n]. \\
@@ -24,8 +25,8 @@ M è l'ordine dell'equazione alle differenze oppure ordine del sistema.\\
 Esempi di sistemi sono:
 \begin{itemize}
     \item Sistema identità: \(y[n] = x[n]\)
-    \item Sistema ritardo unitario(non ricorsivo e causale): \(y[n] = x[n+1]\)
-    \item Sistema anticipo unitario(non ricorsivo e non causale): \(y[n] = x[n-1]\)
+    \item Sistema ritardo unitario(non ricorsivo e causale): \(y[n] = x[n-1]\)
+    \item Sistema anticipo unitario(non ricorsivo e non causale): \(y[n] = x[n+1]\)
     \item Sistema media mobile(non ricorsivo e causale): \(y[n] = \frac{1}{2}(x[n] + x[n-1])\)
     \item Sistema accumulatore(ricorsivo e causale): \(y[n] = \sum_{k=-\infty}^{n} x[k]\)
 \end{itemize}
