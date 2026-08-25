@@ -1,1 +1,1173 @@
 \section{LTI e Trasformata Zeta}
+Nel caso generale, un sistema LTI può contenere sia una parte non
+ricorsiva, associata ai campioni dell'ingresso, sia una parte
+ricorsiva, associata ai campioni passati dell'uscita.
+
+La funzione di trasferimento è:
+
+\begin{equation}
+    \boxed{
+    H(z)
+    =
+    \frac{
+        b_0 + b_1 z^{-1} + \cdots + b_N z^{-N}
+    }{
+        1 + a_1 z^{-1} + \cdots + a_M z^{-M}
+    }
+    }.
+\end{equation}
+\subsection{Stabilità BIBO}
+La stabilità BIBO(Bounded Input Bounded Output) di un sistema LTI è impone che la risposta all'impulso h(n) sia sommabile in modulo, ovvero:
+\begin{equation}
+    \sum_{n=-\infty}^{\infty} |h(n)| < \infty.
+\end{equation}
+Se il sistema è causale, la condizione di stabilità BIBO si traduce nell'imporre che la funzione di trasferimento H(z) sia analitica all'interno del cerchio unitario, ovvero che tutti i poli di H(z) siano all'interno del cerchio unitario.\\
+\subsubsection{Esempi di sistemi non stabili}
+Tra le infinite sequenze di sistemi LTI, alcuni non sono stabili. 
+\paragraph{Sequenza con comportamento esponenziale crescente}
+Presa la risposta all'impulso $H(z) = \frac{1}{1 - az^{-1}}$, dove $u(n)$ è la funzione gradino unitario, con $|a| = \frac{3}{2}$
+presenta il polo fuori dal cerchio unitario.\\
+A destra dell'origine per a positiva:
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth, trim=0 10 0 200, clip]{images/LTI_a_pos.png}
+\caption{ROC al variare di $a>0$.}
+\end{figure}
+con un comportamento esponenziale crescente, mentre
+il polo si trova a sinistra dell'origine per a negativa:    
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth, trim=0 0 0 460, clip]{images/LTI_a_neg.png}
+\caption{ROC al variare di $a<0$.}
+\end{figure}
+con un comportamento oscillatorio crescente di tipo esponenziale. In entrambi i casi, la sequenza non è sommabile in modulo e quindi il sistema non è stabile.\\
+Generalzzando: poli all’esterno del cerchio |z| = 1 conducono ad una risposta all’impulso h(n) con
+crescita esponenziale e l’uscita del sistema LTI potrebbe divergere anche in presenza di segnali x(n) d’ingresso costanti.
+
+\paragraph{Sequenze con comportamento polinomiale}
+Poli multipli sul cerchio unitario conducono ad una crescita di tipo polinomiale.\\
+La risposta all'impulso di un sistema LTI con funzione di trasferimento:
+\begin{equation}
+    H(z) = \frac{1}{z(z-1)^2}
+\end{equation}
+presenta un polo multiplo di ordine 2 in $z=1$,
+e poi uno singoolo in $z=0$, e la risposta all'impulso è
+crescente di tipo polinomiale per poli multipli positivi sul cerchio unitario e oscillante di tipo polinomiale per poli multipli negativi sul cerchio unitario:
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth, trim=5 0 0 0, clip]{images/LTI_pol.png}
+    \caption{Risposta all'impulso per poli multipli sul cerchio unitario.}
+\end{figure}
+
+\paragraph{Sequenze con comportamento lineare}
+Un polo singolo sul cerchio unitario conduce ad una crescita di tipo lineare.\\
+La risposta all'impulso di un sistema LTI con funzione di trasferimento:
+\begin{equation}
+    H(z) = \frac{1}{z-1}
+\end{equation}
+presenta un polo singolo in $z=1$ e la risposta all'impulso è
+crescente di tipo lineare per poli singoli sul cerchio unitario:
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth, trim=0 0 0 0, clip]{images/LTI_lin.png}
+    \caption{Risposta all'impulso per poli singoli sul cerchio unitario.}
+\end{figure}
+
+\subsubsection{Conclusioni}
+In conclusione:
+\begin{itemize}
+    \item \textbf{Sistema LTI causale:} la condizione necessaria e sufficiente per garantire la stabilità BIBO è che $H(z)$ abbia tutti i poli contenuti all'interno del cerchio di raggio unitario, con la circonferenza $|z|=1$ esclusa. In altre parole, la regione di convergenza (ROC) deve contenere il cerchio unitario:
+    \[
+    |z|=1 \subset \mathrm{ROC}.
+    \]
+    Pertanto, tutti i poli devono soddisfare
+    \[
+    |p_i|<1.
+    \]
+
+    \item \textbf{Sistema LTI anticausale:} la condizione necessaria e sufficiente per garantire la stabilità BIBO è che tutti i poli siano contenuti all'esterno del cerchio di raggio unitario, cioè nella regione
+    \[
+    |z|>1.
+    \]
+    Anche in questo caso, la ROC deve contenere il cerchio unitario:
+    \[
+    |z|=1 \subset \mathrm{ROC}.
+    \]
+    Pertanto, tutti i poli devono soddisfare
+    \[
+    |p_i|>1.
+    \]
+
+    \item \textbf{Sistema LTI bilatero:} la condizione necessaria e sufficiente per la stabilità BIBO richiede che la circonferenza di raggio unitario sia contenuta nella regione di convergenza (ROC) della funzione di trasferimento:
+    \[
+    |z|=1 \subset \mathrm{ROC}.
+    \]
+    In questo caso, la ROC è generalmente un anello circolare compreso tra due circonferenze:
+    \[
+    r_1 < |z| < r_2,
+    \]
+    e la condizione di stabilità richiede
+    \[
+    r_1 < 1 < r_2.
+    \]
+\end{itemize}
+
+In sintesi, la circonferenza di raggio
+unitario deve essere contenuta
+nella regione di convergenza di un
+sistema causale, anticausale, o
+bilatero perchè sia stabile:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{images/BIBO.png}
+    \caption{Condizione di stabilità BIBO per sistemi LTI causali, anticausali e bilateri.}
+\end{figure}
+
+la condizione di stabilità implica che per un sistema stabile è sempre possibile identificare la risposta in frequenza $H(e^{j\omega})$, essendo la circonferenza $|z| = 1$
+contenuta nella regione di convergenza della funzione di trasferimento $H(z)$   .
+
+\subsection{Realizzabilità fisica di un sistema LTI}
+
+Un sistema LTI fisicamente realizzabile deve possedere una risposta all'impulso \(h(n)\) \textbf{causale}. Se si desidera inoltre che il sistema sia descritto da coefficienti reali, la risposta all'impulso deve essere reale.
+
+\begin{itemize}
+
+    \item \textbf{Causalità della sequenza \(h(n)\):} per un sistema LTI causale, la risposta all'impulso soddisfa
+
+    \begin{equation}
+        h(n)=0 \qquad \text{per } n<0.
+    \end{equation}
+
+    Nel caso di una funzione di trasferimento razionale \(H(z)\), la causalità corrisponde a una regione di convergenza (ROC) esterna al polo di modulo massimo:
+
+    \begin{equation}
+        |z|>\max_i |p_i|.
+    \end{equation}
+
+    In particolare, la ROC di un sistema causale razionale è l'esterno del cerchio che passa per il polo di modulo massimo.
+
+    \item \textbf{Coefficienti reali di \(h(n)\):} affinché la risposta all'impulso sia reale, i poli e gli zeri complessi devono comparire a coppie complesse coniugate. Pertanto, se \(p\) è un polo complesso, deve essere presente anche \(p^*\); analogamente, se \(c\) è uno zero complesso, deve essere presente anche \(c^*\).
+
+    Poli e zeri reali possono invece comparire singolarmente, poiché coincidono con i propri complessi coniugati.
+
+    La funzione di trasferimento può quindi essere espressa, a meno di eventuali fattori reali e di eventuali poli o zeri reali, nella forma:
+
+    \begin{equation}
+        H(z)
+        =
+        K
+        \frac{
+            (z-c_1)(z-c_1^*)\cdots(z-c_k)(z-c_k^*)
+        }{
+            (z-d_1)(z-d_1^*)\cdots(z-d_m)(z-d_m^*)
+        },
+    \end{equation}
+
+    con \(K\in\mathbb{R}\).
+
+\end{itemize}
+
+È importante distinguere la \textbf{causalità} dalla \textbf{stabilità}. Un sistema causale è stabile se e solo se la ROC contiene la circonferenza unitaria. Per un sistema razionale causale ciò equivale ad avere tutti i poli strettamente all'interno della circonferenza unitaria:
+
+\begin{equation}
+    |p_i|<1.
+\end{equation}
+
+
+\subsubsection{Progetto di filtri tramite posizionamento di poli e zeri}
+
+Il comportamento in frequenza di un filtro può essere modificato scegliendo opportunamente la posizione di poli e zeri nel piano \(z\).
+
+\begin{itemize}
+
+    \item I \textbf{poli} vengono generalmente posizionati in prossimità della circonferenza unitaria, in corrispondenza delle frequenze che si desidera \textbf{enfatizzare}. Più un polo è vicino alla circonferenza unitaria, maggiore tende a essere l'enfasi della risposta in prossimità della sua frequenza.
+
+    \item Gli \textbf{zeri} vengono posizionati sulla circonferenza unitaria, oppure nelle sue vicinanze, in corrispondenza delle frequenze che si desidera \textbf{attenuare}. Uno zero esattamente sulla circonferenza unitaria annulla la risposta alla frequenza corrispondente.
+
+\end{itemize}
+
+Una funzione di trasferimento razionale può essere espressa nella forma:
+
+\begin{equation}
+    H(z)=\frac{N(z)}{D(z)}
+    =
+    Kz^{M-N}
+    \frac{
+        (z-c_1)(z-c_2)\cdots(z-c_N)
+    }{
+        (z-d_1)(z-d_2)\cdots(z-d_M)
+    },
+\end{equation}
+
+dove \(c_i\) rappresentano gli zeri e \(d_i\) i poli. Il fattore \(z^{M-N}\) tiene conto degli eventuali zeri nell'origine quando la funzione viene espressa in funzione di \(z\).
+
+
+\subsubsection{Relazione tra trasformata \(Z\) e DFT}
+
+La risposta in frequenza di un sistema LTI discreto si ottiene valutando la trasformata \(Z\) sulla circonferenza unitaria:
+
+\begin{equation}
+    H(e^{j\omega})=H(z)\big|_{z=e^{j\omega}}.
+\end{equation}
+
+La DFT, invece, corrisponde al campionamento della risposta in frequenza alle frequenze:
+
+\begin{equation}
+    \omega_k=\frac{2\pi k}{N},
+    \qquad k=0,\ldots,N-1.
+\end{equation}
+
+Per un filtro causale e stabile:
+
+\begin{itemize}
+
+    \item tutti i poli devono trovarsi strettamente all'interno della circonferenza unitaria:
+
+    \begin{equation}
+        |p_i|<1;
+    \end{equation}
+
+    \item gli zeri possono, in generale, essere posizionati anche sulla circonferenza unitaria o all'esterno di essa, senza compromettere necessariamente la stabilità;
+
+    \item per ottenere coefficienti reali, poli e zeri complessi devono comparire a coppie complesse coniugate:
+
+    \begin{equation}
+        p_i\Longleftrightarrow p_i^*,
+        \qquad
+        z_i\Longleftrightarrow z_i^*.
+    \end{equation}
+
+\end{itemize}
+
+
+\subsubsection{Corrispondenza tra la funzione di trasferimento del filtro
+\(\lvert H(e^{j\omega})\rvert\) e la trasformata \(Z\) -- Filtro passa-basso ideale}
+
+\begin{figure}[H]
+
+    \centering
+
+    \includegraphics[width=0.4\textwidth]{images/filtro_passabasso.png}
+
+    \caption{Filtro passa-basso.}
+
+\end{figure}
+
+La risposta in frequenza del filtro è ottenuta valutando \(H(z)\) sulla circonferenza unitaria:
+
+\begin{equation}
+    z=e^{j\omega}.
+\end{equation}
+
+Per un filtro passa-basso, si desidera una risposta elevata alle basse frequenze e attenuata alle alte frequenze:
+
+\begin{equation}
+    |\omega|\in[0,\omega_t]
+\end{equation}
+
+per la banda passante e
+
+\begin{equation}
+    |\omega|\in[\omega_t,\pi]
+\end{equation}
+
+per la banda attenuata.
+
+\begin{itemize}
+
+    \item I \textbf{poli} possono essere posizionati in prossimità della circonferenza unitaria, in corrispondenza delle frequenze della banda che si desidera enfatizzare.
+
+    \item Gli \textbf{zeri} possono essere posizionati sulla circonferenza unitaria, in corrispondenza delle frequenze che si desidera annullare o attenuare.
+
+\end{itemize}
+
+\begin{figure}[H]
+
+    \centering
+
+    \includegraphics[width=0.8\textwidth]{images/filtro_PB_Z.png}
+
+    \caption{Filtro passa-basso ideale: corrispondenza tra la funzione di trasferimento \(\lvert H(e^{j\omega})\rvert\) e la trasformata \(Z\).}
+
+\end{figure}
+
+
+\paragraph{Filtro passa-basso con 1 polo e 1 zero}
+
+Consideriamo il seguente filtro passa-basso con un polo in \(z=\alpha\) e uno zero nell'origine:
+
+\begin{equation}
+    H(z)
+    =
+    \frac{1-\alpha}{1-\alpha z^{-1}}
+    =
+    z\frac{1-\alpha}{z-\alpha}.
+\end{equation}
+
+Affinché il filtro sia stabile e causale deve essere:
+
+\begin{equation}
+    |\alpha|<1.
+\end{equation}
+
+Lo \textbf{zero nell'origine}, \(z=0\), non modifica il modulo della risposta in frequenza, poiché sulla circonferenza unitaria vale \(|z|=1\). Può tuttavia modificare la fase.
+
+\begin{figure}[H]
+
+    \centering
+    \includegraphics[width=0.6\textwidth]{images/PB_1_1_0.png}
+    \caption{Filtro passa-basso con 1 polo e 1 zero.}
+
+\end{figure}
+
+La risposta in frequenza è quindi determinata principalmente dalla posizione del \textbf{polo}. Per \(\alpha\) positivo e prossimo a \(1\), il polo si trova vicino a \(z=1\), corrispondente alla frequenza \(\omega=0\), e produce un'enfasi delle basse frequenze.
+
+Inserendo uno zero in \(z=-1\), si ottiene:
+
+\begin{equation}
+    H(z)
+    =
+    \frac{(1-\alpha)(1+z^{-1})}
+    {1-\alpha z^{-1}}.
+\end{equation}
+
+Lo \textbf{zero in \(z=-1\)} annulla la risposta alla frequenza:
+
+\begin{equation}
+    \omega=\pi
+\end{equation}
+
+(equivalentemente \(\omega=-\pi\)), corrispondente alla frequenza numerica:
+
+\begin{equation}
+    f=\frac{1}{2}
+\end{equation}
+
+se la frequenza di campionamento è normalizzata a \(1\).
+
+\begin{figure}[H]
+
+    \centering
+    \includegraphics[width=0.6\textwidth]{images/PB_1_1_-1.png}
+    \caption{Filtro passa-basso con 1 polo e 1 zero.}
+
+\end{figure}
+
+
+\paragraph{Filtro passa-basso con tre zeri}
+
+È possibile aumentare ulteriormente l'attenuazione del filtro passa-basso inserendo ulteriori zeri sulla circonferenza unitaria. Se gli zeri sono complessi, per ottenere coefficienti reali devono essere inseriti a coppie complesse coniugate.
+
+Consideriamo, ad esempio:
+
+\begin{equation}
+    \beta=e^{j\frac{\pi}{2}}=j.
+\end{equation}
+
+Il sistema presenta quindi tre zeri:
+
+\begin{equation}
+    z=-1,
+    \qquad
+    z=\beta=e^{j\frac{\pi}{2}}=j,
+    \qquad
+    z=\beta^*=e^{-j\frac{\pi}{2}}=-j.
+\end{equation}
+
+Il sistema presenta inoltre un polo in \(z=\alpha\). Nella rappresentazione in potenze di \(z^{-1}\), la differenza tra il grado del numeratore e quello del denominatore corrisponde inoltre a due zeri nell'origine nella rappresentazione in potenze di \(z\).
+
+La funzione di trasferimento è:
+
+\begin{equation}
+    H(z)
+    =
+    \frac{(1-\alpha)(1+\beta\beta^*)}{4}
+    \frac{
+        (1+z^{-1})
+        (1-\beta z^{-1})
+        (1-\beta^*z^{-1})
+    }{
+        1-\alpha z^{-1}
+    }.
+\end{equation}
+
+Poiché:
+
+\begin{equation}
+    \beta\beta^*=1
+\end{equation}
+
+e:
+
+\begin{equation}
+    (1-\beta z^{-1})(1-\beta^*z^{-1})
+    =
+    (1-jz^{-1})(1+jz^{-1})
+    =
+    1+z^{-2},
+\end{equation}
+
+si ottiene:
+
+\begin{equation}
+    H(z)
+    =
+    \frac{1-\alpha}{2}
+    \frac{
+        (1+z^{-1})(1+z^{-2})
+    }{
+        1-\alpha z^{-1}
+    }.
+\end{equation}
+
+Gli zeri \(z=j\) e \(z=-j\), essendo posizionati sulla circonferenza unitaria, annullano la risposta alle frequenze:
+
+\begin{equation}
+    \omega=\pm\frac{\pi}{2},
+\end{equation}
+
+mentre lo zero \(z=-1\) annulla la risposta alla frequenza:
+
+\begin{equation}
+    \omega=\pi.
+\end{equation}
+
+Questi zeri consentono quindi di attenuare fortemente le componenti del segnale corrispondenti a tali frequenze.
+
+\begin{figure}[H]
+
+    \centering
+    \includegraphics[width=0.6\textwidth]{images/PB_3_3_3.png}
+    \caption{Filtro passa-basso con 1 polo e 3 zeri.}
+
+\end{figure}
+
+
+\paragraph{Filtro passa-basso e passa-alto}
+
+Nel caso di un filtro razionale causale espresso come rapporto di polinomi nella variabile \(z\), il grado del numeratore non può essere superiore al grado del denominatore. Questa condizione garantisce che il sistema sia proprio e quindi causalmente realizzabile senza dover introdurre potenze positive di \(z\), che corrisponderebbero ad anticipi.
+
+Occorre tuttavia prestare attenzione al conteggio degli zeri nell'origine: quando la funzione viene espressa in potenze di \(z^{-1}\), possono comparire fattori \(z^{M-N}\) che corrispondono a zeri nell'origine nella rappresentazione in potenze di \(z\).
+
+Pertanto, non è corretto affermare in generale che \textbf{il numero totale di zeri debba essere necessariamente minore o uguale al numero di poli} senza specificare la rappresentazione utilizzata.
+
+\begin{figure}[H]
+
+    \centering
+    \includegraphics[width=0.6\textwidth]{images/PB_PA.png}
+    \caption{Filtro passa-basso e passa-alto.}
+
+\end{figure}
+
+
+\paragraph{Filtro passa-alto con 1 polo e 1 zero}
+
+Consideriamo un filtro passa-alto con un polo in \(z=\alpha\) e uno zero in \(z=1\):
+
+\begin{equation}
+    H(z)
+    =
+    \frac{1+\alpha}{2}
+    \frac{1-z^{-1}}
+    {1-\alpha z^{-1}}
+    =
+    \frac{1+\alpha}{2}
+    \frac{z-1}{z-\alpha}.
+\end{equation}
+
+Per:
+
+\begin{equation}
+    \alpha=0.9
+\end{equation}
+
+il polo si trova in \(z=0.9\), mentre lo zero si trova in \(z=1\), sulla circonferenza unitaria.
+
+\begin{figure}[H]
+
+    \centering
+    \includegraphics[width=0.3\textwidth]{images/PA_1_1_0.png}
+    \caption{Filtro passa-alto con 1 polo e 1 zero.}
+
+\end{figure}
+
+Lo zero in \(z=1\) annulla la risposta alla frequenza:
+
+\begin{equation}
+    \omega=0,
+\end{equation}
+
+corrispondente alla componente continua del segnale, attenuando quindi le basse frequenze.
+
+Il fattore di normalizzazione \((1+\alpha)/2\) è scelto in modo che il guadagno alla frequenza \(\omega=\pi\) sia unitario:
+
+\begin{equation}
+    H(e^{j\pi})=1.
+\end{equation}
+
+La \textbf{risposta in frequenza} del filtro è descritta dal modulo:
+
+\begin{equation}
+    |H(e^{j\omega})|
+\end{equation}
+
+e dalla fase:
+
+\begin{equation}
+    \Phi(\omega)=\arg H(e^{j\omega}).
+\end{equation}
+
+Non si tratta della risposta all'impulso: quest'ultima è invece la sequenza \(h(n)\), ottenibile come trasformata \(Z\) inversa di \(H(z)\).
+
+\begin{figure}[H]
+
+    \centering
+    \includegraphics[width=0.6\textwidth]{images/PA_H_O.png}
+    \caption{Filtro passa-alto con 1 polo e 1 zero: risposta in frequenza.}
+
+\end{figure}
+
+
+\subsection{Filtro passa-banda}
+
+Un filtro passa-banda può essere realizzato, ad esempio, mediante:
+
+\begin{itemize}
+
+    \item due zeri sulla circonferenza unitaria, in \(z=1\) e \(z=-1\);
+
+    \item due poli complessi coniugati in:
+
+    \begin{equation}
+        z=\rho e^{\pm j\frac{\pi}{2}},
+        \qquad
+        \rho<1.
+    \end{equation}
+
+\end{itemize}
+
+\begin{figure}[H]
+
+    \centering
+    \includegraphics[width=0.3\textwidth]{images/PB_2_2_0.png}
+    \caption{Filtro passa-banda con 2 zeri e 2 poli.}
+
+\end{figure}
+
+Gli zeri in \(z=1\) e \(z=-1\) annullano rispettivamente le frequenze:
+
+\begin{equation}
+    \omega=0
+\end{equation}
+
+e:
+
+\begin{equation}
+    \omega=\pi.
+\end{equation}
+
+I poli, essendo posizionati vicino alla circonferenza unitaria e in corrispondenza delle frequenze:
+
+\begin{equation}
+    \omega=\pm\frac{\pi}{2},
+\end{equation}
+
+producono invece un'enfasi della risposta in prossimità di tali frequenze.
+
+Il parametro \(\rho\) controlla la selettività del filtro: quanto più \(\rho\) è vicino a \(1\), tanto più pronunciata e stretta tende a essere la regione di enfasi attorno alla frequenza centrale.
+
+\begin{figure}[H]
+
+    \centering
+    \includegraphics[width=0.6\textwidth]{images/PB_H_O.png}
+    \caption{Filtro passa-banda con 2 zeri e 2 poli: risposta in frequenza.}
+
+\end{figure}
+
+\subsection{Sistema inverso}
+
+Un \textbf{sistema inverso} è un sistema LTI progettato per compensare il comportamento di un altro sistema LTI, caratterizzato dalla funzione di trasferimento \(H(z)\).
+
+Se il sistema originale ha funzione di trasferimento \(H(z)\), il sistema inverso deve avere, idealmente, funzione di trasferimento:
+
+\begin{equation}
+    H_{\mathrm{inv}}(z)=\frac{1}{H(z)}.
+\end{equation}
+
+Ponendo in cascata il sistema originale e il suo sistema inverso, si ottiene:
+
+\begin{equation}
+    H_{\mathrm{tot}}(z)
+    =
+    H(z)H_{\mathrm{inv}}(z)
+    =
+    1.
+\end{equation}
+
+Di conseguenza, in condizioni ideali, il segnale di uscita coincide con quello di ingresso:
+
+\begin{equation}
+    y(n)=x(n).
+\end{equation}
+
+Un esempio applicativo è rappresentato dalla \textbf{trasmissione di dati attraverso un canale telefonico}. Il mezzo di trasmissione può infatti introdurre distorsioni sul segnale trasmesso \(x(n)\), producendo in uscita un segnale \(y(n)\) diverso dal segnale originale:
+
+\begin{equation}
+    y(n)\neq x(n).
+\end{equation}
+
+Nel dominio \(Z\), la relazione tra ingresso e uscita è:
+
+\begin{equation}
+    Y(z)=H(z)X(z).
+\end{equation}
+
+La compensazione della distorsione subita dal segnale \(x(n)\) può essere effettuata mediante un \textbf{equalizzatore}, cioè un sistema LTI progettato per compensare gli effetti introdotti dal canale di trasmissione.
+
+La compensazione avviene idealmente in due fasi:
+
+\begin{enumerate}
+
+    \item \textbf{Stima della risposta in frequenza del canale:} si stima la risposta in frequenza \(H(e^{j\omega})\) del mezzo di trasmissione.
+
+    \item \textbf{Progettazione dell'equalizzatore:} il segnale ricevuto \(y(n)\) viene filtrato mediante un sistema LTI avente, idealmente, risposta in frequenza:
+
+    \begin{equation}
+        H_{\mathrm{eq}}(e^{j\omega})
+        =
+        \frac{1}{H(e^{j\omega})}.
+    \end{equation}
+
+\end{enumerate}
+
+Il segnale all'uscita dell'equalizzatore è quindi:
+
+\begin{equation}
+    Y_{\mathrm{eq}}(e^{j\omega})
+    =
+    H_{\mathrm{eq}}(e^{j\omega})Y(e^{j\omega}).
+\end{equation}
+
+Poiché:
+
+\begin{equation}
+    Y(e^{j\omega})
+    =
+    H(e^{j\omega})X(e^{j\omega}),
+\end{equation}
+
+si ottiene:
+
+\begin{equation}
+    Y_{\mathrm{eq}}(e^{j\omega})
+    =
+    \frac{1}{H(e^{j\omega})}
+    H(e^{j\omega})
+    X(e^{j\omega})
+    =
+    X(e^{j\omega}).
+\end{equation}
+
+Pertanto, se la stima del canale è ideale e il sistema inverso è fisicamente realizzabile e stabile, è possibile compensare perfettamente la distorsione introdotta dal mezzo di trasmissione.
+
+È importante osservare che l'inversione non è sempre possibile in pratica. In particolare, se \(H(z)\) possiede zeri sulla circonferenza unitaria o esterni ad essa, il sistema inverso può risultare instabile o non causalmente realizzabile. Inoltre, gli zeri di \(H(z)\) diventano poli del sistema inverso:
+
+\begin{equation}
+    H_{\mathrm{inv}}(z)=\frac{1}{H(z)}.
+\end{equation}
+
+Per questo motivo, nella progettazione di un equalizzatore reale, l'inversione ideale può dover essere approssimata.
+
+\subsubsection{Sistema identià}
+La cascata di un sistema e del suo inverso ha una funzione
+di trasferimento pari ad una costante unitario nel piano z:
+\begin{equation}
+    H_{c}(z) = H(z)H_{I}(z) = H(z)H^{-1}(z) = 1.
+\end{equation}
+dove 
+\begin{equation}
+    h_c(n) = \delta(n)
+\end{equation}
+Una classe di sistemi che ammettono il sistema inverso è quella dei sistemi caratterizzati da una trasformata z razionale:
+\begin{equation}
+    H(z)
+    =
+    \frac{b_0}{a_0}
+    \frac{
+        \displaystyle\prod_{j=1}^{p_n} \left(1-c_jz^{-1}\right)
+    }{
+        \displaystyle\prod_{j=1}^{p_d} \left(1-d_jz^{-1}\right)
+    }
+    \quad \quad
+    H_I(z)
+    =
+    H^{-1}(z)
+    =
+    \frac{a_0}{b_0}
+    \frac{
+        \displaystyle\prod_{j=1}^{p_d} \left(1-d_jz^{-1}\right)
+    }{
+        \displaystyle\prod_{j=1}^{p_n} \left(1-c_jz^{-1}\right)
+    }
+\end{equation}
+
+\subsubsection{Sistema inverso: causalità e stabilità}
+
+La funzione di trasferimento del sistema inverso è definita come:
+
+\begin{equation}
+    H_{\mathrm{inv}}(z)=\frac{1}{H(z)}.
+\end{equation}
+
+Di conseguenza, la funzione di trasferimento del sistema inverso possiede \textbf{zeri corrispondenti ai poli} del sistema diretto e \textbf{poli corrispondenti agli zeri} del sistema diretto.
+
+\begin{itemize}
+
+    \item I sistemi LTI fisicamente realizzabili devono essere \textbf{causali}. Per un sistema razionale causale, la regione di convergenza (ROC) è esterna al polo di modulo massimo:
+
+    \begin{equation}
+        |z|>\max_i |p_i|.
+    \end{equation}
+
+    \item Se il sistema deve essere anche \textbf{stabile}, la circonferenza unitaria deve essere contenuta nella ROC. Per un sistema razionale causale ciò equivale ad avere tutti i poli strettamente all'interno della circonferenza unitaria:
+
+    \begin{equation}
+        |p_i|<1.
+    \end{equation}
+
+\end{itemize}
+
+Consideriamo ora un sistema LTI diretto causale e stabile. Se tutti i suoi \textbf{zeri} sono strettamente contenuti nella circonferenza unitaria, allora tali zeri diventano poli del sistema inverso e risultano anch'essi interni alla circonferenza unitaria.
+
+Pertanto, un sistema LTI causale e stabile, i cui \textbf{poli e zeri sono tutti strettamente contenuti nella circonferenza unitaria}, ammette un sistema inverso che è a sua volta \textbf{causale e stabile}.
+
+In simboli:
+
+\begin{equation}
+    |p_i|<1
+    \qquad\text{e}\qquad
+    |z_i|<1
+    \quad
+    \forall i
+    \quad
+    \Longrightarrow
+    \quad
+    H_{\mathrm{inv}}(z)
+    \text{ causale e stabile}.
+\end{equation}
+
+Un sistema che soddisfa questa proprietà viene detto \textbf{a fase minima}.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{images/sistema_inv.png}
+    \caption{Sistema diretto e sistema inverso.}
+\end{figure}
+\subsection{Sistemi LTI passa-tutto}
+
+Un filtro \textbf{passa-tutto} è definito come un sistema LTI caratterizzato da una risposta in frequenza avente \textbf{modulo costante} per ogni frequenza:
+
+\begin{equation}
+    \left|H(e^{j\omega})\right|=1
+    \qquad
+    \forall\omega.
+\end{equation}
+
+Il sistema passa-tutto più semplice è un \textbf{ritardatore puro}, caratterizzato dalla funzione di trasferimento:
+
+\begin{equation}
+    H(z)=z^{-k},
+\end{equation}
+
+dove \(k\) rappresenta il numero di campioni di ritardo.
+
+Infatti, valutando la funzione di trasferimento sulla circonferenza unitaria si ottiene:
+
+\begin{equation}
+    H(e^{j\omega})=e^{-j\omega k},
+\end{equation}
+
+e quindi:
+
+\begin{equation}
+    \left|H(e^{j\omega})\right|
+    =
+    \left|e^{-j\omega k}\right|
+    =
+    1.
+\end{equation}
+
+Il ritardatore puro presenta quindi modulo unitario a tutte le frequenze e modifica solamente la fase.
+
+
+\subsubsection{Struttura di un sistema passa-tutto}
+Un filtro passa tutto è definito come un sistema che ha una risposta in modulo costante per ogni frequenza:
+u\begin{equation}
+    |H(e^{j\omega})|=1
+\end{equation}
+dove uno dei sistemi passa tutto più semplici è il ritardatore puro, caratterizzato dalla funzione di trasferimento:
+\begin{equation}
+    H(z)=z^{-k}
+\end{equation}
+dove \(k\) rappresenta il numero di campioni di ritardo.
+Un sistema passa-tutto di ordine \(N\) può essere espresso nella forma:
+
+\begin{equation}
+    H(z)
+    =
+    \frac{
+        b_N + b_{N-1}z^{-1}+b_{N-2}z^{-2}+\cdots+b_0z^{-N}
+    }{
+        1+b_1z^{-1}+b_2z^{-2}+\cdots+b_Nz^{-N}
+    }
+\end{equation}
+
+Indicando con \(N(z)\) il numeratore e con \(D(z)\) il denominatore, possiamo scrivere:
+
+\begin{equation}
+    H(z)=\frac{N(z)}{D(z)}.
+\end{equation}
+
+allora possiamo scrivere:
+\begin{equation}
+    H(z)=\frac{N(z)}{D(z)} =     
+    \frac{
+        b_N + b_{N-1}z^{-1}+b_{N-2}z^{-2}+\cdots+b_0z^{-N}
+    }{
+        1+b_1z^{-1}+b_2z^{-2}+\cdots+b_Nz^{-N}
+    }.
+\end{equation}
+
+Si osserva che i coefficienti del polinomio al numeratore sono disposti in \textbf{ordine inverso} rispetto a quelli presenti nel denominatore.
+
+Possiamo riscrivere il numeratore mettendo in evidenza \(z^{-N}\):
+
+\begin{equation}
+    N(z)
+    =
+    z^{-N}D(z^{-1}).
+\end{equation}
+
+Di conseguenza, la funzione di trasferimento può essere espressa come:
+
+\begin{equation}
+    H(z)
+    =
+    z^{-N}
+    \frac{D(z^{-1})}{D(z)}.
+\end{equation}
+
+Calcolando il prodotto di \(H(z)\) per \(H(z^{-1})\), si ottiene:
+
+\begin{equation}
+    H(z)H(z^{-1})
+    =
+    z^{-N}
+    \frac{D(z^{-1})}{D(z)}
+    z^{N}
+    \frac{D(z)}{D(z^{-1})}
+    =
+    1.
+\end{equation}
+
+Pertanto:
+
+\begin{equation}
+    H(z)H(z^{-1})=1.
+\end{equation}
+
+Sulla circonferenza unitaria vale \(z=e^{j\omega}\) e quindi \(z^{-1}=e^{-j\omega}\). Ne segue:
+
+\begin{equation}
+    H(e^{j\omega})
+    \cdot
+    H(e^{-j\omega})
+    =
+    1.
+\end{equation}
+
+Se il sistema possiede coefficienti reali, vale inoltre:
+
+\begin{equation}
+    H(e^{-j\omega})
+    =
+    H^*(e^{j\omega}),
+\end{equation}
+
+per cui:
+
+\begin{equation}
+    H(e^{j\omega})
+    H^*(e^{j\omega})
+    =
+    \left|H(e^{j\omega})\right|^2
+    =
+    1.
+\end{equation}
+
+Pertanto:
+
+\begin{equation}
+    \boxed{
+    \left|H(e^{j\omega})\right|=1
+    }
+\end{equation}
+
+per ogni frequenza \(\omega\).
+
+Il filtro passa-tutto modifica quindi la \textbf{fase} del segnale, ma non il suo \textbf{modulo}.
+
+
+\paragraph{Posizione di poli e zeri}
+
+Consideriamo un polo \(p_k\) della funzione di trasferimento \(H(z)\). Dalla struttura del filtro passa-tutto, al polo \(p_k\) corrisponde uno zero nella posizione:
+
+\begin{equation}
+    z_k=\frac{1}{p_k^*}.
+\end{equation}
+
+Pertanto, se \(p_k\) è un polo complesso, per garantire coefficienti reali deve essere presente anche il polo complesso coniugato:
+
+\begin{equation}
+    p_k
+    \Longleftrightarrow
+    p_k^*.
+\end{equation}
+
+Di conseguenza, agli stessi poli corrispondono gli zeri:
+
+\begin{equation}
+    \frac{1}{p_k}
+    \qquad\text{e}\qquad
+    \frac{1}{p_k^*}.
+\end{equation}
+
+In generale, quindi, ogni polo \(p_k\) è associato a uno zero reciproco coniugato:
+
+\begin{equation}
+    \boxed{
+    p_k
+    \Longleftrightarrow
+    \frac{1}{p_k^*}
+    }.
+\end{equation}
+
+Se il sistema passa-tutto è \textbf{causale e stabile}, tutti i suoi poli devono essere strettamente interni alla circonferenza unitaria:
+
+\begin{equation}
+    |p_k|<1.
+\end{equation}
+
+Di conseguenza, gli zeri associati si trovano all'esterno della circonferenza unitaria:
+
+\begin{equation}
+    \left|\frac{1}{p_k^*}\right|
+    =
+    \frac{1}{|p_k|}
+    >1.
+\end{equation}
+
+Pertanto, un sistema LTI passa-tutto causale e stabile presenta:
+
+\begin{equation}
+    \boxed{
+    |p_k|<1
+    }
+\end{equation}
+
+per i poli e:
+
+\begin{equation}
+    \boxed{
+    |z_k|>1
+    }
+\end{equation}
+
+per gli zeri.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{images/sistema_LTI_PT.png}
+    \caption{Esempi di filtri passa-tutto.}
+\end{figure}
+
+\paragraph{Sistema inverso di un filtro passa-tutto}
+
+Il sistema inverso di un filtro passa-tutto è:
+
+\begin{equation}
+    H_{\mathrm{inv}}(z)
+    =
+    \frac{1}{H(z)}.
+\end{equation}
+
+Poiché i poli del sistema inverso coincidono con gli zeri del sistema diretto, se il filtro passa-tutto è causale e stabile, i poli del sistema inverso si trovano all'esterno della circonferenza unitaria:
+
+\begin{equation}
+    |p_{k,\mathrm{inv}}|>1.
+\end{equation}
+
+Un sistema causale con poli esterni alla circonferenza unitaria non può essere stabile, poiché la sua ROC causale è esterna al polo di modulo massimo e quindi non contiene la circonferenza unitaria.
+
+Pertanto:
+
+\begin{equation}
+    \boxed{
+    \text{un sistema passa-tutto causale e stabile non ammette un sistema inverso causale e stabile.}
+    }
+\end{equation}
+
+Questo risultato è coerente con il fatto che un filtro passa-tutto stabile può avere un'inversione stabile soltanto scegliendo una realizzazione non causale.
+
+\subsection{Interconnessione di sistemi LTI}
+
+Nelle applicazioni pratiche, i circuiti numerici sono generalmente composti da
+interconnessioni predefinite di sistemi LTI. Le principali configurazioni
+utilizzate sono la \textbf{cascata}, il \textbf{parallelo} e la
+\textbf{retroazione}.
+
+\subsubsection{Interconnessione in cascata}
+
+Nell'interconnessione in cascata, l'uscita di ciascun sistema costituisce
+l'ingresso del sistema successivo.
+
+Consideriamo \(N\) sistemi LTI caratterizzati dalle risposte all'impulso
+\(h_1(n),h_2(n),\ldots,h_N(n)\) e dalle rispettive funzioni di trasferimento
+\(H_1(z),H_2(z),\ldots,H_N(z)\).
+
+La risposta all'impulso complessiva è data dalla convoluzione delle risposte
+all'impulso dei singoli sistemi:
+
+\begin{equation}
+    h(n)
+    =
+    h_1(n)*h_2(n)*\cdots*h_N(n).
+\end{equation}
+
+Nel dominio \(Z\), la convoluzione corrisponde a una moltiplicazione, pertanto
+la funzione di trasferimento complessiva è:
+
+\begin{equation}
+    H(z)
+    =
+    H_1(z)H_2(z)\cdots H_N(z).
+\end{equation}
+
+Quindi, per sistemi LTI connessi in cascata, la funzione di trasferimento
+complessiva è il \textbf{prodotto} delle funzioni di trasferimento dei singoli
+sistemi.
+
+\begin{figure}[H]   
+    \centering
+    \includegraphics[width=0.6\textwidth]{images/cascata.png}
+    \caption{Interconnessione in cascata}
+\end{figure}
+
+\subsubsection{Interconnessione in parallelo}
+
+Nell'interconnessione in parallelo, lo stesso segnale di ingresso viene
+applicato a tutti i sistemi e le rispettive uscite vengono sommate.
+
+Per \(N\) sistemi LTI, la risposta all'impulso complessiva è:
+
+\begin{equation}
+    h(n)
+    =
+    h_1(n)+h_2(n)+\cdots+h_N(n).
+\end{equation}
+
+Di conseguenza, nel dominio \(Z\):
+
+\begin{equation}
+    H(z)
+    =
+    H_1(z)+H_2(z)+\cdots+H_N(z).
+\end{equation}
+
+Quindi, per sistemi LTI connessi in parallelo, la funzione di 
+trasferimento
+complessiva è la \textbf{somma} delle funzioni di trasferimento dei singoli
+sistemi.
+
+\begin{figure}[H]   
+    \centering
+    \includegraphics[width=0.6\textwidth]{images/parallelo.png}
+    \caption{Interconnessione parallela.}
+\end{figure}
+
+\subsubsection{Interconnessione con retroazione}
+
+Nell'interconnessione con retroazione, una parte del segnale di uscita viene
+riportata all'ingresso attraverso un secondo sistema.
+
+Consideriamo il caso di \textbf{retroazione negativa}, in cui il sistema diretto
+ha funzione di trasferimento \(H_1(z)\) e il sistema di retroazione ha funzione
+di trasferimento \(H_2(z)\).
+
+Il segnale all'uscita del sistema diretto è:
+
+\begin{equation}
+    Y(z)=H_1(z)E(z),
+\end{equation}
+
+dove \(E(z)\) è il segnale all'ingresso del sistema diretto.
+
+Per una retroazione negativa, il segnale all'ingresso del sistema diretto è:
+
+\begin{equation}
+    E(z)=X(z)-H_2(z)Y(z).
+\end{equation}
+
+Sostituendo questa relazione nella precedente si ottiene:
+
+\begin{equation}
+    Y(z)
+    =
+    H_1(z)
+    \left[
+        X(z)-H_2(z)Y(z)
+    \right].
+\end{equation}
+
+Sviluppando:
+
+\begin{equation}
+    Y(z)
+    =
+    X(z)H_1(z)
+    -
+    Y(z)H_1(z)H_2(z).
+\end{equation}
+
+Portando i termini contenenti \(Y(z)\) al primo membro:
+
+\begin{equation}
+    Y(z)
+    \left[
+        1+H_1(z)H_2(z)
+    \right]
+    =
+    X(z)H_1(z).
+\end{equation}
+
+Pertanto, la funzione di trasferimento complessiva del sistema retroazionato
+è:
+
+\begin{equation}
+    H(z)
+    =
+    \frac{Y(z)}{X(z)}
+    =
+    \frac{H_1(z)}
+    {1+H_1(z)H_2(z)}.
+\end{equation}
+
+Questa configurazione è detta \textbf{retroazione negativa} perché il segnale
+di retroazione viene sottratto dal segnale di ingresso.
+
+\begin{figure}[H]   
+    \centering
+    \includegraphics[width=0.6\textwidth]{images/retroazione.png}
+    \caption{Interconnessione con retroazione negativa.}
+\end{figure}
