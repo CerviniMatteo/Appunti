@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body><w:p><w:pPr><w:pStyle w:val="title"/><w:jc w:val="left"/></w:pPr><w:r><w:t>Trasformata di Fourier </w:t></w:r></w:p><w:p><w:pPr><w:pStyle w:val="heading"/><w:jc w:val="left"/></w:pPr><w:r><w:t>Materiale supplementare</w:t></w:r></w:p><w:p><w:pPr><w:pStyle w:val="text"/><w:jc w:val="left"/></w:pPr><w:r><w:t>Consideriamo un segnale reale, che in questo caso sarà un segnale audio.</w:t></w:r></w:p><w:p><w:pPr><w:pStyle w:val="text"/><w:jc w:val="left"/></w:pPr><w:r><w:t>Per la Consegna 01 dovrete consultare la tabella dual-tone multi-frequency (DTMF), che associa un suono ad un numero, al seguente link: https://it.wikipedia.org/wiki/Dual-tone_multi-frequency</w:t></w:r></w:p><w:p><w:pPr><w:pStyle w:val="text"/><w:jc w:val="left"/></w:pPr><w:r><w:t>Possiamo sfruttare la trasformata di Fourier per analizzare le frequenze del suono.</w:t></w:r></w:p><w:p><w:pPr><w:pStyle w:val="code"/></w:pPr><w:r><w:t><![CDATA[% La funzione audioread vi permette di leggere un file audio.
+% Notate che y è il segnale e Fs la frequenza di campionamento
+set(0, 'DefaultFigureWindowStyle', 'normal')
+
+[y, Fs] = audioread('audio1.wav');
+
+% Riproduzione del suono
+sound(y, Fs)
+
+% Primo suono
+x = y(1:800);
+
+% Trasformata di Fourier
+F = fftshift(fft(x));
+
+% Frequenza normalizzata
+freqNorm = linspace(-1/2, 1/2, numel(F));
+
+% Frequenza assoluta in Hz
+freqNorm = Fs .* linspace(-1/2, 1/2, numel(F));
+
+% Figura 1: segnale completo
+figure(1)
+plot(y)
+title('Segnale')
+
+% Figura 2: trasformata del primo suono
+figure(2)
+plot(freqNorm, abs(F)/numel(F))
+title('FFT')
+xlabel('Frequenza (Hz)')
+ylabel('|F|')]]></w:t></w:r></w:p><w:p><w:pPr><w:sectPr/></w:pPr></w:p><w:p><mc:AlternateContent xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"><mc:Choice Requires="R2018b"><w:pPr><w:pStyle w:val="heading3"/><w:jc w:val="left"/></w:pPr></mc:Choice><mc:Fallback><w:pPr><w:pStyle w:val="heading"/><w:jc w:val="left"/></w:pPr></mc:Fallback></mc:AlternateContent><w:r><w:t>Acknowledgements</w:t></w:r></w:p><w:p><w:pPr><w:pStyle w:val="text"/><w:jc w:val="left"/></w:pPr><w:r><w:t>Si ringrazia il Professor Bianco per aver fornito parte del materiale sul quale sono basate queste lezioni.</w:t></w:r></w:p><w:p><mc:AlternateContent xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"><mc:Choice Requires="R2018b"><w:pPr><w:pStyle w:val="heading3"/><w:jc w:val="left"/></w:pPr></mc:Choice><mc:Fallback><w:pPr><w:pStyle w:val="heading"/><w:jc w:val="left"/></w:pPr></mc:Fallback></mc:AlternateContent><w:r><w:t>License</w:t></w:r></w:p><w:p><w:pPr><w:pStyle w:val="text"/><w:jc w:val="left"/></w:pPr><w:r><w:t>This work is licensed under the Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International License. To view a copy of this license, visit http://creativecommons.org/licenses/by-nc-nd/4.0/ or send a letter to Creative Commons, PO Box 1866, Mountain View, CA 94042, USA.</w:t></w:r></w:p></w:body></w:document>
