@@ -1,1 +1,822 @@
 \section{Immagini}
+
+Il \textbf{colore} è la percezione visiva associata all'interazione della luce, ovvero della radiazione elettromagnetica, con il nostro sistema visivo.
+
+\subsection{Spettro Elettromagnetico e Luce Visibile}
+
+Le onde elettromagnetiche sono caratterizzate principalmente dalla loro \textbf{lunghezza d'onda} $\lambda$, dalla loro \textbf{frequenza} $f$ e dalla loro \textbf{intensità}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.5\textwidth]{images/wavelength.png}
+\caption{Rappresentazione di un'onda elettromagnetica}
+\end{figure}
+
+La \textbf{lunghezza d'onda} $\lambda$ rappresenta la distanza tra due punti corrispondenti e consecutivi dell'onda, ad esempio tra due creste successive.
+
+La \textbf{frequenza} $f$ rappresenta invece il numero di oscillazioni dell'onda effettuate nell'unità di tempo e si misura in Hertz (Hz).
+
+La relazione tra velocità di propagazione $v$, lunghezza d'onda $\lambda$ e frequenza $f$ è:
+
+\begin{equation}
+\boxed{v = \lambda f}
+\end{equation}
+
+da cui si ottiene:
+
+\begin{equation}
+\boxed{\lambda = \frac{v}{f}}
+\end{equation}
+
+Pertanto, fissata la velocità di propagazione, \textbf{lunghezza d'onda e frequenza sono inversamente proporzionali}:
+
+\begin{equation}
+\lambda \propto \frac{1}{f}
+\end{equation}
+
+Nel vuoto, le onde elettromagnetiche si propagano alla velocità della luce $c$, quindi:
+
+\begin{equation}
+\boxed{c = \lambda f}
+\end{equation}
+
+L'\textbf{intensità} dell'onda è invece legata all'energia trasportata dall'onda e, nel caso della luce, è associata alla quantità di energia luminosa che raggiunge una determinata superficie\\
+
+Buona parte dello spettro elettromagnetico è invisibile. Le frequenze più alte
+appartengono alla luce ultravioletta, ai raggi x e ai raggi gamma. Le radiazioni
+infrarosse occupano le frequenze più basse.\\
+La luce visibile, e quindi tutti i colori, occupano una strettissima regione dello
+spettro 380nm ai 760nm:
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]{images/spettro.png}
+\caption{Rappresentazione dello spettro elettromagnetico}
+\end{figure}
+dove ai vari colori corrispondono diverse lunghezze d'onda:
+\begin{table}[H]
+\centering
+\begin{tabular}{cc}
+\hline
+\textbf{Colore} & \textbf{Lunghezza d'onda (nm)} \\
+\hline
+Rosso & 620 - 760 \\
+Arancione & 590 - 620 \\
+Giallo & 570 - 590 \\
+Verde & 495 - 570 \\
+Blu & 450 - 495 \\
+Indaco & 420 - 450 \\
+Violetto & 380 - 420 \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{images/spettro_visibile.png}
+\caption{Rappresentazione dello spettro visibile}
+\end{figure}
+
+\subsection{L'occhio e i suoi sensori}
+L'occhio umano è un organo sensoriale:
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.5\textwidth]{images/occhio.png}
+\caption{Rappresentazione dell'occhio umano}
+\end{figure}
+ed è formato da:
+\begin{itemize}
+    \item Il \textbf{cristallino} focalizza l’immagine sulla \textbf{retina} come una lente
+    \item La \textbf{retina} è fatta di un insieme di \textbf{coni} e \textbf{bastoncelli}
+    \item Per livelli di luminosità più alti, sono i \textbf{coni} a produrre il segnale. 
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.3\textwidth]{images/cono.png}
+        \caption{Rappresentazione del cono dell'occhio umano}
+    \end{figure}
+        Esistono tre differenti tipi di \textbf{coni}:
+    \begin{itemize}
+        \item un tipo più sensibile al rosso (L long waves)
+        \item un tipo più sensibile al verde (M middle waves) e
+        \item un tipo più sensibile al blu (S short waves) (visione fotopica).
+    \end{itemize}
+    \item I \textbf{bastoncelli} entrano in gioco quando c’è poca luce e tutto è rappresentato in toni di grigio, (visione scotopica)
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.3\textwidth]{images/bastoncelli.png}
+        \caption{Rappresentazione del bastoncello dell'occhio umano}
+    \end{figure}
+\end{itemize}
+
+\subsubsection{Fotorecettori e Sensibilità Visiva}
+I \textbf{coni} e i \textbf{bastoncelli} sono fotorecettori presenti nella retina che convertono la luce, cioè le onde elettromagnetiche, in uno \textbf{stimolo elettrico}.
+
+Nella retina sono presenti circa \textbf{130 milioni di bastoncelli} e \textbf{6,5 milioni di coni}.
+
+Il sistema visivo umano è molto più sensibile alle \textbf{variazioni spaziali di luminanza} rispetto a quelle di \textbf{crominanza}.
+
+\begin{figure}[H]
+        \centering
+        \includegraphics[width=0.4\textwidth]{images/coni_e_bastoncelli.png}
+        \caption{Rappresentazione dei coni e dei bastoncelli dell'occhio umano}
+\end{figure}
+
+La percezione del colore è legata a:
+\begin{itemize}
+\item \textbf{Intensità (brightness)};
+\item \textbf{Crominanza}, che comprende:
+\begin{itemize}
+\item \textbf{Tinta (hue)}: tono del colore;
+\item \textbf{Saturazione}: purezza del colore.
+\end{itemize}
+\end{itemize}
+
+L’occhio è molto più sensibile alla luce nel centro dello spettro visibile.
+La risposta dei nostri sensori è una funzione della lunghezza d’onda:
+\begin{figure}[H]
+        \centering
+        \includegraphics[width=0.55\textwidth]{images/risposta_coni.png}
+        \caption{Rappresentazione della risposta dei coni dell'occhio umano}
+\end{figure}
+
+\subsection{Composizione luce e spettro}
+La luce visibile che percepiamo raramente corrisponde a una singola lunghezza d'onda; nella quasi totalità dei casi si tratta di una \textbf{sovrapposizione di contributi spettrali} a diverse lunghezze d'onda $\lambda$:
+
+\begin{equation}
+    I(\lambda) = \sum_{i} I_i(\lambda_i) \quad \text{oppure} \quad I(\lambda) = \int_{\lambda_{\min}}^{\lambda_{\max}} \mathcal{S}(\lambda)\, d\lambda
+\end{equation}
+
+\begin{itemize}
+    \item \textbf{Spettro luminoso:} Rappresentazione della distribuzione di intensità/energia in funzione della lunghezza d'onda $\lambda$ (o frequenza $\nu$).
+    \item \textbf{Colore puro (radiazione monocromatica):} Radiazione elettromagnetica caratterizzata da un'unica frequenza $\nu$ (e quindi una singola lunghezza d'onda $\lambda = \frac{c}{\nu}$).
+\end{itemize}
+
+\subsubsection{Teoria tricromatica e risposta dei Coni}
+La percezione del colore nell'occhio umano si basa su tre tipi di fotorecettori retinici (\textbf{coni}), ciascuno caratterizzato da una specifica curva di sensibilità spettrale:
+\begin{itemize}
+    \item \textbf{Coni S} (\textit{Short-wavelength}): sensibili principalmente alla regione del \textbf{blu} ($\lambda \approx 420\text{--}440\text{ nm}$).
+    \item \textbf{Coni M} (\textit{Medium-wavelength}): sensibili principalmente alla regione del \textbf{verde} ($\lambda \approx 530\text{--}540\text{ nm}$).
+    \item \textbf{Coni L} (\textit{Long-wavelength}): sensibili principalmente alla regione del \textbf{rosso} ($\lambda \approx 560\text{--}580\text{ nm}$).
+\end{itemize}
+
+\subsubsection{Esempi di risposta e percezione}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.3}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llllp{4.5cm}}
+\hline
+\textbf{Radiazione ($\lambda$)} & \textbf{Coni S (Blu)} & \textbf{Coni M (Verde)} & \textbf{Coni L (Rosso)} & \textbf{Percezione Risultante} \\ \hline
+$\mathbf{470\text{ \textbf{nm}}}$ & \textbf{Attivati} & Poco attivati & Poco attivati & \textbf{Luce celeste / azzurra} \\
+$\mathbf{550\text{ \textbf{nm}}}$ & Non attivati & \textbf{Molto attivati} & \textbf{Molto attivati} & \textbf{Luce gialla} \\
+\hline
+\end{tabular}%
+}
+
+\begin{figure}[H]
+        \centering
+        \includegraphics[width=0.5\textwidth]{images/risposta_3_coni.png}
+        \caption{Rappresentazione della risposta dei coni dell'occhio umano a seconda della lunghezza d'onda della radiazione incidente}
+\end{figure}
+
+\caption{Confronto dell'attivazione dei fotorecettori retinici a diverse lunghezze d'onda.}
+\end{table}
+
+\subsubsection{Dettaglio dei meccanismi}
+\begin{enumerate}
+    \item \textbf{Radiazione a $470\text{ nm}$ (Celeste):} 
+    Stimola intensamente i recettori del blu, con un'attivazione marginale di quelli del verde e del rosso. L'elaborazione neurale traduce questo pattern in una sensazione di azzurro/celeste.
+    
+    \item \textbf{Radiazione a $550\text{ nm}$ (Giallo):} 
+    Non eccita i coni S (blu), ma genera una risposta quasi equivalente ed elevata sia nei coni M (verde) sia nei coni L (rosso). Il cervello sintetizza la co-attivazione rosso-verde in assenza di blu come \textbf{colore giallo}.
+\end{enumerate}
+\subsection{Segnali reali e risposta tristimolo}
+
+Per descrivere esattamente il segnale che forma l'immagine a partire da una scena occorre conoscere:
+
+\begin{itemize}
+    \item \textbf{Distribuzione spettrale dell'illuminante} $E(\lambda)$ (Spectral Power Distribution, SPD)
+    \item \textbf{Riflettanza spettrale} di ogni elemento della scena $R(\lambda)$
+    \item \textbf{Sensitività dei recettori} (coni e bastoncelli)
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.4\textwidth]{images/sole_e_occhio.png}
+    \caption{Rappresentazione dell'interazione tra la luce solare, la riflettanza degli oggetti e la risposta dei coni dell'occhio umano.}
+\end{figure}
+
+La maggior parte delle sorgenti luminose produce contributi di luce su più lunghezze d'onda.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{images/diagramma_coni.png}
+    \caption{Rappresentazione della proiezione tridimensionale della risposta dei coni dell'occhio umano a diverse combinazioni di illuminante e riflettanza.}
+\end{figure}
+
+La risposta tristimolo dei tre tipi di coni ($L, M, S$) viene calcolata tramite le seguenti equazioni di integrazione spettrale:
+
+\begin{align*}
+    L &= \int E(\lambda) R(\lambda) l(\lambda) \, d\lambda \\[6pt]
+    M &= \int E(\lambda) R(\lambda) m(\lambda) \, d\lambda \\[6pt]
+    S &= \int E(\lambda) R(\lambda) s(\lambda) \, d\lambda
+\end{align*}
+
+I coni proiettano in uno spazio tridimensionale la risposta allo stimolo che giunge loro da un oggetto illuminato da una sorgente luminosa. A partire cioè dalle distribuzioni spettrali dell'illuminante e dalla riflettanza degli oggetti:
+
+\begin{center}
+    \fbox{
+        \parbox{0.85\textwidth}{
+            \centering
+            Ogni colore può essere descritto da una tripletta di numeri reali $(L, M, S)$ che indica la risposta dei tre tipi di coni.
+        }
+    }
+\end{center}
+
+Due stimoli con diverse distribuzioni spettrali possono generare la stessa identica risposta nei tre tipi di coni $(L, M, S)$, risultando visivamente indistinguibili: questo fenomeno è noto come \textbf{metamerismo}. Quando invece la percezione del colore di un oggetto rimane stabile al variare della sorgente luminosa, si parla di \textbf{costanza del colore}.\\
+La riflettanza:
+\begin{equation}
+    R(\lambda)
+\end{equation}
+è la componente fondamentale che determina il colore percepito di un oggetto, mentre la distribuzione spettrale dell'illuminante:
+\begin{equation}
+    E(\lambda)
+\end{equation}
+può influenzare la percezione del colore ma non ne determina l'essenza.\\
+
+
+La riproduzione fedele del colore è essenziali per la fotografia, la stampa e la visualizzazione digitale. Tuttavia, a causa delle limitazioni dei dispositivi di acquisizione e visualizzazione, non tutti i colori percepibili dall'occhio umano possono essere rappresentati accuratamente. Questo porta alla necessità di tecniche di gestione del colore e di spazi colore standardizzati.
+
+\subsection{Dall'occhio umano alle camere digitali}
+
+Le camere digitali catturano immagini convertendo la luce in segnali elettrici tramite sensori fotosensibili. Questi sensori, comunemente basati su tecnologia CCD o CMOS, sono composti da una matrice di pixel che rilevano l'intensità della luce incidente.\\
+
+\subsubsection{Conversione e pipeline di acquisizione}
+
+Si passa così dalla risposta dei coni umani $(L, M, S)$ alla rappresentazione digitale dei colori in uno specifico spazio colore, come il modello $(R, G, B)$, in cui ciascun canale rappresenta l'intensità delle componenti cromatiche primaria (rosso, verde e blu). La conversione da $(L, M, S)$ a $(R, G, B)$ avviene mediante matrici di trasformazione lineare che tengono conto delle caratteristiche spettrali dei filtri del sensore e delle curve di sensibilità dei coni umani:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{images/LMS_to_RGB.png}
+    \caption{Rappresentazione della trasformazione lineare da $(L, M, S)$ a $(R, G, B)$}
+\end{figure}
+
+Tuttavia, i filtri RGB delle fotocamere non rispondo esattamente alle condizioni di Luther-Ives (ovvero le loro risposte spettrali non sono una combinazione lineare esatta di quelle dei coni umani). Di conseguenza, il sensore non è in grado di catturare l'intera gamma di colori percepibili dall'occhio umano, introducendo discrepanze cromatiche e la necessità di una profilatura e calibrazione del dispositivo.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{images/camera_e_pipeline.png}
+    \caption{Esempio di una pipeline di acquisizione e trasformazione del colore in una fotocamera digitale}
+\end{figure}
+
+\subsubsection{Filtri colore e matrice di bayer}
+
+La disposizione dei filtri colore sulla matrice di fotorecettori è nota come \textbf{Bayer pattern} (o matrice di Bayer).\\
+Nel pattern di Bayer, i filtri sono disposti in modo da avere il doppio dei pixel dedicati al verde rispetto a quelli destinati al rosso e al blu. Questa scelta progettuale deriva dalla fisiologia dell'occhio umano, che mostra una sensibilità spettrale maggiore alle lunghezze d'onda del verde:
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{images/pattern_bayer.png}
+    \caption{Pattern di Bayer: disposizione alternata dei filtri colore su un sensore digitale.}
+    \label{fig:pattern_bayer}
+\end{figure}
+Di conseguenza, la matrice grezza (\textit{raw}) acquisita dal sensore presenta lacune informative: ogni singolo pixel cattura l'intensità di una sola componente cromatica (R, G o B). Per ricostruire un'immagine a colori completa a tre canali, si applica un algoritmo di interpolazione noto come \textbf{demosaicing}. Tale processo stima i valori di colore mancanti in ciascun pixel analizzando e mediando i dati dei pixel vicini, sfruttando la forte correlazione spaziale delle scene reali.\\
+Gli errori di demosaicing si verificano principalmente in corrispondenza dei \textbf{bordi dell'immagine}, dove le brusche variazioni di intensità tra pixel adiacenti portano a stime errate dei colori mancanti. Questo genera artefatti visivi sui contorni, come \textbf{moiré} e \textbf{color fringing}. Per attenuare tali problemi sui dettagli ad alta frequenza, le fotocamere impiegano spesso filtri ottici anti-aliasing (AA) che sfocano leggermente la scena, riducendo tuttavia la nitidezza complessiva dell'immagine.\\
+
+Il filtro Bayer è integrato direttamente sulla superficie del sensore di immagine (CCD o CMOS):
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.3\textwidth]{images/sensore_fotosensibile.png}
+    \caption{Sensore di immagine fotosensibile (CCD/CMOS) con matrice di filtri integrata.}
+    \label{fig:sensore_fotosensibile}
+\end{figure}
+
+\subsubsection{Demosaicing ed errori d'interpolazione}
+
+L'efficacia degli algoritmi di demosaicing è evidente nel confronto tra i dati grezzi e le differenti tecniche di interpolazione:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{images/interpolazione_colore.png}
+    \caption{Confronto tra l'immagine RAW acquisita tramite Color Filter Array (CFA) e i risultati del demosaicing tramite interpolazione Laplaciana standard e adattativa.}
+    \label{fig:confronto_demosaicing}
+\end{figure}
+
+Come si osserva nell'immagine:
+\begin{itemize}
+    \item \textbf{RAW image (Bayer CFA):} L'immagine grezza ha una forte dominante verde a causa della presenza del $50\%$ di filtri verdi nella matrice di Bayer. I tre canali ($R, G, B$) presentano ampie sotto-campionature (griglie incomplete nei riquadri in basso).
+    \item \textbf{Laplacian:} L'interpolazione laplaciana lineare ricostruisce la maggior parte dei colori, ma genera evidenti artefatti di \textit{color fringing} (falsi colori ed eterogeneità cromatiche) sulle strutture geometriche a sottili steccati e lungo i bordi ad alta frequenza spaziale, come la recinzione bianca.
+    \item \textbf{Adaptive Laplacian:} L'algoritmo laplaciano adattativo analizza la direzione dei bordi (gradienti verticali e orizzontali) prima di interpolare. Questo evita di mediare i pixel attraverso i contorni, eliminando quasi del tutto gli artefatti cromatici sulla recinzione e restituendo contorni nitidi e puliti.
+\end{itemize}
+
+\subsection{I colori}
+
+I colori percepiti dall'occhio umano sono il risultato della combinazione di tre componenti principali: la \textbf{tinta} (\textit{hue}), la \textbf{saturazione} (\textit{saturation}) e la \textbf{luminosità} (\textit{brightness}). Questi attributi definiscono la qualità visiva del colore e sono fondamentali per la rappresentazione digitale delle immagini.
+
+\subsubsection{Sintesi additiva e sottrattiva}
+
+La percezione e la riproduzione del colore si basano su due meccanismi fondamentali:
+
+\begin{itemize}
+    \item \textbf{Sintesi additiva:} È il principio utilizzato dall'occhio umano e dai dispositivi di acquisizione e visualizzazione (fotocamere digitali, telecamere e monitor). Si ottiene sommando radiazioni luminose di diverse lunghezze d'onda; la combinazione dei tre colori primari additivi (Rosso, Verde e Blu) produce la luce bianca.
+    
+    \begin{figure}[H]
+        \centering
+        \begin{tikzpicture}
+            \fill[black] (-3,-3) rectangle (3,3);
+            \begin{scope}[blend group=screen]
+                \fill[red]   ( 90:1.2) circle (1.7);
+                \fill[green] (210:1.2) circle (1.7);
+                \fill[blue]  (330:1.2) circle (1.7);
+            \end{scope}
+            
+            \node at ( 90:1.9) [font=\bfseries\sffamily, white] {Red};
+            \node at (210:1.9) [font=\bfseries\sffamily, white] {Green};
+            \node at (330:1.9) [font=\bfseries\sffamily, white] {Blue};
+            
+            \node at ( 30:1.1) [font=\bfseries\sffamily, black] {Yellow};
+            \node at (150:1.1) [font=\bfseries\sffamily, black] {Magenta};
+            \node at (270:1.1) [font=\bfseries\sffamily, black] {Cyan};
+            
+            \node at (0,0) [font=\bfseries\sffamily, black] {White};
+        \end{tikzpicture}
+        \caption{Sintesi additiva (RGB).}
+        \label{fig:rgb_additiva}
+    \end{figure}
+
+    \item \textbf{Sintesi sottrattiva:} Si basa sull'assorbimento (sottrazione) di determinate lunghezze d'onda dalla luce incidente. Un esempio tipico è la sovrapposizione di filtri colorati: il colore percepito corrisponde alla sola radiazione che riesce ad attraversarli tutti.
+    
+    \begin{figure}[H]
+        \centering
+        \begin{tikzpicture}
+            \begin{scope}[blend group=multiply]
+                \fill[cyan]    ( 90:1.2) circle (1.7);
+                \fill[magenta] (210:1.2) circle (1.7);
+                \fill[yellow]  (330:1.2) circle (1.7);
+            \end{scope}
+            
+            \node at ( 90:1.9) [font=\bfseries\sffamily, black] {Cyan};
+            \node at (210:1.9) [font=\bfseries\sffamily, black] {Magenta};
+            \node at (330:1.9) [font=\bfseries\sffamily, black] {Yellow};
+            
+            \node at ( 30:1.1) [font=\bfseries\sffamily, white] {Green};
+            \node at (150:1.1) [font=\bfseries\sffamily, white] {Blue};
+            \node at (270:1.1) [font=\bfseries\sffamily, white] {Red};
+            
+            \node at (0,0) [font=\bfseries\sffamily, white] {Black};
+        \end{tikzpicture}
+        \caption{Sintesi sottrattiva (CMY).}
+        \label{fig:cmy_sottrattiva}
+    \end{figure}
+
+    Un esempio applicativo è rappresentato dalle stampanti a getto d'inchiostro, che combinano i tre colori primari sottrattivi (Ciano, Magenta e Giallo) per riprodurre una vasta gamma di sfumature su carta. A questi viene aggiunto il canale del nero ($K$, \textit{Key}) per due motivi principali:
+    \begin{enumerate}
+        \item \textbf{Efficienza ed economia:} Evita il consumo eccessivo e disomogeneo delle cartucce dei tre colori primari durante la stampa frequente di testo e documenti in scala di grigi.
+        \item \textbf{Definizione e contrasto:} Garantisce una densità ottica superiore e una migliore resa dei dettagli scuri, dando origine al modello \textbf{CMYK}.
+    \end{enumerate}
+\end{itemize}
+I tre colori primari della sintesi sottrattiva sono ciano, magenta e giallo, ovvero i complementari dei primari additivi:
+\begin{itemize}
+    \item \textbf{Ciano:} assorbe il Rosso e riflette Verde e Blu.
+    \item \textbf{Magenta:} assorbe il Verde e riflette Rosso e Blu.
+    \item \textbf{Giallo:} assorbe il Blu e riflette Rosso e Verde.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[scale=0.85, transform shape, >=Stealth]
+        % Sorgente di luce
+        \node[draw, circle, fill=yellow!20, inner sep=5pt] (light) at (0,0) {\textbf{Luce Bianca}};
+        
+        % Filtri / Oggetti
+        \node[draw, fill=yellow, minimum width=0.8cm, minimum height=0.8cm] (f1) at (4, 2.2) {};
+        \node[draw, fill=cyan, minimum width=0.8cm, minimum height=0.8cm] (f2) at (4, 0) {};
+        \node[draw, fill=magenta, minimum width=0.8cm, minimum height=0.8cm] (f3) at (4, -2.2) {};
+        
+        \node[above=2pt of f1, font=\sffamily\small] {Giallo};
+        \node[above=2pt of f2, font=\sffamily\small] {Ciano};
+        \node[above=2pt of f3, font=\sffamily\small] {Magenta};
+
+        % Osservatore (Testo e Occhio sullo stesso piano orizzontale)
+        \node[draw, rounded corners, fill=gray!10, inner sep=6pt] (obs) at (9,0) {
+            \textbf{Osservatore}\;\;%
+            \tikz[baseline=-0.6ex, scale=0.15]{
+                \draw[thick] (-1.5,0) to[out=45,in=135] (1.5,0)
+                                     to[out=-135,in=-45] (-1.5,0);
+                \fill (0,0) circle (0.5);
+            }
+        };
+
+        % Raggi Sorgente -> Filtri
+        \draw[->, red, thick] (light.east) -- (f1.west);
+        \draw[->, green!60!black, thick] (light.east) -- (f1.west);
+        \draw[->, blue, thick] (light.east) -- (f1.west);
+
+        \draw[->, red, thick] (light.east) -- (f2.west);
+        \draw[->, green!60!black, thick] (light.east) -- (f2.west);
+        \draw[->, blue, thick] (light.east) -- (f2.west);
+
+        \draw[->, red, thick] (light.east) -- (f3.west);
+        \draw[->, green!60!black, thick] (light.east) -- (f3.west);
+        \draw[->, blue, thick] (light.east) -- (f3.west);
+
+        % Raggi Filtri -> Osservatore
+        \draw[->, red, thick] (f1.east) -- (obs.north west);
+        \draw[->, green!60!black, thick] (f1.east) -- (obs.north west);
+        
+        \draw[->, green!60!black, thick] (f2.east) -- (obs.west);
+        \draw[->, blue, thick] (f2.east) -- (obs.west);
+        
+        \draw[->, red, thick] (f3.east) -- (obs.south west);
+        \draw[->, blue, thick] (f3.east) -- (obs.south west);
+    \end{tikzpicture}
+    \caption{Rappresentazione della sintesi sottrattiva: la luce bianca interagisce con filtri colorati, assorbendo alcune componenti e trasmettendone/riflettendone altre verso l'osservatore.}
+    \label{fig:meccanismo_sottrattivo}
+\end{figure}
+
+Se si mescolano pigmenti di giallo e magenta su una superficie neutra:
+\begin{center}
+    \fbox{
+        \parbox{0.85\textwidth}{
+            \centering
+            Giallo (sottrae il Blu) $+$ Magenta (sottrae il Verde) $\rightarrow$ Rimane la sola componente \textbf{ROSSA}.
+        }
+    }
+\end{center}
+
+\subsubsection{Modelli colore}
+
+I modelli colore forniscono una rappresentazione matematica per specificare i colori in base alle diverse applicazioni fisiche, percezioni umane o requisiti di trasmissione.
+
+\paragraph{Modelli per dispositivi e riproduzione}
+\begin{itemize}
+    \item \textbf{RGB (Red, Green, Blue):} Modello additivo di riferimento per camere, videocamere digitali e schermi (es. CRT, LCD).
+    \item \textbf{CMYK (Cyan, Magenta, Yellow, Key/Black):} Modello sottrattivo basato sui colori Ciano, Magenta e Giallo, integrato con il Nero ($K$)
+\end{itemize}
+
+\paragraph{Modelli orientati alla percezione umana}
+\begin{itemize}
+    \item \textbf{HSB (Hue, Saturation, Brightness):} Descrive il colore in base alla percezione intuitiva dell'occhio umano tramite Tinta (Hue), Saturazione (Saturation) e Brillanza (Brightness). Equivalente al modello \textbf{HLS} (Hue, Lightness, Saturation).
+    \item \textbf{HSV (Hue, Saturation, Value):} Analogo ad HSB, in cui la tinta è definita spazialmente come un angolo compreso tra $0^\circ$ e $360^\circ$.
+\end{itemize}
+
+\paragraph{Modelli per la codifica e trasmissione video}
+\begin{itemize}
+    \item \textbf{YIQ:} Utilizzato nello standard televisivo analogico NTSC e nei nastri VHS in Nord America e Giappone:
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.7\textwidth]{images/YIQ.png}
+        \caption{Modello YIQ rispetto alla variante RGB per la codifica e trasmissione video.}
+        \label{fig:YIQ}
+    \end{figure}
+    Separa la luminanza ($Y$), ovvero l'informazione in scala di grigi, dalla crominanza ($I$ e $Q$), che codifica le componenti cromatiche (arancione-blu per $I$, viola-verde per $Q$). Questa separazione ha permesso la compatibilità storica tra le TV in bianco e nero e quelle a colori, consentendo di trasmettere più banda per $Y$ e ridurne la quantità per $I$ e $Q$, sfruttando la minor sensibilità dell'occhio umano ai dettagli cromatici.
+    \item \textbf{YUV:} Impiegato dagli standard analogici PAL e SECAM per la televisione e le videocassette in Europa:
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.7\textwidth]{images/YUV.png}
+        \caption{Modello YUV rispetto alla variante RGB per la codifica e trasmissione video.}
+        \label{fig:YUV}
+    \end{figure}
+    Anche in questo modello la luminanza ($Y$) è separata dalla crominanza ($U$ e $V$, calcolate come differenze cromatiche $B-Y$ e $R-Y$). Rispetto ad RGB, il vantaggio principale risiede nel risparmio di banda trasmissiva e nella possibilità di applicare la sotto-campionatura della crominanza (\textit{chroma subsampling}) senza che l'occhio umano percepisca una perdita di qualità evidente.
+    \item \textbf{YCbCr:} Rappresenta la versione scalata e digitalizzata del modello YUV, ampiamente utilizzata nei formati video moderni e negli algoritmi di compressione (es. JPEG, MPEG, H.264, H.265). La luminanza ($Y$) esprime la brillantezza del pixel, mentre $Cb$ e $Cr$ rappresentano rispettivamente la differenza tra la componente blu e la luminanza ($B-Y$) e la differenza tra la componente rossa e la luminanza ($R-Y$). Questo modello ottimizza la memorizzazione e la trasmissione dei file multimediali, permettendo elevati tassi di compressione dati con un impatto visivo quasi nullo.
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{images/RGB_vs_YCbCr.png}
+        \caption{Modello YCbCr vs RGB per la codifica e trasmissione video.}
+        \label{fig:YCbCr}
+    \end{figure}
+\end{itemize}
+
+\subsection{Formati grafici: Raster, Vettoriale e Metaformato}
+
+Per \textbf{formato grafico} non si intende la dimensione fisica dell'immagine, bensì la specifica tecnologia strutturale e algoritmica utilizzata per memorizzare e rappresentare i dati visivi in digitale.
+
+\subsubsection{Tipologie di immagini}
+
+Le immagini digitali si dividono in due macro-categorie fondamentali, a cui si affianca una soluzione ibrida:
+
+\begin{itemize}
+    \item \textbf{Immagini Raster (o Bitmap):} Definite su una griglia fissa di elementi chiamati \textit{pixel} (\textit{picture elements}). Ogni pixel possiede una precisa posizione e una profondità di colore espressa in bit per pixel ($bpp$):
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.5\textwidth]{images/img_raster.png}
+        \caption{Esempio di immagine raster composta da pixel.}
+        \label{fig:img_raster}
+    \end{figure}
+    \item \textbf{Immagini Vettoriali:} Rappresentate mediante formule matematiche ed enti geometrici (punti, linee, curve di Bézier e poligoni opportunamente colorati). L'immagine non è composta da pixel, ma da oggetti geometrici nidificati:
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.2\textwidth]{images/img_vett.png}
+        \caption{   Esempio di immagine vettoriale composta da primitive geometriche (linee, curve e poligoni) con attributi di colore e spessore.}
+        \label{fig:img_vett}
+    \end{figure}
+    \item \textbf{Metaformati:} Formati ibridi che combinano contemporaneamente informazioni raster e vettoriali. Un caso d'uso tipico è l'inserimento di testi, date o annotazioni grafiche (oggetti vettoriali) al di sopra di fotografie reali (matrici raster).
+\end{itemize}
+
+\subsubsection{Confronto: Raster vs Vettoriale}
+
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabular}{lp{6cm}p{6cm}}
+        \textbf{Caratteristica} & \textbf{Grafica Raster (Bitmap)} & \textbf{Grafica Vettoriale} \\ \hline
+        \textbf{Produzione} & Digitalizzazione di scene reali (foto, scanner, fotocamere digitali). & Creazione al calcolatore, modellazione geometrica, loghi e illustrazioni. \\ 
+        \textbf{Elaborazione} & Manipolazione diretta sui singoli pixel della griglia. & Operazioni e trasformazioni matematiche sulle primitive geometriche. \\ 
+        \textbf{Scalabilità} & Perdita di qualità all'ingrandimento (effetto "pixelato" o aliasing). & Scalabilità infinita senza alcuna perdita di definizione o nitidezza. \\ 
+        \textbf{Risorse e Peso} & Occupazione di memoria fissa legata al numero di pixel e al $bpp$. & Elevata compressione dati; la complessità computazionale cresce con il numero di oggetti. \\ \
+        \textbf{Limiti} & File di grandi dimensioni ad alte risoluzioni. & Inadatta alla rappresentazione di fotografie e immagini naturali complesse. \\ 
+    \end{tabular}
+    \caption{Confronto strutturale tra immagini raster e vettoriali.}
+    \label{tab:raster_vs_vettoriale}
+\end{table}
+
+\subsection{Immagini raster: Campionamento, Quantizzazione e il Ruolo della Risoluzione}
+
+La digitalizzazione e la fedeltà visiva di un'immagine raster dipendono da due pilastri matematici fondamentali:
+
+\begin{itemize}
+    \item \textbf{Campionamento Spaziale:} Determina la griglia di discreitizzazione dell'immagine, definendo la quantità totale di campioni informativi ($Width \times Height$ pixel).
+    \item \textbf{Quantizzazione:} Rappresenta la profondità di colore ($bpp$, \textit{bits per pixel}), ovvero la precisione numerica con cui viene misurato il valore cromatico o di luminanza di ogni singolo pixel.
+\end{itemize}
+
+Al crescere del numero di pixel e della profondità di colore, la ricchezza informativa aumenta esponenzialmente, portando con sé file di dimensioni notevoli che richiedono algoritmi di compressione per la memorizzazione e la trasmissione.\\
+
+\begin{center}
+    \fbox{
+        \parbox{0.85\textwidth}{
+            \centering
+            \textbf{Le immagini digitali non possiedono una dimensione fisica nativa,}\\
+            ma esistono esclusivamente come matrici astratte di numeri.
+        }
+    }
+\end{center}
+
+Il ponte tra la matrice numerica e la realtà tangibile è rappresentato dai \textbf{dispositivi di acquisizione} (sensori, scanner) e \textbf{riproduzione} (schermi, stampanti). È solo in questa fase di interfacciamento con il mondo reale che la \textbf{risoluzione} assume il suo vero significato: essa misura la \textit{densità spaziale} con cui i dati digitali vengono "impacchettati" o letti nello spazio fisico.
+
+\begin{itemize}
+    \item \textbf{ppi (\textit{pixels per inch}):} Rappresenta il potere risolutivo di un display o la densità logica di un file. Indica quanti pixel della matrice vengono proiettati all'interno di un pollice lineare ($2.54 \text{ cm}$). A parità di matrice pixel, un valore di ppi più elevato stringe la griglia visiva, rendendo i singoli pixel impercettibili all'occhio e restituendo un'immagine estremamente nitida.
+    \item \textbf{dpi (\textit{dots per inch}):} Esprime la capacità fisica di un dispositivo di stampa o di uno scanner. Nel caso della stampa, definisce la frequenza dei micro-punti d'inchiostro che la testina deposita sulla carta per ricostruire un singolo pixel digitale (un pixel $600\text{ ppi}$ può richiedere una griglia ad altissima densità a $2400\text{ dpi}$ per formare le sfumature corrette).
+\end{itemize}
+
+La risoluzione è quindi il fattore di scala universale: determina se una matrice di $1920 \times 1080$ pixel apparirà come un'icona ad altissima definizione sullo schermo di uno smartphone o come un manifesto sgranato su un cartellone pubblicitario.
+
+\subsubsection{Impatto visivo: Pixel grandi e bassa risoluzione}
+Quando un'immagine a bassa risoluzione viene proiettata su una superficie fisica ampia, la dimensione dei singoli pixel aumenta notevolmente. Ciò comporta:
+\begin{itemize}
+    \item \textbf{Pixelatura (effetto "a scaletta"):} La griglia dei pixel diventa visibile ad occhio nudo, eliminando la continuità visiva delle forme e dei contorni.
+    \item \textbf{Perdita di frequenza spaziale:} I dettagli fini della scena scompaiono, in quanto fusi all'interno di micro-aree numeriche troppo estese.
+    \item \textbf{Dipendenza dalla distanza d'osservazione:} La tolleranza alla bassa risoluzione dipende fortemente dalla distanza dell'osservatore; un'immagine con pixel molto grandi è fruibile solo da lontano (es. maxischermi o cartelloni pubblicitari).
+\end{itemize}
+
+\subsubsection{Risoluzione e occupazione di memoria}
+
+La dimensione finale in memoria di un'immagine raster non compressa è direttamente proporzionale al numero di pixel generati dal campionamento spaziale e alla profondità di colore scelta in fase di quantizzazione.
+
+La formula fondamentale per calcolare l'occupazione di memoria grezza (in bit) è:
+\begin{equation}
+    \text{Dimensione (bit)} = \text{Larghezza (pixel)} \times \text{Altezza (pixel)} \times bpp
+\end{equation}
+
+Dove $bpp$ rappresenta i bit per pixel (es. $8\text{ bit}$ per immagini in scala di grigi, $24\text{ bit}$ per immagini RGB True Color a $8\text{ bit per canale}$).
+
+L'impatto della risoluzione sulla memoria comporta le seguenti dinamiche:
+
+\begin{itemize}
+    \item \textbf{Crescita quadratica:} Raddoppiando sia la larghezza che l'altezza in pixel di un'immagine (ad esempio passando da un segnale HD $1280 \times 720$ a un Full HD $1920 \times 1080$), il numero totale di pixel e di conseguenza la dimensione del file in memoria crescono in modo \textbf{quadratico} ($\approx 2.25$ volte maggiore).
+    \item \textbf{Ipotetico collo di bottiglia trasmissivo:} Risoluzioni elevate generano un volume di dati enorme. Un'immagine RAW 4K ($3840 \times 2160$ pixel) a $24\text{ bpp}$ occupa circa $24.8\text{ MB}$ priva di compressione, rendendo critico il trasferimento in tempo reale o la memorizzazione di sequenze video ad alto framerate.
+    \item \textbf{Indipendenza dai PPI/DPI:} La dimensione del file in memoria dipende esclusivamente dalla matrice di pixel ($W \times H$) e dai $bpp$. Modificare i soli metadati della risoluzione di stampa (es. variare il valore da $72\text{ ppi}$ a $300\text{ ppi}$ senza ricampionare l'immagine) non altera in alcun modo il peso del file sul disco, ma cambia unicamente la dimensione fisica che l'immagine assumerà una volta stampata o mostrata su un display.
+\end{itemize}
+
+\subsubsection{Sottocampionamento e impatto visivo}
+
+Quando si riduce il numero di campioni o si aumenta la dimensione fisica dei pixel, si parla di \textbf{sottocampionamento}. Questo fenomeno si manifesta principalmente in due contesti:
+
+\paragraph{Sottocampionamento Spaziale (Bassa Risoluzione)} 
+Se un'immagine viene campionata con un numero insufficiente di pixel per unità di superficie, la dimensione fisica di ciascun pixel cresce notevolmente. Ciò comporta:
+    \begin{itemize}
+        \item \textbf{Pixelatura ed effetto "a scaletta" (\textit{aliasing}):} La griglia dei pixel diventa direttamente visibile ad occhio nudo, spezzando la continuità dei contorni e delle linee diagonali.
+        \item \textbf{Perdita dei dettagli ad alta frequenza:} Elementi sgranati o impercettibili, poiché l'informazione di una vasta area fisica viene mediata all'interno di un solo pixel gigante.
+        \item \textbf{Dipendenza dalla distanza d'osservazione:} Il limite di tolleranza dell'occhio umano dipende dalla distanza visiva; immagini fortemente sottocampionate risultano accettabili solo se osservate da lontano (es. cartelloni pubblicitari o maxischermi).
+    \end{itemize}
+    
+\paragraph{Sottocampionamento della Crominanza (\textit{Chroma Subsampling})}
+Sfruttando la fisiologia dell'occhio umano — molto più sensibile alle variazioni di brillantezza (\textit{luminanza}) che a quelle di colore (\textit{crominanza}) — i sistemi di compressione video e i formati come JPEG, YUV e YCbCr riducono intenzionalmente la risoluzione spaziale dei soli canali di colore ($Cb$ e $Cr$).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{images/sottocampionamento.png}
+    \caption{Esempio di sottocampionamento spaziale.}
+    \label{fig:sottocampionamento}
+\end{figure}
+
+\subsubsection{Cambio di Risoluzione e Ricampionamento}
+Se la risoluzione di un'immagine aumenta lasciando inalterata la dimensione fisica del singolo pixel, la dimensione complessiva dell'immagine si riduce, risultando in un numero uguale di pixel distribuiti su una superficie più contenuta:
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=\textwidth]{images/ris_barche.png}
+        \caption{Esempio di ricampionamento: aumento della risoluzione senza modificare la dimensione fisica dei pixel.}
+        \label{fig:ricampionamento}
+    \end{figure}
+
+\paragraph{Risoluzione per le stampanti}
+Le stampanti in commercio dichiarano di operare a 1440, 2880 o anche più dpi (dots per inch).\\
+Attenzione: questo significa che la stampante riesce a mettere sulla carta 1440 gocce di inchiostro per pollice, non 1440 punti per pollice. Per stampare un solo pixel possono essere
+necessari alcuni punti (dots) a loro volta formati da più gocce d'inchiostro, tipicamente gocce di colori diversi!.\\
+In genere si considera ottimale una risoluzione di stampa intorno ai 300 ppi (pixel per inch) per la stampa di alta qualità. 
+
+\paragraph{Scelta della Risoluzione di Acquisizione}
+
+La risoluzione ideale per acquisire un'immagine non è un valore fisso, ma dipende strettamente dalle dimensioni dell'originale e dal suo utilizzo finale (stampa, visualizzazione a schermo o archiviazione).
+
+\subparagraph{Acquisizione tramite Scanner (Ingrandimento e Calcolo)}
+
+Quando si digitalizza un originale con uno scanner per poi riprodurlo con dimensioni differenti, la risoluzione di acquisizione ($PPI_{scan}$) si calcola compensando il fattore di ingrandimento:
+
+\begin{enumerate}
+    \item \textbf{Calcolo del fattore di ingrandimento ($F$):} Rapporto tra la dimensione del lato finale desiderato ($L_{dest}$) e la dimensione del corrispondente lato dell'originale ($L_{orig}$).
+    \begin{equation}
+        F = \frac{L_{dest}}{L_{orig}}
+    \end{equation}
+    \item \textbf{Calcolo della risoluzione di scansione:} Si moltiplica il fattore $F$ per la risoluzione target di riproduzione ($PPI_{dest}$, tipicamente $300\text{ ppi}$ per la qualità fotografica).
+    \begin{equation}
+        PPI_{scan} = F \times PPI_{dest}
+    \end{equation}
+\end{enumerate}
+
+\subparagraph{Esempio pratico: Scansione di una diapositiva}
+Acquisizione di una diapositiva $24 \times 36\text{ mm}$ per la stampa in formato $10 \times 15\text{ cm}$ ($100 \times 150\text{ mm}$) a $300\text{ ppi}$:
+\begin{equation}
+    PPI_{scan} = \left( \frac{100\text{ mm}}{24\text{ mm}} \right) \times 300\text{ ppi} \approx 4.167 \times 300 \approx 1250\text{ ppi}
+\end{equation}
+
+\subparagraph{Acquisizione con Fotocamera Digitale e Dimensionamento}
+
+Se la destinazione d'uso è nota prima dello scatto, è possibile impostare la matrice numerica di pixel minima richiesta dalla fotocamera applicando la formula:
+\begin{equation}
+    \text{Pixel} = \left( \frac{\text{Dimensione in cm}}{2.54\text{ cm/inch}} \right) \times PPI
+\end{equation}
+
+Per un'immagine finale in formato $10 \times 15\text{ cm}$:
+\begin{itemize}
+    \item \textbf{Destinazione Web / Schermo ($72\text{ ppi}$):} 
+    \begin{equation}
+        \left( \frac{10}{2.54} \times 72 \right) \times \left( \frac{15}{2.54} \times 72 \right) \approx 283 \times 425\text{ pixel}
+    \end{equation}
+    \item \textbf{Stampa di qualità fotografica ($300\text{ ppi}$):} 
+    \begin{equation}
+        \left( \frac{10}{2.54} \times 300 \right) \times \left( \frac{15}{2.54} \times 300 \right) \approx 1181 \times 1771\text{ pixel}
+    \end{equation}
+\end{itemize}
+
+\subparagraph{Valori di Risoluzione Indicativi per Destinazione}
+Dei valori di risoluzione consigliati per le principali destinazioni d'uso sono riportati nella Tabella \ref{tab:risoluzioni_target}.
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabular}{p{4cm}p{4cm}p{6cm}}
+        \textbf{Destinazione d'uso} & \textbf{Risoluzione raccomandata} & \textbf{Note} \\ \hline
+        \textbf{Visualizzazione Web / Monitor} & $72 - 96\text{ ppi}$ & Ottimizzato per lo standard dei display. \\ 
+        \textbf{Stampa tipografica / Giornali} & $150 - 200\text{ dpi}$ & Sufficiente per carta di bassa qualità o quotidiani. \\
+        \textbf{Stampa fotografica standard} & $300\text{ ppi/dpi}$ & Standard di riferimento per la visione da vicina distanza. \\ 
+        \textbf{Stampa ad alta definizione / Arte} & $400\text{ ppi/dpi}$ & Massima resa dei dettagli fini per carte pregiate. \\ 
+    \end{tabular}
+    \caption{Risoluzioni target consigliate in base all'output finale.}
+    \label{tab:risoluzioni_target}
+\end{table}
+
+\subsubsection{Quantizzazione e Profondità di Colore}
+
+Il colore digitale viene rappresentato come combinazione delle componenti cromatiche primarie (es. RGB o CMYK). La \textbf{profondità di colore} indica il numero di bit dedicati a ciascun pixel ($bpp$, \textit{bits per pixel}) per definirne la tonalità.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{images/profondità_colore.png}
+    \caption{Esempio di variazione della profondità di colore in un'immagine.}
+    \label{fig:profondita_colore}
+\end{figure}
+
+A seconda dei bit allocati, varia il numero di colori contemporaneamente rappresentabili:
+
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabular}{p{3.5cm}c p{6cm}}
+        \hline
+        \textbf{Profondità ($bpp$)} & \textbf{Colori rappresentabili} & \textbf{Tipologia/Esempio} \\
+        \hline
+        $1\text{ bpp}$ & $2^1 = 2$ & Immagine binaria o a tratto (\textit{Line Art}) \\
+        $8\text{ bpp}$ & $2^8 = 256$ & Scala di grigi o colore con tavolozza indicizzata \\
+        $24\text{ bpp}$ & $2^{24} \approx 16.7\text{ milioni}$ & Immagine True Color ($8\text{ bit}$ per canale RGB) \\
+        \hline
+    \end{tabular}
+    \caption{Relazione tra profondità di bit e varietà cromatica.}
+    \label{tab:profondita_colore}
+\end{table}
+
+\paragraph{Ottimizzazione tramite Palette di Colori}
+Sebbene lo standard True Color richieda $24\text{ bpp}$, è possibile ridurre il peso in memoria utilizzando una \textbf{palette} (tavolozza) di colori indicizzati a $8\text{ bpp}$. Invece di memorizzare i valori RGB completi per ogni pixel, l'immagine salva una tabella contenente fino a 256 colori distinti presenti nella foto, mentre ciascun pixel memorizza unicamente l'indice corrispondente in tabella.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{images/palette.png}
+    \caption{Esempio di mappa a colori indicizzati (palette a 256 colori).}
+    \label{fig:palette}
+\end{figure}
+
+\paragraph{Il formato GIF (\textit{Graphics Interchange Format})}
+Il formato \textbf{GIF} è un formato raster basato su una palette fissa a 8 bpp (256 colori). 
+\begin{itemize}
+    \item \textbf{Campi d'applicazione ideali:} Particolarmente adatto per grafica web semplice, loghi, icone e illustrazioni a campiture piatte, dove supporta anche la trasparenza e la compressione priva di perdita lossless.
+    \item \textbf{Limiti:} Non è indicato per fotografie o immagini con sfumature complesse, poiché la limitazione a 256 colori introduce evidenti gradini cromatici (*posterizzazione*).
+    \item \textbf{Evoluzione:} Sebbene progettato originariamente per immagini statiche, è diventato celebre per le brevi animazioni. Con la nascita di formati più performanti come PNG e WebP, il suo uso per le immagini statiche è andato progressivamente riducendosi.
+\end{itemize}
+
+\subsubsection{Occupazione di Memoria e Dimensioni dell'Immagine}
+
+L'occupazione di memoria di un'immagine raster non compressa è direttamente proporzionale alla sua risoluzione spaziale (numero di pixel della matrice) e alla sua profondità di colore ($bpp$).
+
+\paragraph{Formula di calcolo dell'occupazione di memoria}
+La dimensione teorica in byte di un file raster grezzo viene calcolata moltiplicando il numero totale di pixel per la quota di byte dedicati a ciascun pixel:
+
+\begin{equation}
+    \text{Dimensione (byte)} = (\text{Larghezza pixel} \times \text{Altezza pixel}) \times \frac{bpp}{8}
+\end{equation}
+
+Per un'immagine di dimensioni fisiche fissate a $6 \times 4\text{ pollici}$, la dimensione in memoria scala drasticamente al variare sia della risoluzione di scansione ($ppi$) che della profondità di bit:
+
+\begin{table}[H]
+    \centering
+    \small    
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{ccrrr}
+        \hline
+        \textbf{Risoluzione Scan} & \textbf{Matrice Pixel ($6 \times 4''$)} & \textbf{True Color (24-bit)} & \textbf{Gray Scale (8-bit)} & \textbf{Line Art (1-bit)} \\ \hline
+        $75\text{ ppi}$ & $450 \times 300$ & $405.000\text{ B}$ & $135.000\text{ B}$ & $16.875\text{ B}$ \\ 
+        $150\text{ ppi}$ & $900 \times 600$ & $1.620.000\text{ B}$ & $540.000\text{ B}$ & $67.500\text{ B}$ \\ 
+        $300\text{ ppi}$ & $1800 \times 1200$ & $6.480.000\text{ B}$ & $2.160.000\text{ B}$ & $270.000\text{ B}$ \\ 
+        $600\text{ ppi}$ & $3600 \times 2400$ & $25.920.000\text{ B}$ & $8.640.000\text{ B}$ & $1.080.000\text{ B}$ \\ \hline
+    \end{tabular}%
+    }
+    \caption{Occupazione di memoria (in byte) in funzione della risoluzione di scansione e della tipologia d'immagine.}
+    \label{tab:memory_size_ppi}
+\end{table}
+
+\paragraph{Relazione tra risoluzione spaziale e dimensioni fisiche}
+Poiché la matrice numerica non possiede dimensioni fisiche proprie, la dimensione visibile dell'immagine su un supporto di output dipende direttamente dalla densità di riproduzione ($dpi$ o $ppi$):
+
+\begin{table}[H]
+    \centering
+    \small
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{|c|c|c|c|}
+        \hline
+        \textbf{Dimensione Pixel} & \textbf{72 dpi (cm)} & \textbf{300 dpi (cm)} & \textbf{1500 dpi (cm)} \\ \hline
+        $192 \times 128$ & $6.78 \times 4.53$ & $1.63 \times 1.09$ & $0.33 \times 0.23$ \\ \hline
+        $384 \times 256$ & $13.55 \times 9.05$ & $3.25 \times 2.16$ & $0.66 \times 0.43$ \\ \hline
+        $768 \times 512$ & $27.12 \times 18.08$ & $6.51 \times 4.35$ & $1.30 \times 0.86$ \\ \hline
+        $1536 \times 1024$ & $54.24 \times 36.16$ & $13.02 \times 8.67$ & $2.59 \times 1.73$ \\ \hline
+        $3072 \times 2048$ & $108.50 \times 72.32$ & $26.04 \times 17.37$ & $5.21 \times 3.48$ \\ \hline
+        $6144 \times 4096$ & $216.99 \times 144.67$ & $52.08 \times 34.71$ & $10.43 \times 6.94$ \\ \hline
+    \end{tabular}%
+    }
+    \caption{Dimensioni fisiche stimate in cm al variare della risoluzione impostata per la riproduzione.}
+    \label{tab:pixel_to_cm}
+\end{table}
+
+\paragraph{Visualizzazione in scala 1:1}
+Lo schermo del computer è una matrice fisica di punti: per visualizzare un'immagine in rapporto reale $1:1$ (dove ogni pixel dell'immagine corrisponde esattamente a un pixel fisico del display), l'immagine deve possedere la medesima risoluzione del display. La densità visiva ($ppi$) cambia al variare della dimensione fisica del monitor a parità di risoluzione nativa in pixel:
+
+\begin{table}[H]
+    \centering
+    \small
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{|c|c|c|c|c|}
+        \hline
+        \textbf{Matrice Pixel (Square)} & \textbf{15 pollici (10.6'')} & \textbf{17 pollici (12.5'')} & \textbf{19 pollici (14.4'')} & \textbf{21 pollici (15.9'')} \\ \hline
+        $640 \times 480$ & $60\text{ ppi}$ & $51\text{ ppi}$ & $44\text{ ppi}$ & $40\text{ ppi}$ \\ \hline
+        $800 \times 600$ & $75\text{ ppi}$ & $64\text{ ppi}$ & $56\text{ ppi}$ & $50\text{ ppi}$ \\ \hline
+        $1024 \times 768$ & $97\text{ ppi}$ & $82\text{ ppi}$ & $71\text{ ppi}$ & $64\text{ ppi}$ \\ \hline
+        $1280 \times 1024$ & $121\text{ ppi}$ & $102\text{ ppi}$ & $89\text{ ppi}$ & $80\text{ ppi}$ \\ \hline
+        $1600 \times 1200$ & $151\text{ ppi}$ & $128\text{ ppi}$ & $111\text{ ppi}$ & $101\text{ ppi}$ \\ \hline
+    \end{tabular}%
+    }
+    \caption{Risoluzione risultante in ppi per la visualizzazione in scala 1:1 in base alle dimensioni dello schermo.}
+    \label{tab:scala_uno_a_uno}
+\end{table}
+Normalmente i software di visualizzazione e fotoritocco permettono di scalare l'immagine per adattarla alla finestra del programma o alla risoluzione del monitor nel caso in cui l'immagine abbiamo una risolizione maggiore, ma ciò non corrisponde a una visualizzazione reale in scala 1:1.\\ 
+Per fare ciò ricampionano l'immagine in tempo reale, interpolando i pixel per adattarla alla risoluzione del display, che passa a noi inosservata.\\
+Certi software comunicano sull'interfaccia che la dimensione mostrata non è l'originale comunicando la dimensione originale in pixel, un esempio è l'immagine mostrata in Figura \ref{fig:scala_uno_a_uno} dove l'immagine è stata ricampionata per adattarsi alla finestra del programma, ma la dimensione originale è di $1920 \times 1080$ pixel in una vecchia versione di photoshop, e in matlab se si apre un immagine con risoluzione troppo elevata, il programma la ridimensiona automaticamente per adattarla alla finestra del programma, ma non comunica la dimensione originale in pixel con un warning, come mostrato in Figura \ref{fig:ricampionamento_matlab}:
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{images/ricampionamento_img.png}
+    \caption{Esempio di visualizzazione in scala 1:1 con indicazione della dimensione originale in pixel.}
+    \label{fig:scala_uno_a_uno}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{images/ricampionamento_matlab.png}
+    \caption{Esempio di visualizzazione in scala 1:1 con indicazione della dimensione originale in pixel.}
+    \label{fig:ricampionamento_matlab}
+\end{figure}
+
+\subsubsection{Quantizzazione: dynamic range e contrasto}
