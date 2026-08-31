@@ -384,3 +384,32 @@
 \contentsline {paragraph}{\numberline {10.8.10.4}Errori di quantizzazione e percezione visiva}{285}{paragraph.10.8.10.4}%
 \contentsline {paragraph}{\numberline {10.8.10.5}Quantizzazione e dithering al variare della profondità colore}{286}{paragraph.10.8.10.5}%
 \contentsline {section}{\numberline {11}Audio}{289}{section.11}%
+\contentsline {subsection}{\numberline {11.1}Il suono}{289}{subsection.11.1}%
+\contentsline {subsubsection}{\numberline {11.1.1}Il suono puro}{289}{subsubsection.11.1.1}%
+\contentsline {subsubsection}{\numberline {11.1.2}Segnali sonori reali: il suono complesso}{290}{subsubsection.11.1.2}%
+\contentsline {subsubsection}{\numberline {11.1.3}Caratteristiche del suono}{291}{subsubsection.11.1.3}%
+\contentsline {paragraph}{\numberline {11.1.3.1}Frequenza fondamentale e spettro}{292}{paragraph.11.1.3.1}%
+\contentsline {paragraph}{\numberline {11.1.3.2}Grandezze fisiche e grandezze percettive}{292}{paragraph.11.1.3.2}%
+\contentsline {paragraph}{\numberline {11.1.3.3}Campo di udibilità}{292}{paragraph.11.1.3.3}%
+\contentsline {subsubsection}{\numberline {11.1.4}Campionamento e Teorema di Nyquist-Shannon}{292}{subsubsection.11.1.4}%
+\contentsline {subsubsection}{\numberline {11.1.5}Sottocampionamento del segnale audio}{293}{subsubsection.11.1.5}%
+\contentsline {subsubsection}{\numberline {11.1.6}Aliasing e filtro anti-aliasing}{294}{subsubsection.11.1.6}%
+\contentsline {subsubsection}{\numberline {11.1.7}Rapporto Segnale-Rumore (SNR)}{294}{subsubsection.11.1.7}%
+\contentsline {subsubsection}{\numberline {11.1.8}Qualità audio e Data Rate}{295}{subsubsection.11.1.8}%
+\contentsline {subsubsection}{\numberline {11.1.9}Dimensione di un file audio}{295}{subsubsection.11.1.9}%
+\contentsline {subsubsection}{\numberline {11.1.10}Riproduzione Spaziale e Canali Audio}{295}{subsubsection.11.1.10}%
+\contentsline {paragraph}{\numberline {11.1.10.1}Audio Stereo}{296}{paragraph.11.1.10.1}%
+\contentsline {paragraph}{\numberline {11.1.10.2}Audio Surround 5.1}{296}{paragraph.11.1.10.2}%
+\contentsline {subsubsection}{\numberline {11.1.11}Compressione di file audio}{297}{subsubsection.11.1.11}%
+\contentsline {paragraph}{\numberline {11.1.11.1}Riduzione dei parametri}{297}{paragraph.11.1.11.1}%
+\contentsline {paragraph}{\numberline {11.1.11.2}Compressione lossless}{297}{paragraph.11.1.11.2}%
+\contentsline {paragraph}{\numberline {11.1.11.3}Compressione lossy}{297}{paragraph.11.1.11.3}%
+\contentsline {subsubsection}{\numberline {11.1.12}File wav}{298}{subsubsection.11.1.12}%
+\contentsline {subsubsection}{\numberline {11.1.13}Tipi di rappresentazione del segnale audio}{298}{subsubsection.11.1.13}%
+\contentsline {paragraph}{\numberline {11.1.13.1}Dominio del tempo (Waveform)}{298}{paragraph.11.1.13.1}%
+\contentsline {paragraph}{\numberline {11.1.13.2}Dominio della frequenza (Spettro)}{299}{paragraph.11.1.13.2}%
+\contentsline {paragraph}{\numberline {11.1.13.3}Dominio tempo-frequenza: Spettrogramma}{299}{paragraph.11.1.13.3}%
+\contentsline {paragraph}{\numberline {11.1.13.4}Rappresentazione cromatica: Cromagramma}{300}{paragraph.11.1.13.4}%
+\contentsline {subsubsection}{\numberline {11.1.14}Mel-Frequency Cepstral Coefficients (MFCC)}{300}{subsubsection.11.1.14}%
+\contentsline {subsubsection}{\numberline {11.1.15}Estrazione degli MFCC}{300}{subsubsection.11.1.15}%
+\contentsline {section}{\numberline {12}Video}{303}{section.12}%
