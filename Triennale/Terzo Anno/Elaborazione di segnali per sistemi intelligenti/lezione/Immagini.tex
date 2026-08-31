@@ -818,5 +818,288 @@ Certi software comunicano sull'interfaccia che la dimensione mostrata non è l'o
     \caption{Esempio di visualizzazione in scala 1:1 con indicazione della dimensione originale in pixel.}
     \label{fig:ricampionamento_matlab}
 \end{figure}
-
 \subsubsection{Quantizzazione: dynamic range e contrasto}
+Il \textbf{contrasto dinamico} (o \emph{range dinamico}) rappresenta l'intervallo fra l'ampiezza massima e l'ampiezza minima di un segnale:
+
+\begin{itemize}
+    \item Il \textbf{range dinamico} è direttamente legato al numero di bit impiegati nella codifica digitale del segnale.
+    \item Al range dinamico è strettamente legato il concetto di \textbf{contrasto} visivo:
+    \begin{itemize}
+        \item \textbf{Immagine ben contrastata:} viene sfruttato l'intero range dinamico a disposizione; l'istogramma dei livelli di grigio risulta ben distribuito lungo tutta la scala ($0 - 255$).
+        \item \textbf{Immagine poco contrastata:} viene usata solo una porzione ristretta dell'intervallo dinamico disponibile; l'istogramma appare sbilanciato o concentrato in una porzione ridotta dei livelli di grigio.
+    \end{itemize}
+\end{itemize}
+
+\paragraph{Confronto dei Valori di Range Dinamico}
+
+L'occhio umano e le scene naturali presentano una capacità di adattamento e un'ampiezza di segnale superiori rispetto ai dispositivi di riproduzione digitale tradizionali:
+
+\begin{itemize}
+    \item \textbf{Occhio umano:} può distinguere simultaneamente valori di luminosità massima e minima con un rapporto di circa $10.000 : 1$.
+    \item \textbf{Scena naturale soleggiata:} può facilmente raggiungere un range dinamico di $100.000 : 1$.
+    \item \textbf{Monitor standard e stampa su carta:} dispongono di un range dinamico di soli $256 : 1$ (pari a 8 bit per canale).
+\end{itemize}
+
+\begin{table}[ht]
+\centering
+\caption{Confronto del range dinamico nei diversi contesti}
+\vspace{2mm}
+\begin{tabular}{l c p{5.5cm}}
+\toprule
+\textbf{Ambito / Dispositivo} & \textbf{Range Dinamico} & \textbf{Caratteristiche} \\
+\midrule
+Scena naturale soleggiata & $100.000 : 1$ & Ampia variazione tra luci ed ombre \\
+Occhio umano & $10.000 : 1$ & Capacità di percezione simultanea \\
+Monitor / Stampa su carta & $256 : 1$ & Limite dei sistemi standard (8 bit) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+La netta sproporzione tra il range dinamico reale e quello riproducibile dai supporti fisici porta ad una perdita di dettagli:
+\begin{enumerate}
+    \item \textbf{Nelle zone d'ombra:} sotto-esposizione e perdita di leggibilità nei toni scuri.
+    \item \textbf{Nelle zone molto luminose:} sovra-esposizione (bruciatura dei bianchi).
+\end{enumerate}
+
+\paragraph{Analisi degli Istogrammi ed Esempi Pratici}
+
+L'istogramma mostra la distribuzione della frequenza dei campioni (pixel) per ciascun livello di quantizzazione (livelli di grigio da 0 a 255).
+
+\begin{itemize}
+    \item \textbf{Distribuzione bilanciata (Alto contrasto):} Nelle immagini ben contrastate (Figure \ref{fig:immagine_ben_contrastata} e \ref{fig:ritratto_istogramma}), l'istogramma copre l'intero spettro disponibile, dal nero (0) al bianco (255).
+        \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.9\textwidth]{images/mandrillo.png}
+        \caption{Esempio di immagine ben contrastata e relativo istogramma distribuito su tutto l'intervallo dinamico.}
+        \label{fig:immagine_ben_contrastata}
+    \end{figure}
+
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.9\textwidth]{images/ritratto_istogramma.png}
+        \caption{Un ulteriore esempio di immagine a colori e in scala di grigi ben contrastata con copertura completa dell'istogramma.}
+        \label{fig:ritratto_istogramma}
+    \end{figure}
+
+    \item \textbf{Distribuzione sbilanciata a destra (Luminosa):} Nel paesaggio innevato (Figura \ref{fig:immagini_poco_contrastate}, in alto), l'istogramma è sbilanciato verso destra ($100-255$), perdendo i toni scuri.
+    \item \textbf{Distribuzione sbilanciata a sinistra (Scura):} Nella scena dell'interno della chiesa (Figura \ref{fig:immagini_poco_contrastate}, in basso), i valori sono concentrati a sinistra ($0-100$).
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{images/immagini_poco_contrastate.png}
+        \caption{Esempi di immagini poco contrastate: in alto un'immagine sovraesposta (valori spostati verso il bianco), in basso un'immagine sottoesposta (valori concentrati nei toni scuri).}
+        \label{fig:immagini_poco_contrastate}
+    \end{figure}
+
+    \item \textbf{Espansione del contrasto:} Rimappando i livelli di intensità (Figura \ref{fig:espansione_contrasto}), l'istogramma ristretto viene espanso sul range dinamico completo, aumentando la visibilità e la resa dei dettagli.
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{images/confronto_espansione_contrasto.png}
+        \caption{Effetto dell'espansione/espansioni del contrasto sull'immagine e sul rispettivo istogramma delle intensità.}
+        \label{fig:espansione_contrasto}
+    \end{figure}
+\end{itemize}
+
+\paragraph{Range del segnale e range del dispositivo di riproduzione}
+
+L'incongruenza tra il range dinamico teorico di un'immagine e quello effettivo può generare problemi di visualizzazione sui dispositivi di riproduzione. Consideriamo due immagini mediche caricate in ambiente MATLAB: \texttt{TC\_bacino.tif} (identificata come \texttt{bacino}) e \texttt{OT-MONO2-8-hip.tif} (identificata come \texttt{hip}).
+
+\begin{verbatim}
+imm1 = imread('TC_bacino.tif', 'tif');
+imm2 = imread('OT-MONO2-8-hip.tif', 'tif');
+\end{verbatim}
+
+Le variabili generate nel workspace presentano le seguenti caratteristiche:
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{l c c l}
+\toprule
+\textbf{Name} & \textbf{Size} & \textbf{Bytes} & \textbf{Class} \\
+\midrule
+\texttt{imm1} & 512x512 & 524288 & \texttt{uint16} array \\
+\texttt{imm2} & 512x512 & 262144 & \texttt{uint8} array \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Analizzando i metadati e le proprietà dei due file:
+\begin{itemize}
+    \item \textbf{\texttt{imm1} (bacino):} È un'immagine codificata con una dinamica a \textbf{16 bit}. Teoricamente, può assumere valori nell'intervallo che va da $0$ a $65.535$ ($2^{16}-1$). Tuttavia, come si evince dal suo istogramma, \textbf{il suo valore massimo effettivo si ferma a 4095}.
+    \item \textbf{\texttt{imm2} (hip):} È un'immagine codificata a \textbf{8 bit}, i cui valori sono ben distribuiti nel classico intervallo da $0$ a $255$ ($2^8-1$).
+\end{itemize}
+
+\paragraph{Il problema della visualizzazione e Modifica del range in MATLAB}
+
+Come visibile nella Figura \ref{fig:confronto_visivo_medico}:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.2\textwidth]{images/image_2d2c64.png}
+    \caption{Resa visiva delle due immagini sui monitor standard: l'immagine a 16 bit (bacino) risulta quasi completamente nera, mentre l'immagine a 8 bit (hip) sfrutta bene la gamma visibile.}
+    \label{fig:confronto_visivo_medico}
+\end{figure}
+l'immagine del bacino risulta praticamente nera all'occhio umano. Questo accade perché i software di visualizzazione e i monitor standard tentano di mappare l'intero range teorico a 16 bit ($0 - 65.535$) sulla scala di grigi del display. Poiché i valori reali dell'immagine arrivano al massimo a $4095$ (utilizzando meno del 10\% del range dinamico disponibile), tutte le intensità vengono "schiacciate" nei primissimi livelli di grigio tendenti al nero, rendendo impercettibili i dettagli anatomici.:
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth, trim = 0 0 0 50, clip]{images/image_2d2c83.png}
+    \caption{Confronto tra gli istogrammi. L'istogramma del bacino è fortemente schiacciato verso lo zero rispetto al fondo scala di 65.535, mentre l'istogramma dell'anca è distribuito correttamente sull'intervallo 0-255.}
+    \label{fig:istogrammi_medico}
+\end{figure}
+Per ovviare a questo limite, è necessario applicare tecniche di ri-scalamento del contrasto (o \emph{windowing}) per mappare l'intervallo di valori utili ($0-4095$) sull'intera gamma dinamica del monitor.
+
+Proviamo a visualizzare l'immagine mappandola solo sui valori effettivi (fino a un massimo di circa 4096). Consultando la documentazione di MATLAB per il comando \texttt{imshow}, scopriamo un'utile opzione per il ri-scalamento automatico:
+
+\begin{verbatim}
+IMSHOW(I, [LOW HIGH]) displays I as a grayscale intensity image, 
+specifying the data range for I. The value LOW (and any value 
+less than LOW) displays as black, the HIGH (and any value greater 
+than HIGH) displays as white, and values in between display as 
+intermediate shades of gray. IMSHOW uses the default number of 
+gray levels. If you use an empty matrix ([ ]) for [LOW HIGH], 
+IMSHOW uses [min(I(:)) max(I(:))].
+\end{verbatim}
+
+Sfruttando questa proprietà, possiamo chiedere a MATLAB di mappare automaticamente il nero al valore minimo effettivo presente nella matrice e il bianco al valore massimo, ignorando il limite teorico dei 16 bit:
+
+\begin{verbatim}
+figure, imshow(imm1, [])
+\end{verbatim}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth, trim = 40 8 0 0, clip]{images/image_2d2fcf.png}
+    \caption{Risultato del comando \texttt{imshow(imm1, [])}. I dettagli anatomici sono ora visibili, ma l'immagine appare ancora coperta da una "patina" grigia.}
+    \label{fig:bacino_imshow_auto}
+\end{figure}
+
+Il risultato visivo (Figura \ref{fig:bacino_imshow_auto}) è decisamente migliore: le strutture anatomiche emergono dall'oscurità. Eppure, l'immagine risulta ancora poco contrastata e non sfrutta a pieno la brillantezza del display. 
+
+Perché? \textbf{È colpa della striscia nera laterale!} Questa regione artificiale contiene pixel con valore zero assoluto, il che "inganna" l'algoritmo di autoscale (\texttt{[min(I(:)) max(I(:))]}), ancorando forzatamente il livello del nero (LOW) a 0 e sprecando preziosa gamma dinamica che altrimenti potrebbe essere distribuita sui pixel che compongono i tessuti reali.
+
+\subsubsection{Il Tempo di Esposizione e la Tecnica HDR}
+Il tempo di esposizione unito alla tecnica HDR (High Dynamic Range) permette di catturare dettagli sia nelle zone luminose che in quelle scure di una scena, superando i limiti del range dinamico dei dispositivi di riproduzione standard.
+
+\paragraph{Il ruolo del tempo di esposizione}
+
+Il \textbf{tempo di esposizione} determina la quantità di luce che il sensore di una fotocamera cattura per generare un'immagine, influenzando direttamente la visibilità dei dettagli nelle zone chiare e scure.
+
+Regolando questo parametro si ottengono effetti opposti sulla resa visiva e sulla distribuzione dell'istogramma:
+\begin{itemize}
+    \item \textbf{Tempo di esposizione breve (es. 6ms):} Il sensore cattura poca luce. L'immagine risulta nel complesso molto scura (sottoesposta) e il suo istogramma è concentrato verso i toni bassi (sinistra); tuttavia, i dettagli delle zone estremamente luminose (come il paesaggio esterno visibile da una finestra) vengono preservati.
+    \item \textbf{Tempo di esposizione lungo (es. 400ms):} Il sensore cattura molta più luce, illuminando le zone in ombra e rivelando i dettagli dell'ambiente interno. Di contro, le zone originariamente luminose vengono sovraesposte (bruciate), diventando bianco puro, con un istogramma che si sposta verso i valori più alti (destra).
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{images/image_2daf6e.png}
+    \caption{Confronto tra un tempo di esposizione breve (6ms), che preserva le luci all'esterno ma oscura l'interno, e uno lungo (400ms), che illumina l'interno ma brucia le luci della finestra.}
+    \label{fig:tempo_esposizione}
+\end{figure}
+
+\paragraph{Immagini ad Alto Range Dinamico (HDR)}
+
+Poiché un singolo tempo di esposizione non riesce a catturare simultaneamente i dettagli di ombre profonde e luci intense in una scena ad alto contrasto (come l'interno di una chiesa con ampie vetrate), si ricorre alla tecnica \textbf{HDR (High Dynamic Range)}.
+
+Questa tecnica consiste nello scattare una serie di fotografie della stessa identica scena, variando progressivamente il tempo di esposizione (ottenendo scatti che vanno dal molto sottoesposto al molto sovraesposto). Questi scatti vengono poi combinati digitalmente in un'unica immagine finale capace di mantenere i dettagli nitidi e leggibili lungo tutto il range dinamico.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{images/image_2dafaa.png}
+    \caption{Esempio di tecnica HDR: una sequenza di scatti a diverse esposizioni viene combinata per ottenere un'immagine finale (in basso a destra) in cui sono leggibili sia le vetrate luminose che i dettagli in ombra della struttura in legno.}
+    \label{fig:tecnica_hdr}
+\end{figure}
+
+\subsubsection{Tone Mapping}
+La maggior parte dei monitor e delle stampe su carta possiede un basso range dinamico (LDR, \emph{Low Dynamic Range}), tipicamente a 8 bit. 
+
+Per poter visualizzare un'immagine HDR su questi dispositivi standard, è necessario convertire il range dinamico originario (più ampio) in uno inferiore. Questo processo di compressione della gamma tonale prende il nome di \textbf{Tone Mapping}. 
+Una tecnica comune per generare queste immagini consiste nel combinare scatti multipli della stessa scena (salvati in formati LDR come il normale JPEG), acquisiti a diversi valori di esposizione, fondendoli in un'unica immagine ad alto range dinamico da cui poi estrarre la mappatura ottimale dei toni.
+
+\subsubsection{Quantizzazione: Dithering e Half-Tone}
+Quando il dispositivo di output ha una profondità di colore inferiore rispetto all'immagine sorgente (ad esempio, la stampa di un'immagine a livelli di grigio a 8 bit su una stampante in bianco e nero a 1 bit), si deve ricorrere a tecniche di approssimazione visiva.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{images/lena_dithering.png}    \caption{Esempio di dithering su lena}
+    \label{fig:lena_dithering}
+\end{figure}
+
+\paragraph{Il Dithering Spaziale}
+L'idea di base del dithering spaziale consiste nel dividere i pixel in blocchi e sostituire il singolo pixel con un pattern più grande (ad esempio, una matrice 4x4). Il numero di punti neri stampati in quel pattern approssima il livello di intensità di grigio originale.
+\begin{itemize}
+    \item \textbf{Vantaggio:} Permette di simulare sfumature di colore o grigio non supportate nativamente dal dispositivo.
+    \item \textbf{Svantaggio:} Causa una perdita di risoluzione e un notevole aumento delle dimensioni spaziali (sostituendo un pixel con un array 4x4, l'immagine risultante diventa 16 volte più grande).
+\end{itemize}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.3\textwidth]{images/dithering.png}
+    \caption{Esempio di dithering}
+    \label{fig:dithering}
+\end{figure}
+
+\paragraph{Half-tone Printing (Stampa a Mezzatinta)}
+È un processo analogico strettamente legato al dithering, storicamente utilizzato nella stampa dei quotidiani. Invece di usare un numero variabile di punti uguali, utilizza circoletti di inchiostro nero di \emph{dimensioni variabili} per rappresentare le diverse sfumature di grigio.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.3\textwidth]{images/HT_print.png}
+    \caption{sempio di stampa a mezzatinta (Half-tone Printing).}
+    \label{fig:HT_print}
+\end{figure}
+
+
+\paragraph{Dithering a Colori}
+Il dithering si applica anche alle immagini a colori, sfruttando il sistema visivo umano. Basandosi sul presupposto che l'immagine venga osservata a una certa distanza, l'accostamento ravvicinato di pixel di colori primari diversi si fonde nella retina, creando "impressioni" visive di sfumature di colore inesistenti nella tavolozza ridotta del dispositivo.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.3\textwidth]{images/dithering_colori.png}
+    \caption{Esempio di dithering a colori.}
+    \label{fig:dithering_colori}
+\end{figure}
+
+\paragraph{Errori di quantizzazione e percezione visiva}
+La riduzione brutale della profondità di colore (es. da 256 livelli a 16 livelli) introduce errori di quantizzazione che si manifestano visivamente come gradienti a gradoni o pattern regolari altamente fastidiosi per l'occhio umano:
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{images/dithering_quant.png}
+    \caption{Esempio di errori di quantizzazione.}
+    \label{fig:dithering_quant}
+\end{figure}
+
+Il dithering mitiga questo problema aggiungendo del \textbf{rumore} al segnale originale prima della quantizzazione:
+\begin{itemize}
+    \item La potenza complessiva del rumore nell'immagine aumenta.
+    \item La \emph{regolarità} del disturbo di quantizzazione viene distrutta.
+    \item Dal punto di vista percettivo, il rumore casuale ad alta frequenza risulta molto meno sgradevole rispetto alle bande di colore nette (il cosiddetto \emph{color banding}), restituendo un'immagine molto più naturale.
+\end{itemize}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{images/dithering_colori_quant.png}
+    \caption{Esempio di dithering con quantizzazione.}
+    \label{fig:dithering_colori_quant}
+\end{figure}
+
+\paragraph{Quantizzazione e dithering al variare della profondità colore}
+L'efficacia del dithering dipende fortemente dalla profondità di colore dell'immagine originale e da quella del dispositivo di output. In generale:
+\begin{itemize}
+    \item Con una profondità di colore elevata (es. 24 bpp), il dithering può essere meno necessario, poiché l'immagine originale contiene già una vasta gamma di sfumature. Prendiamo come esempio un'immagine a 24 bpp che viene visualizzata su un monitor True Color: 
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.75\textwidth]{images/truecolor.png}\caption{Esempio di immagine originale a 24 bpp visualizzata su un monitor True Color.}
+        \label{fig:truecolor}
+    \end{figure}
+\item Con una profondità di colore ridotta (es. 8 bpp o 1 bpp), il dithering diventa essenziale per evitare effetti di posterizzazione e per mantenere una percezione visiva più naturale. Prendiamo come esempio un'immagine ottenuta dall'originale in truecolor ricampionando a 8 bpp mantendendo una normale colormap:
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.75\textwidth]{images/colormap_8bpp.png}
+        \caption{Esempio di immagine ricampionata a 8 bpp senza dithering, mostrando evidenti effetti di posterizzazione.}
+        \label{fig:colormap_8bpp}
+    \end{figure}
+    \item Con una profondità di colore a 8bpp usando uan colormap e applicando il dithering, l'immagine risultante appare quasi indistinguibile dall'originale a 24 bpp, come mostrato in Figura \ref{fig:dithering_8bpp}:
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.75\textwidth]{images/dithering_8bpp.png}
+        \caption{Esempio di immagine ricampionata a 8 bpp con dithering applicato.}
+        \label{fig:dithering_8bpp}
+    \end{figure}
+\end{itemize}
