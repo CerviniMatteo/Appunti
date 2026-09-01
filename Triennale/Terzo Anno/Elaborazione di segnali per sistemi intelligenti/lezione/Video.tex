@@ -1,1 +1,652 @@
 \section{Video}
+
+Il segnale video è un segnale elettrico che rappresenta un'immagine in movimento.
+Il segnale video può essere analogico o digitale.
+
+\subsection{Percezione del movimento}
+
+Per comprendere come un segnale video possa rappresentare un'immagine in movimento,
+è necessario considerare innanzitutto il modo in cui il sistema visivo umano
+(\textit{Human Visual System}, HVS) percepisce una successione di immagini.
+
+\subsubsection{Movimento apparente}
+
+\textbf{Persistenza della visione $\rightarrow$ movimento apparente.}
+
+Come diverse immagini statiche, mostrate in successione, possono essere percepite
+come un movimento continuo?
+
+\begin{itemize}
+\item \textbf{Inizialmente (1829):} si riteneva che il fenomeno fosse dovuto
+alla persistenza dell'immagine sulla retina. L'occhio umano avrebbe quindi
+mantenuto l'immagine per una breve frazione di secondo anche dopo che essa
+era scomparsa dalla visione.
+
+\item \textbf{Nel 1912 Max Wertheimer:} propose invece che le immagini
+successive non venissero semplicemente fuse a livello della retina, ma che
+la percezione del movimento coinvolgesse livelli superiori del sistema
+visivo. Questo fenomeno è associato al cosiddetto \textit{fenomeno phi}.
+
+\end{itemize}
+
+L'occhio percepisce quindi una sequenza sufficientemente rapida di immagini
+fisse come un movimento continuo o apparente.
+
+\subsubsection{Risposta spazio-temporale dell'HVS}
+
+La percezione delle variazioni di intensità luminosa dipende dal contenuto
+frequenziale dello stimolo sia rispetto al tempo sia rispetto allo spazio.
+
+In particolare, la risposta dell'HVS dipende:
+\begin{itemize}
+\item dalle \textbf{frequenze temporali}, legate alla velocità con cui
+varia lo stimolo;
+\item dalle \textbf{frequenze spaziali}, legate ai dettagli e alla struttura
+dell'immagine.
+\end{itemize}
+
+Considerazioni analoghe possono essere fatte per le variazioni di crominanza.
+
+La conoscenza della risposta spazio-temporale dell'HVS permette di determinare
+il \textit{frame rate} necessario per l'acquisizione e la riproduzione di un
+segnale video.
+
+\subsection{Frame rate e percezione temporale}
+
+Un video è costituito da una successione di immagini statiche, chiamate
+\textit{frame} o fotogrammi.
+
+\subsubsection{Frame rate}
+
+Il \textit{frame rate} indica il numero di nuovi frame acquisiti o trasmessi
+ogni secondo.\\
+
+Il movimento apparente può essere percepito anche a frequenze relativamente
+basse. Alcuni valori tipici sono:
+
+\begin{itemize}
+\item \textbf{Teleconferenza:} 10 fps, con movimento a scatti;
+\item \textbf{Film muto:} 16 fps, circa al limite della percezione del
+movimento a scatti;
+\item \textbf{Film sonoro:} 24 fps;
+\item \textbf{Televisione:} 25--30 fps;
+\item \textbf{HDTV:} 50--60 fps.
+\end{itemize}
+
+Un limite inferiore indicativo per ottenere una percezione sufficientemente
+fluida del movimento può quindi essere circa 16 frame/s, anche se il valore
+necessario dipende dal contenuto e dalle condizioni di osservazione.
+
+Il frame rate, tuttavia, non determina soltanto la fluidità del movimento.
+È necessario considerare anche la percezione dello sfarfallio
+(\textit{flicker}).
+
+\subsubsection{Flicker e Critical Flicker Frequency}
+
+La \textit{Critical Flicker Frequency} (CFF) è la frequenza temporale alla
+quale si passa dalla percezione di uno stimolo intermittente
+(\textit{flicker}) alla percezione di uno stimolo apparentemente continuo.
+
+La CFF varia indicativamente tra 20 e 80 Hz, in funzione delle condizioni
+di osservazione.
+
+In particolare:
+\begin{enumerate}
+\item \textbf{Luminosità media del display:} aumentando la luminosità
+del display, aumenta generalmente la frequenza critica;
+\item \textbf{Luminosità dell'ambiente:} aumentando la luminosità
+ambientale, aumenta generalmente la frequenza critica;
+\item \textbf{Distanza dallo schermo:} diminuendo la distanza dallo
+schermo, la frequenza critica tende ad aumentare.
+\end{enumerate}
+
+Per evitare la percezione del flicker, la frequenza con cui uno stimolo viene
+aggiornato deve essere sufficientemente elevata rispetto alla CFF.
+
+\subsubsection{Frame rate e refresh rate}
+
+È importante distinguere il \textit{frame rate} dal
+\textit{refresh rate}.
+
+\paragraph{Frame rate}
+
+Il \textit{frame rate} indica quanti \textbf{nuovi frame} vengono prodotti,
+acquisiti o trasmessi ogni secondo dalla sorgente video.
+
+\paragraph{Refresh rate}
+
+Il \textit{refresh rate}, o \textit{flash rate}, indica invece la frequenza
+con cui l'immagine viene effettivamente riprodotta o aggiornata sul display.
+
+Il refresh rate può quindi essere maggiore del frame rate, poiché lo stesso
+frame può essere visualizzato più volte.
+
+La ripetizione dello stesso frame permette di aumentare la frequenza di
+aggiornamento apparente e può essere utilizzata per ridurre il flicker.
+
+\subsubsection{Scansione dell'immagine}
+
+Un'immagine video deve essere trasferita e visualizzata attraverso una
+successione di linee.
+
+La scansione può essere effettuata principalmente in due modi:
+\begin{itemize}
+\item \textbf{scansione progressiva};
+\item \textbf{scansione interlacciata}.
+\end{itemize}
+
+\paragraph{Scansione progressiva}
+
+Nella \textbf{scansione progressiva}, tutte le linee di un frame vengono
+trasmesse, visualizzate o memorizzate in sequenza, in modo continuo.
+
+Ogni frame viene quindi rappresentato interamente prima della visualizzazione
+del frame successivo.
+
+\paragraph{Scansione interlacciata}
+
+Nella \textbf{scansione interlacciata}, ogni frame viene diviso in due
+semiquadri, chiamati \textit{field}.
+
+Il primo field contiene le righe dispari, mentre il secondo contiene le righe
+pari.
+
+I due field vengono trasmessi o visualizzati in istanti differenti e
+successivi, ciascuno in circa metà del tempo necessario per un intero frame.
+
+\subsubsection{Interlacciamento e field}
+
+Un \textit{field} è quindi un insieme di campioni dell'immagine costituito
+da linee alternate.
+
+I diversi field di un filmato vengono campionati ad istanti differenti,
+secondo una determinata frequenza, detta \textit{field rate}.
+
+In genere, per ogni frame vengono utilizzati due field:
+\begin{itemize}
+\item un field contenente le righe dispari;
+\item un field contenente le righe pari.
+\end{itemize}
+
+L'immagine viene quindi suddivisa in due semiquadri alternati, permettendo
+di aumentare la frequenza apparente di aggiornamento dell'immagine.
+
+L'uso dell'interlacciamento ha principalmente ragioni storiche ed è stato
+introdotto nei sistemi televisivi per sfruttare meglio la banda disponibile
+per la trasmissione del segnale.
+
+\subsubsection{Aumento della frequenza apparente}
+
+L'obiettivo dell'interlacciamento e della ripetizione dei frame è anche quello
+di aumentare la frequenza con cui l'occhio riceve informazioni visive,
+riducendo la percezione del flicker.
+
+\paragraph{Cinema}
+
+Al cinema, i 24 fps utilizzati tradizionalmente non sono sempre sufficienti
+a eliminare il flicker.
+
+Per questo motivo i proiettori cinematografici possono mostrare la stessa
+immagine più volte durante la visualizzazione di un singolo frame.
+
+Ad esempio:
+\begin{itemize}
+\item 24 fps con una ripetizione per frame $\rightarrow$ 24 Hz;
+\item 24 fps con due illuminazioni per frame $\rightarrow$ 48 Hz;
+\item 24 fps con tre illuminazioni per frame $\rightarrow$ 72 Hz.
+\end{itemize}
+
+In questo modo aumenta il \textit{refresh rate} senza aumentare il numero
+di nuovi fotogrammi.
+
+\paragraph{Televisione analogica}
+
+Nella televisione analogica, l'interlacciamento permette di aumentare la
+frequenza apparente di aggiornamento dell'immagine.
+
+In particolare:
+\begin{itemize}
+\item \textbf{PAL e SECAM:} 25 fps $\rightarrow$ 50 field/s;
+\item \textbf{NTSC:} 30 fps $\rightarrow$ 60 field/s.
+\end{itemize}
+
+L'interlacciamento raddoppia quindi il \textit{field rate} rispetto al
+\textit{frame rate}.
+
+\subsubsection{Effetto dell'interlacciamento}
+
+In condizioni normali l'effetto dell'interlacciamento non è facilmente
+percepibile.
+
+Può tuttavia diventare evidente quando nella scena sono presenti movimenti
+molto rapidi.
+
+Un soggetto in rapido movimento può infatti trovarsi in due posizioni
+differenti nei due field appartenenti allo stesso frame.
+
+Di conseguenza, le linee pari e dispari possono rappresentare il soggetto
+in posizioni differenti, generando artefatti visibili.
+
+Per ridurre questi effetti, le zone dell'immagine soggette a movimento
+possono essere sfocate (\textit{blurring}) mediante un filtraggio
+passa-basso.
+
+Il principio è analogo a quello utilizzato per limitare alcuni problemi
+di aliasing: si riducono le componenti ad alta frequenza spaziale della
+zona in movimento.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{images/interlacciamento.png}
+\caption{Esempio di interlacciamento.}
+\end{figure}
+
+\subsubsection{Valori tipici di frame rate e refresh rate}
+
+I valori di frame rate e refresh rate dipendono dall'ambiente di riproduzione
+e dalle condizioni di osservazione.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|l|l|l|l|}
+\hline
+\textbf{Ambiente di riproduzione} &
+\textbf{Illuminazione} &
+\textbf{Refresh rate (Hz)} &
+\textbf{Frame rate (Hz)} \\
+\hline
+
+Cinema &
+Buio &
+48 &
+24 \\
+\hline
+
+Televisione analogica &
+Normale &
+50 / 60 &
+25 / 30 \\
+\hline
+
+Televisione digitale &
+Normale &
+60 &
+60 \\
+\hline
+
+Ufficio (Computer) &
+Molta luce &
+66, 72, 76, 85 &
+Come refresh rate \\
+\hline
+
+\end{tabular}
+\end{center}
+
+I valori riportati sono esempi rappresentativi dei sistemi tradizionali e
+servono a evidenziare la differenza tra \textit{frame rate} e
+\textit{refresh rate}.
+
+\subsection{Tipi di segnali video}
+
+Dopo aver analizzato la percezione temporale dell'HVS, il \textit{frame rate},
+il \textit{flicker}, il \textit{refresh rate} e le modalità di scansione, è
+possibile considerare come l'immagine video venga effettivamente riprodotta.
+
+La riproduzione dell'immagine dipende dal tipo di segnale utilizzato.
+
+\subsubsection{Segnale analogico}
+
+Nel segnale analogico l'immagine è rappresentata mediante un insieme di
+\textit{scan-lines}, ovvero linee di scansione. Lungo ciascuna linea è
+presente un segnale analogico continuo, che rappresenta la variazione
+dell'intensità luminosa.
+
+Non sono quindi presenti pixel discreti: la risoluzione è determinata
+principalmente dal numero di linee di scansione e dalla banda disponibile
+per il segnale.
+
+\subsubsection{Segnale digitale}
+
+Nel segnale digitale l'immagine è rappresentata mediante una matrice di
+pixel organizzata in righe e colonne. La risoluzione spaziale è quindi
+espressa attraverso il numero di pixel che compongono l'immagine.
+
+\subsection{Riproduzione del colore}
+
+Il passaggio dalla televisione in bianco e nero alla televisione a colori
+ha introdotto il problema di rappresentare il colore mantenendo la
+compatibilità con i sistemi televisivi già esistenti.
+
+Nel caso della televisione analogica era necessario mantenere:
+\begin{itemize}
+\item un \textbf{segnale di luminanza}, compatibile con i televisori
+in bianco e nero;
+\item le \textbf{stesse temporizzazioni} del segnale monocromatico;
+\item la \textbf{stessa banda disponibile} sul canale di trasmissione.
+\end{itemize}
+
+Ad esempio, negli Stati Uniti il canale televisivo aveva una banda di circa
+$6 \mathrm{MHz}$. Era quindi necessario trasmettere contemporaneamente
+l'informazione di luminanza e quella relativa al colore all'interno dello
+stesso canale.
+
+Una soluzione consiste nell'utilizzare tre canali distinti per le componenti
+$R$, $G$ e $B$, ma questa soluzione richiede una quantità di banda molto
+elevata. Un'altra possibilità consiste nel miscelare le tre componenti sulla
+stessa portante, perdendo però la compatibilità con i televisori in bianco
+e nero.
+
+La soluzione adottata consiste quindi nel \textbf{cambiare lo spazio colore}
+e separare l'informazione relativa alla luminosità da quella relativa al
+colore.
+
+\subsubsection{Segnale di luminanza}
+
+Il segnale di luminanza contiene l'informazione necessaria per rappresentare
+l'immagine in bianco e nero ed è ottenuto come combinazione pesata delle
+componenti $R$, $G$ e $B$:
+
+\begin{equation}
+    \boxed{
+        Y = 0.299R + 0.587G + 0.114B
+    }
+    \qquad \text{in YUV e YCbCr (BT.601)}
+\end{equation}
+
+I coefficienti sono diversi perché il sistema visivo umano non è ugualmente
+sensibile alle tre componenti: è maggiormente sensibile al verde, seguito
+dal rosso e infine dal blu.
+
+La presenza della luminanza è quindi indispensabile per mantenere la
+compatibilità con i televisori in bianco e nero.\\
+
+La correzzione gamma serve per compensare le caratteristiche non lineari dei dispositivi di visualizzazione, in modo da garantire che la luminanza percepita sia proporzionale al segnale trasmesso, essenziale per mantenere la compatibilità con i televisori in bianco e nero.
+
+\subsubsection{Segnale cromatico}
+
+L'informazione relativa al colore viene rappresentata attraverso due
+componenti aggiuntive ottenute dalle differenze tra le componenti $R$ e $B$
+e la luminanza:
+
+\begin{equation}
+U = 0.492(B-Y)
+\end{equation}
+
+\begin{equation}
+V = 0.877(R-Y).
+\end{equation}
+
+Le componenti $U$ e $V$, considerate insieme, costituiscono il segnale di
+\textbf{crominanza} (\textit{chroma}).
+
+Non è quindi necessario trasmettere separatamente la componente verde:
+una parte consistente della sua informazione è già contenuta nella
+luminanza:
+
+\begin{equation}
+Y = 0.299R + 0.587G + 0.114B.
+\end{equation}
+
+\subsubsection{Correzione gamma}
+
+I dispositivi di visualizzazione presentano una risposta non lineare:
+la luminosità prodotta non è generalmente proporzionale alla tensione
+applicata.
+
+Nel caso dei tradizionali CRT, la relazione può essere approssimata da:
+
+\begin{equation}
+B_d = v^{\gamma_d}
+\end{equation}
+
+dove $B$ rappresenta la luminosità, $V$ la tensione applicata e $\gamma$
+il coefficiente di \textbf{gamma}. I CRT hanno tipicamente un valore di
+$\gamma$ compreso tra circa $2.2$ e $2.5$.
+
+Senza una correzione gamma, i valori scuri risulterebbero eccessivamente
+compressi e l'immagine apparirebbe troppo scura e poco contrastata:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{images/gamma_correction.png}
+    \caption{Correzione gamma.}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.4\textwidth]{images/gamma_c_vs_CRT.png}
+    \caption{Correzione gamma vs CRT.}
+\end{figure}
+
+Preso un input a rampa, la curva di risposta del CRT è non lineare e quindi l'output non è più una rampa:
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.45\textwidth]{images/rampa_vs_CRT.png}
+    \caption{Input a rampa mostrato su un monitor tipico.}
+\end{figure}
+
+Se il segnale immagine ha valore R,G,B la risposta del display è proporzionale alla tensione corrispondente al valore R, G o B, elevata a potenza. Questa potenza è chiamata gamma.
+Se il valore del canale rosso è R, lo schermo emette una luce proporzionale a $R^{\gamma}$.
+
+Il valore di gamma è generalmente 2.2.
+
+Per compensare questa non linearità, il segnale viene corretto prima della
+trasmissione applicando una potenza inversa ($\frac{1}{\gamma}$) al segnale immagine:
+\begin{equation}
+    R \rightarrow R' = R^{\frac{1}{\gamma}} \Rightarrow (R')^{\gamma} \rightarrow R
+\end{equation}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{images/correzione_gamma.png}
+    \caption{Input a rampa mostrato su un monitor tipico dopo correzione gamma.}
+\end{figure}
+
+La correzione gamma lascia invariati i valori estremi, corrispondenti
+al nero e al bianco puri, ma modifica i valori intermedi normalizzati
+nell'intervallo $[0,1]$, cioè i livelli di grigio, in modo da compensare
+la risposta non lineare del display e ottenere una corretta percezione
+della luminosità:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{images/gamma_norm.png}
+    \caption{Correzione gamma normalizzata.}
+\end{figure}
+
+\subsubsection{Spazi colore e loro impiego}
+I tre più importanti standard di video analogico sono NTSC (Nord America e Giappone), PAL e SECAM (Europa).
+
+I segnali analogici usati sono YUV (PAL e SECAM) e YIQ (NTSC).
+
+Le informazioni sul colore UV (e IQ) sono combinate assieme in un segnale di chroma, che a sua volta è combinato con la luminanza Y.
+
+Il segnale video analogico quando viene digitalizzato viene convertito in formato YCbCr.
+YCbCr è lo spazio di colore usato in molti schemi di compressione: MPEG, JPEG …
+
+YUV e YCbCr sono simili per quanto riguarda il metodo di calcolo.
+
+Cambiano per quanto riguarda il possibile range di valori: YUV varia da 0..255, YCbCr varia da 16..235/240
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{images/standard_mondo.png}
+    \caption{Spazi colore utilizzati nei diversi standard video.}
+\end{figure}
+
+\subsubsection{Dallo spazio RGB a YUV e YCbCr}
+La separazione tra luminanza e crominanza porta quindi a utilizzare spazi
+colore diversi da $RGB$.
+
+Nel modello \textbf{YUV}, utilizzato storicamente nei sistemi video
+analogici, $Y$ rappresenta la luminanza mentre $U$ e $V$ rappresentano
+le componenti di crominanza.
+
+Un concetto analogo è utilizzato nello spazio digitale \textbf{YCbCr}, in cui:
+\begin{itemize}
+\item $Y$ rappresenta la componente di luminanza;
+\item $C_b$ rappresenta la componente di crominanza associata alla
+differenza blu;
+\item $C_r$ rappresenta la componente di crominanza associata alla
+differenza rossa.
+\end{itemize}
+
+La separazione tra luminanza e crominanza è particolarmente utile nei
+sistemi video perché l'HVS è più sensibile ai dettagli della luminanza
+rispetto ai dettagli della crominanza. È quindi possibile ridurre la
+quantità di informazione utilizzata per rappresentare la crominanza,
+mantenendo una perdita di qualità visiva relativamente contenuta.
+
+\subsubsection{High Definition Television (HDTV)}
+
+La \textbf{High Definition Television (HDTV)} è stata concepita per
+ottenere una risoluzione superiore rispetto alla televisione analogica,
+mantenendo un formato dell'immagine più ampio. Le prime specifiche
+prevedevano un aspect ratio di $5:3$, successivamente portato a $16:9$.
+
+Lo standard di riferimento è l'\textbf{ITU-R BT.709}, che definisce
+principalmente:
+\begin{itemize}
+\item \textbf{aspect ratio}: $16:9$;
+\item \textbf{scansione}: interlacciata oppure progressiva;
+\item diversi formati di risoluzione.
+\end{itemize}
+
+I principali formati HDTV sono:
+\begin{itemize}
+\item \textbf{Half-resolution HDTV}: $960\times540$ pixel;
+\item \textbf{720p}: $1280\times720$ pixel, scansione progressiva;
+\item \textbf{1080i}: $1920\times1080$ pixel, scansione interlacciata;
+\item \textbf{Full HD}: $1920\times1080$ pixel.
+\end{itemize}
+
+Le principali differenze tra HDTV e il sistema televisivo analogico
+NTSC possono essere riassunte nella seguente tabella:
+
+\begin{center}
+\begin{tabular}{lll}
+\hline
+& \textbf{HDTV} & \textbf{NTSC} \\
+\hline
+Aspect ratio & $16:9$ & $4:3$ \\
+Frame rate massimo & $60$ frame/s & $30$ frame/s \\
+Vertical refresh rate & $60$ Hz & $60$ Hz \\
+Risoluzione verticale massima & $1080$ linee & $525$ linee \\
+\hline
+\end{tabular}
+\end{center}
+
+L'aumento della risoluzione verticale e l'utilizzo di un aspect ratio
+più ampio permettono all'HDTV di ottenere una qualità dell'immagine
+superiore rispetto ai sistemi televisivi analogici tradizionali:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{images/risoluizioni_TV.png}
+    \caption{Diverse dimensioni in pixel per i diversi standard televisivi.}
+\end{figure}
+
+\subsubsection{Sottocampionamento della crominanza}
+
+Poiché il sistema visivo umano è più sensibile alle variazioni di \textbf{luminanza} rispetto a quelle di \textbf{crominanza}, è possibile ridurre la risoluzione spaziale delle componenti cromatiche senza una perdita significativa di qualità percepita. Il sottocampionamento della crominanza (\textit{chroma subsampling}) sfrutta questo limite biologico per scartare grandi quantità di dati sul colore e comprimere l'immagine senza che l'occhio se ne accorga facilmente.
+
+Il sottocampionamento è generalmente indicato con la notazione $x:y:z$, dove:
+\begin{itemize}
+    \item $x$ indica il numero di campioni di luminanza considerati come riferimento;
+    \item $y$ indica il numero di campioni di crominanza nella prima riga;
+    \item $z$ indica il numero di campioni di crominanza nella seconda riga.
+\end{itemize}
+
+Nella digitalizzazione, le componenti $C_b$ e $C_r$ vengono generalmente sottocampionate lungo la direzione orizzontale. Possiamo quantificare il risparmio di dati prendendo come riferimento un blocco di 4 pixel (considerando 1 byte per campione). La costante in tutto questo processo è la \textbf{Luminanza (Y)}: rimane sempre fissa a 4 byte per 4 pixel, garantendo che i dettagli strutturali dell'immagine e i contorni rimangano sempre nitidi e alla massima risoluzione.
+
+
+Di seguito sono descritti nel dettaglio i principali schemi, analizzandone l'aspetto matematico e quello spaziale. Nelle rappresentazioni visive (griglie spaziali), i blocchi indipendenti per ogni pixel garantiscono la nitidezza dei dettagli della \textbf{Luminanza}, mentre le aree più ampie colorate mostrano come i dati della \textbf{Crominanza} vengano raggruppati e "spalmati" su più pixel.
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{\begin{tabular}[c]{@{}l@{}}Subsampling\\ (4 pixel)\end{tabular}} & 
+\textbf{\begin{tabular}[c]{@{}c@{}}Luminanza\\ (Y)\end{tabular}} & 
+\textbf{\begin{tabular}[c]{@{}c@{}}Crominanza\\ (U e V)\end{tabular}} & 
+\textbf{Totale} & 
+\textbf{\begin{tabular}[c]{@{}c@{}}Memoria\\ per ogni\\ pixel\end{tabular}} & 
+\textbf{\begin{tabular}[c]{@{}c@{}}Percentuale\\ di memoria\end{tabular}} \\ 
+\midrule
+\textbf{4:4:4} & 4 byte & 8 byte & 12 byte & 3 byte   & 100\% \\
+\textbf{4:2:2} & 4 byte & 4 byte & 8 byte  & 2 byte   & 66\%  \\
+\textbf{4:2:0} & 4 byte & 2 byte & 6 byte  & 1.5 byte & 50\%  \\
+\textbf{4:1:1} & 4 byte & 2 byte & 6 byte  & 1.5 byte & 50\%  \\ 
+\bottomrule
+\end{tabular}
+\caption{Confronto del consumo di memoria nei diversi schemi di sottocampionamento.}
+\end{table}
+
+
+\paragraph{Sottocampionamento 4:4:4}
+Lo schema $4:4:4$ indica che non viene effettuato alcun sottocampionamento delle componenti cromatiche. Per ogni pixel vengono trasmessi tutti i valori di $Y$, $C_b$ e $C_r$. 
+
+La griglia del colore è identica a quella della luminanza: ogni pixel ha la sua informazione cromatica dedicata. Nessun dato viene eliminato. Considerando gruppi di quattro pixel orizzontali, vengono trasmessi tutti i campioni di luminanza e di crominanza. Il totale è di 12 byte per blocco, rappresentando il \textbf{100\%} della memoria originaria.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{images/4.4.4..png}
+\caption{Sottocampionamento 4:4:4.}
+\end{figure}
+
+\paragraph{Sottocampionamento 4:2:2}
+Lo schema $4:2:2$ indica un sottocampionamento orizzontale delle componenti $C_b$ e $C_r$ di un fattore 2. Considerando quattro pixel orizzontali, vengono trasmessi tutti i quattro campioni di luminanza, ma solo due campioni per ciascuna componente cromatica. Ad esempio:
+$$
+(C_{b0},Y_0)(C_{r0},Y_1)(C_{b2},Y_2)(C_{r2},Y_3)(C_{b4},Y_4)(C_{r4},Y_5)
+$$
+Visivamente, i blocchi di colore diventano rettangoli larghi due pixel. Si perde risoluzione orizzontale nel colore, ma si mantiene intatta quella verticale. Occupando 8 byte (4 per Y e 4 per la crominanza), richiede solo il \textbf{66\%} della memoria originaria (compressione del 34\%).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.5\textwidth]{images/4.2.2.png}
+\caption{Sottocampionamento 4:2:2.}
+\end{figure}
+
+\paragraph{Sottocampionamento 4:1:1}
+Lo schema $4:1:1$ indica un sottocampionamento orizzontale delle componenti cromatiche di un fattore 4. Considerando quattro pixel orizzontali, vengono trasmessi tutti i quattro campioni di luminanza, ma un solo campione per ciascuna componente cromatica. 
+
+I blocchi di colore diventano rettangoli fortemente allungati che coprono 4 pixel in orizzontale su ciascuna riga. Questo schema offre una compressione globale che riduce il peso al \textbf{50\%} della memoria (6 byte in totale per blocco), mantenendo intatta la risoluzione cromatica verticale a scapito di una drastica riduzione di quella orizzontale.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.5\textwidth]{images/4.1.1.png}
+\caption{Sottocampionamento 4:1:1.}
+\end{figure}
+
+\paragraph{Sottocampionamento 4:2:0}
+Lo schema $4:2:0$ sottocampiona le componenti cromatiche sia nella direzione orizzontale sia nella direzione verticale. Rispetto alla luminanza, la risoluzione delle componenti $C_b$ e $C_r$ viene ridotta di un fattore 2 in entrambe le dimensioni.
+
+Considerando un blocco di $2\times2$ pixel, vengono trasmessi quattro campioni di luminanza e un campione per ciascuna componente cromatica. I blocchi di colore diventano grandi quadrati che coprono un'area di $2\times2$ pixel. Il campione di crominanza è posto in mezzo ai quattro pixel Y e può essere considerato come rappresentativo della crominanza del blocco intero:
+$$
+\begin{array}{cc}
+Y_0 & Y_1\\
+Y_2 & Y_3
+\end{array}
+\qquad
+\longrightarrow
+\qquad
+C_b,\;C_r
+$$
+Il totale è di soli 6 byte, dimezzando il peso dell'immagine non compressa (\textbf{50\%} della memoria). Lo schema $4:2:0$ è comunemente utilizzato nei sistemi di compressione delle immagini e dei video, ad esempio in \textbf{JPEG} e \textbf{MPEG}, ed è lo standard più diffuso per i video di consumo (DVD, Blu-ray, streaming).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.5\textwidth]{images/4.2.0.png}
+\caption{Sottocampionamento 4:2:0.}
+\end{figure}
+
+\paragraph{Confronto visivo complessivo}
+Graficamente, possiamo riassumere e confrontare la disposizione unificata dei campioni di luminanza e crominanza nei diversi schemi di sottocampionamento appena trattati tramite la seguente rappresentazione:
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{images/4.y.z.png}
+\caption{Confronto tra i vari schemi di sottocampionamento.}
+\end{figure}
