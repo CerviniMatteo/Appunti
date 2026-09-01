@@ -1,3 +1,5 @@
+
+
 \section{Audio}
 Per comprendere la natura di un file audio è necessario partire dal concetto di suono. Un file audio non contiene direttamente onde sonore, ma una rappresentazione digitale di esse.
 
@@ -27,7 +29,13 @@ dove:
 
 L’ampiezza è correlata all’intensità percepita del suono (volume), mentre la frequenza determina l’altezza del suono (grave o acuto).
 
-\subsubsection{Il suono puro}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.4\linewidth]{images/suono_sin.png}
+    \caption{Rappresentazione di un suono puro come onda sinusoidale}
+\end{figure}
+
+\subsection{Il suono puro}
 Un segnale sonoro è composto da diverse componenti elementari (suoni puri o toni) individuate da:
 \begin{itemize}
     \item \textbf{Ampiezza (A)}: si misura rispetto al valore medio della pressione dell’aria. È espressa in decibel (dB).
@@ -97,17 +105,26 @@ Un segnale sonoro è composto da diverse componenti elementari (suoni puri o ton
     \label{fig:t_vs_Hz}
 \end{figure}
 
-\subsubsection{Segnali sonori reali: il suono complesso}
-
+\subsection{Analisi frequenziale del suono - Analisi di Fourier}
 Dopo aver introdotto il concetto di suono puro e le sue caratteristiche fondamentali (ampiezza, periodo e frequenza), è importante capire come queste proprietà possano essere analizzate nei segnali sonori reali.
 
 Finora il suono è stato descritto nel dominio del tempo, rappresentandolo come una variazione della pressione acustica nel tempo. Questa rappresentazione permette di osservare l’andamento del segnale e di individuare parametri come l’ampiezza e il periodo, ma non rende immediatamente evidente il contenuto in frequenza del suono, che è una delle caratteristiche più importanti per la sua percezione.
 
 I suoni reali, infatti, non sono generalmente costituiti da un unico suono puro, ma dalla sovrapposizione di molte componenti sinusoidali con frequenze e ampiezze differenti. Per analizzare queste componenti si utilizza l’\textbf{analisi di Fourier}, una tecnica matematica che consente di scomporre un segnale complesso nella somma di più onde sinusoidali elementari. In questo modo il segnale viene rappresentato nel dominio delle frequenze, ottenendo uno spettro che mostra quali frequenze sono presenti e con quale intensità.
 
-La presenza di una linea nello spettro indica una componente sinusoidale perfettamente periodica. Tuttavia, nella pratica, pochi suoni sono costituiti esclusivamente da componenti periodiche. La maggior parte dei suoni che ascoltiamo quotidianamente, come la voce umana, i suoni degli strumenti musicali o i rumori ambientali, ha un inizio e una fine ed è quindi limitata nel tempo.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\linewidth]{images/suono_fourier.png}
+    \caption{Esempio di spettro ottenuto tramite l'analisi di Fourier di un segnale audio}
+\end{figure}
 
-Poiché questi segnali non sono perfettamente periodici, il loro spettro risulta generalmente più complesso e non è formato soltanto da linee discrete (spettro continuo o parzialmente continuo). 
+La presenza di una linea nello spettro indica una componente sinusoidale perfettamente periodica. Tuttavia, nella pratica, pochi suoni sono costituiti esclusivamente da componenti periodiche.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{images/fourier_suoni.png}
+    \caption{Esempio di spettro ottenuto tramite l'analisi di Fourier di un segnale audio complesso}
+\end{figure}
+La maggior parte dei suoni che ascoltiamo quotidianamente, come la voce umana, i suoni degli strumenti musicali o i rumori ambientali, ha un inizio e una fine ed è quindi limitata nel tempo. Poiché questi segnali non sono perfettamente periodici, il loro spettro risulta generalmente più complesso e non è formato soltanto da linee discrete (spettro continuo o parzialmente continuo). 
 
 \subsubsection{Caratteristiche del suono}
 
@@ -162,20 +179,158 @@ Ad esempio, tre suoni aventi la stessa frequenza fondamentale e lo stesso spettr
     \label{fig:onde_frequenze_diverse}
 \end{figure}
 
-\paragraph{Frequenza fondamentale e spettro}
-La \textbf{frequenza fondamentale} è la componente principale responsabile dell'altezza del suono. Affinché sia possibile percepire chiaramente un'altezza, il segnale deve presentare una certa periodicità. Tuttavia, due suoni con la stessa frequenza fondamentale e la stessa intensità possono risultare differenti all'ascolto. Questa differenza è dovuta al \textbf{timbro}, che dipende dalla particolare combinazione delle componenti sinusoidali (armoniche e inarmoniche) che costituiscono il segnale, cioè dal suo \textbf{spettro in frequenza}.
+\subsubsection{Frequenza fondamentale e spettro}
+La \textbf{frequenza fondamentale} è la componente principale responsabile dell'altezza del suono.  Affinché sia possibile percepire chiaramente un'altezza, il segnale deve presentare una certa periodicità. Tuttavia, due suoni con la stessa frequenza fondamentale e la stessa intensità possono risultare differenti all'ascolto. Questa differenza è dovuta al \textbf{timbro}, che dipende dalla particolare combinazione delle componenti sinusoidali (armoniche e inarmoniche) che costituiscono il segnale, cioè dal suo \textbf{spettro in frequenza}.
 
-\paragraph{Grandezze fisiche e grandezze percettive}
+\paragraph{Spettri di strumenti musicali}
+I diversi strumenti musicali producono suoni con spettri caratteristici. Ad esempio, un violino e un clarinetto possono suonare la stessa nota, ma il loro timbro è differente a causa della diversa combinazione di armoniche presenti nello spettro. Sotto vediamo note diverse suonate da strumenti diversi, con le rispettive rappresentazioni spettrali:
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\linewidth]{images/spettri_strumenti.png}
+    \caption{Esempi di spettri di strumenti musicali diversi suonando la stessa nota.}
+    \label{fig:spettri_strumenti}
+\end{figure}
+
+\paragraph{Spettri generati da segnali complessi}
+Vediamo ora degli spettri generati da più note suonate contemporaneamente, come avviene in un accordo musicale. La Figura mostra come la combinazione di diverse frequenze fondamentali e delle loro armoniche produca uno spettro complesso, che contribuisce al timbro unico dell'accordo:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\linewidth]{images/spettri_mus.png}
+    \caption{Esempi di spettri di strumenti musicali diversi suonando accordi.}
+    \label{fig:spettri_strumenti}
+\end{figure}
+
+\subsection{Grandezze fisiche e grandezze percettive}
 Ampiezza e frequenza influenzano direttamente il modo in cui il suono viene percepito. In generale, variazioni di ampiezza producono variazioni dell'intensità sonora, mentre variazioni di frequenza modificano l'altezza del suono percepito. Tuttavia, il rapporto tra grandezze fisiche e sensazioni uditive non è lineare. Ad esempio, un aumento costante dell'ampiezza non genera un incremento proporzionale del volume percepito (legge di Weber-Fechner), così come incrementi uguali di frequenza non corrispondono a uguali variazioni della tonalità percepita.
 
-\paragraph{Campo di udibilità}
-L'orecchio umano è in grado di percepire suoni con frequenze comprese approssimativamente tra \textbf{20 Hz} e \textbf{20 kHz}. Al di sotto di questo intervallo si trovano gli \textbf{infrasuoni}, mentre al di sopra gli \textbf{ultrasuoni}. Il parlato umano occupa solo una parte di questo intervallo, concentrando la maggior parte dell'energia tra i \textbf{50 Hz} e gli \textbf{8 kHz}.
+\subsubsection{Suono: Energie in Gioco}
+Le energie in gioco nei fenomeni acustici sono irrilevanti rispetto alle
+energie in gioco nel fenomeno luminoso;
+
+\begin{table}[H]
+\centering
+\begin{tabular}{ll}
+\toprule
+\textbf{Frequenza} & \textbf{Tipologia} \\
+\midrule
+20-500 Hz & Bassi \\
+500-8000 Hz & Medi \\
+8000-20000 Hz & Alti \\
+\bottomrule
+\end{tabular}
+\caption{Relazione tra frequenza e tipologia di suono percepito.}
+\end{table}
+L'udito sente tra i 20Hz e i 20kHz, ma la maggior parte dell'energia del parlato umano si concentra tra i 50Hz e gli 8kHz. Tali limiti derivano direttamente dal nostro sistema
+uditivo. Oltre tali valori si hanno gli infrasuoni e gli ultrasuoni:
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\linewidth]{images/suoni.png}
+    \caption{Frequenze dei colori e dei suoni.}
+\end{figure}
+
+\subsubsection{Relazione tra grandezze fisiche e grandezze percettive}
+
+Anche entro questi limiti la relazione tra grandezze percepite e fisiche
+non e’ una relazione lineare:
+\begin{itemize}
+    \item Aumentando l’ampiezza di una forma d’onda non si ottengono uguali incrementi di volume: il volume sembra aumentare di meno man mano che l’ampiezza cresce.
+    \item Ad aumenti uguali di frequenza non corrispondono uguali incrementi di tono: l’incremento di tono sembra via via
+    più piccolo col crescere della frequenza.
+\end{itemize}
+
+\subsubsection{Campo di udibilità}
+L'orecchio umano è in grado di percepire suoni con frequenze comprese approssimativamente tra \textbf{20 Hz} e \textbf{20 kHz}. Al di sotto di questo intervallo si trovano gli \textbf{infrasuoni}, mentre al di sopra gli \textbf{ultrasuoni}. Il parlato umano occupa solo una parte di questo intervallo, concentrando la maggior parte dell'energia tra i \textbf{50 Hz} e gli \textbf{10 kHz}.
 
 Il \textbf{campo di udibilità} è delimitato non solo dalla frequenza, ma anche dall'intensità sonora. Il limite inferiore è rappresentato dalla \textbf{soglia di udibilità}, cioè il livello minimo percepibile dall'orecchio umano, mentre il limite superiore è costituito dalla \textbf{soglia del dolore}, oltre la quale il suono diventa fastidioso o potenzialmente dannoso.
 
-\subsubsection{Campionamento e Teorema di Nyquist-Shannon}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.4\linewidth]{images/campo_udabilità.png}
+    \caption{Campo di udibilità dell'orecchio umano.}    
+\end{figure}
+
+\subsubsection{Curve isofone: diagramma di Fletcher e Munson}
+Le curve isofone rappresentano suoni percepiti con lo stesso volume. Il
+volume percepito (in foni) dipende dall’intensità e dalla frequenza:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{images/diagramma_FM.png}
+    \caption{Diagramma di Fletcher e Munson.}    
+\end{figure}
+
+\subsection{Scale di rappresentazione}
+
+Di solito vengono usate delle scale di rappresentazione che riflettono
+uguali differenze percettive (JND = just noticeable difference):
+\begin{itemize}
+    \item La scala di Mel: Relazione fra sensazione di altezza e frequenza
+    \item Uguali differenze sulla scala di Mel corrispondono ad uguali differenze percepite di tono, ma non uguali differenze di frequenza.
+    \item Anche per il volume, la scala di rappresentazione impiegata e’ in Decibel (dB). In questa scala le ampiezze sono rappresentate in scala logaritmica
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.4\linewidth]{images/scala_mel.png}
+    \caption{Esempio di Scala di Mel.}
+\end{figure}
+
+\subsubsection{Scala in Decibel}
+Il decibel (simbolo dB) è un'unità di misura di tipo logaritmico che esprime il rapporto fra due livelli di cui uno, quello al denominatore, è preso come riferimento. La misura in dB fra due grandezze fisiche dello stesso tipo è quindi una misura:
+\begin{itemize}
+    \item Relativa(rispetto ad un valore di riferimento)
+    \item Adimensionale (rapporto tra due grandezze della stessa
+    dimensione)
+    \item Non lineare.
+\end{itemize}
+Sia P la potenza, A l'ampiezza e $P \propto A^2$. Allora, la misura in scala Bel della potenza è:
+
+\begin{equation}
+    \text{Bel} = \log_{10} \left( \frac{P_1}{P_2} \right) 
+\end{equation}
+e allora in decibel (dB) si ha:
+\begin{equation}
+    \text{deciBel = dB} = 10\log_{10} \left( \frac{P_1}{P_2} \right) = 20 \log_{10} \left( \frac{A_1}{A_2} \right)
+\end{equation}
+
+\subsubsection{dB e livelli dei suoni}
+In base ai vari suoni:
+\begin{itemize}
+    \item \textcolor{blue!80!black}{0.0 dB} \textcolor{black!80!blue}{suono alla soglia dell'udibilita'}
+    \item \textcolor{blue!80!black}{130 dB} \textcolor{black!80!blue}{suono alla soglia del dolore.}
+    \item \textbf{\textcolor{red!80!black}{Incrementi di 1 dB corrispondono a Just Noticeable Differences di volume}}
+    \item \textcolor{blue!80!black}{160 dB} \textcolor{black!80!blue}{rottura del timpano}
+    \item \textcolor{blue!80!black}{210 dB} \textcolor{black!80!blue}{massimo rumore prodotto in laboratorio}
+    \item \textcolor{blue!80!black}{200 dB} \textcolor{black!80!blue}{sembra che possano uccidere un uomo!}
+\end{itemize}
+\begin{longtable}{|>{\centering\arraybackslash}m{7.5cm}|>{\centering\arraybackslash}m{2.5cm}|}
+\hline
+\rowcolor{cyan!10} 
+\textbf{Sorgente sonora} & \textbf{\begin{tabular}[c]{@{}c@{}}Livello di \\ intensità \\ sonora in dB\end{tabular}} \\ \hline
+\endhead
+
+razzo che parte - non tollerabilità & 170 \\ \hline
+aereo a reazione che decolla & 130 \\ \hline
+martello pneumatico & 120 \\ \hline
+a un concerto rock & 110 \\ \hline
+quando c'è molto traffico & 100 \\ \hline
+in metropolitana & 90 \\ \hline
+in una piccola fabbrica & 80 \\ \hline
+in strada di città & 70 \\ \hline
+quando si conversa & 60 \\ \hline
+in casa & 50 \\ \hline
+in biblioteca & 40 \\ \hline
+bisbiglio & 20 \\ \hline
+foglie che si muovono & 10 \\ \hline
+soglia di udibilità & 0 \\ \hline
+\end{longtable}
+
+\subsection{Campionamento e Teorema di Nyquist-Shannon}
 
 Per elaborare un segnale audio con un calcolatore, è necessario convertirlo dal dominio analogico (continuo nel tempo e nell'ampiezza) al dominio digitale (discreto). Questa operazione, detta conversione A/D, si basa su due fasi: il \textbf{campionamento} e la \textbf{quantizzazione}.
+
+\subsubsection{Teorema del campionamento di Nyquist-Shannon}
 
 Affinché un segnale analogico possa essere campionato e successivamente ricostruito senza perdita di informazione, deve essere rispettato il \textbf{Teorema del Campionamento di Nyquist-Shannon}. Esso stabilisce che la frequenza di campionamento $f_c$ deve essere strettamente maggiore del doppio della frequenza massima $f_{\max}$ presente nello spettro del segnale:
 
@@ -187,35 +342,123 @@ Poiché l'udito umano arriva a circa 20 kHz, la frequenza di campionamento stand
 
 \subsubsection{Sottocampionamento del segnale audio}
 
-La frequenza di campionamento influisce direttamente sia sulla qualità del segnale sia sulla quantità di memoria richiesta per la sua memorizzazione. Ad esempio, un segnale audio campionato a $48\,000$ Hz (48 kHz, Figura \ref{fig:f48}) contiene quaranta volte più campioni rispetto a un segnale campionato a $1\,200$ Hz (1.2 kHz, Figura \ref{fig:f12}):
+La frequenza di campionamento influisce direttamente sia sulla qualità del segnale sia sulla quantità di memoria richiesta per la sua memorizzazione. Ad esempio, un segnale audio campionato a $48\,000$ Hz (48 kHz, Figura \ref{fig:f48})
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{images/f_48.png}
+    \caption{Segnale audio campionato a 48 kHz. Fonte}
+    \label{fig:f48}
+\end{figure}
+
+contiene quaranta volte più campioni rispetto a un segnale campionato a $1\,200$ Hz (1.2 kHz, Figura \ref{fig:f12}):
 
 \begin{equation}
     f_{c2} = \frac{f_{c1}}{40}
 \end{equation}
 
-La riduzione della frequenza di campionamento, detta \textbf{sottocampionamento} (\emph{down-sampling} o \emph{sub-sampling}), permette di diminuire la quantità di dati da memorizzare o trasmettere. Tuttavia, deve essere effettuata con molta attenzione per evitare distorsioni distruttive del segnale.
-
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.5\linewidth]{images/f_48.png}
-    \caption{Segnale audio campionato a 48 kHz. Fonte: slide del corso di Elaborazione dei Segnali per Sistemi Intelligenti, Corso di Laurea Triennale in Informatica}
-    \label{fig:f48}
-\end{figure}
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.5\linewidth]{images/f_1.2.png}
-    \caption{Segnale audio campionato a 1.2 kHz. Fonte: slide del corso di Elaborazione dei Segnali per Sistemi Intelligenti, Corso di Laurea Triennale in Informatica}
+    \includegraphics[width=0.8\linewidth]{images/f_1.2.png}
+    \caption{Segnale audio campionato a 1.2 kHz.}
     \label{fig:f12}
 \end{figure}
 
-\subsubsection{Aliasing e filtro anti-aliasing}
+La riduzione della frequenza di campionamento, detta \textbf{sottocampionamento} (\emph{down-sampling} o \emph{sub-sampling}), permette di diminuire la quantità di dati da memorizzare o trasmettere. Tuttavia, deve essere effettuata con molta attenzione per evitare distorsioni distruttive del segnale.\\
 
-Nei casi reali, i segnali audio non possiedono uno spettro intrinsecamente limitato in frequenza. Se il segnale viene campionato (o sottocampionato) violando il teorema di Nyquist ($f_c < 2 f_{\max}$), le componenti ad alta frequenza (superiori a $f_c/2$) "ripiegano" all'indietro nello spettro, venendo erroneamente interpretate come componenti a frequenze più basse. Questo fenomeno di distorsione prende il nome di \textbf{aliasing}.
+Una volta sovrapposti i due segnali, si nota come il segnale sottocampionato perda molte informazioni rispetto al segnale originale, risultando più "grezzo" e meno fedele alla forma d'onda iniziale:
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{images/subsampling.png}
+    \caption{Segnale audio campionato a 4.8kHz e a 1.2 kHz}
+    \label{fig:subsampling}
+\end{figure}
+
+\subsection{Aliasing e filtro anti-aliasing}
+Fino ad ora abbiamo supposto che il segnale audio sia limitato in frequenza, cioè che non contenga componenti con frequenze superiori a una certa soglia. Nei casi reali, i segnali audio non possiedono uno spettro intrinsecamente limitato in frequenza. Se il segnale viene campionato (o sottocampionato) violando il teorema di Nyquist ($f_c < 2 f_{\max}$), le componenti ad alta frequenza (superiori a $f_c/2$) "ripiegano" all'indietro nello spettro, venendo erroneamente interpretate come componenti a frequenze più basse. Questo fenomeno di distorsione prende il nome di \textbf{aliasing}.\\
 
 Per evitare tale problema, prima del campionamento o del sottocampionamento, il segnale analogico viene fatto passare attraverso un \textbf{filtro passa-basso} (spesso implementato in via digitale prima del down-sampling vero e proprio), che elimina (o attenua fortemente) le componenti di frequenza superiori alla metà della frequenza di campionamento prevista ($f_c/2$, detta frequenza di Nyquist). Questo filtro è noto come \textbf{filtro anti-aliasing} ed è fondamentale per garantire una corretta rappresentazione digitale.
 
-\subsubsection{Rapporto Segnale-Rumore (SNR)}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\linewidth]{images/low_pass_sub.png}
+    \caption{Immagine illustrativa del processo di sottocampionamento con filtro anti-aliasing}
+\end{figure}
+
+\subsection{Pipeline per l'analogico/digitale nell'audio}
+Anche l'audio deve essere convertito in digitale per poter essere elaborato da un computer. La pipeline di conversione analogico-digitale (A/D) e per la sua riproduzione viene discusso di seguito.
+
+\subsubsection{Digitalizzazione del Suono}
+Il processo di trasformazione di un suono reale in un file digitale avviene attraverso i seguenti passaggi:
+
+\paragraph{Trasduzione elettroacustica}
+    Un microfono (trasduttore) cattura le variazioni di pressione acustica e le traduce in variazioni di tensione o corrente elettrica (segnale analogico).
+
+\paragraph{Amplificazione e Filtraggio}
+    Si applica un filtro \textit{anti-aliasing} (passa-basso) per preparare il segnale.
+
+\paragraph{Conversione Analogico/Digitale (ADC)}
+    Per la conversione in digitale, il segnale analogico viene campionato e quantizzato. Questo processo può essere suddiviso in tre fasi principali:
+    \begin{itemize}
+        \item \textit{Campionamento:} prelievo di campioni del segnale a intervalli di tempo regolari.
+        \item \textit{Quantizzazione:} assegnazione di un valore discreto a ciascun campione.
+        \item \textit{Codifica:} trasformazione in formato binario.
+    \end{itemize}
+
+\paragraph{Formattazione e Registrazione}
+    I campioni digitali vengono organizzati in un formato standard (ad esempio WAV, MP3, FLAC) e memorizzati su supporti di archiviazione.
+\subsubsection{Riproduzione del Suono}
+Per poter riascoltare il suono, il processo digitale viene invertito:
+
+\paragraph{Conversione Digitale/Analogico (DAC)}
+    Il segnale digitale viene convertito in segnale analogico (tensione elettrica). Il DAC genera i valori di tensione creando una funzione a gradini.
+\paragraph{Filtraggio (Post-filtro)} 
+    La funzione a gradini generata viene filtrata con un filtro passa-basso per smussare le discontinuità introdotte.
+\paragraph{Amplificatore}
+     Il segnale elettrico viene potenziato.
+\paragraph{Trasduttore (diffusore)}
+     Un altoparlante ritrasforma le variazioni elettriche in variazioni di pressione nell'aria.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{images/suono_DAC.png}
+    \caption{Pipeline di conversione analogico-digitale e digitale-analogico per l'audio.}
+\end{figure}
+
+\subsubsection{Pre e Post Filtraggio Audio}
+Si possono effettuare due tipi di filtraggio per migliorare la qualità del segnale audio.
+\paragraph{Prima del campionamento(Pre-filtraggio)}
+     Il segnale audio è filtrato usando un filtro passa-basso per limitare le frequenze ed evitare l'aliasing. L'intervallo di frequenze mantenuto dipende dall'applicazione:
+    \begin{itemize}
+        \item \textit{Segnale vocale:} si mantengono le frequenze fra 50 Hz e 10 kHz (le altre sono rimosse con un filtro passa-banda).
+        \item \textit{Segnale audio musicale:} vengono tenute le frequenze fra 20 Hz e 20 kHz.
+    \end{itemize}
+\paragraph{Dopo la conversione DA (Post-filtraggio)}
+ Nell'output possono essere di nuovo presenti alte frequenze a causa del campionamento e della quantizzazione, poiché un segnale iniziale smussato è sostituito da funzioni a gradino che contengono tutte le possibili frequenze. Viene quindi applicato un filtro passa-basso per ricostruire il segnale originale.
+
+
+\subsubsection{Esempi di campionamento audio}
+La frequenza massima udibile da un orecchio umano è di circa 20.000 Hz. Per il \textbf{Teorema di Shannon}, la frequenza di campionamento minima deve essere di almeno 40.000 Hz.
+
+\begin{itemize}
+    \item \textbf{Standard attuale:} La frequenza di campionamento standard è pari a 44,100 kHz. È stata una scelta degli anni '70 per registrare informazioni audio sui nastri video, trovando una compatibilità tra gli standard PAL (25 frame/sec) e NTSC (30 frame/sec).
+    \item \textbf{Sovracampionamento:} Lavorare al di sopra della soglia ideale porta solitamente ad uno spreco di banda.
+    \item \textbf{Sottocampionamento:} Lavorare al di sotto della soglia genera spesso disturbi e distorsioni, quali ad esempio l'aliasing.
+\end{itemize}
+Tuttavia, in realtà la maggior parte dell'energia e dell'informazione è concentrata nei primi \textbf{4 kHz}. Naturalmente, sulla qualità del segnale influisce non solo la frequenza, ma anche il \textbf{numero di bit} usato per la rappresentazione quantizzata dei campioni. Motivo per cui, nella tecnologia VoIP, si è scelto di campionare a 8 kHz con 8 bit per campione, ottenendo una qualità accettabile per la voce umana.
+\begin{table}[H]
+\centering
+    \small
+    \renewcommand{\arraystretch}{1.3} % Aumenta leggermente lo spazio verticale delle righe
+    \begin{tabular}{|l|l|l|l|}
+    \hline
+    \textbf{Freq. di campionamento} & \textbf{Qualità} & \textbf{Caratteristiche} & \textbf{Applicazioni} \\ \hline
+    44 kHz & CD & riproduzione perfetta & multimedia \\ \hline
+    14 kHz & AUDIO & riproduzione quasi perfetta & videoconferenza \\ \hline
+    8 kHz & TELEFONICA & riproduzione buona & telefonia \\ \hline
+    \end{tabular}
+\end{table}
+\subsection{Rapporto Segnale-Rumore (SNR)}
 
 Durante l'acquisizione e la trasmissione di un segnale audio è inevitabile la presenza di rumore, cioè di componenti indesiderate che degradano la qualità del segnale. Per valutare quanto il segnale utile prevalga rispetto al rumore si utilizza il \textbf{Signal-to-Noise Ratio} (SNR), ovvero il \textbf{rapporto segnale-rumore}.
 
@@ -274,13 +517,142 @@ Conoscendo il data rate e la durata $D$ (in secondi) della registrazione, la dim
 
 La formula mostra che la dimensione del file cresce in maniera strettamente lineare con i quattro parametri. Questo rende spesso necessaria l'adozione di tecniche di compressione per l'archiviazione e lo streaming di contenuti ad altissima fedeltà o di lunga durata.
 
-\subsubsection{Riproduzione Spaziale e Canali Audio}
+\subsection{Codifica e Compressione di file audio}
 
-Nel processo di digitalizzazione, la qualità del suono riprodotto non dipende esclusivamente dalla fedeltà matematica della forma d'onda. L'essere umano dispone di un sistema uditivo binaurale (due orecchie), che consente di percepire la provenienza spaziale e la direzionalità dei suoni. 
+La compressione audio ha lo scopo di ridurre l'occupazione di memoria e la banda di trasmissione, ed è suddivisibile in approcci diretti, \textit{lossless} (senza perdita) e \textit{lossy} (con perdita).\\
+
+Per la codifica e la compressione dei file audio, esistono diversi approcci, ognuno con i propri vantaggi e svantaggi. La scelta del metodo dipende dalle esigenze specifiche dell'applicazione, come la qualità audio desiderata, la larghezza di banda disponibile e le limitazioni di memoria:
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\linewidth]{images/coder.png}
+    \caption{Pipeline completa di codifica e compressione di un file audio.}
+\end{figure}
+
+\subsubsection{Riduzione dei parametri}
+Un primo approccio consiste nel ridurre i livelli di quantizzazione (da 16 bit a 8 bit, rapporto 2:1), peggiorando però il rumore di quantizzazione (SNRq). Si può anche ridurre la frequenza di campionamento (es. da 44.1 kHz a 22.05 kHz), eliminando le alte frequenze.
+
+\subsubsection{Compressione lossless}
+Mantiene l'esatta conformazione del segnale originale. Tecniche comuni includono:
+\begin{itemize}
+    \item \textbf{Run-Length Encoding (RLE)}: sostituisce sequenze ripetute di valori identici (es. lunghi tratti di silenzio o valore costante) con una coppia (valore, numero di occorrenze). Utile solo se i campioni non variano per lunghi tratti.
+    \item \textbf{DPCM (Differential Pulse Code Modulation)}: sfrutta la correlazione tra campioni adiacenti. Invece di codificare il campione reale, si codifica la differenza (\textit{errore di predizione}) tra il campione attuale e quello precedente. Questo errore ha tipicamente un'ampiezza molto ridotta e richiede meno bit.
+\end{itemize}
+
+\subsubsection{Compressione lossy}
+Elimina informazioni non percepibili o meno rilevanti per l'orecchio umano (sfruttando modelli psicoacustici).
+\begin{itemize}
+    \item \textbf{ADPCM (Adaptive DPCM)}: adatta dinamicamente il passo di quantizzazione dell'errore predittivo in base alla varianza locale del segnale.
+    \item \textbf{LPC / CELP} (Linear Predictive Coding / Code Excited Linear Predictor): ampiamente utilizzati per la voce (telefonia). Sfruttano un modello a filtro dell'apparato fonatorio umano. Non trasmettono l'audio vero e proprio, ma i parametri necessari a sintetizzare il parlato in ricezione.
+\end{itemize}
+
+\subsubsection{Pulse code modulation (PCM)}
+La Pulse Code Modulation (PCM) è una tecnica per la codifica in forma digitale dei segnali analogici. La PCM converte forme d’onda analogiche in segnali digitali attraverso la catena delle tre seguenti operazioni:
+\begin{itemize}
+    \item Campionamento
+    \item Quantizzazione (anche non uniforme)
+    \item codifica (in genere binaria)
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.4\linewidth]{images/grafico_PCM.png}
+    \caption{Grafico della quantizzazione di un segnale audio in PCM.}
+\end{figure}
+
+Un segnale digitale il cui valore numerico rappresenta il valore di ampiezza del segnale sorgente, si dice codificato in PCM (Pulse Code Modulation).\\
+Esistono due tipi di rappresentazione PCM: Lineare e non lineare:
+
+\begin{table}[H]
+\centering
+\small
+\caption{Confronto tra codifica PCM Lineare e Non Lineare}
+\vspace{0.2cm}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|l|c|c|}
+\hline
+\textbf{Valore elettrico} & \textbf{Valore digitale} & \textbf{Vakire digitale} \\ \hline
+\textbf{Volt} & \textbf{PCM lineare} & \textbf{PCM non lineare} \\ \hline
+0 volt & 0 & 0 \\ \hline
+0,5 volt & 500 & 250 \\ \hline
+1 volt & 1000 & 800 \\ \hline
+2 volt & 2000 & 1800 \\ \hline
+5 volt & 5000 & 5000 \\ \hline
+\end{tabular}
+\end{table}
+
+Possiamo rappresentare la pipeline di codifica PCM con uno schema a blocchi:
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{images/PCM.png}
+    \caption{Pipeline di codifica PCM.}
+\end{figure}
+
+Il trasmettitore digitale associa una forma d’onda a ogni cifra in uscita dal PCM. All’uscita del canale le forme d’onda sono riconosciute dal ricevitore digitale e riconvertite nelle cifre originarie:
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{images/esempio_pcm.png}
+    \caption{Esempio di conversione PCM.}
+\end{figure}
+
+Per la voce lo standard di riferimento prevede una frequenza di campionamento pari a 8 kHz.
+Per la quantizzazione prevede un numero di livelli pari a $Q = 256$ e una codifica binaria. $\rightarrow$ Questo significa $n = 8$ bit/campione. 
+
+Il passo di campionamento è:
+\begin{equation}
+    T_c = \frac{1}{8000} \text{ s} = 125 \, \mu\text{s}
+\end{equation}
+L'intervallo per la trasmissione di un singolo bit (tempo di bit, $T_b$) sarà:
+\begin{equation}
+    T_b = \frac{T_c}{8} = 15,625 \, \mu\text{s/bit}
+\end{equation}
+
+Dunque, la \textit{bit rate} ($R_b$) di un segnale PCM voice è:
+\begin{equation}
+    R_b = \frac{1}{T_b} = f_c \times n = 8000 \, \text{campioni/s} \times 8 \, \text{bit/campione} = 64.000 \, \text{bps} = 64 \, \text{kbps} 
+\end{equation}
+
+\subsubsection{Pulse amplitude modulation(PAM)}
+Rappresenta un metodo per associare forme d’onda a “simboli” in uscita da una qualsiasi sorgente discreta:
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{images/PAM.png}
+    \caption{Pipeline di modulazione PAM.}
+\end{figure}
+Il concetto di PAM (Pulse Amplitude Modulation) prevede che, dovendo trasmettere una sequenza di cifre (bit), si associ a ciascuna di esse la stessa forma d’onda di base (detta pulse) avente un’ampiezza che dipende dalla cifra in trasmissione (amplitude modulation).
+
+Quindi, i sistemi basati su PAM inviano sul canale una sequenza di forme d’onda uguali fra loro (per quanto attiene alla forma) ma di diversa ampiezza.
+
+In ricezione, osservando l’ampiezza di una data forma d’onda della sequenza si può risalire alla cifra da essa “trasportata”.
+
+\subsubsection{File wav}
+Il \textit{Waveform Audio File Format} (WAV) è un contenitore sviluppato da Microsoft e IBM basato sullo standard RIFF (\textit{Resource Interchange File Format}). È ampiamente utilizzato per memorizzare audio non compresso, codificato in formato PCM (\textit{Pulse Code Modulation} lineare). Essendo un formato \textit{lossless} e "grezzo", conserva l'audio alla massima fedeltà senza artefatti da compressione.
+
+Questo comporta dimensioni elevate, motivo per cui è confinato agli ambiti di registrazione, elaborazione dei segnali, \textit{feature extraction} ed editing professionale. Presenta un limite architetturale storico: i file non possono superare i 4 GB a causa dell'header a 32 bit (limite oggi superato dalle estensioni RF64).
+
+\subsubsection{Interleaving e multiplexing}
+In fase di scrittura su disco (o di trasmissione), i campioni provenienti da diversi canali audio vengono scritti (o trasmessi) in successione, Questa tecnica si chiama interleaving (in caso di scrittura su disco) o multiplexing (in caso di trasmissione).
+
+Al momento della riproduzione, occorre servirsi di buffer per eseguire i campioni in modo sincronizzato:
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{images/interleaving_multiplexing.png}
+    \caption{Esempio di interleaving di un segnale audio.}
+\end{figure}
+
+\subsection{Riproduzione Spaziale e Canali Audio}
+
+Nel processo di digitalizzazione, la qualità del suono riprodotto non dipende esclusivamente dalla fedeltà matematica della forma d'onda, ma anche da: 
+\begin{enumerate}
+    \item Fedelta’nella riproduzione del suono
+    \item Dimensione del file audio.
+\end{enumerate}
+L'essere umano dispone di un sistema uditivo binaurale (due orecchie), che consente di percepire la provenienza spaziale e la direzionalità dei suoni.
+
+La qualita’del suono non e’ pertanto legata solo a quanto la forma d’onda riprodotta sia fedele all’originale, ma anche alla capacita’ del sistema di riproduzione di creare l’effetto di piu’ suoni generati in punti distinti nello spazio. Quindi un altro fattore che interviene a determinare la qualita’ del suono e’ il numero di canali audio che si considerano e la direzionalità.
 
 Per questo motivo, un sistema audio di qualità deve ricreare anche l'immagine stereofonica e la sensazione di spazialità. Un fattore cruciale è quindi il \textbf{numero di canali} utilizzati.
 
-\paragraph{Audio Stereo}
+\subsubsection{Audio Stereo}
 La configurazione \textbf{Stereo} utilizza due canali indipendenti:
 \begin{itemize}
     \item Canale sinistro (Left, L);
@@ -295,7 +667,7 @@ Consentono di localizzare le sorgenti sonore lungo un asse orizzontale frontale 
     \label{fig:stereo}
 \end{figure}
 
-\paragraph{Audio Surround 5.1}
+\subsubsection{Audio Surround 5.1}
 La configurazione \textbf{Surround 5.1} impiega sei canali e avvolge l'ascoltatore:
 \begin{itemize}
     \item Front Left (L) e Front Right (R);
@@ -308,44 +680,16 @@ I primi cinque diffusori sono a banda larga (\textit{full-range}), mentre il sub
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.3\linewidth]{images/surround_5_1.pdf}
+    \includegraphics[width=0.4\linewidth]{images/surround_5_1.pdf}
     \caption{Configurazione di un sistema audio surround 5.1. Fonte: slide del corso di Elaborazione dei Segnali per Sistemi Intelligenti.}
     \label{fig:surround}
 \end{figure}
 
-\subsubsection{Compressione di file audio}
-
-La compressione audio ha lo scopo di ridurre l'occupazione di memoria e la banda di trasmissione, ed è suddivisibile in approcci diretti, \textit{lossless} (senza perdita) e \textit{lossy} (con perdita).
-
-\paragraph{Riduzione dei parametri}
-Un primo approccio consiste nel ridurre i livelli di quantizzazione (da 16 bit a 8 bit, rapporto 2:1), peggiorando però il rumore di quantizzazione (SNRq). Si può anche ridurre la frequenza di campionamento (es. da 44.1 kHz a 22.05 kHz), eliminando le alte frequenze.
-
-\paragraph{Compressione lossless}
-Mantiene l'esatta conformazione del segnale originale. Tecniche comuni includono:
-\begin{itemize}
-    \item \textbf{Run-Length Encoding (RLE)}: sostituisce sequenze ripetute di valori identici (es. lunghi tratti di silenzio o valore costante) con una coppia (valore, numero di occorrenze). Utile solo se i campioni non variano per lunghi tratti.
-    \item \textbf{DPCM (Differential Pulse Code Modulation)}: sfrutta la correlazione tra campioni adiacenti. Invece di codificare il campione reale, si codifica la differenza (\textit{errore di predizione}) tra il campione attuale e quello precedente. Questo errore ha tipicamente un'ampiezza molto ridotta e richiede meno bit.
-\end{itemize}
-
-\paragraph{Compressione lossy}
-Elimina informazioni non percepibili o meno rilevanti per l'orecchio umano (sfruttando modelli psicoacustici).
-\begin{itemize}
-    \item \textbf{ADPCM (Adaptive DPCM)}: adatta dinamicamente il passo di quantizzazione dell'errore predittivo in base alla varianza locale del segnale.
-    \item \textbf{LPC / CELP} (Linear Predictive Coding / Code Excited Linear Predictor): ampiamente utilizzati per la voce (telefonia). Sfruttano un modello a filtro dell'apparato fonatorio umano. Non trasmettono l'audio vero e proprio, ma i parametri necessari a sintetizzare il parlato in ricezione.
-\end{itemize}
-
-\subsubsection{File wav}
-Tratteremo principalmente file audio digitalizzati in formato \texttt{.wav}.
-
-Il \textit{Waveform Audio File Format} (WAV) è un contenitore sviluppato da Microsoft e IBM basato sullo standard RIFF (\textit{Resource Interchange File Format}). È ampiamente utilizzato per memorizzare audio non compresso, codificato in formato PCM (\textit{Pulse Code Modulation} lineare). Essendo un formato \textit{lossless} e "grezzo", conserva l'audio alla massima fedeltà senza artefatti da compressione.
-
-Questo comporta dimensioni elevate, motivo per cui è confinato agli ambiti di registrazione, elaborazione dei segnali, \textit{feature extraction} ed editing professionale. Presenta un limite architetturale storico: i file non possono superare i 4 GB a causa dell'header a 32 bit (limite oggi superato dalle estensioni RF64).
-
-\subsubsection{Tipi di rappresentazione del segnale audio}
+\subsection{Tipi di rappresentazione del segnale audio}
 
 A seconda dell'analisi richiesta, un segnale audio può essere studiato in domini matematici diversi.
 
-\paragraph{Dominio del tempo (Waveform)}
+\subsubsection{Dominio del tempo (Waveform)}
 È la rappresentazione più intuitiva. Mostra la variazione dell'ampiezza in funzione del tempo (Figura \ref{fig:waveform}). Permette di identificare attacchi, silenzi, transienti e inviluppi macroscopici dell'energia, ma cela completamente l'informazione armonica.
 
 \begin{figure}[H]
@@ -355,7 +699,7 @@ A seconda dell'analisi richiesta, un segnale audio può essere studiato in domin
     \label{fig:waveform}
 \end{figure}
 
-\paragraph{Dominio della frequenza (Spettro)}
+\subsubsection{Dominio della frequenza (Spettro)}
 Ottenuto tramite l'applicazione della Trasformata Veloce di Fourier (FFT), mostra come l'energia complessiva si distribuisce tra le diverse frequenze (Figura \ref{fig:spettro}). Rivela le armoniche dominanti, ma perde totalmente la nozione del momento in cui tali frequenze si sono manifestate nel tempo.
 
 \begin{figure}[H]
@@ -365,7 +709,7 @@ Ottenuto tramite l'applicazione della Trasformata Veloce di Fourier (FFT), mostr
     \label{fig:spettro}
 \end{figure}
 
-\paragraph{Dominio tempo-frequenza: Spettrogramma}
+\subsubsection{Dominio tempo-frequenza: Spettrogramma}
 È il compromesso fondamentale nell'elaborazione audio. Si ottiene suddividendo il segnale in finestre temporali brevi e calcolando la FFT su ciascuna (STFT - \textit{Short-Time Fourier Transform}). Nello spettrogramma (Figura \ref{fig:spettrogramma}):
 \begin{itemize}
     \item L'asse x rappresenta il tempo;
@@ -380,7 +724,7 @@ Ottenuto tramite l'applicazione della Trasformata Veloce di Fourier (FFT), mostr
     \label{fig:spettrogramma}
 \end{figure}
 
-\paragraph{Rappresentazione cromatica: Cromagramma}
+\subsubsection{Rappresentazione cromatica: Cromagramma}
 Particolarmente usato nel \textit{Music Information Retrieval} (MIR). Le frequenze sono piegate e raggruppate nelle 12 classi di altezza musicali (pitch classes, ad es. Do, Do\#, Re, ecc.), collassando le ottave. Questo permette (Figura \ref{fig:cromagramma}) di riconoscere pattern armonici, tonalità e accordi indipendentemente dall'ottava in cui vengono suonati.
 
 \begin{figure}[H]
@@ -394,7 +738,7 @@ Particolarmente usato nel \textit{Music Information Retrieval} (MIR). Le frequen
 
 I Mel-Frequency Cepstral Coefficients (MFCC) rappresentano uno standard aureo nella classificazione acustica e nel riconoscimento vocale. Essi descrivono la forma dell'inviluppo spettrale di un suono modellando la risposta non lineare dell'udito umano tramite la \textbf{Scala Mel}. La scala Mel assegna risoluzioni in frequenza decrescenti all'aumentare delle frequenze, proprio come la coclea dell'orecchio interno.
 
-\subsubsection{Estrazione degli MFCC}
+\paragraph{Estrazione degli MFCC}
 La pipeline classica per il calcolo degli MFCC è la seguente:
 \begin{enumerate}
     \item \textbf{Pre-enfasi:} filtraggio passa-alto per bilanciare lo spettro, enfatizzando le alte frequenze solitamente attenuate nella voce umana.
