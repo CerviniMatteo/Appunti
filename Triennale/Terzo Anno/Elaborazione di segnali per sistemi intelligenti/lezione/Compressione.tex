@@ -1,1 +1,363 @@
 \section{Compressione}
+
+Il costo di memorizzazione di un segnale dipende dal campionamento e dalla quantizzazione.
+
+In base al tipo di segnale, i parametri da considerare sono:
+\begin{itemize}
+    \item \textbf{Immagini:} campionamento spaziale (numero di pixel), profondità colore.
+    \item \textbf{Suono:} frequenza di campionamento, livelli di quantizzazione, numero di canali.
+    \item \textbf{Video:} campionamento spaziale (numero di pixel), campionamento temporale (numero di frame per secondo), profondità colore e audio.
+\end{itemize}
+
+\subsection{Esempio pratico: Quantità di dati per un film di 2 ore}
+
+Per comprendere la necessità della compressione, calcoliamo i dati generati da un video non compresso. Trascurando l'audio, i parametri base sono (tra parentesi i valori per l'HDTV):
+
+\begin{itemize}
+    \item \textbf{Standard televisivo:} NTSC digitale (HDTV)
+    \item \textbf{Risoluzione spaziale:} $720 \times 480$ pixel ($1920 \times 1080$)
+    \item \textbf{Quantizzazione (profondità colore):} $3 \times 8\,\text{bit} = 24\,\text{bit/pixel} \rightarrow 3\,\text{Byte/pixel}$
+    \item \textbf{Risoluzione temporale:} $30\,\text{fps}$ ($60\,\text{fps}$)
+    \item \textbf{Durata:} $2\,\text{ore} = 2 \times 60 \times 60 = 7200\,\text{s}$
+\end{itemize}
+
+\vspace{0.5cm}
+
+\subsubsection{Calcolo per Standard NTSC (SD)}
+
+\begin{align*}
+\text{Dati} &= 720 \times 480\,\frac{\text{pixel}}{\text{frame}} \times 30\,\frac{\text{frame}}{\text{s}} \times 3\,\frac{\text{Byte}}{\text{pixel}} \times 7200\,\text{s} \\
+&= 223.948.800.000\,\text{Byte} \approx 2,24 \times 10^{11}\,\text{Byte}
+\end{align*}
+Convertendo in GiB (dividendo per $1024^3$):
+\[
+\text{Volume} = \frac{223.948.800.000}{1024^3} \approx 208,57\,\text{GB} \quad (\approx 208\,\text{GB})
+\]
+
+\paragraph{DVD}
+\textbf{DVD (da 8,7 GB):} $\frac{208,57}{8,7} \approx 23,97 \rightarrow$ sarebbero necessari \textbf{24 DVD}.\\
+\textit{Bisogna comprimere il video di \textbf{23,9 volte} per inserirlo in un solo DVD.}
+
+\paragraph{Blu-Ray}
+\textbf{Blu-Ray (da 50 GB - doppio strato):} $\frac{208,57}{50} \approx 4,17 \rightarrow$ sarebbero necessari \textbf{5 Blu-Ray}.\\
+\textit{Bisogna comprimere il video di \textbf{4,2 volte} per inserirlo in un solo Blu-Ray.}
+
+\vspace{0.5cm}
+
+\subsubsection{Calcolo per Standard HDTV}
+
+\begin{align*}
+\text{Dati} &= 1920 \times 1080\,\frac{\text{pixel}}{\text{frame}} \times 60\,\frac{\text{frame}}{\text{s}} \times 3\,\frac{\text{Byte}}{\text{pixel}} \times 7200\,\text{s} \\
+&= 2.687.385.600.000\,\text{Byte} \approx 2,69 \times 10^{12}\,\text{Byte}
+\end{align*}
+Convertendo in GiB e TiB:
+\[
+\text{Volume} = \frac{2.687.385.600.000}{1024^3} \approx 2502,8\,\text{GB} \quad \xrightarrow{\div 1024} \quad \approx 2,44\,\text{TB}
+\]
+
+\paragraph{DVD}
+\textbf{DVD (da 8,7 GB):} $\frac{2502,8}{8,7} \approx 287,67 \rightarrow$ sarebbero necessari \textbf{288 DVD}.\\
+\textit{Bisogna comprimere il video di \textbf{287,7 volte} per inserirlo in un solo DVD.}
+
+\paragraph{Blu-Ray}
+\textbf{Blu-Ray (da 50 GB - doppio strato):} $\frac{2502,8}{50} \approx 50,05 \rightarrow$ sarebbero necessari \textbf{51 Blu-Ray}.\\
+\textit{Bisogna comprimere il video di \textbf{50,05 volte} per inserirlo in un solo Blu-Ray.}
+
+\subsection{Compressione di segnali}
+Processo di riduzione della quantità di dati necessaria a rappresentare
+una data quantità di informazione.
+
+\textbf{Definizione:} La compressione di segnali è il processo di riduzione della quantità di dati necessaria a rappresentare una data quantità di informazione.
+
+\textbf{Matematicamente:} trasformazione in un insieme di dati statisticamente scorrelati. 
+
+I metodi di compressione sono particolarmente significativi e di interesse
+commerciale per la trasmissione e l’archiviazione di dati. Devono essere soddisfatti alcuni requisiti:
+\begin{itemize}
+    \item Deve essere garantita una qualità segnale compresso: cioè deve
+    essere definito un \textbf{grado di fedeltà} al segnale originale tipico per
+    l’applicazione
+    \item Il livello computazionale del processo di codifica-decodifica deve essere accettabile per il tipo specifico di applicazione.
+\end{itemize}
+
+\subsubsection{Tecniche di compressione}
+Ci sono due tipi di tecniche di compressione:
+\begin{itemize}
+    \item Error-free o loss less (compressione senza perdita di     informazione): il segnale può essere compresso e ricostruito senza
+    che si perda alcuna informazione (tipicamente per applicazioni
+    mediche, immagini da satellite,... )
+    \item Lossy (compressione con perdita di informazione): non è possibile una perfetta ricostruzione del segnale originale
+    (segnali televisivi, videoconferenze,...)
+\end{itemize}
+
+\subsubsection{Dati e compressione}
+\begin{itemize}
+    \item Dati e informazione non sono sinonimi: i dati sono gli strumenti tramite i quali è rappresentata l’informazione. Diversi quantitativi di dati possono essere usati per rappresentare la stessa informazione.
+    \item La compressione si basa sulla rimozione dei dati ridondanti, concetto     matematicamente quantificabile.
+    \item Dati due insiemi differenti di dati per descrivere la stessa informazione, è possibile definire la ridondanza relativa dei dati:
+    \begin{equation}
+        C = \frac{b_1}{b_2}
+    \end{equation}
+    dove C è il rapporto di compressione, $b_1$ è il numero di bit necessari per rappresentare l’informazione con un certo insieme di dati prima della compressione e $b_2$ è il numero di bit necessari per rappresentare la stessa informazione con l'insieme di dati dopo la compressione. Il rapporto di compressione è sempre maggiore o uguale a 1.\\
+    La ridondanza relativa dei dati è definita come:
+    \begin{equation}
+        R = 1 - \frac{1}{C} = 1 - \frac{b_2}{b_1}
+    \end{equation}
+    dove R è la ridondanza relativa dei dati.\\
+
+    Se b1=b2, R=0: la prima rappresentazione non contiene dati ridondanti rispetto alla seconda.
+    
+    Un rapporto di compressione tipico di 10, che si indica anche come 10:1, significa che il primo insieme necessita di 10 bit quando al secondo insieme ne basta 1.
+    
+    La corrispondente ridondanza è 0.9. Il 90\% dei dati del primo data set è ridondante.
+\end{itemize}
+\subsection{Ridondanza}
+Possono essere individuati 3 diversi tipi di ridondanza:
+\begin{itemize}
+    \item \textbf{Ridondanza della codifica:} è la ridondanza dovuta al fatto che il numero di simboli usati per rappresentare l’informazione è maggiore del minimo necessario. Ad esempio, se un segnale binario può assumere solo 4 valori, ma viene rappresentato con 8 simboli, allora c’è una ridondanza della codifica.
+    \item \textbf{Ridondanza spaziale (o temporale):} è la ridondanza dovuta alla similarità tra i dati in posizioni spaziali o temporali diverse. Ad esempio, in un'immagine, pixel vicini tendono ad avere lo stesso colore.
+    \item \textbf{Ridondanza percettiva:} è la ridondanza dovuta alla capacità umana di percepire solo una parte delle informazioni presenti. Ad esempio, nella compressione di un'immagine, si può eliminare parte dei dettagli che non sono facilmente notati dall'occhio umano.
+\end{itemize}
+Si ottiene una compressione quando una o più di queste ridondanze
+vengono ridotte o eliminate:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{images/ridondanza.png}
+    \caption{Esempio delle tre tipologie principali di ridondanza dei dati in un'immagine: ridondanza di codifica, spaziale e psicovisiva.}
+\end{figure}
+
+In questa figura, troviamo 3 immagini diverse che illustrano altrettante situazioni:
+
+\begin{enumerate}
+    \item \textbf{Ridondanza di codifica (immagine a sinistra):} L'immagine riporta un insieme di figure geometriche. Sebbene sembri ricca di informazioni, il suo istrogramma presenta unicamente pochi picchi distinti (4 livelli di grigio). Utilizzare la classica codifica a 8 bit (256 livelli) per ogni pixel è altamente ridondante: basterebbero pochissimi bit per codificare esclusivamente i colori effettivamente presenti nell'immagine.
+    
+    \item \textbf{Ridondanza spaziale o interpixel (immagine al centro):} L'immagine riporta una serie di righe orizzontali. Il suo istrogramma è piatto (distribuzione uniforme), il che significa che sfrutta tutti i 256 livelli di grigio e non ha ridondanza di codifica. Tuttavia, presenta una fortissima ridondanza spaziale: poiché ogni riga orizzontale è di colore omogeneo, il valore di un pixel è altamente correlato e prevedibile guardando il valore del pixel alla sua sinistra.
+    
+    \item \textbf{Ridondanza percettiva (immagine a destra):} L'immagine ci appare visivamente come un quadrato di colore grigio omogeneo. Tuttavia, guardando il suo istrogramma, notiamo che l'intensità non è concentrata su un unico valore esatto, ma presenta una certa dispersione attorno a un picco. Queste variazioni micro-strutturali non sono percepibili dal sistema visivo umano: costituiscono un'informazione psicovisivamente irrilevante e possono essere eliminate nella compressione senza che l'occhio se ne accorga.
+\end{enumerate}
+
+\subsubsection{Ridondanza della codifica}
+L’istogramma dei livelli di grigio di un’immagine fornisce importanti informazioni:
+\begin{figure}
+    \centering
+    \includegraphics[width=\textwidth, trim = 0 100 0 30, clip]{images/lena_ridondanza.png}
+    \caption{Esempio di istogramma dei livelli di grigio di un'immagine.}
+\end{figure}
+dove:
+\begin{itemize}
+    \item $r_k$ è la variaible random che indica il livello di grigio del pixel $k$-esimo dell’immagine;
+    \item L è il numero di livelli di grigio (per immagini a 8 bit, L=256);
+    \item $n_k$ è il numero di pixel che hanno il livello di grigio $r_k$;
+    \item $N x M$ è il numero totale di pixel dell’immagine.
+    \item $p_r(r_k)$ è la probabilità che un pixel abbia il livello di grigio $r_k$.
+\end{itemize}
+da qui possiamo scrivere la probabilità di occorrenza di un livello di grigio $r_k$ come:
+\begin{equation}
+    P_r(r_k) = \frac{n_k}{N \cdot M}
+\end{equation}
+se $l(r_k)$ è il numero di bit necessari per codificare il livello di grigio $r_k$, allora il numero medio di bit per pixel è:
+\begin{equation}
+    L_{avg} = \sum_{k=0}^{L-1} l(r_k) p_r(r_k)
+\end{equation}
+quindi in un'immagine con 256 livelli di grigio, se per ogni livello di usano 8 bit, il numero medio di bit è $L_avg$ = 8. Di conseguenza, il numero totale di bit necessari per rappresentare l’immagine è:
+\begin{equation}
+    B_{tot} = L_{avg} \cdot N \cdot M
+\end{equation}
+che nel caso di un’immagine a 8 bit è $B_{tot} = 8 \cdot N \cdot M$.\\
+\paragraph{Variable Length Coding (VLC)}
+La strategia per ridurre la ridondanza della codifica consiste nel minimizzare il numero medio di bit per pixel, indicato con $L_{avg}$, utilizzando un numero di bit minore per i livelli di grigio più frequenti e un numero maggiore per quelli meno frequenti. In questo modo si ottiene una codifica più efficiente, riducendo la quantità totale di dati necessari per rappresentare l'immagine senza perdere informazioni essenziali. Questa strategia prende il nome di Variable Length Coding (VLC) ed è una tecnica di compressione di tipo lossless (senza perdita di informazione).
+
+Il numero medio di bit per pixel si calcola matematicamente come il valore atteso della lunghezza della codifica, pesato in base alla probabilità di comparsa di ciascun livello di grigio:
+\begin{equation*}
+    L_{avg} = \sum_{k=0}^{L-1} l(r_k)p_r(r_k)
+\end{equation*}
+dove $L$ è il numero totale di livelli di grigio, $p_r(r_k)$ è la probabilità (o frequenza relativa) del livello $r_k$, e $l(r_k)$ è il numero di bit usati per codificare quel livello.
+
+\paragraph{Primo esempio di applicazione della VLC}
+Consideriamo un primo scenario in cui l'immagine possiede 8 possibili livelli di grigio (da $r_0$ a $r_7$). Mettiamo a confronto una codifica standard a lunghezza fissa di 3 bit (\textbf{Code 1}) con una codifica a lunghezza variabile (\textbf{Code 2}), progettata assegnando codici più corti ai livelli più probabili (come $r_1$ e $r_2$) e codici più lunghi ai livelli rari (come $r_6$ e $r_7$).
+
+Presa visione della tabella sotto rappresentata, possiamo calcolare la lunghezza media per i due sistemi:
+\begin{align*}
+    L_{avg1} &= 3 \text{ bit (essendo la lunghezza fissa, la media coincide con il numero di bit)} \\
+    L_{avg2} &= (0.19 \times 2) + (0.25 \times 2) + \dots + (0.02 \times 6) = 2.7 \text{ bit}
+\end{align*}
+
+
+\begin{center}
+    \renewcommand{\arraystretch}{1.2}
+    \begin{tabular}{llclrl}
+        \toprule
+        \multicolumn{1}{c}{$\mathbf{r_k}$} & \multicolumn{1}{c}{$\mathbf{p_r(r_k)}$} & \textbf{Code 1 (fissa)} & $\mathbf{l_1(r_k)}$ & \textbf{Code 2 (VLC)} & $\mathbf{l_2(r_k)}$ \\
+        \midrule
+        $r_0 = 0$   & 0.19 & 000 & 3 & 11     & 2 \\
+        $r_1 = 1/7$ & 0.25 & 001 & 3 & 01     & 2 \\
+        $r_2 = 2/7$ & 0.21 & 010 & 3 & 10     & 2 \\
+        $r_3 = 3/7$ & 0.16 & 011 & 3 & 001    & 3 \\
+        $r_4 = 4/7$ & 0.08 & 100 & 3 & 0001   & 4 \\
+        $r_5 = 5/7$ & 0.06 & 101 & 3 & 00001  & 5 \\
+        $r_6 = 6/7$ & 0.03 & 110 & 3 & 000001 & 6 \\
+        $r_7 = 1$   & 0.02 & 111 & 3 & 000000 & 6 \\
+        \bottomrule
+    \end{tabular}
+\end{center}
+
+Possiamo quindi valutare le prestazioni della compressione calcolando il rapporto di compressione $C$ e la ridondanza relativa dei dati $R$:
+\begin{align*}
+    C &= \frac{L_{avg1}}{L_{avg2}} = \frac{3}{2.7} \approx 1.11 \\[10pt]
+    R &= 1 - \frac{1}{C} \approx 0.10 \text{ (ovvero } 10\%)
+\end{align*}
+Questo risultato ci indica che circa il 10\% dei dati impiegati nel primo sistema a codifica fissa risulta ridondante e può essere risparmiato utilizzando la VLC, come dimostrato nel grafico seguente, che mostra la distribuzione dei livelli di grigio e le lunghezze dei codici associati:
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{images/grafico_VLC.png}
+    \caption{Distribuzione dei livelli di grigio e lunghezze dei codici associati per la codifica a lunghezza fissa e la codifica a lunghezza variabile (VLC).}
+\end{figure}
+
+\paragraph{Secondo esempio: l'immagine della stella geometrica}
+Esaminiamo ora un caso più estremo, analizzando una specifica immagine (come la stella geometrica degli esempi precedenti). Sebbene l'immagine sia salvata in un formato standard a 8 bit (che permette 256 livelli di grigio), il suo istrogramma ci rivela che sono presenti unicamente 4 specifici livelli di intensità: $r_{87}$, $r_{128}$, $r_{186}$ e $r_{255}$. Tutti gli altri livelli hanno probabilità nulla di comparire:
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{images/stella_isto.png}
+    \caption{Istogramma dell'immagine della stella geometrica.}
+\end{figure}
+
+Mettiamo a confronto la classica rappresentazione fissa a 8 bit (\textbf{Code 1}) con un nuovo schema VLC (\textbf{Code 2}):
+
+\begin{center}
+    \renewcommand{\arraystretch}{1.2}
+    \begin{tabular}{llclcl}
+        \toprule
+        \multicolumn{1}{c}{$\mathbf{r_k}$} & \multicolumn{1}{c}{$\mathbf{p_r(r_k)}$} & \textbf{Code 1 (8 bit)} & $\mathbf{l_1(r_k)}$ & \textbf{Code 2 (VLC)} & $\mathbf{l_2(r_k)}$ \\
+        \midrule
+        $r_{87} = 87$   & 0.25 & 01010111 & 8 & 01  & 2 \\
+        $r_{128} = 128$ & 0.47 & 10000000 & 8 & 1   & 1 \\
+        $r_{186} = 186$ & 0.25 & 11000100 & 8 & 000 & 3 \\
+        $r_{255} = 255$ & 0.03 & 11111111 & 8 & 001 & 3 \\
+        $r_k \text{ (altri valori)}$ & 0 & --- & 8 & --- & 0 \\
+        \bottomrule
+    \end{tabular}
+\end{center}
+
+Applicando la formula per la lunghezza media $L_{avg}$ alla nuova codifica a lunghezza variabile, otteniamo:
+\begin{equation*}
+    L_{avg2} = (0.25 \times 2) + (0.47 \times 1) + (0.25 \times 3) + (0.03 \times 3) = 1.81 \text{ bit}
+\end{equation*}
+
+A fronte degli 8 bit necessari per la codifica originale, il calcolo degli indici di prestazione risulta molto più marcato rispetto al primo esempio:
+\begin{align*}
+    C &= \frac{8}{1.81} \approx 4.42 \\[10pt]
+    R &= 1 - \frac{1}{4.42} \approx 0.774
+\end{align*}
+In conclusione, il 77.4\% dei dati presenti nella classica rappresentazione a 8 bit di questa immagine è pura ridondanza. Attraverso l'uso della VLC, siamo in grado di comprimere il file drasticamente senza alterare in alcun modo l'aspetto visivo originale.
+
+\subsubsection{Ridondanza spaziale}
+
+Nel caso di immagini che non presentano ridondanza di codifica, l'utilizzo di metodi di compressione basati sulla frequenza dei simboli, come la VLC, può non essere efficace. Ad esempio, nell'immagine delle barre orizzontali mostrata in figura:
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{images/barre_isto.png}
+\caption{Istogramma dell'immagine delle barre orizzontali.}
+\end{figure}
+
+l'istogramma è uniforme. I diversi livelli di intensità sono quindi equiprobabili e, considerando un'immagine a 8 bit, ciascun valore ha probabilità
+
+\begin{equation}
+p = \frac{1}{256}.
+\end{equation}
+
+In queste condizioni, una codifica VLC non permette di ottenere una riduzione significativa della quantità di dati, poiché non ci sono simboli sufficientemente più frequenti degli altri da poter essere rappresentati con codici più brevi.
+
+È però presente una forte \textbf{ridondanza spaziale}: i pixel adiacenti lungo la stessa riga hanno lo stesso valore di intensità. È quindi possibile prevedere il valore di un pixel conoscendo quello del pixel precedente.
+
+Lungo le righe è quindi presente una forte correlazione spaziale, mentre lungo le colonne la correlazione è molto più bassa, poiché a ogni riga è stato assegnato casualmente un colore diverso. La ridondanza spaziale può essere sfruttata mediante tecniche di \textbf{codifica differenziale}, \textbf{predizione} o \textbf{Run-Length Encoding (RLE)}.
+
+\paragraph{Run-Length Encoding (RLE)}
+
+La tecnica RLE sfrutta la presenza di sequenze consecutive di pixel aventi lo stesso valore. Invece di memorizzare ogni pixel singolarmente, una sequenza di valori uguali viene rappresentata mediante una coppia
+
+\begin{equation}
+(\text{valore},\text{lunghezza}),
+\end{equation}
+
+dove il primo elemento indica il valore del pixel e il secondo indica il numero di volte consecutive in cui tale valore si ripete.
+
+Nel caso dell'immagine considerata, ogni riga contiene 256 pixel dello stesso colore. È quindi possibile rappresentare ogni riga mediante una sola coppia anziché mediante 256 valori di intensità.
+
+L'immagine originale è costituita da
+
+\begin{equation}
+256 \times 256 \times 8
+\end{equation}
+
+bit, poiché contiene $256\times256$ pixel rappresentati con 8 bit ciascuno.
+
+Con RLE, ogni riga può essere rappresentata mediante una coppia costituita da:
+\begin{itemize}
+\item 8 bit per il valore di intensità;
+\item 8 bit per la lunghezza della sequenza.
+\end{itemize}
+
+Sono quindi necessari
+
+\begin{equation}
+256 \times (8+8) = 4096
+\end{equation}
+
+bit per rappresentare l'intera immagine.
+
+Il rapporto di compressione è quindi
+
+\begin{equation}
+C =
+\frac{N_{\text{bit, originale}}}
+{N_{\text{bit, compresso}}}
+=
+\frac{256\times256\times8}
+{256\times(8+8)}
+= 128.
+\end{equation}
+
+Pertanto, l'immagine viene compressa con un rapporto di
+
+\begin{equation}
+C = 128:1.
+\end{equation}
+
+L'RLE è una tecnica di compressione \textbf{lossless}: la codifica permette di ricostruire esattamente l'immagine originale senza alcuna perdita di informazione.
+
+\subsubsection{Ridondanza percettiva}
+
+La \textbf{ridondanza percettiva} è dovuta alle informazioni presenti nell'immagine che il sistema visivo umano non è in grado di percepire, oppure percepisce con una sensibilità molto bassa.
+
+Ad esempio, un'immagine può contenere piccole variazioni dei livelli di grigio che, pur essendo presenti nei dati, non risultano distinguibili dall'occhio umano. Queste informazioni possono quindi essere eliminate o rappresentate con una precisione minore, ottenendo una riduzione della quantità di dati.
+
+Nel caso considerato, l'immagine può essere percepita dal sistema visivo come avente un livello di grigio pressoché uniforme, nonostante i pixel presentino valori differenti. La presenza di tali variazioni può essere evidenziata osservando l'istogramma dell'immagine:
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=\textwidth]{images/quadrato_isto.png}
+    \caption{Istogramma di un 'immagine percepita come uniforme, ma che presenta piccole variazioni di intensità.}
+    \label{fig:istogramma}
+\end{figure}
+
+Un possibile approccio consiste nel sostituire i diversi valori di grigio con un unico valore rappresentativo, ad esempio il valore medio:
+
+\begin{equation}
+\bar{x} = \frac{1}{NM}\sum_{i=1}^{N}\sum_{j=1}^{M}x(i,j).
+\end{equation}
+
+In questo modo, un'immagine composta da $N\times M$ pixel, originariamente rappresentata con 8 bit per pixel, può essere rappresentata da un unico valore di 8 bit. Il rapporto di compressione teorico risulta quindi:
+
+\begin{equation}
+C =
+\frac{N M \cdot 8}{8}
+= NM:1.
+\end{equation}
+
+Questo approccio comporta inevitabilmente una \textbf{perdita di informazione}, poiché i valori originali dei pixel vengono sostituiti con un unico valore rappresentativo. Si tratta quindi di una tecnica di compressione \textbf{lossy}.
+
+La riduzione della precisione con cui vengono rappresentati i livelli di intensità può essere ottenuta, più in generale, mediante la \textbf{quantizzazione}. La quantizzazione associa più valori di ingresso a un unico livello di rappresentazione, eliminando differenze che possono risultare poco o per nulla percepibili dal sistema visivo umano.
+
+\subsection{Entropia}
