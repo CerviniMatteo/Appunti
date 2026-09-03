@@ -494,3 +494,33 @@
 \contentsline {paragraph}{\numberline {13.3.2.1}Run-Length Encoding (RLE)}{342}{paragraph.13.3.2.1}%
 \contentsline {subsubsection}{\numberline {13.3.3}Ridondanza percettiva}{343}{subsubsection.13.3.3}%
 \contentsline {subsection}{\numberline {13.4}Entropia}{344}{subsection.13.4}%
+\contentsline {subsubsection}{\numberline {13.4.1}Riduzione della ridondanza di codifica usando VLC}{347}{subsubsection.13.4.1}%
+\contentsline {subsubsection}{\numberline {13.4.2}Confronto delle entropie di immagini con tipi diversi di ridondanza}{348}{subsubsection.13.4.2}%
+\contentsline {subsubsection}{\numberline {13.4.3}Ridondanza spaziale e limiti dell'entropia di ordine zero}{349}{subsubsection.13.4.3}%
+\contentsline {subsection}{\numberline {13.5}Compressione di Huffman}{350}{subsection.13.5}%
+\contentsline {subsection}{\numberline {13.6}Ridondanza spaziale o temporale}{351}{subsection.13.6}%
+\contentsline {subsubsection}{\numberline {13.6.1}Run-Length coding}{351}{subsubsection.13.6.1}%
+\contentsline {paragraph}{\numberline {13.6.1.1}Ridondanza interpixel}{351}{paragraph.13.6.1.1}%
+\contentsline {paragraph}{\numberline {13.6.1.2}Compressione d'immagini a colori}{353}{paragraph.13.6.1.2}%
+\contentsline {paragraph}{\numberline {13.6.1.3}RLC nelle bitmap}{353}{paragraph.13.6.1.3}%
+\contentsline {subparagraph}{Lena}{354}{subparagraph*.337}%
+\contentsline {subparagraph}{Quadrato grigio uniforme}{354}{subparagraph*.339}%
+\contentsline {subsubsection}{\numberline {13.6.2}Differential coding}{355}{subsubsection.13.6.2}%
+\contentsline {paragraph}{\numberline {13.6.2.1}Differential Pulse Code Modulation (DPCM) nel caso audio}{355}{paragraph.13.6.2.1}%
+\contentsline {paragraph}{\numberline {13.6.2.2}Differential coding nel caso delle immagini}{356}{paragraph.13.6.2.2}%
+\contentsline {paragraph}{\numberline {13.6.2.3}Codifica predittiva - Lossless JPEG}{357}{paragraph.13.6.2.3}%
+\contentsline {subsection}{\numberline {13.7}Algoritmi lossless universali}{358}{subsection.13.7}%
+\contentsline {subsubsection}{\numberline {13.7.1}LZW(Lempel-Ziv-Welch)}{358}{subsubsection.13.7.1}%
+\contentsline {subsubsection}{\numberline {13.7.2}Huffman vs LZW(TIFF)}{359}{subsubsection.13.7.2}%
+\contentsline {paragraph}{\numberline {13.7.2.1}Lena compressa con Huffman}{360}{paragraph.13.7.2.1}%
+\contentsline {paragraph}{\numberline {13.7.2.2}Lena compressa con LZW}{360}{paragraph.13.7.2.2}%
+\contentsline {subsubsection}{\numberline {13.7.3}Lossless JPEG}{360}{subsubsection.13.7.3}%
+\contentsline {subsection}{\numberline {13.8}Codifica video}{361}{subsection.13.8}%
+\contentsline {subsubsection}{\numberline {13.8.1}Codifica predittiva}{362}{subsubsection.13.8.1}%
+\contentsline {subsubsection}{\numberline {13.8.2}Predizione attraverso la stima di moto}{363}{subsubsection.13.8.2}%
+\contentsline {subsection}{\numberline {13.9}Ridondanza percettiva}{364}{subsection.13.9}%
+\contentsline {subsubsection}{\numberline {13.9.1}Ridondanza psico-uditiva}{364}{subsubsection.13.9.1}%
+\contentsline {subsubsection}{\numberline {13.9.2}Ridondanza psico-visiva}{365}{subsubsection.13.9.2}%
+\contentsline {paragraph}{\numberline {13.9.2.1}IGS (Improved Gray Scale)}{366}{paragraph.13.9.2.1}%
+\contentsline {paragraph}{\numberline {13.9.2.2}Sottocampionamento YCbCr}{366}{paragraph.13.9.2.2}%
+\contentsline {section}{\numberline {14}Trasformata coseno e wavelet}{369}{section.14}%

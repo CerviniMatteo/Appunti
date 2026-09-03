@@ -361,3 +361,690 @@ Questo approccio comporta inevitabilmente una \textbf{perdita di informazione}, 
 La riduzione della precisione con cui vengono rappresentati i livelli di intensità può essere ottenuta, più in generale, mediante la \textbf{quantizzazione}. La quantizzazione associa più valori di ingresso a un unico livello di rappresentazione, eliminando differenze che possono risultare poco o per nulla percepibili dal sistema visivo umano.
 
 \subsection{Entropia}
+
+L'entropia è una misura della quantità media minima di informazione necessaria per codificare senza perdita una sorgente d'informazione.
+
+Se si modella la sorgente come un processo probabilistico, nell'ipotesi in cui ciascun evento sia statisticamente indipendente dagli altri, si dice che la sorgente è \textbf{senza memoria}.\\
+
+Dato un evento casuale $E$ con probabilità $p(E)$, esso ha una quantità di informazione pari a:
+
+\begin{equation}
+I(E) = \log \frac{1}{p(E)} = -\log p(E)
+\end{equation}
+
+Se un evento $E$ è certo, $p(E)=1$ e quindi:
+
+\begin{equation}
+I(E)=-\log_2(1)=0
+\end{equation}
+
+In questo caso non c'è incertezza: la sorgente produce sempre lo stesso evento, che è quindi già noto a priori. Di conseguenza, la sua osservazione non fornisce alcuna informazione nuova.
+
+\begin{eqnarray}
+\boxed{
+\text{$I(E)$ rappresenta la quantità di informazione contenuta nell'evento $E$}
+}
+\end{eqnarray}
+
+La base del logaritmo determina l'unità di misura dell'informazione. Se la base è 2, l'unità di misura è il bit.\\
+
+L'entropia di una sorgente d'informazione con alfabeto
+
+$$
+S = \{s_1,s_2,\ldots,s_M\}
+$$
+
+è data da:
+
+\begin{equation}
+H(S) = \sum_{k=1}^{M} p_k \log_2\left(\frac{1}{p_k}\right)
+= -\sum_{k=1}^{M}p_k\log_2 p_k
+\end{equation}
+
+dove $p_k$ è la probabilità dell'$k$-esimo simbolo dell'alfabeto.
+
+Il termine
+
+$$
+\log_2\frac{1}{p_k}
+$$
+
+rappresenta la quantità di informazione contenuta nel simbolo $s_k$. L'entropia, invece, rappresenta la\textbf{quantità media di informazione per simbolo} generata dalla sorgente.
+
+L'entropia rappresenta inoltre il \textbf{limite teorico inferiore del numero medio di bit per simbolo} necessario per codificare una sorgente senza perdita.
+
+È anche una misura del grado di incertezza della sorgente:
+
+\begin{itemize}
+    \item Se un simbolo ha probabilità 1, tutti gli altri hanno probabilità 0. In questo caso $H(S)=0$ e l'incertezza è nulla: la sorgente produce sempre lo stesso simbolo, quindi non c'è informazione nuova da ottenere dalla sua osservazione.
+    \item Se tutti i simboli hanno la stessa probabilità, si ha la massima incertezza e quindi la massima entropia. In questo caso è necessario, in media, il maggior numero di bit per distinguere i simboli della sorgente.
+\end{itemize}
+
+Dato un istogramma normalizzato di un'immagine a livelli di grigi, possiamo avere diversi scenari:
+\begin{itemize}
+    \item Tutti i livelli di grigio sono equiprobabili  (distribuzione uniforme ): 
+    \begin{equation}
+        \forall k, p_k = \frac{1}{256}
+    \end{equation}
+    che corrisponde a un istogramma piatto, come mostrato nella figura seguente:
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.4\textwidth]{images/istogramma_equiprobabile.png}
+        \caption{Istogramma a livelli di grigi equiprobabile}
+    \end{figure}
+    Pertanto per questo segnale, l’entropia è massima ed è: 
+    \begin{equation}
+    H(S) =  \sum_{k=0}^{255} p_k \log_2 \frac{1}{p_k} = \frac{1}{256} \sum_{k=0}^{255} \log_2(256) = 8 \text{ bit/pixel}
+    \end{equation}
+    L’entropia misura il limite inferiore di bit necessari per codificare un certo
+    alfabeto: in questo caso 8. Per questa immagine non c’è ridondanza di codifica,
+    non è possibile compressione attraverso questa strategia.
+    Nel caso di immagine generica, codificare sempre con 8 bit ogni livello di grigio
+    equivale a ipotizzare che ogni livello sia equiprobabile e quindi scegliere la
+    configurazione di massima entropia.
+
+    Come visto in precedenza, la ridondanza potrebbe essere di tipo spaziale o percettiva, quindi la compressione può essere ottenuta con altre strategie, quali il Run-Length Encoding (RLE) o la quantizzazione.
+    \item Solo alcuni livelli di grigio sono presenti nell’immagine (distribuzione non uniforme), prendiamo d'esempio un'immagine in cui si hanno solo due livelli di grigio:
+    \begin{equation}
+        p_1 = \frac{1}{3} \quad \text{e} \quad p_2 = \frac{2}{3}
+    \end{equation}
+    come mostrato in figura:
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.4\textwidth]{images/isto_non_equi.png}
+        \caption{Istogramma a livelli di grigi non uniformi}
+    \end{figure}
+    In questo caso l’entropia è:
+    \begin{equation}
+        H(S) =  \sum_{k=0}^{255} p_k \log_2 \frac{1}{p_k} = \frac{1}{3} \log_2(\frac{1}{3}) + \frac{2}{3} \log_2(\frac{1}{\frac{2}{3}}) = 0.92 \text{ bit/pixel}
+    \end{equation}
+    Usare 8 bit per livello è di gran lunga sopra il valore minimo 0.92. Comporta un elevato spreco di bit e quindi un possibile rapporto di compressione elevato (senza perdita). C→8:1
+\end{itemize}
+
+\subsubsection{Riduzione della ridondanza di codifica usando VLC}
+Usando Variable Length Coding (VLC) l'obiettivo è trovare il codice di lunghezza minima per descrivere il segnale. Se una parola di codice $c_1, c_2 \cdots, c_M$ con lunghezza in bit $b_1, b_2 \cdots, b_M$ allora il numero medio di bit per simbolo è:
+\begin{equation}
+    R = \sum_{k=1}^{M} p_k b_k
+\end{equation}
+Il problema della progettazione di codici è quindi quello della ricerca di codici ottimali, ossia in cui la lunghezza media delle parole di codice sia vicino all'entropia della sorgente del segnale, cioè R vicino ad H. Dal punto di vista pratico la difficoltà consiste nella precisione della stima dei valori di probabilità di ciascuna parola (simbolo).\\
+
+Prendiamo nuovamente come esempio l'immagine della stella geometrica, in cui sono presenti solo 4 livelli di grigio: $r_{87}$, $r_{128}$, $r_{186}$ e $r_{255}$. Tutti gli altri livelli hanno probabilità nulla di comparire:
+
+% Tabella dei codici
+\begin{table}[htpb]
+    \centering
+    \begin{tabular}{llcccc}
+        \hline
+        \multicolumn{1}{c}{$r_k$} & $p_r(r_k)$ & \textbf{Code 1} & $l_1(r_k)$ & \textbf{Code 2} & $l_2(r_k)$ \\
+        \hline
+        $r_{87} = 87$ & $0.25$ & $01010111$ & $8$ & $01$ & $2$ \\
+        $r_{128} = 128$ & $0.47$ & $10000000$ & $8$ & $1$ & $1$ \\
+        $r_{186} = 186$ & $0.25$ & $11000100$ & $8$ & $000$ & $3$ \\
+        $r_{255} = 255$ & $0.03$ & $11111111$ & $8$ & $001$ & $3$ \\
+        $r_k \text{ for } k \neq 87, 128, 186, 255$ & $0$ & -- & $8$ & -- & $0$ \\
+        \hline
+    \end{tabular}
+\end{table}
+
+Ricordando che la lunghezza media della parola di codice è la seguente:
+
+% Lunghezza media calcolata
+\begin{equation}
+    L_{avg} = 1.81
+\end{equation}
+
+possiamo calcolare l'entropia della sorgente come segue:
+
+% Calcolo dell'entropia
+\begin{align*}
+    H(S) &= -(0.25\log_2 0.25 + 0.47\log_2 0.47 + 0.25\log_2 0.25 + 0.03\log_2 0.03) \\
+    H(S) &\cong 1.66 \text{ bit / pixel}
+\end{align*}
+
+Come si può notare, la lunghezza media del Codice 2 ($L_{avg} = 1.81$ bit/pixel) si avvicina notevolmente al limite teorico imposto dall'entropia della sorgente ($H(S) \cong 1.66$ bit/pixel), dimostrando l'efficacia del Variable Length Coding nella riduzione della ridondanza di codifica rispetto ai classici $8$ bit/pixel del Codice 1.
+
+\subsubsection{Confronto delle entropie di immagini con tipi diversi di ridondanza}
+Vediamo ora un confronto tra le entropie di immagini con diversi tipi di ridondanza, considerando tre casi distinti:
+\begin{enumerate}
+    \item Immagine con ridondanza di codifica: 
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.3\textwidth]{images/stella.png}
+        \caption{Immagine della stella geometrica con ridondanza di codifica.}
+    \end{figure}
+    l'immagine della stella geometrica, con soli 4 livelli di grigio presenti, ha un'entropia di $H(S) \cong 1.66$ bit/pixel.
+    \item Immagine con ridondanza spaziale: 
+        \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.3\textwidth]{images/barre.png}
+        \caption{Immagine delle barre orizzontali con ridondanza spaziale.}
+    \end{figure}l'immagine delle barre orizzontali, con un istogramma uniforme ma forte correlazione spaziale, ha un'entropia di $H(S) = 8$ bit/pixel, ma può essere compressa efficacemente tramite RLE.
+    \item Immagine con ridondanza percettiva: 
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.3\textwidth]{images/grigio.png}
+        \caption{Immagine del quadrato grigio uniforme con ridondanza percettiva.}
+    \end{figure}
+    l'immagine del quadrato grigio uniforme, con piccole variazioni non percepibili dall'occhio umano, ha un'entropia di $H(S) \cong 0$ bit/pixel se consideriamo la percezione visiva, permettendo una compressione significativa tramite quantizzazione.
+\end{enumerate}
+E' evidente che le due immagini con contenuto informativo completamente opposto (la stella geometrica e il quadrato grigio uniforme) hanno entropie praticamente uguali.\\
+
+\subsubsection{Ridondanza spaziale e limiti dell'entropia di ordine zero}
+
+Ci si potrebbe chiedere come si giustifichi un'entropia calcolata pari a $8$ bit/pixel, la quale implicherebbe l'impossibilità di comprimere ulteriormente il dato (con un rapporto di compressione $C \rightarrow 1:1$), rispetto ai risultati ottenibili con algoritmi che sfruttano le adiacenze, come il Run-Length Encoding (RLE), che possono portare a rapporti di compressione altissimi (ad esempio $C \rightarrow 128:1$).
+
+Questa discrepanza si spiega analizzando le assunzioni alla base del calcolo dell'entropia e la natura intrinseca delle immagini:
+
+\begin{itemize}
+    \item \textbf{Sorgente con memoria (Correlazione spaziale):} Il calcolo standard dell'entropia di ordine zero assume che la sorgente sia "senza memoria", ovvero che gli eventi (i valori dei singoli pixel) siano statisticamente indipendenti tra loro. Nelle immagini reali questa assunzione decade pesantemente: i pixel adiacenti presentano una forte \textit{correlazione spaziale} (è altamente probabile che un pixel abbia lo stesso livello di grigio dei suoi vicini).
+    \item \textbf{Codifica sotto la soglia dell'entropia di base:} Sfruttando questa correlazione spaziale (come fa appunto l'RLE raggruppando le sequenze di pixel identici consecutivi), il contenuto informativo reale dell'immagine risulta molto più basso. Di conseguenza, i pixel correlati possono essere codificati con un numero di bit complessivamente inferiore rispetto a quelli previsti dall'entropia calcolata sui pixel considerati come eventi indipendenti.
+\end{itemize}
+
+\subsection{Compressione di Huffman}
+Gli algoritmi di Variable Length Coding (VLC) sono una famiglia di algoritmi di compressione senza perdita che assegnano codici di lunghezza variabile ai simboli in base alla loro frequenza di occorrenza. Tra questi, la codifica di Huffman è uno dei metodi più noti ed efficienti.\\
+
+La codifica di Huffman è un algoritmo di compressione senza perdita che sfrutta la ridondanza di codifica dei dati, è una versione ottimizzata della Variable Length Coding (VLC) che garantisce la lunghezza minima media dei codici per una sorgente di informazione discreta.
+
+Infatti ai caratteri piu’ frequenti viene associato un codice di
+pochi bit, mentre la lunghezza del codice cresce al diminuire della
+frequenza del carattere.
+
+Il codice da associare ad ogni carattere può essere determinato
+costruendo una \textbf{struttura ad albero binario} sulla base delle
+frequenze dei singoli caratteri
+
+La tecnica di Huffman genera un codice ottimale minimizzando $L_{avg}$
+in modo che sia più vicino possibile all’entropia della sorgente. \\
+
+Il tipo di simbolo da codificare è agnostico, quindi la codifica di Huffman può essere applicata a qualsiasi sorgente discreta di informazione.\\
+
+Si consideri il caso di un documento in cui compaiono 5 caratteri A, B, C, D, E.
+La frequenza dei singoli caratteri e': f(A)=0.45, f(B)=0.25, f(C)=0.15,
+f(D)=0,05, f(E)=0.10.
+Pertanto i 5 caratteri vengono cosi'codificati:
+\begin{table}[H]
+    \small
+    \centering
+    \begin{tabular}{cr}
+        \toprule
+        \textbf{Carattere} & \textbf{Codice di Huffman} \\
+        \midrule
+        A & 0 \\
+        B & 10 \\
+        C & 110 \\
+        D & 1110 \\
+        E & 1111 \\
+    \end{tabular}
+\end{table}
+con il seguente albero binario:
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{images/huffman.png}
+    \caption{Albero binario per la codifica di Huffman dei caratteri A, B, C, D, E.}
+\end{figure}
+
+\subsection{Ridondanza spaziale o temporale}
+Analizziamo immagini dove il valore del simbolo corrente dipende dal valore del simbolo precedente.
+
+\subsubsection{Run-Length coding}
+L’algoritmo di compressione Run-Length Coding (Enconding) sfrutta la
+memoria presente nei campioni del segnale.
+Idea alla base del RLC (RLE): se i simboli tendono a formare dei
+raggruppamenti allora è possibile pensare di codificare il simbolo e la
+lunghezza del gruppo.
+Con questa tecnica si sostituisce una sequenza di simboli uguali con un
+solo simbolo accompagnato dal numero di volte che questo compare
+consecutivamente. In questo modo si riduce la ridondanza spaziale o temporale del segnale.\\
+
+\paragraph{Ridondanza interpixel}
+Gran parte del contenuto informativo di un pixel è ridondante e può essere ottenuto a partire dal contenuto informativo dei pixel vicini.
+Si può ridurre questa ridondanza passando ad un mapping differente dell’immagine, più efficiente ma generalmente non interpretabile visivamente.
+
+L'immagine dell'algoritmo usato nei fax è mostrata nella figura seguente:
+\begin{figure}[H]
+    \centering{\includegraphics[width=\textwidth]{images/FAX_RLC.png}}
+    \caption{Schema RLE per la compressione di immagini in bianco e nero.}
+\end{figure}
+e l'algoritmo di compressione RLE può essere descritto come segue:
+\begin{itemize}
+    \item \textbf{Acquisizione riga per riga:} In alto a sinistra è mostrata una tipica immagine ad alto contrasto (uno schema di circuiti). La freccia rossa indica che lo scanner analizza l'immagine una singola riga orizzontale alla volta.
+    \item \textbf{Binarizzazione del segnale:} Il grafico in basso a sinistra rappresenta l'intensità luminosa (livello di grigio da 0 a 255) lungo l'asse orizzontale della riga scansionata. Viene applicata una \textbf{``Soglia per la binarizzazione''} (la linea orizzontale continua). Tutto ciò che si trova sopra la soglia viene convertito in bianco (valore \textbf{1}), e tutto ciò che sta sotto diventa nero (valore \textbf{0}). Questo elimina il rumore di fondo e trasforma il segnale analogico/sfumato in un dato puramente binario.
+    \item \textbf{Codifica RLE (Run-Length Coding):} Invece di trasmettere il valore di ogni singolo pixel (che richiederebbe molta memoria), il sistema codifica ``segmenti'' di pixel identici. Come spiegato nel testo a destra, il sistema salva coppie di dati \textbf{(g, w)}:
+    \begin{itemize}
+        \item \textbf{g}: indica il valore o colore (1 per il bianco, 0 per il nero).
+        \item \textbf{w}: indica la lunghezza del tratto, ovvero quanti pixel consecutivi hanno quel colore.
+    \end{itemize}
+\end{itemize}
+
+La stringa in basso a destra traduce matematicamente i picchi e le valli del grafico usando l'algoritmo RLE: il sistema produce la sequenza di coppie:
+
+\begin{itemize}
+    \item \textbf{(1, 63):} L'inizio della riga è bianco (1) per i primi 63 pixel (da 0 a 62).
+    \item \textbf{(0, 87):} C'è una caduta del segnale sotto la soglia. Da 62 a 149 si ha un tratto nero (0) lungo 87 pixel (149 - 62).
+    \item \textbf{(1, 37):} Il segnale torna bianco (1) da 149 a 186, per una lunghezza di 37 pixel.
+    \item \textbf{(0, 5):} Un picco rapido verso il basso indica un breve tratto nero (0) lungo solo 5 pixel (da 186 a 191).
+\end{itemize}
+
+Questo metodo di compressione è ottimale per immagini che contengono ampie aree di colore uniforme (come lo sfondo bianco di un documento e le linee nere del testo o dei disegni), riducendo drasticamente la quantità di dati necessari per la trasmissione.
+
+\paragraph{Compressione d'immagini a colori}
+Il RLC può essere impiegato anche per la codifica di immagini a colori, traendo vantaggio dall'occorrenza di pixel consecutivi di ugual colore.
+
+Esso sostituisce a sequenze di pixel identici l’indicazione del numero
+di volte che tale pixel si ripete, seguita dal valore del pixel stesso.
+E' efficiente per immagini artificiali:
+\begin{figure}[H]
+    \centering{\includegraphics[width=0.7\textwidth]{images/pirelli.png}}
+    \caption{Logo della Pirelli, esempio di immagine artificiale con ampie aree di colore uniforme.}
+\end{figure}
+ma è poco efficiente per immagini reali (fotografie) anche controproducente in quanto è meno alta la correlazione spaziale tra pixel adiacenti e quindi userei più bit per memorizzare i cambiamenti di colore di quanti ne userei per memorizzare i pixel stessi.\\
+
+E' pero un metodo conservativo (lossless).
+
+\paragraph{RLC nelle bitmap}
+Analizziamo ora un esempio di compressione RLC applicata a una bitmap monocromatica (bianco e nero). \\
+
+\subparagraph{Lena}
+Analizziamo l'immagine di Lena, una delle immagini più famose nel campo dell'elaborazione delle immagini, che contiene sia aree uniformi che dettagli complessi:
+\begin{figure}[H]
+    \centering{\includegraphics[width=\textwidth]{images/lena_ridondanza.png}}
+    \caption{Immagine di Lena, esempio di bitmap monocromatica con dettagli complessi e aree uniformi.}
+\end{figure}
+dove possiamo osservare che le aree uniformi (come lo sfondo) possono essere compresse efficacemente con RLC, mentre le aree con dettagli complessi (come il viso e i capelli) presentano meno ridondanza spaziale, rendendo la compressione meno efficiente, infatti
+se calcoliamo il rapporto di compressione per l'immagine di Lena in BMP e in BMP RLC otteniamo:
+\begin{equation}
+   C =  \frac{\text{Dimensione dell'immagine in BMP}}{\text{Dimensione dell'immagine in BMP RLC}} = 0.98
+\end{equation}
+Il rapporto di compressione inferiore a 1 indica che l'uso di RLC in questo caso non è vantaggioso, poiché l'immagine contiene molte variazioni di pixel che non possono essere rappresentate efficacemente con la codifica RLC.
+
+\subparagraph{Quadrato grigio uniforme}
+Analizziamo l'immagine del  quadrato grigio uniforme, una bitmap monocromatica che presenta un'area uniforme senza dettagli complessi:
+    \begin{figure}[H]
+        \centering{\includegraphics[width=\textwidth]{images/quadrato_isto.png}}
+        \caption{Immagine del quadrato grigio uniforme, esempio di bitmap monocromatica con aree uniformi e senza dettagli complessi.}
+    \end{figure}
+dove possiamo osservare solo un livello di grigio uniforme, anche se in realtà è una illusione visica dovuta alla sensibilità dell'occhio umano, il che rende la compressione RLC estremamente efficace. Se calcoliamo il rapporto di compressione per l'immagine del quadrato grigio uniforme in BMP e in BMP RLC otteniamo:
+\begin{equation}
+   C =  \frac{\text{Dimensione dell'immagine in BMP}}{\text{Dimensione dell'immagine in BMP RLC}} = 1.35
+\end{equation}
+Il rapporto di compressione maggiorew a 1 indica che l'uso di RLC in questo caso è vantaggioso.
+
+\subsubsection{Differential coding}
+
+Il \textbf{differential coding} è una tecnica che permette di ridurre la ridondanza presente tra simboli consecutivi di un datastream, codificando le differenze tra valori consecutivi invece dei valori originali.
+
+\paragraph{Differential Pulse Code Modulation (DPCM) nel caso audio}
+
+Nel caso dei segnali audio si può utilizzare la \textbf{Differential Pulse Code Modulation (DPCM)}. La \textbf{Pulse Code Modulation (PCM)} converte una forma d'onda analogica in un segnale digitale attraverso:
+
+\begin{itemize}
+\item Campionamento;
+\item Quantizzazione;
+\item Codifica, generalmente binaria.
+\end{itemize}
+
+Nel DPCM, invece di codificare direttamente ogni campione, viene calcolata e codificata la differenza tra il campione corrente e quello precedente:
+
+\begin{equation}
+d[n] = x[n] - x[n-1]
+\end{equation}
+
+Poiché nei segnali audio campioni consecutivi tendono ad avere valori simili, generalmente si ha:
+
+\begin{equation}
+x[n] \approx x[n-1]
+\end{equation}
+
+e quindi:
+
+\begin{equation}
+d[n] \approx 0
+\end{equation}
+
+Preso un segnale d'esempio:
+
+\begin{figure}[H]
+\centering{\includegraphics[width=0.4\textwidth]{images/grafico_PCM.png}}
+\caption{Esempio PCM}
+\end{figure}
+
+il segnale differenziale presenta generalmente un istogramma più stretto e maggiormente concentrato intorno allo zero rispetto al segnale originale. Di conseguenza, la distribuzione dei valori è più concentrata e l'entropia può risultare minore, rendendo il segnale differenziale particolarmente adatto a tecniche di codifica entropica o a lunghezza variabile (VLC).
+
+\paragraph{Differential coding nel caso delle immagini}
+
+Nel caso delle immagini, il differential coding può essere utilizzato per sfruttare la \textbf{ridondanza spaziale}, dovuta al fatto che pixel vicini tendono generalmente ad avere valori simili.
+
+Si può quindi generare un'immagine differenza tra pixel contigui applicando operatori che approssimano la derivata prima (gradiente) o la derivata seconda (Laplaciano).
+
+\begin{itemize}
+
+\item \textbf{Operatore derivata prima lungo $x$:}
+
+\begin{equation}
+    d(x,y) = I(x,y) - I(x-1,y)
+\end{equation}
+
+dove $I(x,y)$ rappresenta il valore del pixel nella posizione $(x,y)$.
+
+\begin{figure}[H]
+    \centering{\includegraphics[width=0.8\textwidth]{images/derivata_prima.png}}
+    \caption{Esempio di immagine differenza ottenuta con l'operatore derivata prima lungo $x$.}
+\end{figure}
+
+\item \textbf{Operatore Laplaciano (derivata seconda):}
+
+\begin{equation}
+    d(x,y) =
+    4I(x,y)
+    - I(x,y-1)
+    - I(x,y+1)
+    - I(x+1,y)
+    - I(x-1,y)
+\end{equation}
+
+Il Laplaciano confronta il valore del pixel con quelli dei quattro pixel adiacenti e permette di evidenziare le variazioni locali dell'immagine.
+
+\begin{figure}[H]
+    \centering{\includegraphics[width=0.8\textwidth]{images/derivata_seconda.png}}
+    \caption{Confronto tra l'istogramma dell'immagine originale e l'istogramma dell'immagine differenza ottenuta con l'operatore Laplaciano.}
+\end{figure}
+
+\end{itemize}
+
+A causa della ridondanza spaziale generalmente presente nelle immagini, pixel contigui tendono ad avere valori simili. Le operazioni differenziali producono quindi prevalentemente valori piccoli e concentrati intorno allo zero.
+
+Di conseguenza, l'immagine differenza presenta generalmente un istogramma più stretto rispetto all'immagine originale e una minore entropia. Questo rende i valori differenziali più facilmente comprimibili mediante successive tecniche di codifica entropica o a lunghezza variabile.
+
+In generale, il principio può essere riassunto come:
+
+\begin{equation}
+\boxed{
+\begin{array}{c}
+\text{ridondanza spaziale} \rightarrow \text{valori contigui simili} \rightarrow \text{differenze piccole} \\
+\rightarrow \text{minore entropia} \rightarrow \text{maggiore comprimibilità}
+\end{array}
+}
+\end{equation}
+
+\paragraph{Codifica predittiva - Lossless JPEG}
+Lossless JPEG non usa la DCT e non introduce perdita, esso:
+\begin{itemize}
+    \item  Valuta le differenze fra il valore effettivo del pixel x ed il suo valore predetto da alcuni suoi vicini ABC (sopra e a sinistra)
+    \item  Questa sequenza di valori differenziali viene poi codificata con un VLC tipo Huffman
+    \item  Il primo pixel I(0,0) è riportato identicamente
+\end{itemize}
+vediamo allora un esempio di predizione per il pixel $x$ in base ai suoi vicini $A$, $B$ e $C$:
+\begin{figure}[H]
+    \centering{\includegraphics[width=0.8\textwidth]{images/lossless_JPEG.png}}
+    \caption{Esempio di predizione per il pixel $x$ in base ai
+    suoi vicini $A$, $B$ e $C$.}
+\end{figure}
+
+\subsection{Algoritmi lossless universali}
+E se non si conosce la distribuzione di probabilità?
+
+Esistono algoritmi lossless che non richiedono la conoscenza a priori
+della distribuzione di probabilità dei simboli dell’alfabeto.
+
+In generale riescono a modellare dinamicamente le caratteristiche
+statistiche dei dati da comprimere e adeguano di conseguenza la
+codifica.
+
+Alcuni esempi di algoritmi lossless universali sono:
+\begin{itemize}
+    \item Adaptive Huffman Coding
+    \item Algoritmi Lempel-Ziv (costituiscono il nucleo di gzip, pkzip, ecc.)
+    \begin{itemize}
+        \item LZ77
+        \item LZ78
+        \item LZW
+        \item LZY
+    \end{itemize}
+    \item Arithmetic Coding
+\end{itemize}
+
+\subsubsection{LZW(Lempel-Ziv-Welch)}
+L'algoritmo LZW (Lempel-Ziv-Welch) è un algoritmo di compressione senza perdita che sfrutta la ridondanza dei dati per ridurre la dimensione del file. È una variante dell'algoritmo LZ78 e viene utilizzato in diversi formati di file, come GIF e TIFF.
+
+L'aglrotimo rimuove ridondanza di codifica e ridondanza spaziale e non necessita di una conoscenza a priori della probabilità di occorrenza dei simboli da codificare.
+
+Si costruisce inizialmente un dizionario che contenga i simboli da
+codificare:
+\begin{itemize}
+    \item Immagine a 8 bit, dizionario a 9 bit (512 simboli)
+    \item I simboli del dizionario sono codificati con 9 bit.
+    \item I primi 256 simboli del dizionario sono associati ai 256 valori d'intensità.
+    \item La prima volta che si incontra una sequenza di pixel nuova
+    viene associata alla prima parola libera del dizionario
+    \begin{figure}[H]
+        \centering{\includegraphics[width=0.4\textwidth]{images/lzw_dic.png}}
+        \caption{Esempio del dizionario LZW per una sequenza di pixel.}
+    \end{figure}
+    \item 2 pixel contigui a intensità uguale sono codificati con 9 bit invece di 2x8 bit
+\end{itemize}
+
+\subsubsection{Huffman vs LZW(TIFF)}
+Prendiamo come esempio l'immagine di Lena:
+    \begin{figure}[H]
+        \centering{\includegraphics[width=0.8\textwidth]{images/lena_distribuzione.png}}
+        \caption{Foto di lena riportata con la distribuzione dei valori di grigio.}
+    \end{figure}
+e calcoliamo l'entropia della sorgente:
+\begin{equation}
+    H(S) = 7.3838 \text{ bit/pixel} = 7.4 \text{ bit/pixel}
+\end{equation}
+calcoliamo ora il rapporto di compressione per l'immagine di Lena tra 8 bit/pixel e 7.4 bit/pixel:
+\begin{equation}
+   C = \frac{8}{7.4} \approx 1.083
+\end{equation}
+\paragraph{Lena compressa con Huffman}
+Usando la codifica di Huffman, l'immagine di Lena può essere compressa usando una lunghezza media di codice di circa 7.428 bit/pixel, ottenendo un rapporto di compressione equivalente a:
+\begin{equation}
+    C = \frac{8}{7.428} \approx 1.077
+\end{equation}
+
+\paragraph{Lena compressa con LZW}
+Usando la codifica di LZW rimuovendo la ridondanza di codifica e qulla spaziale, creiamo un nuovo formato immagine: TIFF.
+
+Usando il formato TIFF, l'immagine di Lena può essere compressa  ottenendo un rapporto di compressione equivalente a:
+\begin{equation}
+    C = 0.86
+\end{equation}
+
+\subsubsection{Lossless JPEG}
+Mettiamo a confronto la compressione lossless tra Huffman, LZW e Lossless JPEG su immagini diverse che presentano ridondanza di codifica e ridondanza spaziale a livelli diversi, dove quindi l'uso di un algoritmo piuttosto che un altro può portare a risultati diversi, date le immagini di Lena che ha dei cambiamenti di grigio più lisci e rotondi e presenta zia ridondanza di codifica che ridondanza spaziale:
+
+\begin{figure}[H]
+    \centering{\includegraphics[width=0.25\textwidth]{images/lena.png}}
+    \caption{Foto di Lena}
+\end{figure}
+
+di un F-18, la quale ha un'alta componente di sfondo con il cielo di colore uniforme, quindi una presenza maggiore di basse frequenze e di conseguenza una forte ridondanza spaziale:
+
+\begin{figure}[H]
+    \centering{\includegraphics[width=0.35\textwidth]{images/f-18.png}}
+    \caption{Foto di un F-18}
+\end{figure}
+
+e di un'immagine con fiori che ha tanti dettagli e quindi una presenza maggiore di alte frequenze, quindi una ridondanza spaziale minore e una ridondanza di codifica maggiore:
+
+\begin{figure}[H]
+    \centering{\includegraphics[width=0.35\textwidth]{images/fiori.png}}
+    \caption{Foto di fiori}
+\end{figure}
+
+otteniamo la seguente tabella di confronto tra i tre algoritmi di compressione lossless:
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.3} % Aumenta leggermente l'altezza delle righe per migliore leggibilità
+\begin{tabular}{|l|c|c|c|}
+\hline
+\textbf{Compression Program} & \multicolumn{3}{c|}{\textbf{Compression Ratio}} \\ \cline{2-4}
+ & \textbf{Lena} & \textbf{F-18} & \textbf{flowers} \\ \hline
+Lossless JPEG & 1.45 & 2.29 & 1.26 \\ 
+Optimal lossless JPEG & 1.49 & 2.71 & 1.33 \\ 
+compress (LZW) & 0.86 & 2.21 & 0.87 \\ 
+gzip (LZ77) & 1.08 & 3.10 & 1.05 \\ 
+gzip -9 (optimal LZ77) & 1.08 & 3.13 & 1.05 \\ 
+pack (Huffman coding) & 1.02 & 1.19 & 1.00 \\ \hline
+\end{tabular}
+\end{table}
+
+che conferma le osservazioni fatte in precedenza, ovvero che l'F-18 viene maggiormente compresso con tutti gli algoritmi, mentre l'immagine dei fiori è la meno comprimibile (anche se abbastanza confrontabile con Lena), e che l'algoritmo LZW è il migliore per immagini con ridondanza spaziale, mentre Huffman è il migliore per immagini con ridondanza di codifica. Inoltre in immagini come Lena e i fiori, dove la ridondanza spaziale è minore, l'algoritmo LZW non riesce a comprimere efficacemente, mentre Huffman riesce a comprimere meglio grazie alla ridondanza di codifica.
+
+\subsection{Codifica video}
+
+Nei video esiste una correlazione non solo tra i pixel dello stesso fotogramma, ma anche tra i pixel di fotogrammi adiacenti. Fotogrammi consecutivi risultano spesso molto simili, ad eccezione, ad esempio, dei cambi di scena.
+
+Questa \textbf{ridondanza temporale} tra fotogrammi vicini viene sfruttata dalla codifica \textbf{inter-frame}, che cerca di rappresentare un fotogramma a partire da uno o più fotogrammi di riferimento, codificando principalmente le differenze rispetto alla predizione.
+
+La \textbf{ridondanza spaziale} tra pixel vicini all'interno dello stesso fotogramma viene invece sfruttata dalla codifica \textbf{intra-frame}.
+
+\subsubsection{Codifica predittiva}
+
+La codifica predittiva è una tecnica di compressione video che sfrutta la ridondanza temporale tra fotogrammi consecutivi.
+
+Invece di codificare ogni fotogramma indipendentemente, viene generata una \textbf{predizione} del fotogramma corrente a partire da uno o più fotogrammi di riferimento. Viene quindi calcolato l'errore di predizione:
+
+\begin{equation}
+e(n) = x(n) - \hat{x}(n)
+\end{equation}
+
+dove $x(n)$ rappresenta il valore del campione o del pixel originale e $\hat{x}(n)$ il valore predetto.
+
+L'errore di predizione contiene generalmente meno informazione rispetto al segnale originale, poiché i fotogrammi consecutivi sono spesso molto simili.
+
+\begin{figure}[H]
+\centering{\includegraphics[width=0.65\textwidth]{images/codifica_pred_video.png}}
+\caption{Esempio di codifica predittiva tra fotogrammi consecutivi.}
+\end{figure}
+
+L'errore di predizione presenta generalmente una deviazione standard inferiore rispetto a quella del fotogramma originale, indicando che la maggior parte dei pixel presenta variazioni limitate tra fotogrammi consecutivi.
+
+Questo permette di rappresentare il video utilizzando una quantità inferiore di dati. L'errore di predizione può inoltre essere successivamente codificato mediante tecniche di codifica entropica o a lunghezza variabile (VLC).
+
+\begin{figure}[H]
+\centering{\includegraphics[width=0.65\textwidth]{images/modello_predittivo.png}}
+\caption{Esempio di codifica usando un modello predittivo.}
+\end{figure}
+
+Diversi modelli possono essere utilizzati per predire il contenuto del fotogramma corrente a partire dai fotogrammi di riferimento.
+
+\subsubsection{Predizione attraverso la stima di moto}
+
+Nella codifica video è possibile migliorare la codifica predittiva sfruttando la \textbf{stima di moto}.
+
+La stima di moto determina il \textbf{vettore di moto} (\textit{motion vector}), che descrive lo spostamento di una regione, generalmente un blocco di pixel, tra due fotogrammi.
+
+Il vettore di moto permette quindi di individuare, nel fotogramma di riferimento, la posizione della regione che meglio corrisponde a quella del fotogramma corrente.
+
+La predizione del fotogramma corrente viene così ottenuta utilizzando il fotogramma di riferimento e i vettori di moto. Successivamente viene codificato l'errore residuo tra il fotogramma originale e quello predetto.
+
+\begin{figure}[H]
+    \centering{\includegraphics[width=0.7\textwidth]{images/frame_vett_moto.png}}
+    \caption{Esempio di predizione mediante vettore di moto.}
+\end{figure}
+
+\subsection{Ridondanza percettiva}
+La \textbf{ridondanza percettiva} si riferisce alla presenza di informazioni in un segnale che non sono percepite, o sono percepite in modo poco significativo, dall'osservatore umano. In altre parole, alcune parti del segnale possono essere rimosse o modificate senza che l'utente finale noti una differenza significativa nella qualità percepita.
+
+In questo caso è possibile applicare tecniche di compressione con perdita (\textit{lossy compression}), che riducono la quantità di dati necessari per rappresentare il segnale sacrificando alcune informazioni che hanno un'importanza percettiva ridotta.
+
+Questo deriva dalle caratteristiche del nostro sistema percettivo: non tutta l'informazione ha la stessa importanza per il sistema visivo e uditivo umano.
+
+Il nostro sistema percettivo non valuta ciascun pixel o campione quantitativamente in modo indipendente, ma sfrutta caratteristiche particolari, come \textit{edge}, texture e componenti a diverse frequenze, per estrarre e raggruppare l'informazione in elementi percettivamente significativi.
+
+La riduzione della ridondanza percettiva comporta quindi una perdita di informazione. Una delle tecniche utilizzate per ottenere questa riduzione è la \textbf{quantizzazione}, che riduce il numero di livelli utilizzati per rappresentare i valori del segnale.
+
+La quantizzazione è in generale un'operazione irreversibile e introduce quindi una compressione di tipo \textit{lossy}.
+
+\subsubsection{Ridondanza psico-uditiva}
+Gli schemi di compressione \textbf{percettivi} comprimono il segnale eliminando o modificando quelle parti che il nostro apparato uditivo non percepisce, o percepisce in modo poco significativo.
+
+Sono quindi codifiche di tipo \textit{lossy}.
+
+Una delle principali caratteristiche dell'apparato uditivo umano sfruttata dalle tecniche di compressione audio è il \textbf{mascheramento in frequenza} (\textit{frequency masking}).
+
+La presenza di un suono intenso a una determinata frequenza tende infatti a rendere meno percepibili suoni di intensità inferiore a frequenze vicine:
+\begin{figure}[H]
+    \centering{\includegraphics[width=0.4\textwidth]{images/s_vs_m_sig.png}}
+    \caption{Immagine di un segnale sonoro e del suo effetto di mascheramento in frequenza.}
+\end{figure}
+
+In presenza di un segnale sonoro a una determinata frequenza, si ha un'alterazione della \textbf{soglia di udibilità} per le frequenze vicine al segnale. Un suono sufficientemente intenso può infatti rendere non percepibili altri suoni di intensità inferiore presenti a frequenze vicine:
+
+\begin{figure}[H]
+    \centering{\includegraphics[width=0.6\textwidth]{images/maschera_udibilità.png}}
+    \caption{Immagine che mostra il funzionamento del nostro apparato uditivo e la sua soglia di udibilità.}
+\end{figure}
+
+Alcune tecniche di compressione audio tengono quindi conto non di tutte le componenti presenti nella banda, ma principalmente di quelle \textbf{effettivamente udibili}, eliminando o rappresentando con una precisione minore le componenti mascherate.
+
+\subsubsection{Ridondanza psico-visiva}
+La \textbf{legge di Weber} descrive la relazione tra la variazione di luminanza percepibile e il livello di luminanza. In generale, la variazione minima percepibile è proporzionale alla luminanza di fondo:
+
+$$
+\frac{\Delta L}{L} \approx \text{costante}
+$$
+
+Questo implica che la sensibilità alle variazioni di luminanza dipende dal livello di luminanza e permette di utilizzare una \textbf{quantizzazione non uniforme}, con livelli di quantizzazione più ravvicinati dove l'occhio è più sensibile e più distanziati dove è meno sensibile:
+
+\begin{itemize}
+\item Siamo generalmente più sensibili al rumore nelle \textbf{regioni uniformi} dell'immagine, dove sono presenti poche variazioni e dettagli, rispetto alle regioni ad alta frequenza, caratterizzate da bordi e texture. Il rumore risulta infatti più facilmente percepibile nelle zone uniformi.
+
+\item Il sistema visivo umano è più sensibile alle variazioni di \textbf{luminanza} rispetto a quelle di \textbf{crominanza}. È quindi possibile utilizzare una quantizzazione più grossolana per le componenti di crominanza, introducendo una perdita meno percepibile.
+\end{itemize}
+
+\paragraph{IGS (Improved Gray Scale)}
+
+Il sistema visivo umano è meno sensibile a variazioni rapide dell'intensità, associate alle \textbf{alte frequenze spaziali}, rispetto a variazioni lente e uniformi.
+
+La quantizzazione IGS (\textit{Improved Gray Scale}) sfrutta questo principio: l'errore di quantizzazione viene distribuito in modo da trasformare variazioni lente e regolari, che potrebbero generare \textbf{falsi contorni}, in un rumore maggiormente distribuito alle alte frequenze spaziali.
+
+L'effetto è quindi la \textbf{riduzione dei falsi contorni} e l'introduzione di una certa \textbf{granulosità}, che risulta però meno fastidiosa dal punto di vista percettivo. Questo effetto è analogo al \textbf{dithering} già visto nel caso del suono:
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{images/vaso_igs.png}
+\caption{Confronto tra quantizzazione standard e IGS.}
+\end{figure}
+
+Le prestazioni di compressione per questo tipo di quantizzazione possono essere valutate come segue:
+
+\begin{align*}
+C &= \frac{8}{4} = 2:1
+\end{align*}
+
+Il rapporto di riduzione dei dati è quindi:
+
+\begin{equation}
+    R = 1 - \frac{1}{C} = 1 - \frac{1}{2} = \frac{1}{2} = 0.5
+\end{equation}
+
+\paragraph{Sottocampionamento YCbCr}
+
+Il sistema visivo umano è significativamente più sensibile alle variazioni di luminosità (luminanza) rispetto alle variazioni di colore (crominanza). Sfruttando questa caratteristica psico-visiva, è possibile ridurre notevolmente la quantità di dati necessaria per rappresentare un'immagine senza introdurre un degrado qualitativo percepibile.
+
+Per applicare questo principio, le immagini vengono solitamente convertite dallo spazio colore RGB allo spazio \textbf{YCbCr}, dove Y rappresenta la luminanza, mentre Cb (differenza blu) e Cr (differenza rosso) rappresentano la crominanza.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\textwidth]{images/RGB_vs_YCbCr.png}
+    \caption{Confronto tra la scomposizione dei canali nello spazio RGB (a sinistra) e nello spazio YCbCr (a destra).}
+\end{figure}
+
+Come mostrato nella figura soprastante, nello spazio RGB i dettagli spaziali (alte frequenze) sono distribuiti in modo abbastanza omogeneo su tutti e tre i canali (Red, Green, Blue). Nello spazio YCbCr, invece, l'informazione strutturale e i dettagli sono concentrati quasi interamente nel canale della luminanza (Y). I canali di crominanza (Cb e Cr) risultano molto più smussati, contenendo prevalentemente informazioni a bassa frequenza.
+
+Poiché i canali colore contengono pochi dettagli e l'occhio umano fa fatica a percepirli, è possibile applicare un \textbf{sottocampionamento della crominanza} (Chroma Subsampling). Questa tecnica consiste nel ridurre la risoluzione spaziale dei soli canali Cb e Cr, mantenendo intatta la risoluzione del canale Y. \\
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.4\textwidth]{images/mandrillo_subsampled.png}
+    \caption{Effetto visivo del sottocampionamento applicato alla luminanza rispetto alla crominanza.}
+\end{figure}
+
+L'immagine del mandrillo dimostra chiaramente l'efficacia pratica di questa separazione. 
+Un sottocampionamento severo (8x) applicato alla luminanza (Luma Subsampled) degrada drasticamente l'immagine, rendendola sfocata e inaccettabile, poiché si va a distruggere l'informazione ad alta frequenza a cui l'occhio è più sensibile. Al contrario, lo stesso livello di sottocampionamento applicato esclusivamente ai canali colore (Chroma Subsampled) produce un risultato visivo quasi indistinguibile dall'originale. 
+
+Questa operazione di scarto selettivo dell'informazione è un passaggio fondamentale per i moderni algoritmi di compressione lossy per immagini e video (come ad esempio lo standard JPEG).
