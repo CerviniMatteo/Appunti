@@ -1,1 +1,1301 @@
 \section{Trasformata coseno e wavelet}
+Dobbiamo iniziare a valutare come le componenti di un sengale nel dominio diretto siano tra loro significativamente correlate. Ossia quanto la stessa informazione è contenuta in più componenti. Questo porta a ridondanza tra i dati e l’efficacia di un metodo di compressione è legato alla sua capacità di ridurre le ridondanze: in particolare trovare una rappresentazione ove i dati siano più scorrelati:
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{images/informazioni.png}
+    \caption{Confronto delle informazioni contenute tra una rappresentazione RGB e una YCbCr}
+\end{figure}
+Spostandosi nel dominio trasformato (Y=T[X]) si cerca una rappresentazione ove le componenti siano molto meno correlate.\\
+
+Y può essere codificato in modo più efficiente di X: se la maggior parte
+delle infomazioni sono descritte da poche componenti del segnale
+trasformato (es coefficienti DFT alle basse frequenze) le restanti
+componenti possono essere pesantemente quantizzate (anche eliminate) con una piccola perdita:
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{images/lena_compressa.png}
+    \caption{Immagine di lena, dove le componenti a bassa frequenza sono state mantenute e quelle ad alta frequenza eliminate.}
+\end{figure}
+
+\subsection{Trasformate}
+
+Una trasformata è una funzione che mappa un segnale da un dominio ad un altro:
+\begin{equation}
+\boxed{
+T(u,v) = \sum_{x=0}^{M-1} \sum_{y=0}^{N-1}
+f(x,y) g(x,y,u,v)
+}
+\qquad
+\boxed{
+d(x,y) = \sum_{u=0}^{M-1} \sum_{v=0}^{N-1}
+F(u,v) h(x,y,u,v)
+}
+\end{equation}
+
+Le trasformate più comuni sono:
+\begin{itemize}
+\item \textbf{Discrete Fourier Transform (DFT)}
+
+\item \textbf{Discrete Cosine Transform (DCT):} presenta buone
+proprietà di decorrelazione e concentra gran parte dell'energia
+del segnale in pochi coefficienti. È utilizzata negli algoritmi
+di compressione più comuni, come JPEG e MPEG.
+
+\item \textbf{Discrete Wavelet Transform (DWT):} permette di
+rappresentare il segnale a diverse scale e quindi di ottenere una
+rappresentazione multirisoluzione. È impiegata, ad esempio,
+nello standard JPEG2000.
+
+\item \textbf{Karhunen--Loève Transform (KLT):} è la trasformata
+ottima in termini di decorrelazione dei dati, ma è
+computazionalmente più complessa rispetto ad altre trasformate.
+È strettamente legata alla \textbf{Principal Component Analysis
+(PCA)}, una tecnica di riduzione della dimensionalità che permette
+di individuare le componenti principali e proiettare i dati in uno
+spazio di dimensione inferiore, ad esempio a 2 o 3 dimensioni.
+
+\item \textbf{Walsh--Hadamard Transform (WHT):} utilizza
+coefficienti di trasformazione pari a $-1$ e $+1$ ed è quindi
+particolarmente semplice da implementare.
+
+\item $\cdots$
+
+\end{itemize}
+
+La scelta della trasformata può dipendere dalla capacità di
+\textbf{decorrelare i dati}, dalla \textbf{semplicità di realizzazione}
+e dalla \textbf{minore visibilità dei difetti} introdotti durante la
+ricostruzione.
+\subsubsection{Trasformata di Fourier discreta (DFT)}
+
+Data una funzione $f(x)$ discreta, la sua DFT $F(u)$ è:
+
+\begin{equation}
+\boxed{
+F(u) = \sum_{x=0}^{N-1} f(x) e^{-j \frac{2 \pi}{M}2 \pi u x }
+=
+\sum_{x=0}^{N-1} f(x) g(u,x)
+}
+\end{equation}
+
+con
+
+\begin{equation}
+\boxed{
+g(u,x) = e^{-j \frac{2 \pi}{M}2 \pi u x }
+}
+\end{equation}
+
+La DFT è una trasformata lineare e invertibile, ove $g(u,x)$ è detto
+\textbf{kernel della trasformazione diretta}. Dal kernel dipendono le
+proprietà della trasformata.
+
+\paragraph{DFT 1D}
+
+Supponendo di avere 16 campioni di un segnale $x$, quindi con $M=16$,
+abbiamo 16 vettori base, ciascuno di 16 componenti.
+
+Il kernel della DFT è:
+
+\begin{equation}
+    e^{-j \frac{2 \pi}{16} 2 \pi u x }
+\end{equation}
+
+Al variare di $u$ da $0$ a $15$ si ottengono i 16 vettori base della
+trasformata. Per ogni valore di $u$, il vettore è costituito dai valori
+del kernel al variare di $x$ da $0$ a $15$:
+
+\begin{equation}
+\mathbf{g}_u =
+\begin{bmatrix}
+e^{-j2\pi u\frac{0}{16}} &
+e^{-j2\pi u\frac{1}{16}} &
+\cdots &
+e^{-j2\pi u\frac{15}{16}}
+\end{bmatrix}
+\end{equation}
+
+Ad esempio, per $u=0$ si ottiene:
+
+\begin{equation}
+\mathbf{g}_0 =
+\begin{bmatrix}
+1 & 1 & \cdots & 1
+\end{bmatrix}
+\end{equation}
+
+mentre per $u=1$:
+
+\begin{equation}
+\mathbf{g}_1 =
+\begin{bmatrix}
+1 &
+e^{-j2\pi\frac{1}{16}} &
+e^{-j2\pi\frac{2}{16}} &
+\cdots &
+e^{-j2\pi\frac{15}{16}}
+\end{bmatrix}
+\end{equation}
+
+In generale, aumentando $u$ aumenta la frequenza dell'oscillazione del
+vettore base:
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{images/DFT_16.png}
+\caption{Esempio dei primi 9 vettori base della DFT per un segnale di 16 campioni.}
+\end{figure}
+
+I rimanenti 7 vettori non sono mostrati perché, per segnali reali,
+presentano una simmetria coniugata rispetto a quelli mostrati.
+
+La DFT rappresenta quindi il segnale nel dominio delle frequenze,
+trasformando i 16 campioni temporali in 16 coefficienti spettrali.
+
+Ogni vettore base è costituito da una parte reale e da una parte
+immaginaria. Pertanto, per i 16 vettori base si possono rappresentare
+separatamente le 16 componenti reali:
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{images/DFT_1D_R_16.png}
+\caption{Parte reale dei 16 vettori base della DFT per un segnale di 16 campioni.}
+\end{figure}
+
+e le 16 componenti immaginarie:
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{images/DFT_1D_I_16.png}
+\caption{Parte immaginaria dei 16 vettori base della DFT per un segnale di 16 campioni.}
+\end{figure}
+
+\paragraph{DFT 2D}
+Come sono invece le immagini di base della DFT per un segnale
+bidimensionale?
+
+Consideriamo un'immagine composta da $M \times N$ campioni. La DFT
+2D utilizza $M \cdot N$ matrici di base, ciascuna delle quali ha
+$M \times N$ componenti.
+
+Prendiamo come esempio la rappresentazione della parte reale delle
+immagini di base della DFT con $M=N=4$, dove il bianco rappresenta il
+valore $1$, il nero il valore $-1$ e il grigio il valore $0$:
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]{images/DFT_2D_base_4.png}
+\caption{Parte reale delle 16 matrici di base della DFT per un segnale bidimensionale di $4\times4$ campioni.}
+\end{figure}
+
+In questo caso abbiamo quindi $4\cdot4=16$ matrici di base, ciascuna
+composta da $4\cdot4=16$ valori. Al variare delle frequenze spaziali
+$u$ e $v$, le matrici di base presentano oscillazioni con frequenze
+diverse nelle due direzioni dell'immagine.
+
+
+\subsubsection{Trasformata coseno discreta(DCT)}
+
+La trasformata coseno discreta (DCT) è una trasformata lineare derivata
+dalla trasformata di Fourier discreta (DFT). A differenza della DFT,
+la DCT utilizza esclusivamente funzioni coseno e quindi produce
+coefficienti reali, senza una parte immaginaria.
+
+La DCT rappresenta un segnale come combinazione di funzioni coseno
+oscillanti. È ampiamente utilizzata nella compressione dei dati, in
+particolare nelle immagini e nei video, grazie alla sua capacità di
+concentrare l'energia del segnale in pochi coefficienti.
+
+\paragraph{DCT 1D}
+
+La DCT 1D è definita come segue:
+
+\begin{equation}
+\boxed{
+T(u) =
+\sum_{x=0}^{N-1}
+f(x) g(u,x)
+}
+\end{equation}
+
+Dalla formula si osserva che il kernel della trasformazione è costituito
+esclusivamente da funzioni coseno:
+
+\begin{equation}
+\boxed{
+g(u,x) =
+\alpha(u)
+\cos\left[
+\frac{(2x+1)\pi u}{2N}
+\right]
+}
+\end{equation}
+
+Il kernel della DCT è reale e la trasformazione inversa utilizza la
+stessa struttura cosinusoidale, con gli opportuni fattori di
+normalizzazione.
+
+Di conseguenza, i coefficienti $T(u,v)$ sono esclusivamente reali. Non è
+quindi necessario considerare separatamente una parte reale e una parte
+immaginaria, come avviene nella DFT.
+
+\subparagraph{DCT a confronto}
+
+Mettiamo a confronto la DCT di un segnale $f_1(i)$ ad ampiezza costante,
+che non varia con l'indice $i$, e la DCT di un segnale $f_2(i)$ ad
+ampiezza variabile, caratterizzato da valori sia positivi che negativi
+a media nulla.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{images/DCT_1D.png}
+\caption{Confronto tra la DCT di un segnale ad ampiezza costante e la DCT di un segnale oscillante ad ampiezza variabile.}
+\end{figure}
+
+La DCT del segnale ad ampiezza costante $f_1(i)$ produce un solo
+coefficiente non nullo, corrispondente alla componente continua (DC),
+ossia $u=0$.
+
+Il segnale $f_2(i)$ mostrato in figura corrisponde invece a una
+specifica componente della base DCT. Di conseguenza, la sua
+trasformata presenta un coefficiente significativo in corrispondenza
+della frequenza spaziale associata a tale componente, in questo caso
+$u=2$ (componente AC).
+
+Anche nel caso di segnali più complessi, la DCT tende a concentrare
+l'energia del segnale in un numero ridotto di coefficienti
+significativi. Questa proprietà, detta \textbf{compattazione
+dell'energia}, rende la DCT particolarmente efficace per la
+compressione dei dati.
+
+\subparagraph{Linearità della DCT}
+
+La DCT è una trasformata lineare, il che significa che la trasformata
+di una combinazione lineare di segnali è uguale alla combinazione
+lineare delle trasformate dei singoli segnali. In altre parole, se
+effettuiamo la DCT sul segnale:
+
+\begin{equation}
+f_3(i) = f_1(i) + f_2(i)
+\end{equation}
+
+otteniamo esattamente la somma delle DCT dei segnali $f_1(i)$ e
+$f_2(i)$.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{images/DCT_lin.png}
+\caption{Confronto tra la DCT di un segnale risultante dalla somma di due segnali e un segnale casuale.}
+\end{figure}
+
+Un segnale casuale $f_4(i)$, caratterizzato da variazioni non regolari,
+produce generalmente una DCT con un numero maggiore di coefficienti
+significativi.
+
+\subparagraph{Basi della DCT con $N=8$ campioni}
+
+Prendiamo un campione di un segnale $x$ con $N=8$ campioni. La DCT 1D
+produce 8 vettori base, ciascuno dei quali ha 8 componenti. Al variare
+di $u$ da $0$ a $7$, si ottengono gli 8 vettori base della trasformata:
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{images/DCT_8.png}
+\caption{Parte reale degli 8 vettori di base della DCT per un segnale unidimensionale di $8$ campioni.}
+\end{figure}
+
+\paragraph{DCT 2D}
+
+La DCT 2D è una generalizzazione della DCT 1D per segnali bidimensionali, come le immagini. Per un'immagine di dimensione $N \times N$, la DCT 2D utilizza $N^2$ matrici di base, ciascuna delle quali ha $N \times N$ componenti.
+
+Essa è definita come segue:
+
+\begin{equation}
+\boxed{
+T(u,v) =
+\sum_{x=0}^{N-1}
+\sum_{y=0}^{N-1}
+f(x,y)g(x,y,u,v)
+}
+\end{equation}
+
+con
+
+\begin{equation}
+\boxed{
+g(x,y,u,v) =
+\alpha(u)\alpha(v)
+\cos\left(
+\frac{(2x+1)\pi u}{2N}
+\right)
+\cos\left(
+\frac{(2y+1)\pi v}{2N}
+\right)
+}
+\end{equation}
+
+e
+
+\begin{equation}
+\boxed{
+\alpha(u) =
+\begin{cases}
+\frac{1}{\sqrt{N}} & \text{se } u=0 \\[6pt]
+\sqrt{\frac{2}{N}} & \text{se } u=1,2,\ldots,N-1
+\end{cases}
+}
+\end{equation}
+
+Il kernel della DCT 2D è quindi separabile, poiché è ottenuto come prodotto di due funzioni coseno indipendenti, una relativa alla coordinata $x$ e una relativa alla coordinata $y$. Questo permette di interpretare la DCT 2D come l'applicazione della DCT 1D prima lungo una direzione e successivamente lungo l'altra.
+
+\subparagraph{Basi della DCT 2D}
+
+Per comprendere il funzionamento della DCT 2D, è utile osservare le sue matrici di base. Ogni coppia di indici $(u,v)$ identifica una specifica matrice di base:
+
+\begin{equation}
+\boxed{
+G_{u,v}(x,y)=
+g(x,y,u,v)
+}
+\end{equation}
+
+La matrice di base $G_{u,v}$ rappresenta quindi una particolare combinazione di oscillazioni cosinusoidali nelle due direzioni dell'immagine.
+
+Gli indici $u$ e $v$ determinano rispettivamente la frequenza spaziale lungo le due direzioni:
+
+\begin{itemize}
+\item $u$ determina la frequenza delle oscillazioni lungo la direzione $x$;
+\item $v$ determina la frequenza delle oscillazioni lungo la direzione $y$.
+\end{itemize}
+
+Di conseguenza, aumentando $u$ aumentano le oscillazioni nella direzione $x$, mentre aumentando $v$ aumentano le oscillazioni nella direzione $y$.
+
+La coppia $(u,v)$ identifica quindi una specifica frequenza spaziale bidimensionale. Per esempio:
+
+\begin{itemize}
+\item $(u,v)=(0,0)$: nessuna oscillazione; la matrice è costante ed è associata alla componente continua (DC);
+\item $(u,v)=(1,0)$: una bassa frequenza nella direzione $x$ e nessuna oscillazione nella direzione $y$;
+\item $(u,v)=(0,1)$: nessuna oscillazione nella direzione $x$ e una bassa frequenza nella direzione $y$;
+\item $(u,v)=(1,1)$: oscillazioni a bassa frequenza in entrambe le direzioni;
+\item valori elevati di $u$ e $v$: oscillazioni più rapide, corrispondenti a frequenze spaziali più elevate.
+\end{itemize}
+
+In questo modo, ogni matrice di base rappresenta un particolare pattern di variazione dell'intensità dell'immagine. La DCT esprime l'immagine come combinazione lineare di questi pattern:
+
+\begin{equation}
+\boxed{
+f(x,y)=
+\sum_{u=0}^{N-1}
+\sum_{v=0}^{N-1}
+T(u,v)G_{u,v}(x,y)
+}
+\end{equation}
+
+Il coefficiente $T(u,v)$ indica quindi quanto la matrice di base $G_{u,v}$ è presente nell'immagine. Un coefficiente di valore elevato in modulo indica che quel particolare pattern contribuisce significativamente alla rappresentazione dell'immagine.
+
+Le immagini naturali presentano generalmente variazioni graduali tra pixel vicini. Di conseguenza, le componenti a bassa frequenza tendono a contenere gran parte dell'energia del segnale, mentre molte componenti ad alta frequenza risultano poco significative. Questa proprietà, detta \textbf{compattazione dell'energia}, è alla base dell'utilizzo della DCT nella compressione delle immagini.
+
+\subparagraph{Basi della DCT 2D con $N=4$ campioni}
+
+Consideriamo un segnale bidimensionale $x$ composto da $4\times4$ campioni. La DCT 2D produce
+
+$$
+4^2=16
+$$
+
+matrici di base, ciascuna delle quali contiene $4\times4=16$ componenti.
+
+Al variare di $u$ e $v$ da $0$ a $3$, si ottengono tutte le 16 matrici di base della trasformata:
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{images/DCT_4D.png}
+\caption{Basi della DCT 2D per un segnale bidimensionale di $4\times4$ campioni.}
+\end{figure}
+
+Nella figura, la matrice in alto a sinistra corrisponde alla coppia $(u,v)=(0,0)$ ed è la componente DC. Essa è costante, poiché non presenta alcuna oscillazione.
+
+Spostandosi lungo una riga, aumenta $v$ e quindi aumenta la frequenza delle oscillazioni in una direzione. Spostandosi lungo una colonna, aumenta $u$ e quindi aumenta la frequenza delle oscillazioni nell'altra direzione.
+
+Pertanto, procedendo dalla parte superiore sinistra verso quella inferiore destra, le matrici presentano generalmente oscillazioni sempre più rapide. Le matrici vicine all'angolo superiore sinistro rappresentano le basse frequenze, mentre quelle verso l'angolo inferiore destro rappresentano le alte frequenze.
+
+\subparagraph{Basi della DCT 2D con $N=8$ campioni}
+
+Consideriamo ora un segnale bidimensionale $x$ composto da $8\times8$ campioni. La DCT 2D produce
+
+$$
+8^2=64
+$$
+
+matrici di base, ciascuna delle quali contiene $8\times8=64$ componenti.
+
+Al variare di $u$ e $v$ da $0$ a $7$, si ottengono le 64 matrici di base della trasformata:
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{images/DCT_8D.png}
+\caption{Basi della DCT 2D per un segnale bidimensionale di $8\times8$ campioni.}
+\end{figure}
+
+Anche in questo caso, la matrice in corrispondenza di $(u,v)=(0,0)$ rappresenta la componente DC. Aumentando $u$ e $v$, aumentano le frequenze spaziali rappresentate dalle rispettive matrici di base.
+
+Ogni immagine può quindi essere vista come una combinazione di queste 64 matrici di base. La DCT determina i coefficienti $T(u,v)$ necessari a pesare ciascuna matrice, ottenendo così la rappresentazione dell'immagine nel dominio delle frequenze.
+
+\subsubsection{DFT vs DCT}
+Una maggior quantità di informazione è presente nei primi coefficienti della DCT rispetto allo stesso numero di coefficienti della DFT, rendendo la DCT notevolmente più efficiente per le applicazioni di compressione (come lo standard JPEG). Questo vantaggio deriva dal modo in cui le due trasformate gestiscono i confini del segnale spaziale.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{images/DCT_vs_DFT.png}
+\caption{Approssimazione di un segnale lineare con un numero limitato di coefficienti: DCT (sinistra) vs DFT (destra).}
+\end{figure}
+
+Nel caso unidimensionale (approssimazione di una retta), la \textbf{DFT} assume che il segnale sia implicitamente periodico. Questo crea una forte discontinuità artificiale ("salto") tra l'ultimo valore a destra e il primo valore a sinistra del periodo successivo. Per ricostruire questo salto repentino, la DFT spreca energia in numerosi coefficienti ad alta frequenza, portando a oscillazioni ai bordi (fenomeno di Gibbs). La \textbf{DCT}, al contrario, valuta il segnale applicando un'estensione simmetrica (a specchio). Raccordando i bordi in modo continuo, elimina la discontinuità e riesce ad approssimare la retta in modo molto più fedele utilizzando pochissimi coefficienti a bassa frequenza.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{images/DCT_vs_DFT_log.png}
+\caption{Spettri di ampiezza a confronto su un'immagine bidimensionale.}
+\end{figure}
+
+Questo stesso principio si applica alle immagini bidimensionali. Gli spettri di ampiezza mostrati in figura sono visualizzati in scala logaritmica. L'uso del logaritmo (tipicamente applicato come $\log(1 + |X|)$) è essenziale per comprimere l'enorme range dinamico dei coefficienti: senza di esso, la schiacciante predominanza numerica della componente DC renderebbe lo spettro visivamente nero, nascondendo la distribuzione delle alte frequenze. Analizzando gli spettri logaritmici:
+\begin{itemize}
+    \item Nell'immagine \textbf{$\log(\text{abs}(\text{DCT}(\text{immagine})))$}, l'energia si concentra quasi interamente nell'angolo in alto a sinistra (che rappresenta la componente DC e le frequenze spaziali più basse). Il resto dello spettro è scuro, confermando l'ottima compattazione.
+    \item Nell'immagine \textbf{$\log(\text{abs}(\text{DFT}(\text{immagine})))$}, l'energia è concentrata al centro, ma si nota una forte dispersione lungo una "croce" luminosa orizzontale e verticale. Questi sono artefatti ad alta frequenza causati dalle discontinuità artificiali tra i bordi opposti (destra/sinistra e alto/basso) dell'immagine originale, trattata dalla DFT come se fosse implicitamente periodica e affiancata a se stessa all'infinito.
+\end{itemize}
+Senza la necessità di compensare queste false discontinuità di bordo, la DCT può troncare la stragrande maggioranza dei coefficienti ad alta frequenza senza introdurre gravi artefatti visivi, risultando superiore per la compressione.
+
+\subsection{Analisi multirisoluzione}
+Le immagini sono generalmente costituite da regioni connesse che formano gli oggetti, omogenee rispetto ad alcune proprietà, come la texture o il livello di grigio.
+
+Gli oggetti di piccole dimensioni sono generalmente analizzati ad alte risoluzioni, poiché è necessario disporre di un numero maggiore di campioni per descriverne i dettagli. Per oggetti di grandi dimensioni, invece, può essere sufficiente una risoluzione più bassa.
+
+Quando sono presenti contemporaneamente oggetti di dimensioni diverse, è quindi necessario effettuare un'analisi a più risoluzioni.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{images/ufficio.png}
+\caption{Immagine di un ufficio ad alta risoluzione.}
+\end{figure}
+
+L'\textbf{analisi multirisoluzione} consiste nella rappresentazione e nell'analisi di un segnale, come un'immagine, a diverse risoluzioni.
+
+Una caratteristica che non è facilmente individuabile a una determinata risoluzione può infatti diventare evidente a una risoluzione differente. In questo modo è possibile analizzare contemporaneamente caratteristiche di diversa scala, dalle strutture più grandi ai dettagli più piccoli.
+
+Le caratteristiche locali di un'immagine sono generalmente associate a variazioni statistiche locali, dovute, ad esempio, a discontinuità tra regioni omogenee, bordi e profili ripidi.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{images/vaso_e_freq.png}
+\caption{Immagine di un vaso e analisi delle frequenze spaziali di alcune aree.}
+\end{figure}
+
+Le diverse risoluzioni permettono quindi di osservare l'immagine a differenti livelli di dettaglio. A bassa risoluzione vengono principalmente conservate le strutture di grandi dimensioni e le variazioni lente, mentre aumentando la risoluzione diventano progressivamente visibili dettagli più piccoli e variazioni più rapide.
+
+Questa idea è alla base delle tecniche di \textbf{analisi multirisoluzione}, nelle quali il segnale viene rappresentato attraverso più livelli di dettaglio.
+
+\subsubsection{Rappresentazione Multirisoluzione (Piramide delle Immagini)}
+L'immagine illustra il concetto di rappresentazione multirisoluzione, comunemente nota nell'elaborazione digitale come \textbf{piramide delle immagini}. Questa struttura dati permette di analizzare e rappresentare un'immagine a diversi livelli di dettaglio e scala.
+
+Il modello si sviluppa su più livelli, dal basso verso l'alto:
+\begin{itemize}
+    \item \textbf{Base della piramide (Level $J$):} Rappresenta l'immagine originale alla sua \textbf{risoluzione massima} ($N \times N$ pixel). A questo livello sono conservate tutte le informazioni ad alta frequenza spaziale, permettendo di distinguere i dettagli più fini (come visibile nel fiore a risoluzione 512).
+    \item \textbf{Livelli intermedi (Level $J-1$, ecc.):} Salendo lungo la piramide, l'immagine subisce un processo di sottocampionamento (subsampling). Ad ogni passaggio, la risoluzione viene tipicamente dimezzata lungo entrambe le dimensioni spaziali (es. $N/2 \times N/2$, $N/4 \times N/4$). Come mostrato negli esempi a destra (256, 128, 32), la riduzione dei pixel comporta una perdita progressiva dei dettagli minuti, rendendo l'immagine via via più sgranata.
+    \item \textbf{Vertice (Level 0):} Corrisponde alla \textbf{risoluzione minima}. Nel caso limite, l'immagine è ridotta a un singolo pixel ($1 \times 1$) il cui valore rappresenta la media di intensità dell'intera immagine originale.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{images/fiori_e_multirisoluzione.png}
+\caption{Struttura a piramide per la rappresentazione multirisoluzione di un'immagine.}
+\end{figure}
+
+L'utilità di questa rappresentazione risiede nel fatto che oggetti o strutture all'interno di una scena possono avere dimensioni molto diverse. Le strutture macroscopiche vengono analizzate in modo più efficiente ed economico ai livelli bassi della piramide (bassa risoluzione), mentre i dettagli fini vengono cercati alla base (alta risoluzione). Questo principio è alla base della codifica \textit{sub-band}, delle trasformate Wavelet e delle tecniche di caricamento progressivo delle immagini sul web.
+
+\subsubsection{Analisi o codifica per sottobande}
+
+L'\textbf{analisi per sottobande} consiste nel decomporre un segnale in un insieme di sottosegnali, detti \textbf{sottobande}, ciascuno caratterizzato da un determinato intervallo di frequenze.
+
+Il processo è costituito da due operazioni principali:
+
+\begin{itemize}
+
+\item \textbf{analisi}: il segnale viene filtrato e suddiviso in più sottobande, quindi ciascuna sottobanda viene sottocampionata a una frequenza inferiore rispetto a quella del segnale originale, in modo da ridurre la quantità di dati da elaborare;
+
+\item \textbf{sintesi}: le sottobande vengono ricombinate per ricostruire il segnale originale o una sua approssimazione, sovracampionando ciascuna sottobanda per riportarla alla frequenza di campionamento originale e applicando i filtri di ricostruzione.
+
+\end{itemize}
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{images/codifica_sottobande.png}
+\caption{Schema di codifica per sottobande.}
+\end{figure}
+
+\paragraph{Codifica di sottobande 1D}
+
+Consideriamo, per semplicità, un segnale $x(n)$ e due filtri $h_0(n)$ e $h_1(n)$, rispettivamente associati alla banda delle basse e delle alte frequenze. Le due sottobande vengono ottenute filtrando il segnale:
+
+\begin{equation}
+y_0(n)=x(n)*h_0(n)
+\end{equation}
+
+\begin{equation}
+y_1(n)=x(n)*h_1(n)
+\end{equation}
+
+dove $*$ indica l'operazione di convoluzione.
+
+Il filtro $h_0(n)$ è un filtro passa-basso e produce la \textbf{sottobanda a bassa frequenza}, mentre $h_1(n)$ è un filtro passa-alto e produce la \textbf{sottobanda ad alta frequenza}.
+
+Possiamo analizzare le risposte in frequenza dei due filtri $H_0(\omega)$ e $H_1(\omega)$, che mostrano come il filtro passa-basso catturi le frequenze più basse e il filtro passa-alto catturi le frequenze più alte,
+e come il loro comportamento nel dominio della frequenza sia complementare.
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.5\textwidth]{images/low_vs_high_band.png}
+\caption{Confronto trale risposte in frequenza dei filtri $H_0(\omega)$ e $H_1(\omega)$.}
+\end{figure}
+
+La sottobanda a bassa frequenza contiene principalmente le variazioni lente del segnale e quindi la sua struttura generale. La sottobanda ad alta frequenza contiene invece le variazioni rapide, come dettagli, bordi e discontinuità.
+
+I due filtri sono complementari, quindi ciò che viene rimosso da uno dei due filtri viene catturato dall'altro. In questo modo, le due sottobande contengono informazioni complementari e insieme rappresentano l'intero segnale originale.
+
+Dopo il filtraggio, le sottobande possono essere \textbf{sottocampionate}:
+
+
+Il filtraggio limita infatti la banda dei segnali ottenuti e permette di ridurre la frequenza di campionamento, purché venga rispettato il criterio di Nyquist-Shannon, senza introdurre aliasing.
+
+Nel caso di una suddivisione in due sottobande, ciascuna sottobanda occupa idealmente circa metà della banda del segnale originale. È quindi possibile effettuare un sottocampionamento di fattore 2:
+
+\begin{equation}
+y_0^{\downarrow 2}(n)=y_0(2n)
+\end{equation}
+
+\begin{equation}
+y_1^{\downarrow 2}(n)=y_1(2n)
+\end{equation}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{images/sottobande.png}
+\caption{Codifica del segnale in una sottobanda a bassa frequenza e una ad alta frequenza.}
+\end{figure}
+
+\paragraph{Decodifica di sottobande 2D}
+
+Il processo inverso, detto \textbf{sintesi} o \textbf{decodifica}, consiste nel ricostruire il segnale a partire dalle sottobande.
+
+Le sottobande vengono prima \textbf{sovracampionate} per riportarle alla frequenza di campionamento originale, successivamente filtrate mediante i filtri di sintesi e infine ricombinate per ottenere il segnale ricostruito $\hat{x}(n)$.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{images/decodifica.png}
+\caption{Decodifica e ricostruzione del segnale a partire dalle sottobande.}
+\end{figure}
+
+L'obiettivo è ottenere una ricostruzione il più possibile fedele al segnale originale. Imponendo
+
+\begin{equation}
+\hat{x}(n)=x(n)
+\end{equation}
+
+si richiede una condizione di \textbf{perfetta ricostruzione} (\textit{perfect reconstruction}).
+
+I filtri di analisi $H_0(z)$ e $H_1(z)$ e i corrispondenti filtri di sintesi $G_0(z)$ e $G_1(z)$ devono quindi essere progettati in modo da garantire la perfetta ricostruzione del segnale, eliminando gli effetti indesiderati introdotti dal sottocampionamento, come l'aliasing, e compensando la distorsione introdotta dai filtri.
+
+Esistono diverse famiglie di banchi di filtri che permettono di ottenere la perfetta ricostruzione, tra cui:
+
+\begin{itemize}
+\item \textbf{QMF} (\textit{Quadrature Mirror Filter});
+\item \textbf{CQF} (\textit{Conjugate Quadrature Filter});
+\item \textbf{filtri ortonormali}.
+\end{itemize}
+
+Le relazioni tra i filtri di analisi e di sintesi dipendono dalla struttura scelta.
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.3}
+
+\begin{tabular}{c||lll}
+\small
+\textbf{Filter} & \textbf{QMF} & \textbf{CQF} & \textbf{Orthonormal} \\
+\hline
+
+$H_0(z)$ &
+$H_0(z)$ &
+$H_0(z)$ &
+$G_0(z^{-1})$ \\
+
+$H_1(z)$ &
+$H_0(-z)$ &
+$z^{-1}H_0(-z^{-1})$ &
+$G_1(z^{-1})$ \\
+
+$G_0(z)$ &
+$H_0(z)$ &
+$H_0(z^{-1})$ &
+-- \\
+
+$G_1(z)$ &
+$-H_0(-z)$ &
+$zH_0(-z)$ &
+-- \\
+
+\end{tabular}
+
+\caption{Esempi di relazioni tra filtri di analisi e di sintesi nei banchi di filtri QMF, CQF e ortonormali.}
+\end{table}
+
+In condizioni di perfetta ricostruzione, il segnale ricostruito coincide con quello originale:
+
+\begin{equation}
+\boxed{\hat{x}(n)=x(n)}
+\end{equation}
+
+La decomposizione in sottobande permette quindi di separare il segnale in componenti a diversa frequenza, ridurre il numero di campioni attraverso il sottocampionamento e successivamente ricostruire il segnale mediante un opportuno banco di filtri di sintesi.
+
+\paragraph{Codifica per sottobande 2D}
+
+Per le immagini è possibile utilizzare \textbf{filtri 2D separabili}: il filtraggio e il sottocampionamento possono essere effettuati in due fasi successive, applicando prima il filtro e il sottocampionamento lungo le righe e successivamente lungo le colonne dell'immagine.
+
+
+Si ottengono quindi quattro sottobande:
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{images/codifica_2D.png}
+\caption{Codifica 2D del segnale immagine mediante suddivisione in quattro sottobande.}
+\end{figure}
+
+dove:
+
+\begin{itemize}
+\item $a(m,n)$ = \textbf{approssimazione}, contenente le componenti a bassa frequenza;
+\item $d^V(m,n)$ = \textbf{dettaglio verticale}, contenente le componenti ad alta frequenza verticale;
+\item $d^H(m,n)$ = \textbf{dettaglio orizzontale}, contenente le componenti ad alta frequenza orizzontale;
+\item $d^D(m,n)$ = \textbf{dettaglio diagonale}, contenente le componenti ad alta frequenza in entrambe le direzioni.
+\end{itemize}
+
+La sottobanda di approssimazione $a(m,n)$ può a sua volta essere ulteriormente scomposta in quattro sottobande. Il procedimento può essere ripetuto ricorsivamente, ottenendo una rappresentazione dell'immagine a \textbf{più livelli di risoluzione}.
+
+\paragraph{Decodifica per sottobande 2D}
+
+Il processo inverso consiste nella \textbf{ricostruzione dell'immagine} a partire dalle quattro sottobande.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{images/decodifica_2D.png}
+caption{Decodifica e ricostruzione del segnale immagine a partire dalle sottobande.}
+\end{figure}
+
+Le sottobande vengono prima \textbf{sovracampionate lungo le colonne} per riportarle alla risoluzione originale, quindi filtrate mediante i filtri di sintesi e ricombinate. Successivamente, il risultato viene \textbf{sovracampionato lungo le righe}, filtrato e ricombinato per ottenere l'immagine ricostruita $\hat{x}(m,n)$.
+
+Se vengono scelte opportunamente le coppie di filtri di analisi $h_0(n)$ e $h_1(n)$ e i filtri di sintesi $g_0(n)$ e $g_1(n)$, è possibile ottenere la \textbf{perfetta ricostruzione} del segnale originale:
+
+\begin{equation}
+\hat{x}(m,n)=x(m,n)
+\end{equation}
+
+\paragraph{Applicazioni di analisi e sintesi su immagine}
+
+Consideriamo quattro filtri 2D separabili, ottenuti a partire dalle coppie di filtri 1D corrispondenti, ed effettuiamo l'analisi e la sintesi dell'immagine.
+
+Scegliamo un'immagine di dimensione $525\times512$ contenente diversi dettagli:
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.55\textwidth]{images/vaso.png}
+\caption{Immagine di test con diversi dettagli.}
+\end{figure}
+
+Analizziamo l'immagine attraverso una rappresentazione delle quattro sottobande ottenute dopo la prima analisi:
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{images/codifica_fiore.png}
+\caption{Codifica dell'immagine in quattro sottobande dopo la prima analisi.}
+\end{figure}
+
+La componente a bassa frequenza ottenuta è la seguente:
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{images/fiore_a.png}
+\caption{Componente a bassa frequenza dell'immagine dopo la prima analisi.}
+\end{figure}
+
+e possiamo successivamente analizzare qualitativamente le 4 sottobande ottenute dalla codifica 2D dell'immagine originale:
+
+\begin{itemize}
+    \item \textbf{Approssimazione $a(m,n)$ (in alto a sinistra):} Corrisponde alla sottobanda a bassa frequenza (banda LL). Mantiene l'aspetto generale della scena ed è visivamente una versione a scala ridotta dell'immagine originale, preservando la struttura della pianta, del vaso e della finestra.
+    \item \textbf{Dettagli orizzontali $d^H(m,n)$ (in alto a destra):} Isola le variazioni ad alta frequenza lungo l'asse orizzontale (banda HL). L'analisi qualitativa mostra come questa componente catturi perfettamente le linee orizzontali della tapparella o tenda sullo sfondo, mentre sopprime le strutture verticali. Le aree senza variazioni orizzontali risultano di un grigio piatto e uniforme (valori nulli).
+    \item \textbf{Dettagli verticali $d^V(m,n)$ (in basso a sinistra):} Isola le variazioni lungo l'asse verticale (banda LH). Qui emergono nettamente i contorni verticali della scena: si distinguono chiaramente i montanti scuri della finestra e i rami verticali della pianta, mentre i pattern orizzontali della tapparella scompaiono quasi del tutto.
+    \item \textbf{Dettagli diagonali $d^D(m,n)$ (in basso a destra):} Isola le componenti ad alta frequenza in entrambe le direzioni (banda HH). Poiché l'immagine originale è dominata da forti linee ortogonali (finestra, tenda), questa banda risulta quella con la minore energia visiva in assoluto. Si mostra per lo più grigia, catturando solo minime variazioni diagonali dei contorni delle foglie e un po' di rumore diffuso.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{images/fiore_codificato.png}
+\caption{Rappresentazione delle quattro sottobande ottenute dalla codifica 2D dell'immagine originale.}
+\end{figure}
+
+In questa scomposizione, la componente a bassa frequenza contiene le informazioni principali dell'immagine e presenta una risoluzione dimezzata in entrambe le dimensioni, passando da $512\times512$ a $256\times256$ pixel. Il numero complessivo di pixel viene quindi ridotto a un quarto, mentre la profondità di colore rimane invariata a 8 bit per pixel.
+
+Le altre tre sottobande contengono invece i dettagli ad alta frequenza dell'immagine, e in alcune di esse (come visto nella banda diagonale) molti coefficienti possono essere a 0 o a valori molto bassi, indicando che le informazioni ad alta frequenza sono meno significative rispetto a quelle a bassa frequenza.
+Allora questi dettagli possono essere compressi o eliminati quantizzando con una soglia molto aggressiva senza compromettere la qualità visiva dell'immagine ricostruita.
+
+Effettuiamo quindi la sintesi dell'immagine a partire dalle quattro sottobande ottenute:
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{images/decodifica_fiore.png}
+\caption{Decodifica e ricostruzione dell'immagine a partire dalle quattro sottobande.}
+\end{figure}
+otteniamo un'immagine ricostruita $\hat{x}(m,n)$ che risulta praticamente identica all'immagine originale $x(m,n)$, confermando la perfetta ricostruzione.\\
+
+Analizziamo infine i relativi filtri di Daubechies 4 (db4) utilizzati per l'analisi e la sintesi:
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]{images/filtri_D.png}
+\caption{Filtri di Daubechies 4 (db4) per l'analisi e la sintesi.}
+\end{figure}
+
+È visibile la correlazione tra i filtri di analisi e i corrispondenti filtri di sintesi. I filtri utilizzati costituiscono una base ortonormale, cioè composta da funzioni ortogonali tra loro e di norma unitaria.
+
+Questa proprietà consente di ottenere, con una scelta opportuna dei filtri di sintesi, la \textbf{perfetta ricostruzione} dell'immagine originale, senza perdita di informazione dovuta alla trasformazione..
+
+\subsubsection{Decomposizione multirisoluzione}
+L’immagine approssimazione viene decomposta nuovamente in immagine approssimazione ed immagini residuo al secondo livello.
+
+E così via.
+
+Nell’esempio, questo processo viene ripetuto fino al terzo livello:
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{images/codifica_3x.png}
+\caption{Decomposizione multirisoluzione con 3 livelli.}
+\end{figure}
+Questa decomposizione multirisoluzione è detta wavelet decomposition, poiché le immagini residuo rappresentano le componenti ad alta frequenza dell’immagine originale, mentre l’immagine approssimazione rappresenta la componente a bassa frequenza. 
+
+Dove manteniamo sia le informazioni spaziali come nella componente a bassa frequenza, sia le informazioni di dettaglio come nelle componenti ad alta frequenza.
+
+Il processo è iterabile all’infinito, fino a quando l’immagine approssimazione non diventa un singolo pixel. Ed è iterabile anche in senso inverso, per ricostruire l’immagine originale a partire dalle immagini approssimazione e residuo.
+
+\subsubsection{Codifica e multirisoluzione}
+I coefficienti ottenuti dalla decomposizione multirisoluzione sono facilmente modellabili e presentano spesso molti valori nulli o prossimi allo zero, soprattutto nelle sottobande ad alta frequenza. Questa caratteristica rende la rappresentazione particolarmente vantaggiosa per la compressione.
+
+È quindi possibile applicare diversi tipi di \textbf{quantizzazione} e \textbf{codifica} ai coefficienti delle sottobande, riducendo la ridondanza di codifica e ottenendo una compressione più efficiente.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{images/fiore_3x_freq.png}
+\caption{Decomposizione multirisoluzione a 3 livelli con rappresentazione delle frequenze di alcune sottobande.}
+\end{figure}
+
+\subsection{Trasformata wavelet e funzioni di scala}
+
+Nell'\textbf{analisi multirisoluzione (MRA)}, una \textbf{funzione di scala} (scaling function) permette di rappresentare il segnale a diverse risoluzioni. Ogni livello di risoluzione differisce da quello adiacente di un fattore 2.
+
+In particolare, dalla \textbf{funzione di scala} e dalla \textbf{funzione wavelet madre} vengono costruite le coppie di filtri per l'analisi e la sintesi. La funzione di scala è associata alla componente di \textbf{approssimazione}, contenente le componenti a bassa frequenza, mentre la funzione wavelet è associata alle componenti di \textbf{dettaglio}, contenenti le componenti ad alta frequenza:
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.5\textwidth]{images/funzioni_scala_wavelet.png}
+\caption{Pipeline di codifica che mostra la funzione di scala e la wavelet madre.}
+\end{figure}
+
+Le funzioni wavelet vengono utilizzate per descrivere la \textbf{differenza di informazione tra due approssimazioni a risoluzioni successive}.
+
+\subsubsection{Trasformata wavelet discreta (DWT)}
+
+La \textbf{trasformata wavelet discreta (DWT)} è un'operazione matematica che permette di analizzare un segnale o un'immagine in termini di frequenze e posizione spaziale. La DWT utilizza una \textbf{funzione wavelet madre} per generare una serie di funzioni wavelet figlie, che vengono utilizzate per decomporre il segnale in componenti a diverse scale.
+
+Il segnale può essere ricostruito mediante la combinazione dei coefficienti di scaling e dei coefficienti wavelet:
+
+\begin{equation}
+    \boxed{
+        f(x) =
+        \frac{1}{\sqrt{M}}
+        \left(
+        \sum_k W_\varphi(j_0,k)\varphi_{j_0,k}(x)
+        +
+        \sum_{j=j_0}^{J}\sum_k
+        W_\psi(j,k)\psi_{j,k}(x)
+        \right)
+    }
+\end{equation}
+
+dove il primo termine rappresenta i \textbf{coefficienti di scaling}, o di \textbf{approssimazione}, mentre il secondo rappresenta i \textbf{coefficienti wavelet}, o di \textbf{dettaglio}.
+
+I coefficienti si ottengono proiettando il segnale sulle rispettive funzioni di base, tramite il prodotto scalare, ottenendo i coefficenti di scaling $W_\varphi(j_0,k)$:
+
+\begin{equation}
+    \boxed{
+        W_\varphi(j_0,k)
+        =
+        \frac{1}{\sqrt{M}} \sum_x f(x)\,\overline{\varphi_{j_0,k}(x)}
+    }
+\end{equation}
+
+e i coefficienti wavelet $W_\psi(j,k)$:
+
+\begin{equation}
+    \boxed{
+        W_\psi(j,k)
+        =
+        \frac{1}{\sqrt{M}} \sum_x f(x)\,\overline{\psi_{j,k}(x)}
+    }
+\end{equation}
+
+Di conseguenza:
+
+\begin{itemize}
+    \item $\varphi_{j_0,k}(x)$ è la \textbf{funzione di scala} al livello $j_0$ e nella posizione $k$;
+
+    \item $\psi_{j,k}(x)$ è la \textbf{funzione wavelet} al livello $j$ e nella posizione $k$;
+
+    \item $W_\varphi(j_0,k)$ sono i \textbf{coefficienti di scaling}, che rappresentano l'approssimazione del segnale alla risoluzione $j_0$;
+
+    \item $W_\psi(j,k)$ sono i \textbf{coefficienti wavelet}, che rappresentano i dettagli del segnale alle diverse risoluzioni.
+\end{itemize}
+
+La differenza nel numero di sommatorie deriva dal fatto che i coefficienti di scaling descrivono il segnale a una sola risoluzione, fissata dal livello $j_0$. Per questo motivo è presente solamente la sommatoria sulla posizione $k$:
+
+\begin{equation}
+    \sum_k W_\varphi(j_0,k)\varphi_{j_0,k}(x)
+\end{equation}
+
+I coefficienti wavelet, invece, descrivono i dettagli del segnale a tutte le risoluzioni comprese tra $j_0$ e $J$. Sono quindi presenti due sommatorie: una sul livello di risoluzione $j$ e una sulla posizione $k$:
+
+\begin{equation}
+    \sum_{j=j_0}^{J}\sum_k
+    W_\psi(j,k)\psi_{j,k}(x)
+\end{equation}
+
+In altre parole, la funzione di scala descrive l'\textbf{approssimazione} del segnale a un livello fissato, mentre le funzioni wavelet descrivono la \textbf{differenza tra approssimazioni a risoluzioni successive}.
+
+
+\subsubsection{Trasformata wavelet discreta 2D}
+
+La \textbf{trasformata wavelet discreta 2D (DWT 2D)} estende la DWT al caso delle immagini. 
+La trasformata viene ottenuta applicando separatamente i filtri lungo le due dimensioni
+dell'immagine, sfruttando la \textbf{separabilità} delle funzioni wavelet.
+
+L'immagine seguente mostra la semplice fase di analisi 2D della DWT, che consiste nel filtraggio e sottocampionamento dell'immagine originale $x(m,n)$ mediante i filtri di analisi $h_0(n)$ e $h_1(n)$:
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth, trim=10 0 0 0, clip]{images/wavelet_2D.png}
+\caption{Analisi 2D della DWT mediante filtraggio e sottocampionamento dell'immagine originale.}
+\end{figure}
+
+Quest'altra figura mostra la relazione tra le funzioni di scala e wavelet e i filtri utilizzati nelle fasi di analisi e sintesi:
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth, clip]{images/sintesi_analisi_wavelt.png}
+\caption{Relazione tra funzioni di scala e wavelet e filtri di analisi e sintesi.}
+\end{figure}
+
+In particolare, nella parte inferiore della figura sono rappresentate:
+
+\begin{itemize}
+    \item la \textbf{funzione di scala} $\varphi(x)$, associata alla componente a bassa frequenza;
+    
+    \item la \textbf{wavelet madre} $\psi(x)$, associata alla componente ad alta frequenza.
+\end{itemize}
+
+Nel caso 2D, le funzioni vengono combinate mediante il prodotto tra le funzioni
+nelle due dimensioni. Ad esempio, la figura mostra la funzione:
+
+\begin{equation}
+    \psi^H(x,y) = \psi(x)\varphi(y)
+\end{equation}
+
+In modo analogo si possono ottenere le altre funzioni di base 2D:
+
+\begin{equation}
+    \varphi(x,y) = \varphi(x)\varphi(y)
+\end{equation}
+
+\begin{equation}
+    \psi^V(x,y) = \varphi(x)\psi(y)
+\end{equation}
+
+\begin{equation}
+    \psi^D(x,y) = \psi(x)\psi(y)
+\end{equation}
+
+Queste combinazioni permettono di rappresentare l'immagine attraverso una componente
+di \textbf{approssimazione} e tre componenti di \textbf{dettaglio}.
+
+\paragraph{Filtri di analisi}
+
+Nella parte superiore della figura sono mostrati i filtri utilizzati nella fase di
+\textbf{analisi}. Dalla funzione di scala e dalla wavelet madre vengono costruiti
+rispettivamente un filtro passa-basso e un filtro passa-alto:
+
+\begin{equation}
+    h_0(n) = h_\varphi(-n)
+\end{equation}
+
+\begin{equation}
+    h_1(n) = h_\psi(-n)
+\end{equation}
+
+Il filtro $h_0(n)$ è il \textbf{filtro passa-basso} e permette di estrarre le
+componenti a bassa frequenza, mentre $h_1(n)$ è il \textbf{filtro passa-alto}
+e permette di estrarre le componenti ad alta frequenza.
+
+I due grafici superiori della figura mostrano i coefficienti dei due filtri di analisi:
+a sinistra il filtro passa-basso $h_0(n)$ e a destra il filtro passa-alto $h_1(n)$.\\
+
+Possiamo rappresentare la pipeline di analisi  in queso modo:
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth, clip]{images/analisi_2D.png}
+\caption{Pipeline di analisi 2D della DWT mediante filtraggio e sottocampionamento dell'immagine originale.}
+\end{figure}
+\paragraph{Filtri di sintesi}
+
+Nella parte centrale della figura sono invece mostrati i filtri utilizzati nella fase
+di \textbf{sintesi}, cioè per ricostruire l'immagine:
+
+\begin{equation}
+    g_0(n) = h_\varphi(n)
+\end{equation}
+
+\begin{equation}
+    g_1(n) = h_\psi(n)
+\end{equation}
+
+Il filtro $g_0(n)$ è associato alla ricostruzione della componente a bassa frequenza,
+mentre $g_1(n)$ è associato alla ricostruzione della componente ad alta frequenza.
+
+I due grafici centrali della figura mostrano quindi i coefficienti dei filtri di sintesi:
+a sinistra $g_0(n)$ e a destra $g_1(n)$.\\
+
+Possiamo rappresentare la pipeline di sintesi  in queso modo:
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth, clip]{images/sintesi_2D.png}
+\caption{Pipeline di sintesi 2D della DWT mediante filtraggio e sovracampionamento delle sottobande.}
+\end{figure}
+
+\paragraph{Decomposizione dell'immagine}
+
+Il diagramma nella parte superiore sinistra mostra come i filtri vengono applicati
+all'immagine nelle due dimensioni.
+
+Prima l'immagine viene filtrata e sottocampionata lungo una dimensione e successivamente
+il risultato viene nuovamente filtrato e sottocampionato lungo l'altra dimensione.
+
+Combinando il filtro passa-basso $h_0$ e il filtro passa-alto $h_1$ nelle due dimensioni
+si ottengono quattro sottobande:
+
+\begin{table}[htbp]
+    \centering
+    \footnotesize 
+    \begin{tabular}{c|cc}
+        & bassa frequenza & alta frequenza \\
+        \hline
+        bassa frequenza & LL & LH \\
+        alta frequenza & HL & HH
+    \end{tabular}
+\end{table}
+
+La sottobanda $LL$ contiene l'\textbf{approssimazione} dell'immagine, mentre
+$LH$, $HL$ e $HH$ contengono le diverse componenti di \textbf{dettaglio}.
+
+La sottobanda $LL$ può essere ulteriormente sottoposta alla stessa decomposizione,
+ottenendo una rappresentazione dell'immagine a più livelli di risoluzione.\\
+
+E' inoltre possibile applicare in maniera iterativa la decomposizione a più livelli, ottenendo una rappresentazione multirisoluzione dell'immagine. In questo caso, la sottobanda $LL$ viene ulteriormente scomposta in quattro sottobande, e il processo può essere ripetuto fino a quando l'immagine approssimazione non diventa un singolo pixel:
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth, clip]{images/analisi_2D_3x.png}
+\caption{Pipeline di analisi 2D della DWT mediante filtraggio e sottocampionamento delle sottobande iterata 3 volte.}
+\end{figure}
+
+La figura seguente mostra un'applicazione reale sul vaso di fiori:
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth, clip]{images/analisi_2D_3x_fiori.png}
+\caption{Analisi 2D della DWT applicata iterativamente 3 volte a un vaso di fiori.}
+\end{figure}
+
+\paragraph{Ricostruzione}
+
+Durante la fase di sintesi, mostrata anch'essa nel diagramma, le sottobande vengono
+prima \textbf{sovracampionate} e successivamente filtrate mediante i filtri di sintesi
+$g_0$ e $g_1$. I risultati vengono quindi ricombinati per ricostruire l'immagine originale.
+
+Con una scelta opportuna dei filtri di analisi e di sintesi è possibile ottenere la
+\textbf{perfetta ricostruzione} dell'immagine:
+
+\begin{equation}
+    \boxed{\hat{x}(m,n)=x(m,n)}
+\end{equation}
+
+La figura mostra quindi il passaggio completo:
+
+\begin{equation}
+    \boxed{
+    \begin{array}{c}
+        \text{funzione di scala/wavelet} \rightarrow \text{filtri di analisi} \rightarrow \text{sottobande} \rightarrow \\
+        \text{filtri di sintesi} \rightarrow \text{immagine ricostruita}
+    \end{array}
+    }
+\end{equation}
+
+\subsubsection{Decomposizione a più livelli usando la DWT 2D}
+Studiamo ora più in dettaglio la decomposizione a più livelli di un'immagine utilizzando la DWT 2D.\\
+
+Prendiamo come esempio un'immagine di dimensione $512\times512$ pixel che raffigura dei quadrati bianchi sfocati distanziati tra loro di una certa distanza fissata e applichiamo la DWT 2D per ottenere una rappresentazione multirisoluzione a tre livelli:
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth, clip]{images/analisi_quadrati.png}
+\caption{Analisi 2D della DWT applicata iterativamente 3 volte a un'immagine di quadrati bianchi sfocati distanziati tra loro.}
+\end{figure}
+
+\paragraph{Rimozione componenti a bassa frequenza}
+L'analisi mediante DWT 2D suddivide l'immagine in quattro sottobande, una di approssimazione e tre di dettaglio. La successiva \textbf{sintesi}, permettendo di utilizzare tutti i coefficienti, per la ricostruire di un'immagine praticamente identica all'originale.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth, trim = 0 0 0 2, clip]{images/analisi_sintesi_quadrati.png}
+\caption{Analisi e sintesi 2D della DWT applicata iterativamente 3 volte a un'immagine di quadrati bianchi sfocati distanziati tra loro.}
+\end{figure}
+
+Possiamo sfruttare la decomposizione per separare le componenti a bassa frequenza da quelle ad alta frequenza. In particolare, ponendo a zero i coefficienti dell'immagine di approssimazione, ovvero i coefficienti $W_\varphi$, nella formula di ricostruzione otteniamo:
+
+\begin{equation}
+f(x) =
+\frac{1}{\sqrt{M}}
+\left(
+\xcancel{\sum_k W_\varphi(j_0,k)\varphi_{j_0,k}(x)}
++
+\sum_{j=j_0}^{J}\sum_k
+W_\psi(j,k)\psi_{j,k}(x)
+\right).
+\end{equation}
+
+In questo modo vengono eliminate le componenti a \textbf{bassa frequenza} e vengono mantenute solamente le componenti di \textbf{alta frequenza}, che rappresentano le variazioni rapide dell'immagine.
+
+Le alte frequenze sono associate principalmente ai \textbf{dettagli e ai contorni} dell'immagine. Pertanto, ricostruendo l'immagine utilizzando solamente i coefficienti $W_\psi$, otteniamo un'immagine nella quale sono evidenziati i bordi e i dettagli ad alto contrasto.
+
+Questo comportamento è analogo a quello ottenuto applicando un \textbf{filtro passa-alto}: le variazioni lente dell'immagine vengono attenuate, mentre vengono preservate le variazioni rapide, corrispondenti principalmente ai contorni.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth, trim = 0 0 0 2, clip]{images/sintesi_alte_frequenze.png}
+\caption{Sintesi 2D della DWT applicata iterativamente 3 volte a un'immagine di quadrati bianchi sfocati distanziati tra loro, ricostruita utilizzando solamente le componenti ad alta frequenza.}
+\end{figure}
+
+\paragraph{Mantenimento componenti ad alta frequenza verticali}
+
+Analogamente, se ricostruiamo l'immagine utilizzando solamente i coefficienti di approssimazione $W_\varphi$, eliminiamo le componenti ad alta frequenza. Otteniamo così una rappresentazione contenente prevalentemente le \textbf{basse frequenze}, nella quale i dettagli fini e i contorni risultano attenuati, producendo un'immagine più \textbf{sfocata e uniforme}.\\
+
+Annullando anche i termini di edge orizzontali a tutte le scale e ricostruendo (sintesi) a partire da questi dati si isolano i soli edge verticali:
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{images/sintesi_2D_verticale.png}
+\caption{Sintesi 2D della DWT applicata iterativamente 3 volte a un'immagine di quadrati bianchi sfocati distanziati tra loro, ricostruita utilizzando solamente le componenti ad alta frequenza verticali.}
+\end{figure}
+
+\subsubsection{Analisi e sintesi nella DWT 2D}
+Rivediamo ora le fasi di analisi e sintesi della DWT 2D utilizzando le funzioni di scala e wavelet.
+
+\paragraph{Analisi}
+La fase di analisi calcola i coefficienti a partire dall'immagine originale $f(x,y)$. 
+
+Per l'\textbf{immagine approssimazione al livello $j_0$}:
+\begin{equation}
+    W_\varphi(j_0,m,n) = \frac{1}{\sqrt{MN}} \sum_{x=0}^{M-1}\sum_{y=0}^{N-1} f(x,y)\varphi_{j_0,m,n}(x,y)
+\end{equation}
+
+Per le \textbf{immagini residui}:
+\begin{equation}
+    W_\psi(j,m,n) = \frac{1}{\sqrt{MN}} \sum_{x=0}^{M-1}\sum_{y=0}^{N-1} f(x,y)\psi_{j,m,n}(x,y) \quad i=\{H,V,D\}
+\end{equation}
+
+\paragraph{Sintesi}
+La fase di sintesi permette di ricostruire l'immagine $f(x,y)$ sommando la componente di approssimazione e le componenti di dettaglio calcolate durante l'analisi:
+
+\begin{equation}
+    \begin{split}
+        f(x,y) = &\frac{1}{\sqrt{MN}} \sum_{m,n} W_\varphi(j_0,m,n)\varphi_{j_0,m,n}(x,y) + \\
+                 &\frac{1}{\sqrt{MN}} \sum_{j=j_0}^{J} \sum_{m,n} W_\psi(j,m,n)\psi_{j,m,n}(x,y)
+    \end{split}
+\end{equation}
+
+\subsubsection{Denoising}
+
+Consideriamo un'immagine medica di dimensione $512\times512$ pixel che rappresenta una risonanza magnetica (MRI) del cervello, affetta da rumore bianco additivo:
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.4\textwidth]{images/MRI_cervello.png}
+\caption{Immagine MRI del cervello affetta da rumore bianco additivo.}
+\end{figure}
+
+Applichiamo quindi una procedura di \textbf{de-noising} mediante la DWT 2D, seguendo i seguenti passaggi:
+
+\begin{enumerate}
+\item Si sceglie la funzione wavelet madre, in questo caso una \textbf{wavelet di Daubechies}.
+
+\item Si sceglie il numero di livelli di decomposizione. In questo esempio vengono utilizzati \textbf{2 livelli}:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.55\textwidth]{images/cervello_2x.png}
+    \caption{Decomposizione 2D della DWT applicata iterativamente per 2 livelli all'immagine MRI.}
+\end{figure}
+
+\item Si applica una \textbf{soglia ai coefficienti wavelet} (\textit{soft thresholding}), riducendo o annullando i coefficienti di piccola ampiezza, che sono generalmente associati al rumore.
+
+\item Si effettua la \textbf{sintesi}, ricostruendo l'immagine a partire dai coefficienti di approssimazione all'ultima scala e dai coefficienti wavelet modificati.
+
+\end{enumerate}
+
+\paragraph{Denoising con soglia elevata}
+
+Consideriamo innanzitutto una soglia elevata applicata ai coefficienti wavelet a tutte le risoluzioni. In questo modo vengono mantenuti principalmente i coefficienti di ampiezza maggiore.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.4\textwidth]{images/cervello_denoised.png}
+\caption{Immagine MRI ricostruita dopo il de-noising mediante DWT 2D con soglia elevata.}
+\end{figure}
+
+Il rumore viene notevolmente ridotto, ma vengono eliminati anche alcuni coefficienti associati ai dettagli dell'immagine, in particolare quelli relativi agli \textbf{edge}. Si ottiene quindi un'immagine più uniforme, ma con una significativa perdita di dettaglio.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]{images/cervello_pre_post.png}
+\caption{Confronto tra l'immagine MRI rumorosa e l'immagine ricostruita dopo il de-noising.}
+\end{figure}
+
+\paragraph{Denoising annullando i coefficienti alla massima risoluzione}
+
+Consideriamo ora il caso in cui vengano annullati direttamente i coefficienti wavelet relativi alla \textbf{massima risoluzione}, lasciando invariati quelli delle risoluzioni inferiori.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{images/cervello_rimozione_coeff.png}
+\caption{Immagine MRI ricostruita annullando i coefficienti wavelet alla massima risoluzione.}
+\end{figure}
+
+In questo caso viene eliminata principalmente la componente ad alta frequenza, nella quale è presente una parte significativa del rumore. L'immagine risulta quindi meno rumorosa, mantenendo però una quantità maggiore di dettagli rispetto al caso precedente.
+
+\paragraph{Denoising annullando tutti i coefficienti wavelet}
+
+Infine, consideriamo il caso limite in cui vengono annullati tutti i coefficienti wavelet delle diverse risoluzioni, mantenendo solamente i coefficienti di approssimazione.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{images/cervello_all.png}
+\caption{Immagine MRI ricostruita mantenendo solamente i coefficienti di approssimazione.}
+\end{figure}
+
+In questo caso vengono eliminate tutte le componenti di dettaglio dell'immagine. Il rumore viene fortemente ridotto, ma si verifica anche una \textbf{marcata perdita di informazione e di dettaglio}. Questo evidenzia come la scelta della soglia e dei coefficienti da modificare sia fondamentale per ottenere un buon compromesso tra \textbf{riduzione del rumore} e \textbf{conservazione dei dettagli}.
+
+\subsubsection{Pacchetti wavelet}
+
+I \textbf{pacchetti wavelet} (\textit{wavelet packets}) rappresentano un'estensione della trasformata wavelet discreta (DWT). Nella DWT 2D, ad ogni livello vengono generate quattro sottobande:
+
+$$
+LL,\qquad LH,\qquad HL,\qquad HH
+$$
+
+dove $LL$ contiene l'approssimazione dell'immagine, mentre $LH$, $HL$ e $HH$ contengono rispettivamente i dettagli nelle diverse direzioni.
+
+
+\paragraph{Decomposizione a pacchetti wavelet completa}
+
+Nella \textbf{DWT classica}, al livello successivo viene ulteriormente decomposta solamente la sottobanda di approssimazione $LL$:
+
+$$
+LL \longrightarrow LL_2,\;LH_2,\;HL_2,\;HH_2
+$$
+
+Le sottobande di dettaglio $LH$, $HL$ e $HH$ non vengono invece ulteriormente suddivise.
+
+Nei \textbf{wavelet packet}, invece, è possibile decomporre anche le sottobande di dettaglio. Ad esempio:
+
+$$
+\begin{aligned}
+LL_1 &\longrightarrow LL_2,\;LH_2,\;HL_2,\;HH_2\\
+LH_1 &\longrightarrow LL_2,\;LH_2,\;HL_2,\;HH_2\\
+HL_1 &\longrightarrow LL_2,\;LH_2,\;HL_2,\;HH_2\\
+HH_1 &\longrightarrow LL_2,\;LH_2,\;HL_2,\;HH_2
+\end{aligned}
+$$
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{images/pacchetti_wavelet.png}
+\caption{Decomposizione a più livelli mediante pacchetti wavelet.}
+\end{figure}
+
+Si ottiene così una struttura ad \textbf{albero}, nella quale ogni sottobanda può essere ulteriormente suddivisa:
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{images/pacchetti_wavelet_albero.png}
+\caption{Albero di decomposizione a più livelli mediante pacchetti wavelet.}
+\end{figure}
+
+Questo permette di ottenere una rappresentazione più dettagliata dello spettro dell'immagine, con una maggiore risoluzione in frequenza.
+
+La differenza principale può quindi essere riassunta come:
+
+$$
+\boxed{\text{DWT: si decompone solo la sottobanda }LL}
+$$
+
+$$
+\boxed{\text{Wavelet packet: si possono decomporre tutte le sottobande}}
+$$
+
+I pacchetti wavelet risultano particolarmente utili quando è necessario analizzare in modo più preciso le diverse componenti di frequenza di un'immagine, ad esempio nel \textbf{denoising}, nella classificazione e nell'analisi delle texture.
+
+\paragraph{Decomposizione a pacchetti wavelet parziale}
+Questa tecnica può essere migliorata usando una \textbf{decomposizione a pacchetti wavelet parziale}, nella quale non tutte le sottobande vengono ulteriormente decomposte, ma solo quelle che contengono informazioni significative.
+Solo alcuni coefficienti sui tre livelli vengono a loro volta decomposti usando dei criteri per valutare quali coefficienti sia opportuno
+decomporre ulteriormente: sono quelli con maggior contenuto informativo..
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]{images/pacchetti_wavelet_parziali.png}
+\caption{Albero di decomposizione a più livelli mediante pacchetti wavelet a decomposizione parziale.}
+\end{figure}
+
+\subsection{Trasformata di Fourier e wavelet}
+
+Per il principio di indeterminazione di \textbf{Heisenberg}:
+
+\begin{equation}
+\Delta t \times \Delta f \geq K
+\end{equation}
+
+esiste un limite alla precisione con cui è possibile determinare contemporaneamente la posizione temporale e la frequenza di un segnale. In altre parole, maggiore è la precisione con cui si individua una componente in frequenza, minore sarà la precisione con cui è possibile determinarne la posizione nel tempo, e viceversa.
+
+La \textbf{trasformata di Fourier}, calcolabile efficientemente tramite la \textbf{FFT (Fast Fourier Transform)}, descrive le frequenze presenti nel segnale, ma non indica quando esse si verificano. Questo è un limite soprattutto per i segnali non stazionari, nei quali il contenuto in frequenza varia nel tempo.
+
+Le \textbf{wavelet} permettono di superare questo limite attraverso un'analisi \textbf{tempo-frequenza} a \textbf{multirisoluzione}. Invece di utilizzare una risoluzione fissa, la wavelet viene scalata e traslata per analizzare il segnale a diverse scale.
+
+A \textbf{alte frequenze} vengono utilizzate wavelet più strette, ottenendo una maggiore \textbf{risoluzione temporale} e permettendo di individuare con precisione variazioni rapide e dettagli locali. A \textbf{basse frequenze} vengono invece utilizzate wavelet più larghe, ottenendo una maggiore \textbf{risoluzione frequenziale}, utile per analizzare le componenti lente del segnale.
+
+Le wavelet rispettano quindi il limite imposto dal principio di Heisenberg, ma lo \textbf{adattano alle diverse frequenze}: non è possibile ottenere contemporaneamente la massima risoluzione temporale e frequenziale, ma è possibile scegliere una risoluzione diversa a seconda della scala analizzata:
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{images/FFT_vs_wavelet.png}
+\caption{Confronto tra FFT e wavelet.}
+\end{figure}
