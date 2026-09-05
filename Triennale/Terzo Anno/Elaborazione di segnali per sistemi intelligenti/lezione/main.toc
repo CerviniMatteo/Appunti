@@ -1,62 +1,62 @@
 \babel@toc {italian}{}\relax 
 \babel@toc {italian}{}\relax 
-\contentsline {section}{\numberline {1}Segnali}{18}{section.1}%
-\contentsline {subsection}{\numberline {1.1}Classificazione dei segnali}{18}{subsection.1.1}%
-\contentsline {subsubsection}{\numberline {1.1.1}Segnali monodimensionali}{18}{subsubsection.1.1.1}%
-\contentsline {paragraph}{\numberline {1.1.1.1}Segnale acustico}{18}{paragraph.1.1.1.1}%
-\contentsline {paragraph}{\numberline {1.1.1.2}Segnale EEG - multicanale}{18}{paragraph.1.1.1.2}%
-\contentsline {subsubsection}{\numberline {1.1.2}Segnali bidimensionali}{20}{subsubsection.1.1.2}%
-\contentsline {paragraph}{\numberline {1.1.2.1}Immagine digitale in scala di grigi}{20}{paragraph.1.1.2.1}%
-\contentsline {subparagraph}{Pixel}{20}{subparagraph*.4}%
-\contentsline {paragraph}{\numberline {1.1.2.2}Immagine digitale a colori}{20}{paragraph.1.1.2.2}%
-\contentsline {subsubsection}{\numberline {1.1.3}Segnali tridimensionali}{21}{subsubsection.1.1.3}%
-\contentsline {paragraph}{\numberline {1.1.3.1}Immagini volumetriche}{21}{paragraph.1.1.3.1}%
-\contentsline {subparagraph}{Voxel}{22}{subparagraph*.7}%
-\contentsline {paragraph}{\numberline {1.1.3.2}Segnale video}{22}{paragraph.1.1.3.2}%
-\contentsline {subsection}{\numberline {1.2}Campionamento e dominio delle frequenze}{23}{subsection.1.2}%
-\contentsline {subsection}{\numberline {1.3}Caratteristiche statistiche dei segnali}{23}{subsection.1.3}%
-\contentsline {subsubsection}{\numberline {1.3.1}Valore medio}{24}{subsubsection.1.3.1}%
-\contentsline {subsubsection}{\numberline {1.3.2}Varianza e deviazione standard}{24}{subsubsection.1.3.2}%
-\contentsline {subsubsection}{\numberline {1.3.3}Ampiezza picco-picco}{25}{subsubsection.1.3.3}%
-\contentsline {subsubsection}{\numberline {1.3.4}Differenza tra ampiezza picco-picco e deviazione standard}{25}{subsubsection.1.3.4}%
-\contentsline {subsubsection}{\numberline {1.3.5}Analisi di un segnale campionato}{26}{subsubsection.1.3.5}%
-\contentsline {paragraph}{\numberline {1.3.5.1}Confronto tra due segnali}{27}{paragraph.1.3.5.1}%
-\contentsline {paragraph}{\numberline {1.3.5.2}Campionamento e quantizzazione}{27}{paragraph.1.3.5.2}%
-\contentsline {subsection}{\numberline {1.4}Segnali periodici}{28}{subsection.1.4}%
-\contentsline {subsubsection}{\numberline {1.4.1}Segnale sinusoidale}{28}{subsubsection.1.4.1}%
+\contentsline {section}{\numberline {1}Segnali}{19}{section.1}%
+\contentsline {subsection}{\numberline {1.1}Classificazione dei segnali}{19}{subsection.1.1}%
+\contentsline {subsubsection}{\numberline {1.1.1}Segnali monodimensionali}{19}{subsubsection.1.1.1}%
+\contentsline {paragraph}{\numberline {1.1.1.1}Segnale acustico}{19}{paragraph.1.1.1.1}%
+\contentsline {paragraph}{\numberline {1.1.1.2}Segnale EEG - multicanale}{19}{paragraph.1.1.1.2}%
+\contentsline {subsubsection}{\numberline {1.1.2}Segnali bidimensionali}{21}{subsubsection.1.1.2}%
+\contentsline {paragraph}{\numberline {1.1.2.1}Immagine digitale in scala di grigi}{21}{paragraph.1.1.2.1}%
+\contentsline {subparagraph}{\numberline {1.1.2.1.1}Pixel}{21}{subparagraph.1.1.2.1.1}%
+\contentsline {paragraph}{\numberline {1.1.2.2}Immagine digitale a colori}{21}{paragraph.1.1.2.2}%
+\contentsline {subsubsection}{\numberline {1.1.3}Segnali tridimensionali}{22}{subsubsection.1.1.3}%
+\contentsline {paragraph}{\numberline {1.1.3.1}Immagini volumetriche}{22}{paragraph.1.1.3.1}%
+\contentsline {subparagraph}{\numberline {1.1.3.1.1}Voxel}{23}{subparagraph.1.1.3.1.1}%
+\contentsline {paragraph}{\numberline {1.1.3.2}Segnale video}{23}{paragraph.1.1.3.2}%
+\contentsline {subsection}{\numberline {1.2}Campionamento e dominio delle frequenze}{24}{subsection.1.2}%
+\contentsline {subsection}{\numberline {1.3}Caratteristiche statistiche dei segnali}{24}{subsection.1.3}%
+\contentsline {subsubsection}{\numberline {1.3.1}Valore medio}{25}{subsubsection.1.3.1}%
+\contentsline {subsubsection}{\numberline {1.3.2}Varianza e deviazione standard}{25}{subsubsection.1.3.2}%
+\contentsline {subsubsection}{\numberline {1.3.3}Ampiezza picco-picco}{26}{subsubsection.1.3.3}%
+\contentsline {subsubsection}{\numberline {1.3.4}Differenza tra ampiezza picco-picco e deviazione standard}{26}{subsubsection.1.3.4}%
+\contentsline {subsubsection}{\numberline {1.3.5}Analisi di un segnale campionato}{27}{subsubsection.1.3.5}%
+\contentsline {paragraph}{\numberline {1.3.5.1}Confronto tra due segnali}{28}{paragraph.1.3.5.1}%
+\contentsline {paragraph}{\numberline {1.3.5.2}Campionamento e quantizzazione}{29}{paragraph.1.3.5.2}%
+\contentsline {subsection}{\numberline {1.4}Segnali periodici}{29}{subsection.1.4}%
+\contentsline {subsubsection}{\numberline {1.4.1}Segnale sinusoidale}{29}{subsubsection.1.4.1}%
 \contentsline {paragraph}{\numberline {1.4.1.1}Frequenza}{30}{paragraph.1.4.1.1}%
-\contentsline {paragraph}{\numberline {1.4.1.2}Pulsazione}{30}{paragraph.1.4.1.2}%
-\contentsline {paragraph}{\numberline {1.4.1.3}Fase}{30}{paragraph.1.4.1.3}%
-\contentsline {subsection}{\numberline {1.5}Energia e potenza dei segnali}{31}{subsection.1.5}%
-\contentsline {subsubsection}{\numberline {1.5.1}Definizioni}{31}{subsubsection.1.5.1}%
-\contentsline {subsubsection}{\numberline {1.5.2}Classificazione dei segnali in base a energia e potenza}{31}{subsubsection.1.5.2}%
+\contentsline {paragraph}{\numberline {1.4.1.2}Pulsazione}{31}{paragraph.1.4.1.2}%
+\contentsline {paragraph}{\numberline {1.4.1.3}Fase}{31}{paragraph.1.4.1.3}%
+\contentsline {subsection}{\numberline {1.5}Energia e potenza dei segnali}{32}{subsection.1.5}%
+\contentsline {subsubsection}{\numberline {1.5.1}Definizioni}{32}{subsubsection.1.5.1}%
+\contentsline {subsubsection}{\numberline {1.5.2}Classificazione dei segnali in base a energia e potenza}{32}{subsubsection.1.5.2}%
 \contentsline {paragraph}{\numberline {1.5.2.1}Segnali aperiodici}{32}{paragraph.1.5.2.1}%
-\contentsline {paragraph}{\numberline {1.5.2.2}Segnali periodici}{32}{paragraph.1.5.2.2}%
-\contentsline {subsection}{\numberline {1.6}Decibel dB}{32}{subsection.1.6}%
-\contentsline {subsection}{\numberline {1.7}Trasformazioni dei segnali}{34}{subsection.1.7}%
-\contentsline {subsubsection}{\numberline {1.7.1}Traslazione di un segnale}{34}{subsubsection.1.7.1}%
-\contentsline {paragraph}{\numberline {1.7.1.1}Traslazione in ritardo}{34}{paragraph.1.7.1.1}%
-\contentsline {paragraph}{\numberline {1.7.1.2}Traslazione in anticipo}{35}{paragraph.1.7.1.2}%
-\contentsline {subsubsection}{\numberline {1.7.2}Cambio di scala di un segnale}{35}{subsubsection.1.7.2}%
-\contentsline {subsubsection}{\numberline {1.7.3}Inversione di un segnale}{36}{subsubsection.1.7.3}%
-\contentsline {paragraph}{\numberline {1.7.3.1}Funzione pari}{36}{paragraph.1.7.3.1}%
+\contentsline {paragraph}{\numberline {1.5.2.2}Segnali periodici}{33}{paragraph.1.5.2.2}%
+\contentsline {subsection}{\numberline {1.6}Decibel dB}{33}{subsection.1.6}%
+\contentsline {subsection}{\numberline {1.7}Trasformazioni dei segnali}{35}{subsection.1.7}%
+\contentsline {subsubsection}{\numberline {1.7.1}Traslazione di un segnale}{35}{subsubsection.1.7.1}%
+\contentsline {paragraph}{\numberline {1.7.1.1}Traslazione in ritardo}{35}{paragraph.1.7.1.1}%
+\contentsline {paragraph}{\numberline {1.7.1.2}Traslazione in anticipo}{36}{paragraph.1.7.1.2}%
+\contentsline {subsubsection}{\numberline {1.7.2}Cambio di scala di un segnale}{36}{subsubsection.1.7.2}%
+\contentsline {subsubsection}{\numberline {1.7.3}Inversione di un segnale}{37}{subsubsection.1.7.3}%
+\contentsline {paragraph}{\numberline {1.7.3.1}Funzione pari}{37}{paragraph.1.7.3.1}%
 \contentsline {paragraph}{\numberline {1.7.3.2}Funzione dispari}{37}{paragraph.1.7.3.2}%
-\contentsline {subsection}{\numberline {1.8}Segnali continui notevoli}{37}{subsection.1.8}%
-\contentsline {subsubsection}{\numberline {1.8.1}Segnale a gradino unitario}{37}{subsubsection.1.8.1}%
+\contentsline {subsection}{\numberline {1.8}Segnali continui notevoli}{38}{subsection.1.8}%
+\contentsline {subsubsection}{\numberline {1.8.1}Segnale a gradino unitario}{38}{subsubsection.1.8.1}%
 \contentsline {subsubsection}{\numberline {1.8.2}Segnale a gradino traslato}{38}{subsubsection.1.8.2}%
 \contentsline {paragraph}{\numberline {1.8.2.1}Traslazione in ritardo}{38}{paragraph.1.8.2.1}%
-\contentsline {paragraph}{\numberline {1.8.2.2}Traslazione in anticipo}{38}{paragraph.1.8.2.2}%
+\contentsline {paragraph}{\numberline {1.8.2.2}Traslazione in anticipo}{39}{paragraph.1.8.2.2}%
 \contentsline {subsubsection}{\numberline {1.8.3}Impulso rettangolare unitario}{39}{subsubsection.1.8.3}%
-\contentsline {paragraph}{\numberline {1.8.3.1}Moltiplicare un segnale per una finestra temporale}{39}{paragraph.1.8.3.1}%
-\contentsline {subsection}{\numberline {1.9}Delta di Dirac e impulsi}{40}{subsection.1.9}%
-\contentsline {subsubsection}{\numberline {1.9.1}Delta di Dirac}{40}{subsubsection.1.9.1}%
+\contentsline {paragraph}{\numberline {1.8.3.1}Moltiplicare un segnale per una finestra temporale}{40}{paragraph.1.8.3.1}%
+\contentsline {subsection}{\numberline {1.9}Delta di Dirac e impulsi}{41}{subsection.1.9}%
+\contentsline {subsubsection}{\numberline {1.9.1}Delta di Dirac}{41}{subsubsection.1.9.1}%
 \contentsline {subsubsection}{\numberline {1.9.2}Delta di Kronecker o impulso unitario discreto}{42}{subsubsection.1.9.2}%
-\contentsline {paragraph}{\numberline {1.9.2.1}Traslazione della delta di Kronecker}{42}{paragraph.1.9.2.1}%
+\contentsline {paragraph}{\numberline {1.9.2.1}Traslazione della delta di Kronecker}{43}{paragraph.1.9.2.1}%
 \contentsline {subsubsection}{\numberline {1.9.3}Impulso e gradino discreto unitario}{43}{subsubsection.1.9.3}%
 \contentsline {subsubsection}{\numberline {1.9.4}Proprietà dell'impulso}{44}{subsubsection.1.9.4}%
 \contentsline {paragraph}{\numberline {1.9.4.1}Prodotto con una sequenza}{44}{paragraph.1.9.4.1}%
-\contentsline {paragraph}{\numberline {1.9.4.2}Somma di impulsi traslati}{44}{paragraph.1.9.4.2}%
-\contentsline {subsection}{\numberline {1.10}Sequenze: definizioni}{44}{subsection.1.10}%
+\contentsline {paragraph}{\numberline {1.9.4.2}Somma di impulsi traslati}{45}{paragraph.1.9.4.2}%
+\contentsline {subsection}{\numberline {1.10}Sequenze: definizioni}{45}{subsection.1.10}%
 \contentsline {subsubsection}{\numberline {1.10.1}Segnali discreti e segnali digitali}{45}{subsubsection.1.10.1}%
 \contentsline {section}{\numberline {2}Analisi delle frequenze e la trasformata di Fourier}{46}{section.2}%
 \contentsline {subsection}{\numberline {2.1}Analisi di Fourier}{46}{subsection.2.1}%
@@ -347,20 +347,20 @@
 \contentsline {paragraph}{\numberline {10.6.2.3}Modelli per la codifica e trasmissione video}{267}{paragraph.10.6.2.3}%
 \contentsline {subsection}{\numberline {10.7}Formati grafici: Raster, Vettoriale e Metaformato}{269}{subsection.10.7}%
 \contentsline {subsubsection}{\numberline {10.7.1}Tipologie di immagini}{269}{subsubsection.10.7.1}%
-\contentsline {subsubsection}{\numberline {10.7.2}Confronto: Raster vs Vettoriale}{271}{subsubsection.10.7.2}%
-\contentsline {subsection}{\numberline {10.8}Immagini raster: Campionamento, Quantizzazione e il Ruolo della Risoluzione}{271}{subsection.10.8}%
-\contentsline {subsubsection}{\numberline {10.8.1}Impatto visivo: Pixel grandi e bassa risoluzione}{272}{subsubsection.10.8.1}%
+\contentsline {subsubsection}{\numberline {10.7.2}Confronto: Raster vs Vettoriale}{270}{subsubsection.10.7.2}%
+\contentsline {subsection}{\numberline {10.8}Immagini raster: Campionamento, Quantizzazione e il Ruolo della Risoluzione}{270}{subsection.10.8}%
+\contentsline {subsubsection}{\numberline {10.8.1}Impatto visivo: Pixel grandi e bassa risoluzione}{271}{subsubsection.10.8.1}%
 \contentsline {subsubsection}{\numberline {10.8.2}Risoluzione e occupazione di memoria}{272}{subsubsection.10.8.2}%
-\contentsline {subsubsection}{\numberline {10.8.3}Sottocampionamento e impatto visivo}{273}{subsubsection.10.8.3}%
+\contentsline {subsubsection}{\numberline {10.8.3}Sottocampionamento e impatto visivo}{272}{subsubsection.10.8.3}%
 \contentsline {paragraph}{\numberline {10.8.3.1}Sottocampionamento Spaziale (Bassa Risoluzione)}{273}{paragraph.10.8.3.1}%
 \contentsline {paragraph}{\numberline {10.8.3.2}Sottocampionamento della Crominanza (\textit {Chroma Subsampling})}{273}{paragraph.10.8.3.2}%
-\contentsline {subsubsection}{\numberline {10.8.4}Cambio di Risoluzione e Ricampionamento}{274}{subsubsection.10.8.4}%
-\contentsline {paragraph}{\numberline {10.8.4.1}Risoluzione per le stampanti}{275}{paragraph.10.8.4.1}%
-\contentsline {paragraph}{\numberline {10.8.4.2}Scelta della Risoluzione di Acquisizione}{275}{paragraph.10.8.4.2}%
-\contentsline {subparagraph}{Acquisizione tramite Scanner (Ingrandimento e Calcolo)}{275}{subparagraph*.242}%
-\contentsline {subparagraph}{Esempio pratico: Scansione di una diapositiva}{275}{subparagraph*.243}%
-\contentsline {subparagraph}{Acquisizione con Fotocamera Digitale e Dimensionamento}{275}{subparagraph*.244}%
-\contentsline {subparagraph}{Valori di Risoluzione Indicativi per Destinazione}{276}{subparagraph*.245}%
+\contentsline {subsubsection}{\numberline {10.8.4}Cambio di Risoluzione e Ricampionamento}{273}{subsubsection.10.8.4}%
+\contentsline {paragraph}{\numberline {10.8.4.1}Risoluzione per le stampanti}{274}{paragraph.10.8.4.1}%
+\contentsline {paragraph}{\numberline {10.8.4.2}Scelta della Risoluzione di Acquisizione}{274}{paragraph.10.8.4.2}%
+\contentsline {subparagraph}{\numberline {10.8.4.2.1}Acquisizione tramite Scanner (Ingrandimento e Calcolo)}{274}{subparagraph.10.8.4.2.1}%
+\contentsline {subparagraph}{\numberline {10.8.4.2.2}Esempio pratico: Scansione di una diapositiva}{275}{subparagraph.10.8.4.2.2}%
+\contentsline {subparagraph}{\numberline {10.8.4.2.3}Acquisizione con Fotocamera Digitale e Dimensionamento}{275}{subparagraph.10.8.4.2.3}%
+\contentsline {subparagraph}{\numberline {10.8.4.2.4}Valori di Risoluzione Indicativi per Destinazione}{275}{subparagraph.10.8.4.2.4}%
 \contentsline {subsubsection}{\numberline {10.8.5}Quantizzazione e Profondità di Colore}{276}{subsubsection.10.8.5}%
 \contentsline {paragraph}{\numberline {10.8.5.1}Ottimizzazione tramite Palette di Colori}{277}{paragraph.10.8.5.1}%
 \contentsline {paragraph}{\numberline {10.8.5.2}Il formato GIF (\textit {Graphics Interchange Format})}{277}{paragraph.10.8.5.2}%
@@ -503,86 +503,123 @@
 \contentsline {paragraph}{\numberline {13.6.1.1}Ridondanza interpixel}{353}{paragraph.13.6.1.1}%
 \contentsline {paragraph}{\numberline {13.6.1.2}Compressione d'immagini a colori}{355}{paragraph.13.6.1.2}%
 \contentsline {paragraph}{\numberline {13.6.1.3}RLC nelle bitmap}{355}{paragraph.13.6.1.3}%
-\contentsline {subparagraph}{Lena}{356}{subparagraph*.337}%
-\contentsline {subparagraph}{Quadrato grigio uniforme}{356}{subparagraph*.339}%
+\contentsline {subparagraph}{\numberline {13.6.1.3.1}Lena}{356}{subparagraph.13.6.1.3.1}%
+\contentsline {subparagraph}{\numberline {13.6.1.3.2}Quadrato grigio uniforme}{356}{subparagraph.13.6.1.3.2}%
 \contentsline {subsubsection}{\numberline {13.6.2}Differential coding}{357}{subsubsection.13.6.2}%
 \contentsline {paragraph}{\numberline {13.6.2.1}Differential Pulse Code Modulation (DPCM) nel caso audio}{357}{paragraph.13.6.2.1}%
 \contentsline {paragraph}{\numberline {13.6.2.2}Differential coding nel caso delle immagini}{358}{paragraph.13.6.2.2}%
-\contentsline {paragraph}{\numberline {13.6.2.3}Codifica predittiva - Lossless JPEG}{359}{paragraph.13.6.2.3}%
+\contentsline {paragraph}{\numberline {13.6.2.3}Codifica predittiva - Lossless JPEG}{360}{paragraph.13.6.2.3}%
 \contentsline {subsection}{\numberline {13.7}Algoritmi lossless universali}{360}{subsection.13.7}%
-\contentsline {subsubsection}{\numberline {13.7.1}LZW(Lempel-Ziv-Welch)}{360}{subsubsection.13.7.1}%
+\contentsline {subsubsection}{\numberline {13.7.1}LZW(Lempel-Ziv-Welch)}{361}{subsubsection.13.7.1}%
 \contentsline {subsubsection}{\numberline {13.7.2}Huffman vs LZW(TIFF)}{361}{subsubsection.13.7.2}%
 \contentsline {paragraph}{\numberline {13.7.2.1}Lena compressa con Huffman}{362}{paragraph.13.7.2.1}%
 \contentsline {paragraph}{\numberline {13.7.2.2}Lena compressa con LZW}{362}{paragraph.13.7.2.2}%
 \contentsline {subsubsection}{\numberline {13.7.3}Lossless JPEG}{362}{subsubsection.13.7.3}%
-\contentsline {subsection}{\numberline {13.8}Codifica video}{363}{subsection.13.8}%
+\contentsline {subsection}{\numberline {13.8}Codifica video}{364}{subsection.13.8}%
 \contentsline {subsubsection}{\numberline {13.8.1}Codifica predittiva}{364}{subsubsection.13.8.1}%
 \contentsline {subsubsection}{\numberline {13.8.2}Predizione attraverso la stima di moto}{365}{subsubsection.13.8.2}%
 \contentsline {subsection}{\numberline {13.9}Ridondanza percettiva}{366}{subsection.13.9}%
-\contentsline {subsubsection}{\numberline {13.9.1}Ridondanza psico-uditiva}{366}{subsubsection.13.9.1}%
-\contentsline {subsubsection}{\numberline {13.9.2}Ridondanza psico-visiva}{367}{subsubsection.13.9.2}%
+\contentsline {subsubsection}{\numberline {13.9.1}Ridondanza psico-uditiva}{367}{subsubsection.13.9.1}%
+\contentsline {subsubsection}{\numberline {13.9.2}Ridondanza psico-visiva}{368}{subsubsection.13.9.2}%
 \contentsline {paragraph}{\numberline {13.9.2.1}IGS (Improved Gray Scale)}{368}{paragraph.13.9.2.1}%
-\contentsline {paragraph}{\numberline {13.9.2.2}Sottocampionamento YCbCr}{368}{paragraph.13.9.2.2}%
-\contentsline {section}{\numberline {14}Trasformata coseno e wavelet}{371}{section.14}%
-\contentsline {subsection}{\numberline {14.1}Trasformate}{372}{subsection.14.1}%
-\contentsline {subsubsection}{\numberline {14.1.1}Trasformata di Fourier discreta (DFT)}{372}{subsubsection.14.1.1}%
-\contentsline {paragraph}{\numberline {14.1.1.1}DFT 1D}{373}{paragraph.14.1.1.1}%
-\contentsline {paragraph}{\numberline {14.1.1.2}DFT 2D}{375}{paragraph.14.1.1.2}%
-\contentsline {subsubsection}{\numberline {14.1.2}Trasformata coseno discreta(DCT)}{375}{subsubsection.14.1.2}%
-\contentsline {paragraph}{\numberline {14.1.2.1}DCT 1D}{376}{paragraph.14.1.2.1}%
-\contentsline {subparagraph}{DCT a confronto}{376}{subparagraph*.365}%
-\contentsline {subparagraph}{Linearità della DCT}{377}{subparagraph*.367}%
-\contentsline {subparagraph}{Basi della DCT con $N=8$ campioni}{377}{subparagraph*.369}%
-\contentsline {paragraph}{\numberline {14.1.2.2}DCT 2D}{378}{paragraph.14.1.2.2}%
-\contentsline {subparagraph}{Basi della DCT 2D}{379}{subparagraph*.371}%
-\contentsline {subparagraph}{Basi della DCT 2D con $N=4$ campioni}{380}{subparagraph*.372}%
-\contentsline {subparagraph}{Basi della DCT 2D con $N=8$ campioni}{381}{subparagraph*.374}%
-\contentsline {subsubsection}{\numberline {14.1.3}DFT vs DCT}{382}{subsubsection.14.1.3}%
-\contentsline {subsection}{\numberline {14.2}Analisi multirisoluzione}{384}{subsection.14.2}%
-\contentsline {subsubsection}{\numberline {14.2.1}Rappresentazione Multirisoluzione (Piramide delle Immagini)}{385}{subsubsection.14.2.1}%
-\contentsline {subsubsection}{\numberline {14.2.2}Analisi o codifica per sottobande}{386}{subsubsection.14.2.2}%
-\contentsline {paragraph}{\numberline {14.2.2.1}Codifica di sottobande 1D}{387}{paragraph.14.2.2.1}%
-\contentsline {paragraph}{\numberline {14.2.2.2}Decodifica di sottobande 2D}{388}{paragraph.14.2.2.2}%
-\contentsline {paragraph}{\numberline {14.2.2.3}Codifica per sottobande 2D}{390}{paragraph.14.2.2.3}%
-\contentsline {paragraph}{\numberline {14.2.2.4}Decodifica per sottobande 2D}{391}{paragraph.14.2.2.4}%
-\contentsline {paragraph}{\numberline {14.2.2.5}Applicazioni di analisi e sintesi su immagine}{391}{paragraph.14.2.2.5}%
-\contentsline {subsubsection}{\numberline {14.2.3}Decomposizione multirisoluzione}{396}{subsubsection.14.2.3}%
-\contentsline {subsubsection}{\numberline {14.2.4}Codifica e multirisoluzione}{397}{subsubsection.14.2.4}%
-\contentsline {subsection}{\numberline {14.3}Trasformata wavelet e funzioni di scala}{398}{subsection.14.3}%
-\contentsline {subsubsection}{\numberline {14.3.1}Trasformata wavelet discreta (DWT)}{398}{subsubsection.14.3.1}%
-\contentsline {subsubsection}{\numberline {14.3.2}Trasformata wavelet discreta 2D}{399}{subsubsection.14.3.2}%
-\contentsline {paragraph}{\numberline {14.3.2.1}Filtri di analisi}{401}{paragraph.14.3.2.1}%
-\contentsline {paragraph}{\numberline {14.3.2.2}Filtri di sintesi}{402}{paragraph.14.3.2.2}%
-\contentsline {paragraph}{\numberline {14.3.2.3}Decomposizione dell'immagine}{403}{paragraph.14.3.2.3}%
-\contentsline {paragraph}{\numberline {14.3.2.4}Ricostruzione}{404}{paragraph.14.3.2.4}%
-\contentsline {subsubsection}{\numberline {14.3.3}Decomposizione a più livelli usando la DWT 2D}{404}{subsubsection.14.3.3}%
-\contentsline {paragraph}{\numberline {14.3.3.1}Rimozione componenti a bassa frequenza}{405}{paragraph.14.3.3.1}%
-\contentsline {paragraph}{\numberline {14.3.3.2}Mantenimento componenti ad alta frequenza verticali}{406}{paragraph.14.3.3.2}%
-\contentsline {subsubsection}{\numberline {14.3.4}Analisi e sintesi nella DWT 2D}{407}{subsubsection.14.3.4}%
-\contentsline {paragraph}{\numberline {14.3.4.1}Analisi}{407}{paragraph.14.3.4.1}%
-\contentsline {paragraph}{\numberline {14.3.4.2}Sintesi}{407}{paragraph.14.3.4.2}%
-\contentsline {subsubsection}{\numberline {14.3.5}Denoising}{408}{subsubsection.14.3.5}%
-\contentsline {paragraph}{\numberline {14.3.5.1}Denoising con soglia elevata}{409}{paragraph.14.3.5.1}%
-\contentsline {paragraph}{\numberline {14.3.5.2}Denoising annullando i coefficienti alla massima risoluzione}{410}{paragraph.14.3.5.2}%
-\contentsline {paragraph}{\numberline {14.3.5.3}Denoising annullando tutti i coefficienti wavelet}{410}{paragraph.14.3.5.3}%
-\contentsline {subsubsection}{\numberline {14.3.6}Pacchetti wavelet}{411}{subsubsection.14.3.6}%
-\contentsline {paragraph}{\numberline {14.3.6.1}Decomposizione a pacchetti wavelet completa}{412}{paragraph.14.3.6.1}%
-\contentsline {paragraph}{\numberline {14.3.6.2}Decomposizione a pacchetti wavelet parziale}{413}{paragraph.14.3.6.2}%
-\contentsline {subsection}{\numberline {14.4}Trasformata di Fourier e wavelet}{414}{subsection.14.4}%
-\contentsline {section}{\numberline {15}Compressione con trasformate e analisi della qualità}{415}{section.15}%
-\contentsline {subsection}{\numberline {15.1}Compressione lossy e error-free}{415}{subsection.15.1}%
-\contentsline {subsubsection}{\numberline {15.1.1}Compressione error-free}{415}{subsubsection.15.1.1}%
-\contentsline {subsubsection}{\numberline {15.1.2}Compressione lossy}{416}{subsubsection.15.1.2}%
-\contentsline {subsection}{\numberline {15.2}Codifica con trasformate}{416}{subsection.15.2}%
-\contentsline {subsubsection}{\numberline {15.2.1}Criteri di fedeltà oggettiva}{419}{subsubsection.15.2.1}%
-\contentsline {subsubsection}{\numberline {15.2.2}Confronoto tra valutazione oggettiva e psicovisuale}{420}{subsubsection.15.2.2}%
-\contentsline {subsubsection}{\numberline {15.2.3}Confronto codifiche con trasformate}{421}{subsubsection.15.2.3}%
-\contentsline {subsubsection}{\numberline {15.2.4}Confronto delle performance tra le varie trasformate}{422}{subsubsection.15.2.4}%
-\contentsline {paragraph}{\numberline {15.2.4.1}Compressione DCT}{423}{paragraph.15.2.4.1}%
-\contentsline {paragraph}{\numberline {15.2.4.2}Compressione JPEG}{424}{paragraph.15.2.4.2}%
-\contentsline {subsubsection}{\numberline {15.2.5}Compressione wavelet}{425}{subsubsection.15.2.5}%
-\contentsline {paragraph}{\numberline {15.2.5.1}Confronto tra DCT e DWT}{426}{paragraph.15.2.5.1}%
-\contentsline {paragraph}{\numberline {15.2.5.2}JPEG2000}{427}{paragraph.15.2.5.2}%
-\contentsline {paragraph}{\numberline {15.2.5.3}Degradazione JPEG2000}{427}{paragraph.15.2.5.3}%
-\contentsline {paragraph}{\numberline {15.2.5.4}Confronto tra DWT di Haar e Daubechies}{428}{paragraph.15.2.5.4}%
-\contentsline {section}{\numberline {16}JPEG}{430}{section.16}%
+\contentsline {paragraph}{\numberline {13.9.2.2}Sottocampionamento YCbCr}{369}{paragraph.13.9.2.2}%
+\contentsline {section}{\numberline {14}Trasformata coseno e wavelet}{372}{section.14}%
+\contentsline {subsection}{\numberline {14.1}Trasformate}{373}{subsection.14.1}%
+\contentsline {subsubsection}{\numberline {14.1.1}Trasformata di Fourier discreta (DFT)}{373}{subsubsection.14.1.1}%
+\contentsline {paragraph}{\numberline {14.1.1.1}DFT 1D}{374}{paragraph.14.1.1.1}%
+\contentsline {paragraph}{\numberline {14.1.1.2}DFT 2D}{376}{paragraph.14.1.1.2}%
+\contentsline {subsubsection}{\numberline {14.1.2}Trasformata coseno discreta(DCT)}{376}{subsubsection.14.1.2}%
+\contentsline {paragraph}{\numberline {14.1.2.1}DCT 1D}{377}{paragraph.14.1.2.1}%
+\contentsline {subparagraph}{\numberline {14.1.2.1.1}DCT a confronto}{377}{subparagraph.14.1.2.1.1}%
+\contentsline {subparagraph}{\numberline {14.1.2.1.2}Linearità della DCT}{378}{subparagraph.14.1.2.1.2}%
+\contentsline {subparagraph}{\numberline {14.1.2.1.3}Basi della DCT con $N=8$ campioni}{379}{subparagraph.14.1.2.1.3}%
+\contentsline {paragraph}{\numberline {14.1.2.2}DCT 2D}{379}{paragraph.14.1.2.2}%
+\contentsline {subparagraph}{\numberline {14.1.2.2.1}Basi della DCT 2D}{380}{subparagraph.14.1.2.2.1}%
+\contentsline {subparagraph}{\numberline {14.1.2.2.2}Basi della DCT 2D con $N=4$ campioni}{381}{subparagraph.14.1.2.2.2}%
+\contentsline {subparagraph}{\numberline {14.1.2.2.3}Basi della DCT 2D con $N=8$ campioni}{382}{subparagraph.14.1.2.2.3}%
+\contentsline {subsubsection}{\numberline {14.1.3}DFT vs DCT}{383}{subsubsection.14.1.3}%
+\contentsline {subsection}{\numberline {14.2}Analisi multirisoluzione}{386}{subsection.14.2}%
+\contentsline {subsubsection}{\numberline {14.2.1}Rappresentazione Multirisoluzione (Piramide delle Immagini)}{387}{subsubsection.14.2.1}%
+\contentsline {subsubsection}{\numberline {14.2.2}Analisi o codifica per sottobande}{388}{subsubsection.14.2.2}%
+\contentsline {paragraph}{\numberline {14.2.2.1}Codifica di sottobande 1D}{389}{paragraph.14.2.2.1}%
+\contentsline {paragraph}{\numberline {14.2.2.2}Decodifica di sottobande 2D}{390}{paragraph.14.2.2.2}%
+\contentsline {paragraph}{\numberline {14.2.2.3}Codifica per sottobande 2D}{392}{paragraph.14.2.2.3}%
+\contentsline {paragraph}{\numberline {14.2.2.4}Decodifica per sottobande 2D}{393}{paragraph.14.2.2.4}%
+\contentsline {paragraph}{\numberline {14.2.2.5}Applicazioni di analisi e sintesi su immagine}{393}{paragraph.14.2.2.5}%
+\contentsline {subsubsection}{\numberline {14.2.3}Decomposizione multirisoluzione}{398}{subsubsection.14.2.3}%
+\contentsline {subsubsection}{\numberline {14.2.4}Codifica e multirisoluzione}{399}{subsubsection.14.2.4}%
+\contentsline {subsection}{\numberline {14.3}Trasformata wavelet e funzioni di scala}{400}{subsection.14.3}%
+\contentsline {subsubsection}{\numberline {14.3.1}Trasformata wavelet discreta (DWT)}{400}{subsubsection.14.3.1}%
+\contentsline {subsubsection}{\numberline {14.3.2}Trasformata wavelet discreta 2D}{401}{subsubsection.14.3.2}%
+\contentsline {paragraph}{\numberline {14.3.2.1}Filtri di analisi}{403}{paragraph.14.3.2.1}%
+\contentsline {paragraph}{\numberline {14.3.2.2}Filtri di sintesi}{404}{paragraph.14.3.2.2}%
+\contentsline {paragraph}{\numberline {14.3.2.3}Decomposizione dell'immagine}{405}{paragraph.14.3.2.3}%
+\contentsline {paragraph}{\numberline {14.3.2.4}Ricostruzione}{406}{paragraph.14.3.2.4}%
+\contentsline {subsubsection}{\numberline {14.3.3}Decomposizione a più livelli usando la DWT 2D}{406}{subsubsection.14.3.3}%
+\contentsline {paragraph}{\numberline {14.3.3.1}Rimozione componenti a bassa frequenza}{407}{paragraph.14.3.3.1}%
+\contentsline {paragraph}{\numberline {14.3.3.2}Mantenimento componenti ad alta frequenza verticali}{408}{paragraph.14.3.3.2}%
+\contentsline {subsubsection}{\numberline {14.3.4}Analisi e sintesi nella DWT 2D}{409}{subsubsection.14.3.4}%
+\contentsline {paragraph}{\numberline {14.3.4.1}Analisi}{409}{paragraph.14.3.4.1}%
+\contentsline {paragraph}{\numberline {14.3.4.2}Sintesi}{409}{paragraph.14.3.4.2}%
+\contentsline {subsubsection}{\numberline {14.3.5}Denoising}{410}{subsubsection.14.3.5}%
+\contentsline {paragraph}{\numberline {14.3.5.1}Denoising con soglia elevata}{411}{paragraph.14.3.5.1}%
+\contentsline {paragraph}{\numberline {14.3.5.2}Denoising annullando i coefficienti alla massima risoluzione}{412}{paragraph.14.3.5.2}%
+\contentsline {paragraph}{\numberline {14.3.5.3}Denoising annullando tutti i coefficienti wavelet}{412}{paragraph.14.3.5.3}%
+\contentsline {subsubsection}{\numberline {14.3.6}Pacchetti wavelet}{413}{subsubsection.14.3.6}%
+\contentsline {paragraph}{\numberline {14.3.6.1}Decomposizione a pacchetti wavelet completa}{414}{paragraph.14.3.6.1}%
+\contentsline {paragraph}{\numberline {14.3.6.2}Decomposizione a pacchetti wavelet parziale}{415}{paragraph.14.3.6.2}%
+\contentsline {subsection}{\numberline {14.4}Trasformata di Fourier e wavelet}{416}{subsection.14.4}%
+\contentsline {section}{\numberline {15}Compressione con trasformate e analisi della qualità}{417}{section.15}%
+\contentsline {subsection}{\numberline {15.1}Compressione lossy e error-free}{417}{subsection.15.1}%
+\contentsline {subsubsection}{\numberline {15.1.1}Compressione error-free}{417}{subsubsection.15.1.1}%
+\contentsline {subsubsection}{\numberline {15.1.2}Compressione lossy}{418}{subsubsection.15.1.2}%
+\contentsline {subsection}{\numberline {15.2}Codifica con trasformate}{418}{subsection.15.2}%
+\contentsline {subsubsection}{\numberline {15.2.1}Criteri di fedeltà oggettiva}{421}{subsubsection.15.2.1}%
+\contentsline {subsubsection}{\numberline {15.2.2}Confronoto tra valutazione oggettiva e psicovisuale}{422}{subsubsection.15.2.2}%
+\contentsline {subsubsection}{\numberline {15.2.3}Confronto codifiche con trasformate}{423}{subsubsection.15.2.3}%
+\contentsline {subsubsection}{\numberline {15.2.4}Confronto delle performance tra le varie trasformate}{424}{subsubsection.15.2.4}%
+\contentsline {paragraph}{\numberline {15.2.4.1}Compressione DCT}{425}{paragraph.15.2.4.1}%
+\contentsline {paragraph}{\numberline {15.2.4.2}Compressione JPEG}{426}{paragraph.15.2.4.2}%
+\contentsline {subsubsection}{\numberline {15.2.5}Compressione wavelet}{427}{subsubsection.15.2.5}%
+\contentsline {paragraph}{\numberline {15.2.5.1}Confronto tra DCT e DWT}{428}{paragraph.15.2.5.1}%
+\contentsline {paragraph}{\numberline {15.2.5.2}JPEG2000}{429}{paragraph.15.2.5.2}%
+\contentsline {paragraph}{\numberline {15.2.5.3}Degradazione JPEG2000}{429}{paragraph.15.2.5.3}%
+\contentsline {paragraph}{\numberline {15.2.5.4}Confronto tra DWT di Haar e Daubechies}{430}{paragraph.15.2.5.4}%
+\contentsline {section}{\numberline {16}JPEG (Joint Photographic Experts Group)}{432}{section.16}%
+\contentsline {subsection}{\numberline {16.1}Pipeline JPEG}{432}{subsection.16.1}%
+\contentsline {subsubsection}{\numberline {16.1.1}Conversione dello spazio colore}{433}{subsubsection.16.1.1}%
+\contentsline {paragraph}{\numberline {16.1.1.1}Motivazione della conversione}{433}{paragraph.16.1.1.1}%
+\contentsline {paragraph}{\numberline {16.1.1.2}Sottocampionamento della crominanza}{433}{paragraph.16.1.1.2}%
+\contentsline {subsubsection}{\numberline {16.1.2}Suddivisione in blocchi 8 x 8}{434}{subsubsection.16.1.2}%
+\contentsline {subsubsection}{\numberline {16.1.3}Analisi in frequenza tramite la DCT}{434}{subsubsection.16.1.3}%
+\contentsline {paragraph}{\numberline {16.1.3.1}Coefficienti DCT}{435}{paragraph.16.1.3.1}%
+\contentsline {paragraph}{\numberline {16.1.3.2}Quantizzazione dei coefficienti DCT}{436}{paragraph.16.1.3.2}%
+\contentsline {paragraph}{\numberline {16.1.3.3}Applicazione della DCT e della quantizzazione a blocchi di Lena}{437}{paragraph.16.1.3.3}%
+\contentsline {subparagraph}{\numberline {16.1.3.3.1}Applicazione della DCT a una regione smooth}{437}{subparagraph.16.1.3.3.1}%
+\contentsline {subparagraph}{\numberline {16.1.3.3.2}Applicazione della DCT a una regione con texture}{438}{subparagraph.16.1.3.3.2}%
+\contentsline {subparagraph}{\numberline {16.1.3.3.3}Confronto delle tabelle di valutazione dell'errore di quantizzazione}{440}{subparagraph.16.1.3.3.3}%
+\contentsline {paragraph}{\numberline {16.1.3.4}Analisi DCT al variare del numero di coefficienti conservati}{441}{paragraph.16.1.3.4}%
+\contentsline {subsubsection}{\numberline {16.1.4}Mapping dei coefficienti della DCT}{442}{subsubsection.16.1.4}%
+\contentsline {paragraph}{\numberline {16.1.4.1}Mapping dei coefficienti DC}{442}{paragraph.16.1.4.1}%
+\contentsline {paragraph}{\numberline {16.1.4.2}Mapping dei coefficienti AC}{442}{paragraph.16.1.4.2}%
+\contentsline {subsubsection}{\numberline {16.1.5}Codifica entropica a lunghezza variabile}{443}{subsubsection.16.1.5}%
+\contentsline {subsection}{\numberline {16.2}Codifica sequenziale vs progressiva}{444}{subsection.16.2}%
+\contentsline {subsubsection}{\numberline {16.2.1}Codifica sequenziale}{444}{subsubsection.16.2.1}%
+\contentsline {subsubsection}{\numberline {16.2.2}Codifica progressiva}{444}{subsubsection.16.2.2}%
+\contentsline {subsection}{\numberline {16.3}Prestazioni media JPEG}{445}{subsection.16.3}%
+\contentsline {subsubsection}{\numberline {16.3.1}Compressione frutta}{446}{subsubsection.16.3.1}%
+\contentsline {subsubsection}{\numberline {16.3.2}Compressione burattino}{446}{subsubsection.16.3.2}%
+\contentsline {subsubsection}{\numberline {16.3.3}Compressione dolci}{447}{subsubsection.16.3.3}%
+\contentsline {subsection}{\numberline {16.4}JPEG 2000}{448}{subsection.16.4}%
+\contentsline {subsubsection}{\numberline {16.4.1}Conventional compression method (JPEG)}{448}{subsubsection.16.4.1}%
+\contentsline {subsubsection}{\numberline {16.4.2}Novità di JPEG 2000}{449}{subsubsection.16.4.2}%
+\contentsline {subsubsection}{\numberline {16.4.3}Confronto tra i metodi di compressione JPEG e JPEG 2000}{450}{subsubsection.16.4.3}%
+\contentsline {paragraph}{\numberline {16.4.3.1}Compressione di un mandrillo}{450}{paragraph.16.4.3.1}%
+\contentsline {paragraph}{\numberline {16.4.3.2}Compressione di un albero di ciliego}{451}{paragraph.16.4.3.2}%
+\contentsline {paragraph}{\numberline {16.4.3.3}Compressione di un clown}{452}{paragraph.16.4.3.3}%
+\contentsline {subsubsection}{\numberline {16.4.4}Compressione JPEG 2000 al variare dei pit per pixel}{454}{subsubsection.16.4.4}%
+\contentsline {paragraph}{\numberline {16.4.4.1}Compressione a 0.125 bpp}{454}{paragraph.16.4.4.1}%
+\contentsline {paragraph}{\numberline {16.4.4.2}Compressione a 0.250 bpp}{455}{paragraph.16.4.4.2}%
+\contentsline {paragraph}{\numberline {16.4.4.3}Compressione a 0.5 bpp}{455}{paragraph.16.4.4.3}%
+\contentsline {paragraph}{\numberline {16.4.4.4}Compressione a 0.25pbb con Regione di Interesse (ROI) a 0.75pbb}{456}{paragraph.16.4.4.4}%
+\contentsline {section}{\numberline {17}Formati}{457}{section.17}%

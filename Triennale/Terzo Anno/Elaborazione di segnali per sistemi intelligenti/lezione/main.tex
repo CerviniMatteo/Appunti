@@ -70,12 +70,16 @@
                 {0.5ex}%
                 {\normalfont\normalsize\bfseries}}
 
+\renewcommand\subparagraph{\@startsection{subparagraph}{5}{0pt}% 
+                {1.5ex \@plus .5ex \@minus .2ex}% 
+                {0.5ex}% 
+                {\normalfont\normalsize\bfseries}}
 \makeatother
 
 \setlength{\parindent}{0pt}
 
-\setcounter{secnumdepth}{4}
-\setcounter{tocdepth}{4}
+\setcounter{secnumdepth}{5}
+\setcounter{tocdepth}{5}
 
 \title{Elaborazione di segnali per sistemi intelligenti}
 
@@ -116,4 +120,6 @@
 \input{Compressione_analisi_qualità.tex}
 \clearpage
 \input{JPEG}
+\clearpage
+\input{Formati.tex}
 \end{document}

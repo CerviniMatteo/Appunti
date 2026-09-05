@@ -1,1 +1,618 @@
-\section{JPEG}
+\section{JPEG (Joint Photographic Experts Group)}
+
+Il \textbf{JPEG} è uno standard per la memorizzazione e la compressione di immagini fotografiche, sia a colori sia a toni di grigio. Permette di ottenere un'elevata compressione con una degradazione della qualità generalmente accettabile, adottando una \textbf{compressione lossy}.
+
+JPEG è uno standard \textbf{flessibile} che definisce diverse possibili elaborazioni da applicare all'immagine, alcune delle quali possono essere omesse. Fornisce infatti principalmente delle linee guida per la compressione, mentre definisce in modo rigoroso il formato dei dati e le modalità necessarie per la \textbf{decompressione}.
+
+In altre parole, lo standard non specifica esattamente come debba essere effettuata la compressione, ma stabilisce quali regole devono essere rispettate affinché i dati prodotti possano essere correttamente decodificati.
+
+JPEG si diffuse rapidamente soprattutto con lo sviluppo di \textbf{Internet}, dove la riduzione delle dimensioni delle immagini era fondamentale per velocizzarne la trasmissione.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{images/pipeline_JPEG.png}
+    \caption{Pipeline di compressione JPEG}
+\end{figure}
+
+\subsection{Pipeline JPEG}
+La pipeline di compressione JPEG è costituita da una serie di passaggi che trasformano l'immagine originale in un flusso di dati compresso.
+\subsubsection{Conversione dello spazio colore}
+JPEG effettua come primo passaggio effettua una conversione dello spazio colore da \textbf{RGB}.
+
+\paragraph{Motivazione della conversione}
+La compressione JPEG sfrutta una caratteristica del sistema visivo umano: siamo \textbf{più sensibili alle variazioni di luminanza} rispetto alle variazioni di crominanza. È quindi possibile applicare una \textbf{quantizzazione più grossolana alle componenti di crominanza}, riducendo ulteriormente la quantità di dati senza introdurre una perdita di qualità percettivamente significativa.
+
+In questo modo viene eliminata parte della \textbf{ridondanza psicovisiva}, introducendo una compressione \textbf{lossy}.
+
+Prima della compressione, l'immagine viene convertita dallo spazio \textbf{RGB} a uno spazio colore che separa la luminanza dalle due componenti di crominanza, come \textbf{YUV}, \textbf{YIQ} o \textbf{YCbCr}. Nel caso di JPEG viene utilizzato lo spazio \textbf{YCbCr}, particolarmente adatto alla compressione poiché consente di trattare separatamente luminanza e crominanza.
+
+\paragraph{Sottocampionamento della crominanza}
+
+JPEG può utilizzare il \textbf{sottocampionamento della crominanza} con rapporto \textbf{4:2:0}. In questo caso, la componente di luminanza \(Y\) mantiene la risoluzione originale, mentre le componenti di crominanza \(Cb\) e \(Cr\) vengono campionate a \textbf{metà della risoluzione sia orizzontalmente sia verticalmente}.
+
+Pertanto, rispetto a \(Y\), ciascuna componente \(Cb\) e \(Cr\) contiene circa \textbf{un quarto dei campioni}, riducendo significativamente la quantità di dati da memorizzare.\\
+
+Le dimensioni dell'immagine possono essere ridotte sottocampionando esclusivamente le \textbf{componenti cromatiche} \(Cb\) e \(Cr\):
+
+\begin{enumerate}
+\item \textbf{4:2:2}: si calcola la media tra coppie di pixel cromatici adiacenti, dimezzando la risoluzione di \(Cb\) e \(Cr\) nella direzione orizzontale. Si ottiene una riduzione delle dimensioni dei dati di circa il \textbf{30\%}.
+
+\item \textbf{4:2:0}: oltre alla riduzione orizzontale, si dimezza anche la risoluzione verticale delle componenti cromatiche. In questo modo \(Cb\) e \(Cr\) hanno un quarto dei campioni rispetto alla risoluzione originale, ottenendo una riduzione delle dimensioni dei dati di circa il \textbf{50\%}.
+
+\end{enumerate}
+
+La riduzione è possibile perché il sistema visivo umano è meno sensibile alle variazioni di \textbf{crominanza} rispetto a quelle di \textbf{luminanza}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{images/RGB_YCbCr.png}
+    \caption{Conversione dello spazio colore da RGB a YCbCr}
+\end{figure}
+
+Questa conversione e la conseguente quantizzazione delle componenti
+cromatiche è opzionale. 
+
+\subsubsection{Suddivisione in blocchi 8 x 8}
+Ciascun canale dell'immagine, ad esempio (Y), (Cb) e (Cr), viene suddiviso in \textbf{blocchi di \(8\times 8\) pixel}.
+
+La suddivisione in blocchi è necessaria per applicare, a ciascun blocco, la \textbf{trasformata discreta del coseno (DCT)} e la successiva \textbf{quantizzazione}, che costituiscono le principali fasi della compressione JPEG.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{images/blocking.png}
+    \caption{Applicazione della fase di divisione in blocchi n $\times$ ndell'immagine.}
+\end{figure}
+
+\subsubsection{Analisi in frequenza tramite la DCT}
+
+Nel JPEG viene utilizzata la \textbf{trasformata discreta del coseno (DCT)}, applicata separatamente a ciascun blocco \(8\times8\) di pixel.
+
+La DCT trasforma i valori dei pixel \(f(x,y)\), rappresentati nel dominio spaziale, in un insieme di \textbf{coefficienti DCT} \(F(u,v)\), che rappresentano il contributo delle diverse frequenze spaziali presenti nel blocco.
+
+La trasformata è definita come:
+
+\begin{equation}
+F(u,v) =
+\alpha(u)\alpha(v)
+\sum_{x=0}^{7}\sum_{y=0}^{7}
+f(x,y)
+\cos\left[\frac{(2x+1)u\pi}{16}\right]
+\cos\left[\frac{(2y+1)v\pi}{16}\right]
+\end{equation}
+
+con
+
+\begin{equation}
+\alpha(k)=
+\begin{cases}
+\frac{1}{\sqrt{8}}, & k=0\\[4pt]
+\frac{1}{2}, & k>0
+\end{cases}
+\end{equation}
+
+I coefficienti \(F(u,v)\) rappresentano quindi l'ampiezza delle diverse \textbf{frequenze spaziali}: il coefficiente \(F(0,0)\), detto \textbf{coefficiente DC}, rappresenta il valore medio del blocco, mentre all'aumentare di \(u\) e \(v\) aumentano le frequenze spaziali rappresentate.
+
+La DCT non introduce perdita di informazione: la perdita viene introdotta nella fase successiva, attraverso la \textbf{quantizzazione} dei coefficienti.
+
+\paragraph{Coefficienti DCT}
+Per ogni canale dell'immagine, a ciascun blocco di \(8\times8\) pixel nel \textbf{dominio spaziale} corrisponde un blocco di \(8\times8\) coefficienti nel \textbf{dominio delle frequenze}.
+
+I coefficienti sono organizzati in modo che quelli nella zona \textbf{in alto a sinistra} rappresentino le \textbf{basse frequenze spaziali}, mentre procedendo verso il \textbf{basso a destra} si trovano frequenze sempre più elevate, associate alle variazioni rapide e quindi ai \textbf{dettagli fini dell'immagine}.
+
+In particolare, il coefficiente \(F(0,0)\), situato nell'angolo in alto a sinistra, è il \textbf{coefficiente DC} (componente continua) ed è legato al \textbf{valore medio dei pixel} del blocco \(8\times8\). Gli altri coefficienti rappresentano invece le diverse componenti di frequenza spaziale del blocco:
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{images/coeff_DCT.png}
+\caption{Coefficienti DCT.}
+\end{figure}
+
+\paragraph{Quantizzazione dei coefficienti DCT}
+
+La \textbf{quantizzazione} è la fase in cui viene introdotta la perdita di informazione nella compressione JPEG. Si utilizza una \textbf{quantization table} \(Q(u,v)\), i cui valori vengono utilizzati per quantizzare i coefficienti DCT:
+
+\begin{equation}
+\hat{F}(u,v) =
+\operatorname{round}\left(
+\frac{F(u,v)}{Q(u,v)}
+\right)
+\end{equation}
+
+I coefficienti DCT vengono quindi divisi per i corrispondenti valori della matrice di quantizzazione e arrotondati all'intero più vicino. Valori elevati di \(Q(u,v)\) producono una quantizzazione più grossolana e possono portare all'eliminazione di informazioni.
+
+La matrice di quantizzazione assegna generalmente valori più piccoli alle \textbf{basse frequenze} e valori più elevati alle \textbf{alte frequenze}, poiché queste ultime sono meno importanti dal punto di vista percettivo.
+
+Una possibile matrice di quantizzazione standard è riportata in figura:
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{images/tabella_coeff_DCT.png}
+\caption{Esempio di matrice di quantizzazione JPEG.}
+\end{figure}
+
+Le matrici di quantizzazione sono state progettate sulla base di \textbf{studi psicovisivi}, con l'obiettivo di ottenere un buon compromesso tra \textbf{riduzione dei dati} e \textbf{qualità visiva}.
+
+È inoltre possibile utilizzare \textbf{tabelle di quantizzazione personalizzate}, modificando il compromesso tra qualità dell'immagine e rapporto di compressione.\\
+
+Poiché i valori della tabella di quantizzazione sono generalmente elevati, i coefficienti quantizzati risultano significativamente più piccoli rispetto ai coefficienti DCT originali e presentano una \textbf{varianza inferiore}. Questo facilita le successive operazioni di \textbf{codifica entropica}, poiché aumenta la presenza di valori piccoli e di zeri.
+
+Il \textbf{rapporto di compressione} può essere modificato riscalando i valori della tabella di quantizzazione. Un fattore di scala maggiore produce una quantizzazione più grossolana e quindi una maggiore compressione, a fronte di una maggiore perdita di qualità. Questo fattore è generalmente associato al \textbf{Quality Factor (QF)} della compressione JPEG.
+
+In fase di decodifica, i coefficienti vengono \textbf{dequantizzati} moltiplicando ciascun coefficiente quantizzato per il corrispondente elemento della tabella di quantizzazione:
+
+\begin{equation}
+\tilde{F}(u,v) = \hat{F}(u,v) \cdot Q(u,v)
+\end{equation}
+
+La dequantizzazione non permette di recuperare esattamente i coefficienti originali, poiché l'arrotondamento effettuato durante la quantizzazione ha comportato una \textbf{perdita irreversibile di informazione}.
+
+\paragraph{Applicazione della DCT e della quantizzazione a blocchi di Lena}
+Prendiamo l'immagine di Lena e scegliamo un blocco \(8\times8\) di pixel appartenente a una regione smooth (cioè con variazioni di intensità molto ridotte) e un blocco \(8\times8\) di pixel appartenente a una regione con texture (cioè con variazioni di intensità molto elevate). Applichiamo la DCT e la quantizzazione a entrambi i blocchi e confrontiamo i risultati.
+
+\subparagraph{Applicazione della DCT a una regione smooth}
+Prendiamo l'immagine di Lena e scegliamo un blocco \(8\times8\) di pixel appartenente a una regione \textbf{smooth} (cioè con variazioni di intensità molto ridotte):
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.4\textwidth]{images/lena_blocchetto.png}
+\caption{Blocco \(8\times8\) di Lena in una regione smooth.}
+\end{figure}
+e estraiamo i valori dei pixel \(f(x,y)\) del blocco:
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.5\textwidth]{images/lena_blocco_smooth.png}
+\caption{Valori dei pixel del blocco \(8\times8\) di Lena in una regione smooth.}
+\end{figure}
+e applichiamo la DCT al blocco, ottenendo i coefficienti \(F(u,v)\),
+scegliamo la matrice di quantizzazione standard \(Q(u,v)\) in quanto stiamo lavorando in scala di grigio e calcoliamo i coefficienti quantizzati \(\hat{F}(u,v)\):
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{images/lena_blocco_quant.png}
+\caption{Valori dei pixel quantizzati.}
+\end{figure}
+I coefficienti quantizzati sono ottenuti arrotondando i coefficienti DCT al valore intero più vicino. I coefficienti di ampiezza ridotta, soprattutto quelli associati alle \textbf{alte frequenze}, tendono quindi ad essere arrotondati a zero.
+
+Di conseguenza, dopo la quantizzazione, molti coefficienti risultano nulli e i coefficienti diversi da zero si concentrano prevalentemente nella regione \textbf{in alto a sinistra} della matrice, corrispondente alle basse frequenze. Questo rende la rappresentazione più adatta alle successive tecniche di codifica e consente di ottenere una maggiore compressione.
+successivamente, ai coefficienti quantizzati viene applicata la IDCT per ottenere i valori dei pixel ricostruiti \(\tilde{f}(x,y)\), sui quali inoltre calcoliamo l'errore di quantizzazione \(e(x,y)\) tra i valori originali e quelli ricostruiti:
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{images/lena_blocco_err.png}
+\caption{Errore di quantizzazione.}
+\end{figure}
+
+\subparagraph{Applicazione della DCT a una regione con texture}
+Prendiamo l'immagine di Lena e scegliamo un altro blocco \(8\times8\) di pixel appartenente a una regione con \textbf{texture} (cioè con variazioni di intensità molto ridotte):
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.4\textwidth]{images/lena_texture.png}\caption{Blocco \(8\times8\) di Lena in una regione con texture.}
+\end{figure}
+e estraiamo i valori dei pixel \(f(x,y)\) del blocco:
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.5\textwidth]{images/lena_texture_pixel.png}
+\caption{Valori dei pixel del blocco \(8\times8\) di Lena in una regione con texture.}
+\end{figure}
+e applichiamo la DCT al blocco, ottenendo i coefficienti \(F(u,v)\),
+scegliamo la matrice di quantizzazione standard \(Q(u,v)\) in quanto stiamo lavorando in scala di grigio e calcoliamo i coefficienti quantizzati \(\hat{F}(u,v)\):
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{images/lena_blocco_quant_smooth.png}
+\caption{Valori dei pixel quantizzati.}
+\end{figure}
+successivamente, ai coefficienti quantizzati viene applicata la IDCT per ottenere i valori dei pixel ricostruiti \(\tilde{f}(x,y)\), sui quali inoltre calcoliamo l'errore di quantizzazione \(e(x,y)\) tra i valori originali e quelli ricostruiti:
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{images/lena_texture_err.png}
+\caption{Errore di quantizzazione.}
+\end{figure}
+
+Ovviamente a parità di tabella di quantizzazione si introduce una
+maggior perdita in zone a più alta frequenza.
+
+\subparagraph{Confronto delle tabelle di valutazione dell'errore di quantizzazione}
+Confrontando le due tabelle di errore $\epsilon(i,j) = f(i,j) - \tilde{f}(i,j)$, emerge una chiara differenza legata al contenuto in frequenza dei due blocchi $8 \times 8$ analizzati.
+
+Gli errori di ricostruzione della regione smooth sono molto bassi, con valori che oscillano prevalentemente tra -6 e +8. In una zona uniforme, l'energia dell'immagine è concentrata quasi totalmente nelle basse frequenze. La quantizzazione preserva bene queste basse frequenze, azzerando le alte frequenze che erano già vicine a zero. Di conseguenza, la perdita di informazione è minima.
+
+\vspace{0.5cm}
+
+\noindent\textbf{Matrice di errore $\epsilon(i,j)$:}
+\begin{figure}[H]
+    \centering
+    \footnotesize
+    \[
+    \begin{bmatrix}
+         1 &  6 & -2 &  2 &  7 & -3 & -2 & -1 \\
+        -1 &  4 &  2 & -4 &  1 & -1 & -2 & -3 \\
+         0 & -3 & -2 & -5 &  5 & -2 &  2 & -5 \\
+        -2 & -3 & -4 & -3 & -1 & -4 &  4 &  8 \\
+         0 &  4 & -2 & -1 & -1 & -1 &  5 & -2 \\
+         0 &  0 &  1 &  3 &  8 &  4 &  6 & -2 \\
+         1 & -2 &  0 &  5 &  1 &  1 &  4 & -6 \\
+         3 & -4 &  0 &  6 & -2 & -2 &  2 &  2
+    \end{bmatrix}
+    \]
+\end{figure}
+Nella zona con texture, i dettagli sono molto più complessi. Gli errori di ricostruzione sono significativamente più alti, presentando picchi che arrivano fino a -49 e +44. Una zona ricca di dettagli come i capelli presenta variazioni brusche, il che si traduce in una forte presenza di alte frequenze.
+
+\vspace{0.5cm}
+\noindent\textbf{Matrice di errore $\epsilon(i,j)$:}
+\[
+\footnotesize
+\begin{bmatrix}
+  0 &  10 &  -6 & -24 &  25 & -16 &   4 &  11 \\
+  0 &  -1 &  11 &   4 & -15 &  27 &  -6 & -31 \\
+  2 & -14 &  24 & -23 &  -4 & -11 &  -3 &  29 \\
+  4 &  16 & -24 &  20 &  24 &   1 &  11 & -49 \\
+-12 &  13 & -27 &  -7 &  -8 & -18 &  12 &  23 \\
+ -3 &   0 &  16 &  -2 & -20 &  21 &   0 &  -1 \\
+  5 & -12 &   6 &  27 &  -3 &   2 &  14 & -37 \\
+  6 &   5 &  -6 &  -9 &   6 &  14 & -47 &  44
+\end{bmatrix}
+\]
+
+Le tabelle di quantizzazione standard sono infatti progettate per comprimere in modo molto più aggressivo i coefficienti ad alta frequenza, tagliando i dettagli visivi meno percepibili ma generando un errore di ricostruzione molto più elevato rispetto alle zone uniformi.
+
+\paragraph{Analisi DCT al variare del numero di coefficienti conservati}
+Prendiamo un'immagine di riferimento, ad esempio l'immagine di Saturno, e applichiamo la DCT a blocchi $8\times8$ e la quantizzazione. Successivamente, ricostruiamo l'immagine mantenendo un numero variabile di coefficienti non nulli, partendo dai coefficienti a bassa frequenza (in alto a sinistra) e azzerando progressivamente quelli ad alta frequenza (in basso a destra).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{images/saturno.png}
+    \caption{Effetti della compressione DCT in base al numero di coefficienti conservati.}
+    \label{fig:compressione_saturno}
+\end{figure}
+
+L'immagine illustra gli effetti della compressione basata sulla trasformata in blocchi $8 \times 8$ su un'immagine originale di Saturno, mostrando come la qualità visiva vari in funzione del numero di coefficienti conservati. Nella seconda riga, le griglie $8 \times 8$ indicano in bianco i coefficienti mantenuti (diversi da zero) e in nero quelli azzerati, evidenziando una selezione progressiva che parte dalle basse frequenze (in alto a sinistra). La terza riga presenta le corrispondenti versioni compresse dell'immagine, che passano da una forte quadrettatura iniziale a un risultato visivamente più fedele; si ottiene una qualità "abbastanza buona" mantenendo solo 16 coefficienti non nulli (l'ultimo caso a destra). Infine, l'ultima riga mostra le immagini di errore, calcolate come differenza tra la versione compressa e l'originale, confermando che all'aumentare dei coefficienti preservati l'errore di ricostruzione si riduce drasticamente.
+
+\subsubsection{Mapping dei coefficienti della DCT}
+Il tipo di mapping impiegato si differenzia per la componente continua, indicata come DC, e per le componenti variabili, indicate con AC, dei coefficienti superstiti dopo la quantizzazione.
+
+\paragraph{Mapping dei coefficienti DC}
+Il coefficiente DC rappresenta il valore medio del blocco $8 \times 8$ e viene codificato in modo differente rispetto ai coefficienti AC. In particolare, il coefficiente DC di ciascun blocco viene codificato usando Differential Pulse Code Modulation (DPCM), che sfrutta la correlazione tra i blocchi adiacenti. Invece di codificare il valore assoluto del coefficiente DC, si codifica la differenza tra il coefficiente DC del blocco corrente e quello del blocco precedente. Questo approccio riduce la quantità di dati da trasmettere, poiché le differenze tra i coefficienti DC di blocchi adiacenti tendono a essere piccole.
+Sul valore DC di ciascun blocco viene invece applicata una tecnica
+DPCM (differential pulse code modulation). Poichè esiste una
+relazione statistica nelle immagini tra le componenti DC di blocchi
+adiacenti, è possibile codificare la componente DC di un blocco
+come differenza rispetto al valore del blocco precedente:
+\begin{equation}
+    \text{Delta}_k = DC(0,0)_k - DC(0,0)_{k-1}
+\end{equation}
+
+\paragraph{Mapping dei coefficienti AC}
+Le componenti AC vengono ordinate tramite una lettura a Zig-Zag.
+
+Il vettore 1x63 risultante contiene sequenze di valori nulli che rendono
+particolarmente efficace l’impiego di una tecnica Run Length Encoding RLE:
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{images/vettore_ac.png}
+    \caption{Vettore dei coefficienti AC dopo la lettura a Zig-Zag.}
+\end{figure} 
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{images/lettura_zig_zag.png}    \caption{Lettura a Zig-Zag dei coefficienti AC.}
+\end{figure} 
+
+\subsubsection{Codifica entropica a lunghezza variabile}
+
+L'ultima codifica applicata ai dati è una codifica a lunghezza di codice
+variabile (\textbf{Variable Length Encoding, VLE}). I dati vengono
+suddivisi in "parole" (stringhe di bit), per le quali viene analizzata
+la frequenza statistica di apparizione. A ciascuna parola viene quindi
+assegnato un codice di lunghezza variabile in funzione della sua
+frequenza: vengono utilizzati codici più brevi per le parole più
+frequenti e codici più lunghi per quelle meno frequenti.
+
+La probabilità di occorrenza della parola k-esima è:
+\begin{equation}
+    p_r(r_k) = \frac{n_k}{n}
+\end{equation}
+e il numero medio di bit necessari per rappresentare le parole è:
+\begin{equation}
+    L_{avg}= \sum_{k=0}^{K-1} l(r_k)p_r(r_k)
+\end{equation}
+dove $p_i$ è la probabilità di apparizione della parola $i$ e $l_i$ è la
+lunghezza del codice ad essa assegnato.
+
+In questo modo il numero medio di bit necessari per rappresentare i dati
+si riduce, ottenendo una codifica più efficiente.
+
+\subsection{Codifica sequenziale vs progressiva}
+JPEG supporta diverse modalità di organizzazione e trasmissione dei
+coefficienti. Le principali sono la \textbf{codifica sequenziale} e la
+\textbf{codifica progressiva}.
+
+\subsubsection{Codifica sequenziale}
+
+Nella \textbf{codifica sequenziale}, i blocchi DCT vengono codificati e
+trasmessi uno dopo l'altro, seguendo l'ordine di scansione dell'immagine.
+Nel caso di immagini a colori, le diverse componenti di colore possono
+essere alternate tra loro mediante \textbf{interleaving}.
+
+Durante la ricezione, il decodificatore può ricostruire progressivamente
+l'immagine man mano che i dati vengono ricevuti. Questo permette, ad
+esempio, di visualizzare le prime parti dell'immagine prima che sia stato
+completato il trasferimento dell'intero file, caratteristica utile in
+presenza di canali di comunicazione lenti:
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.35\textwidth]{images/codifica_sequenziale.png}    
+
+    \includegraphics[width=0.35\textwidth]{images/farfalla_cod.png}    
+    \caption{Codifica sequenziale dei coefficienti DC di una farfalla.}
+\end{figure}
+
+\subsubsection{Codifica progressiva}
+
+Nella \textbf{codifica progressiva}, l'immagine viene trasmessa in più
+scansioni successive, permettendo al decodificatore di costruire
+progressivamente la qualità dell'immagine.
+
+Sono possibili diverse modalità, tra cui:
+
+\begin{itemize}
+    \item \textbf{Spectral Selection}: vengono trasmessi inizialmente
+    alcuni coefficienti DCT, generalmente quelli a bassa frequenza, e
+    successivamente quelli a frequenza più elevata;
+    
+    \item \textbf{Successive Approximation}: vengono trasmessi
+    progressivamente i bit dei coefficienti, a partire dai più
+    significativi;
+    
+    \item \textbf{Combinazione}: le due tecniche possono essere utilizzate
+    congiuntamente.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.35\textwidth]{images/codifica_progressiva.png}    
+
+    \includegraphics[width=0.35\textwidth]{images/farfalla_cod.png}    
+    \caption{Codifica progressiva dei coefficienti DC di una farfalla.}
+\end{figure}
+
+Il principale vantaggio della codifica progressiva è che il decodificatore
+può visualizzare rapidamente un'\textbf{anteprima dell'immagine} a qualità
+ridotta, che viene successivamente raffinata con la ricezione delle
+scansioni successive.
+
+\subsection{Prestazioni media JPEG}
+Per misurare il livello di compressione di un'immagine si possono
+utilizzare principalmente due grandezze: il \textbf{rapporto di
+compressione} e il numero di \textbf{bit per pixel (bpp)}.
+
+Il rapporto di compressione è definito come:
+\begin{equation}
+    C = \frac{n_{\text{bit, originale}}}
+             {n_{\text{bit, compresso}}}
+\end{equation}
+
+Un valore maggiore di $C$ indica una compressione maggiore.
+
+Un'altra misura è il numero di bit utilizzati mediamente per ogni pixel.
+
+Pertanto, a parità di dimensione dell'immagine, un valore di bpp più
+basso corrisponde a una maggiore compressione.
+
+A parità di $C$ o di bpp, tuttavia, il livello di qualità ottenuto può
+variare in funzione dell'immagine e dei parametri di quantizzazione.
+In particolare, il fattore di qualità $q$ utilizzato dal codificatore
+JPEG non determina direttamente un unico valore di $C$ o di bpp:
+immagini diverse possono produrre rapporti di compressione differenti
+anche utilizzando lo stesso $q$.
+
+Analizziamo ora delle immagini campione con grandezza comune di 1153KB
+e coefficienti di quantizzazione q=15.
+\subsubsection{Compressione frutta}
+
+Comprimiamo un'immagine di frutta con JPEG, ottenendo un rapporto di compressione pari a $51$ e una dimensione di $22.5,\mathrm{KB}$:
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth, trim = 140 0 0 0, clip]{images/fragola_prestazione.png}
+\caption{Prestazioni di JPEG su un'immagine di frutta.}
+\end{figure}
+
+Possiamo osservare una forte riduzione della dimensione dell'immagine, che passa da $1153,\mathrm{KB}$ a $22.5,\mathrm{KB}$, con un rapporto di compressione pari a $51$.
+
+Rispetto ad altre immagini, la scena presenta una maggiore quantità di dettagli e variazioni di colore e, di conseguenza, una minore correlazione tra pixel. Queste caratteristiche rendono più difficile la compressione, che risulta quindi meno efficace rispetto a immagini caratterizzate da ampie aree uniformi.
+
+\subsubsection{Compressione burattino}
+
+Comprimiamo un'immagine di un burattino con JPEG, ottenendo un rapporto di compressione pari a $87$ e una dimensione di $13.3,\mathrm{KB}$:
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth, trim = 140 0 0 0, clip]{images/burattino_prestazione.png}
+\caption{Prestazioni di JPEG su un'immagine di un burattino.}
+\end{figure}
+
+Possiamo osservare una maggiore riduzione della dimensione rispetto all'immagine di frutta, passando da $1153,\mathrm{KB}$ a $13.3,\mathrm{KB}$, con un rapporto di compressione pari a $87$.
+
+Questo risultato è dovuto principalmente alla presenza di ampie zone di colore uniforme e di una minore quantità di dettagli. I pixel presentano quindi una maggiore correlazione e possono essere rappresentati con un numero inferiore di coefficienti significativi. Di conseguenza, la compressione JPEG risulta più efficace.
+
+\subsubsection{Compressione dolci}
+
+Comprimiamo un'immagine di dolci con JPEG, ottenendo un rapporto di compressione pari a $37$ e una dimensione di $30.6,\mathrm{KB}$:
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth, trim = 140 0 0 0, clip]{images/dolci_prestazione.png}
+\caption{Prestazioni di JPEG su un'immagine di dolci.}
+\end{figure}
+
+In questo caso, il rapporto di compressione è inferiore rispetto alle altre immagini, pari a $37$, con una dimensione finale di $30.6,\mathrm{KB}$.
+
+L'immagine presenta numerose variazioni di colore e di forma e non contiene ampie aree uniformi. Di conseguenza, i pixel risultano meno correlati tra loro e sono necessari più coefficienti per rappresentare i dettagli dell'immagine. La compressione JPEG risulta quindi meno efficace rispetto a immagini caratterizzate da aree più uniformi e da una maggiore correlazione spaziale.
+
+
+\subsection{JPEG 2000}
+JPEG2000 è uno standard di compressione delle immagini sviluppato per superare alcune limitazioni del formato JPEG convenzionale. Utilizza la trasformata wavelet discreta (DWT) invece della DCT, consentendo una compressione più efficiente e una migliore qualità dell'immagine a parità di dimensione del file.\\
+
+Usa una decomposizione Wavelet a 3 livelli:
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]{images/JPEG_2000.png}
+\caption{Decomposizione Wavelet a 3 livelli di JPEG 2000.}
+\end{figure}
+
+\subsubsection{Conventional compression method (JPEG)}
+Nel metodo di compressione JPEG convenzionale, l'immagine originale viene codificata in un singolo bit-stream per generare un'unica immagine decodificata in output.
+
+\textbf{Vantaggi}
+\begin{itemize}
+    \item Bassa complessità
+    \item Efficienza di compressione
+\end{itemize}
+
+\textbf{Svantaggi}
+\begin{itemize}
+    \item Singola risoluzione
+    \item Singola qualità
+    \item No regione di interesse
+    \item Blocking artifacts
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]{images/bit_stream_JPEG.png}
+\caption{Bit-stream generato dal metodo di compressione JPEG convenzionale.}
+\end{figure}
+
+\subsubsection{Novità di JPEG 2000}
+Nel formato JPEG 2000, la codifica in bit-stream è molto più flessibile e permette di estrarre l'immagine secondo diverse varianti a seconda delle necessità.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\node[anchor=south west, inner sep=0] (img)
+{\includegraphics[width=0.7\textwidth]{images/bit_stream_JPEG_2000.png}};
+
+    \node[
+        anchor=north west,
+        align=left,
+        fill=white,
+        fill opacity=0.9,
+        text opacity=1,
+        rounded corners,
+        inner sep=6pt
+    ] at ([xshift=8pt,yshift=-8pt]img.north west) {
+        \parbox{0.4\textwidth}{
+        \textbf{Vantaggi}
+        \begin{itemize}
+            \item Diverse risoluzioni
+            \item Diverse qualità
+            \item Regione di interesse
+            \item Nessun blocking artifact
+        \end{itemize}
+        }
+    };
+\end{tikzpicture}
+\caption{Bit-stream generato dal metodo di compressione JPEG 2000.}
+
+\end{figure}
+
+\subsubsection{Confronto tra i metodi di compressione JPEG e JPEG 2000}
+Osserviamo diverse immagini compresse con i due metodi, confrontando le dimensioni dei file e la qualità visiva.
+\paragraph{Compressione di un mandrillo}
+Prendiamo un'immagine di riferimento di un mandrillo:
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.5\textwidth]{images/mandrillo_colori.png}
+\caption{43Immagine di riferimento.}
+\end{figure}
+e comprimiamola con JPEG e JPEG 2000, mantenendo la stessa dimensione del file per entrambi i metodi, prima a 2bpp:
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{images/mandrillo_2bpp.png}
+\caption{Immagine di riferimento compressa a 2bpp.}
+\end{figure}
+e poi a 0.5bpp:
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{images/mandrillo_0.5bpp.png}
+\caption{Immagine di riferimento compressa a 0.5bpp.}
+\end{figure}
+
+come osserviamo JPEG standard riporta molti artefatti di tipo quadrettatura rispetto a JPEG2000 che mantiene una qualità visiva migliore a parità di dimensione del file. In particolare, a 0.5bpp, JPEG standard mostra una perdita significativa di dettagli e un aumento degli artefatti, mentre JPEG 2000 riesce a preservare meglio le caratteristiche dell'immagine originale. A parità di compressione dove JPEG mostra la quadrettatura, JPEG2000 in caso mostra una piccola sfocatura che non compromette la qualità visiva dell'immagine.
+
+\paragraph{Compressione di un albero di ciliego}
+Prendiamo un'immagine di riferimento di un albero di ciliegio:
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]{images/albero_JPEG.png}\caption{Immagine di riferimento.}
+\end{figure}
+e come scritto, la comprimiamo prima a 0.75 bpp e poi a 0.25 bpp, e notiamo come nuovamente sopratutto sul cielo sullo sfondo, JPEG standard mostra artefatti di quadrettatura molto evidenti e distribuiti e perdita di dettagli, mentre JPEG 2000 mantiene una qualità visiva più alta, con meno artefatti e una migliore conservazione dei dettagli dell'immagine originale.
+
+\paragraph{Compressione di un clown}
+Prendiamo un'immagine di riferimento di un clown con molti cambi di colori e forme e con una risoluzione e qualità iniziale molto bassa:
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]{images/clown_JPEG.png}
+\caption{Immagine di riferimento.}
+\end{figure}
+analizzando la compressione a 0.4bpp, JPEG mostra artefatti di quadrettatura molto evidenti e una perdita di dettagli significativa, mentre JPEG 2000 mostra una alta sfocatura, tuttavia l'immagine complessiva risulta più fedele all'originale e con meno artefatti visivi. \\
+
+Adesso prendiamo l'immagine originale a 24bpp che riporta l'intera scena e non lo zoom sul clown:
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.5\textwidth]{images/sala_giochi.png}
+\caption{Immagine di riferimento.}
+\end{figure}
+e comprimiamola a 0.4bpp:
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.5\textwidth]{images/sala_giochi_JPEG.png}
+\caption{Sala giochi compressa a 0.4bpp con JPEG standard.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.5\textwidth]{images/sala_giochi_JPEG_2000.png}
+\caption{Sala giochi compressa a 0.4bpp con JPEG 2000.}
+\end{figure}
+dove ora l'immagine complessiva, compreso il clown, risultano a più alta qualità in quanto lo zoom dell'analisi precedente ha riportato una perdita di qualità visiva maggiore rispetto all'immagine complessiva. In questo caso, JPEG standard mostra ancora artefatti di quadrettatura e una perdita di dettagli significativa, mentre JPEG 2000 mantiene una qualità visiva più alta, con meno artefatti e una migliore conservazione dei dettagli dell'immagine originale. In poche parole, i risultati sono equivalenti a quelli ottenuti con lo zoom sul clown, ma la qualità visiva complessiva risulta più alta in quanto l'immagine complessiva non è stata ingrandita e quindi non ha perso dettagli visivi.
+
+\subsubsection{Compressione JPEG 2000 al variare dei pit per pixel}
+Prendiamo un'immagine di riferimento gia compressa a 1bpp di una bambina cinese:
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{images/bambina_cinese.png}
+\caption{Bambina cinese compressa a 1bpp.}
+\end{figure}
+e comprimiamola con JPEG 2000 a diverse risoluzioni, variando il numero di bit per pixel (bpp) e osservando gli effetti sulla qualità visiva dell'immagine compressa.
+
+\paragraph{Compressione a 0.125 bpp}
+Comprimendo a 0.125 bpp, l'immagine risulta visibilmente più sfocata rispetto all'originale, con una perdita di dettagli significativi, ma senza artefatti di quadrettatura evidenti. La qualità complessiva è accettabile per alcune applicazioni, ma non per altre che richiedono maggiore nitidezza:
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{images/bambina_cinese_0.125.png}
+\caption{Bambina cinese compressa a 0.125bpp.}
+\end{figure}
+
+\paragraph{Compressione a 0.250 bpp}
+Comprimendo a 0.250 bpp, l'immagine sfocata solamente in prossimita dello sfondo, gia sfocato in partenza, e in prossimità di bocca e occhi, ma la qualità complessiva risulta accettabile. La perdita di dettagli è meno evidente rispetto alla compressione a 0.125 bpp, e l'immagine appare più nitida e definita:
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{images/bambina_cinese_0.250.png}
+\caption{Bambina cinese compressa a 0.250bpp.}
+\end{figure}
+
+\paragraph{Compressione a 0.5 bpp}
+Comprimendo a 0.5 bpp, l'immagine è leggermetne sfocata, ma la qualità complessiva è buona. I dettagli sono ben conservati e l'immagine appare nitida e definita, con una perdita di qualità minima rispetto all'originale, in caso di allontanamento dell'immagine, la perdita di dettagli è minima e l'immagine appare nitida e definita:
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{images/bambina_cinese_0.5.png}
+\caption{Bambina cinese compressa a 0.500bpp.}
+\end{figure}
+
+\paragraph{Compressione a 0.25pbb con Regione di Interesse (ROI) a 0.75pbb}
+
+JPEG 2000 consente di comprimere l'immagine complessiva a $0.25,\mathrm{bpp}$, mantenendo una qualità maggiore nella \textbf{Regione di Interesse (ROI)}, che può essere compressa a $0.75,\mathrm{bpp}$:
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{images/bambina_cinese_0.25.png}
+\caption{Bambina cinese compressa a 0.250bpp.}
+\end{figure}
+In questo modo, le aree meno importanti dell'immagine vengono compresse maggiormente, mentre alla ROI vengono assegnati più bit per pixel e quindi una qualità superiore.\\
+
+Osservando l'immagine compressa interamente a 0.25 bpp, notiamo che le differenze con quella con ROI compressa a 0.75 bpp sono localizzate intorno al naso, bocca e occhi, ma sono completamente trascurabili e non compromettono la qualità visiva complessiva dell'immagine. In questo caso, la compressione JPEG 2000 con ROI consente di ottenere un buon compromesso tra dimensione del file e qualità visiva, preservando i dettagli più importanti dell'immagine.

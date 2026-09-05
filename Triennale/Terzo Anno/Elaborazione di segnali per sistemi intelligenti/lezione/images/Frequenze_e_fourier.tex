@@ -1,0 +1,4090 @@
+\section{Analisi delle frequenze e la trasformata di Fourier}
+
+Introduciamo il concetto di frequenza e la trasformata di Fourier,
+strumenti fondamentali per l'analisi dei segnali.
+
+La frequenza rappresenta il numero di oscillazioni che un segnale compie
+nell'unità di tempo ed è misurata in Hertz (Hz).
+
+La trasformata di Fourier consente di scomporre un segnale nelle sue
+componenti sinusoidali, ciascuna caratterizzata da una determinata
+frequenza, ampiezza e fase, facilitando così l'analisi del suo contenuto
+spettrale.
+
+\subsection{Analisi di Fourier}
+
+L'analisi di Fourier è una tecnica matematica che permette di rappresentare
+un segnale come somma di sinusoidi di diverse frequenze, ampiezze e fasi.
+
+Nel caso dei segnali periodici si utilizza la serie di Fourier, mentre per i
+segnali non periodici si utilizza la trasformata di Fourier. Affinché la
+trasformata esista, il segnale deve soddisfare opportune condizioni di
+integrabilità.
+
+L'analisi di Fourier permette di passare dal dominio del tempo (o dello
+spazio) al dominio della frequenza, ottenendo una rappresentazione che
+evidenzia il contributo delle diverse componenti armoniche che costituiscono
+il segnale.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{images/spazio_frequenza.png}
+    \caption{Rappresentazione di un segnale nel dominio del tempo e della frequenza.}
+\end{figure}
+
+L'obiettivo dell'analisi in frequenza è studiare il contributo di ciascuna
+componente sinusoidale alla formazione del segnale complessivo.
+
+Nel dominio della frequenza le componenti sono ordinate dalla frequenza più
+bassa alla più alta. La componente a frequenza nulla ($f = 0$), detta
+\textbf{componente continua (DC)}, rappresenta il valore medio del segnale.
+Le altre componenti descrivono invece le variazioni del segnale attorno a
+tale valore medio.
+
+L'importanza di una determinata frequenza è rappresentata dall'ampiezza della
+relativa componente spettrale: maggiore è l'ampiezza, maggiore è il contributo
+di quella frequenza alla ricostruzione del segnale.
+
+In molti segnali reali gran parte dell'energia è concentrata nelle basse
+frequenze, mentre le componenti ad alta frequenza descrivono variazioni più
+rapide e dettagli fini. Tuttavia, questo comportamento non costituisce una
+regola generale e dipende dalla natura del segnale analizzato.
+
+\subsection{Alte e basse frequenze nelle immagini}
+
+Il concetto di frequenza non si applica solamente ai segnali nel tempo, ma
+anche alle immagini. In questo caso si parla di \textbf{frequenze spaziali},
+che descrivono quanto rapidamente varia l'intensità dei pixel nello spazio.
+
+Le \textbf{basse frequenze} rappresentano variazioni lente e graduali dei
+colori e della luminosità. Esse descrivono la struttura generale
+dell'immagine, le forme principali e le superfici uniformi.
+
+Le \textbf{alte frequenze}, invece, corrispondono a variazioni molto rapide
+tra pixel adiacenti e descrivono dettagli fini, bordi, texture e piccoli
+particolari.
+
+% ------------------------------------------------------------------
+% IMMAGINE 1: BOA / TANICA
+% ------------------------------------------------------------------
+\subsubsection{Immagine: Tanica su Superficie Acquatica}
+\begin{itemize}
+    \item \textbf{Basse Frequenze (Predominanti):} Corrispondono alle ampie superfici uniformi dell'acqua scura e ai blocchi cromatici omogenei dei due oggetti gialli. Rappresentano la struttura globale, la luminanza media e lo sfondo della scena.
+    \item \textbf{Alte Frequenze:} Localizzate in corrispondenza dei contorni netti delle taniche, del riflesso speculare sull'acqua, delle sottili increspature della superficie marina e del filo/sagola pendente in basso a destra.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{images/tanica.png}
+    \caption{Immagine di una tanica su superficie acquatica, con evidenza delle componenti a basse e alte frequenze.}
+\end{figure}
+
+% ------------------------------------------------------------------
+% IMMAGINE 2: FOGLIA DI PALMA
+% ------------------------------------------------------------------
+\subsubsection{Immagine: Ventaglio di Foglia di Palma}
+\begin{itemize}
+    \item \textbf{Basse Frequenze:} Determinate dalla tonalit\`a generale di verde e dalla variazione graduale di illuminazione che attraversa la foglia dal centro verso la periferia.
+    \item \textbf{Alte Frequenze (Periodiche e Strutturate):} Presentano una forte \textbf{periodicit\`a spaziale}. I rapidi passaggi di contrasto tra luce e ombra prodotti dai segmenti pieghettati e dalle nervature generano componenti ad alta frequenza molto marcate, orientate prevalentemente in direzione ortogonale allo sviluppo delle venature.
+\end{itemize}
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.3\textwidth]{images/foglia.png}
+    \caption{Immagine di una foglia di palma, con evidenza delle componenti a basse e alte frequenze.}
+\end{figure}
+
+
+% ------------------------------------------------------------------
+% IMMAGINE 3: PELUCHE COLORATI
+% ------------------------------------------------------------------
+\subsubsection{Immagine: Vetrina con Peluche e Cuscini}
+\begin{itemize}
+    \item \textbf{Basse Frequenze:} Limitate ai volumi di base e alle campiture di colore uniforme dei singoli orsetti (blu, verde, giallo, rosso, viola).
+    \item \textbf{Alte Frequenze (Dominanti):} La scena presenta un'elevata \textbf{complessit\`a e variabilit\`a spaziale}. L'elevato numero di bordi, i dettagli dei pupazzi, le pieghe dei tessuti, le trame dei cuscini e i punti luce decorativi generano una ricca concentrazione di alte frequenze distribuite in tutte le direzioni.
+\end{itemize}
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth, trim=16 0 16 0, clip]{images/peluche.png}
+    \caption{Immagine di una vetrina con peluche e cuscini, con evidenza delle componenti a basse e alte frequenze.}
+\end{figure}
+
+
+% ------------------------------------------------------------------
+% IMMAGINE 4: EDIFICI URBANI
+% ------------------------------------------------------------------
+\subsubsection{Immagine: Facciata di Edifici con Portici e Balconi}
+\begin{itemize}
+    \item \textbf{Basse Frequenze:} Presenti nelle grandi superfici piane delle pareti e degli intonaci dei palazzi, che rappresentano le componenti a variazione lenta dell'immagine.
+    \item \textbf{Alte Frequenze (Orientate):} Fortemente \textbf{orientate lungo le direzioni cartesiane} (verticale e orizzontale). Sviluppate dai dettagli geometrici come i bordi delle finestre, i listelli delle persiane, le ringhiere in ferro battuto, i lampioncini e gli archi del porticato.
+\end{itemize}
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{images/muri.png}
+    \caption{Immagine di una facciata di edifici con portici e balconi, con evidenza delle componenti a basse e alte frequenze.}
+\end{figure}
+
+\subsection{Rappresentazione in serie di Fourier}
+
+Ogni funzione periodica a quadrato sommabile (ovvero con energia finita
+nell'intervallo di un periodo) può essere rappresentata come una somma infinita
+di funzioni seno e coseno, ovvero come combinazione di funzioni armoniche.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{images/comb_arm.png}
+    \caption{Esempio di combinazione di funzioni armoniche per ottenere un segnale periodico}
+\end{figure}
+
+Questa rappresentazione prende il nome di \textbf{serie di Fourier} e permette
+di scomporre un segnale periodico nelle sue componenti fondamentali in frequenza.
+
+\subsection{Serie di Fourier}
+
+La serie di Fourier permette di rappresentare un segnale periodico continuo
+come somma delle sue componenti armoniche, ovvero come combinazione di funzioni
+seno e coseno a diverse frequenze.
+
+\subsubsection{Definizione della Serie di Fourier}
+
+Consideriamo un segnale periodico $f(x)$ avente periodo $N$. La serie di Fourier
+in forma trigonometrica è definita come:
+
+\begin{equation}
+f(x) = \frac{a_0}{2} +
+\sum_{k=1}^{\infty}
+\left[
+a_k \cos\left(\frac{2\pi}{N}kx\right)
++
+b_k \sin\left(\frac{2\pi}{N}kx\right)
+\right]
+\label{eq:serie_fourier}
+\end{equation}
+
+dove $a_0$, $a_k$ e $b_k$ sono i coefficienti di Fourier che determinano
+il peso delle componenti armoniche del segnale, mentre $k$ rappresenta
+l'indice dell'armonica considerata.
+
+Confrontando questa espressione con quella di un generico segnale sinusoidale:
+
+\begin{equation}
+A(t)=A_{med}\cos(2\pi ft+\phi)
+\end{equation}
+
+si osserva che la frequenza fondamentale del segnale è:
+
+\begin{equation}
+f_0=\frac{1}{N}
+\end{equation}
+
+dove $N$ rappresenta il periodo del segnale.
+
+Le componenti armoniche hanno frequenze multiple della frequenza fondamentale:
+
+\begin{equation}
+f_k=k\cdot f_0=k\cdot\frac{1}{N}
+\end{equation}
+
+dove $k$ indica l'ordine dell'armonica e determina il numero di oscillazioni
+presenti all'interno del periodo del segnale.
+
+Di conseguenza possiamo riscrivere la serie di Fourier in termini della
+frequenza fondamentale:
+
+\begin{equation}
+f(x) = \frac{a_0}{2} +
+\sum_{k=1}^{\infty}
+\left[
+a_k \cos(2\pi f_0kx)
++
+b_k \sin(2\pi f_0kx)
+\right]
+\end{equation}
+
+
+\begin{figure}
+    \centering
+    \begin{minipage}{0.55\textwidth}
+        \centering
+        \includegraphics[width=\textwidth, trim=0 5 0 0, clip]{images/periodo.png}
+    \end{minipage}%
+    \hfill
+    {\color{red}$\Rightarrow$}
+    \hfill
+    \begin{minipage}{0.4\textwidth}
+        \centering
+        \includegraphics[width=\textwidth, trim=0 0 0 30, clip]{images/serie_f.png}
+    \end{minipage}
+    \caption{Rappresentazione di un segnale periodico e della sua serie di Fourier.}
+\end{figure}
+
+
+È inoltre importante definire a cosa corrispondono i vari coefficienti della
+serie di Fourier.
+
+Il coefficiente $a_0$ rappresenta la componente continua (DC) del segnale.
+Il valore medio del segnale è:
+
+\begin{equation}
+\frac{a_0}{2}
+=
+\frac{1}{N}
+\int_{-\frac{N}{2}}^{\frac{N}{2}}
+f(x)\,dx
+\end{equation}
+
+quindi il coefficiente della componente continua risulta:
+
+\begin{equation}
+a_0=
+\frac{2}{N}
+\int_{-\frac{N}{2}}^{\frac{N}{2}}
+f(x)\,dx
+\end{equation}
+
+
+Il coefficiente $a_k$ rappresenta l'ampiezza della componente coseno
+associata alla frequenza $f_k$ ed è definito come:
+
+\begin{equation}
+a_k =
+\frac{2}{N}
+\int_{-\frac{N}{2}}^{\frac{N}{2}}
+f(x)
+\cos\left(2\pi f_0kx\right)
+dx
+\label{eq:a_k}
+\end{equation}
+
+
+mentre il coefficiente $b_k$ rappresenta l'ampiezza della componente seno
+associata alla frequenza $f_k$ ed è definito come:
+
+\begin{equation}
+b_k =
+\frac{2}{N}
+\int_{-\frac{N}{2}}^{\frac{N}{2}}
+f(x)
+\sin\left(2\pi f_0kx\right)
+dx
+\label{eq:b_k}
+\end{equation}
+
+Nel caso della serie di Fourier applicata a segnali periodici, la
+rappresentazione è definita come una sommatoria infinita rispetto all'indice
+$k$. Questo avviene perché le frequenze coinvolte non assumono valori
+arbitrari su un dominio continuo, ma sono multipli interi della frequenza
+fondamentale.
+
+Nel dominio delle frequenze si ottiene quindi una rappresentazione discreta,
+formata dalle armoniche:
+
+\[
+f_k=kf_0
+\]
+
+mentre il calcolo dei coefficienti $a_0$, $a_k$ e $b_k$ viene effettuato
+attraverso un integrale sul dominio continuo della variabile $x$.
+
+I coefficienti della serie di Fourier sono quindi costanti che determinano il
+peso delle diverse componenti armoniche e permettono di ottenere una
+rappresentazione discreta in frequenza del segnale periodico originale.
+
+La serie di Fourier descrive quindi un segnale continuo nel dominio del tempo
+attraverso una combinazione lineare di funzioni armoniche, ciascuna
+caratterizzata da una determinata frequenza e ampiezza.
+
+La relazione:
+
+\begin{equation}
+\omega_k = 2\pi f_k = \frac{2\pi}{N}k
+\end{equation}
+
+rappresenta la pulsazione angolare della $k$-esima armonica, ovvero la velocità
+di variazione della fase del segnale sinusoidale associato.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{images/coefficienti.png}
+    \caption{Rappresentazione dei coefficienti della serie di Fourier.}
+    \label{fig:coefficienti_fourier}
+\end{figure}
+
+Da notare che non tutte le frequenze armoniche sono necessariamente presenti
+in un segnale periodico: alcune componenti possono avere coefficiente nullo,
+mentre altre possono avere ampiezza molto piccola e risultare trascurabili
+nella ricostruzione del segnale.
+
+Anche se teoricamente un segnale periodico è formato da un numero infinito di
+armoniche multiple della frequenza fondamentale, nella pratica solo un numero
+limitato di componenti contribuisce in maniera significativa alla sua
+ricostruzione.
+
+L'analisi di Fourier tramite la serie di Fourier permette quindi di scomporre
+un segnale periodico nelle sue componenti fondamentali, evidenziando due
+caratteristiche principali: la frequenza e l'ampiezza.
+
+In questo modo è possibile conoscere quali frequenze compongono il segnale e
+l'importanza relativa di ciascuna componente in base alla propria ampiezza.
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{images/tempo_vs_freq.png}
+    \caption{Rappresentazione di un segnale nel dominio del tempo e della frequenza.}
+    \label{fig:tempo_freq}
+\end{figure}
+
+
+\subsubsection{Contributo dei termini seno e coseno}
+
+Nella serie di Fourier un segnale periodico viene rappresentato come somma
+di componenti armoniche a diversa frequenza. Le funzioni seno e coseno
+costituiscono una base ortogonale per rappresentare il segnale e permettono
+di separare le sue componenti pari e dispari.
+
+La presenza delle due famiglie di funzioni è legata alle proprietà di
+simmetria delle funzioni trigonometriche.
+
+Il coseno è una funzione pari:
+
+\begin{equation}
+\cos(-x)=\cos(x),
+\end{equation}
+
+mentre il seno è una funzione dispari:
+
+\begin{equation}
+\sin(-x)=-\sin(x).
+\end{equation}
+
+Questa caratteristica permette di determinare quali coefficienti della serie
+di Fourier possono essere diversi da zero analizzando la simmetria del segnale.
+
+\paragraph{Contributo dei termini in coseno}
+
+Consideriamo il coefficiente dei termini in coseno definiti dall'equazione 
+\eqref{eq:a_k}:
+
+Se il segnale $f(x)$ è pari, il prodotto:
+
+\begin{equation}
+f(x)\cos(2\pi f_0kx)
+\end{equation}
+
+rimane una funzione pari, poiché:
+
+\[
+\text{pari}\cdot\text{pari}=\text{pari}.
+\]
+
+L'integrale di una funzione pari su un intervallo simmetrico può essere
+diverso da zero, quindi il coefficiente $a_k$ può assumere un valore
+significativo.
+
+Viceversa, se il segnale è dispari, il prodotto diventa dispari:
+
+\[
+\text{dispari}\cdot\text{pari}=\text{dispari}.
+\]
+Poiché l'integrale di una funzione dispari su un intervallo simmetrico è
+nullo, si ottiene:
+
+\begin{equation}
+a_k=0.
+\end{equation}
+
+Pertanto i termini in coseno descrivono principalmente la componente pari
+del segnale.
+
+Questa proprietà è molto utile nell'analisi dei segnali, poiché permette di
+ridurre il numero di componenti necessarie per rappresentare un segnale.
+Ad esempio, un segnale con simmetria pari può essere descritto senza
+utilizzare componenti sinusoidali, semplificando l'elaborazione e l'analisi
+nel dominio della frequenza.
+
+
+
+\paragraph{Contributo dei termini in seno}
+
+Consideriamo ora il coefficiente associato ai termini in seno definiti
+dall'equazione \eqref{eq:b_k}.
+
+Poiché la funzione seno è dispari:
+
+\begin{equation}
+\sin(-x)=-\sin(x),
+\end{equation}
+
+se il segnale $f(x)$ è pari, il prodotto:
+
+\begin{equation}
+f(x)\sin(2\pi f_0kx)
+\end{equation}
+
+risulta dispari:
+
+\[
+\text{pari}\cdot\text{dispari}=\text{dispari}.
+\]
+
+L'integrale di una funzione dispari calcolato su un intervallo simmetrico
+rispetto all'origine è nullo, quindi:
+
+\begin{equation}
+b_k=0.
+\end{equation}
+
+Di conseguenza, un segnale con simmetria pari non presenta componenti
+associate alle funzioni seno.
+
+Viceversa, se il segnale $f(x)$ è dispari, il prodotto tra il segnale e la
+funzione seno diventa pari:
+
+\[
+\text{dispari}\cdot\text{dispari}=\text{pari}.
+\]
+
+In questo caso l'integrale può essere diverso da zero e quindi i coefficienti
+$b_k$ possono assumere valori significativi.
+
+Pertanto i termini in seno descrivono principalmente la componente dispari
+del segnale.
+
+
+\paragraph{Caso particolare del coefficiente $b_0$}
+
+Nella serie trigonometrica di Fourier il coefficiente $b_0$ non compare
+formalmente, poiché la sommatoria delle componenti armoniche parte da:
+
+\begin{equation}
+k=1.
+\end{equation}
+
+Tuttavia, considerando la definizione del coefficiente seno anche nel caso
+particolare $k=0$, si ottiene:
+
+\begin{equation}
+b_0=
+\frac{2}{N}
+\int_{-\frac{N}{2}}{\frac{N}{2}}
+f(x)\sin(2\pi f_0 0 x)\,dx.
+\end{equation}
+
+che può essere riscritta come:
+
+\begin{equation}
+b_0=
+\frac{2}{N}
+\int_{-\frac{N}{2}}{\frac{N}{2}}
+f(x)\sin(0)\,dx.
+\end{equation}
+
+Poiché:
+
+\begin{equation}
+\sin(0)=0,
+\end{equation}
+
+l'integrale diventa:
+
+\begin{equation}
+b_0=
+\frac{2}{N}
+\int_{-\frac{N}{2}}^{\frac{N}{2}}
+0\,dx=0.
+\end{equation}
+
+Quindi il coefficiente $b_0$ risulta nullo non per una proprietà legata alla
+simmetria del segnale, ma perché la componente sinusoidale associata alla
+frequenza nulla è identicamente uguale a zero.
+
+La componente continua del segnale è invece rappresentata dal coefficiente
+$a_0$, che determina il valore medio del segnale.
+
+
+\paragraph{Applicazioni pratiche}
+
+La distinzione tra componenti seno e coseno è fondamentale nell'analisi dei
+segnali reali. La simmetria di un segnale permette infatti di prevedere quali
+armoniche saranno presenti nella sua rappresentazione in frequenza.
+
+Ad esempio, un segnale pari può essere rappresentato solamente attraverso
+componenti in coseno, mentre un segnale dispari può essere rappresentato
+solamente attraverso componenti in seno.
+
+Un caso importante è rappresentato dall'onda quadra, che presenta una
+struttura armonica composta principalmente da armoniche dispari della
+frequenza fondamentale. Questa proprietà viene sfruttata nell'analisi dei
+segnali periodici e nei sistemi elettronici.
+
+La conoscenza dei coefficienti di Fourier è inoltre fondamentale in numerosi
+ambiti applicativi:
+nell'elaborazione digitale dei segnali permette di analizzare e filtrare le
+componenti in frequenza, nell'audio consente di studiare il contenuto
+armonico dei suoni, mentre nelle telecomunicazioni permette di analizzare
+come le informazioni vengono distribuite sulle diverse frequenze.
+
+La serie di Fourier rappresenta quindi uno strumento fondamentale per passare
+dal dominio del tempo al dominio della frequenza, permettendo di identificare
+quali componenti armoniche costituiscono un segnale e quale contributo
+ciascuna di esse fornisce alla sua ricostruzione.
+
+\subsubsection{Suono complesso - Onda quadra}
+
+Un'onda quadra con periodo $T = 5\text{ ms}$ può essere ottenuta sommando onde
+sinusoidali di opportuna frequenza, ampiezza e fase:
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}
+    % Sovrapposizione dell'immagine con nodo scalato
+    \node[anchor=south west, inner sep=0] (image) at (0,0) 
+    {\includegraphics[width=0.6\linewidth]{images/onda_quadra.png}};
+    
+    \begin{scope}[x={(image.south east)}, y={(image.north west)}]
+
+      % 1. AMPIEZZA (Rosso) -> Dalla linea zero (0) al picco positivo (80)
+      \draw[red, thick, <->, >=Stealth] (0.3, 0.43) -- (0.3, 0.83)
+        node[midway, right=1.4pt, font=\small\bfseries] {Ampiezza ($A$)};
+      \draw[red, dashed] (0.25, 0.42) -- (0.42, 0.42);
+
+      % 2. PERIODO e FREQUENZA (Blu)
+      \draw[blue, thick, <->, >=Stealth] (0.25, 0.86) -- (0.61, 0.86)
+        node[midway, above=2.1pt, font=\small\bfseries] {Periodo ($T = 5\text{ ms}$)};
+
+      \node[anchor=west, font=\small\bfseries, blue] at (0.65, 0.92)
+      {\color{orange} Frequenza ($f = 200\text{ Hz}$)};
+
+      % Linee guida verticali
+      \draw[blue, dotted, ultra thick] (0.25, 0.77) -- (0.25, 0.87);
+      \draw[blue, dotted, ultra thick] (0.61, 0.77) -- (0.61, 0.87);
+
+      % 3. FASE INIZIALE
+      \draw[green!60!black, thick] (0.254,0.365) circle (0.15cm);
+      \node[green!60!black, font=\small\bfseries, align=left, anchor=west]
+      at (0.14, 0.2) {Fase iniziale\\($t=0$)};
+
+    \end{scope}
+  \end{tikzpicture}
+  \caption{Onda quadra con indicazione di Ampiezza, Periodo e Fase.}
+\end{figure}
+
+
+Il primo e più rilevante contributo armonico è dato dalla sinusoide a frequenza
+fondamentale $f_0 = 200\text{ Hz}$, che determina il tono del suono percepito.
+Per costruire un'onda quadra sono necessarie anche altre componenti armoniche,
+caratterizzate da frequenze multiple della fondamentale.
+
+Queste componenti hanno frequenze:
+
+\[
+f_k = kf_0
+\]
+
+dove $k$ rappresenta l'indice dell'armonica. Nel caso dell'onda quadra ideale,
+però, non sono presenti tutte le armoniche, ma solamente quelle dispari:
+
+\[
+k = 1,3,5,7,\dots
+\]
+
+Questo significa che le armoniche pari non contribuiscono alla formazione
+dell'onda quadra, mentre quelle dispari determinano la caratteristica forma
+del segnale.
+
+Il motivo è legato alla simmetria dell'onda quadra ideale: essendo una funzione
+dispari, la sua serie di Fourier contiene solamente componenti sinusoidali.
+Di conseguenza, i coefficienti delle armoniche pari risultano nulli, lasciando
+solamente le armoniche dispari.
+
+Le prime componenti armoniche hanno quindi frequenza:
+
+\[
+f_1 = 1\cdot f_0 = 200\text{ Hz}
+\]
+
+\[
+f_3 = 3\cdot f_0 = 600\text{ Hz}
+\]
+
+\[
+f_5 = 5\cdot f_0 = 1000\text{ Hz} = 1\text{ kHz}
+\]
+
+\[
+f_7 = 7\cdot f_0 = 1400\text{ Hz} = 1.4\text{ kHz}
+\]
+
+e così via.
+
+La presenza di queste componenti armoniche superiori determina la caratteristica
+forma dell'onda quadra: più armoniche vengono aggiunte, più la ricostruzione del
+segnale si avvicina alla forma ideale.
+
+
+Se sommiamo la fondamentale $f_0$ alla terza armonica $3f_0 = f_3$, otteniamo
+un'onda che inizia a somigliare a un'onda quadra, ma con un andamento ancora
+piuttosto smussato:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{images/3f_0.png}
+    \caption{Rappresentazione dell'onda quadra ottenuta sommando
+    le prime due armoniche: $f_0$ e $3f_0$.}
+\end{figure}
+
+
+Man mano che aggiungiamo altre armoniche, come $5f_0$ e $7f_0$, la forma dell'onda
+diventa sempre più simile a quella di un'onda quadra ideale e quindi
+l'approssimazione migliora notevolmente:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{images/7f_0.png}
+    \caption{Rappresentazione dell'onda quadra ottenuta sommando
+    le armoniche $f_0$, $3f_0$, $5f_0$ e $7f_0$.}
+\end{figure}
+
+
+All'aumentare del numero di armoniche considerate, la forma dell'onda quadra
+diventa sempre più precisa e vicina a quella ideale.
+
+Se osserviamo la rappresentazione del segnale nel dominio della frequenza,
+possiamo notare come siano presenti solamente le armoniche dispari, con ampiezza
+decrescente all'aumentare della frequenza, mentre le armoniche pari risultano
+assenti.
+
+La seguente immagine mostra il comportamento delle componenti sinusoidali al
+variare della frequenza e mette in evidenza la presenza delle armoniche dispari
+con ampiezza decrescente:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{images/onda_sin.png}
+    \caption{Rappresentazione dell'onda quadra nel dominio della frequenza,
+    con evidenza delle armoniche dispari presenti e delle armoniche pari assenti.}
+\end{figure}
+
+
+In una rappresentazione matematica ideale, l'onda quadra può essere ricostruita
+esattamente sommando un numero infinito di armoniche.
+
+Tuttavia, nei sistemi reali è possibile utilizzare solamente un numero finito
+di componenti armoniche. Per questo motivo la forma ottenuta sarà sempre
+un'approssimazione dell'onda quadra ideale.
+
+Aggiungendo progressivamente armoniche superiori:
+
+\[
+\frac{\sin(9x)}{9},\frac{\sin(11x)}{11},
+\frac{\sin(13x)}{13},\dots
+\]
+
+la ricostruzione diventa sempre più precisa. 
+Quindi un'onda quadra reale non sarà mai perfettamente ideale, ma sarà sempre
+una sua approssimazione ottenuta tramite un numero limitato di armoniche.
+\subsubsection{Spettro di un suono complesso}
+
+Un'onda quadra è un esempio di suono complesso, poiché è composta da più
+componenti armoniche. Lo spettro del segnale permette di visualizzare le
+frequenze presenti nel suono e le relative ampiezze in un dominio discreto.
+
+La seguente immagine mostra la frequenza fondamentale nel dominio del tempo e
+nel dominio della frequenza, e successivamente lo spettro completo dell'onda
+quadra, dove sono presenti le armoniche superiori fino alla settima armonica,
+ovvero le componenti $f_0$, $3f_0$, $5f_0$ e $7f_0$.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{images/armoniche_dom_freq.png}
+    \caption{Rappresentazione dello spettro di un suono complesso (onda quadra).}
+\end{figure}
+
+L'immagine mostra come il primo grafico, relativo alla sola frequenza
+fondamentale nel dominio del tempo, corrisponda nel dominio delle frequenze a
+un unico picco, avente frequenza $f_0$ e ampiezza massima pari a $A=100$.
+
+Il secondo grafico rappresenta invece lo spettro dell'onda quadra completa,
+ottenuta sommando le armoniche dispari fino alla settima armonica. Sono quindi
+presenti i picchi corrispondenti alle frequenze:
+
+\[
+f_0 = 0.2\text{ kHz}
+\]
+
+\[
+3f_0 = 0.6\text{ kHz}
+\]
+
+\[
+5f_0 = 1.0\text{ kHz}
+\]
+
+\[
+7f_0 = 1.4\text{ kHz}
+\]
+
+con ampiezze progressivamente decrescenti:
+
+\[
+A_1 = 100
+\]
+
+\[
+A_3 = \frac{100}{3} \approx 33.3
+\]
+
+\[
+A_5 = \frac{100}{5} = 20
+\]
+
+\[
+A_7 = \frac{100}{7} \approx 14.3
+\]
+
+Questo mostra una caratteristica fondamentale dell'onda quadra: le armoniche
+superiori hanno frequenza crescente ma ampiezza sempre più piccola. Lo spettro
+presenta quindi solamente armoniche dispari, con un decadimento dell'ampiezza
+proporzionale all'inverso dell'indice armonico.
+
+\paragraph{Rappresentazione tramite delta discreta}
+
+Nel dominio delle frequenze discrete, ogni componente armonica può essere
+rappresentata come un impulso discreto, ovvero una delta di Kronecker.
+
+Essa permette di indicare la presenza di una componente solamente in una
+specifica posizione dello spettro discreto.
+
+Ogni armonica dell'onda quadra può quindi essere rappresentata come:
+
+\[
+X[k] = A_k \delta[k-k_k]
+\]
+
+dove $k_k$ rappresenta l'indice della posizione corrispondente all'armonica
+$f_k$, mentre $A_k$ rappresenta la sua ampiezza.
+
+Ad esempio, per l'onda quadra considerata, lo spettro contiene contributi
+solamente nelle posizioni:
+
+\[
+k = 1,3,5,7,\dots
+\]
+
+corrispondenti alle frequenze:
+
+\[
+f_0,\;3f_0,\;5f_0,\;7f_0,\dots
+\]
+
+mentre tutte le altre posizioni dello spettro hanno valore nullo.
+
+Questa rappresentazione evidenzia il fatto che un suono complesso periodico è
+costituito dalla somma di un insieme discreto di componenti armoniche.
+
+\subsection{Numeri complessi}
+
+Fino a questo punto abbiamo utilizzato la serie di Fourier per analizzare
+segnali periodici. Tuttavia, la maggior parte dei segnali reali non è
+periodica e quindi non può essere descritta mediante una serie di Fourier.
+
+Per estendere l'analisi anche ai segnali non periodici si introduce la
+trasformata di Fourier, la quale si basa sull'utilizzo dei numeri complessi.
+Prima di introdurre la trasformata è quindi necessario richiamare alcuni
+concetti fondamentali relativi ai numeri complessi.
+
+\subsubsection{Definizione di numero complesso}
+
+Un numero complesso è un numero della forma
+
+\begin{equation}
+z = a + bi
+\end{equation}
+
+dove:
+
+\begin{itemize}
+    \item $a$ rappresenta la parte reale;
+    \item $b$ rappresenta la parte immaginaria;
+    \item $i$ è l'unità immaginaria, definita come
+    \[
+    i^2=-1.
+    \]
+\end{itemize}
+
+e
+
+\begin{equation}
+    i=\sqrt{-1}.
+\end{equation}
+
+Un numero complesso appartiene al campo dei numeri complessi, indicato con
+$\mathbb{C}$, e si scrive
+
+\begin{equation}
+z=a+ib \in \mathbb{C}.
+\end{equation}
+
+Il campo dei numeri complessi rappresenta un'estensione del campo dei numeri
+reali $\mathbb{R}$. Mentre un numero reale è identificato da un unico valore,
+un numero complesso è costituito dall'unione di due componenti indipendenti:
+
+\begin{itemize}
+    \item la \textbf{parte reale} $a$, appartenente all'insieme dei numeri
+    reali $\mathbb{R}$;
+    \item la \textbf{parte immaginaria} $b$, anch'essa appartenente a
+    $\mathbb{R}$, moltiplicata per l'unità immaginaria $i$.
+\end{itemize}
+
+Dal punto di vista matematico, un numero complesso può quindi essere visto come
+una coppia ordinata di numeri reali
+
+\[
+(a,b),
+\]
+
+che viene scritta in forma compatta come
+
+\[
+z=a+ib.
+\]
+
+Le due componenti descrivono due informazioni distinte e indipendenti: la parte
+reale individua la coordinata sull'asse orizzontale, mentre la parte
+immaginaria individua la coordinata sull'asse verticale. In questo modo ogni
+numero complesso può essere rappresentato come un punto del piano, anziché come
+un semplice punto su una retta numerica.
+
+Ogni numero reale appartiene anche al campo dei numeri complessi, poiché può
+essere espresso come
+
+\[
+a=a+i0,
+\]
+
+ossia come un numero complesso avente parte immaginaria nulla.
+
+Analogamente, se la parte reale è nulla,
+
+\[
+z=ib,
+\]
+
+il numero è detto \textbf{puramente immaginario}. Se invece entrambe le
+componenti sono diverse da zero, il numero è detto \textbf{complesso proprio}.
+
+Questa rappresentazione a due componenti è particolarmente importante
+nell'elaborazione dei segnali. Infatti, nella trasformata di Fourier ogni
+coefficiente è un numero complesso, in cui la parte reale e quella immaginaria
+concorrono a descrivere completamente una componente armonica del segnale.
+
+Un numero complesso può essere rappresentato geometricamente nel piano
+complesso, detto anche \textbf{piano di Argand-Gauss}, nel quale:
+
+\begin{itemize}
+    \item l'asse orizzontale rappresenta la parte reale;
+    \item l'asse verticale rappresenta la parte immaginaria.
+\end{itemize}
+
+In questa rappresentazione il numero complesso $z=a+ib$ corrisponde al punto di
+coordinate $(a,b)$.
+
+Oltre alla forma cartesiana, è molto utile rappresentare un numero complesso in
+forma polare, poiché questa mette direttamente in evidenza il modulo e la fase,
+grandezze fondamentali nell'analisi di Fourier.
+
+Il modulo del numero complesso è definito come
+
+\begin{equation}
+|z|=\sqrt{a^2+b^2}=\rho,
+\end{equation}
+
+e rappresenta la distanza del punto dall'origine del piano complesso.
+
+L'angolo formato dal segmento che unisce l'origine al punto $z$ con l'asse reale
+positivo prende invece il nome di \textbf{argomento} (o \textbf{fase}) ed è
+indicato con $\theta$.
+
+Utilizzando modulo e fase, il numero complesso può essere scritto nella forma
+polare:
+
+\begin{equation}
+z=\rho\left(\cos\theta+i\sin\theta\right).
+\end{equation}
+
+Le coordinate cartesiane e quelle polari sono legate dalle relazioni
+
+\begin{equation}
+a=\rho\cos(\theta),
+\qquad
+b=\rho\sin(\theta),
+\qquad
+\theta=\arctan\left(\frac{b}{a}\right).
+\end{equation}
+
+La forma polare è quindi completamente equivalente alla forma cartesiana, ma
+risulta molto più comoda quando si analizzano segnali sinusoidali:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{images/piano_argand_gauss.png}
+    \caption{Rappresentazione di un numero complesso nel piano di Argand-Gauss.}
+\end{figure}
+
+\subsubsection{Esponenziali complessi}
+
+La formula di Eulero permette di mettere in relazione le funzioni
+trigonometriche con gli esponenziali complessi.
+
+Partendo dalla forma
+
+\begin{equation}
+e^{i\theta}=\cos\theta+i\sin\theta,
+\end{equation}
+
+e considerando anche l'esponenziale con esponente negativo,
+
+\begin{equation}
+e^{-i\theta}=\cos\theta-i\sin\theta,
+\end{equation}
+
+è possibile ricavare separatamente il coseno e il seno.
+
+Sommando membro a membro le due equazioni si ottiene:
+
+\begin{equation}
+\begin{aligned}
+e^{i\theta}+e^{-i\theta}
+&=(\cos\theta+i\sin\theta)
++(\cos\theta-i\sin\theta)\\
+&=2\cos\theta,
+\end{aligned}
+\end{equation}
+
+da cui segue:
+
+\begin{equation}
+\cos\theta=
+\frac{1}{2}
+\left(e^{i\theta}+e^{-i\theta}\right).
+\end{equation}
+
+Sottraendo invece le due equazioni si ha:
+
+\begin{equation}
+\begin{aligned}
+e^{i\theta}-e^{-i\theta}
+&=(\cos\theta+i\sin\theta)
+-(\cos\theta-i\sin\theta)\\
+&=2i\sin\theta,
+\end{aligned}
+\end{equation}
+
+e quindi:
+
+\begin{equation}
+\sin\theta=
+\frac{1}{2i}
+\left(e^{i\theta}-e^{-i\theta}\right).
+\end{equation}
+
+Le funzioni seno e coseno possono quindi essere espresse interamente mediante
+esponenziali complessi. Per questo motivo la forma polare di un numero
+complesso può essere riscritta nella forma esponenziale compatta:
+
+\begin{equation}
+z=\rho e^{i\theta}=|z|e^{i\theta}.
+\end{equation}
+
+\subsubsection{Esponenziali complessi con unità immaginaria $j$}
+
+Nel campo dell'elaborazione dei segnali è più comune utilizzare la lettera
+$j$ per indicare l'unità immaginaria, in modo da evitare ambiguità con 
+la corrente elettrica. La proprietà fondamentale dell'unità immaginaria è:
+
+\begin{equation}
+j^2=-1,
+\end{equation}
+
+che equivale alla consueta notazione matematica:
+
+\begin{equation}
+i^2=-1.
+\end{equation}
+
+si ha:
+
+\begin{equation}
+\frac{1}{j}=
+\frac{j}{j^2}
+=
+\frac{j}{-1}
+=
+-j.
+\end{equation}
+
+Pertanto la relazione per il seno può essere riscritta come:
+
+\begin{equation}
+\sin\theta=
+-\frac{j}{2}
+\left(e^{j\theta}-e^{-j\theta}\right).
+\end{equation}
+
+Le formule di Eulero vengono quindi scritte come:
+
+\begin{equation}
+e^{j\theta}=\cos\theta+j\sin\theta,
+\end{equation}
+
+\begin{equation}
+e^{-j\theta}=\cos\theta-j\sin\theta.
+\end{equation}
+
+Di conseguenza, le relazioni precedentemente ricavate diventano:
+
+\begin{equation}
+\cos\theta=
+\frac{1}{2}
+\left(e^{j\theta}+e^{-j\theta}\right),
+\label{eq:cos_theta}
+\end{equation}
+
+e
+
+\begin{equation}
+\sin\theta=
+-\frac{j}{2}
+\left(e^{j\theta}-e^{-j\theta}\right).
+\label{eq:sin_theta}
+\end{equation}
+
+Queste relazioni permettono di trasformare una combinazione di seni e coseni
+in una combinazione di esponenziali complessi. Questa proprietà costituisce
+la base della rappresentazione complessa della serie di Fourier.
+
+\subsection{Serie di Fourier attraverso esponenziali complessi}
+
+Sfruttando le relazioni appena ricavate, è possibile riscrivere la serie di
+Fourier in forma complessa, utilizzando esponenziali complessi al posto di
+seni e coseni.
+
+Ricordando le equazioni \eqref{eq:cos_theta} e \eqref{eq:sin_theta}, e
+definendo
+
+\begin{equation}
+    \theta = 2\pi f_k x,
+\end{equation}
+
+le funzioni seno e coseno possono essere riscritte come:
+
+\begin{equation}
+    \cos(2\pi f_k x) =
+    \frac{1}{2}
+    \left(
+    e^{j2\pi f_k x}
+    +
+    e^{-j2\pi f_k x}
+    \right)
+    \label{eq:cos_esp_theta}
+\end{equation}
+
+e
+
+\begin{equation}
+    \sin(2\pi f_k x) =
+    -\frac{j}{2}
+    \left(
+    e^{j2\pi f_k x}
+    -
+    e^{-j2\pi f_k x}
+    \right)
+    \label{eq:sin_esp_theta}
+\end{equation}
+
+Partendo dalla forma trigonometrica della serie di Fourier definita 
+dall'equazione \eqref{eq:serie_fourier}, possiamo sostituire le espressioni,
+sostituiamo le espressioni del seno e del coseno ottenute dalla formula di
+Eulero riporate nell'equazioni precdenti \eqref{eq:cos_esp_theta} e \eqref{eq:sin_esp_theta},
+sostituendo nella serie si ottiene:
+
+\begin{equation}
+\begin{aligned}
+f(x)
+&=
+\frac{a_0}{2}
++
+\sum_{k=1}^{\infty}
+\left[
+a_k
+\frac{1}{2}
+\left(
+e^{j2\pi f_k x}
++
+e^{-j2\pi f_k x}
+\right)
+\right.
+\\
+&\qquad\qquad
+\left.
+-
+j b_k
+\frac{1}{2}
+\left(
+e^{j2\pi f_k x}
+-
+e^{-j2\pi f_k x}
+\right)
+\right].
+\end{aligned}
+\end{equation}
+
+Raccogliendo i termini associati agli stessi esponenziali complessi:
+
+\begin{equation}
+\begin{aligned}
+f(x)
+&=
+\frac{a_0}{2}
++
+\sum_{k=1}^{\infty}
+\left[
+\frac{a_k-jb_k}{2}
+e^{j2\pi f_k x}
+\right.
+\\
+&\qquad\qquad
+\left.
++
+\frac{a_k+jb_k}{2}
+e^{-j2\pi f_k x}
+\right].
+\end{aligned}
+\end{equation}
+
+A questo punto possiamo introdurre un unico indice intero $k$ che comprende
+sia le frequenze positive sia quelle negative. Definiamo quindi il
+coefficiente complesso:
+
+\begin{equation}
+    R_k=
+    \begin{cases}
+    \frac{a_k-jb_k}{2}, & k>0,\\[6pt]
+    \frac{a_0}{2}, & k=0,\\[6pt]
+    \frac{a_{|k|}+jb_{|k|}}{2}, & k<0.
+    \end{cases}
+\end{equation}
+
+La serie può quindi essere scritta in forma compatta come:
+
+\begin{equation}
+    f(x)=
+    \sum_{k=-\infty}^{\infty}
+    R_k e^{j2\pi f_k x}.
+\end{equation}
+
+Il passaggio dalla forma trigonometrica alla forma complessa consiste quindi
+nel sostituire ogni coppia di seni e coseni con due esponenziali complessi,
+uno associato alla frequenza positiva $f_k$ e uno associato alla frequenza
+negativa $-f_k$. In questo modo le due componenti vengono racchiuse in un
+unico coefficiente complesso $R_k$, che contiene contemporaneamente
+informazioni sull'ampiezza e sulla fase dell'armonica considerata.
+
+dove il coefficiente complesso $R_k$ contiene le informazioni relative
+all'ampiezza e alla fase della componente armonica associata alla frequenza
+$f_k$ ed è definito come:
+
+\begin{equation}
+    R_k =
+    \frac{1}{N}
+    \int_{-\frac{N}{2}}^{\frac{N}{2}}
+    f(x)e^{-j(2\pi f_k x)}dx.
+\end{equation}
+
+L'integrale permette di proiettare il segnale $f(x)$ sulla funzione base
+complessa $e^{-j(2\pi f_k x)}$, ottenendo il coefficiente $R_k$ relativo alla
+frequenza $f_k$. Ogni coefficiente rappresenta quindi il peso con cui la
+corrispondente componente complessa contribuisce alla ricostruzione del
+segnale.
+
+La rappresentazione complessa della serie di Fourier è particolarmente utile
+nell'analisi dei segnali, poiché permette di trattare in modo unificato le
+componenti sinusoidali e cosinusoidali, semplificando le operazioni
+matematiche e la manipolazione delle espressioni.
+
+La sommatoria varia da $k=-\infty$ a $k=+\infty$ perché la rappresentazione
+tramite esponenziali complessi include sia le frequenze positive sia quelle
+negative. Queste ultime non rappresentano nuove frequenze fisiche del segnale,
+ma sono una conseguenza matematica della rappresentazione complessa: gli
+esponenziali $e^{j\theta}$ ed $e^{-j\theta}$ descrivono infatti due direzioni
+opposte di rotazione nel piano complesso.
+
+Il coefficiente $R_k$ è quindi un peso che varia al variare dell'indice
+intero $k$ e della corrispondente frequenza $f_k$. La serie di Fourier
+complessa rappresenta il segnale come una combinazione lineare di infiniti
+esponenziali complessi, ciascuno associato a una frequenza discreta multipla
+della frequenza fondamentale $f_0$ e pesato dal relativo coefficiente
+complesso $R_k$.
+
+In altre parole, il segnale viene espresso come una somma di componenti
+elementari a frequenza discreta, dove la sommatoria compare perché le
+frequenze considerate sono multiple intere della frequenza fondamentale e
+l'indice $k$ assume soltanto valori interi.
+
+Ricordando l'immagine \ref{fig:coefficienti_fourier}, possiamo osservare 
+come il calcolo dei coefficienti cambi con la definizione con esponenziali complessi:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{images/coeff_esp.png}
+    \caption{Rappresentazione dei coefficienti a valori complessi della serie di Fourier.}
+    \label{fig:coefficienti_esp_fourier}
+\end{figure}
+
+Possiamo osservare la relazione tra dominio del tempo e dominio della frequenza:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{images/rel_biunivoca_dom.png}
+    \caption{Relazione biunivoca tra dominio del tempo e dominio della frequenza.}
+    \label{fig:relazione_biunivoca}
+\end{figure}
+
+dove per ciascun segnale nel dominio del tempo, otteniamo due componenti nel
+dominio della frequenza, una positiva e una negativa, che corrispondono 
+alla stessa frequenza, ma con fase opposta.
+Dove l'ampiezza della componente positiva e negativa è la stessa,
+mentre la fase è opposta, abbiamo quindi una rappresentazione simmetrica 
+rispetto all'asse delle frequenze.
+Da ciascuna delta, possiamo risalire al segnale nel dominio del tempo,
+mentre da ciascun segnale nel dominio del tempo, possiamo risalire alle 
+due componenti nel dominio della frequenza, abbiamo di fatti
+una relazione biunivoca tra dominio del tempo e dominio della frequenza la quale
+mantiene le informazioni su entrambi i domini.
+
+\subsection{Trasformata di Fourier (FT)}
+
+La trasformata di Fourier è un'estensione della serie di Fourier, che permette
+di analizzare segnali periodici e non periodici.
+
+\subsubsection{Definizione della trasformata di Fourier}
+
+Mentre la serie di Fourier rappresenta un segnale periodico come una somma di
+componenti sinusoidali a frequenze discrete, la trasformata di Fourier consente
+di rappresentare un segnale continuo e non periodico come un integrale continuo
+di esponenziali complessi.
+
+Ogni funzione continua $f(x)$ con area finita può essere espressa come un
+integrale di sinusoidi complesse opportunamente pesate. In questa
+rappresentazione, la variabile:
+
+\begin{equation}
+    u = \text{frequenza}
+\end{equation}
+
+indica la frequenza associata alle componenti sinusoidali del segnale.
+
+La trasformata di Fourier è definita come:
+
+\begin{equation}
+    F(u)
+    =
+    \mathcal{F}[f(x)]
+    =
+    \int_{-\infty}^{\infty}
+    f(x)e^{-j2\pi ux}dx
+\end{equation}
+
+e permette di trasformare un segnale dal dominio diretto, rappresentato dalla
+funzione $f(x)$, al dominio delle frequenze, rappresentato dalla funzione
+$F(u)$.
+
+L'operazione inversa, chiamata antitrasformata di Fourier, permette invece di
+ricostruire il segnale originale a partire dalla sua rappresentazione in
+frequenza:
+
+\begin{equation}
+    f(x)
+    =
+    \mathcal{F}^{-1}[F(u)]
+    =
+    \int_{-\infty}^{\infty}
+    F(u)e^{j2\pi ux}du
+\end{equation}
+
+che trasforma il segnale dal dominio delle frequenze $F(u)$ nuovamente nel
+dominio diretto $f(x)$.
+
+A differenza della serie di Fourier, la trasformata di Fourier utilizza un
+integrale continuo invece di una somma discreta, poiché un segnale non
+periodico può essere composto da un insieme continuo di frequenze.
+
+Infatti, l'antitrasformata di Fourier integra su tutte le frequenze possibili,
+poiché $F(u)$ è una funzione continua della frequenza. Essa calcola il
+contributo di ciascuna componente spettrale $F(u)$ alla ricostruzione del
+segnale originale $f(x)$.
+
+In questo modo ogni esponenziale complesso
+$e^{j2\pi ux}$ rappresenta una componente elementare del segnale alla
+frequenza $u$, mentre il coefficiente complesso $F(u)$ ne determina il peso,
+ovvero l'ampiezza e la fase. L'integrale continuo di tutte queste componenti
+permette quindi di ricostruire il segnale nel dominio diretto.
+
+Quindi, mentre nella serie di Fourier le frequenze sono multiple intere della
+frequenza fondamentale e sono rappresentate tramite un indice discreto $k$,
+a cui corrispondono le frequenze discrete $f_k$, nella trasformata di Fourier
+la frequenza $u$ varia continuamente da $-\infty$ a $+\infty$.
+
+Di conseguenza, il coefficiente complesso della serie $R_k$, associato a una
+specifica armonica, viene sostituito dalla funzione continua $F(u)$, che
+assume un valore per ogni possibile frequenza e descrive lo spettro del
+segnale.
+
+
+\subsubsection{Trasformata di Fourier 1D}
+
+La trasformata di Fourier 1D è un'operazione matematica che permette di
+trasformare un segnale unidimensionale dal dominio diretto (ad esempio il
+dominio del tempo) al dominio della frequenza. Essa consente di analizzare le
+componenti spettrali del segnale, identificando le frequenze presenti e le
+relative ampiezze e fasi.
+
+Nell'immagine \ref{fig:trasformata_antitrasformata} è rappresentata la
+trasformata di Fourier e la sua antitrasformata. La trasformata è mostrata
+solamente in modulo, poiché nella rappresentazione non è riportata la
+componente immaginaria, ma solamente l'ampiezza dello spettro.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{images/trasformata_e_anti.png}
+    \caption{Rappresentazione della trasformata di Fourier e della sua
+    antitrasformata.}
+    \label{fig:trasformata_antitrasformata}
+\end{figure}
+
+La trasformata di Fourier produce una funzione complessa della frequenza
+$u$, che può essere rappresentata attraverso una parte reale e una parte
+immaginaria:
+
+\begin{equation}
+    F(u)
+    =
+    \mathcal{R}(u)+j\mathcal{I}(u).
+\end{equation}
+
+La parte reale $\mathcal{R}(u)$ e la parte immaginaria $\mathcal{I}(u)$ non
+rappresentano direttamente il modulo e la fase, ma permettono di ricavare
+queste due quantità.
+
+Il modulo della trasformata, chiamato anche spettro di ampiezza del segnale,
+è definito come:
+
+\begin{equation}
+    |F(u)|
+    =
+    \sqrt{
+    \mathcal{R}(u)^2+\mathcal{I}(u)^2
+    }.
+\end{equation}
+
+La fase della trasformata è invece definita come:
+
+\begin{equation}
+    \phi(u)
+    =
+    \operatorname{tan}^{-1}
+    \left(
+    \mathcal{I}(u),
+    \mathcal{R}(u)
+    \right).
+\end{equation}
+
+Il modulo al quadrato della trasformata rappresenta lo spettro di potenza del
+segnale:
+
+\begin{equation}
+    |F(u)|^2
+    =
+    \mathcal{R}(u)^2+\mathcal{I}(u)^2.
+\end{equation}
+
+Utilizzando modulo e fase, la trasformata di Fourier può essere riscritta
+nella forma polare:
+
+\begin{equation}
+    F(u)
+    =
+    \mathcal{R}(u)+j\mathcal{I}(u)
+    =
+    |F(u)|e^{j\phi(u)}.
+\end{equation}
+
+Questa rappresentazione mostra che la trasformata di Fourier contiene due
+informazioni fondamentali: il modulo $|F(u)|$, che indica il contributo della
+componente alla frequenza $u$, e la fase $\phi(u)$, che descrive lo
+sfasamento associato a tale componente.
+
+Il modulo dello spettro permette quindi di individuare quali frequenze sono
+presenti nel segnale e con quale intensità, mentre la fase mantiene le
+informazioni necessarie per ricostruire correttamente il segnale originale.
+
+\subsubsection{Trasformata di Fourier 2D}
+Nella trasformata di Fourier 2D, l'operazione viene estesa a segnali 
+bidimensionali, come immagini o superfici. In questo caso, la trasformata 
+di Fourier analizza le frequenze spaziali presenti nel segnale, consentendo di
+identificare pattern, texture e dettagli a diverse scale.
+Quello che veniva effettuato in 1D, viene esteso a due dimensioni, effettuando
+due volte la stessa operazione in 1D:
+\begin{equation}
+    F(u,v)
+    =
+    \mathcal{F}[f(x,y)]
+    =
+    \int_{-\infty}^{\infty}
+    \int_{-\infty}^{\infty}
+    f(x,y)e^{-j2\pi (ux+vy)}dxdy
+\end{equation}
+e l'antitrasformata di Fourier 2D è definita come:
+\begin{equation}
+    f(x,y)
+    =
+    \mathcal{F}^{-1}[F(u,v)]
+    =
+    \int_{-\infty}^{\infty}
+    \int_{-\infty}^{\infty}
+    F(u,v)e^{j2\pi (ux+vy)}dudv
+\end{equation}
+allora lo spettro diventa:
+\begin{equation}
+    |F(u,v)|
+    =
+    \sqrt{
+    \mathcal{R}(u,v)^2+\mathcal{I}(u,v)^2
+    }
+\end{equation}
+la fase diventa:
+\begin{equation}
+    \phi(u,v)
+    =
+    \operatorname{tan}^{-1}
+    \left[\frac
+    {\mathcal{I}(u,v)}
+    {\mathcal{R}(u,v)}
+    \right]
+\end{equation}
+e la potenza spettrale diventa:
+\begin{equation}
+    |F(u,v)|^2
+    =
+    \mathcal{R}(u,v)^2+\mathcal{I}(u,v)^2
+\end{equation}
+
+\subsection{Trasformata a Tempo Discreto di Fourier (DTFT)}
+
+La trasformata a tempo discreto di Fourier (Discrete-Time Fourier Transform,
+DTFT) permette di analizzare segnali discreti, ottenuti campionando un segnale
+continuo, e di rappresentarli nel dominio della frequenza.
+
+\subsubsection{Definizione della DTFT}
+
+Partendo dalla definizione della trasformata di Fourier continua:
+
+\begin{equation}
+    F(u)=\int_{-\infty}^{\infty} f(x)e^{-j2\pi ux}\,dx
+\end{equation}
+
+consideriamo un segnale continuo campionato con intervallo di campionamento
+$\Delta x$. I campioni del segnale discreto vengono indicati tramite un indice
+intero $i$:
+
+\begin{equation}
+    f[i]=f(i\Delta x)
+\end{equation}
+
+dove $i$ rappresenta l'indice del campione.
+
+Nel passaggio dal dominio continuo a quello discreto, l'integrale viene
+sostituito da una sommatoria. Si ottiene quindi la trasformata a tempo discreto
+di Fourier:
+
+\begin{equation}
+    F(u)=\sum_{i=-\infty}^{+\infty} f[i]e^{-j2\pi u \Delta xi}
+\end{equation}
+
+dove F(u) resta una funzione continua della frequenza $u$, 
+mentre il segnale $f[i]$ è discreto nel dominio del tempo.
+
+La DTFT trasforma quindi una sequenza discreta nel dominio del tempo in una
+funzione continua nel dominio della frequenza. La variabile di frequenza è
+continua, mentre il segnale analizzato è costituito da campioni discreti.
+
+\subsubsection{DTFT di una funzione discreta e limitata spazialmente}
+
+Consideriamo una funzione continua campionata in $N$ punti con passo di
+campionamento $\Delta x$. Se il dominio spaziale è normalizzato
+all'intervallo $[0,1)$, allora
+
+\begin{equation}
+\Delta x=\frac{1}{N}.
+\end{equation}
+
+I campioni della funzione vengono indicati come
+
+\begin{equation}
+f[i]=f(x_0+i\Delta x),
+\qquad i=0,1,\ldots,N-1.
+\end{equation}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{images/DTFT.png}
+    \caption{Campionamento di una funzione continua in una sequenza discreta di $N$ campioni, utilizzata come ingresso della DTFT.}
+\end{figure}
+
+Sostituendo i campioni nella definizione della trasformata, si ottiene
+
+\begin{equation}
+F(u)=\sum_{i=0}^{N-1}f[i]e^{-j2\pi u\,i\Delta x}.
+\end{equation}
+
+Poiché $\Delta x=\frac{1}{N}$,
+
+\begin{equation}
+F(u)=\sum_{i=0}^{N-1}
+f[i]e^{-j\frac{2\pi}{N}ui}.
+\end{equation}
+
+La variabile $u$ rappresenta una frequenza normalizzata, mentre il segnale
+nel dominio spaziale è costituito da un numero finito di campioni.
+
+\subsubsection{Periodicità della DTFT}
+
+La trasformata di una sequenza discreta è una funzione continua della
+frequenza ed è periodica.
+
+Nel caso in cui la frequenza sia normalizzata come nella precedente
+definizione, il periodo è pari a $N$:
+
+\begin{equation}
+F(u+N)=F(u).
+\end{equation}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{images/DTFT_periodica.png}
+    \caption{Spettro ottenuto mediante la DTFT. La trasformata di una sequenza discreta è continua e periodica nel dominio della frequenza.}
+\end{figure}
+
+La dimostrazione è immediata:
+
+\begin{align}
+F(u+N)
+&=\sum_{i=0}^{N-1}
+f[i]e^{-j\frac{2\pi}{N}(u+N)i}
+\\
+&=
+\sum_{i=0}^{N-1}
+f[i]
+e^{-j\frac{2\pi}{N}ui}
+e^{-j2\pi i}.
+\end{align}
+
+Poiché
+
+\begin{equation}
+e^{-j2\pi i}=1,
+\qquad
+\forall i\in\mathbb{Z},
+\end{equation}
+
+segue che
+
+\begin{equation}
+F(u+N)=
+\sum_{i=0}^{N-1}
+f[i]
+e^{-j\frac{2\pi}{N}ui}
+=F(u).
+\end{equation}
+
+La trasformata risulta quindi periodica: lo spettro è costituito da infinite
+repliche identiche che si ripetono ogni $N$ unità di frequenza normalizzata.
+\subsection{Trasformata discreta di Fourier (DFT)}
+
+La trasformata discreta di Fourier (Discrete Fourier Transform, DFT)
+è una versione campionata della trasformata discreta di Fourier nel tempo
+(DTFT). A differenza della DTFT, che produce uno spettro continuo e periodico
+in frequenza, la DFT considera un numero finito di campioni nel dominio
+discreto e valuta lo spettro in un insieme finito di frequenze discrete.
+
+\subsubsection{Definizione della DFT 1D}
+
+Data una funzione continua $f(x)$ definita nel dominio spaziale, il
+campionamento con passo $\Delta x$ permette di ottenere una sequenza discreta
+di $M$ campioni:
+
+\begin{equation}
+f[x]=f(x_0+x\Delta x),
+\qquad x=0,1,\ldots,M-1.
+\end{equation}
+
+Il passo di campionamento spaziale è quindi:
+
+\begin{equation}
+\Delta x=\frac{1}{M}.
+\end{equation}
+
+Analogamente, il dominio della frequenza viene campionato in $M$ punti:
+
+\begin{equation}
+F[u]=F(u_0+u\Delta u),
+\qquad u=0,1,\ldots,M-1.
+\end{equation}
+
+dove il passo di campionamento in frequenza è:
+
+\begin{equation}
+\Delta u=\frac{1}{M\Delta x}.
+\end{equation}
+
+La DFT è definita come:
+
+\begin{equation}
+F[u]=\sum_{x=0}^{M-1}
+f[x]e^{-j\frac{2\pi}{M}ux},
+\qquad u=0,1,\ldots,M-1.
+\end{equation}
+
+dove $F[u]$ rappresenta il coefficiente della $u$-esima componente
+spettrale e $f[x]$ il campione del segnale all'indice $x$.
+
+L'antitrasformata della DFT è:
+
+\begin{equation}
+f[x]=\frac{1}{M}\sum_{u=0}^{M-1}
+F[u]e^{j\frac{2\pi}{M}ux},
+\qquad x=0,1,\ldots,M-1.
+\end{equation}
+
+La DFT permette quindi di trasformare un segnale discreto e finito nel
+dominio spaziale in una rappresentazione discreta e finita nel dominio
+della frequenza.
+
+Si noti come il fattore $\frac{1}{M}$ sia un fattore di normalizzazione.
+Esso può essere posto sia nella definizione della DFT sia in quella
+dell'IDFT. In alcuni testi, per mantenere la simmetria tra le due
+definizioni, il fattore di normalizzazione viene distribuito in entrambe
+le trasformate, ottenendo un coefficiente pari a:
+
+\begin{equation}
+\frac{1}{\sqrt{M}}.
+\end{equation}
+
+\subsubsection{Dualismo tra spazio diretto e spazio trasformato}
+
+Il dualismo tra spazio diretto e spazio trasformato è una proprietà
+fondamentale della DFT e descrive la corrispondenza tra il dominio spaziale
+e il dominio della frequenza. Ogni segnale discreto nel dominio diretto
+possiede una rappresentazione equivalente nel dominio trasformato e,
+attraverso l'antitrasformata, è possibile ricostruire il segnale originale.
+
+Questa relazione può essere espressa considerando il dualismo tra il dominio
+spaziale e il dominio della frequenza:
+
+\begin{equation}
+f[x]\ \text{campionata}
+\ \xleftrightarrow{\mathrm{DFT}}\
+F[u]\ \text{campionata e periodica},
+\qquad F[u+M]=F[u]
+\end{equation}
+
+e analogamente, applicando l'antitrasformata:
+
+\begin{equation}
+F[u]\ \text{campionata}
+\ \xleftrightarrow{\mathrm{IDFT}}\
+f[x]\ \text{campionata e periodica},
+\qquad f[x+M]=f[x].
+\end{equation}
+
+Ovvero, in forma compatta:
+
+\begin{equation}
+f(x_0+x\Delta x)
+\ \xleftrightarrow{\mathrm{DFT}}\
+F(u_0+u\Delta u).
+\end{equation}
+
+\subsubsection{Rappresentazione DFT 1D}
+
+Consideriamo la funzione continua
+
+\begin{equation}
+f(x)=
+\begin{cases}
+2, & 0 \leq x \leq 10,\\
+0, & \text{altrimenti}.
+\end{cases}
+\end{equation}
+
+Essa rappresenta un segnale rettangolare di ampiezza $2$ e larghezza $10$.
+Campionando il segnale in $M = 256$ punti si ottiene la sua versione discreta
+$f[x]$, costituita da 256 campioni.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{images/camp_rett_256.png}
+    \caption{Segnale rettangolare campionato in $M = 256$ punti.}
+\end{figure}
+
+Applicando la DFT alla sequenza discreta si ottengono $N = 256$ coefficienti
+complessi, uno per ciascun indice di frequenza discreta. Il numero di
+coefficienti prodotti dalla DFT coincide infatti con il numero di campioni
+del segnale in ingresso.
+
+Lo spettro ottenuto è quindi rappresentato mediante 256 campioni nel dominio
+della frequenza. Il passo tra due frequenze consecutive dipende dalla durata
+dell'intervallo osservato e dal numero di campioni utilizzati. A parità di
+frequenza di campionamento, aumentando il numero di campioni aumenta la
+durata del segnale analizzato e si ottiene una maggiore risoluzione spettrale.
+
+Se, ad esempio, il segnale fosse stato campionato in soli $11$ punti, la DFT
+avrebbe prodotto soltanto $11$ coefficienti. Lo spettro sarebbe quindi
+rappresentato mediante un numero inferiore di frequenze discrete, fornendo una
+descrizione meno dettagliata del contenuto spettrale.
+
+Come discusso in precedenza, applicando la DFT a un segnale discreto $f[x]$
+si ottiene una trasformata $F[u]$ anch'essa discreta e periodica, come
+illustrato in Figura~\ref{fig:DFT_1D}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{images/DFT_1D.png}
+    \caption{Trasformata discreta di Fourier 1D del segnale rettangolare campionato.}
+    \label{fig:DFT_1D}
+\end{figure}
+
+La trasformata discreta di Fourier è una funzione periodica con periodo $N$,
+dove $N$ rappresenta il numero di punti della DFT. Nel caso in esame, essendo
+$N = 256$, lo spettro si ripete ogni 256 indici di frequenza discreta.
+
+Il coefficiente corrispondente a $u=0$ rappresenta la componente continua
+(DC) del segnale, che risulta elevata poiché il segnale rettangolare possiede
+un valore medio positivo.
+
+Per una DFT con numero pari di campioni, gli indici compresi tra
+
+\[
+u=0,\dots,\frac{N}{2}-1
+\]
+
+rappresentano le frequenze positive, mentre gli indici
+
+\[
+u=\frac{N}{2},\dots,N-1
+\]
+
+corrispondono alle frequenze negative, rappresentate attraverso la periodicità
+dello spettro discreto.
+
+Nel caso considerato, il campione $u=128$ rappresenta la frequenza di Nyquist,
+mentre i coefficienti successivi descrivono la parte dello spettro relativa
+alle frequenze negative. Raggiunto l'indice $u=256$, lo spettro ricomincia
+identico al precedente, poiché vale la proprietà di periodicità
+
+\[
+F[u]=F[u+N]
+\]
+
+In figura sono rappresentate soltanto alcune repliche dello spettro per motivi
+grafici, mentre matematicamente esse si estendono all'infinito sia verso le
+frequenze positive sia verso quelle negative.
+
+Data la proprietà di periodicità della F e la proprietà di simmetria del suo
+spettro rispetto all’origine, è preferibile scegliere il periodo dello spettro
+centrato sull’origine, usando in Matlab il comando \texttt{fftshift}:
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{images/fftshift.png}
+    \caption{Shift della DFT per centrare lo spettro sull'origine.}
+    \label{fig:fftshift}
+\end{figure}
+
+In questo modo Le frequenze aumentano in valore assoluto allontanandosi 
+dalla componente continua centrale.
+
+Lasciando a sinistra le frequenze negative e a destra quelle positive,
+si ottiene una rappresentazione più intuitiva dello spettro, 
+che evidenzia la simmetria della DFT rispetto all'origine e permette di 
+analizzare più facilmente le componenti spettrali del segnale.
+
+Applicando la IDFT alla DFT si ottiene il segnale originale, 
+ma periodicizzato, quindi per ottenere il segnale originale è
+necessario considerare soltanto un periodo.
+
+\subsubsection{Trasformata discreta di Fourier 2D}
+
+La trasformata discreta di Fourier bidimensionale (2D-DFT) è
+l'estensione della DFT al caso di segnali discreti definiti su due
+dimensioni. Essa viene utilizzata principalmente nell'elaborazione delle
+immagini, dove il segnale è rappresentato da una matrice di campioni.
+
+Un'immagine digitale può essere rappresentata come una funzione discreta
+$f[x,y]$, dove $x$ e $y$ indicano le coordinate spaziali dei pixel.
+Considerando un'immagine di dimensione $M \times N$, si ha:
+
+\begin{equation}
+f[x,y]=f(x_0+x\Delta x,y_0+y\Delta y),
+\qquad
+\begin{cases}
+x=0,1,\ldots,M-1\\
+y=0,1,\ldots,N-1
+\end{cases}
+\end{equation}
+
+La trasformata discreta di Fourier bidimensionale è definita come:
+
+\begin{equation}
+F[u,v]=
+\frac{1}{MN}
+\sum_{x=0}^{M-1}
+\sum_{y=0}^{N-1}
+f[x,y]
+e^{-j2\pi
+\left(
+\frac{ux}{M}+\frac{vy}{N}
+\right)},
+\end{equation}
+
+dove
+
+\begin{equation}
+u=0,1,\ldots,M-1,
+\qquad
+v=0,1,\ldots,N-1.
+\end{equation}
+
+Definendo la funzione nel dominio della frequenza come:
+
+\begin{equation}
+F[u,v]
+=
+F(u_0+u\Delta u,v_0+v\Delta v),
+\end{equation}
+
+dove
+
+\begin{equation}
+\begin{cases}
+u=0,1,\ldots,M-1\\
+v=0,1,\ldots,N-1
+\end{cases}
+\end{equation}
+
+si ottiene la rappresentazione discreta dello spettro.
+
+L'antitrasformata discreta di Fourier bidimensionale permette di ricostruire
+l'immagine originale:
+
+\begin{equation}
+f[x,y]=
+\sum_{u=0}^{M-1}
+\sum_{v=0}^{N-1}
+F[u,v]
+e^{j2\pi
+\left(
+\frac{ux}{M}+\frac{vy}{N}
+\right)}.
+\end{equation}
+
+dove $F[u,v]$ rappresenta il coefficiente della componente frequenziale
+di coordinate $(u,v)$, mentre $f[x,y]$ rappresenta il valore del pixel
+nella posizione spaziale $(x,y)$.
+
+La DFT 2D mantiene le proprietà della DFT 1D: la trasformata è discreta,
+finita e periodica. In particolare:
+
+\begin{equation}
+F[u+M,v]=F[u,v]
+\end{equation}
+
+e
+
+\begin{equation}
+F[u,v+N]=F[u,v].
+\end{equation}
+
+Analogamente, il segnale spaziale viene considerato periodico:
+
+\begin{equation}
+f[x+M,y]=f[x,y],
+\end{equation}
+
+\begin{equation}
+f[x,y+N]=f[x,y].
+\end{equation}
+
+e di conseguenza la DFT 2D è periodica in entrambe le direzioni:
+
+\begin{equation}
+    F[u+M,v+N]=F[u,v],
+\end{equation}
+
+
+\begin{equation}
+    f[x+M,y+N]=f[x,y],
+\end{equation}
+
+La DFT 2D permette quindi di passare da una rappresentazione spaziale
+dell'immagine, costituita dai valori dei pixel, a una rappresentazione
+nel dominio della frequenza, dove ogni punto descrive una particolare
+componente spaziale dell'immagine.
+
+\subsubsection{Dualismo tra spazio diretto e spazio trasformato nella DFT 2D}
+Presa l'immagine di Lena, rappresentata in figura \ref{fig:lena2}:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.3\textwidth]{images/lena.png}
+    \caption{Immagine di Lena, utilizzata come esempio per la 
+    trasformata discreta di Fourier 2D.}
+    \label{fig:lena2}
+\end{figure}
+
+possiamo effettuara sull'immagine la DFT 2D senza perdita di informazioni,
+ottenendo lo spettro di frequenza e la fase rappresentati in 
+figura \ref{fig:lena_dft}:
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{images/spettro_fase_lena.png}
+    \caption{Spettro di frequenza e fase dell'immagine di Lena, ottenuti
+    mediante la DFT 2D.}
+    \label{fig:lena_dft}
+\end{figure}
+che corrispondono alle componenti reali e immaginarie della trasformata, 
+rispettivamente:
+\begin{equation}
+    F(u,v) = |F(u,v)|e^{j\phi(u,v)} = \mathcal{R}(u,v)+j\mathcal{I}(u,v)
+\end{equation}
+Il centro dello spettro corrisponde alla componente continua, 
+mentre le frequenze più alte sono rappresentate agli estremi dello spettro.
+Applicando la IDFT 2D, possiamo ricostruire l'immagine originale, come
+mostrato in figura \ref{fig:lena2}.
+
+\subsection{La componente continua}
+
+Il coefficiente $F(0,0)$ rappresenta la componente continua (DC)
+dell'immagine. Utilizzando la definizione normalizzata della DFT 2D,
+nel caso monodimensionale si ha:
+
+\begin{equation}
+F(0)=
+\frac{1}{N}
+\sum_{i=0}^{N-1}
+f[i]e^{-j2\pi \frac{0}{N}i}
+=
+\frac{1}{N}
+\sum_{i=0}^{N-1}f[i].
+\end{equation}
+
+Poiché per $u=0$ il termine esponenziale vale 1, il coefficiente DC
+corrisponde al valore medio del segnale discreto.
+
+Nel caso bidimensionale, applicando lo stesso principio, il coefficiente
+$F(0,0)$ rappresenta il valore medio dei pixel dell'immagine:
+
+\begin{equation}
+F(0,0)=
+\frac{1}{MN}
+\sum_{x=0}^{M-1}
+\sum_{y=0}^{N-1}
+f[x,y].
+\end{equation}
+
+\subsubsection{Rappresentazione della componente continua nella DFT 2D}
+
+Nella Figura~\ref{fig:fftshift} a destra è possibile osservare come,
+dopo l'applicazione dell'operazione di shift dello spettro tramite
+\texttt{fftshift}, la componente continua venga spostata al centro dello
+spettro e rappresentata come il picco di maggiore intensità.
+
+Le componenti a frequenza più elevata si trovano invece allontanandosi
+dalla componente DC centrale, fino ai bordi dello spettro.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.2\textwidth]{images/DC_2D.png}
+    \caption{Rappresentazione della componente continua (DC) nella DFT 2D.}
+\end{figure}
+
+Prima dell'applicazione di \texttt{fftshift}, la componente continua della
+DFT 2D si trova nell'indice $(0,0)$, ovvero nell'angolo superiore sinistro
+dello spettro. Poiché la DFT è periodica, lo spettro presenta infinite
+repliche identiche nelle direzioni orizzontale e verticale.
+
+In ciascuna replica, la componente continua è sempre localizzata
+nell'origine dello spettro discreto, corrispondente all'indice $(0,0)$.
+Dopo l'applicazione di \texttt{fftshift}, invece, questa componente viene
+traslata al centro dell'immagine dello spettro, rendendo più intuitiva
+l'analisi delle frequenze.
+
+Per leggibilità (e utilità) si preferisce traslare lo spettro per avere (0,0)
+al centro, come mostrato in figura:
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{images/DC_2D_centrata.png}
+    \caption{Rappresentazione della componente continua (DC) nella DFT 2D
+    dopo l'applicazione di \texttt{fftshift}.}
+\end{figure}
+dove abbiamo messo in evidenza la componente continua (DC) al centro dello spettro,
+mentre le frequenze più alte si trovano agli estremi dello spettro, e le
+basse frequenze si trovano vicino al centro. In questo modo, la rappresentazione
+dello spettro risulta più intuitiva e facilita l'analisi delle componenti
+spettrali dell'immagine.
+
+Effettuando quindi una DFT 2D su Lena \ref{fig:lena2} otteniamo la seguente 
+rappresentazione dello spettro, dove la componente continua (DC) è
+centrata:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{images/DFT_lena.png}
+    \caption{Rappresentazione dello spettro della DFT 2D di Lena,
+    con la componente continua (DC) centrata.}
+\end{figure}
+
+\subsubsection{Analisi della DFT 2D di pattern periodici}
+
+La figura seguente mostra due immagini costituite da pattern periodici
+binari, composti da bande verticali alternate di pixel neri e bianchi,
+insieme al modulo della loro trasformata discreta di Fourier bidimensionale
+(DFT 2D).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{images/strisce_dft.png}
+    \caption{Pattern periodici e corrispondente spettro in frequenza ottenuto
+    tramite DFT 2D.}
+    \label{fig:strisce_dft}
+\end{figure}
+
+Consideriamo un'immagine digitale come una funzione discreta
+$f(x,y)$, dove ogni pixel assume un valore di intensità compreso
+generalmente tra 0 e 255. Nel caso considerato, l'immagine è composta
+da pixel bianchi e neri, quindi:
+
+\begin{equation}
+f(x,y)=
+\begin{cases}
+0, & \text{pixel nero}\\
+255, & \text{pixel bianco}
+\end{cases}
+\end{equation}
+
+Le immagini presentano variazioni di intensità principalmente lungo
+l'asse orizzontale $x$, mentre lungo l'asse verticale $y$ il valore dei
+pixel rimane pressoché costante. Di conseguenza, la funzione può essere
+considerata principalmente dipendente dalla sola coordinata $x$:
+
+\begin{equation}
+f(x,y)\approx f(x).
+\end{equation}
+
+Poiché le variazioni sono presenti solamente nella direzione orizzontale,
+la DFT 2D contiene componenti significative lungo la corrispondente
+direzione delle frequenze spaziali. Nel dominio della frequenza, infatti,
+le strutture verticali dell'immagine generano dei picchi orientati
+orizzontalmente, perpendicolari rispetto all'orientamento delle bande.
+
+\paragraph{Pattern con bande più fitte}
+
+Nella prima immagine le bande verticali sono più strette e quindi il valore
+dei pixel cambia più rapidamente lungo la direzione $x$. Un possibile profilo
+orizzontale dell'immagine è:
+
+\begin{equation}
+0,\ 255,\ 0,\ 255,\ 0,\ 255,\dots
+\end{equation}
+
+dove il passaggio tra pixel neri e bianchi avviene frequentemente.
+
+Indicando con $T_x$ il periodo spaziale del pattern, la frequenza associata
+è:
+
+\begin{equation}
+f_x=\frac{1}{T_x}.
+\end{equation}
+
+Poiché in questo caso il periodo spaziale è piccolo, la frequenza spaziale
+risulta elevata. Per questo motivo i picchi nello spettro della DFT sono
+posizionati più lontano dal centro dello spettro, che rappresenta la
+componente continua:
+
+\begin{equation}
+F(0,0).
+\end{equation}
+
+\paragraph{Pattern con bande più larghe}
+
+Nella seconda immagine le bande verticali risultano invece più larghe. 
+Dal punto di vista dei pixel, il valore di intensità rimane costante per un 
+numero maggiore di campioni prima di subire una variazione. Ad esempio, una 
+riga orizzontale del pattern può essere rappresentata come:
+
+\begin{equation}
+0,\ 0,\ 0,\ 0,\ 255,\ 255,\ 255,\ 255,\dots
+\end{equation}
+
+Rispetto al caso precedente, la distanza spaziale tra due transizioni
+successive aumenta, quindi aumenta il periodo spaziale del pattern:
+
+\begin{equation}
+T_x^{(2)} > T_x^{(1)}.
+\end{equation}
+
+Poiché la frequenza spaziale è definita come l'inverso del periodo spaziale:
+
+\begin{equation}
+f_x = \frac{1}{T_x},
+\end{equation}
+
+si ottiene:
+
+\begin{equation}
+f_x^{(2)}=\frac{1}{T_x^{(2)}}<
+\frac{1}{T_x^{(1)}}=f_x^{(1)}.
+\end{equation}
+
+Pertanto, un pattern con bande più larghe contiene componenti di frequenza
+spaziale più basse. Nel dominio della frequenza, dopo lo spostamento dello
+spettro tramite l'operazione di centratura (\textit{fftshift}), i picchi
+corrispondenti risultano più vicini all'origine dello spettro, che rappresenta
+la componente continua e le basse frequenze.
+
+In generale, un pattern caratterizzato da bande più strette presenta variazioni
+più rapide dell'intensità tra pixel consecutivi e quindi richiede componenti a
+frequenza spaziale più elevate. Di conseguenza, i picchi principali della DFT 2D
+risultano più distanti dal centro dello spettro e la distribuzione delle
+componenti spettrali si estende maggiormente lungo l'asse della frequenza.
+
+Al contrario, bande più larghe corrispondono a variazioni spaziali più lente:
+il periodo del pattern aumenta e le componenti principali della trasformata si
+spostano verso frequenze più basse, concentrandosi vicino all'origine dello
+spettro.
+
+Nel caso ideale di un pattern sinusoidale perfettamente periodico, la DFT
+presenterebbe pochi coefficienti non nulli localizzati nelle frequenze
+corrispondenti, analogamente a impulsi spettrali isolati. Un pattern a bande,
+avendo una forma simile a un'onda quadra, introduce invece componenti armoniche
+dovute alle brusche transizioni tra pixel chiari e scuri. Queste armoniche sono
+più evidenti per bande strette, poiché le variazioni rapide generano una
+distribuzione spettrale più ampia.
+
+\paragraph{Interpretazione dello spettro}
+
+Il grafico tridimensionale rappresenta il modulo della DFT 2D:
+
+\begin{equation}
+|F(u,v)|
+\end{equation}
+
+dove $u$ e $v$ rappresentano le frequenze spaziali lungo le due direzioni
+dell'immagine, mentre l'altezza dei picchi rappresenta l'ampiezza della
+componente spettrale.
+
+La presenza di bande verticali implica che non vi siano variazioni
+significative lungo la direzione verticale. Pertanto, le componenti in
+frequenza associate all'asse $v$ risultano trascurabili e lo spettro presenta
+picchi concentrati lungo una sola direzione.
+
+Inoltre, poiché l'immagine nel dominio spaziale è reale, la DFT presenta la
+simmetria coniugata:
+
+\begin{equation}
+F(u,v)=F^*(-u,-v),
+\end{equation}
+
+per cui ogni componente spettrale presenta un corrispondente simmetrico
+rispetto al centro dello spettro.
+
+Questo esempio mostra il legame diretto tra dominio spaziale e dominio della
+frequenza: variazioni rapide tra pixel consecutivi generano componenti ad alta
+frequenza, mentre variazioni lente producono componenti a bassa frequenza.
+
+\subsubsection{Componente continua in pattern periodici visualizzata dall'alto}
+
+Osservando la DFT 2D dei precedenti pattern dall'alto, le componenti
+spettrali vengono proiettate sul piano delle frequenze, permettendo di
+analizzare la loro distribuzione spaziale.
+
+\paragraph{DFT 2D di un pattern periodico dall'alto senza rumore}
+
+L'immagine seguente mostra la DFT 2D di un pattern periodico privo di rumore:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{images/DFT_alto.png}
+    \caption{DFT 2D di un pattern periodico senza rumore, visualizzata dall'alto.}
+    \label{fig:DFT_alto}
+\end{figure}
+
+Nel dominio della frequenza, la componente continua (DC) è rappresentata dal
+picco centrale, corrispondente alla frequenza nulla:
+
+\begin{equation}
+F(0,0).
+\end{equation}
+
+L'intensità di tale componente è proporzionale al valore medio dell'immagine.
+Allontanandosi dal centro lungo le direzioni delle frequenze spaziali in cui il
+pattern presenta variazioni, compaiono i picchi associati alle componenti
+periodiche del segnale. Le zone prive di componenti significative presentano
+un modulo della DFT molto basso e risultano quindi scure.
+
+\paragraph{DFT 2D di un'immagine con rumore totale}
+
+L'immagine seguente mostra un'immagine composta solamente da rumore, sulla
+quale è stata calcolata la DFT 2D:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{images/DFT_alto_noise.png}
+    \caption{DFT 2D di un'immagine con rumore, visualizzata dall'alto.}
+    \label{fig:DFT_alto_noise}
+\end{figure}
+
+In questo caso la componente continua rimane visibile come un picco centrale,
+poiché rappresenta il valore medio dell'immagine. Il rumore, invece, introduce
+energia distribuita su un'ampia regione dello spettro, generando un fondo
+diffuso di bassa intensità.
+
+Poiché non sono presenti strutture periodiche, non compaiono picchi spettrali
+localizzati associati a frequenze specifiche. L'energia risulta quindi
+distribuita nel dominio della frequenza e il pattern originale non è più
+riconoscibile.
+
+\paragraph{DFT 2D di un pattern periodico dall'alto con rumore parziale}
+
+L'immagine seguente mostra un pattern ottenuto dalla somma tra il pattern
+periodico originale e il rumore precedentemente analizzato, sul quale è stata
+calcolata la DFT 2D:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{images/DFT_alto_periodo_noise.png}
+    \caption{DFT 2D di un pattern periodico con rumore parziale, visualizzata dall'alto.}
+    \label{fig:DFT_alto_noise_periodico}
+\end{figure}
+
+In questo caso lo spettro rappresenta la combinazione tra la trasformata del
+pattern originale e quella del rumore aggiunto. La componente continua rimane
+visibile come un picco centrale, mentre il rumore introduce un fondo diffuso
+su tutte le frequenze.
+
+A differenza del caso con rumore totale, le componenti periodiche del pattern
+rimangono distinguibili. Questo comportamento è dovuto alla proprietà di
+linearità della trasformata discreta di Fourier: se l'immagine rumorosa è
+ottenuta come somma tra il pattern originale e il rumore,
+
+\begin{equation}
+g(x,y)=f(x,y)+n(x,y),
+\end{equation}
+
+allora la relativa trasformata è data dalla somma delle due trasformate:
+
+\begin{equation}
+G(u,v)=F(u,v)+N(u,v).
+\end{equation}
+
+Di conseguenza, lo spettro finale contiene contemporaneamente le componenti
+periodiche caratteristiche del pattern e le componenti diffuse introdotte dal
+rumore. Se l'energia del rumore non è sufficiente a mascherare tali componenti,
+i picchi associati alla struttura periodica rimangono visibili.
+
+La struttura principale dello spettro, rappresentata dalla striscia verticale
+centrata sull'origine e associata alle bande verticali del dominio spaziale,
+è quindi ancora riconoscibile, anche se presenta perturbazioni dovute al
+rumore.
+
+Lo spettro ottenuto rappresenta quindi un caso intermedio tra quello del
+pattern ideale e quello completamente rumoroso.
+
+\paragraph{Osservazione sulla rimozione del rumore}
+
+Un'ulteriore osservazione riguarda la possibilità di ricostruire
+artificialmente un segnale più pulito quando il rumore presente è noto o può
+essere stimato. Se un'immagine rumorosa è rappresentata come la somma del
+segnale originale e di una componente di rumore:
+
+\begin{equation}
+g(x,y)=f(x,y)+n(x,y),
+\end{equation}
+
+e il rumore $n(x,y)$ può essere modellato, ad esempio, come rumore bianco,
+gaussiano o rosa, è possibile stimarne il contributo e sottrarlo:
+
+\begin{equation}
+\hat{f}(x,y)=g(x,y)-\hat{n}(x,y).
+\end{equation}
+
+Nel dominio della frequenza questa operazione equivale a separare le
+componenti spettrali associate al segnale da quelle introdotte dal rumore.
+Poiché il pattern periodico presenta componenti concentrate in specifiche
+frequenze, mentre il rumore tende a distribuire la propria energia su una
+regione più ampia dello spettro, è possibile attenuare le componenti rumorose
+preservando quelle caratteristiche del segnale originale.
+
+Tale procedimento può quindi produrre un'immagine artificialmente più pulita,
+anche se non rappresenta una ricostruzione perfetta del segnale iniziale:
+l'efficacia della rimozione dipende dalla corretta stima del modello di rumore
+e dal rapporto tra energia del segnale e energia del rumore.
+
+\subsubsection{Rappresentazione della DFT 2D di immagini reali}
+
+Consideriamo l'immagine di un edificio caratterizzato da una struttura
+fortemente geometrica su uno sfondo chiaro e analizziamo la rappresentazione
+del modulo della sua DFT 2D.
+
+Ricordando che un'immagine digitale è una funzione discreta definita sui
+pixel, la DFT 2D permette di rappresentare l'immagine nel dominio delle
+frequenze spaziali, ovvero descrive come variano le intensità dei pixel nelle
+diverse direzioni spaziali.
+
+Applicando la DFT 2D a un'immagine campionata, si ottiene uno spettro
+periodico nelle due dimensioni della frequenza. Per questo motivo il modulo
+della trasformata presenta repliche periodiche dello stesso spettro. Dopo
+l'operazione di centratura dello spettro tramite \textit{fftshift}, la
+componente continua (DC) viene portata al centro dell'immagine,
+che rappresenta il valore medio dell'immagine:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{images/modulo_DFT_edificio.png}
+    \caption{DFT 2D di un edificio geometrico su sfondo chiaro.}
+    \label{fig:moduli_DFT_edificio}
+\end{figure}
+
+Poiché l'immagine presenta strutture geometriche con orientamenti ben definiti,
+come i bordi inclinati del tetto, tali strutture producono componenti spettrali
+orientate nella direzione perpendicolare rispetto ai bordi presenti nel dominio
+spaziale. Di conseguenza, nel modulo della DFT compaiono direzioni preferenziali
+associate alla geometria dell'edificio.
+
+Dal punto di vista delle frequenze spaziali, le componenti a bassa frequenza
+contengono la maggior parte dell'energia dell'immagine e sono localizzate vicino
+al centro dello spettro. Esse rappresentano le variazioni lente dell'intensità,
+come lo sfondo chiaro, il cielo e le regioni uniformi dell'edificio.
+
+Al contrario, le componenti ad alta frequenza sono associate a variazioni
+rapide tra pixel consecutivi, come bordi netti, contorni del tetto e dettagli
+ad alto contrasto. Queste componenti si trovano più lontano dal centro dello
+spettro, verso le zone periferiche della rappresentazione della DFT 2D.
+
+
+\subsection{Reversibilità del modulo e della fase}
+L'immagine seguente mostra due immagini prima dell'applicazione della DFT 2D:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth, trim=0 320 0 0, clip]{images/riso_man.png}
+    \caption{Rappresentazione di chicchi di riso e uomo.}
+    \label{fig:riso_man}
+\end{figure}
+
+e la seguente  il modulo e la fase della trasformata discreta di Fourier
+2D:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth, trim=0 0 0 145, clip]{images/riso_man.png}
+    \caption{Rappresentazione del modulo e della fase della DFT 2D
+     dell'immagine del riso e dell'uomo.}
+    \label{fig:riso_man_dft}
+\end{figure}
+
+In generale, le componenti a bassa frequenza dello spettro sono quelle che
+contengono la maggior parte dell'energia dell'immagine, poiché rappresentano
+variazioni lente dell'intensità luminosa, come le regioni uniformi e le
+variazioni graduali di luminosità.\\
+
+Osservando il modulo della DFT relativa all'immagine dell'uomo sulla destra,
+sono visibili alcune linee ben definite. Questo comportamento è dovuto alla
+presenza di strutture con orientamento predominante nell'immagine. In
+particolare, il treppiede presenta bordi netti e un forte contrasto rispetto
+allo sfondo: una variazione di intensità lungo una direzione specifica genera
+componenti spettrali concentrate lungo la direzione perpendicolare a quella
+del bordo. Per questo motivo nel modulo compaiono linee luminose e ben
+distinguibili.\\
+
+Nel caso dell'immagine contenente il riso, invece, lo spettro risulta più
+diffuso e meno strutturato. I chicchi presentano forme simili ma sono
+distribuiti casualmente rispetto allo sfondo, senza una direzione dominante.
+Di conseguenza, le componenti in frequenza risultano distribuite in modo più
+uniforme e il modulo della DFT non presenta pattern lineari marcati.\\
+
+La fase della DFT contiene invece informazioni relative alla posizione delle
+componenti spaziali nell'immagine. Essa può apparire più complessa rispetto
+al modulo, poiché anche piccoli cambiamenti nella disposizione degli oggetti
+producono variazioni significative nella fase.
+
+\subsubsection{Ricostruzione di due immagini scambiando tra loro le fasi}
+La fase contiene le informazioni essenziali relative alla struttura
+dell'immagine e alla disposizione spaziale degli elementi che la compongono.
+In particolare, essa determina la posizione relativa delle componenti
+sinusoidali presenti nel segnale.
+
+Il modulo (o ampiezza) della DFT, invece, descrive principalmente la quantità
+di energia associata a ciascuna componente in frequenza, indicando la presenza
+e l'intensità delle diverse strutture nell'immagine, ma senza fornire
+informazioni sulla loro posizione.
+
+Per questo motivo, mantenendo il modulo della trasformata e modificando la
+fase è possibile ottenere immagini con caratteristiche spettrali simili,
+ma con una struttura spaziale differente. Al contrario, preservando la fase
+originale e modificando il modulo, l'immagine ricostruita tende a mantenere
+una struttura riconoscibile, anche se con variazioni nel contrasto e nella
+distribuzione dell'energia.
+
+Per evidenziare questa proprietà, consideriamo le due immagini riportate
+precedentemente in Figura~\ref{fig:riso_man}. Applichiamo quindi la
+trasformata inversa di Fourier bidimensionale (IDFT 2D) alle trasformate
+discrete di Fourier delle due immagini, scambiando tra loro le fasi:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{images/riso_man_fasi.png}
+    \caption{Rappresentazione delle immagini ottenute scambiando
+    le fasi delle DFT 2D.}
+    \label{fig:riso_man_fasi}
+\end{figure}
+
+Poiché la fase contiene le informazioni essenziali relative alla struttura
+spaziale dell'immagine, dopo lo scambio delle fasi si osserva che le immagini
+ricostruite mantengono principalmente la disposizione geometrica degli
+elementi presenti nell'immagine da cui è stata presa la fase.
+
+Nel caso dell'immagine contenente il riso, utilizzando la fase dell'immagine
+dell'uomo, la ricostruzione presenta la struttura spaziale dell'uomo e del
+treppiede. Tuttavia, la distribuzione dell'intensità luminosa non corrisponde
+più a quella dell'immagine originale, quindi caratteristiche come il forte
+contrasto della giacca nera dell'uomo non vengono preservate correttamente.
+
+Viceversa, nell'immagine contenente l'uomo, utilizzando la fase dell'immagine
+del riso, vengono mantenute le caratteristiche spaziali associate ai chicchi
+di riso, mentre la distribuzione delle intensità deriva dall'altra immagine.
+Per questo motivo possono comparire regioni con luminosità non presenti
+nell'immagine originale, come la zona scura associata alla giacca dell'uomo.
+
+Questo esperimento evidenzia quindi il ruolo fondamentale della fase nella
+ricostruzione della struttura geometrica dell'immagine: anche utilizzando un
+modulo appartenente a un'immagine diversa, la fase permette di preservare
+l'organizzazione spaziale degli elementi principali.
+
+\subsection{Istrogramma di un'immagine a livelli di grigio}
+Un istogramma di un immagine a livelli di grigio è una funzione discreta:
+\begin{equation}
+    h_r(r_k)=n_k,
+\end{equation}
+dove $r_k$ rappresenta il k-esimo livello di grigio e $n_k$ il numero di pixel
+con intensità pari a $r_k$. 
+Un pixel può assumere valori nell'intervallo $[0,255]$,
+quindi l'istogramma è definito per $k=0,1,\ldots,255$.
+L'asse delle ascisse distribuisce quindi i livelli di grigio su 256 valori discreti,
+mentre l'asse delle ordinate rappresenta il numero di pixel per ciascun livello di
+grigio, cosi a creare un istogramma discreto che approssima la distribuzione
+continua dell'istogramma:
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{images/istogramma_macaco.png}
+    \caption{Istogramma di un'immagine di un macaco a livelli di grigio.}
+\end{figure}
+
+Un istogramma è uno strumento che descrive la distribuzione dei livelli di 
+grigio di un'immagine, indicando quanti pixel sono associati a ciascun 
+livello di intensità. Tuttavia, esso non fornisce informazioni sulla posizione 
+dei pixel nell'immagine né sulla loro disposizione spaziale, ma esclusivamente 
+sulla loro frequenza complessiva.\\
+E' utile per analizzare la equidistribuzione dei livelli di grigio, 
+per valutare il contrasto dell'immagine.
+
+\subsubsection{Istogrammi di immagini simili in contesto ma con distribuzione
+di oggetti diversa}
+Prendiamo in considerazione due immagini simili per contesto, ma con distribuzione
+differente degli oggetti. La prima immagine rappresenta un gruppo disordinato
+di fiammiferi, mentre la seconda immagine mostra un gruppo di fiammiferi ordinati
+in modo regolare. Entrambe le immagini presentano un contesto simile, ma la
+distribuzione degli oggetti varia notevolmente. \\
+Tuttavia gli oggetti sono gli stessi quindi la distribuzione dei livelli di grigio 
+è simile, e quindi anche gli istogrammi delle due immagini risultano simili,
+come mostrato in figura:
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth, trim = 0 0 0 35, clip]{images/istogramma_fiammiferi.png}
+    \caption{Confronto tra le immagini di fiammiferi disordinati e ordinati,
+     con i rispettivi istogrammi.}
+\end{figure}
+gli istogrammi infatti non sono identifici ma molto molto simili,
+e non è possibile ricondurli a una immagine piuttosto che all'altra,
+poiché non contengono informazioni sulla disposizione spaziale dei pixel, 
+ma solo sulla frequenza dei livelli di grigio.
+
+
+\subsubsection{Modulo della DFT 2D di immagini simili in contesto ma con
+ distribuzione
+di oggetti diversa}
+
+Prese le due immagini di prima, possiamo calcolare la DFT 2D di entrambe e
+confrontarne il modulo:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]
+    {images/DFT_2D_fiammiferi.png}
+    \caption{Confronto tra le immagini di fiammiferi disordinati e ordinati,
+        con i rispettivi moduli della DFT 2D.}
+\end{figure}
+
+È intuitivo che l'immagine con i fiammiferi ordinati
+presenti una distribuzione dei pixel più regolare e periodica, analoga a quella
+di un pattern a bande bianche e nere. Di conseguenza, il modulo della DFT 2D
+mostrerà pochi picchi ben definiti, disposti in modo regolare e simmetrico
+rispetto all'origine dello spettro, corrispondenti alle frequenze spaziali
+dominanti dell'immagine.
+
+Al contrario, nell'immagine con i fiammiferi disordinati la distribuzione dei
+pixel risulta molto meno regolare e la periodicità è sostanzialmente assente.
+Per questo motivo il modulo della DFT 2D non presenterà picchi netti e
+ordinati, ma un'energia distribuita su un intervallo più ampio di frequenze,
+producendo uno spettro più diffuso e meno strutturato.
+
+Qualora fossero ancora presenti gruppi di fiammiferi con un orientamento
+prevalente, nello spettro potrebbero comparire massimi disposti lungo una
+direzione perpendicolare a quella dei fiammiferi stessi, poiché la trasformata
+di Fourier enfatizza le variazioni di intensità ortogonali alle strutture
+presenti nell'immagine. Tuttavia, tali massimi descrivono l'orientamento e la
+periodicità delle strutture, non la loro posizione nello spazio, che è invece
+codificata principalmente nella fase della trasformata.
+\\
+E' inoltre possibile rappresentare il modulo della DFT 2D in un immagine 
+tridimensionale, dove l'asse verticale rappresenta l'ampiezza della 
+omponente spettrale, mentre gli assi orizzontali rappresentano le 
+frequenze spaziali lungo le due direzioni dell'immagine. 
+In questo modo, è possibile visualizzare chiaramente 
+la distribuzione delle componenti spettrali e identificare 
+eventuali picchi o pattern presenti nello spettro:
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]
+    {images/DFT_2D_fiammiferi_3D.png}
+    \caption{Rappresentazione tridimensionale del modulo della DFT 2D delle
+    immagini di fiammiferi disordinati e ordinati.}
+\end{figure}
+
+I picchi in entrambi i moduli sono dati dalla componente continua (DC) al centro 
+dello spettro, che rappresenta il valore medio dei pixel dell'immagine.
+Invece intorno alla componente continua, i picchi sono dovuti dal pattern
+dello tessuto della tovaglia sullo sfondo.
+
+Per capire correttamente a cosa siano dovuti effettuiamo un ritaglio dell'immagine 
+originale, prendendo una zona con solo  tovaglia e ne calcoliamo la DFT 2D, 
+ottenendo il seguente modulo.\\
+
+Il quale presenta uno spettro meno definito rispetto ai moduli delle immagini
+complete, poiché il ritaglio riduce il numero di campioni spaziali disponibili.
+Passando da un'immagine di circa $600 \times 600$ pixel ad una di
+$180 \times 120$ pixel diminuisce infatti la risoluzione in frequenza:
+la distanza tra due campioni adiacenti dello spettro ($\Delta f$) aumenta e
+lo spettro appare più grossolano. Le componenti spettrali principali,
+tuttavia, rimangono presenti, poiché il contenuto in frequenza della
+tovaglia non viene modificato, ma soltanto campionato con una risoluzione
+inferiore:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]
+    {images/DFT_2D_tovaglia.png}
+    \caption{Modulo della DFT 2D della tovaglia sullo sfondo delle immagini
+    di fiammiferi.}
+\end{figure}
+
+Il pattern regolare osservato in precedenza è ancora chiaramente visibile;
+possiamo quindi concludere che tali componenti spettrali sono dovute alla
+texture della tovaglia e non alla disposizione dei fiammiferi.
+
+Questo esempio mostra come il modulo della DFT 2D descriva efficacemente la
+distribuzione delle frequenze spaziali presenti nell'immagine, permettendo di
+evidenziare differenze tra immagini aventi strutture differenti, pur non
+contenendo informazioni sulla posizione spaziale dei singoli oggetti.
+
+\subsubsection{Fase della DFT 2D di immagini simili in contesto ma con distribuzione
+di oggetti diversa}
+Analizzando la fase della DFT 2D delle due immagini di fiammiferi,
+a prima vista le due rappresentazioni della fase appaiono molto simili e
+difficilmente interpretabili dall'occhio umano. In realtà esse contengono le
+informazioni fondamentali sulla disposizione spaziale delle strutture presenti
+nell'immagine e sono indispensabili per una corretta ricostruzione del segnale:
+
+Infatti, se tutti i fiammiferi venissero traslati della stessa quantità
+all'interno dell'immagine, il modulo della DFT rimarrebbe invariato, mentre la
+fase subirebbe una variazione lineare. Questa proprietà evidenzia come il
+modulo descriva principalmente la distribuzione delle frequenze spaziali,
+mentre la fase codifichi la posizione relativa delle strutture
+nell'immagine.
+
+Per questo motivo due immagini possono avere moduli molto simili ma apparire
+completamente differenti se le rispettive fasi sono diverse:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]
+    {images/DFT_2D_fase_fiammiferi.png}
+    \caption{Fase della DFT 2D delle immagini di fiammiferi disordinati e ordinati.}
+\end{figure}
+
+
+\subsection{Elaborazione di immagini nel dominio delle frequenze}
+
+Presa un'immagine digitale di esempio contenente una porzione degli anelli di
+Saturno, è evidente la presenza di bande bianche orizzontali periodiche.
+Tale struttura è riconducibile alla presenza di un rumore periodico introdotto
+durante la fase di acquisizione del segnale:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]
+    {images/anelli_saturno.png}
+    \caption{Immagine digitale di una porzione degli anelli di Saturno
+    contenente rumore periodico.}
+\end{figure}
+
+Analizzando il modulo della DFT 2D dell'immagine, è possibile osservare la
+presenza di due picchi spettrali simmetrici rispetto all'origine. Questi picchi
+rappresentano le componenti in frequenza associate al rumore periodico.
+
+Poiché il rumore produce delle bande orientate orizzontalmente nel dominio
+spaziale, le corrispondenti componenti frequenziali risultano localizzate lungo
+la direzione verticale dello spettro. Questa relazione è dovuta alla proprietà
+di dualità tra orientamento spaziale e orientamento delle frequenze nella
+trasformata di Fourier.
+
+Per rimuovere il rumore periodico è quindi necessario applicare un filtro
+elimina-banda localizzato (notch filter), progettato in modo da annullare
+solamente le componenti spettrali associate ai picchi del rumore, preservando
+invece le frequenze contenenti l'informazione strutturale dell'immagine:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]
+    {images/maschera.png}
+    \caption{Maschera notch per la rimozione delle componenti spettrali
+    associate al rumore periodico.}
+\end{figure}
+
+La filtrazione viene effettuata moltiplicando la DFT 2D dell'immagine
+$F(u,v)$ per una maschera $H(u,v)$:
+
+\begin{equation}
+G(u,v)=H(u,v)F(u,v)
+\end{equation}
+
+dove la maschera assume valore nullo in corrispondenza dei picchi del rumore
+periodico e valore unitario nelle altre regioni dello spettro. Successivamente,
+applicando la trasformata inversa discreta di Fourier 2D (IDFT), è possibile
+ricostruire l'immagine filtrata:
+
+\begin{equation}
+g(x,y)=IDFT\{G(u,v)\}
+\end{equation}
+
+
+
+Come si può osservare, il rapporto segnale-rumore (SNR, Signal-to-Noise
+Ratio) dell'immagine filtrata risulta notevolmente migliorato:
+
+\begin{equation}
+SNR=\frac{S}{N}
+\end{equation}
+
+poiché le componenti spettrali indesiderate associate al rumore periodico
+sono state eliminate dal filtro notch, mentre le componenti contenenti
+l'informazione strutturale dell'immagine originale sono state preservate.
+Di conseguenza, la potenza del rumore diminuisce rispetto alla potenza del
+segnale utile, aumentando il rapporto complessivo segnale-rumore.
+\\
+Se invece consideriamo la maschera complementare del filtro notch,
+$1-H(u,v)$, e la applichiamo alla DFT dell'immagine originale, otteniamo
+solamente le componenti spettrali che sono state eliminate durante il
+filtraggio:
+
+\begin{equation}
+R(u,v)=(1-H(u,v))F(u,v)
+\end{equation}
+
+Applicando successivamente la trasformata inversa discreta di Fourier 2D:
+
+\begin{equation}
+r(x,y)=IDFT\{R(u,v)\}
+\end{equation}
+
+è possibile ricostruire la componente di rumore periodico rimossa
+dall'immagine originale. Il risultato presenta nuovamente le bande bianche
+orizzontali, mostrando che le componenti eliminate dal filtro notch
+corrispondono effettivamente al rumore periodico presente nel segnale.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]
+    {images/IDFT_noise.png}
+    \caption{Immagine risultante dalla antitrasformata della parte di rumore rimossa.}
+\end{figure}
+
+\subsection{Manipolazione dello spettro sfruttando la potenza spettrale}
+
+Ricordando che la potenza spettrale di un segnale è definita come il quadrato
+del modulo della sua trasformata di Fourier, è possibile analizzare e
+manipolare le componenti frequenziali di un'immagine per ottenere effetti
+specifici. La potenza spettrale fornisce infatti informazioni sulla
+distribuzione dell'energia nelle diverse frequenze spaziali e permette di
+individuare quali frequenze contribuiscono maggiormente alla rappresentazione
+dell'immagine e quali, invece, possono essere attenuate o rimosse:
+
+\begin{equation}
+P(u,v)=|F(u,v)|^2 =
+\mathcal{R}{F(u,v)}^2 +
+\mathcal{I}{F(u,v)}^2
+\end{equation}
+
+Considerando lo spettro centrato, le circonferenze rosse mostrate
+nell'immagine seguente racchiudono rispettivamente il 90\%, il 93\%, il 95\%,
+il 99\% e il 99.5\% della potenza spettrale complessiva:
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.5\textwidth]
+{images/potenza_spettrale.png}
+\caption{Rappresentazione della potenza spettrale di un'immagine, con
+circonferenze che indicano diverse percentuali cumulative della potenza
+spettrale.}
+\end{figure}
+
+Si osserva che la maggior parte della potenza spettrale è concentrata nelle
+basse frequenze, localizzate in prossimità del centro dello spettro. Le
+frequenze più elevate, progressivamente più lontane dal centro, contribuiscono
+in misura minore alla potenza complessiva. Questo non significa, tuttavia,
+che le alte frequenze siano prive di informazione: esse sono particolarmente
+importanti per rappresentare i dettagli fini e le variazioni rapide
+dell'immagine, come bordi, contorni e piccoli particolari.
+
+\subsubsection{Ricostruzione dell'immagine mantenendo una percentuale della
+potenza spettrale}
+
+Per studiare l'effetto della rimozione delle alte frequenze, è possibile
+costruire una maschera passa-basso circolare che mantenga soltanto le
+componenti comprese entro una determinata distanza dal centro dello spettro.
+La soglia della maschera viene scelta in modo che la potenza spettrale
+contenuta nella regione mantenuta corrisponda alla percentuale desiderata.
+
+In questo modo, per una determinata percentuale $p$, si considera una maschera
+$H_p(u,v)$ definita come:
+
+\begin{equation}
+H_p(u,v)=
+\begin{cases}
+1 & \text{se } (u,v) \text{ appartiene alla regione mantenuta},\\
+0 & \text{altrimenti}.
+\end{cases}
+\end{equation}
+
+Lo spettro filtrato è quindi ottenuto mediante:
+
+\begin{equation}
+G_p(u,v)=F(u,v)H_p(u,v),
+\end{equation}
+
+e l'immagine ricostruita viene ottenuta applicando la trasformata inversa:
+
+\begin{equation}
+g_p(x,y)=\mathcal{F}^{-1}{G_p(u,v)}.
+\end{equation}
+
+È importante osservare che la percentuale indicata si riferisce alla
+\emph{potenza spettrale mantenuta} e non direttamente alla percentuale di
+pixel dell'immagine. Una piccola regione dello spettro può infatti contenere
+una grande parte della potenza complessiva.
+
+\paragraph{Ricostruzione mantenendo il 90\% della potenza spettrale}
+
+Se viene mantenuto il 90\% della potenza spettrale, l'immagine conserva
+principalmente le componenti a bassa frequenza. Il contenuto generale
+dell'immagine rimane riconoscibile, ma la perdita delle componenti a frequenza
+più elevata comporta una marcata riduzione dei dettagli fini.
+
+L'effetto principale è quindi una forte sfocatura: i bordi diventano meno
+netti e le variazioni locali vengono attenuate.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]
+{images/spettro_90.png}
+\caption{Immagine ricostruita mantenendo il 90\% della potenza spettrale.}
+\end{figure}
+
+\paragraph{Ricostruzione mantenendo il 93\% della potenza spettrale}
+
+Mantenendo il 93\% della potenza spettrale, una quantità maggiore di
+componenti frequenziali viene conservata. L'immagine risulta quindi meno
+sfocata rispetto al caso precedente e il contenuto diventa più chiaramente
+riconoscibile.
+
+Nonostante il miglioramento, alcune componenti ad alta frequenza vengono
+ancora eliminate e, di conseguenza, i dettagli più fini e i bordi non
+risultano ancora completamente nitidi.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]
+{images/spettro_93.png}
+\caption{Immagine ricostruita mantenendo il 93\% della potenza spettrale.}
+\end{figure}
+
+\paragraph{Ricostruzione mantenendo il 95\% della potenza spettrale}
+
+Aumentando la potenza spettrale mantenuta al 95\%, vengono recuperate
+ulteriori componenti a frequenza medio-alta. L'immagine appare quindi
+ulteriormente più definita e il contenuto risulta praticamente riconoscibile
+nel suo complesso.
+
+Permane tuttavia una certa perdita dei dettagli più fini, dovuta alle
+componenti ad alta frequenza ancora escluse dalla maschera.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]
+{images/spettro_95.png}
+\caption{Immagine ricostruita mantenendo il 95\% della potenza spettrale.}
+\end{figure}
+
+\paragraph{Ricostruzione mantenendo il 99\% della potenza spettrale}
+
+Quando viene mantenuto il 99\% della potenza spettrale, la maggior parte
+delle componenti dell'immagine viene conservata. L'immagine appare quindi
+nitida e il contenuto è completamente riconoscibile.
+
+Tuttavia, è possibile osservare alcuni artefatti in prossimità dei bordi,
+in particolare attorno al cappello, alla spalla e nelle regioni caratterizzate
+da contorni curvi o variazioni marcate di intensità:
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]
+{images/spettro_99.png}
+\caption{Immagine ricostruita mantenendo il 99\% della potenza spettrale.}
+\end{figure}
+
+Questi artefatti sono riconducibili al fenomeno di \emph{ringing}. Il
+ringing consiste nella comparsa di oscillazioni artificiali in prossimità
+delle discontinuità e dei bordi dell'immagine. Nel caso considerato, il
+fenomeno è particolarmente evidente attorno al cappello, vicino alla spalla
+e nelle altre regioni in cui sono presenti bordi netti o archi.
+
+\paragraph{Il ringing e il ruolo della maschera}
+
+Il ringing non è dovuto semplicemente alla rimozione delle alte frequenze,
+ma è fortemente legato al modo in cui queste frequenze vengono rimosse.
+Nel caso considerato, la maschera passa-basso presenta infatti una transizione
+ideale e molto brusca tra le frequenze mantenute e quelle eliminate:
+
+\begin{equation}
+H_p(u,v)=
+\begin{cases}
+1 & \text{se } (u,v) \text{ appartiene alla regione mantenuta},\\
+0 & \text{altrimenti}.
+\end{cases}
+\end{equation}
+
+Questa discontinuità della maschera nel dominio delle frequenze produce,
+nel dominio spaziale, una risposta del filtro caratterizzata da oscillazioni.
+Quando tale risposta viene applicata a un'immagine contenente bordi netti,
+le oscillazioni possono manifestarsi come bande chiare e scure attorno ai
+bordi stessi.
+
+Il fenomeno è quindi particolarmente evidente proprio nelle regioni in cui
+l'immagine presenta variazioni rapide di intensità.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.5\textwidth]
+{images/ringing.png}
+\caption{Esempio di ringing visibile in prossimità dei bordi del cappello
+e della spalla.}
+\end{figure}
+
+\paragraph{Ricostruzione mantenendo il 99.5\% della potenza spettrale}
+
+Mantenendo il 99.5\% della potenza spettrale, viene conservata una quantità
+ancora maggiore di componenti ad alta frequenza. L'immagine risulta quindi
+più vicina all'originale e il ringing risulta meno evidente rispetto al caso
+precedente:
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]
+{images/spettro_99.5.png}
+\caption{Immagine ricostruita mantenendo il 99.5\% della potenza spettrale.}
+\end{figure}
+
+Il miglioramento è dovuto al fatto che vengono eliminate meno componenti
+ad alta frequenza, consentendo di conservare una maggiore quantità di
+informazione relativa ai dettagli e ai bordi dell'immagine. Il risultato
+rimane tuttavia leggermente diverso dall'immagine originale, poiché alcune
+componenti dello spettro sono comunque state rimosse.
+
+\paragraph{Maschera passa-basso ideale e maschera gaussiana}
+
+Per ridurre ulteriormente il ringing è possibile intervenire sulla forma
+della maschera utilizzata nel dominio delle frequenze. Una maschera
+passa-basso ideale presenta una transizione brusca tra la banda passante e
+la banda attenuata. È proprio questa transizione netta a favorire la
+comparsa delle oscillazioni nel dominio spaziale.
+
+Una possibile alternativa consiste nell'utilizzare una maschera con una
+transizione più graduale, come un filtro passa-basso gaussiano. Un esempio
+delle due tipologie di maschera è mostrato nella figura seguente:
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]
+{images/maschere_passa_basso_ideale_gaussiana.png}
+\caption{Confronto tra una maschera passa-basso ideale e una maschera
+passa-basso gaussiana.}
+\end{figure}
+
+Nel caso della maschera ideale, le frequenze al di sotto della frequenza di
+taglio vengono mantenute mentre quelle al di sopra vengono completamente
+eliminate. La transizione è quindi discontinua.
+
+Nel filtro gaussiano, invece, l'attenuazione delle frequenze avviene in modo
+progressivo. Una possibile espressione della maschera è:
+
+\begin{equation}
+H_G(u,v)=
+\exp\left(
+-\frac{D^2(u,v)}{2\sigma^2}
+\right),
+\end{equation}
+
+dove $D(u,v)$ rappresenta la distanza del punto $(u,v)$ dal centro dello
+spettro e $\sigma$ controlla l'ampiezza della regione di frequenze che viene
+mantenuta.
+
+La transizione graduale riduce la presenza di discontinuità nella maschera
+e, di conseguenza, limita le oscillazioni introdotte nel dominio spaziale.
+Il filtro gaussiano tende quindi a produrre un'immagine più naturale, anche
+se può comportare una maggiore attenuazione progressiva delle alte frequenze.
+
+In generale, esiste quindi un compromesso tra conservazione dei dettagli e
+riduzione degli artefatti: una maschera ideale permette di controllare in
+modo netto quali frequenze vengono mantenute, ma può introdurre ringing;
+una maschera più morbida, come quella gaussiana, riduce il ringing ma
+attenua gradualmente anche le frequenze vicine alla zona di transizione.
+
+\paragraph{Riduzione dei dati e compressione}
+
+Il risultato ottenuto mostra inoltre come sia possibile rappresentare
+un'immagine utilizzando un numero molto inferiore di coefficienti
+spettrali rispetto a quelli necessari per rappresentare l'intera DFT.
+Nel caso considerato, una piccola porzione dei coefficienti della DFT è
+sufficiente a conservare una percentuale molto elevata della potenza
+spettrale e a produrre un'immagine visivamente molto simile all'originale.
+
+È importante però distinguere la percentuale di potenza spettrale mantenuta
+dalla percentuale di dati necessari per memorizzare l'immagine. Conservare
+il 99.5\% della potenza non significa automaticamente utilizzare lo 0.5\%
+dei dati originali: il rapporto dipende dal numero di coefficienti
+selezionati, dalla loro rappresentazione e dalle informazioni necessarie per
+memorizzare la posizione e il valore dei coefficienti.
+
+Un approccio alternativo sarebbe quello di ridurre direttamente la risoluzione
+spaziale dell'immagine mediante sottocampionamento. In questo caso, tuttavia,
+la riduzione della frequenza di campionamento può introdurre sfocatura e
+aliasing, rendendo impossibile recuperare esattamente l'immagine originale.
+
+La rappresentazione nel dominio delle frequenze permette invece di
+selezionare direttamente le componenti che contribuiscono maggiormente alla
+rappresentazione dell'immagine. Attraverso una successiva trasformazione
+inversa è quindi possibile ricostruire un'immagine alla stessa risoluzione
+spaziale, ma con una quantità ridotta di informazione spettrale.
+
+Questo principio è alla base di molte tecniche di compressione delle immagini.
+Un esempio particolarmente importante è JPEG, che sfrutta la diversa
+importanza percettiva delle componenti a diversa frequenza per ridurre la
+quantità di informazione necessaria a rappresentare l'immagine. In generale,
+la riduzione delle componenti ad alta frequenza permette di diminuire i dati
+da memorizzare, a fronte di una perdita di dettaglio che può risultare
+poco evidente dal punto di vista percettivo.
+
+\subsubsection{Ricostruzione dell'immagine mediante le alte frequenze dello spettro}
+
+Ora manipoliamo lo spettro mantenendo soltanto le componenti ad alta
+frequenza, ovvero quelle più lontane dal centro dello spettro. Si considera
+quindi la porzione dello spettro complementare rispetto alla regione
+mantenuta nel caso precedente.
+
+In questo caso, la maschera passa-alto circolare può essere definita come:
+
+\begin{equation}
+H_{gc}(u,v)=1-H_p(u,v)
+\end{equation}
+
+dove $H_p(u,v)$ rappresenta la maschera utilizzata nel caso precedente.
+La nuova maschera annulla quindi le componenti a bassa frequenza e mantiene
+quelle ad alta frequenza.
+
+\paragraph{Ricostruzione mantenendo il 5\% della potenza spettrale}
+
+Supponiamo di mantenere circa il 5\% della potenza spettrale, corrispondente
+alla regione esterna della maschera utilizzata nel caso precedente:
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]
+{images/spettro_95_c.png}
+\end{figure}
+
+Si può notare come l'immagine ricostruita sia molto diversa dall'originale.
+Eliminando le basse frequenze vengono infatti perse le componenti che
+descrivono le variazioni lente di intensità e l'andamento globale
+dell'immagine. Rimangono invece prevalentemente le componenti ad alta
+frequenza, associate ai bordi, ai contorni e alle variazioni più rapide.
+
+L'immagine conserva quindi alcune informazioni sulla struttura e sui bordi,
+ma perde gran parte dell'informazione relativa alla luminosità e al
+contenuto a variazione lenta. Il risultato può apparire come una sorta di
+rappresentazione in negativo o comunque fortemente alterata rispetto
+all'immagine originale.
+
+\paragraph{Ricostruzione mantenendo lo 0.5\% della potenza spettrale}
+
+Riducendo ulteriormente la quantità di potenza mantenuta allo 0.5\%, vengono
+selezionate soltanto le componenti più esterne dello spettro, corrispondenti
+alle frequenze spaziali più elevate:
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]
+{images/spettro_99.5_c.png}
+\end{figure}
+
+Rispetto al caso precedente, l'immagine contiene una quantità ancora
+maggiore di dettagli ad alta frequenza in rapporto alla componente globale,
+ma l'informazione relativa alle basse frequenze è quasi completamente
+assente. Il risultato conserva principalmente bordi e variazioni molto
+rapide di intensità, mentre la luminosità e il contrasto globale
+dell'immagine risultano fortemente alterati.
+
+Questo esempio mostra come una quantità molto piccola della potenza
+spettrale possa comunque contenere informazioni relative alla struttura
+locale dell'immagine, pur non essendo sufficiente a ricostruirne il
+contenuto visivo complessivo.
+
+\subsubsection{Ricostruzione dell'immagine mantenendo corone circolari dello spettro}
+
+È possibile modificare ulteriormente la selezione delle frequenze
+considerando non più una regione circolare completa, ma soltanto una corona
+circolare concentrica. In questo modo è possibile selezionare una specifica
+banda di frequenze spaziali, eliminando sia le frequenze più basse sia quelle
+più alte.
+
+La maschera può quindi essere interpretata come una maschera passa-banda:
+vengono mantenute soltanto le frequenze comprese tra un determinato raggio
+interno e un determinato raggio esterno.
+
+In questo caso, l'immagine ricostruita risulta difficilmente riconoscibile:
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]
+{images/spettro_corona.png}
+\end{figure}
+
+La perdita delle componenti a bassa frequenza elimina infatti gran parte
+dell'informazione relativa alla struttura globale dell'immagine e alle
+variazioni lente di intensità. Allo stesso tempo, vengono eliminate anche
+le frequenze più elevate al di fuori della corona.
+
+Rimangono quindi soltanto le componenti appartenenti alla specifica banda
+selezionata. L'immagine risultante non rappresenta più direttamente gli
+oggetti presenti nell'immagine originale, ma evidenzia principalmente le
+variazioni spaziali associate alle frequenze della banda selezionata.
+
+Se si considera una corona circolare più stretta e spostata verso la parte
+esterna dello spettro, vengono selezionate frequenze ancora più elevate:
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth, trim = 0 40 0 0, clip]
+{images/spettro_corona_p.png}
+\end{figure}
+
+In questo caso l'immagine risulta ancora meno riconoscibile. La banda
+selezionata contiene infatti soltanto una porzione molto limitata delle
+componenti frequenziali dell'immagine e, in particolare, non contiene le
+componenti a bassa frequenza necessarie a descriverne la struttura globale.
+
+Il risultato è quindi dominato da dettagli locali e variazioni rapide di
+intensità. Questo può produrre strutture apparentemente intricate e
+difficilmente riconducibili agli oggetti dell'immagine originale. Nel caso
+considerato, queste strutture assumono l'aspetto di forme allungate e
+ingarbugliate, che diventano ancora più numerose e difficili da interpretare
+quando la corona viene spostata verso le frequenze più alte.
+
+Questa osservazione permette quindi di evidenziare il diverso ruolo delle
+frequenze spaziali: le basse frequenze contribuiscono principalmente alla
+struttura globale e alle variazioni lente dell'immagine, mentre le alte
+frequenze descrivono prevalentemente bordi, contorni e dettagli fini.
+Una singola banda di frequenze, presa isolatamente, contiene quindi soltanto
+una parte dell'informazione necessaria alla ricostruzione dell'immagine
+originale.
+
+\subsection{Proprietà della DFT}
+
+La DFT possiede alcune proprietà fondamentali che ne caratterizzano il
+comportamento e la sua applicazione.
+
+\subsubsection{Linearità}
+
+La DFT (così come la FT e la DTFT) è una trasformata lineare,
+per cui la trasformata di una somma di segnali è uguale alla somma delle
+trasformate dei singoli segnali:
+\begin{equation}
+F(f[x]+g[x]) = F(f[x])+F(g[x]) = F[u]+G[u].
+\end{equation}
+
+Analogamente, la trasformata di un segnale moltiplicato per una costante
+è uguale alla trasformata del segnale moltiplicata per la stessa costante:
+\begin{equation}
+F(Af[x]) = AF(f[x]) = AF[u].
+\end{equation}
+
+
+\subsubsection{Traslazione nello spazio}
+
+La DFT (così come la FT e la DTFT) presenta una proprietà di traslazione
+che descrive come lo spostamento di un segnale nel dominio spaziale o
+temporale influisca sulla sua rappresentazione nel dominio delle frequenze.
+
+In particolare, se un segnale $f[x]$ viene traslato di $x_0$ campioni,
+ottenendo
+\[
+g[x] = f[x-x_0],
+\]
+la DFT del segnale traslato è data da
+\begin{equation}
+G[u] = e^{-j2\pi u x_0}F[u],
+\end{equation}
+dove $F[u]$ rappresenta la DFT di $f[x]$, $G[u]$ la DFT del segnale
+traslato, $u$ rappresenta la frequenza normalizzata e $x_0$ lo spostamento
+espresso in campioni.
+
+Pertanto, una traslazione nel dominio spaziale non modifica il modulo
+della DFT, poiché
+\[
+|G[u]| = |F[u]|,
+\]
+ma modifica la fase dello spettro attraverso il fattore complesso
+\[
+e^{-j2\pi u x_0}.
+\]
+
+In altre parole, uno spostamento nel dominio spaziale equivale a una
+modulazione lineare della fase nel dominio delle frequenze. Il modulo dello
+spettro rimane quindi invariato, mentre la fase cambia in funzione della
+frequenza.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]
+    {images/traslazione_DFT.png}
+    \caption{Effetto della traslazione di un segnale nel dominio spaziale
+    sulla sua rappresentazione nel dominio delle frequenze.}
+\end{figure}
+
+
+\subsubsection{Traslazione nelle frequenze}
+
+La DFT presenta una proprietà duale rispetto alla traslazione nello spazio.
+Una traslazione del segnale nel dominio delle frequenze equivale infatti
+a una modulazione del segnale nel dominio spaziale mediante un esponenziale
+complesso.
+
+In particolare, una traslazione dello spettro di una quantità $\omega_0$
+può essere espressa come
+\begin{equation}
+G[u] = F[u-\omega_0],
+\end{equation}
+e nel dominio spaziale corrisponde a
+\begin{equation}
+g[x] = f[x]e^{j2\pi\omega_0 x}.
+\end{equation}
+
+Analogamente, una traslazione nella direzione opposta dello spettro
+corrisponde alla moltiplicazione per l'esponenziale complesso con segno
+opposto:
+\begin{equation}
+F^{-1}[F(u\pm\omega_0)]
+=
+f[x]e^{\mp j2\pi\omega_0 x}.
+\end{equation}
+
+
+\subsubsection{Scala}
+
+La proprietà di scala descrive la relazione tra una variazione della scala
+del segnale nel dominio spaziale e la corrispondente variazione nel dominio
+delle frequenze.
+
+Per la trasformata di Fourier continua, una scalatura del segnale è
+espressa dalla relazione
+\begin{equation}
+F[f(Ax)] =
+\frac{1}{|A|}
+F\left(\frac{u}{A}\right).
+\end{equation}
+
+In due dimensioni, considerando fattori di scala distinti $A$ e $B$ lungo
+le due coordinate spaziali, si ottiene
+\begin{equation}
+F[f(Ax,By)]
+=
+\frac{1}{|A||B|}
+F\left(\frac{u}{A},\frac{v}{B}\right).
+\end{equation}
+
+Questa proprietà evidenzia che una compressione del segnale nel dominio
+spaziale comporta un'espansione della sua rappresentazione nel dominio
+delle frequenze, mentre un'espansione spaziale comporta una compressione
+dello spettro.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.55\textwidth, trim = 0 180 0 10, clip]
+    {images/scaling_DFT.png}
+\end{figure}
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.55\textwidth, trim = 0 10 0 180, clip]
+    {images/scaling_DFT.png}
+    \caption{Effetto della scalatura di un segnale nel dominio spaziale
+    sulla sua rappresentazione nel dominio delle frequenze.}
+\end{figure}
+
+
+\subsubsection{Inversione}
+
+La DFT presenta una proprietà di inversione secondo la quale l'inversione
+del segnale nel dominio spaziale determina un'inversione dello spettro
+nel dominio delle frequenze.
+
+Se
+\[
+g[x] = f[-x],
+\]
+allora
+\begin{equation}
+G[u] = F[-u].
+\end{equation}
+
+Pertanto, l'inversione del segnale rispetto all'origine produce
+un'inversione della sua rappresentazione spettrale.
+
+
+\subsubsection{Simmetria}
+
+Per un segnale reale, la DFT presenta una simmetria Hermitiana. In
+particolare, lo spettro soddisfa la relazione
+\begin{equation}
+F[-u] = F^*[u],
+\end{equation}
+dove $F^*[u]$ indica il complesso coniugato di $F[u]$.
+
+Di conseguenza, la parte reale e il modulo dello spettro sono funzioni
+pari, mentre la parte immaginaria e la fase sono funzioni dispari rispetto
+all'origine.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]
+    {images/simmetria_DFT.png}
+    \caption{Esempio di simmetria Hermitiana di un segnale reale e della
+    sua DFT.}
+\end{figure}
+
+
+\subsubsection{Periodicità}
+
+La DFT presenta una proprietà di periodicità. Poiché il segnale considerato
+è discreto e contiene un numero finito $N$ di campioni, la sua rappresentazione
+nel dominio delle frequenze è periodica.
+
+\paragraph{Periodicità della DFT}
+
+La periodicità della DFT è una proprietà fondamentale che afferma che
+lo spettro di un segnale discreto si ripete con periodo pari alla lunghezza
+$N$ della DFT:
+\begin{equation}
+F[u+N] = F[u].
+\end{equation}
+
+Se si utilizza la frequenza normalizzata, il passo tra due campioni
+successivi dello spettro è
+\begin{equation}
+\Delta u = \frac{1}{N}.
+\end{equation}
+
+Se invece la frequenza viene espressa in Hertz, indicando con $f_s$ la
+frequenza di campionamento, il passo in frequenza è
+\begin{equation}
+\Delta f = \frac{f_s}{N}.
+\end{equation}
+
+\paragraph{Periodicità della IDFT}
+
+Analogamente, la periodicità della IDFT deriva dalla natura discreta della
+DFT. La sequenza ricostruita mediante la trasformata inversa è periodica
+con periodo pari al numero $N$ di campioni considerati. Pertanto:
+\begin{equation}
+f[x+N] = f[x].
+\end{equation}
+
+Di conseguenza, sia il segnale nel dominio spaziale sia il suo spettro
+nel dominio delle frequenze possono essere considerati periodici. In
+particolare, la DFT e la IDFT lavorano su sequenze periodiche di periodo
+$N$, permettendo di rappresentare un segnale mediante un numero finito
+di campioni.
+
+\subsubsection{Coppia DFT e IDFT}
+Diversamente dalla trasformata di Fourier continua, la DFT e la IDFT sono
+strettamente legate tra loro e formano una coppia di trasformate inverse.
+
+\subsubsection{Separabilità}
+
+La DFT (così come la FT e la DTFT) è una trasformata separabile, il che
+significa che la trasformata di una funzione a due dimensioni può essere
+calcolata applicando successivamente due trasformate a una dimensione,
+una lungo ciascuna delle due dimensioni spaziali:
+\begin{equation}
+f[x,y] \Rightarrow F[x,v] \Rightarrow F[u,v].
+\end{equation}
+
+In particolare, considerando la definizione della DFT bidimensionale:
+\begin{equation}
+F[u,v] =
+\frac{1}{NM}
+\sum_{x=0}^{N-1}
+\sum_{y=0}^{M-1}
+f[x,y]
+e^{-j2\pi\left(
+\frac{ux}{N}+
+\frac{vy}{M}
+\right)},
+\end{equation}
+è possibile sfruttare la proprietà
+\[
+e^{a+b}=e^a e^b
+\]
+per separare l'esponenziale in un prodotto di due esponenziali:
+\begin{equation}
+F[u,v] =
+\frac{1}{N}
+\sum_{x=0}^{N-1}
+\left(
+\frac{1}{M}
+\sum_{y=0}^{M-1}
+f[x,y]
+e^{-j2\pi\frac{vy}{M}}
+\right)
+e^{-j2\pi\frac{ux}{N}}.
+\end{equation}
+
+La trasformazione può quindi essere eseguita in due passaggi. Nel primo
+passaggio viene calcolata una DFT unidimensionale lungo la direzione $y$,
+ottenendo una trasformazione intermedia $F[x,v]$:
+\begin{equation}
+F[x,v] =
+\frac{1}{M}
+\sum_{y=0}^{M-1}
+f[x,y]
+e^{-j2\pi\frac{vy}{M}}.
+\end{equation}
+
+Successivamente, viene calcolata una seconda DFT unidimensionale lungo la
+direzione $x$:
+\begin{equation}
+F[u,v] =
+\frac{1}{N}
+\sum_{x=0}^{N-1}
+F[x,v]
+e^{-j2\pi\frac{ux}{N}}.
+\end{equation}
+
+La separabilità diventa particolarmente importante all'aumentare delle
+dimensioni del segnale, poiché consente di calcolare una DFT 2D attraverso
+due insiemi di DFT 1D. Questo permette di ridurre significativamente il
+numero di operazioni necessarie, soprattutto quando si utilizzano
+algoritmi efficienti come la Fast Fourier Transform (FFT).
+
+Infatti, il calcolo diretto della DFT 2D richiede, per ogni coppia
+$(u,v)$, una somma su tutti gli $N M$ campioni spaziali. Poiché sono
+presenti $N M$ coefficienti di frequenza, la complessità computazionale
+complessiva è:
+\begin{equation}
+O(N^2M^2).
+\end{equation}
+
+Utilizzando invece la proprietà di separabilità, è possibile calcolare
+prima $N$ DFT lungo la dimensione $y$, ciascuna di lunghezza $M$, e
+successivamente $M$ DFT lungo la dimensione $x$, ciascuna di lunghezza
+$N$. La complessità diventa quindi:
+\begin{equation}
+O(NM^2) + O(MN^2)
+=
+O(NM(N+M)).
+\end{equation}
+
+Nel caso particolare di un'immagine quadrata, con $N=M$, si ottiene:
+\begin{equation}
+O(N^4)
+\quad\longrightarrow\quad
+O(N^3).
+\end{equation}
+
+La separabilità consente quindi una riduzione significativa della
+complessità computazionale della DFT 2D. Il vantaggio diventa ancora
+maggiore utilizzando la FFT, che riduce ulteriormente la complessità delle
+singole DFT 1D.
+
+\subsubsection{Reversibilità}
+La DFT (così come la FT e la DTFT) è una trasformata reversibile, il che significa 
+che è possibile ricostruire il segnale originale a partire dalla sua rappresentazione
+nel dominio delle frequenze. La trasformata inversa discreta di Fourier (IDFT) permette
+di ottenere il segnale spaziale originale a partire dai coefficienti della DFT,
+garantendo che nessuna informazione venga persa durante la trasformazione, a meno
+di modifiche introdotte durante il processo di campionamento o quantizzazione:
+\begin{equation}
+    F^{-1}[F[x,y]] = f[x,y]
+\end{equation}
+più in generale:
+\begin{equation}
+    \text{Dominio dello spazio(tempo, immagini, etc)} \rightleftarrows \text{Dominio delle frequenze}
+\end{equation}
+
+\subsubsection{Valore medio e DC}
+La DFT (così come la FT e la DTFT) presenta una relazione diretta tra il valore medio 
+del segnale nel dominio spaziale e il coefficiente DC (Direct Current) della DFT. 
+Il coefficiente DC rappresenta la componente a frequenza zero dello spettro e corrisponde 
+alla media dei valori del segnale originale:
+\begin{equation}
+    F[0] = \frac{1}{M} \sum_{x=0}^{M-1} f[x] = \bar{f}[x]
+\end{equation}
+
+\subsection{Osservazioni}
+Presa la definizione della trasformata di Fourier continua:
+\begin{equation}
+    F(u) = \int_{-\infty}^{+\infty} f(x)e^{-j2\pi ux}\,dx,
+\end{equation}
+\subsubsection{Trasformata di Fourier di un'onda complessa}
+Sappiamo che $F(u_0)$ rappresenta il peso con il quale l'onda complessa
+$e^{j2\pi u_0x}$, di frequenza $u_0$, contribuisce alla composizione del
+segnale $f(x)$.
+
+Per tale definizione, consideriamo il caso particolare in cui $f(x)$ sia
+un'onda complessa di ampiezza $A$ e frequenza $u_0$:
+\begin{equation}
+    f(x)=Ae^{j2\pi u_0x}.
+\end{equation}
+
+Applicando la trasformata di Fourier si ottiene:
+\begin{align}
+    F(u)
+    &= \int_{-\infty}^{+\infty}
+    Ae^{j2\pi u_0x}e^{-j2\pi ux}\,dx \\
+    &= A\int_{-\infty}^{+\infty}
+    e^{j2\pi(u_0-u)x}\,dx.
+\end{align}
+
+L'integrale precedente può essere interpretato, in senso distribuzionale,
+attraverso la proprietà della delta di Dirac:
+\begin{equation}
+    \int_{-\infty}^{+\infty}
+    e^{j2\pi(u_0-u)x}\,dx
+    = \delta(u-u_0).
+\end{equation}
+
+Pertanto, la trasformata di Fourier dell'onda complessa è:
+\begin{equation}
+    F(u)=A\delta(u-u_0).
+\end{equation}
+
+La trasformata è quindi nulla per tutte le frequenze diverse da $u_0$ e
+presenta un impulso di ampiezza $A$ in corrispondenza della frequenza
+$u_0$. Questo risultato mostra come un'onda complessa costituita da una
+singola frequenza sia rappresentata nel dominio delle frequenze da una
+singola componente spettrale.\\\\
+In generale, considerando un'onda complessa di ampiezza $A_k$ e frequenza
+$u_k$:
+\begin{equation}
+    f_k(x)=A_k e^{j2\pi u_kx},
+\end{equation}
+la sua trasformata di Fourier è:
+\begin{align}
+    F_k(u)
+    &= \int_{-\infty}^{+\infty}
+    A_k e^{j2\pi u_kx}e^{-j2\pi ux}\,dx \\
+    &= A_k\int_{-\infty}^{+\infty}
+    e^{j2\pi(u_k-u)x}\,dx.
+\end{align}
+
+Utilizzando la proprietà della delta di Dirac:
+\begin{equation}
+    \int_{-\infty}^{+\infty}
+    e^{j2\pi(u_k-u)x}\,dx
+    = \delta(u-u_k),
+\end{equation}
+si ottiene:
+\begin{equation}
+    F_k(u)=A_k\delta(u-u_k).
+\end{equation}
+
+Pertanto, la trasformata di Fourier di un'onda complessa di frequenza
+$u_k$ è nulla per tutte le frequenze diverse da $u_k$ e presenta un
+impulso di ampiezza $A_k$ in corrispondenza di tale frequenza.
+
+Questo risultato può essere esteso a un segnale composto da più onde
+complesse. Se
+\begin{equation}
+    f(x)=\sum_k A_k e^{j2\pi u_kx},
+\end{equation}
+per la proprietà di linearità della trasformata di Fourier si ottiene:
+\begin{equation}
+    F(u)=\sum_k A_k\delta(u-u_k).
+\end{equation}
+
+Di conseguenza, ogni componente $A_k$ del segnale determina una componente
+spettrale concentrata nella corrispondente frequenza $u_k$. La trasformata
+di Fourier permette quindi di rappresentare il segnale nel dominio delle
+frequenze evidenziando direttamente le frequenze che lo compongono e il
+relativo peso.
+
+\subsubsection{Trasformata di Fourier data la formula di Eulero}
+
+La formula di Eulero permette di esprimere un esponenziale complesso in
+termini di funzioni trigonometriche:
+\begin{equation}
+    e^{j\theta} = \cos(\theta) + j\sin(\theta).
+\end{equation}
+
+Da questa relazione, considerando anche il caso con esponente negativo,
+\begin{equation}
+    e^{-j\theta} = \cos(\theta) - j\sin(\theta),
+\end{equation}
+è possibile ricavare le rappresentazioni esponenziali delle funzioni
+trigonometriche.
+
+\paragraph{Trasformata di Fourier del coseno}
+
+Sommando le due espressioni si ottiene:
+\begin{equation}
+    e^{j\theta}+e^{-j\theta}=2\cos(\theta),
+\end{equation}
+da cui:
+\begin{equation}
+    \cos(\theta)
+    =
+    \frac{1}{2}
+    \left(
+    e^{j\theta}+e^{-j\theta}
+    \right).
+\end{equation}
+
+Ponendo
+\[
+\theta = 2\pi u_0x,
+\]
+si ottiene:
+\begin{equation}
+    \cos(2\pi u_0x)
+    =
+    \frac{1}{2}
+    \left(
+    e^{j2\pi u_0x}
+    +
+    e^{-j2\pi u_0x}
+    \right).
+\end{equation}
+
+Consideriamo quindi un'onda cosinusoidale reale di ampiezza $A$ e
+frequenza $u_0$:
+\begin{equation}
+    f(x)=A\cos(2\pi u_0x).
+\end{equation}
+
+Utilizzando la rappresentazione esponenziale del coseno, il segnale può
+essere riscritto come somma di due onde complesse:
+\begin{equation}
+    f(x)
+    =
+    \frac{A}{2}
+    \left(
+    e^{j2\pi u_0x}
+    +
+    e^{-j2\pi u_0x}
+    \right).
+\end{equation}
+
+Applicando la trasformata di Fourier si ottiene:
+\begin{equation}
+    F(u)
+    =
+    \int_{-\infty}^{+\infty}
+    A\cos(2\pi u_0x)
+    e^{-j2\pi ux}\,dx.
+\end{equation}
+
+Sostituendo la rappresentazione esponenziale del coseno:
+\begin{equation}
+    F(u)
+    =
+    \frac{A}{2}
+    \int_{-\infty}^{+\infty}
+    \left(
+    e^{j2\pi u_0x}
+    +
+    e^{-j2\pi u_0x}
+    \right)
+    e^{-j2\pi ux}\,dx.
+\end{equation}
+
+Per linearità della trasformata di Fourier, è possibile separare i due
+termini:
+\begin{equation}
+    F(u)
+    =
+    \frac{A}{2}
+    \int_{-\infty}^{+\infty}
+    e^{j2\pi(u_0-u)x}\,dx
+    +
+    \frac{A}{2}
+    \int_{-\infty}^{+\infty}
+    e^{-j2\pi(u_0+u)x}\,dx.
+\end{equation}
+
+Utilizzando la proprietà della delta di Dirac:
+\begin{equation}
+    \int_{-\infty}^{+\infty}
+    e^{j2\pi ax}\,dx
+    =
+    \delta(a),
+\end{equation}
+si ottiene:
+\begin{equation}
+    F(u)
+    =
+    \frac{A}{2}\delta(u-u_0)
+    +
+    \frac{A}{2}\delta(u+u_0).
+\end{equation}
+
+La trasformata di Fourier di un coseno reale è quindi costituita da due
+impulsi di Dirac, posti simmetricamente alle frequenze $+u_0$ e $-u_0$,
+ciascuno di ampiezza $A/2$.
+
+Questo risultato evidenzia una caratteristica fondamentale della
+rappresentazione in frequenza dei segnali reali: una sinusoide reale di
+frequenza $u_0$ contiene due componenti spettrali, una alla frequenza
+positiva $+u_0$ e una alla frequenza negativa $-u_0$.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]
+    {images/delta_dirac_coseno.png}
+    \caption{Trasformata di Fourier di un'onda cosinusoidale reale.}
+\end{figure}
+
+
+\paragraph{Trasformata di Fourier del seno}
+
+In modo analogo, è possibile ricavare la trasformata di Fourier di
+un'onda sinusoidale reale. Sottraendo le due forme della formula di Eulero:
+\begin{equation}
+    e^{j\theta}-e^{-j\theta}=2j\sin(\theta),
+\end{equation}
+si ricava:
+\begin{equation}
+    \sin(\theta)
+    =
+    \frac{1}{2j}
+    \left(
+    e^{j\theta}-e^{-j\theta}
+    \right).
+\end{equation}
+
+Ponendo nuovamente
+\[
+\theta=2\pi u_0x,
+\]
+si ottiene:
+\begin{equation}
+    \sin(2\pi u_0x)
+    =
+    \frac{1}{2j}
+    \left(
+    e^{j2\pi u_0x}
+    -
+    e^{-j2\pi u_0x}
+    \right).
+\end{equation}
+
+Consideriamo quindi un'onda sinusoidale reale di ampiezza $A$ e
+frequenza $u_0$:
+\begin{equation}
+    f(x)=A\sin(2\pi u_0x).
+\end{equation}
+
+Utilizzando la rappresentazione esponenziale del seno:
+\begin{equation}
+    f(x)
+    =
+    \frac{A}{2j}
+    \left(
+    e^{j2\pi u_0x}
+    -
+    e^{-j2\pi u_0x}
+    \right).
+\end{equation}
+
+Applicando la trasformata di Fourier:
+\begin{equation}
+    F(u)
+    =
+    \int_{-\infty}^{+\infty}
+    A\sin(2\pi u_0x)
+    e^{-j2\pi ux}\,dx.
+\end{equation}
+
+Sostituendo la rappresentazione esponenziale del seno:
+\begin{equation}
+    F(u)
+    =
+    \frac{A}{2j}
+    \int_{-\infty}^{+\infty}
+    \left(
+    e^{j2\pi u_0x}
+    -
+    e^{-j2\pi u_0x}
+    \right)
+    e^{-j2\pi ux}\,dx.
+\end{equation}
+
+Separando i due termini:
+\begin{equation}
+    F(u)
+    =
+    \frac{A}{2j}
+    \int_{-\infty}^{+\infty}
+    e^{j2\pi(u_0-u)x}\,dx
+    -
+    \frac{A}{2j}
+    \int_{-\infty}^{+\infty}
+    e^{-j2\pi(u_0+u)x}\,dx.
+\end{equation}
+
+Utilizzando la proprietà della delta di Dirac:
+\begin{equation}
+    F(u)
+    =
+    \frac{A}{2j}\delta(u-u_0)
+    -
+    \frac{A}{2j}\delta(u+u_0).
+\end{equation}
+
+Poiché
+\[
+\frac{1}{j}=-j,
+\]
+la trasformata può essere riscritta nella forma:
+\begin{equation}
+    F(u)
+    =
+    -j\frac{A}{2}\delta(u-u_0)
+    +
+    j\frac{A}{2}\delta(u+u_0).
+\end{equation}
+
+La trasformata di Fourier di un seno reale è quindi costituita da due
+impulsi di Dirac posti simmetricamente alle frequenze $+u_0$ e $-u_0$.
+A differenza del coseno, le due componenti sono puramente immaginarie e
+presentano segno opposto.
+
+In particolare, alla frequenza positiva $+u_0$ è associato il coefficiente
+$-jA/2$, mentre alla frequenza negativa $-u_0$ è associato il coefficiente
+$jA/2$. Il modulo dei due impulsi è comunque pari ad $A/2$:
+\begin{equation}
+    |F(u_0)|=|F(-u_0)|=\frac{A}{2}.
+\end{equation}
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]
+    {images/delta_dirac_seno.png}
+    \caption{Trasformata di Fourier di un'onda sinusoidale reale.}
+\end{figure}
+
+\paragraph{Differnza seno e coseno}
+
+La differenza tra le trasformate del coseno e del seno risiede quindi
+nella fase delle componenti spettrali. Nel caso del coseno, le due
+componenti hanno fase nulla, mentre nel caso del seno presentano una
+fase di segno opposto, pari a $-\pi/2$ alla frequenza positiva e
+$+\pi/2$ alla frequenza negativa.
+
+\subsubsection{Reciprocità}
+
+La proprietà di reciprocità della trasformata di Fourier stabilisce una
+relazione di dualità tra il dominio spaziale e il dominio delle frequenze.\\
+
+Come visto precedentemente, la sua trasformata di Fourier è costituita
+da due impulsi di Dirac, posti alle frequenze $+u_0$ e $-u_0$:
+\begin{equation}
+    F(u)
+    =
+    \frac{K}{2}\delta(u-u_0)
+    +
+    \frac{K}{2}\delta(u+u_0).
+\end{equation}
+
+Se poniamo $u_0=0$, le due componenti spettrali vengono a trovarsi nella
+stessa posizione. Le due delta coincidono e, per la proprietà di linearità
+della trasformata, si sommano:
+\begin{equation}
+    F(u)
+    =
+    \frac{K}{2}\delta(u)
+    +
+    \frac{K}{2}\delta(u)
+    =
+    K\delta(u).
+\end{equation}
+
+Nel dominio spaziale, ponendo $u_0=0$, il coseno diventa una costante:
+\begin{equation}
+    f(x)=K\cos(0)=K.
+\end{equation}
+
+Si ottiene quindi la coppia fondamentale:
+\begin{equation}
+    K
+    \longleftrightarrow
+    K\delta(u).
+\end{equation}
+
+In altre parole, una costante nel dominio spaziale presenta tutta la
+propria energia nella componente continua, ovvero nella frequenza
+$u=0$. Viceversa, un impulso di Dirac nel dominio spaziale presenta uno
+spettro costante:
+\begin{equation}
+    K\delta(x)
+    \longleftrightarrow
+    K.
+\end{equation}
+
+La proprietà di reciprocità permette quindi di interpretare la relazione
+tra queste due coppie di segnali come una vera e propria dualità tra
+dominio spaziale e dominio delle frequenze, quini se parto da una costante nel dominio 
+spaziale ottengo un impulso di Dirac nel dominio delle frequenze e in maniera
+reciproca, se nel dominio delle frequenze ho una delta, trasformandola otterro
+una costante:
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]
+    {images/coseno_0.png}
+    \caption{Coppie di trasformate di Fourier relative alla costante e alla
+    delta di Dirac.}
+\end{figure}
+\subsubsection{Localizzazione e frequenze}
+Un segnale che presenta un unico contributo nel dominio delle frequenze,
+come una delta di Dirac centrata in $u=0$, corrisponde nel dominio spaziale
+a una sinusoide di frequenza nulla, ovvero a una costante. Infatti:
+\begin{equation}
+    K\delta(u)
+    \longleftrightarrow
+    K.
+\end{equation}
+
+Viceversa, un impulso di Dirac nel dominio spaziale o temporale è
+infinitamente localizzato e presenta quindi componenti a tutte le
+frequenze. La sua trasformata di Fourier è pertanto costante:
+\begin{equation}
+    K\delta(x)
+    \longleftrightarrow
+    K.
+\end{equation}
+
+In altre parole, maggiore è la localizzazione di un segnale nel dominio
+spaziale o temporale, maggiore è l'estensione delle frequenze necessarie
+per rappresentarlo. Nel caso limite della delta di Dirac, essendo il
+segnale completamente localizzato in un singolo punto, sono necessarie
+tutte le frequenze e lo spettro risulta costante.
+
+\subsubsection{Trasformata e finitezza del segnale}
+
+La funzione finestra è molto importante nell'analisi dei segnali, poiché permette
+di selezionare una porzione limitata del segnale e di analizzarla. Quando infatti
+analizziamo un segnale considerando un intervallo di tempo finito, invece di
+valutarlo da $-\infty$ a $+\infty$, stiamo implicitamente moltiplicando il segnale
+per una funzione finestra.
+
+Consideriamo, ad esempio, una finestra rettangolare di durata $T$, definita come:
+
+\begin{equation}
+w(t) =
+\begin{cases}
+1 & |t| \leq \frac{T}{2} \\
+0 & \text{altrimenti}.
+\end{cases}
+\end{equation}
+
+La sua trasformata di Fourier è una funzione di tipo sinc:
+
+\begin{equation}
+W(f) =
+T \frac{\sin(\pi f T)}{\pi f T}
+= T\,\operatorname{sinc}(fT).
+\end{equation}
+
+La trasformata presenta quindi un massimo in corrispondenza di $f=0$ e i primi
+zeri si trovano in:
+
+\begin{equation}
+f = \pm \frac{1}{T}.
+\end{equation}
+
+Questo risultato permette di comprendere il rapporto tra la durata della
+finestra nel dominio temporale e l'estensione della sua trasformata nel dominio
+della frequenza. Una finestra più corta produce una sinc più larga, mentre una
+finestra più lunga produce una sinc più stretta.
+
+Infatti, al diminuire di $T$, la distanza tra gli zeri
+$\pm\frac{1}{T}$ aumenta e quindi la trasformata si estende maggiormente nel
+dominio delle frequenze. Al contrario, aumentando $T$, gli zeri si avvicinano
+all'origine e la sinc diventa progressivamente più stretta.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]
+{images/sinc.png}
+\caption{Trasformata di Fourier di una finestra rettangolare.}
+\end{figure}
+
+Nel limite in cui la durata della finestra tende all'infinito,
+
+\begin{equation}
+T \rightarrow \infty,
+\end{equation}
+
+si ha
+
+\begin{equation}
+\frac{1}{T} \rightarrow 0,
+\end{equation}
+
+e la sinc tende, in senso distribuzionale, a una delta di Dirac centrata
+nell'origine:
+
+\begin{equation}
+W(f) \rightarrow \delta(f).
+\end{equation}
+
+Questo permette di comprendere perché un segnale sinusoidale ideale,
+considerato per un tempo infinito, presenti una componente spettrale concentrata
+in corrispondenza della propria frequenza. Quando invece il segnale viene
+osservato solamente per un intervallo di durata finita, la componente spettrale
+non rimane concentrata in un singolo punto, ma viene distribuita attorno alla
+frequenza del segnale.
+
+È importante osservare che la finestratura non è quindi indipendente dal
+contenuto in frequenza del segnale. Se un segnale $x(t)$ viene moltiplicato per
+una finestra $w(t)$,
+
+\begin{equation}
+x_w(t) = x(t)w(t),
+\end{equation}
+
+nel dominio della frequenza si ottiene:
+
+\begin{equation}
+X_w(f) = X(f) * W(f),
+\end{equation}
+
+dove $*$ indica la convoluzione. La finestratura modifica quindi lo spettro del
+segnale, distribuendo l'energia delle sue componenti attorno alle frequenze
+originarie. Questo fenomeno è alla base del cosiddetto \textit{spectral
+leakage}.
+
+La relazione tra una funzione rettangolare e una sinc vale anche nel verso
+opposto. Se consideriamo infatti una funzione sinc nel dominio temporale, la
+sua trasformata di Fourier è una funzione rettangolare nel dominio delle
+frequenze:
+
+\begin{equation}
+\operatorname{sinc}(t)
+\quad \xleftrightarrow{\mathcal{F}} \quad
+\operatorname{rect}(f).
+\end{equation}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]
+{images/sinc2.png}
+\caption{Trasformata di Fourier di una funzione sinc.}
+\end{figure}
+
+Anche in questo caso vale una relazione di reciprocità tra le dimensioni delle
+due funzioni. Se una funzione rettangolare viene allargata nel dominio
+temporale, la sua trasformata diventa più stretta nel dominio delle frequenze.
+Viceversa, se la finestra temporale viene ristretta, la trasformata diventa più
+larga.
+
+Analogamente, comprimendo una funzione sinc nel dominio temporale, la sua
+trasformata rettangolare si allarga nel dominio delle frequenze, mentre
+allargando la sinc nel tempo, la trasformata si restringe.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]
+{images/sinc3.png}
+\caption{Allargamento della finestra temporale e restringimento della
+trasformata nel dominio delle frequenze.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]
+{images/sinc4.png}
+\caption{Restringimento della finestra temporale e allargamento della
+trasformata nel dominio delle frequenze.}
+\end{figure}
+
+Si osserva quindi un'importante proprietà generale della trasformata di
+Fourier: una maggiore localizzazione nel dominio temporale corrisponde a una
+minore localizzazione nel dominio della frequenza, e viceversa. Questo
+compromesso è fondamentale nell'analisi dei segnali reali, poiché osservare un
+segnale per un intervallo di tempo limitato comporta inevitabilmente una perdita
+di precisione nella localizzazione delle sue componenti in frequenza.
