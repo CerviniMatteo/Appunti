@@ -1,1 +1,354 @@
 \section{Compressione con trasformate e analisi della qualità}
+
+Un sistema di compressione è generalmente costituito da un \textbf{codificatore} e da un \textbf{decodificatore}. Il codificatore trasforma il segnale in una rappresentazione più compatta, mentre il decodificatore ricostruisce il segnale a partire dalla rappresentazione compressa.
+
+Non tutti gli algoritmi di compressione utilizzano necessariamente tutte le fasi. In particolare, nella \textbf{compressione error-free} non è presente la quantizzazione, mentre in alcuni sistemi il mapping e la quantizzazione possono essere effettuati congiuntamente.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{images/pipeline_compressione.png}
+\caption{Pipeline dicompressione e decompressione di un'immagine.}
+\end{figure}
+
+Il sistema può comprendere:
+
+\begin{itemize}
+\item \textbf{codificatore di sorgente}, che riduce la ridondanza del segnale;
+\item \textbf{codificatore di canale}, che può introdurre una quantità controllata di ridondanza per aumentare l'immunità al rumore durante la trasmissione;
+\item \textbf{decodificatore di canale e di sorgente}, che effettuano le operazioni inverse.
+\end{itemize}
+
+\subsection{Compressione lossy e error-free}
+
+Se il segnale ricostruito $\hat{f}(x,y)$ coincide con quello originale $f(x,y)$,
+
+\begin{equation}
+\hat{f}(x,y)=f(x,y),
+\end{equation}
+
+il sistema è detto \textbf{error-free} o \textbf{information preserving}. Se invece la ricostruzione è diversa dall'originale, si ha una \textbf{compressione lossy}, nella quale si accetta una perdita controllata di informazione in cambio di un maggiore rapporto di compressione.
+
+\subsubsection{Compressione error-free}
+
+Le tecniche di compressione \textbf{senza perdita} consentono di ricostruire esattamente il segnale originale. In questo caso non è presente la quantizzazione, poiché essa è un'operazione irreversibile.
+
+Il processo può comprendere un'operazione di \textbf{mapping}, seguita dalla \textbf{codifica dei simboli}. Ad esempio, una codifica a lunghezza variabile può ridurre la ridondanza di codifica. Il mapping può inoltre essere utilizzato per ridurre la ridondanza spaziale o temporale prima della codifica.
+
+I rapporti di compressione ottenibili con tecniche error-free sono generalmente più limitati rispetto a quelli delle tecniche lossy e, per le immagini, sono normalmente dell'ordine di pochi punti fino a circa $10:1$.
+
+\subsubsection{Compressione lossy}
+
+La \textbf{compressione con perdita} permette di ottenere rapporti di compressione molto più elevati fino anche a 100:1, a costo di una differenza tra il segnale originale e quello ricostruito.
+
+Il principio fondamentale è quindi un compromesso tra:
+
+\begin{itemize}
+\item \textbf{qualità della ricostruzione};
+\item \textbf{rapporto di compressione}.
+\end{itemize}
+
+La principale differenza rispetto alla compressione error-free è la presenza della \textbf{quantizzazione}, che riduce il numero di valori possibili dei dati e introduce una perdita di informazione.
+
+\subsection{Codifica con trasformate}
+
+Una tipica tecnica di compressione lossy è la \textbf{codifica con trasformate}. Essa opera nel dominio trasformato: una trasformata lineare e reversibile viene utilizzata per effettuare il \textbf{mapping} del segnale in un insieme di coefficienti.
+
+Il processo può essere schematizzato come:
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{images/mapping.png}
+\caption{Pipeline di compressione d'immagine mapping esplicito.}
+\end{figure}
+
+La divisione in blocchi è spesso utilizzata per ridurre la complessità computazionale della trasformata e per sfruttare la localizzazione spaziale delle immagini, ossia la correlazione tra pixel vicini.
+La trasformata viene quindi applicata a ciascun blocco separatamente.\\
+
+Nella fase di mapping non si ha compressione, ma solo una rappresentazione alternativa del segnale.
+
+La trasformata, quindi, non realizza direttamente la compressione: il suo scopo è rappresentare il segnale in un dominio nel quale la ridondanza può essere sfruttata più efficacemente nelle fasi successive.
+
+La \textbf{quantizzazione} è invece l'operazione che introduce la perdita di informazione. La compressione si realizza quantizzando o addirittura trascurando coefficienti con ampiezza poco significativa. Per questo motivo, nella decodifica non è possibile recuperare esattamente i coefficienti originali.
+
+Il processo inverso può essere rappresentato come:
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{images/decodifica_a_blocchi.png}
+\caption{Applicazione della fase di decodifica a blocchi dell'immagine.}
+\end{figure}
+Poiché la quantizzazione è irreversibile, il segnale ricostruito $\hat{f}(x,y)$ può differire dal segnale originale $f(x,y)$.
+
+Nel caso della codifica a blocchi, ad esempio, un'immagine $64\times64$ può essere suddivisa in blocchi $8\times8$. Il numero di blocchi è: $\left(\frac{64}{8}\right)^2 = 8^2 = 64$:
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{images/blocking.png}
+    \caption{Applicazione della fase di divisione in blocchi n $\times$ ndell'immagine.}
+\end{figure}
+
+Ogni blocco viene quindi trasformato e i relativi coefficienti vengono quantizzati e codificati.\\
+
+È importante distinguere le diverse fasi:
+
+\begin{itemize}
+\item il \textbf{mapping} modifica la rappresentazione del segnale, ma non comporta necessariamente una riduzione del numero di dati;
+\item la \textbf{quantizzazione} riduce il numero di valori rappresentabili e introduce la perdita;
+\item la \textbf{codifica} sfrutta la ridondanza residua per ottenere una rappresentazione più compatta.
+\end{itemize}
+
+Pertanto, nella codifica con trasformate, la trasformata \textbf{prepara il segnale alla compressione}, mentre la riduzione effettiva dei dati è ottenuta principalmente attraverso la quantizzazione e la successiva codifica.\\
+
+Per la scelta delle trasformate da utilizzare, è fondamentale considerare le caratteristiche del segnale e l'efficienza della trasformata nel rappresentare il segnale in un dominio in cui la ridondanza possa essere sfruttata. 
+Generalmente abbiamo una trasformata diretta:
+\begin{equation}
+    T(u,v) = \sum_{x=0}^{M-1} \sum_{y=0}^{N-1} f(x,y) g_(x,y,u,v),
+\end{equation}
+e una trasformata inversa:
+\begin{equation}
+    f(x,y) = \sum_{u=0}^{M-1} \sum_{v=0}^{N-1} T(u,v) h_(x,y,u,v).
+\end{equation}
+dove il kernel diretto:
+\begin{equation}
+    g_(x,y,u,v)
+\end{equation}
+dipende dalla trasformata scelta,
+e il kernel inverso:
+\begin{equation}
+    h_(x,y,u,v)
+\end{equation}
+dipende anch'esso dalla trasformata scelta.
+
+La trasformata deve essere lineare e reversibile, in modo da poter ricostruire il segnale originale a partire dai coefficienti trasformati.
+Ad esempio, per le immagini la scelta può dipendere dalla capacità di decorrelazione della trasformata, dalla semplicità di realizzazione, dalla minore propensione alla visualizzazione dei difetti nella ricostruzione.
+Per questo motivo possiamo scegliere la trasformata da un insieme di trasformate:
+\begin{itemize}
+    \item DFT
+    \item \text{\color{red}DCT}
+    \item DWT
+    \item KLT(PCA)
+\end{itemize}, 
+la trasformata discreta del coseno (DCT) è ampiamente utilizzata per la sua capacità di concentrare l'energia del segnale in pochi coefficienti significativi.
+
+\subsubsection{Criteri di fedeltà oggettiva}
+Con la quantizzazione si perde anche informazione non ridondante. E’ necessario poter valutare quantitativamente questa perdita attraverso la qualità del segnale ricostruito, cioè valutando la sua fedeltà rispetto all’originale. \\
+I Criteri di fedeltà oggettiva sono metriche matematiche che misurano la differenza tra il segnale originale e quello ricostruito. Alcuni dei criteri più comuni includono:
+\begin{itemize}
+    \item \textbf{Segnale errore}:
+        \begin{equation}
+            e(x,y) = \hat{f}(x,y) - f(x,y)
+        \end{equation}
+    \item \textbf{Errore totale}:
+        \begin{equation}
+            E = \sum_{x=0}^{M-1} \sum_{y=0}^{N-1} e(x,y) = \sum_{x=0}^{M-1} \sum_{y=0}^{N-1} (\hat{f}(x,y) - f(x,y))
+        \end{equation}
+        Tuttavia, l'errore totale può essere nullo anche se ci sono differenze significative tra le immagini, quindi non è sempre un indicatore affidabile della qualità della ricostruzione.
+    \item \textbf{Root mean square error (RMS)}:
+        \begin{equation}
+            e_{\text{rms}} = \sqrt{\frac{1}{MN} \sum_{x=0}^{M-1} \sum_{y=0}^{N-1} [\hat{f}(x,y) - f(x,y)]^2}
+        \end{equation}
+        L'errore \textbf{RMS (Root Mean Square)} è una misura della differenza tra l'immagine originale e quella ricostruita. Per evitare che la somma dei contributi dipenda dalle dimensioni dell'immagine, si considera la \textbf{potenza media dell'errore}, ottenuta dividendo la somma degli errori quadratici per il numero totale di pixel, così da ottenere una misura indipendente dalle dimensioni dell'immagine. Infine, si applica la radice quadrata alla potenza media per ottenere una misura dell'errore espressa sulla stessa scala dei valori dell'immagine.
+    \item \textbf{Signal to noise ratio (SNR)}:
+    \begin{equation}
+        \mathrm{SNR}
+        =
+        \frac{
+            \displaystyle\sum_{x=0}^{M-1}
+            \sum_{y=0}^{N-1}
+            \hat{f}(x,y)^2
+        }{
+            \displaystyle\sum_{x=0}^{M-1}
+            \sum_{y=0}^{N-1}
+            \left[\hat{f}(x,y)-f(x,y)\right]^2
+        }
+    \end{equation}
+    La \textbf{SNR (Signal-to-Noise Ratio)} misura il rapporto tra la potenza del segnale originale e la potenza dell'errore di ricostruzione.
+    Un valore elevato di SNR indica un errore di ricostruzione ridotto e quindi una maggiore qualità dell'immagine ricostruita. 
+\end{itemize}
+dove e(x,y) è un'immagine delle differenze tra l'immagine originale e quella ricostruita.
+Queste metriche forniscono una misura quantitativa della qualità della ricostruzione e possono essere utilizzate per confrontare diverse tecniche di compressione o per ottimizzare i parametri di compressione.\\
+
+La \textbf{scala di valutazione assoluta} valuta la qualità dell'immagine decompressa tramite un gruppo di osservatori. Il giudizio medio viene associato a una scala predefinita:
+\begin{center}
+\footnotesize
+\begin{tabular}{c|c|p{11.5cm}}
+\footnotesize
+\textbf{Valore} & \textbf{Giudizio} & \textbf{Descrizione} \\ \hline
+1 & Eccellente & Immagine di qualità estremamente elevata, al livello desiderabile. \\
+2 & Buona & Immagine di alta qualità, con una visione piacevole e senza interferenze fastidiose. \\
+3 & Accettabile & Immagine di qualità accettabile, senza interferenze fastidiose. \\
+4 & Marginale & Immagine di bassa qualità, migliorabile, con interferenze percepibili. \\
+5 & Scadente & Immagine di qualità molto bassa, con interferenze evidenti. \\
+6 & Inutilizzabile & Immagine di qualità talmente bassa da non poter essere utilizzata.
+\end{tabular}
+\end{center}
+
+La \textbf{scala di valutazione relativa} confronta due immagini affiancate, chiedendo agli osservatori di valutare quanto una sia migliore o peggiore rispetto all'altra.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{0.9}
+\begin{tabular}{c|l}
+\textbf{Valore} & \textbf{Giudizio} \\ \hline
+-3 & Molto peggiore \\
+-2 & Peggiore \\
+-1 & Leggermente peggiore \\
+0 & Uguale \\
+1 & Leggermente migliore \\
+2 & Migliore \\
+3 & Molto migliore
+\end{tabular}
+\end{table}
+
+\subsubsection{Confronoto tra valutazione oggettiva e psicovisuale}
+L'immagine sotto mostra a sinistra un'immagine molto vicina all'originale della stella, mentre le due immagini a destra mostrano due versioni ricostruite con diversi livelli di errore RMS:
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{images/stella_ricostruita.png}
+\caption{Confronto tra tre immagini ricostruite della stella con diversi livelli di errore RMS. L'immagine a sinistra ha il livello di rumore o distorsione minore, mentre le due immagini a destra mostrano degradazioni diverse.}
+\end{figure}
+
+\begin{itemize}
+\item \textbf{Immagine a sinistra ($e_{rms}=5.17$):} presenta il minor livello di rumore o distorsione. Avendo l'errore RMS più basso, si classifica al primo posto sia nella valutazione oggettiva sia in quella psicovisuale.
+
+\item \textbf{Immagine centrale ($e_{rms}=15.67$):} presenta linee bianche sfocate o interpolate, che producono l'errore matematico più elevato, portandola al terzo posto nella valutazione oggettiva. Tuttavia, la sfocatura risulta relativamente naturale per il sistema visivo umano, che la colloca al secondo posto nella valutazione psicovisuale. Se si osservasse l'immagine da una distanza maggiore, la sfocatura potrebbe risultare meno evidente, migliorando la percezione della qualità visiva.
+
+\item \textbf{Immagine a destra ($e_{rms}=14.17$):} presenta linee spezzate e artefatti a blocchi. Nonostante l'errore RMS sia inferiore a quello dell'immagine centrale, risultando seconda nella valutazione oggettiva, gli artefatti strutturali e innaturali sono più fastidiosi per l'occhio umano, che la colloca all'ultimo posto nella valutazione psicovisuale. Se con teniche di post-processing si riuscisse a ridurre la visibilità degli artefatti, la percezione della qualità visiva potrebbe migliorare.
+
+\end{itemize}
+
+dove la tabella seguente riassume i risultati della valutazione oggettiva e psicovisuale:
+\begin{table}[h]
+\centering
+\footnotesize
+\begin{tabular}{l|ccc}
+\toprule
+& \textbf{$e_{rms} = 5.17$} & \textbf{$e_{rms} = 15.67$} & \textbf{$e_{rms} = 14.17$} \\
+\midrule
+\textbf{oggettivo} & 1 & 3 & 2 \\
+\textbf{psicovisuale} & 1 & 2 & 3 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+Questo esempio dimostra visivamente come un algoritmo di misurazione dell'errore (oggettivo) possa valutare come \textbf{migliore} un'immagine che l'occhio umano (psicovisuale) ritiene invece più rovinata a causa di specifici artefatti strutturali.
+
+\subsubsection{Confronto codifiche con trasformate}
+Presa una immagine di riferimento:
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.3\textwidth]{images/donna.png}
+\caption{Immagine di riferimento.}
+\end{figure}
+si possono confrontare diverse codifiche con trasformate, come la DCT e la DFT, valutando la qualità della ricostruzione in base a diversi criteri oggettivi e psicovisuali.\\
+Presa l'immagine di riferimento $512 \times 512$ pixel, si può comprimere applicando la pipeline di compressione con trasformate mediante la tecnica a blocchi $8 \times 8$ per un totale di ($\frac{N}{n})^2 = (\frac{512}{8})^2 = 64^2 = 4096$ blocchi.\\
+Troncando il 50\% dei coefficienti della trasformata in base all'ampiezza, si ottengono le seguenti immagini ricostruite:
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.5\textwidth]{images/donna_trasformata.png}
+\caption{Immagine di riferimento allaquale è stata applicata la trasformata e troncati i 50\% dei coefficienti.}
+\end{figure}
+
+\subsubsection{Confronto delle performance tra le varie trasformate}
+
+Si procede con un esperimento per confrontare le performance delle diverse trasformate. Data un'immagine di riferimento, vengono applicate la \textbf{DCT}, la \textbf{DFT} e la \textbf{DWT}, confrontando i risultati in termini di qualità della ricostruzione.
+
+Nell'applicazione a blocchi, all'aumentare della dimensione \(n\) delle sottoimmagini diminuisce la correlazione tra pixel appartenenti allo stesso blocco. Di conseguenza, diminuisce la capacità della trasformata di concentrare l'informazione in pochi coefficienti, rendendo la compressione meno efficace. Inoltre, blocchi di dimensioni maggiori comportano una maggiore complessità computazionale.
+
+Per immagini naturali, si considera generalmente \(n=20\) come limite oltre il quale l'aumento della dimensione del blocco non risulta più conveniente, poiché la correlazione tra i pixel diventa troppo bassa.
+
+Nell'esperimento vengono troncati i coefficienti, mantenendo il \(75\%\) di quelli ottenuti dalla trasformata:
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{images/trasformate_a_cofronto.png}\caption{Confronto tra le performance delle diverse trasformate.}
+\end{figure}
+
+Il caso \(2\times2\) è particolarmente significativo: dei quattro coefficienti ottenuti, viene mantenuto un solo coefficiente, corrispondente alla \textbf{componente continua (DC)}, che rappresenta il valore medio del blocco. In questa situazione la performance delle tre trasformate è equivalente, motivo per cui i relativi grafici coincidono.
+
+Il caso \(1\times1\) non viene considerato, poiché un blocco costituito da un solo pixel non presenta una trasformazione significativa da effettuare.
+
+Aumentando la dimensione dei blocchi, le performance delle trasformate iniziano invece a differenziarsi. In particolare, in prossimità del caso \(8\times8\), la \textbf{DCT} mostra performance migliori rispetto alla \textbf{DFT} e alla \textbf{DWT}, risultando particolarmente adatta alla compressione di immagini naturali.
+Le performance della DCT con blocchi \(16\times16\) risulta ottimale rispetto al caso \(8\times8\), ma la complessità computazionale aumenta notevolmente. Per questo motivo, nella pratica, si preferisce utilizzare blocchi \(8\times8\) per la DCT, come avviene ad esempio nello standard JPEG. Per blocchi di dimensioni maggiori, la DCT non riesce più a concentrare l'informazione in pochi coefficienti, rendendo la compressione meno efficace, motivo per cui si preferisce non superare la dimensione di \(20\times20\) pixel.
+
+\paragraph{Compressione DCT}
+La \textbf{DCT} è particolarmente efficace per la compressione di immagini naturali, poiché riesce a concentrare l'energia del segnale in pochi coefficienti significativi. Questo permette di ottenere un buon compromesso tra qualità della ricostruzione e rapporto di compressione.\\
+Confrontiamo le performance visivamente al varaire della dimensione dei blocchi \(n\) e della percentuale di coefficienti mantenuti:
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{images/DCT_blocchi_confronto.png}
+\caption{Confronto tra le performance della DCT al variare della dimensione dei blocchi \(n\) e della percentuale di coefficienti mantenuti.}
+\end{figure}
+
+\paragraph{Compressione JPEG}
+Lo standard \textbf{JPEG} utilizza la DCT per la compressione delle immagini. Di seguito visualizziamo un esempio di compressione con blocchi \(8\times8\) al variare della percentuale di coefficienti mantenuti:
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]{images/JPEG_confronto.png}
+\caption{Confronto tra le performance della compressione JPEG al variare della percentuale di coefficienti mantenuti.}
+\end{figure}
+
+Come si può notare, eliminando un numero eccessivo di coefficienti l'immagine ricostruita risulta molto degradata, mostrando evidenti artefatti di compressione come il tipico "effetto a blocchi" (blocking). Al contrario, mantenendo una percentuale maggiore di coefficienti, si riesce a preservare una qualità visiva decisamente più accettabile.
+
+\subsubsection{Compressione wavelet}
+I coefficienti della trasformata \textbf{decorrelano} il contenuto informativo dei pixel, permettendo una codifica più efficiente rispetto alla rappresentazione diretta dell'immagine.
+
+La maggior parte dell'informazione viene concentrata in un numero limitato di coefficienti, mentre i restanti possono essere opportunamente \textbf{quantizzati e/o troncati}. In questo modo è possibile ottenere elevati rapporti di compressione, mantenendo al contempo limitata la distorsione dell'immagine ricostruita rispetto all'originale.
+
+Scelto il livello di analisi, ad esempio \(J=3\), la trasformata wavelet decompone l'immagine evidenziando i coefficienti associati alle componenti \textbf{orizzontali, verticali e diagonali}. Un'analisi statistica mostra che il contenuto informativo significativo è concentrato in un numero limitato di coefficienti, facilitandone quindi la \textbf{quantizzazione e il troncamento} ai fini della compressione:
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]{images/fiore_3x_freq.png}
+\caption{Trasformata wavelet di un'immagine di riferimento con livello di analisi \(J=3\).}
+\end{figure}
+
+La principale differenza tra la \textbf{DCT a blocchi} e la \textbf{DWT multirisoluzione} riguarda il modo in cui viene analizzata l'immagine. Nella DCT l'immagine viene suddivisa in blocchi indipendenti, tipicamente \(8\times8\), e la trasformata viene applicata separatamente a ciascuno di essi. La DCT rappresenta quindi l'informazione in termini di frequenze all'interno di ogni singolo blocco.
+
+La DWT, invece, non opera su blocchi indipendenti, ma realizza un'analisi \textbf{multirisoluzione}: ad ogni livello l'immagine viene suddivisa in una componente di approssimazione e tre componenti di dettaglio, rispettivamente \textbf{orizzontale, verticale e diagonale}. Ripetendo l'analisi sulla componente di approssimazione si ottengono rappresentazioni dell'immagine a risoluzioni progressivamente inferiori, permettendo di rappresentare efficacemente strutture e dettagli a diverse scale.
+
+A seguito della trasformazione, i coefficienti meno significativi nelle diverse sottobande possono essere \textbf{quantizzati o rimossi}, riducendo la quantità di dati da codificare. Grazie alla sua struttura multirisoluzione, la DWT può quindi risultare particolarmente efficace nella compressione di immagini caratterizzate da dettagli presenti a \textbf{diverse scale}, evitando inoltre gli artefatti a blocchi tipici della DCT quando i coefficienti vengono fortemente quantizzati.
+
+\paragraph{Confronto tra DCT e DWT}
+Come si può osservare nell'immagine sottostante, la \textbf{DWT riesce a preservare meglio i dettagli} rispetto alla DCT, soprattutto in condizioni di forte compressione. La DCT tende infatti a introdurre evidenti \textbf{artefatti a blocchi}, mentre la DWT mantiene una qualità visiva più uniforme e naturale. Gli eventuali artefatti introdotti dalla DWT risultano generalmente meno evidenti, manifestandosi principalmente come una \textbf{leggera sfocatura} dei dettagli, piuttosto che come blocchi distinti:
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{images/DCT_vs_DWT.png}
+\caption{Confronto tra le performance della compressione DCT e DWT.}
+\end{figure}
+
+\paragraph{JPEG2000}
+Lo standard \textbf{JPEG2000} utilizza la DWT per la compressione delle immagini, offrendo una maggiore flessibilità e qualità rispetto al tradizionale JPEG basato sulla DCT. La DWT consente di ottenere una compressione più efficiente, preservando meglio i dettagli e riducendo gli artefatti visivi, soprattutto in condizioni di forte compressione:
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{images/lena_JPEG2000.png}
+\caption{Esempio di compressione JPEG2000 basata sulla DWT.}
+\end{figure}
+come vediamo dall'immagine, la compressione JPEG2000 riesce a mantenere una qualità visiva superiore rispetto al JPEG tradizionale, da un certo punto in poi, è difficile se la qualità migliore è quella di JPEG2000 o JPEG tradizionale, dove in entrambi i casi l'immagine verrebbe scartata, come dal caso 105:1.
+
+\paragraph{Degradazione JPEG2000}
+
+All'aumentare del rapporto di compressione si verifica una progressiva perdita dei dettagli dell'immagine, in particolare delle \textbf{texture} e dei \textbf{bordi}, con un crescente effetto di \textbf{smoothing} sull'immagine ricostruita:
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.5\textwidth]{images/degradazione_JPEG2000.png}
+\caption{Esempio didegradazione della qualità dell'immagine con JPEG2000.}
+\end{figure}
+
+Rispetto alla compressione basata sulla \textbf{DCT}, JPEG2000 mantiene generalmente una qualità visiva superiore a parità di rapporto di compressione, soprattutto grazie all'assenza dei tipici \textbf{artefatti di blocchettizzazione}.
+
+\paragraph{Confronto tra DWT di Haar e Daubechies}
+Confrontando la DWT basata sulla \textbf{wavelet di Haar} con quella basata sulle \textbf{wavelet di Daubechies}, si osserva che quest'ultima permette generalmente di preservare meglio dettagli e texture, grazie alla maggiore capacità di rappresentare le variazioni locali del segnale. La wavelet di Haar, invece, presenta una struttura più semplice e una minore complessità computazionale, risultando vantaggiosa quando la velocità di elaborazione è un fattore critico.\\
+
+In generale, all'aumentare della \textbf{complessità computazionale} della trasformata può aumentare anche l'efficienza di compressione. Un ulteriore fattore che influenza la complessità è il \textbf{numero di livelli di decomposizione wavelet}. Tuttavia, i primi livelli sono generalmente responsabili della maggior parte del guadagno di compressione, mentre oltre il \textbf{terzo livello} i miglioramenti risultano più limitati:
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]{images/DWT_H_vs_D.png}
+\caption{Confronto tra DWT di Haar e Daubechies.}
+\end{figure}
+
+Pertanto, la scelta dei parametri della trasformata rappresenta un compromesso tra \textbf{qualità dell'immagine, rapporto di compressione e costo computazionale}. L'utilizzo di trasformate più complesse o di un numero maggiore di livelli può migliorare la rappresentazione dei dati, ma comporta un aumento dei tempi di elaborazione che non sempre è giustificato dal limitato incremento dell'efficienza di compressione.
