@@ -1,625 +1,640 @@
 \babel@toc {italian}{}\relax 
 \babel@toc {italian}{}\relax 
-\contentsline {section}{\numberline {1}Segnali}{19}{section.1}%
-\contentsline {subsection}{\numberline {1.1}Classificazione dei segnali}{19}{subsection.1.1}%
-\contentsline {subsubsection}{\numberline {1.1.1}Segnali monodimensionali}{19}{subsubsection.1.1.1}%
-\contentsline {paragraph}{\numberline {1.1.1.1}Segnale acustico}{19}{paragraph.1.1.1.1}%
-\contentsline {paragraph}{\numberline {1.1.1.2}Segnale EEG - multicanale}{19}{paragraph.1.1.1.2}%
-\contentsline {subsubsection}{\numberline {1.1.2}Segnali bidimensionali}{21}{subsubsection.1.1.2}%
-\contentsline {paragraph}{\numberline {1.1.2.1}Immagine digitale in scala di grigi}{21}{paragraph.1.1.2.1}%
-\contentsline {subparagraph}{\numberline {1.1.2.1.1}Pixel}{21}{subparagraph.1.1.2.1.1}%
-\contentsline {paragraph}{\numberline {1.1.2.2}Immagine digitale a colori}{21}{paragraph.1.1.2.2}%
-\contentsline {subsubsection}{\numberline {1.1.3}Segnali tridimensionali}{22}{subsubsection.1.1.3}%
-\contentsline {paragraph}{\numberline {1.1.3.1}Immagini volumetriche}{22}{paragraph.1.1.3.1}%
-\contentsline {subparagraph}{\numberline {1.1.3.1.1}Voxel}{23}{subparagraph.1.1.3.1.1}%
-\contentsline {paragraph}{\numberline {1.1.3.2}Segnale video}{23}{paragraph.1.1.3.2}%
-\contentsline {subsection}{\numberline {1.2}Campionamento e dominio delle frequenze}{24}{subsection.1.2}%
-\contentsline {subsection}{\numberline {1.3}Caratteristiche statistiche dei segnali}{24}{subsection.1.3}%
-\contentsline {subsubsection}{\numberline {1.3.1}Valore medio}{25}{subsubsection.1.3.1}%
-\contentsline {subsubsection}{\numberline {1.3.2}Varianza e deviazione standard}{25}{subsubsection.1.3.2}%
-\contentsline {subsubsection}{\numberline {1.3.3}Ampiezza picco-picco}{26}{subsubsection.1.3.3}%
-\contentsline {subsubsection}{\numberline {1.3.4}Differenza tra ampiezza picco-picco e deviazione standard}{26}{subsubsection.1.3.4}%
-\contentsline {subsubsection}{\numberline {1.3.5}Analisi di un segnale campionato}{27}{subsubsection.1.3.5}%
-\contentsline {paragraph}{\numberline {1.3.5.1}Confronto tra due segnali}{28}{paragraph.1.3.5.1}%
-\contentsline {paragraph}{\numberline {1.3.5.2}Campionamento e quantizzazione}{29}{paragraph.1.3.5.2}%
-\contentsline {subsection}{\numberline {1.4}Segnali periodici}{29}{subsection.1.4}%
-\contentsline {subsubsection}{\numberline {1.4.1}Segnale sinusoidale}{29}{subsubsection.1.4.1}%
-\contentsline {paragraph}{\numberline {1.4.1.1}Frequenza}{30}{paragraph.1.4.1.1}%
-\contentsline {paragraph}{\numberline {1.4.1.2}Pulsazione}{31}{paragraph.1.4.1.2}%
-\contentsline {paragraph}{\numberline {1.4.1.3}Fase}{31}{paragraph.1.4.1.3}%
-\contentsline {subsection}{\numberline {1.5}Energia e potenza dei segnali}{32}{subsection.1.5}%
-\contentsline {subsubsection}{\numberline {1.5.1}Definizioni}{32}{subsubsection.1.5.1}%
-\contentsline {subsubsection}{\numberline {1.5.2}Classificazione dei segnali in base a energia e potenza}{32}{subsubsection.1.5.2}%
-\contentsline {paragraph}{\numberline {1.5.2.1}Segnali aperiodici}{32}{paragraph.1.5.2.1}%
-\contentsline {paragraph}{\numberline {1.5.2.2}Segnali periodici}{33}{paragraph.1.5.2.2}%
-\contentsline {subsection}{\numberline {1.6}Decibel dB}{33}{subsection.1.6}%
-\contentsline {subsection}{\numberline {1.7}Trasformazioni dei segnali}{35}{subsection.1.7}%
-\contentsline {subsubsection}{\numberline {1.7.1}Traslazione di un segnale}{35}{subsubsection.1.7.1}%
-\contentsline {paragraph}{\numberline {1.7.1.1}Traslazione in ritardo}{35}{paragraph.1.7.1.1}%
-\contentsline {paragraph}{\numberline {1.7.1.2}Traslazione in anticipo}{36}{paragraph.1.7.1.2}%
-\contentsline {subsubsection}{\numberline {1.7.2}Cambio di scala di un segnale}{36}{subsubsection.1.7.2}%
-\contentsline {subsubsection}{\numberline {1.7.3}Inversione di un segnale}{37}{subsubsection.1.7.3}%
-\contentsline {paragraph}{\numberline {1.7.3.1}Funzione pari}{37}{paragraph.1.7.3.1}%
-\contentsline {paragraph}{\numberline {1.7.3.2}Funzione dispari}{37}{paragraph.1.7.3.2}%
-\contentsline {subsection}{\numberline {1.8}Segnali continui notevoli}{38}{subsection.1.8}%
-\contentsline {subsubsection}{\numberline {1.8.1}Segnale a gradino unitario}{38}{subsubsection.1.8.1}%
-\contentsline {subsubsection}{\numberline {1.8.2}Segnale a gradino traslato}{38}{subsubsection.1.8.2}%
-\contentsline {paragraph}{\numberline {1.8.2.1}Traslazione in ritardo}{38}{paragraph.1.8.2.1}%
-\contentsline {paragraph}{\numberline {1.8.2.2}Traslazione in anticipo}{39}{paragraph.1.8.2.2}%
-\contentsline {subsubsection}{\numberline {1.8.3}Impulso rettangolare unitario}{39}{subsubsection.1.8.3}%
-\contentsline {paragraph}{\numberline {1.8.3.1}Moltiplicare un segnale per una finestra temporale}{40}{paragraph.1.8.3.1}%
-\contentsline {subsection}{\numberline {1.9}Delta di Dirac e impulsi}{41}{subsection.1.9}%
-\contentsline {subsubsection}{\numberline {1.9.1}Delta di Dirac}{41}{subsubsection.1.9.1}%
-\contentsline {subsubsection}{\numberline {1.9.2}Delta di Kronecker o impulso unitario discreto}{42}{subsubsection.1.9.2}%
-\contentsline {paragraph}{\numberline {1.9.2.1}Traslazione della delta di Kronecker}{43}{paragraph.1.9.2.1}%
-\contentsline {subsubsection}{\numberline {1.9.3}Impulso e gradino discreto unitario}{43}{subsubsection.1.9.3}%
-\contentsline {subsubsection}{\numberline {1.9.4}Proprietà dell'impulso}{44}{subsubsection.1.9.4}%
-\contentsline {paragraph}{\numberline {1.9.4.1}Prodotto con una sequenza}{44}{paragraph.1.9.4.1}%
-\contentsline {paragraph}{\numberline {1.9.4.2}Somma di impulsi traslati}{45}{paragraph.1.9.4.2}%
-\contentsline {subsection}{\numberline {1.10}Sequenze: definizioni}{45}{subsection.1.10}%
-\contentsline {subsubsection}{\numberline {1.10.1}Segnali discreti e segnali digitali}{45}{subsubsection.1.10.1}%
-\contentsline {section}{\numberline {2}Analisi delle frequenze e la trasformata di Fourier}{46}{section.2}%
-\contentsline {subsection}{\numberline {2.1}Analisi di Fourier}{46}{subsection.2.1}%
-\contentsline {subsection}{\numberline {2.2}Alte e basse frequenze nelle immagini}{47}{subsection.2.2}%
-\contentsline {subsubsection}{\numberline {2.2.1}Immagine: Tanica su Superficie Acquatica}{47}{subsubsection.2.2.1}%
-\contentsline {subsubsection}{\numberline {2.2.2}Immagine: Ventaglio di Foglia di Palma}{48}{subsubsection.2.2.2}%
-\contentsline {subsubsection}{\numberline {2.2.3}Immagine: Vetrina con Peluche e Cuscini}{48}{subsubsection.2.2.3}%
-\contentsline {subsubsection}{\numberline {2.2.4}Immagine: Facciata di Edifici con Portici e Balconi}{49}{subsubsection.2.2.4}%
-\contentsline {subsection}{\numberline {2.3}Rappresentazione in serie di Fourier}{49}{subsection.2.3}%
-\contentsline {subsection}{\numberline {2.4}Serie di Fourier}{50}{subsection.2.4}%
-\contentsline {subsubsection}{\numberline {2.4.1}Definizione della Serie di Fourier}{50}{subsubsection.2.4.1}%
-\contentsline {subsubsection}{\numberline {2.4.2}Contributo dei termini seno e coseno}{53}{subsubsection.2.4.2}%
-\contentsline {paragraph}{\numberline {2.4.2.1}Contributo dei termini in coseno}{53}{paragraph.2.4.2.1}%
-\contentsline {paragraph}{\numberline {2.4.2.2}Contributo dei termini in seno}{54}{paragraph.2.4.2.2}%
-\contentsline {paragraph}{\numberline {2.4.2.3}Caso particolare del coefficiente $b_0$}{55}{paragraph.2.4.2.3}%
-\contentsline {paragraph}{\numberline {2.4.2.4}Applicazioni pratiche}{55}{paragraph.2.4.2.4}%
-\contentsline {subsubsection}{\numberline {2.4.3}Suono complesso - Onda quadra}{56}{subsubsection.2.4.3}%
-\contentsline {subsubsection}{\numberline {2.4.4}Spettro di un suono complesso}{59}{subsubsection.2.4.4}%
-\contentsline {paragraph}{\numberline {2.4.4.1}Rappresentazione tramite delta discreta}{60}{paragraph.2.4.4.1}%
-\contentsline {subsection}{\numberline {2.5}Numeri complessi}{61}{subsection.2.5}%
-\contentsline {subsubsection}{\numberline {2.5.1}Definizione di numero complesso}{61}{subsubsection.2.5.1}%
-\contentsline {subsubsection}{\numberline {2.5.2}Esponenziali complessi}{64}{subsubsection.2.5.2}%
-\contentsline {subsubsection}{\numberline {2.5.3}Esponenziali complessi con unità immaginaria $j$}{64}{subsubsection.2.5.3}%
-\contentsline {subsection}{\numberline {2.6}Serie di Fourier attraverso esponenziali complessi}{65}{subsection.2.6}%
-\contentsline {subsection}{\numberline {2.7}Trasformata di Fourier (FT)}{68}{subsection.2.7}%
-\contentsline {subsubsection}{\numberline {2.7.1}Definizione della trasformata di Fourier}{68}{subsubsection.2.7.1}%
-\contentsline {subsubsection}{\numberline {2.7.2}Trasformata di Fourier 1D}{69}{subsubsection.2.7.2}%
-\contentsline {subsubsection}{\numberline {2.7.3}Trasformata di Fourier 2D}{71}{subsubsection.2.7.3}%
-\contentsline {subsection}{\numberline {2.8}Trasformata a Tempo Discreto di Fourier (DTFT)}{71}{subsection.2.8}%
-\contentsline {subsubsection}{\numberline {2.8.1}Definizione della DTFT}{71}{subsubsection.2.8.1}%
-\contentsline {subsubsection}{\numberline {2.8.2}DTFT di una funzione discreta e limitata spazialmente}{72}{subsubsection.2.8.2}%
-\contentsline {subsubsection}{\numberline {2.8.3}Periodicità della DTFT}{73}{subsubsection.2.8.3}%
-\contentsline {subsection}{\numberline {2.9}Trasformata discreta di Fourier (DFT)}{74}{subsection.2.9}%
-\contentsline {subsubsection}{\numberline {2.9.1}Definizione della DFT 1D}{74}{subsubsection.2.9.1}%
-\contentsline {subsubsection}{\numberline {2.9.2}Dualismo tra spazio diretto e spazio trasformato}{75}{subsubsection.2.9.2}%
-\contentsline {subsubsection}{\numberline {2.9.3}Rappresentazione DFT 1D}{75}{subsubsection.2.9.3}%
-\contentsline {subsubsection}{\numberline {2.9.4}Trasformata discreta di Fourier 2D}{78}{subsubsection.2.9.4}%
-\contentsline {subsubsection}{\numberline {2.9.5}Dualismo tra spazio diretto e spazio trasformato nella DFT 2D}{79}{subsubsection.2.9.5}%
-\contentsline {subsection}{\numberline {2.10}La componente continua}{80}{subsection.2.10}%
-\contentsline {subsubsection}{\numberline {2.10.1}Rappresentazione della componente continua nella DFT 2D}{80}{subsubsection.2.10.1}%
-\contentsline {subsubsection}{\numberline {2.10.2}Analisi della DFT 2D di pattern periodici}{82}{subsubsection.2.10.2}%
-\contentsline {paragraph}{\numberline {2.10.2.1}Pattern con bande più fitte}{83}{paragraph.2.10.2.1}%
-\contentsline {paragraph}{\numberline {2.10.2.2}Pattern con bande più larghe}{83}{paragraph.2.10.2.2}%
-\contentsline {paragraph}{\numberline {2.10.2.3}Interpretazione dello spettro}{84}{paragraph.2.10.2.3}%
-\contentsline {subsubsection}{\numberline {2.10.3}Componente continua in pattern periodici visualizzata dall'alto}{85}{subsubsection.2.10.3}%
-\contentsline {paragraph}{\numberline {2.10.3.1}DFT 2D di un pattern periodico dall'alto senza rumore}{85}{paragraph.2.10.3.1}%
-\contentsline {paragraph}{\numberline {2.10.3.2}DFT 2D di un'immagine con rumore totale}{86}{paragraph.2.10.3.2}%
-\contentsline {paragraph}{\numberline {2.10.3.3}DFT 2D di un pattern periodico dall'alto con rumore parziale}{86}{paragraph.2.10.3.3}%
-\contentsline {paragraph}{\numberline {2.10.3.4}Osservazione sulla rimozione del rumore}{87}{paragraph.2.10.3.4}%
-\contentsline {subsubsection}{\numberline {2.10.4}Rappresentazione della DFT 2D di immagini reali}{88}{subsubsection.2.10.4}%
-\contentsline {subsection}{\numberline {2.11}Reversibilità del modulo e della fase}{89}{subsection.2.11}%
-\contentsline {subsubsection}{\numberline {2.11.1}Ricostruzione di due immagini scambiando tra loro le fasi}{90}{subsubsection.2.11.1}%
-\contentsline {subsection}{\numberline {2.12}Istrogramma di un'immagine a livelli di grigio}{91}{subsection.2.12}%
-\contentsline {subsubsection}{\numberline {2.12.1}Istogrammi di immagini simili in contesto ma con distribuzione di oggetti diversa}{92}{subsubsection.2.12.1}%
-\contentsline {subsubsection}{\numberline {2.12.2}Modulo della DFT 2D di immagini simili in contesto ma con distribuzione di oggetti diversa}{93}{subsubsection.2.12.2}%
-\contentsline {subsubsection}{\numberline {2.12.3}Fase della DFT 2D di immagini simili in contesto ma con distribuzione di oggetti diversa}{95}{subsubsection.2.12.3}%
-\contentsline {subsection}{\numberline {2.13}Elaborazione di immagini nel dominio delle frequenze}{96}{subsection.2.13}%
-\contentsline {subsection}{\numberline {2.14}Manipolazione dello spettro sfruttando la potenza spettrale}{98}{subsection.2.14}%
-\contentsline {subsubsection}{\numberline {2.14.1}Ricostruzione dell'immagine mantenendo una percentuale della potenza spettrale}{99}{subsubsection.2.14.1}%
-\contentsline {paragraph}{\numberline {2.14.1.1}Ricostruzione mantenendo il 90\% della potenza spettrale}{100}{paragraph.2.14.1.1}%
-\contentsline {paragraph}{\numberline {2.14.1.2}Ricostruzione mantenendo il 93\% della potenza spettrale}{100}{paragraph.2.14.1.2}%
-\contentsline {paragraph}{\numberline {2.14.1.3}Ricostruzione mantenendo il 95\% della potenza spettrale}{100}{paragraph.2.14.1.3}%
-\contentsline {paragraph}{\numberline {2.14.1.4}Ricostruzione mantenendo il 99\% della potenza spettrale}{101}{paragraph.2.14.1.4}%
-\contentsline {paragraph}{\numberline {2.14.1.5}Il ringing e il ruolo della maschera}{101}{paragraph.2.14.1.5}%
-\contentsline {paragraph}{\numberline {2.14.1.6}Ricostruzione mantenendo il 99.5\% della potenza spettrale}{102}{paragraph.2.14.1.6}%
-\contentsline {paragraph}{\numberline {2.14.1.7}Maschera passa-basso ideale e maschera gaussiana}{103}{paragraph.2.14.1.7}%
-\contentsline {paragraph}{\numberline {2.14.1.8}Riduzione dei dati e compressione}{104}{paragraph.2.14.1.8}%
-\contentsline {subsubsection}{\numberline {2.14.2}Ricostruzione dell'immagine mediante le alte frequenze dello spettro}{104}{subsubsection.2.14.2}%
-\contentsline {paragraph}{\numberline {2.14.2.1}Ricostruzione mantenendo il 5\% della potenza spettrale}{105}{paragraph.2.14.2.1}%
-\contentsline {paragraph}{\numberline {2.14.2.2}Ricostruzione mantenendo lo 0.5\% della potenza spettrale}{105}{paragraph.2.14.2.2}%
-\contentsline {subsubsection}{\numberline {2.14.3}Ricostruzione dell'immagine mantenendo corone circolari dello spettro}{106}{subsubsection.2.14.3}%
-\contentsline {subsection}{\numberline {2.15}Proprietà della DFT}{107}{subsection.2.15}%
-\contentsline {subsubsection}{\numberline {2.15.1}Linearità}{107}{subsubsection.2.15.1}%
-\contentsline {subsubsection}{\numberline {2.15.2}Traslazione nello spazio}{107}{subsubsection.2.15.2}%
-\contentsline {subsubsection}{\numberline {2.15.3}Traslazione nelle frequenze}{109}{subsubsection.2.15.3}%
-\contentsline {subsubsection}{\numberline {2.15.4}Scala}{109}{subsubsection.2.15.4}%
-\contentsline {subsubsection}{\numberline {2.15.5}Inversione}{110}{subsubsection.2.15.5}%
-\contentsline {subsubsection}{\numberline {2.15.6}Simmetria}{110}{subsubsection.2.15.6}%
-\contentsline {subsubsection}{\numberline {2.15.7}Periodicità}{111}{subsubsection.2.15.7}%
-\contentsline {paragraph}{\numberline {2.15.7.1}Periodicità della DFT}{111}{paragraph.2.15.7.1}%
-\contentsline {paragraph}{\numberline {2.15.7.2}Periodicità della IDFT}{111}{paragraph.2.15.7.2}%
-\contentsline {subsubsection}{\numberline {2.15.8}Coppia DFT e IDFT}{111}{subsubsection.2.15.8}%
-\contentsline {subsubsection}{\numberline {2.15.9}Separabilità}{111}{subsubsection.2.15.9}%
-\contentsline {subsubsection}{\numberline {2.15.10}Reversibilità}{113}{subsubsection.2.15.10}%
-\contentsline {subsubsection}{\numberline {2.15.11}Valore medio e DC}{113}{subsubsection.2.15.11}%
-\contentsline {subsection}{\numberline {2.16}Osservazioni}{113}{subsection.2.16}%
-\contentsline {subsubsection}{\numberline {2.16.1}Trasformata di Fourier di un'onda complessa}{113}{subsubsection.2.16.1}%
-\contentsline {subsubsection}{\numberline {2.16.2}Trasformata di Fourier data la formula di Eulero}{115}{subsubsection.2.16.2}%
-\contentsline {paragraph}{\numberline {2.16.2.1}Trasformata di Fourier del coseno}{115}{paragraph.2.16.2.1}%
-\contentsline {paragraph}{\numberline {2.16.2.2}Trasformata di Fourier del seno}{117}{paragraph.2.16.2.2}%
-\contentsline {paragraph}{\numberline {2.16.2.3}Differnza seno e coseno}{118}{paragraph.2.16.2.3}%
-\contentsline {subsubsection}{\numberline {2.16.3}Reciprocità}{118}{subsubsection.2.16.3}%
-\contentsline {subsubsection}{\numberline {2.16.4}Localizzazione e frequenze}{120}{subsubsection.2.16.4}%
-\contentsline {subsubsection}{\numberline {2.16.5}Trasformata e finitezza del segnale}{120}{subsubsection.2.16.5}%
-\contentsline {section}{\numberline {3}Campionamento}{124}{section.3}%
-\contentsline {subsection}{\numberline {3.1}Introduzione al campionamento}{124}{subsection.3.1}%
-\contentsline {subsection}{\numberline {3.2}Frequenza di campionamento e spettro}{125}{subsection.3.2}%
-\contentsline {subsection}{\numberline {3.3}Teorema del campionamento di Nyquist-Shannon}{126}{subsection.3.3}%
-\contentsline {subsubsection}{\numberline {3.3.1}Compromesso tra frequenza di campionamento e quantità di dati}{126}{subsubsection.3.3.1}%
-\contentsline {subsubsection}{\numberline {3.3.2}Filtraggio passabasso}{127}{subsubsection.3.3.2}%
-\contentsline {subsection}{\numberline {3.4}Aliasing}{127}{subsection.3.4}%
-\contentsline {subsubsection}{\numberline {3.4.1}Aliasing nelle immagini}{128}{subsubsection.3.4.1}%
-\contentsline {paragraph}{\numberline {3.4.1.1}Scacchiera}{128}{paragraph.3.4.1.1}%
-\contentsline {paragraph}{\numberline {3.4.1.2}Texture a quadri}{129}{paragraph.3.4.1.2}%
-\contentsline {subsubsection}{\numberline {3.4.2}Aliasing nei video}{130}{subsubsection.3.4.2}%
-\contentsline {paragraph}{\numberline {3.4.2.1}Wagon-wheel effect}{130}{paragraph.3.4.2.1}%
-\contentsline {paragraph}{\numberline {3.4.2.2}Movimento pale di un elicottero}{130}{paragraph.3.4.2.2}%
-\contentsline {subsubsection}{\numberline {3.4.3}Filtro anti-aliasing}{130}{subsubsection.3.4.3}%
-\contentsline {subsection}{\numberline {3.5}Segnal sinusoidale a tempo discreto}{132}{subsection.3.5}%
-\contentsline {subsubsection}{\numberline {3.5.1}Esempi}{133}{subsubsection.3.5.1}%
-\contentsline {paragraph}{\numberline {3.5.1.1}Frequenza minima di oscillazione}{133}{paragraph.3.5.1.1}%
-\contentsline {paragraph}{\numberline {3.5.1.2}Frequenza massima di oscillazione}{133}{paragraph.3.5.1.2}%
-\contentsline {paragraph}{\numberline {3.5.1.3}Frequenza di oscillazione intermedia}{133}{paragraph.3.5.1.3}%
-\contentsline {subsubsection}{\numberline {3.5.2}Proprietà dei segnali a tempo discreto}{134}{subsubsection.3.5.2}%
-\contentsline {paragraph}{\numberline {3.5.2.1}Proprietà delle pulsazioni}{134}{paragraph.3.5.2.1}%
-\contentsline {paragraph}{\numberline {3.5.2.2}Proprietà della periodicità}{134}{paragraph.3.5.2.2}%
-\contentsline {section}{\numberline {4}Convoluzione}{136}{section.4}%
-\contentsline {subsection}{\numberline {4.1}Convoluzione nel dominio continuo}{136}{subsection.4.1}%
-\contentsline {subsection}{\numberline {4.2}Convoluzione nel dominio discreto}{136}{subsection.4.2}%
-\contentsline {subsubsection}{\numberline {4.2.1}Passaggi per la convoluzione}{137}{subsubsection.4.2.1}%
-\contentsline {subsection}{\numberline {4.3}Teorema della convoluzione}{138}{subsection.4.3}%
-\contentsline {subsubsection}{\numberline {4.3.1}Dimostrazione del teorema della convoluzione}{139}{subsubsection.4.3.1}%
-\contentsline {subsection}{\numberline {4.4}Proprietà della convoluzione}{140}{subsection.4.4}%
-\contentsline {subsubsection}{\numberline {4.4.1}Commutatività}{140}{subsubsection.4.4.1}%
-\contentsline {subsubsection}{\numberline {4.4.2}Relazione con la trasformata di Fourier}{140}{subsubsection.4.4.2}%
-\contentsline {subsubsection}{\numberline {4.4.3}Operatore lineare}{141}{subsubsection.4.4.3}%
-\contentsline {subsection}{\numberline {4.5}Esercizio applicativo}{141}{subsection.4.5}%
-\contentsline {subsubsection}{\numberline {4.5.1}Passo 1: riflessione del kernel}{141}{subsubsection.4.5.1}%
-\contentsline {subsubsection}{\numberline {4.5.2}Passo 2: traslazione e prodotto scalare}{142}{subsubsection.4.5.2}%
-\contentsline {subsubsection}{\numberline {4.5.3}Risultato finale}{144}{subsubsection.4.5.3}%
-\contentsline {section}{\numberline {5}Quantizzazione}{145}{section.5}%
-\contentsline {subsection}{\numberline {5.1}Introduzione}{145}{subsection.5.1}%
-\contentsline {subsection}{\numberline {5.2}Curva di quantizzazione}{145}{subsection.5.2}%
-\contentsline {subsection}{\numberline {5.3}Quantizzatore uniforme}{146}{subsection.5.3}%
-\contentsline {subsubsection}{\numberline {5.3.1}Esempio di quantizzazione uniforme}{147}{subsubsection.5.3.1}%
-\contentsline {subsection}{\numberline {5.4}Saturazione}{148}{subsection.5.4}%
-\contentsline {subsection}{\numberline {5.5}Range dinamico di un quantizzatore}{148}{subsection.5.5}%
-\contentsline {subsection}{\numberline {5.6}Errore di quantizzazione}{148}{subsection.5.6}%
-\contentsline {subsection}{\numberline {5.7}Rapporto segnale-rumore di quantizzazione (SNR)}{150}{subsection.5.7}%
-\contentsline {subsubsection}{\numberline {5.7.1}Definizione del rapporto segnale-rumore}{150}{subsubsection.5.7.1}%
-\contentsline {subsubsection}{\numberline {5.7.2}Potenza del rumore di quantizzazione}{151}{subsubsection.5.7.2}%
-\contentsline {subsubsection}{\numberline {5.7.3}Potenza media di un segnale sinusoidale}{152}{subsubsection.5.7.3}%
-\contentsline {subsubsection}{\numberline {5.7.4}Derivazione dello SNR di quantizzazione}{153}{subsubsection.5.7.4}%
-\contentsline {subsubsection}{\numberline {5.7.5}SNR in funzione della risoluzione e della dinamica}{154}{subsubsection.5.7.5}%
-\contentsline {subsubsection}{\numberline {5.7.6}SNR ottimo}{155}{subsubsection.5.7.6}%
-\contentsline {subsubsection}{\numberline {5.7.7}Recap sulla quantizzazione}{157}{subsubsection.5.7.7}%
-\contentsline {section}{\numberline {6}Sistemi lineari tempo invarianti}{159}{section.6}%
-\contentsline {subsection}{\numberline {6.1}Definizione di sistema}{159}{subsection.6.1}%
-\contentsline {subsubsection}{\numberline {6.1.1}Campionatore}{159}{subsubsection.6.1.1}%
-\contentsline {subsubsection}{\numberline {6.1.2}Quantizzatore}{159}{subsubsection.6.1.2}%
-\contentsline {subsection}{\numberline {6.2}Sistemi a input/output multipli}{159}{subsection.6.2}%
-\contentsline {subsection}{\numberline {6.3}Sistemi complessi}{160}{subsection.6.3}%
-\contentsline {subsubsection}{\numberline {6.3.1}Composizione sequenziale o in cascata}{160}{subsubsection.6.3.1}%
-\contentsline {subsubsection}{\numberline {6.3.2}Composizione parallela}{161}{subsubsection.6.3.2}%
-\contentsline {subsubsection}{\numberline {6.3.3}Composizione retroazionata}{161}{subsubsection.6.3.3}%
-\contentsline {subsection}{\numberline {6.4}Sistemi a tempo discreto}{162}{subsection.6.4}%
-\contentsline {subsubsection}{\numberline {6.4.1}Esempio}{162}{subsubsection.6.4.1}%
-\contentsline {subsection}{\numberline {6.5}Sistemi lineari}{163}{subsection.6.5}%
-\contentsline {subsubsection}{\numberline {6.5.1}Sistema lineare discreto}{164}{subsubsection.6.5.1}%
-\contentsline {subsection}{\numberline {6.6}Sistemi tempo invarianti o stazionari}{165}{subsection.6.6}%
-\contentsline {subsection}{\numberline {6.7}Sistemi causali}{166}{subsection.6.7}%
-\contentsline {subsubsection}{\numberline {6.7.1}Definizione di sistemi causali}{166}{subsubsection.6.7.1}%
-\contentsline {subsubsection}{\numberline {6.7.2}Definizione di sistemi anticausali}{166}{subsubsection.6.7.2}%
-\contentsline {subsubsection}{\numberline {6.7.3}Esempi di sistemi causali e anticausali}{166}{subsubsection.6.7.3}%
-\contentsline {subsection}{\numberline {6.8}Sistemi con memoria}{167}{subsection.6.8}%
-\contentsline {subsubsection}{\numberline {6.8.1}Esempi di sistemi con memoria e senza memoria}{167}{subsubsection.6.8.1}%
-\contentsline {subsection}{\numberline {6.9}Sistemi passivi}{167}{subsection.6.9}%
-\contentsline {subsection}{\numberline {6.10}Sistemi lineari tempo invariante}{167}{subsection.6.10}%
-\contentsline {subsubsection}{\numberline {6.10.1}Equazioni alle differenze a coefficienti costanti}{168}{subsubsection.6.10.1}%
-\contentsline {subsubsection}{\numberline {6.10.2}Risposta impulsiva}{168}{subsubsection.6.10.2}%
-\contentsline {subsubsection}{\numberline {6.10.3}LTI causali}{169}{subsubsection.6.10.3}%
-\contentsline {subsubsection}{\numberline {6.10.4}Proprietà della convoluzione}{169}{subsubsection.6.10.4}%
-\contentsline {paragraph}{\numberline {6.10.4.1}Commutatività}{169}{paragraph.6.10.4.1}%
-\contentsline {paragraph}{\numberline {6.10.4.2}Associatività}{170}{paragraph.6.10.4.2}%
-\contentsline {paragraph}{\numberline {6.10.4.3}Distributività}{170}{paragraph.6.10.4.3}%
-\contentsline {subsection}{\numberline {6.11}Analisi di sistemi LTI nel dominio delle frequenze}{171}{subsection.6.11}%
-\contentsline {subsubsection}{\numberline {6.11.1}Risposta in frequenza di un sistema LTI}{171}{subsubsection.6.11.1}%
-\contentsline {subsubsection}{\numberline {6.11.2}Filtro a media mobile}{172}{subsubsection.6.11.2}%
-\contentsline {subsection}{\numberline {6.12}Filtri nei sistemi LTI}{173}{subsection.6.12}%
-\contentsline {subsubsection}{\numberline {6.12.1}Esempi di filtri}{174}{subsubsection.6.12.1}%
-\contentsline {paragraph}{\numberline {6.12.1.1}Filtro passa basso}{174}{paragraph.6.12.1.1}%
-\contentsline {paragraph}{\numberline {6.12.1.2}Filtro passa alto}{174}{paragraph.6.12.1.2}%
-\contentsline {paragraph}{\numberline {6.12.1.3}Filtro passa banda}{175}{paragraph.6.12.1.3}%
-\contentsline {paragraph}{\numberline {6.12.1.4}Filtro attenua banda}{175}{paragraph.6.12.1.4}%
-\contentsline {paragraph}{\numberline {6.12.1.5}Filtraggio: analisi in frequenza attraverso la risposta all'impulso}{176}{paragraph.6.12.1.5}%
-\contentsline {subsubsection}{\numberline {6.12.2}Stabilità e realizzabilità dei sistemi LTI}{177}{subsubsection.6.12.2}%
-\contentsline {paragraph}{\numberline {6.12.2.1}Teorema di stabilità BIBO.}{177}{paragraph.6.12.2.1}%
-\contentsline {paragraph}{\numberline {6.12.2.2}Esempio.}{178}{paragraph.6.12.2.2}%
-\contentsline {subsubsection}{\numberline {6.12.3}Filtri ideali e filtri reali}{178}{subsubsection.6.12.3}%
-\contentsline {paragraph}{\numberline {6.12.3.1}Filtro reale.}{179}{paragraph.6.12.3.1}%
-\contentsline {subsubsection}{\numberline {6.12.4}Frequenza di taglio}{180}{subsubsection.6.12.4}%
-\contentsline {subsubsection}{\numberline {6.12.5}Filtro passabasso: specifiche}{180}{subsubsection.6.12.5}%
-\contentsline {subsection}{\numberline {6.13}Interconnessione di sistemi LTI}{180}{subsection.6.13}%
-\contentsline {subsubsection}{\numberline {6.13.1}Interconnessione in serie}{180}{subsubsection.6.13.1}%
-\contentsline {subsubsection}{\numberline {6.13.2}Interconnessione in parallelo}{181}{subsubsection.6.13.2}%
-\contentsline {subsubsection}{\numberline {6.13.3}Interconnessione in retroazione}{183}{subsubsection.6.13.3}%
-\contentsline {paragraph}{\numberline {6.13.3.1}Retroazione negativa}{183}{paragraph.6.13.3.1}%
-\contentsline {paragraph}{\numberline {6.13.3.2}Retroazione positiva}{184}{paragraph.6.13.3.2}%
-\contentsline {section}{\numberline {7}Equazioni alle differenze}{185}{section.7}%
-\contentsline {subsection}{\numberline {7.1}Accumulatore}{185}{subsection.7.1}%
-\contentsline {subsection}{\numberline {7.2}Diagrammi a blocchi}{186}{subsection.7.2}%
-\contentsline {subsubsection}{\numberline {7.2.1}Diagramma a blocchi di alcuni sistemi LTI}{186}{subsubsection.7.2.1}%
-\contentsline {subsubsection}{\numberline {7.2.2}Diagramma a blocchi di sistemi ricorsivi}{188}{subsubsection.7.2.2}%
-\contentsline {subsubsection}{\numberline {7.2.3}Media cumulativa attraverso diagrammi a blocchi}{188}{subsubsection.7.2.3}%
-\contentsline {subsubsection}{\numberline {7.2.4}Radice quadrata attraverso diagrammi a blocchi}{190}{subsubsection.7.2.4}%
-\contentsline {subsection}{\numberline {7.3}Sistemi ricorsivi e non ricorsivi}{190}{subsection.7.3}%
-\contentsline {subsubsection}{\numberline {7.3.1}Risposta all'impulso}{191}{subsubsection.7.3.1}%
-\contentsline {subsubsection}{\numberline {7.3.2}Tipi di filtri}{191}{subsubsection.7.3.2}%
-\contentsline {paragraph}{\numberline {7.3.2.1}Finite Impulse Response -- FIR}{191}{paragraph.7.3.2.1}%
-\contentsline {paragraph}{\numberline {7.3.2.2}Infinite Impulse Response -- IIR}{192}{paragraph.7.3.2.2}%
-\contentsline {subsection}{\numberline {7.4}Strutture LTI}{193}{subsection.7.4}%
-\contentsline {subsubsection}{\numberline {7.4.1}Prima forma diretta}{193}{subsubsection.7.4.1}%
-\contentsline {subsubsection}{\numberline {7.4.2}Seconda forma diretta}{194}{subsubsection.7.4.2}%
-\contentsline {subsubsection}{\numberline {7.4.3}Forme dirette di ordine superiore}{196}{subsubsection.7.4.3}%
-\contentsline {paragraph}{\numberline {7.4.3.1}Equazione alle differenze non ricorsiva con memoria 2}{199}{paragraph.7.4.3.1}%
-\contentsline {paragraph}{\numberline {7.4.3.2}Equazione alle differenze puramente ricorsiva di ordine 2}{199}{paragraph.7.4.3.2}%
-\contentsline {paragraph}{\numberline {7.4.3.3}Equazione alle differenze di ordine 2 mista}{200}{paragraph.7.4.3.3}%
-\contentsline {section}{\numberline {8}Trasformata Zeta}{201}{section.8}%
-\contentsline {subsection}{\numberline {8.1}Definizione}{201}{subsection.8.1}%
-\contentsline {subsection}{\numberline {8.2}Condizioni di esistenza}{202}{subsection.8.2}%
-\contentsline {subsection}{\numberline {8.3}ROC}{203}{subsection.8.3}%
-\contentsline {subsubsection}{\numberline {8.3.1}ROC per la sequenza delta}{205}{subsubsection.8.3.1}%
-\contentsline {subsubsection}{\numberline {8.3.2}ROC per una sequenza bilatera}{205}{subsubsection.8.3.2}%
-\contentsline {paragraph}{\numberline {8.3.2.1}Blocchi di ritardo e anticipo}{206}{paragraph.8.3.2.1}%
-\contentsline {subsubsection}{\numberline {8.3.3}ROC per la sequenza gradino unitario}{207}{subsubsection.8.3.3}%
-\contentsline {subsubsection}{\numberline {8.3.4}ROC per la sequenza gradino unitario anticausale}{208}{subsubsection.8.3.4}%
-\contentsline {subsubsection}{\numberline {8.3.5}Osservazioni}{209}{subsubsection.8.3.5}%
-\contentsline {subsection}{\numberline {8.4}Sequenze finite}{210}{subsection.8.4}%
-\contentsline {subsubsection}{\numberline {8.4.1}ROC per sequenze finite}{210}{subsubsection.8.4.1}%
-\contentsline {subsubsection}{\numberline {8.4.2}Poli e zeri di una sequenza finita}{211}{subsubsection.8.4.2}%
-\contentsline {subsection}{\numberline {8.5}Sequenze infinite}{213}{subsection.8.5}%
-\contentsline {subsubsection}{\numberline {8.5.1}ROC per sequenze infinite}{214}{subsubsection.8.5.1}%
-\contentsline {subsubsection}{\numberline {8.5.2}Esempio: sequenza infinita causale}{215}{subsubsection.8.5.2}%
-\contentsline {subsection}{\numberline {8.6}Trasformata Zeta razionale}{216}{subsection.8.6}%
-\contentsline {subsection}{\numberline {8.7}FIR attraverso la trasformata Zeta}{219}{subsection.8.7}%
-\contentsline {subsection}{\numberline {8.8}IIR attraverso la trasformata Zeta}{220}{subsection.8.8}%
-\contentsline {subsection}{\numberline {8.9}LTI: caso generale}{221}{subsection.8.9}%
-\contentsline {subsection}{\numberline {8.10}LTI e trasformata Zeta}{222}{subsection.8.10}%
-\contentsline {subsubsection}{\numberline {8.10.1}Caso 1: $a>0$}{223}{subsubsection.8.10.1}%
-\contentsline {subsubsection}{\numberline {8.10.2}Caso 2: $a<0$}{224}{subsubsection.8.10.2}%
-\contentsline {subsubsection}{\numberline {8.10.3}Caso 3: $a=\cos \left (4\pi \frac {n}{4}\right )$}{225}{subsubsection.8.10.3}%
-\contentsline {subsubsection}{\numberline {8.10.4}Immagini di ROC di sequenze generiche}{228}{subsubsection.8.10.4}%
-\contentsline {section}{\numberline {9}LTI e Trasformata Zeta}{230}{section.9}%
-\contentsline {subsection}{\numberline {9.1}Stabilità BIBO}{230}{subsection.9.1}%
-\contentsline {subsubsection}{\numberline {9.1.1}Esempi di sistemi non stabili}{230}{subsubsection.9.1.1}%
-\contentsline {paragraph}{\numberline {9.1.1.1}Sequenza con comportamento esponenziale crescente}{230}{paragraph.9.1.1.1}%
-\contentsline {paragraph}{\numberline {9.1.1.2}Sequenze con comportamento polinomiale}{231}{paragraph.9.1.1.2}%
-\contentsline {paragraph}{\numberline {9.1.1.3}Sequenze con comportamento lineare}{232}{paragraph.9.1.1.3}%
-\contentsline {subsubsection}{\numberline {9.1.2}Conclusioni}{232}{subsubsection.9.1.2}%
-\contentsline {subsection}{\numberline {9.2}Realizzabilità fisica di un sistema LTI}{234}{subsection.9.2}%
-\contentsline {subsubsection}{\numberline {9.2.1}Progetto di filtri tramite posizionamento di poli e zeri}{235}{subsubsection.9.2.1}%
-\contentsline {subsubsection}{\numberline {9.2.2}Relazione tra trasformata \(Z\) e DFT}{235}{subsubsection.9.2.2}%
-\contentsline {subsubsection}{\numberline {9.2.3}Corrispondenza tra la funzione di trasferimento del filtro \(\lvert H(e^{j\omega })\rvert \) e la trasformata \(Z\) -- Filtro passa-basso ideale}{236}{subsubsection.9.2.3}%
-\contentsline {paragraph}{\numberline {9.2.3.1}Filtro passa-basso con 1 polo e 1 zero}{237}{paragraph.9.2.3.1}%
-\contentsline {paragraph}{\numberline {9.2.3.2}Filtro passa-basso con tre zeri}{238}{paragraph.9.2.3.2}%
-\contentsline {paragraph}{\numberline {9.2.3.3}Filtro passa-basso e passa-alto}{240}{paragraph.9.2.3.3}%
-\contentsline {paragraph}{\numberline {9.2.3.4}Filtro passa-alto con 1 polo e 1 zero}{241}{paragraph.9.2.3.4}%
-\contentsline {subsection}{\numberline {9.3}Filtro passa-banda}{242}{subsection.9.3}%
-\contentsline {subsection}{\numberline {9.4}Sistema inverso}{243}{subsection.9.4}%
-\contentsline {subsubsection}{\numberline {9.4.1}Sistema identià}{245}{subsubsection.9.4.1}%
-\contentsline {subsubsection}{\numberline {9.4.2}Sistema inverso: causalità e stabilità}{245}{subsubsection.9.4.2}%
-\contentsline {subsection}{\numberline {9.5}Sistemi LTI passa-tutto}{247}{subsection.9.5}%
-\contentsline {subsubsection}{\numberline {9.5.1}Struttura di un sistema passa-tutto}{247}{subsubsection.9.5.1}%
-\contentsline {paragraph}{\numberline {9.5.1.1}Posizione di poli e zeri}{249}{paragraph.9.5.1.1}%
-\contentsline {paragraph}{\numberline {9.5.1.2}Sistema inverso di un filtro passa-tutto}{250}{paragraph.9.5.1.2}%
-\contentsline {subsection}{\numberline {9.6}Interconnessione di sistemi LTI}{250}{subsection.9.6}%
-\contentsline {subsubsection}{\numberline {9.6.1}Interconnessione in cascata}{251}{subsubsection.9.6.1}%
-\contentsline {subsubsection}{\numberline {9.6.2}Interconnessione in parallelo}{251}{subsubsection.9.6.2}%
-\contentsline {subsubsection}{\numberline {9.6.3}Interconnessione con retroazione}{252}{subsubsection.9.6.3}%
-\contentsline {section}{\numberline {10}Immagini}{254}{section.10}%
-\contentsline {subsection}{\numberline {10.1}Spettro Elettromagnetico e Luce Visibile}{254}{subsection.10.1}%
-\contentsline {subsection}{\numberline {10.2}L'occhio e i suoi sensori}{256}{subsection.10.2}%
-\contentsline {subsubsection}{\numberline {10.2.1}Fotorecettori e Sensibilità Visiva}{257}{subsubsection.10.2.1}%
-\contentsline {subsection}{\numberline {10.3}Composizione luce e spettro}{258}{subsection.10.3}%
-\contentsline {subsubsection}{\numberline {10.3.1}Teoria tricromatica e risposta dei Coni}{258}{subsubsection.10.3.1}%
-\contentsline {subsubsection}{\numberline {10.3.2}Esempi di risposta e percezione}{259}{subsubsection.10.3.2}%
-\contentsline {subsubsection}{\numberline {10.3.3}Dettaglio dei meccanismi}{259}{subsubsection.10.3.3}%
-\contentsline {subsection}{\numberline {10.4}Segnali reali e risposta tristimolo}{259}{subsection.10.4}%
-\contentsline {subsection}{\numberline {10.5}Dall'occhio umano alle camere digitali}{261}{subsection.10.5}%
-\contentsline {subsubsection}{\numberline {10.5.1}Conversione e pipeline di acquisizione}{261}{subsubsection.10.5.1}%
-\contentsline {subsubsection}{\numberline {10.5.2}Filtri colore e matrice di bayer}{262}{subsubsection.10.5.2}%
-\contentsline {subsubsection}{\numberline {10.5.3}Demosaicing ed errori d'interpolazione}{264}{subsubsection.10.5.3}%
-\contentsline {subsection}{\numberline {10.6}I colori}{265}{subsection.10.6}%
-\contentsline {subsubsection}{\numberline {10.6.1}Sintesi additiva e sottrattiva}{265}{subsubsection.10.6.1}%
-\contentsline {subsubsection}{\numberline {10.6.2}Modelli colore}{267}{subsubsection.10.6.2}%
-\contentsline {paragraph}{\numberline {10.6.2.1}Modelli per dispositivi e riproduzione}{267}{paragraph.10.6.2.1}%
-\contentsline {paragraph}{\numberline {10.6.2.2}Modelli orientati alla percezione umana}{267}{paragraph.10.6.2.2}%
-\contentsline {paragraph}{\numberline {10.6.2.3}Modelli per la codifica e trasmissione video}{267}{paragraph.10.6.2.3}%
-\contentsline {subsection}{\numberline {10.7}Formati grafici: Raster, Vettoriale e Metaformato}{269}{subsection.10.7}%
-\contentsline {subsubsection}{\numberline {10.7.1}Tipologie di immagini}{269}{subsubsection.10.7.1}%
-\contentsline {subsubsection}{\numberline {10.7.2}Confronto: Raster vs Vettoriale}{270}{subsubsection.10.7.2}%
-\contentsline {subsection}{\numberline {10.8}Immagini raster: Campionamento, Quantizzazione e il Ruolo della Risoluzione}{270}{subsection.10.8}%
-\contentsline {subsubsection}{\numberline {10.8.1}Impatto visivo: Pixel grandi e bassa risoluzione}{271}{subsubsection.10.8.1}%
-\contentsline {subsubsection}{\numberline {10.8.2}Risoluzione e occupazione di memoria}{272}{subsubsection.10.8.2}%
-\contentsline {subsubsection}{\numberline {10.8.3}Sottocampionamento e impatto visivo}{272}{subsubsection.10.8.3}%
-\contentsline {paragraph}{\numberline {10.8.3.1}Sottocampionamento Spaziale (Bassa Risoluzione)}{273}{paragraph.10.8.3.1}%
-\contentsline {paragraph}{\numberline {10.8.3.2}Sottocampionamento della Crominanza (\textit {Chroma Subsampling})}{273}{paragraph.10.8.3.2}%
-\contentsline {subsubsection}{\numberline {10.8.4}Cambio di Risoluzione e Ricampionamento}{273}{subsubsection.10.8.4}%
-\contentsline {paragraph}{\numberline {10.8.4.1}Risoluzione per le stampanti}{274}{paragraph.10.8.4.1}%
-\contentsline {paragraph}{\numberline {10.8.4.2}Scelta della Risoluzione di Acquisizione}{274}{paragraph.10.8.4.2}%
-\contentsline {subparagraph}{\numberline {10.8.4.2.1}Acquisizione tramite Scanner (Ingrandimento e Calcolo)}{274}{subparagraph.10.8.4.2.1}%
-\contentsline {subparagraph}{\numberline {10.8.4.2.2}Esempio pratico: Scansione di una diapositiva}{275}{subparagraph.10.8.4.2.2}%
-\contentsline {subparagraph}{\numberline {10.8.4.2.3}Acquisizione con Fotocamera Digitale e Dimensionamento}{275}{subparagraph.10.8.4.2.3}%
-\contentsline {subparagraph}{\numberline {10.8.4.2.4}Valori di Risoluzione Indicativi per Destinazione}{275}{subparagraph.10.8.4.2.4}%
-\contentsline {subsubsection}{\numberline {10.8.5}Quantizzazione e Profondità di Colore}{276}{subsubsection.10.8.5}%
-\contentsline {paragraph}{\numberline {10.8.5.1}Ottimizzazione tramite Palette di Colori}{277}{paragraph.10.8.5.1}%
-\contentsline {paragraph}{\numberline {10.8.5.2}Il formato GIF (\textit {Graphics Interchange Format})}{277}{paragraph.10.8.5.2}%
-\contentsline {subsubsection}{\numberline {10.8.6}Occupazione di Memoria e Dimensioni dell'Immagine}{278}{subsubsection.10.8.6}%
-\contentsline {paragraph}{\numberline {10.8.6.1}Formula di calcolo dell'occupazione di memoria}{278}{paragraph.10.8.6.1}%
-\contentsline {paragraph}{\numberline {10.8.6.2}Relazione tra risoluzione spaziale e dimensioni fisiche}{278}{paragraph.10.8.6.2}%
-\contentsline {paragraph}{\numberline {10.8.6.3}Visualizzazione in scala 1:1}{279}{paragraph.10.8.6.3}%
-\contentsline {subsubsection}{\numberline {10.8.7}Quantizzazione: dynamic range e contrasto}{281}{subsubsection.10.8.7}%
-\contentsline {paragraph}{\numberline {10.8.7.1}Confronto dei Valori di Range Dinamico}{281}{paragraph.10.8.7.1}%
-\contentsline {paragraph}{\numberline {10.8.7.2}Analisi degli Istogrammi ed Esempi Pratici}{282}{paragraph.10.8.7.2}%
-\contentsline {paragraph}{\numberline {10.8.7.3}Range del segnale e range del dispositivo di riproduzione}{284}{paragraph.10.8.7.3}%
-\contentsline {paragraph}{\numberline {10.8.7.4}Il problema della visualizzazione e Modifica del range in MATLAB}{284}{paragraph.10.8.7.4}%
-\contentsline {subsubsection}{\numberline {10.8.8}Il Tempo di Esposizione e la Tecnica HDR}{286}{subsubsection.10.8.8}%
-\contentsline {paragraph}{\numberline {10.8.8.1}Il ruolo del tempo di esposizione}{287}{paragraph.10.8.8.1}%
-\contentsline {paragraph}{\numberline {10.8.8.2}Immagini ad Alto Range Dinamico (HDR)}{288}{paragraph.10.8.8.2}%
-\contentsline {subsubsection}{\numberline {10.8.9}Tone Mapping}{288}{subsubsection.10.8.9}%
-\contentsline {subsubsection}{\numberline {10.8.10}Quantizzazione: Dithering e Half-Tone}{289}{subsubsection.10.8.10}%
-\contentsline {paragraph}{\numberline {10.8.10.1}Il Dithering Spaziale}{289}{paragraph.10.8.10.1}%
-\contentsline {paragraph}{\numberline {10.8.10.2}Half-tone Printing (Stampa a Mezzatinta)}{290}{paragraph.10.8.10.2}%
-\contentsline {paragraph}{\numberline {10.8.10.3}Dithering a Colori}{290}{paragraph.10.8.10.3}%
-\contentsline {paragraph}{\numberline {10.8.10.4}Errori di quantizzazione e percezione visiva}{290}{paragraph.10.8.10.4}%
-\contentsline {paragraph}{\numberline {10.8.10.5}Quantizzazione e dithering al variare della profondità colore}{291}{paragraph.10.8.10.5}%
-\contentsline {section}{\numberline {11}Audio}{294}{section.11}%
-\contentsline {subsection}{\numberline {11.1}Il suono}{294}{subsection.11.1}%
-\contentsline {subsection}{\numberline {11.2}Il suono puro}{295}{subsection.11.2}%
-\contentsline {subsection}{\numberline {11.3}Analisi frequenziale del suono - Analisi di Fourier}{295}{subsection.11.3}%
-\contentsline {subsubsection}{\numberline {11.3.1}Caratteristiche del suono}{297}{subsubsection.11.3.1}%
-\contentsline {subsubsection}{\numberline {11.3.2}Frequenza fondamentale e spettro}{298}{subsubsection.11.3.2}%
-\contentsline {paragraph}{\numberline {11.3.2.1}Spettri di strumenti musicali}{298}{paragraph.11.3.2.1}%
-\contentsline {paragraph}{\numberline {11.3.2.2}Spettri generati da segnali complessi}{298}{paragraph.11.3.2.2}%
-\contentsline {subsection}{\numberline {11.4}Grandezze fisiche e grandezze percettive}{299}{subsection.11.4}%
-\contentsline {subsubsection}{\numberline {11.4.1}Suono: Energie in Gioco}{299}{subsubsection.11.4.1}%
-\contentsline {subsubsection}{\numberline {11.4.2}Relazione tra grandezze fisiche e grandezze percettive}{300}{subsubsection.11.4.2}%
-\contentsline {subsubsection}{\numberline {11.4.3}Campo di udibilità}{300}{subsubsection.11.4.3}%
-\contentsline {subsubsection}{\numberline {11.4.4}Curve isofone: diagramma di Fletcher e Munson}{301}{subsubsection.11.4.4}%
-\contentsline {subsection}{\numberline {11.5}Scale di rappresentazione}{301}{subsection.11.5}%
-\contentsline {subsubsection}{\numberline {11.5.1}Scala in Decibel}{302}{subsubsection.11.5.1}%
-\contentsline {subsubsection}{\numberline {11.5.2}dB e livelli dei suoni}{302}{subsubsection.11.5.2}%
-\contentsline {subsection}{\numberline {11.6}Campionamento e Teorema di Nyquist-Shannon}{303}{subsection.11.6}%
-\contentsline {subsubsection}{\numberline {11.6.1}Teorema del campionamento di Nyquist-Shannon}{303}{subsubsection.11.6.1}%
-\contentsline {subsubsection}{\numberline {11.6.2}Sottocampionamento del segnale audio}{303}{subsubsection.11.6.2}%
-\contentsline {subsection}{\numberline {11.7}Aliasing e filtro anti-aliasing}{305}{subsection.11.7}%
-\contentsline {subsection}{\numberline {11.8}Pipeline per l'analogico/digitale nell'audio}{306}{subsection.11.8}%
-\contentsline {subsubsection}{\numberline {11.8.1}Digitalizzazione del Suono}{306}{subsubsection.11.8.1}%
-\contentsline {paragraph}{\numberline {11.8.1.1}Trasduzione elettroacustica}{306}{paragraph.11.8.1.1}%
-\contentsline {paragraph}{\numberline {11.8.1.2}Amplificazione e Filtraggio}{306}{paragraph.11.8.1.2}%
-\contentsline {paragraph}{\numberline {11.8.1.3}Conversione Analogico/Digitale (ADC)}{306}{paragraph.11.8.1.3}%
-\contentsline {paragraph}{\numberline {11.8.1.4}Formattazione e Registrazione}{306}{paragraph.11.8.1.4}%
-\contentsline {subsubsection}{\numberline {11.8.2}Riproduzione del Suono}{306}{subsubsection.11.8.2}%
-\contentsline {paragraph}{\numberline {11.8.2.1}Conversione Digitale/Analogico (DAC)}{306}{paragraph.11.8.2.1}%
-\contentsline {paragraph}{\numberline {11.8.2.2}Filtraggio (Post-filtro)}{306}{paragraph.11.8.2.2}%
-\contentsline {paragraph}{\numberline {11.8.2.3}Amplificatore}{307}{paragraph.11.8.2.3}%
-\contentsline {paragraph}{\numberline {11.8.2.4}Trasduttore (diffusore)}{307}{paragraph.11.8.2.4}%
-\contentsline {subsubsection}{\numberline {11.8.3}Pre e Post Filtraggio Audio}{307}{subsubsection.11.8.3}%
-\contentsline {paragraph}{\numberline {11.8.3.1}Prima del campionamento(Pre-filtraggio)}{307}{paragraph.11.8.3.1}%
-\contentsline {paragraph}{\numberline {11.8.3.2}Dopo la conversione DA (Post-filtraggio)}{307}{paragraph.11.8.3.2}%
-\contentsline {subsubsection}{\numberline {11.8.4}Esempi di campionamento audio}{308}{subsubsection.11.8.4}%
-\contentsline {subsection}{\numberline {11.9}Rapporto Segnale-Rumore (SNR)}{308}{subsection.11.9}%
-\contentsline {subsubsection}{\numberline {11.9.1}Qualità audio e Data Rate}{309}{subsubsection.11.9.1}%
-\contentsline {subsubsection}{\numberline {11.9.2}Dimensione di un file audio}{310}{subsubsection.11.9.2}%
-\contentsline {subsection}{\numberline {11.10}Codifica e Compressione di file audio}{310}{subsection.11.10}%
-\contentsline {subsubsection}{\numberline {11.10.1}Riduzione dei parametri}{310}{subsubsection.11.10.1}%
-\contentsline {subsubsection}{\numberline {11.10.2}Compressione lossless}{310}{subsubsection.11.10.2}%
-\contentsline {subsubsection}{\numberline {11.10.3}Compressione lossy}{311}{subsubsection.11.10.3}%
-\contentsline {subsubsection}{\numberline {11.10.4}Pulse code modulation (PCM)}{311}{subsubsection.11.10.4}%
-\contentsline {subsubsection}{\numberline {11.10.5}Pulse amplitude modulation(PAM)}{313}{subsubsection.11.10.5}%
-\contentsline {subsubsection}{\numberline {11.10.6}File wav}{313}{subsubsection.11.10.6}%
-\contentsline {subsubsection}{\numberline {11.10.7}Interleaving e multiplexing}{314}{subsubsection.11.10.7}%
-\contentsline {subsection}{\numberline {11.11}Riproduzione Spaziale e Canali Audio}{314}{subsection.11.11}%
-\contentsline {subsubsection}{\numberline {11.11.1}Audio Stereo}{315}{subsubsection.11.11.1}%
-\contentsline {subsubsection}{\numberline {11.11.2}Audio Surround 5.1}{315}{subsubsection.11.11.2}%
-\contentsline {subsection}{\numberline {11.12}Tipi di rappresentazione del segnale audio}{316}{subsection.11.12}%
-\contentsline {subsubsection}{\numberline {11.12.1}Dominio del tempo (Waveform)}{316}{subsubsection.11.12.1}%
-\contentsline {subsubsection}{\numberline {11.12.2}Dominio della frequenza (Spettro)}{317}{subsubsection.11.12.2}%
-\contentsline {subsubsection}{\numberline {11.12.3}Dominio tempo-frequenza: Spettrogramma}{317}{subsubsection.11.12.3}%
-\contentsline {subsubsection}{\numberline {11.12.4}Rappresentazione cromatica: Cromagramma}{318}{subsubsection.11.12.4}%
-\contentsline {subsubsection}{\numberline {11.12.5}Mel-Frequency Cepstral Coefficients (MFCC)}{318}{subsubsection.11.12.5}%
-\contentsline {paragraph}{\numberline {11.12.5.1}Estrazione degli MFCC}{318}{paragraph.11.12.5.1}%
-\contentsline {section}{\numberline {12}Video}{321}{section.12}%
-\contentsline {subsection}{\numberline {12.1}Percezione del movimento}{321}{subsection.12.1}%
-\contentsline {subsubsection}{\numberline {12.1.1}Movimento apparente}{321}{subsubsection.12.1.1}%
-\contentsline {subsubsection}{\numberline {12.1.2}Risposta spazio-temporale dell'HVS}{321}{subsubsection.12.1.2}%
-\contentsline {subsection}{\numberline {12.2}Frame rate e percezione temporale}{322}{subsection.12.2}%
-\contentsline {subsubsection}{\numberline {12.2.1}Frame rate}{322}{subsubsection.12.2.1}%
-\contentsline {subsubsection}{\numberline {12.2.2}Flicker e Critical Flicker Frequency}{322}{subsubsection.12.2.2}%
-\contentsline {subsubsection}{\numberline {12.2.3}Frame rate e refresh rate}{323}{subsubsection.12.2.3}%
-\contentsline {paragraph}{\numberline {12.2.3.1}Frame rate}{323}{paragraph.12.2.3.1}%
-\contentsline {paragraph}{\numberline {12.2.3.2}Refresh rate}{323}{paragraph.12.2.3.2}%
-\contentsline {subsubsection}{\numberline {12.2.4}Scansione dell'immagine}{323}{subsubsection.12.2.4}%
-\contentsline {paragraph}{\numberline {12.2.4.1}Scansione progressiva}{323}{paragraph.12.2.4.1}%
-\contentsline {paragraph}{\numberline {12.2.4.2}Scansione interlacciata}{323}{paragraph.12.2.4.2}%
-\contentsline {subsubsection}{\numberline {12.2.5}Interlacciamento e field}{323}{subsubsection.12.2.5}%
-\contentsline {subsubsection}{\numberline {12.2.6}Aumento della frequenza apparente}{324}{subsubsection.12.2.6}%
-\contentsline {paragraph}{\numberline {12.2.6.1}Cinema}{324}{paragraph.12.2.6.1}%
-\contentsline {paragraph}{\numberline {12.2.6.2}Televisione analogica}{324}{paragraph.12.2.6.2}%
-\contentsline {subsubsection}{\numberline {12.2.7}Effetto dell'interlacciamento}{324}{subsubsection.12.2.7}%
-\contentsline {subsubsection}{\numberline {12.2.8}Valori tipici di frame rate e refresh rate}{325}{subsubsection.12.2.8}%
-\contentsline {subsection}{\numberline {12.3}Tipi di segnali video}{325}{subsection.12.3}%
-\contentsline {subsubsection}{\numberline {12.3.1}Segnale analogico}{326}{subsubsection.12.3.1}%
-\contentsline {subsubsection}{\numberline {12.3.2}Segnale digitale}{326}{subsubsection.12.3.2}%
-\contentsline {subsection}{\numberline {12.4}Riproduzione del colore}{326}{subsection.12.4}%
-\contentsline {subsubsection}{\numberline {12.4.1}Segnale di luminanza}{326}{subsubsection.12.4.1}%
-\contentsline {subsubsection}{\numberline {12.4.2}Segnale cromatico}{327}{subsubsection.12.4.2}%
-\contentsline {subsubsection}{\numberline {12.4.3}Correzione gamma}{327}{subsubsection.12.4.3}%
-\contentsline {subsubsection}{\numberline {12.4.4}Spazi colore e loro impiego}{330}{subsubsection.12.4.4}%
-\contentsline {subsubsection}{\numberline {12.4.5}Dallo spazio RGB a YUV e YCbCr}{330}{subsubsection.12.4.5}%
-\contentsline {subsubsection}{\numberline {12.4.6}High Definition Television (HDTV)}{331}{subsubsection.12.4.6}%
-\contentsline {subsubsection}{\numberline {12.4.7}Sottocampionamento della crominanza}{332}{subsubsection.12.4.7}%
-\contentsline {paragraph}{\numberline {12.4.7.1}Sottocampionamento 4:4:4}{333}{paragraph.12.4.7.1}%
-\contentsline {paragraph}{\numberline {12.4.7.2}Sottocampionamento 4:2:2}{333}{paragraph.12.4.7.2}%
-\contentsline {paragraph}{\numberline {12.4.7.3}Sottocampionamento 4:1:1}{334}{paragraph.12.4.7.3}%
-\contentsline {paragraph}{\numberline {12.4.7.4}Sottocampionamento 4:2:0}{335}{paragraph.12.4.7.4}%
-\contentsline {paragraph}{\numberline {12.4.7.5}Confronto visivo complessivo}{335}{paragraph.12.4.7.5}%
-\contentsline {section}{\numberline {13}Compressione}{336}{section.13}%
-\contentsline {subsection}{\numberline {13.1}Esempio pratico: Quantità di dati per un film di 2 ore}{336}{subsection.13.1}%
-\contentsline {subsubsection}{\numberline {13.1.1}Calcolo per Standard NTSC (SD)}{336}{subsubsection.13.1.1}%
-\contentsline {paragraph}{\numberline {13.1.1.1}DVD}{336}{paragraph.13.1.1.1}%
-\contentsline {paragraph}{\numberline {13.1.1.2}Blu-Ray}{337}{paragraph.13.1.1.2}%
-\contentsline {subsubsection}{\numberline {13.1.2}Calcolo per Standard HDTV}{337}{subsubsection.13.1.2}%
-\contentsline {paragraph}{\numberline {13.1.2.1}DVD}{337}{paragraph.13.1.2.1}%
-\contentsline {paragraph}{\numberline {13.1.2.2}Blu-Ray}{337}{paragraph.13.1.2.2}%
-\contentsline {subsection}{\numberline {13.2}Compressione di segnali}{337}{subsection.13.2}%
-\contentsline {subsubsection}{\numberline {13.2.1}Tecniche di compressione}{338}{subsubsection.13.2.1}%
-\contentsline {subsubsection}{\numberline {13.2.2}Dati e compressione}{338}{subsubsection.13.2.2}%
-\contentsline {subsection}{\numberline {13.3}Ridondanza}{339}{subsection.13.3}%
-\contentsline {subsubsection}{\numberline {13.3.1}Ridondanza della codifica}{340}{subsubsection.13.3.1}%
-\contentsline {paragraph}{\numberline {13.3.1.1}Variable Length Coding (VLC)}{341}{paragraph.13.3.1.1}%
-\contentsline {paragraph}{\numberline {13.3.1.2}Primo esempio di applicazione della VLC}{341}{paragraph.13.3.1.2}%
-\contentsline {paragraph}{\numberline {13.3.1.3}Secondo esempio: l'immagine della stella geometrica}{342}{paragraph.13.3.1.3}%
-\contentsline {subsubsection}{\numberline {13.3.2}Ridondanza spaziale}{344}{subsubsection.13.3.2}%
-\contentsline {paragraph}{\numberline {13.3.2.1}Run-Length Encoding (RLE)}{344}{paragraph.13.3.2.1}%
-\contentsline {subsubsection}{\numberline {13.3.3}Ridondanza percettiva}{345}{subsubsection.13.3.3}%
-\contentsline {subsection}{\numberline {13.4}Entropia}{346}{subsection.13.4}%
-\contentsline {subsubsection}{\numberline {13.4.1}Riduzione della ridondanza di codifica usando VLC}{349}{subsubsection.13.4.1}%
-\contentsline {subsubsection}{\numberline {13.4.2}Confronto delle entropie di immagini con tipi diversi di ridondanza}{350}{subsubsection.13.4.2}%
-\contentsline {subsubsection}{\numberline {13.4.3}Ridondanza spaziale e limiti dell'entropia di ordine zero}{351}{subsubsection.13.4.3}%
-\contentsline {subsection}{\numberline {13.5}Compressione di Huffman}{352}{subsection.13.5}%
-\contentsline {subsection}{\numberline {13.6}Ridondanza spaziale o temporale}{353}{subsection.13.6}%
-\contentsline {subsubsection}{\numberline {13.6.1}Run-Length coding}{353}{subsubsection.13.6.1}%
-\contentsline {paragraph}{\numberline {13.6.1.1}Ridondanza interpixel}{353}{paragraph.13.6.1.1}%
-\contentsline {paragraph}{\numberline {13.6.1.2}Compressione d'immagini a colori}{355}{paragraph.13.6.1.2}%
-\contentsline {paragraph}{\numberline {13.6.1.3}RLC nelle bitmap}{355}{paragraph.13.6.1.3}%
-\contentsline {subparagraph}{\numberline {13.6.1.3.1}Lena}{356}{subparagraph.13.6.1.3.1}%
-\contentsline {subparagraph}{\numberline {13.6.1.3.2}Quadrato grigio uniforme}{356}{subparagraph.13.6.1.3.2}%
-\contentsline {subsubsection}{\numberline {13.6.2}Differential coding}{357}{subsubsection.13.6.2}%
-\contentsline {paragraph}{\numberline {13.6.2.1}Differential Pulse Code Modulation (DPCM) nel caso audio}{357}{paragraph.13.6.2.1}%
-\contentsline {paragraph}{\numberline {13.6.2.2}Differential coding nel caso delle immagini}{358}{paragraph.13.6.2.2}%
-\contentsline {paragraph}{\numberline {13.6.2.3}Codifica predittiva - Lossless JPEG}{360}{paragraph.13.6.2.3}%
-\contentsline {subsection}{\numberline {13.7}Algoritmi lossless universali}{360}{subsection.13.7}%
-\contentsline {subsubsection}{\numberline {13.7.1}LZW(Lempel-Ziv-Welch)}{361}{subsubsection.13.7.1}%
-\contentsline {subsubsection}{\numberline {13.7.2}Huffman vs LZW(TIFF)}{361}{subsubsection.13.7.2}%
-\contentsline {paragraph}{\numberline {13.7.2.1}Lena compressa con Huffman}{362}{paragraph.13.7.2.1}%
-\contentsline {paragraph}{\numberline {13.7.2.2}Lena compressa con LZW}{362}{paragraph.13.7.2.2}%
-\contentsline {subsubsection}{\numberline {13.7.3}Lossless JPEG}{362}{subsubsection.13.7.3}%
-\contentsline {subsection}{\numberline {13.8}Codifica video}{364}{subsection.13.8}%
-\contentsline {subsubsection}{\numberline {13.8.1}Codifica predittiva}{364}{subsubsection.13.8.1}%
-\contentsline {subsubsection}{\numberline {13.8.2}Predizione attraverso la stima di moto}{365}{subsubsection.13.8.2}%
-\contentsline {subsection}{\numberline {13.9}Ridondanza percettiva}{366}{subsection.13.9}%
-\contentsline {subsubsection}{\numberline {13.9.1}Ridondanza psico-uditiva}{367}{subsubsection.13.9.1}%
-\contentsline {subsubsection}{\numberline {13.9.2}Ridondanza psico-visiva}{368}{subsubsection.13.9.2}%
-\contentsline {paragraph}{\numberline {13.9.2.1}IGS (Improved Gray Scale)}{368}{paragraph.13.9.2.1}%
-\contentsline {paragraph}{\numberline {13.9.2.2}Sottocampionamento YCbCr}{369}{paragraph.13.9.2.2}%
-\contentsline {section}{\numberline {14}Trasformata coseno e wavelet}{372}{section.14}%
-\contentsline {subsection}{\numberline {14.1}Trasformate}{373}{subsection.14.1}%
-\contentsline {subsubsection}{\numberline {14.1.1}Trasformata di Fourier discreta (DFT)}{373}{subsubsection.14.1.1}%
-\contentsline {paragraph}{\numberline {14.1.1.1}DFT 1D}{374}{paragraph.14.1.1.1}%
-\contentsline {paragraph}{\numberline {14.1.1.2}DFT 2D}{376}{paragraph.14.1.1.2}%
-\contentsline {subsubsection}{\numberline {14.1.2}Trasformata coseno discreta(DCT)}{376}{subsubsection.14.1.2}%
-\contentsline {paragraph}{\numberline {14.1.2.1}DCT 1D}{377}{paragraph.14.1.2.1}%
-\contentsline {subparagraph}{\numberline {14.1.2.1.1}DCT a confronto}{377}{subparagraph.14.1.2.1.1}%
-\contentsline {subparagraph}{\numberline {14.1.2.1.2}Linearità della DCT}{378}{subparagraph.14.1.2.1.2}%
-\contentsline {subparagraph}{\numberline {14.1.2.1.3}Basi della DCT con $N=8$ campioni}{379}{subparagraph.14.1.2.1.3}%
-\contentsline {paragraph}{\numberline {14.1.2.2}DCT 2D}{379}{paragraph.14.1.2.2}%
-\contentsline {subparagraph}{\numberline {14.1.2.2.1}Basi della DCT 2D}{380}{subparagraph.14.1.2.2.1}%
-\contentsline {subparagraph}{\numberline {14.1.2.2.2}Basi della DCT 2D con $N=4$ campioni}{381}{subparagraph.14.1.2.2.2}%
-\contentsline {subparagraph}{\numberline {14.1.2.2.3}Basi della DCT 2D con $N=8$ campioni}{382}{subparagraph.14.1.2.2.3}%
-\contentsline {subsubsection}{\numberline {14.1.3}DFT vs DCT}{383}{subsubsection.14.1.3}%
-\contentsline {subsection}{\numberline {14.2}Analisi multirisoluzione}{386}{subsection.14.2}%
-\contentsline {subsubsection}{\numberline {14.2.1}Rappresentazione Multirisoluzione (Piramide delle Immagini)}{387}{subsubsection.14.2.1}%
-\contentsline {subsubsection}{\numberline {14.2.2}Analisi o codifica per sottobande}{388}{subsubsection.14.2.2}%
-\contentsline {paragraph}{\numberline {14.2.2.1}Codifica di sottobande 1D}{389}{paragraph.14.2.2.1}%
-\contentsline {paragraph}{\numberline {14.2.2.2}Decodifica di sottobande 2D}{390}{paragraph.14.2.2.2}%
-\contentsline {paragraph}{\numberline {14.2.2.3}Codifica per sottobande 2D}{392}{paragraph.14.2.2.3}%
-\contentsline {paragraph}{\numberline {14.2.2.4}Decodifica per sottobande 2D}{393}{paragraph.14.2.2.4}%
-\contentsline {paragraph}{\numberline {14.2.2.5}Applicazioni di analisi e sintesi su immagine}{393}{paragraph.14.2.2.5}%
-\contentsline {subsubsection}{\numberline {14.2.3}Decomposizione multirisoluzione}{398}{subsubsection.14.2.3}%
-\contentsline {subsubsection}{\numberline {14.2.4}Codifica e multirisoluzione}{399}{subsubsection.14.2.4}%
-\contentsline {subsection}{\numberline {14.3}Trasformata wavelet e funzioni di scala}{400}{subsection.14.3}%
-\contentsline {subsubsection}{\numberline {14.3.1}Trasformata wavelet discreta (DWT)}{400}{subsubsection.14.3.1}%
-\contentsline {subsubsection}{\numberline {14.3.2}Trasformata wavelet discreta 2D}{401}{subsubsection.14.3.2}%
-\contentsline {paragraph}{\numberline {14.3.2.1}Filtri di analisi}{403}{paragraph.14.3.2.1}%
-\contentsline {paragraph}{\numberline {14.3.2.2}Filtri di sintesi}{404}{paragraph.14.3.2.2}%
-\contentsline {paragraph}{\numberline {14.3.2.3}Decomposizione dell'immagine}{405}{paragraph.14.3.2.3}%
-\contentsline {paragraph}{\numberline {14.3.2.4}Ricostruzione}{406}{paragraph.14.3.2.4}%
-\contentsline {subsubsection}{\numberline {14.3.3}Decomposizione a più livelli usando la DWT 2D}{406}{subsubsection.14.3.3}%
-\contentsline {paragraph}{\numberline {14.3.3.1}Rimozione componenti a bassa frequenza}{407}{paragraph.14.3.3.1}%
-\contentsline {paragraph}{\numberline {14.3.3.2}Mantenimento componenti ad alta frequenza verticali}{408}{paragraph.14.3.3.2}%
-\contentsline {subsubsection}{\numberline {14.3.4}Analisi e sintesi nella DWT 2D}{409}{subsubsection.14.3.4}%
-\contentsline {paragraph}{\numberline {14.3.4.1}Analisi}{409}{paragraph.14.3.4.1}%
-\contentsline {paragraph}{\numberline {14.3.4.2}Sintesi}{409}{paragraph.14.3.4.2}%
-\contentsline {subsubsection}{\numberline {14.3.5}Denoising}{410}{subsubsection.14.3.5}%
-\contentsline {paragraph}{\numberline {14.3.5.1}Denoising con soglia elevata}{411}{paragraph.14.3.5.1}%
-\contentsline {paragraph}{\numberline {14.3.5.2}Denoising annullando i coefficienti alla massima risoluzione}{412}{paragraph.14.3.5.2}%
-\contentsline {paragraph}{\numberline {14.3.5.3}Denoising annullando tutti i coefficienti wavelet}{412}{paragraph.14.3.5.3}%
-\contentsline {subsubsection}{\numberline {14.3.6}Pacchetti wavelet}{413}{subsubsection.14.3.6}%
-\contentsline {paragraph}{\numberline {14.3.6.1}Decomposizione a pacchetti wavelet completa}{414}{paragraph.14.3.6.1}%
-\contentsline {paragraph}{\numberline {14.3.6.2}Decomposizione a pacchetti wavelet parziale}{415}{paragraph.14.3.6.2}%
-\contentsline {subsection}{\numberline {14.4}Trasformata di Fourier e wavelet}{416}{subsection.14.4}%
-\contentsline {section}{\numberline {15}Compressione con trasformate e analisi della qualità}{417}{section.15}%
-\contentsline {subsection}{\numberline {15.1}Compressione lossy e error-free}{417}{subsection.15.1}%
-\contentsline {subsubsection}{\numberline {15.1.1}Compressione error-free}{417}{subsubsection.15.1.1}%
-\contentsline {subsubsection}{\numberline {15.1.2}Compressione lossy}{418}{subsubsection.15.1.2}%
-\contentsline {subsection}{\numberline {15.2}Codifica con trasformate}{418}{subsection.15.2}%
-\contentsline {subsubsection}{\numberline {15.2.1}Criteri di fedeltà oggettiva}{421}{subsubsection.15.2.1}%
-\contentsline {subsubsection}{\numberline {15.2.2}Confronoto tra valutazione oggettiva e psicovisuale}{422}{subsubsection.15.2.2}%
-\contentsline {subsubsection}{\numberline {15.2.3}Confronto codifiche con trasformate}{423}{subsubsection.15.2.3}%
-\contentsline {subsubsection}{\numberline {15.2.4}Confronto delle performance tra le varie trasformate}{424}{subsubsection.15.2.4}%
-\contentsline {paragraph}{\numberline {15.2.4.1}Compressione DCT}{425}{paragraph.15.2.4.1}%
-\contentsline {paragraph}{\numberline {15.2.4.2}Compressione JPEG}{426}{paragraph.15.2.4.2}%
-\contentsline {subsubsection}{\numberline {15.2.5}Compressione wavelet}{427}{subsubsection.15.2.5}%
-\contentsline {paragraph}{\numberline {15.2.5.1}Confronto tra DCT e DWT}{428}{paragraph.15.2.5.1}%
-\contentsline {paragraph}{\numberline {15.2.5.2}JPEG2000}{429}{paragraph.15.2.5.2}%
-\contentsline {paragraph}{\numberline {15.2.5.3}Degradazione JPEG2000}{429}{paragraph.15.2.5.3}%
-\contentsline {paragraph}{\numberline {15.2.5.4}Confronto tra DWT di Haar e Daubechies}{430}{paragraph.15.2.5.4}%
-\contentsline {section}{\numberline {16}JPEG (Joint Photographic Experts Group)}{432}{section.16}%
-\contentsline {subsection}{\numberline {16.1}Pipeline JPEG}{432}{subsection.16.1}%
-\contentsline {subsubsection}{\numberline {16.1.1}Conversione dello spazio colore}{433}{subsubsection.16.1.1}%
-\contentsline {paragraph}{\numberline {16.1.1.1}Motivazione della conversione}{433}{paragraph.16.1.1.1}%
-\contentsline {paragraph}{\numberline {16.1.1.2}Sottocampionamento della crominanza}{433}{paragraph.16.1.1.2}%
-\contentsline {subsubsection}{\numberline {16.1.2}Suddivisione in blocchi 8 x 8}{434}{subsubsection.16.1.2}%
-\contentsline {subsubsection}{\numberline {16.1.3}Analisi in frequenza tramite la DCT}{434}{subsubsection.16.1.3}%
-\contentsline {paragraph}{\numberline {16.1.3.1}Coefficienti DCT}{435}{paragraph.16.1.3.1}%
-\contentsline {paragraph}{\numberline {16.1.3.2}Quantizzazione dei coefficienti DCT}{436}{paragraph.16.1.3.2}%
-\contentsline {paragraph}{\numberline {16.1.3.3}Applicazione della DCT e della quantizzazione a blocchi di Lena}{437}{paragraph.16.1.3.3}%
-\contentsline {subparagraph}{\numberline {16.1.3.3.1}Applicazione della DCT a una regione smooth}{437}{subparagraph.16.1.3.3.1}%
-\contentsline {subparagraph}{\numberline {16.1.3.3.2}Applicazione della DCT a una regione con texture}{438}{subparagraph.16.1.3.3.2}%
-\contentsline {subparagraph}{\numberline {16.1.3.3.3}Confronto delle tabelle di valutazione dell'errore di quantizzazione}{440}{subparagraph.16.1.3.3.3}%
-\contentsline {paragraph}{\numberline {16.1.3.4}Analisi DCT al variare del numero di coefficienti conservati}{441}{paragraph.16.1.3.4}%
-\contentsline {subsubsection}{\numberline {16.1.4}Mapping dei coefficienti della DCT}{442}{subsubsection.16.1.4}%
-\contentsline {paragraph}{\numberline {16.1.4.1}Mapping dei coefficienti DC}{442}{paragraph.16.1.4.1}%
-\contentsline {paragraph}{\numberline {16.1.4.2}Mapping dei coefficienti AC}{442}{paragraph.16.1.4.2}%
-\contentsline {subsubsection}{\numberline {16.1.5}Codifica entropica a lunghezza variabile}{443}{subsubsection.16.1.5}%
-\contentsline {subsection}{\numberline {16.2}Codifica sequenziale vs progressiva}{444}{subsection.16.2}%
-\contentsline {subsubsection}{\numberline {16.2.1}Codifica sequenziale}{444}{subsubsection.16.2.1}%
-\contentsline {subsubsection}{\numberline {16.2.2}Codifica progressiva}{444}{subsubsection.16.2.2}%
-\contentsline {subsection}{\numberline {16.3}Prestazioni media JPEG}{445}{subsection.16.3}%
-\contentsline {subsubsection}{\numberline {16.3.1}Compressione frutta}{446}{subsubsection.16.3.1}%
-\contentsline {subsubsection}{\numberline {16.3.2}Compressione burattino}{446}{subsubsection.16.3.2}%
-\contentsline {subsubsection}{\numberline {16.3.3}Compressione dolci}{447}{subsubsection.16.3.3}%
-\contentsline {subsection}{\numberline {16.4}JPEG 2000}{448}{subsection.16.4}%
-\contentsline {subsubsection}{\numberline {16.4.1}Conventional compression method (JPEG)}{448}{subsubsection.16.4.1}%
-\contentsline {subsubsection}{\numberline {16.4.2}Novità di JPEG 2000}{449}{subsubsection.16.4.2}%
-\contentsline {subsubsection}{\numberline {16.4.3}Confronto tra i metodi di compressione JPEG e JPEG 2000}{450}{subsubsection.16.4.3}%
-\contentsline {paragraph}{\numberline {16.4.3.1}Compressione di un mandrillo}{450}{paragraph.16.4.3.1}%
-\contentsline {paragraph}{\numberline {16.4.3.2}Compressione di un albero di ciliego}{451}{paragraph.16.4.3.2}%
-\contentsline {paragraph}{\numberline {16.4.3.3}Compressione di un clown}{452}{paragraph.16.4.3.3}%
-\contentsline {subsubsection}{\numberline {16.4.4}Compressione JPEG 2000 al variare dei pit per pixel}{454}{subsubsection.16.4.4}%
-\contentsline {paragraph}{\numberline {16.4.4.1}Compressione a 0.125 bpp}{454}{paragraph.16.4.4.1}%
-\contentsline {paragraph}{\numberline {16.4.4.2}Compressione a 0.250 bpp}{455}{paragraph.16.4.4.2}%
-\contentsline {paragraph}{\numberline {16.4.4.3}Compressione a 0.5 bpp}{455}{paragraph.16.4.4.3}%
-\contentsline {paragraph}{\numberline {16.4.4.4}Compressione a 0.25pbb con Regione di Interesse (ROI) a 0.75pbb}{456}{paragraph.16.4.4.4}%
-\contentsline {section}{\numberline {17}Formati}{457}{section.17}%
+\contentsline {section}{\numberline {1}Segnali}{20}{section.1}%
+\contentsline {subsection}{\numberline {1.1}Classificazione dei segnali}{20}{subsection.1.1}%
+\contentsline {subsubsection}{\numberline {1.1.1}Segnali monodimensionali}{20}{subsubsection.1.1.1}%
+\contentsline {paragraph}{\numberline {1.1.1.1}Segnale acustico}{20}{paragraph.1.1.1.1}%
+\contentsline {paragraph}{\numberline {1.1.1.2}Segnale EEG - multicanale}{20}{paragraph.1.1.1.2}%
+\contentsline {subsubsection}{\numberline {1.1.2}Segnali bidimensionali}{22}{subsubsection.1.1.2}%
+\contentsline {paragraph}{\numberline {1.1.2.1}Immagine digitale in scala di grigi}{22}{paragraph.1.1.2.1}%
+\contentsline {subparagraph}{\numberline {1.1.2.1.1}Pixel}{22}{subparagraph.1.1.2.1.1}%
+\contentsline {paragraph}{\numberline {1.1.2.2}Immagine digitale a colori}{22}{paragraph.1.1.2.2}%
+\contentsline {subsubsection}{\numberline {1.1.3}Segnali tridimensionali}{23}{subsubsection.1.1.3}%
+\contentsline {paragraph}{\numberline {1.1.3.1}Immagini volumetriche}{23}{paragraph.1.1.3.1}%
+\contentsline {subparagraph}{\numberline {1.1.3.1.1}Voxel}{24}{subparagraph.1.1.3.1.1}%
+\contentsline {paragraph}{\numberline {1.1.3.2}Segnale video}{24}{paragraph.1.1.3.2}%
+\contentsline {subsection}{\numberline {1.2}Campionamento e dominio delle frequenze}{25}{subsection.1.2}%
+\contentsline {subsection}{\numberline {1.3}Caratteristiche statistiche dei segnali}{25}{subsection.1.3}%
+\contentsline {subsubsection}{\numberline {1.3.1}Valore medio}{26}{subsubsection.1.3.1}%
+\contentsline {subsubsection}{\numberline {1.3.2}Varianza e deviazione standard}{26}{subsubsection.1.3.2}%
+\contentsline {subsubsection}{\numberline {1.3.3}Ampiezza picco-picco}{27}{subsubsection.1.3.3}%
+\contentsline {subsubsection}{\numberline {1.3.4}Differenza tra ampiezza picco-picco e deviazione standard}{27}{subsubsection.1.3.4}%
+\contentsline {subsubsection}{\numberline {1.3.5}Analisi di un segnale campionato}{28}{subsubsection.1.3.5}%
+\contentsline {paragraph}{\numberline {1.3.5.1}Confronto tra due segnali}{29}{paragraph.1.3.5.1}%
+\contentsline {paragraph}{\numberline {1.3.5.2}Campionamento e quantizzazione}{30}{paragraph.1.3.5.2}%
+\contentsline {subsection}{\numberline {1.4}Segnali periodici}{30}{subsection.1.4}%
+\contentsline {subsubsection}{\numberline {1.4.1}Segnale sinusoidale}{30}{subsubsection.1.4.1}%
+\contentsline {paragraph}{\numberline {1.4.1.1}Frequenza}{31}{paragraph.1.4.1.1}%
+\contentsline {paragraph}{\numberline {1.4.1.2}Pulsazione}{32}{paragraph.1.4.1.2}%
+\contentsline {paragraph}{\numberline {1.4.1.3}Fase}{32}{paragraph.1.4.1.3}%
+\contentsline {subsection}{\numberline {1.5}Energia e potenza dei segnali}{33}{subsection.1.5}%
+\contentsline {subsubsection}{\numberline {1.5.1}Definizioni}{33}{subsubsection.1.5.1}%
+\contentsline {subsubsection}{\numberline {1.5.2}Classificazione dei segnali in base a energia e potenza}{33}{subsubsection.1.5.2}%
+\contentsline {paragraph}{\numberline {1.5.2.1}Segnali aperiodici}{33}{paragraph.1.5.2.1}%
+\contentsline {paragraph}{\numberline {1.5.2.2}Segnali periodici}{34}{paragraph.1.5.2.2}%
+\contentsline {subsection}{\numberline {1.6}Decibel dB}{34}{subsection.1.6}%
+\contentsline {subsection}{\numberline {1.7}Trasformazioni dei segnali}{36}{subsection.1.7}%
+\contentsline {subsubsection}{\numberline {1.7.1}Traslazione di un segnale}{36}{subsubsection.1.7.1}%
+\contentsline {paragraph}{\numberline {1.7.1.1}Traslazione in ritardo}{36}{paragraph.1.7.1.1}%
+\contentsline {paragraph}{\numberline {1.7.1.2}Traslazione in anticipo}{37}{paragraph.1.7.1.2}%
+\contentsline {subsubsection}{\numberline {1.7.2}Cambio di scala di un segnale}{37}{subsubsection.1.7.2}%
+\contentsline {subsubsection}{\numberline {1.7.3}Inversione di un segnale}{38}{subsubsection.1.7.3}%
+\contentsline {paragraph}{\numberline {1.7.3.1}Funzione pari}{38}{paragraph.1.7.3.1}%
+\contentsline {paragraph}{\numberline {1.7.3.2}Funzione dispari}{38}{paragraph.1.7.3.2}%
+\contentsline {subsection}{\numberline {1.8}Segnali continui notevoli}{39}{subsection.1.8}%
+\contentsline {subsubsection}{\numberline {1.8.1}Segnale a gradino unitario}{39}{subsubsection.1.8.1}%
+\contentsline {subsubsection}{\numberline {1.8.2}Segnale a gradino traslato}{39}{subsubsection.1.8.2}%
+\contentsline {paragraph}{\numberline {1.8.2.1}Traslazione in ritardo}{39}{paragraph.1.8.2.1}%
+\contentsline {paragraph}{\numberline {1.8.2.2}Traslazione in anticipo}{40}{paragraph.1.8.2.2}%
+\contentsline {subsubsection}{\numberline {1.8.3}Impulso rettangolare unitario}{40}{subsubsection.1.8.3}%
+\contentsline {paragraph}{\numberline {1.8.3.1}Moltiplicare un segnale per una finestra temporale}{41}{paragraph.1.8.3.1}%
+\contentsline {subsection}{\numberline {1.9}Delta di Dirac e impulsi}{42}{subsection.1.9}%
+\contentsline {subsubsection}{\numberline {1.9.1}Delta di Dirac}{42}{subsubsection.1.9.1}%
+\contentsline {subsubsection}{\numberline {1.9.2}Delta di Kronecker o impulso unitario discreto}{43}{subsubsection.1.9.2}%
+\contentsline {paragraph}{\numberline {1.9.2.1}Traslazione della delta di Kronecker}{44}{paragraph.1.9.2.1}%
+\contentsline {subsubsection}{\numberline {1.9.3}Impulso e gradino discreto unitario}{44}{subsubsection.1.9.3}%
+\contentsline {subsubsection}{\numberline {1.9.4}Proprietà dell'impulso}{45}{subsubsection.1.9.4}%
+\contentsline {paragraph}{\numberline {1.9.4.1}Prodotto con una sequenza}{45}{paragraph.1.9.4.1}%
+\contentsline {paragraph}{\numberline {1.9.4.2}Somma di impulsi traslati}{46}{paragraph.1.9.4.2}%
+\contentsline {subsection}{\numberline {1.10}Sequenze: definizioni}{46}{subsection.1.10}%
+\contentsline {subsubsection}{\numberline {1.10.1}Segnali discreti e segnali digitali}{46}{subsubsection.1.10.1}%
+\contentsline {section}{\numberline {2}Analisi delle frequenze e la trasformata di Fourier}{47}{section.2}%
+\contentsline {subsection}{\numberline {2.1}Analisi di Fourier}{47}{subsection.2.1}%
+\contentsline {subsection}{\numberline {2.2}Alte e basse frequenze nelle immagini}{48}{subsection.2.2}%
+\contentsline {subsubsection}{\numberline {2.2.1}Immagine: Tanica su Superficie Acquatica}{48}{subsubsection.2.2.1}%
+\contentsline {subsubsection}{\numberline {2.2.2}Immagine: Ventaglio di Foglia di Palma}{49}{subsubsection.2.2.2}%
+\contentsline {subsubsection}{\numberline {2.2.3}Immagine: Vetrina con Peluche e Cuscini}{49}{subsubsection.2.2.3}%
+\contentsline {subsubsection}{\numberline {2.2.4}Immagine: Facciata di Edifici con Portici e Balconi}{50}{subsubsection.2.2.4}%
+\contentsline {subsection}{\numberline {2.3}Rappresentazione in serie di Fourier}{50}{subsection.2.3}%
+\contentsline {subsection}{\numberline {2.4}Serie di Fourier}{51}{subsection.2.4}%
+\contentsline {subsubsection}{\numberline {2.4.1}Definizione della Serie di Fourier}{51}{subsubsection.2.4.1}%
+\contentsline {subsubsection}{\numberline {2.4.2}Contributo dei termini seno e coseno}{54}{subsubsection.2.4.2}%
+\contentsline {paragraph}{\numberline {2.4.2.1}Contributo dei termini in coseno}{54}{paragraph.2.4.2.1}%
+\contentsline {paragraph}{\numberline {2.4.2.2}Contributo dei termini in seno}{55}{paragraph.2.4.2.2}%
+\contentsline {paragraph}{\numberline {2.4.2.3}Caso particolare del coefficiente $b_0$}{56}{paragraph.2.4.2.3}%
+\contentsline {paragraph}{\numberline {2.4.2.4}Applicazioni pratiche}{56}{paragraph.2.4.2.4}%
+\contentsline {subsubsection}{\numberline {2.4.3}Suono complesso - Onda quadra}{57}{subsubsection.2.4.3}%
+\contentsline {subsubsection}{\numberline {2.4.4}Spettro di un suono complesso}{60}{subsubsection.2.4.4}%
+\contentsline {paragraph}{\numberline {2.4.4.1}Rappresentazione tramite delta discreta}{61}{paragraph.2.4.4.1}%
+\contentsline {subsection}{\numberline {2.5}Numeri complessi}{62}{subsection.2.5}%
+\contentsline {subsubsection}{\numberline {2.5.1}Definizione di numero complesso}{62}{subsubsection.2.5.1}%
+\contentsline {subsubsection}{\numberline {2.5.2}Esponenziali complessi}{65}{subsubsection.2.5.2}%
+\contentsline {subsubsection}{\numberline {2.5.3}Esponenziali complessi con unità immaginaria $j$}{65}{subsubsection.2.5.3}%
+\contentsline {subsection}{\numberline {2.6}Serie di Fourier attraverso esponenziali complessi}{66}{subsection.2.6}%
+\contentsline {subsection}{\numberline {2.7}Trasformata di Fourier (FT)}{69}{subsection.2.7}%
+\contentsline {subsubsection}{\numberline {2.7.1}Definizione della trasformata di Fourier}{69}{subsubsection.2.7.1}%
+\contentsline {subsubsection}{\numberline {2.7.2}Trasformata di Fourier 1D}{70}{subsubsection.2.7.2}%
+\contentsline {subsubsection}{\numberline {2.7.3}Trasformata di Fourier 2D}{72}{subsubsection.2.7.3}%
+\contentsline {subsection}{\numberline {2.8}Trasformata a Tempo Discreto di Fourier (DTFT)}{72}{subsection.2.8}%
+\contentsline {subsubsection}{\numberline {2.8.1}Definizione della DTFT}{72}{subsubsection.2.8.1}%
+\contentsline {subsubsection}{\numberline {2.8.2}DTFT di una funzione discreta e limitata spazialmente}{73}{subsubsection.2.8.2}%
+\contentsline {subsubsection}{\numberline {2.8.3}Periodicità della DTFT}{74}{subsubsection.2.8.3}%
+\contentsline {subsection}{\numberline {2.9}Trasformata discreta di Fourier (DFT)}{75}{subsection.2.9}%
+\contentsline {subsubsection}{\numberline {2.9.1}Definizione della DFT 1D}{75}{subsubsection.2.9.1}%
+\contentsline {subsubsection}{\numberline {2.9.2}Dualismo tra spazio diretto e spazio trasformato}{76}{subsubsection.2.9.2}%
+\contentsline {subsubsection}{\numberline {2.9.3}Rappresentazione DFT 1D}{76}{subsubsection.2.9.3}%
+\contentsline {subsubsection}{\numberline {2.9.4}Trasformata discreta di Fourier 2D}{79}{subsubsection.2.9.4}%
+\contentsline {subsubsection}{\numberline {2.9.5}Dualismo tra spazio diretto e spazio trasformato nella DFT 2D}{80}{subsubsection.2.9.5}%
+\contentsline {subsection}{\numberline {2.10}La componente continua}{81}{subsection.2.10}%
+\contentsline {subsubsection}{\numberline {2.10.1}Rappresentazione della componente continua nella DFT 2D}{81}{subsubsection.2.10.1}%
+\contentsline {subsubsection}{\numberline {2.10.2}Analisi della DFT 2D di pattern periodici}{83}{subsubsection.2.10.2}%
+\contentsline {paragraph}{\numberline {2.10.2.1}Pattern con bande più fitte}{84}{paragraph.2.10.2.1}%
+\contentsline {paragraph}{\numberline {2.10.2.2}Pattern con bande più larghe}{84}{paragraph.2.10.2.2}%
+\contentsline {paragraph}{\numberline {2.10.2.3}Interpretazione dello spettro}{85}{paragraph.2.10.2.3}%
+\contentsline {subsubsection}{\numberline {2.10.3}Componente continua in pattern periodici visualizzata dall'alto}{86}{subsubsection.2.10.3}%
+\contentsline {paragraph}{\numberline {2.10.3.1}DFT 2D di un pattern periodico dall'alto senza rumore}{86}{paragraph.2.10.3.1}%
+\contentsline {paragraph}{\numberline {2.10.3.2}DFT 2D di un'immagine con rumore totale}{87}{paragraph.2.10.3.2}%
+\contentsline {paragraph}{\numberline {2.10.3.3}DFT 2D di un pattern periodico dall'alto con rumore parziale}{87}{paragraph.2.10.3.3}%
+\contentsline {paragraph}{\numberline {2.10.3.4}Osservazione sulla rimozione del rumore}{88}{paragraph.2.10.3.4}%
+\contentsline {subsubsection}{\numberline {2.10.4}Rappresentazione della DFT 2D di immagini reali}{89}{subsubsection.2.10.4}%
+\contentsline {subsection}{\numberline {2.11}Reversibilità del modulo e della fase}{90}{subsection.2.11}%
+\contentsline {subsubsection}{\numberline {2.11.1}Ricostruzione di due immagini scambiando tra loro le fasi}{91}{subsubsection.2.11.1}%
+\contentsline {subsection}{\numberline {2.12}Istrogramma di un'immagine a livelli di grigio}{92}{subsection.2.12}%
+\contentsline {subsubsection}{\numberline {2.12.1}Istogrammi di immagini simili in contesto ma con distribuzione di oggetti diversa}{93}{subsubsection.2.12.1}%
+\contentsline {subsubsection}{\numberline {2.12.2}Modulo della DFT 2D di immagini simili in contesto ma con distribuzione di oggetti diversa}{94}{subsubsection.2.12.2}%
+\contentsline {subsubsection}{\numberline {2.12.3}Fase della DFT 2D di immagini simili in contesto ma con distribuzione di oggetti diversa}{96}{subsubsection.2.12.3}%
+\contentsline {subsection}{\numberline {2.13}Elaborazione di immagini nel dominio delle frequenze}{97}{subsection.2.13}%
+\contentsline {subsection}{\numberline {2.14}Manipolazione dello spettro sfruttando la potenza spettrale}{99}{subsection.2.14}%
+\contentsline {subsubsection}{\numberline {2.14.1}Ricostruzione dell'immagine mantenendo una percentuale della potenza spettrale}{100}{subsubsection.2.14.1}%
+\contentsline {paragraph}{\numberline {2.14.1.1}Ricostruzione mantenendo il 90\% della potenza spettrale}{101}{paragraph.2.14.1.1}%
+\contentsline {paragraph}{\numberline {2.14.1.2}Ricostruzione mantenendo il 93\% della potenza spettrale}{101}{paragraph.2.14.1.2}%
+\contentsline {paragraph}{\numberline {2.14.1.3}Ricostruzione mantenendo il 95\% della potenza spettrale}{101}{paragraph.2.14.1.3}%
+\contentsline {paragraph}{\numberline {2.14.1.4}Ricostruzione mantenendo il 99\% della potenza spettrale}{102}{paragraph.2.14.1.4}%
+\contentsline {paragraph}{\numberline {2.14.1.5}Il ringing e il ruolo della maschera}{102}{paragraph.2.14.1.5}%
+\contentsline {paragraph}{\numberline {2.14.1.6}Ricostruzione mantenendo il 99.5\% della potenza spettrale}{103}{paragraph.2.14.1.6}%
+\contentsline {paragraph}{\numberline {2.14.1.7}Maschera passa-basso ideale e maschera gaussiana}{104}{paragraph.2.14.1.7}%
+\contentsline {paragraph}{\numberline {2.14.1.8}Riduzione dei dati e compressione}{105}{paragraph.2.14.1.8}%
+\contentsline {subsubsection}{\numberline {2.14.2}Ricostruzione dell'immagine mediante le alte frequenze dello spettro}{105}{subsubsection.2.14.2}%
+\contentsline {paragraph}{\numberline {2.14.2.1}Ricostruzione mantenendo il 5\% della potenza spettrale}{106}{paragraph.2.14.2.1}%
+\contentsline {paragraph}{\numberline {2.14.2.2}Ricostruzione mantenendo lo 0.5\% della potenza spettrale}{106}{paragraph.2.14.2.2}%
+\contentsline {subsubsection}{\numberline {2.14.3}Ricostruzione dell'immagine mantenendo corone circolari dello spettro}{107}{subsubsection.2.14.3}%
+\contentsline {subsection}{\numberline {2.15}Proprietà della DFT}{108}{subsection.2.15}%
+\contentsline {subsubsection}{\numberline {2.15.1}Linearità}{108}{subsubsection.2.15.1}%
+\contentsline {subsubsection}{\numberline {2.15.2}Traslazione nello spazio}{108}{subsubsection.2.15.2}%
+\contentsline {subsubsection}{\numberline {2.15.3}Traslazione nelle frequenze}{110}{subsubsection.2.15.3}%
+\contentsline {subsubsection}{\numberline {2.15.4}Scala}{110}{subsubsection.2.15.4}%
+\contentsline {subsubsection}{\numberline {2.15.5}Inversione}{111}{subsubsection.2.15.5}%
+\contentsline {subsubsection}{\numberline {2.15.6}Simmetria}{111}{subsubsection.2.15.6}%
+\contentsline {subsubsection}{\numberline {2.15.7}Periodicità}{112}{subsubsection.2.15.7}%
+\contentsline {paragraph}{\numberline {2.15.7.1}Periodicità della DFT}{112}{paragraph.2.15.7.1}%
+\contentsline {paragraph}{\numberline {2.15.7.2}Periodicità della IDFT}{112}{paragraph.2.15.7.2}%
+\contentsline {subsubsection}{\numberline {2.15.8}Coppia DFT e IDFT}{112}{subsubsection.2.15.8}%
+\contentsline {subsubsection}{\numberline {2.15.9}Separabilità}{112}{subsubsection.2.15.9}%
+\contentsline {subsubsection}{\numberline {2.15.10}Reversibilità}{114}{subsubsection.2.15.10}%
+\contentsline {subsubsection}{\numberline {2.15.11}Valore medio e DC}{114}{subsubsection.2.15.11}%
+\contentsline {subsection}{\numberline {2.16}Osservazioni}{114}{subsection.2.16}%
+\contentsline {subsubsection}{\numberline {2.16.1}Trasformata di Fourier di un'onda complessa}{114}{subsubsection.2.16.1}%
+\contentsline {subsubsection}{\numberline {2.16.2}Trasformata di Fourier data la formula di Eulero}{116}{subsubsection.2.16.2}%
+\contentsline {paragraph}{\numberline {2.16.2.1}Trasformata di Fourier del coseno}{116}{paragraph.2.16.2.1}%
+\contentsline {paragraph}{\numberline {2.16.2.2}Trasformata di Fourier del seno}{118}{paragraph.2.16.2.2}%
+\contentsline {paragraph}{\numberline {2.16.2.3}Differnza seno e coseno}{119}{paragraph.2.16.2.3}%
+\contentsline {subsubsection}{\numberline {2.16.3}Reciprocità}{119}{subsubsection.2.16.3}%
+\contentsline {subsubsection}{\numberline {2.16.4}Localizzazione e frequenze}{121}{subsubsection.2.16.4}%
+\contentsline {subsubsection}{\numberline {2.16.5}Trasformata e finitezza del segnale}{121}{subsubsection.2.16.5}%
+\contentsline {section}{\numberline {3}Campionamento}{125}{section.3}%
+\contentsline {subsection}{\numberline {3.1}Introduzione al campionamento}{125}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3.2}Frequenza di campionamento e spettro}{126}{subsection.3.2}%
+\contentsline {subsection}{\numberline {3.3}Teorema del campionamento di Nyquist-Shannon}{127}{subsection.3.3}%
+\contentsline {subsubsection}{\numberline {3.3.1}Compromesso tra frequenza di campionamento e quantità di dati}{127}{subsubsection.3.3.1}%
+\contentsline {subsubsection}{\numberline {3.3.2}Filtraggio passabasso}{128}{subsubsection.3.3.2}%
+\contentsline {subsection}{\numberline {3.4}Aliasing}{128}{subsection.3.4}%
+\contentsline {subsubsection}{\numberline {3.4.1}Aliasing nelle immagini}{129}{subsubsection.3.4.1}%
+\contentsline {paragraph}{\numberline {3.4.1.1}Scacchiera}{129}{paragraph.3.4.1.1}%
+\contentsline {paragraph}{\numberline {3.4.1.2}Texture a quadri}{130}{paragraph.3.4.1.2}%
+\contentsline {subsubsection}{\numberline {3.4.2}Aliasing nei video}{131}{subsubsection.3.4.2}%
+\contentsline {paragraph}{\numberline {3.4.2.1}Wagon-wheel effect}{131}{paragraph.3.4.2.1}%
+\contentsline {paragraph}{\numberline {3.4.2.2}Movimento pale di un elicottero}{131}{paragraph.3.4.2.2}%
+\contentsline {subsubsection}{\numberline {3.4.3}Filtro anti-aliasing}{131}{subsubsection.3.4.3}%
+\contentsline {subsection}{\numberline {3.5}Segnal sinusoidale a tempo discreto}{133}{subsection.3.5}%
+\contentsline {subsubsection}{\numberline {3.5.1}Esempi}{134}{subsubsection.3.5.1}%
+\contentsline {paragraph}{\numberline {3.5.1.1}Frequenza minima di oscillazione}{134}{paragraph.3.5.1.1}%
+\contentsline {paragraph}{\numberline {3.5.1.2}Frequenza massima di oscillazione}{134}{paragraph.3.5.1.2}%
+\contentsline {paragraph}{\numberline {3.5.1.3}Frequenza di oscillazione intermedia}{134}{paragraph.3.5.1.3}%
+\contentsline {subsubsection}{\numberline {3.5.2}Proprietà dei segnali a tempo discreto}{135}{subsubsection.3.5.2}%
+\contentsline {paragraph}{\numberline {3.5.2.1}Proprietà delle pulsazioni}{135}{paragraph.3.5.2.1}%
+\contentsline {paragraph}{\numberline {3.5.2.2}Proprietà della periodicità}{135}{paragraph.3.5.2.2}%
+\contentsline {section}{\numberline {4}Convoluzione}{137}{section.4}%
+\contentsline {subsection}{\numberline {4.1}Convoluzione nel dominio continuo}{137}{subsection.4.1}%
+\contentsline {subsection}{\numberline {4.2}Convoluzione nel dominio discreto}{137}{subsection.4.2}%
+\contentsline {subsubsection}{\numberline {4.2.1}Passaggi per la convoluzione}{138}{subsubsection.4.2.1}%
+\contentsline {subsection}{\numberline {4.3}Teorema della convoluzione}{139}{subsection.4.3}%
+\contentsline {subsubsection}{\numberline {4.3.1}Dimostrazione del teorema della convoluzione}{140}{subsubsection.4.3.1}%
+\contentsline {subsection}{\numberline {4.4}Proprietà della convoluzione}{141}{subsection.4.4}%
+\contentsline {subsubsection}{\numberline {4.4.1}Commutatività}{141}{subsubsection.4.4.1}%
+\contentsline {subsubsection}{\numberline {4.4.2}Relazione con la trasformata di Fourier}{141}{subsubsection.4.4.2}%
+\contentsline {subsubsection}{\numberline {4.4.3}Operatore lineare}{142}{subsubsection.4.4.3}%
+\contentsline {subsection}{\numberline {4.5}Esercizio applicativo}{142}{subsection.4.5}%
+\contentsline {subsubsection}{\numberline {4.5.1}Passo 1: riflessione del kernel}{142}{subsubsection.4.5.1}%
+\contentsline {subsubsection}{\numberline {4.5.2}Passo 2: traslazione e prodotto scalare}{143}{subsubsection.4.5.2}%
+\contentsline {subsubsection}{\numberline {4.5.3}Risultato finale}{145}{subsubsection.4.5.3}%
+\contentsline {section}{\numberline {5}Quantizzazione}{146}{section.5}%
+\contentsline {subsection}{\numberline {5.1}Introduzione}{146}{subsection.5.1}%
+\contentsline {subsection}{\numberline {5.2}Curva di quantizzazione}{146}{subsection.5.2}%
+\contentsline {subsection}{\numberline {5.3}Quantizzatore uniforme}{147}{subsection.5.3}%
+\contentsline {subsubsection}{\numberline {5.3.1}Esempio di quantizzazione uniforme}{148}{subsubsection.5.3.1}%
+\contentsline {subsection}{\numberline {5.4}Saturazione}{149}{subsection.5.4}%
+\contentsline {subsection}{\numberline {5.5}Range dinamico di un quantizzatore}{149}{subsection.5.5}%
+\contentsline {subsection}{\numberline {5.6}Errore di quantizzazione}{149}{subsection.5.6}%
+\contentsline {subsection}{\numberline {5.7}Rapporto segnale-rumore di quantizzazione (SNR)}{151}{subsection.5.7}%
+\contentsline {subsubsection}{\numberline {5.7.1}Definizione del rapporto segnale-rumore}{151}{subsubsection.5.7.1}%
+\contentsline {subsubsection}{\numberline {5.7.2}Potenza del rumore di quantizzazione}{152}{subsubsection.5.7.2}%
+\contentsline {subsubsection}{\numberline {5.7.3}Potenza media di un segnale sinusoidale}{153}{subsubsection.5.7.3}%
+\contentsline {subsubsection}{\numberline {5.7.4}Derivazione dello SNR di quantizzazione}{154}{subsubsection.5.7.4}%
+\contentsline {subsubsection}{\numberline {5.7.5}SNR in funzione della risoluzione e della dinamica}{155}{subsubsection.5.7.5}%
+\contentsline {subsubsection}{\numberline {5.7.6}SNR ottimo}{156}{subsubsection.5.7.6}%
+\contentsline {subsubsection}{\numberline {5.7.7}Recap sulla quantizzazione}{158}{subsubsection.5.7.7}%
+\contentsline {section}{\numberline {6}Sistemi lineari tempo invarianti}{160}{section.6}%
+\contentsline {subsection}{\numberline {6.1}Definizione di sistema}{160}{subsection.6.1}%
+\contentsline {subsubsection}{\numberline {6.1.1}Campionatore}{160}{subsubsection.6.1.1}%
+\contentsline {subsubsection}{\numberline {6.1.2}Quantizzatore}{160}{subsubsection.6.1.2}%
+\contentsline {subsection}{\numberline {6.2}Sistemi a input/output multipli}{160}{subsection.6.2}%
+\contentsline {subsection}{\numberline {6.3}Sistemi complessi}{161}{subsection.6.3}%
+\contentsline {subsubsection}{\numberline {6.3.1}Composizione sequenziale o in cascata}{161}{subsubsection.6.3.1}%
+\contentsline {subsubsection}{\numberline {6.3.2}Composizione parallela}{162}{subsubsection.6.3.2}%
+\contentsline {subsubsection}{\numberline {6.3.3}Composizione retroazionata}{162}{subsubsection.6.3.3}%
+\contentsline {subsection}{\numberline {6.4}Sistemi a tempo discreto}{163}{subsection.6.4}%
+\contentsline {subsubsection}{\numberline {6.4.1}Esempio}{163}{subsubsection.6.4.1}%
+\contentsline {subsection}{\numberline {6.5}Sistemi lineari}{164}{subsection.6.5}%
+\contentsline {subsubsection}{\numberline {6.5.1}Sistema lineare discreto}{165}{subsubsection.6.5.1}%
+\contentsline {subsection}{\numberline {6.6}Sistemi tempo invarianti o stazionari}{166}{subsection.6.6}%
+\contentsline {subsection}{\numberline {6.7}Sistemi causali}{167}{subsection.6.7}%
+\contentsline {subsubsection}{\numberline {6.7.1}Definizione di sistemi causali}{167}{subsubsection.6.7.1}%
+\contentsline {subsubsection}{\numberline {6.7.2}Definizione di sistemi anticausali}{167}{subsubsection.6.7.2}%
+\contentsline {subsubsection}{\numberline {6.7.3}Esempi di sistemi causali e anticausali}{167}{subsubsection.6.7.3}%
+\contentsline {subsection}{\numberline {6.8}Sistemi con memoria}{168}{subsection.6.8}%
+\contentsline {subsubsection}{\numberline {6.8.1}Esempi di sistemi con memoria e senza memoria}{168}{subsubsection.6.8.1}%
+\contentsline {subsection}{\numberline {6.9}Sistemi passivi}{168}{subsection.6.9}%
+\contentsline {subsection}{\numberline {6.10}Sistemi lineari tempo invariante}{168}{subsection.6.10}%
+\contentsline {subsubsection}{\numberline {6.10.1}Equazioni alle differenze a coefficienti costanti}{169}{subsubsection.6.10.1}%
+\contentsline {subsubsection}{\numberline {6.10.2}Risposta impulsiva}{169}{subsubsection.6.10.2}%
+\contentsline {subsubsection}{\numberline {6.10.3}LTI causali}{170}{subsubsection.6.10.3}%
+\contentsline {subsubsection}{\numberline {6.10.4}Proprietà della convoluzione}{170}{subsubsection.6.10.4}%
+\contentsline {paragraph}{\numberline {6.10.4.1}Commutatività}{170}{paragraph.6.10.4.1}%
+\contentsline {paragraph}{\numberline {6.10.4.2}Associatività}{171}{paragraph.6.10.4.2}%
+\contentsline {paragraph}{\numberline {6.10.4.3}Distributività}{171}{paragraph.6.10.4.3}%
+\contentsline {subsection}{\numberline {6.11}Analisi di sistemi LTI nel dominio delle frequenze}{172}{subsection.6.11}%
+\contentsline {subsubsection}{\numberline {6.11.1}Risposta in frequenza di un sistema LTI}{172}{subsubsection.6.11.1}%
+\contentsline {subsubsection}{\numberline {6.11.2}Filtro a media mobile}{173}{subsubsection.6.11.2}%
+\contentsline {subsection}{\numberline {6.12}Filtri nei sistemi LTI}{174}{subsection.6.12}%
+\contentsline {subsubsection}{\numberline {6.12.1}Esempi di filtri}{175}{subsubsection.6.12.1}%
+\contentsline {paragraph}{\numberline {6.12.1.1}Filtro passa basso}{175}{paragraph.6.12.1.1}%
+\contentsline {paragraph}{\numberline {6.12.1.2}Filtro passa alto}{175}{paragraph.6.12.1.2}%
+\contentsline {paragraph}{\numberline {6.12.1.3}Filtro passa banda}{176}{paragraph.6.12.1.3}%
+\contentsline {paragraph}{\numberline {6.12.1.4}Filtro attenua banda}{176}{paragraph.6.12.1.4}%
+\contentsline {paragraph}{\numberline {6.12.1.5}Filtraggio: analisi in frequenza attraverso la risposta all'impulso}{177}{paragraph.6.12.1.5}%
+\contentsline {subsubsection}{\numberline {6.12.2}Stabilità e realizzabilità dei sistemi LTI}{178}{subsubsection.6.12.2}%
+\contentsline {paragraph}{\numberline {6.12.2.1}Teorema di stabilità BIBO.}{178}{paragraph.6.12.2.1}%
+\contentsline {paragraph}{\numberline {6.12.2.2}Esempio.}{179}{paragraph.6.12.2.2}%
+\contentsline {subsubsection}{\numberline {6.12.3}Filtri ideali e filtri reali}{179}{subsubsection.6.12.3}%
+\contentsline {paragraph}{\numberline {6.12.3.1}Filtro reale.}{180}{paragraph.6.12.3.1}%
+\contentsline {subsubsection}{\numberline {6.12.4}Frequenza di taglio}{181}{subsubsection.6.12.4}%
+\contentsline {subsubsection}{\numberline {6.12.5}Filtro passabasso: specifiche}{181}{subsubsection.6.12.5}%
+\contentsline {subsection}{\numberline {6.13}Interconnessione di sistemi LTI}{181}{subsection.6.13}%
+\contentsline {subsubsection}{\numberline {6.13.1}Interconnessione in serie}{181}{subsubsection.6.13.1}%
+\contentsline {subsubsection}{\numberline {6.13.2}Interconnessione in parallelo}{182}{subsubsection.6.13.2}%
+\contentsline {subsubsection}{\numberline {6.13.3}Interconnessione in retroazione}{184}{subsubsection.6.13.3}%
+\contentsline {paragraph}{\numberline {6.13.3.1}Retroazione negativa}{184}{paragraph.6.13.3.1}%
+\contentsline {paragraph}{\numberline {6.13.3.2}Retroazione positiva}{185}{paragraph.6.13.3.2}%
+\contentsline {section}{\numberline {7}Equazioni alle differenze}{186}{section.7}%
+\contentsline {subsection}{\numberline {7.1}Accumulatore}{186}{subsection.7.1}%
+\contentsline {subsection}{\numberline {7.2}Diagrammi a blocchi}{187}{subsection.7.2}%
+\contentsline {subsubsection}{\numberline {7.2.1}Diagramma a blocchi di alcuni sistemi LTI}{187}{subsubsection.7.2.1}%
+\contentsline {subsubsection}{\numberline {7.2.2}Diagramma a blocchi di sistemi ricorsivi}{189}{subsubsection.7.2.2}%
+\contentsline {subsubsection}{\numberline {7.2.3}Media cumulativa attraverso diagrammi a blocchi}{189}{subsubsection.7.2.3}%
+\contentsline {subsubsection}{\numberline {7.2.4}Radice quadrata attraverso diagrammi a blocchi}{191}{subsubsection.7.2.4}%
+\contentsline {subsection}{\numberline {7.3}Sistemi ricorsivi e non ricorsivi}{191}{subsection.7.3}%
+\contentsline {subsubsection}{\numberline {7.3.1}Risposta all'impulso}{192}{subsubsection.7.3.1}%
+\contentsline {subsubsection}{\numberline {7.3.2}Tipi di filtri}{192}{subsubsection.7.3.2}%
+\contentsline {paragraph}{\numberline {7.3.2.1}Finite Impulse Response -- FIR}{192}{paragraph.7.3.2.1}%
+\contentsline {paragraph}{\numberline {7.3.2.2}Infinite Impulse Response -- IIR}{193}{paragraph.7.3.2.2}%
+\contentsline {subsection}{\numberline {7.4}Strutture LTI}{194}{subsection.7.4}%
+\contentsline {subsubsection}{\numberline {7.4.1}Prima forma diretta}{194}{subsubsection.7.4.1}%
+\contentsline {subsubsection}{\numberline {7.4.2}Seconda forma diretta}{195}{subsubsection.7.4.2}%
+\contentsline {subsubsection}{\numberline {7.4.3}Forme dirette di ordine superiore}{197}{subsubsection.7.4.3}%
+\contentsline {paragraph}{\numberline {7.4.3.1}Equazione alle differenze non ricorsiva con memoria 2}{200}{paragraph.7.4.3.1}%
+\contentsline {paragraph}{\numberline {7.4.3.2}Equazione alle differenze puramente ricorsiva di ordine 2}{200}{paragraph.7.4.3.2}%
+\contentsline {paragraph}{\numberline {7.4.3.3}Equazione alle differenze di ordine 2 mista}{201}{paragraph.7.4.3.3}%
+\contentsline {section}{\numberline {8}Trasformata Zeta}{202}{section.8}%
+\contentsline {subsection}{\numberline {8.1}Definizione}{202}{subsection.8.1}%
+\contentsline {subsection}{\numberline {8.2}Condizioni di esistenza}{203}{subsection.8.2}%
+\contentsline {subsection}{\numberline {8.3}ROC}{204}{subsection.8.3}%
+\contentsline {subsubsection}{\numberline {8.3.1}ROC per la sequenza delta}{206}{subsubsection.8.3.1}%
+\contentsline {subsubsection}{\numberline {8.3.2}ROC per una sequenza bilatera}{206}{subsubsection.8.3.2}%
+\contentsline {paragraph}{\numberline {8.3.2.1}Blocchi di ritardo e anticipo}{207}{paragraph.8.3.2.1}%
+\contentsline {subsubsection}{\numberline {8.3.3}ROC per la sequenza gradino unitario}{208}{subsubsection.8.3.3}%
+\contentsline {subsubsection}{\numberline {8.3.4}ROC per la sequenza gradino unitario anticausale}{209}{subsubsection.8.3.4}%
+\contentsline {subsubsection}{\numberline {8.3.5}Osservazioni}{210}{subsubsection.8.3.5}%
+\contentsline {subsection}{\numberline {8.4}Sequenze finite}{211}{subsection.8.4}%
+\contentsline {subsubsection}{\numberline {8.4.1}ROC per sequenze finite}{211}{subsubsection.8.4.1}%
+\contentsline {subsubsection}{\numberline {8.4.2}Poli e zeri di una sequenza finita}{212}{subsubsection.8.4.2}%
+\contentsline {subsection}{\numberline {8.5}Sequenze infinite}{214}{subsection.8.5}%
+\contentsline {subsubsection}{\numberline {8.5.1}ROC per sequenze infinite}{215}{subsubsection.8.5.1}%
+\contentsline {subsubsection}{\numberline {8.5.2}Esempio: sequenza infinita causale}{216}{subsubsection.8.5.2}%
+\contentsline {subsection}{\numberline {8.6}Trasformata Zeta razionale}{217}{subsection.8.6}%
+\contentsline {subsection}{\numberline {8.7}FIR attraverso la trasformata Zeta}{220}{subsection.8.7}%
+\contentsline {subsection}{\numberline {8.8}IIR attraverso la trasformata Zeta}{221}{subsection.8.8}%
+\contentsline {subsection}{\numberline {8.9}LTI: caso generale}{222}{subsection.8.9}%
+\contentsline {subsection}{\numberline {8.10}LTI e trasformata Zeta}{223}{subsection.8.10}%
+\contentsline {subsubsection}{\numberline {8.10.1}Caso 1: $a>0$}{224}{subsubsection.8.10.1}%
+\contentsline {subsubsection}{\numberline {8.10.2}Caso 2: $a<0$}{225}{subsubsection.8.10.2}%
+\contentsline {subsubsection}{\numberline {8.10.3}Caso 3: $a=\cos \left (4\pi \frac {n}{4}\right )$}{226}{subsubsection.8.10.3}%
+\contentsline {subsubsection}{\numberline {8.10.4}Immagini di ROC di sequenze generiche}{229}{subsubsection.8.10.4}%
+\contentsline {section}{\numberline {9}LTI e Trasformata Zeta}{231}{section.9}%
+\contentsline {subsection}{\numberline {9.1}Stabilità BIBO}{231}{subsection.9.1}%
+\contentsline {subsubsection}{\numberline {9.1.1}Esempi di sistemi non stabili}{231}{subsubsection.9.1.1}%
+\contentsline {paragraph}{\numberline {9.1.1.1}Sequenza con comportamento esponenziale crescente}{231}{paragraph.9.1.1.1}%
+\contentsline {paragraph}{\numberline {9.1.1.2}Sequenze con comportamento polinomiale}{232}{paragraph.9.1.1.2}%
+\contentsline {paragraph}{\numberline {9.1.1.3}Sequenze con comportamento lineare}{233}{paragraph.9.1.1.3}%
+\contentsline {subsubsection}{\numberline {9.1.2}Conclusioni}{233}{subsubsection.9.1.2}%
+\contentsline {subsection}{\numberline {9.2}Realizzabilità fisica di un sistema LTI}{235}{subsection.9.2}%
+\contentsline {subsubsection}{\numberline {9.2.1}Progetto di filtri tramite posizionamento di poli e zeri}{236}{subsubsection.9.2.1}%
+\contentsline {subsubsection}{\numberline {9.2.2}Relazione tra trasformata \(Z\) e DFT}{236}{subsubsection.9.2.2}%
+\contentsline {subsubsection}{\numberline {9.2.3}Corrispondenza tra la funzione di trasferimento del filtro \(\lvert H(e^{j\omega })\rvert \) e la trasformata \(Z\) -- Filtro passa-basso ideale}{237}{subsubsection.9.2.3}%
+\contentsline {paragraph}{\numberline {9.2.3.1}Filtro passa-basso con 1 polo e 1 zero}{238}{paragraph.9.2.3.1}%
+\contentsline {paragraph}{\numberline {9.2.3.2}Filtro passa-basso con tre zeri}{239}{paragraph.9.2.3.2}%
+\contentsline {paragraph}{\numberline {9.2.3.3}Filtro passa-basso e passa-alto}{241}{paragraph.9.2.3.3}%
+\contentsline {paragraph}{\numberline {9.2.3.4}Filtro passa-alto con 1 polo e 1 zero}{242}{paragraph.9.2.3.4}%
+\contentsline {subsection}{\numberline {9.3}Filtro passa-banda}{243}{subsection.9.3}%
+\contentsline {subsection}{\numberline {9.4}Sistema inverso}{244}{subsection.9.4}%
+\contentsline {subsubsection}{\numberline {9.4.1}Sistema identià}{246}{subsubsection.9.4.1}%
+\contentsline {subsubsection}{\numberline {9.4.2}Sistema inverso: causalità e stabilità}{246}{subsubsection.9.4.2}%
+\contentsline {subsection}{\numberline {9.5}Sistemi LTI passa-tutto}{248}{subsection.9.5}%
+\contentsline {subsubsection}{\numberline {9.5.1}Struttura di un sistema passa-tutto}{248}{subsubsection.9.5.1}%
+\contentsline {paragraph}{\numberline {9.5.1.1}Posizione di poli e zeri}{250}{paragraph.9.5.1.1}%
+\contentsline {paragraph}{\numberline {9.5.1.2}Sistema inverso di un filtro passa-tutto}{251}{paragraph.9.5.1.2}%
+\contentsline {subsection}{\numberline {9.6}Interconnessione di sistemi LTI}{251}{subsection.9.6}%
+\contentsline {subsubsection}{\numberline {9.6.1}Interconnessione in cascata}{252}{subsubsection.9.6.1}%
+\contentsline {subsubsection}{\numberline {9.6.2}Interconnessione in parallelo}{252}{subsubsection.9.6.2}%
+\contentsline {subsubsection}{\numberline {9.6.3}Interconnessione con retroazione}{253}{subsubsection.9.6.3}%
+\contentsline {section}{\numberline {10}Immagini}{255}{section.10}%
+\contentsline {subsection}{\numberline {10.1}Spettro Elettromagnetico e Luce Visibile}{255}{subsection.10.1}%
+\contentsline {subsection}{\numberline {10.2}L'occhio e i suoi sensori}{257}{subsection.10.2}%
+\contentsline {subsubsection}{\numberline {10.2.1}Fotorecettori e Sensibilità Visiva}{258}{subsubsection.10.2.1}%
+\contentsline {subsection}{\numberline {10.3}Composizione luce e spettro}{259}{subsection.10.3}%
+\contentsline {subsubsection}{\numberline {10.3.1}Teoria tricromatica e risposta dei Coni}{259}{subsubsection.10.3.1}%
+\contentsline {subsubsection}{\numberline {10.3.2}Esempi di risposta e percezione}{260}{subsubsection.10.3.2}%
+\contentsline {subsubsection}{\numberline {10.3.3}Dettaglio dei meccanismi}{260}{subsubsection.10.3.3}%
+\contentsline {subsection}{\numberline {10.4}Segnali reali e risposta tristimolo}{260}{subsection.10.4}%
+\contentsline {subsection}{\numberline {10.5}Dall'occhio umano alle camere digitali}{262}{subsection.10.5}%
+\contentsline {subsubsection}{\numberline {10.5.1}Conversione e pipeline di acquisizione}{262}{subsubsection.10.5.1}%
+\contentsline {subsubsection}{\numberline {10.5.2}Filtri colore e matrice di bayer}{263}{subsubsection.10.5.2}%
+\contentsline {subsubsection}{\numberline {10.5.3}Demosaicing ed errori d'interpolazione}{265}{subsubsection.10.5.3}%
+\contentsline {subsection}{\numberline {10.6}I colori}{266}{subsection.10.6}%
+\contentsline {subsubsection}{\numberline {10.6.1}Sintesi additiva e sottrattiva}{266}{subsubsection.10.6.1}%
+\contentsline {subsubsection}{\numberline {10.6.2}Modelli colore}{268}{subsubsection.10.6.2}%
+\contentsline {paragraph}{\numberline {10.6.2.1}Modelli per dispositivi e riproduzione}{268}{paragraph.10.6.2.1}%
+\contentsline {paragraph}{\numberline {10.6.2.2}Modelli orientati alla percezione umana}{268}{paragraph.10.6.2.2}%
+\contentsline {paragraph}{\numberline {10.6.2.3}Modelli per la codifica e trasmissione video}{268}{paragraph.10.6.2.3}%
+\contentsline {subsection}{\numberline {10.7}Formati grafici: Raster, Vettoriale e Metaformato}{270}{subsection.10.7}%
+\contentsline {subsubsection}{\numberline {10.7.1}Tipologie di immagini}{270}{subsubsection.10.7.1}%
+\contentsline {subsubsection}{\numberline {10.7.2}Confronto: Raster vs Vettoriale}{271}{subsubsection.10.7.2}%
+\contentsline {subsection}{\numberline {10.8}Immagini raster: Campionamento, Quantizzazione e il Ruolo della Risoluzione}{271}{subsection.10.8}%
+\contentsline {subsubsection}{\numberline {10.8.1}Impatto visivo: Pixel grandi e bassa risoluzione}{272}{subsubsection.10.8.1}%
+\contentsline {subsubsection}{\numberline {10.8.2}Risoluzione e occupazione di memoria}{273}{subsubsection.10.8.2}%
+\contentsline {subsubsection}{\numberline {10.8.3}Sottocampionamento e impatto visivo}{273}{subsubsection.10.8.3}%
+\contentsline {paragraph}{\numberline {10.8.3.1}Sottocampionamento Spaziale (Bassa Risoluzione)}{274}{paragraph.10.8.3.1}%
+\contentsline {paragraph}{\numberline {10.8.3.2}Sottocampionamento della Crominanza (\textit {Chroma Subsampling})}{274}{paragraph.10.8.3.2}%
+\contentsline {subsubsection}{\numberline {10.8.4}Cambio di Risoluzione e Ricampionamento}{274}{subsubsection.10.8.4}%
+\contentsline {paragraph}{\numberline {10.8.4.1}Risoluzione per le stampanti}{275}{paragraph.10.8.4.1}%
+\contentsline {paragraph}{\numberline {10.8.4.2}Scelta della Risoluzione di Acquisizione}{275}{paragraph.10.8.4.2}%
+\contentsline {subparagraph}{\numberline {10.8.4.2.1}Acquisizione tramite Scanner (Ingrandimento e Calcolo)}{275}{subparagraph.10.8.4.2.1}%
+\contentsline {subparagraph}{\numberline {10.8.4.2.2}Esempio pratico: Scansione di una diapositiva}{276}{subparagraph.10.8.4.2.2}%
+\contentsline {subparagraph}{\numberline {10.8.4.2.3}Acquisizione con Fotocamera Digitale e Dimensionamento}{276}{subparagraph.10.8.4.2.3}%
+\contentsline {subparagraph}{\numberline {10.8.4.2.4}Valori di Risoluzione Indicativi per Destinazione}{276}{subparagraph.10.8.4.2.4}%
+\contentsline {subsubsection}{\numberline {10.8.5}Quantizzazione e Profondità di Colore}{277}{subsubsection.10.8.5}%
+\contentsline {paragraph}{\numberline {10.8.5.1}Ottimizzazione tramite Palette di Colori}{278}{paragraph.10.8.5.1}%
+\contentsline {paragraph}{\numberline {10.8.5.2}Il formato GIF (\textit {Graphics Interchange Format})}{278}{paragraph.10.8.5.2}%
+\contentsline {subsubsection}{\numberline {10.8.6}Occupazione di Memoria e Dimensioni dell'Immagine}{279}{subsubsection.10.8.6}%
+\contentsline {paragraph}{\numberline {10.8.6.1}Formula di calcolo dell'occupazione di memoria}{279}{paragraph.10.8.6.1}%
+\contentsline {paragraph}{\numberline {10.8.6.2}Relazione tra risoluzione spaziale e dimensioni fisiche}{279}{paragraph.10.8.6.2}%
+\contentsline {paragraph}{\numberline {10.8.6.3}Visualizzazione in scala 1:1}{280}{paragraph.10.8.6.3}%
+\contentsline {subsubsection}{\numberline {10.8.7}Quantizzazione: dynamic range e contrasto}{282}{subsubsection.10.8.7}%
+\contentsline {paragraph}{\numberline {10.8.7.1}Confronto dei Valori di Range Dinamico}{282}{paragraph.10.8.7.1}%
+\contentsline {paragraph}{\numberline {10.8.7.2}Analisi degli Istogrammi ed Esempi Pratici}{283}{paragraph.10.8.7.2}%
+\contentsline {paragraph}{\numberline {10.8.7.3}Range del segnale e range del dispositivo di riproduzione}{285}{paragraph.10.8.7.3}%
+\contentsline {paragraph}{\numberline {10.8.7.4}Il problema della visualizzazione e Modifica del range in MATLAB}{285}{paragraph.10.8.7.4}%
+\contentsline {subsubsection}{\numberline {10.8.8}Il Tempo di Esposizione e la Tecnica HDR}{287}{subsubsection.10.8.8}%
+\contentsline {paragraph}{\numberline {10.8.8.1}Il ruolo del tempo di esposizione}{288}{paragraph.10.8.8.1}%
+\contentsline {paragraph}{\numberline {10.8.8.2}Immagini ad Alto Range Dinamico (HDR)}{289}{paragraph.10.8.8.2}%
+\contentsline {subsubsection}{\numberline {10.8.9}Tone Mapping}{289}{subsubsection.10.8.9}%
+\contentsline {subsubsection}{\numberline {10.8.10}Quantizzazione: Dithering e Half-Tone}{290}{subsubsection.10.8.10}%
+\contentsline {paragraph}{\numberline {10.8.10.1}Il Dithering Spaziale}{290}{paragraph.10.8.10.1}%
+\contentsline {paragraph}{\numberline {10.8.10.2}Half-tone Printing (Stampa a Mezzatinta)}{291}{paragraph.10.8.10.2}%
+\contentsline {paragraph}{\numberline {10.8.10.3}Dithering a Colori}{291}{paragraph.10.8.10.3}%
+\contentsline {paragraph}{\numberline {10.8.10.4}Errori di quantizzazione e percezione visiva}{291}{paragraph.10.8.10.4}%
+\contentsline {paragraph}{\numberline {10.8.10.5}Quantizzazione e dithering al variare della profondità colore}{292}{paragraph.10.8.10.5}%
+\contentsline {section}{\numberline {11}Audio}{295}{section.11}%
+\contentsline {subsection}{\numberline {11.1}Il suono}{295}{subsection.11.1}%
+\contentsline {subsection}{\numberline {11.2}Il suono puro}{296}{subsection.11.2}%
+\contentsline {subsection}{\numberline {11.3}Analisi frequenziale del suono - Analisi di Fourier}{296}{subsection.11.3}%
+\contentsline {subsubsection}{\numberline {11.3.1}Caratteristiche del suono}{298}{subsubsection.11.3.1}%
+\contentsline {subsubsection}{\numberline {11.3.2}Frequenza fondamentale e spettro}{299}{subsubsection.11.3.2}%
+\contentsline {paragraph}{\numberline {11.3.2.1}Spettri di strumenti musicali}{299}{paragraph.11.3.2.1}%
+\contentsline {paragraph}{\numberline {11.3.2.2}Spettri generati da segnali complessi}{299}{paragraph.11.3.2.2}%
+\contentsline {subsection}{\numberline {11.4}Grandezze fisiche e grandezze percettive}{300}{subsection.11.4}%
+\contentsline {subsubsection}{\numberline {11.4.1}Suono: Energie in Gioco}{300}{subsubsection.11.4.1}%
+\contentsline {subsubsection}{\numberline {11.4.2}Relazione tra grandezze fisiche e grandezze percettive}{301}{subsubsection.11.4.2}%
+\contentsline {subsubsection}{\numberline {11.4.3}Campo di udibilità}{301}{subsubsection.11.4.3}%
+\contentsline {subsubsection}{\numberline {11.4.4}Curve isofone: diagramma di Fletcher e Munson}{302}{subsubsection.11.4.4}%
+\contentsline {subsection}{\numberline {11.5}Scale di rappresentazione}{302}{subsection.11.5}%
+\contentsline {subsubsection}{\numberline {11.5.1}Scala in Decibel}{303}{subsubsection.11.5.1}%
+\contentsline {subsubsection}{\numberline {11.5.2}dB e livelli dei suoni}{303}{subsubsection.11.5.2}%
+\contentsline {subsection}{\numberline {11.6}Campionamento e Teorema di Nyquist-Shannon}{304}{subsection.11.6}%
+\contentsline {subsubsection}{\numberline {11.6.1}Teorema del campionamento di Nyquist-Shannon}{304}{subsubsection.11.6.1}%
+\contentsline {subsubsection}{\numberline {11.6.2}Sottocampionamento del segnale audio}{304}{subsubsection.11.6.2}%
+\contentsline {subsection}{\numberline {11.7}Aliasing e filtro anti-aliasing}{306}{subsection.11.7}%
+\contentsline {subsection}{\numberline {11.8}Pipeline per l'analogico/digitale nell'audio}{307}{subsection.11.8}%
+\contentsline {subsubsection}{\numberline {11.8.1}Digitalizzazione del Suono}{307}{subsubsection.11.8.1}%
+\contentsline {paragraph}{\numberline {11.8.1.1}Trasduzione elettroacustica}{307}{paragraph.11.8.1.1}%
+\contentsline {paragraph}{\numberline {11.8.1.2}Amplificazione e Filtraggio}{307}{paragraph.11.8.1.2}%
+\contentsline {paragraph}{\numberline {11.8.1.3}Conversione Analogico/Digitale (ADC)}{307}{paragraph.11.8.1.3}%
+\contentsline {paragraph}{\numberline {11.8.1.4}Formattazione e Registrazione}{307}{paragraph.11.8.1.4}%
+\contentsline {subsubsection}{\numberline {11.8.2}Riproduzione del Suono}{307}{subsubsection.11.8.2}%
+\contentsline {paragraph}{\numberline {11.8.2.1}Conversione Digitale/Analogico (DAC)}{307}{paragraph.11.8.2.1}%
+\contentsline {paragraph}{\numberline {11.8.2.2}Filtraggio (Post-filtro)}{307}{paragraph.11.8.2.2}%
+\contentsline {paragraph}{\numberline {11.8.2.3}Amplificatore}{308}{paragraph.11.8.2.3}%
+\contentsline {paragraph}{\numberline {11.8.2.4}Trasduttore (diffusore)}{308}{paragraph.11.8.2.4}%
+\contentsline {subsubsection}{\numberline {11.8.3}Pre e Post Filtraggio Audio}{308}{subsubsection.11.8.3}%
+\contentsline {paragraph}{\numberline {11.8.3.1}Prima del campionamento(Pre-filtraggio)}{308}{paragraph.11.8.3.1}%
+\contentsline {paragraph}{\numberline {11.8.3.2}Dopo la conversione DA (Post-filtraggio)}{308}{paragraph.11.8.3.2}%
+\contentsline {subsubsection}{\numberline {11.8.4}Esempi di campionamento audio}{309}{subsubsection.11.8.4}%
+\contentsline {subsection}{\numberline {11.9}Rapporto Segnale-Rumore (SNR)}{309}{subsection.11.9}%
+\contentsline {subsubsection}{\numberline {11.9.1}Qualità audio e Data Rate}{310}{subsubsection.11.9.1}%
+\contentsline {subsubsection}{\numberline {11.9.2}Dimensione di un file audio}{311}{subsubsection.11.9.2}%
+\contentsline {subsection}{\numberline {11.10}Codifica e Compressione di file audio}{311}{subsection.11.10}%
+\contentsline {subsubsection}{\numberline {11.10.1}Riduzione dei parametri}{311}{subsubsection.11.10.1}%
+\contentsline {subsubsection}{\numberline {11.10.2}Compressione lossless}{311}{subsubsection.11.10.2}%
+\contentsline {subsubsection}{\numberline {11.10.3}Compressione lossy}{312}{subsubsection.11.10.3}%
+\contentsline {subsubsection}{\numberline {11.10.4}Pulse code modulation (PCM)}{312}{subsubsection.11.10.4}%
+\contentsline {subsubsection}{\numberline {11.10.5}Pulse amplitude modulation(PAM)}{314}{subsubsection.11.10.5}%
+\contentsline {subsubsection}{\numberline {11.10.6}File wav}{314}{subsubsection.11.10.6}%
+\contentsline {subsubsection}{\numberline {11.10.7}Interleaving e multiplexing}{315}{subsubsection.11.10.7}%
+\contentsline {subsection}{\numberline {11.11}Riproduzione Spaziale e Canali Audio}{315}{subsection.11.11}%
+\contentsline {subsubsection}{\numberline {11.11.1}Audio Stereo}{316}{subsubsection.11.11.1}%
+\contentsline {subsubsection}{\numberline {11.11.2}Audio Surround 5.1}{316}{subsubsection.11.11.2}%
+\contentsline {subsection}{\numberline {11.12}Tipi di rappresentazione del segnale audio}{317}{subsection.11.12}%
+\contentsline {subsubsection}{\numberline {11.12.1}Dominio del tempo (Waveform)}{317}{subsubsection.11.12.1}%
+\contentsline {subsubsection}{\numberline {11.12.2}Dominio della frequenza (Spettro)}{318}{subsubsection.11.12.2}%
+\contentsline {subsubsection}{\numberline {11.12.3}Dominio tempo-frequenza: Spettrogramma}{318}{subsubsection.11.12.3}%
+\contentsline {subsubsection}{\numberline {11.12.4}Rappresentazione cromatica: Cromagramma}{319}{subsubsection.11.12.4}%
+\contentsline {subsubsection}{\numberline {11.12.5}Mel-Frequency Cepstral Coefficients (MFCC)}{319}{subsubsection.11.12.5}%
+\contentsline {paragraph}{\numberline {11.12.5.1}Estrazione degli MFCC}{319}{paragraph.11.12.5.1}%
+\contentsline {section}{\numberline {12}Video}{322}{section.12}%
+\contentsline {subsection}{\numberline {12.1}Percezione del movimento}{322}{subsection.12.1}%
+\contentsline {subsubsection}{\numberline {12.1.1}Movimento apparente}{322}{subsubsection.12.1.1}%
+\contentsline {subsubsection}{\numberline {12.1.2}Risposta spazio-temporale dell'HVS}{322}{subsubsection.12.1.2}%
+\contentsline {subsection}{\numberline {12.2}Frame rate e percezione temporale}{323}{subsection.12.2}%
+\contentsline {subsubsection}{\numberline {12.2.1}Frame rate}{323}{subsubsection.12.2.1}%
+\contentsline {subsubsection}{\numberline {12.2.2}Flicker e Critical Flicker Frequency}{323}{subsubsection.12.2.2}%
+\contentsline {subsubsection}{\numberline {12.2.3}Frame rate e refresh rate}{324}{subsubsection.12.2.3}%
+\contentsline {paragraph}{\numberline {12.2.3.1}Frame rate}{324}{paragraph.12.2.3.1}%
+\contentsline {paragraph}{\numberline {12.2.3.2}Refresh rate}{324}{paragraph.12.2.3.2}%
+\contentsline {subsubsection}{\numberline {12.2.4}Scansione dell'immagine}{324}{subsubsection.12.2.4}%
+\contentsline {paragraph}{\numberline {12.2.4.1}Scansione progressiva}{324}{paragraph.12.2.4.1}%
+\contentsline {paragraph}{\numberline {12.2.4.2}Scansione interlacciata}{324}{paragraph.12.2.4.2}%
+\contentsline {subsubsection}{\numberline {12.2.5}Interlacciamento e field}{324}{subsubsection.12.2.5}%
+\contentsline {subsubsection}{\numberline {12.2.6}Aumento della frequenza apparente}{325}{subsubsection.12.2.6}%
+\contentsline {paragraph}{\numberline {12.2.6.1}Cinema}{325}{paragraph.12.2.6.1}%
+\contentsline {paragraph}{\numberline {12.2.6.2}Televisione analogica}{325}{paragraph.12.2.6.2}%
+\contentsline {subsubsection}{\numberline {12.2.7}Effetto dell'interlacciamento}{325}{subsubsection.12.2.7}%
+\contentsline {subsubsection}{\numberline {12.2.8}Valori tipici di frame rate e refresh rate}{326}{subsubsection.12.2.8}%
+\contentsline {subsection}{\numberline {12.3}Tipi di segnali video}{326}{subsection.12.3}%
+\contentsline {subsubsection}{\numberline {12.3.1}Segnale analogico}{327}{subsubsection.12.3.1}%
+\contentsline {subsubsection}{\numberline {12.3.2}Segnale digitale}{327}{subsubsection.12.3.2}%
+\contentsline {subsection}{\numberline {12.4}Riproduzione del colore}{327}{subsection.12.4}%
+\contentsline {subsubsection}{\numberline {12.4.1}Segnale di luminanza}{327}{subsubsection.12.4.1}%
+\contentsline {subsubsection}{\numberline {12.4.2}Segnale cromatico}{328}{subsubsection.12.4.2}%
+\contentsline {subsubsection}{\numberline {12.4.3}Correzione gamma}{328}{subsubsection.12.4.3}%
+\contentsline {subsubsection}{\numberline {12.4.4}Spazi colore e loro impiego}{331}{subsubsection.12.4.4}%
+\contentsline {subsubsection}{\numberline {12.4.5}Dallo spazio RGB a YUV e YCbCr}{331}{subsubsection.12.4.5}%
+\contentsline {subsubsection}{\numberline {12.4.6}High Definition Television (HDTV)}{332}{subsubsection.12.4.6}%
+\contentsline {subsubsection}{\numberline {12.4.7}Sottocampionamento della crominanza}{333}{subsubsection.12.4.7}%
+\contentsline {paragraph}{\numberline {12.4.7.1}Sottocampionamento 4:4:4}{334}{paragraph.12.4.7.1}%
+\contentsline {paragraph}{\numberline {12.4.7.2}Sottocampionamento 4:2:2}{334}{paragraph.12.4.7.2}%
+\contentsline {paragraph}{\numberline {12.4.7.3}Sottocampionamento 4:1:1}{335}{paragraph.12.4.7.3}%
+\contentsline {paragraph}{\numberline {12.4.7.4}Sottocampionamento 4:2:0}{336}{paragraph.12.4.7.4}%
+\contentsline {paragraph}{\numberline {12.4.7.5}Confronto visivo complessivo}{336}{paragraph.12.4.7.5}%
+\contentsline {section}{\numberline {13}Compressione}{337}{section.13}%
+\contentsline {subsection}{\numberline {13.1}Esempio pratico: Quantità di dati per un film di 2 ore}{337}{subsection.13.1}%
+\contentsline {subsubsection}{\numberline {13.1.1}Calcolo per Standard NTSC (SD)}{337}{subsubsection.13.1.1}%
+\contentsline {paragraph}{\numberline {13.1.1.1}DVD}{337}{paragraph.13.1.1.1}%
+\contentsline {paragraph}{\numberline {13.1.1.2}Blu-Ray}{338}{paragraph.13.1.1.2}%
+\contentsline {subsubsection}{\numberline {13.1.2}Calcolo per Standard HDTV}{338}{subsubsection.13.1.2}%
+\contentsline {paragraph}{\numberline {13.1.2.1}DVD}{338}{paragraph.13.1.2.1}%
+\contentsline {paragraph}{\numberline {13.1.2.2}Blu-Ray}{338}{paragraph.13.1.2.2}%
+\contentsline {subsection}{\numberline {13.2}Compressione di segnali}{338}{subsection.13.2}%
+\contentsline {subsubsection}{\numberline {13.2.1}Tecniche di compressione}{339}{subsubsection.13.2.1}%
+\contentsline {subsubsection}{\numberline {13.2.2}Dati e compressione}{339}{subsubsection.13.2.2}%
+\contentsline {subsection}{\numberline {13.3}Ridondanza}{340}{subsection.13.3}%
+\contentsline {subsubsection}{\numberline {13.3.1}Ridondanza della codifica}{341}{subsubsection.13.3.1}%
+\contentsline {paragraph}{\numberline {13.3.1.1}Variable Length Coding (VLC)}{342}{paragraph.13.3.1.1}%
+\contentsline {paragraph}{\numberline {13.3.1.2}Primo esempio di applicazione della VLC}{342}{paragraph.13.3.1.2}%
+\contentsline {paragraph}{\numberline {13.3.1.3}Secondo esempio: l'immagine della stella geometrica}{343}{paragraph.13.3.1.3}%
+\contentsline {subsubsection}{\numberline {13.3.2}Ridondanza spaziale}{345}{subsubsection.13.3.2}%
+\contentsline {paragraph}{\numberline {13.3.2.1}Run-Length Encoding (RLE)}{345}{paragraph.13.3.2.1}%
+\contentsline {subsubsection}{\numberline {13.3.3}Ridondanza percettiva}{346}{subsubsection.13.3.3}%
+\contentsline {subsection}{\numberline {13.4}Entropia}{347}{subsection.13.4}%
+\contentsline {subsubsection}{\numberline {13.4.1}Riduzione della ridondanza di codifica usando VLC}{350}{subsubsection.13.4.1}%
+\contentsline {subsubsection}{\numberline {13.4.2}Confronto delle entropie di immagini con tipi diversi di ridondanza}{351}{subsubsection.13.4.2}%
+\contentsline {subsubsection}{\numberline {13.4.3}Ridondanza spaziale e limiti dell'entropia di ordine zero}{352}{subsubsection.13.4.3}%
+\contentsline {subsection}{\numberline {13.5}Compressione di Huffman}{353}{subsection.13.5}%
+\contentsline {subsection}{\numberline {13.6}Ridondanza spaziale o temporale}{354}{subsection.13.6}%
+\contentsline {subsubsection}{\numberline {13.6.1}Run-Length coding}{354}{subsubsection.13.6.1}%
+\contentsline {paragraph}{\numberline {13.6.1.1}Ridondanza interpixel}{354}{paragraph.13.6.1.1}%
+\contentsline {paragraph}{\numberline {13.6.1.2}Compressione d'immagini a colori}{356}{paragraph.13.6.1.2}%
+\contentsline {paragraph}{\numberline {13.6.1.3}RLC nelle bitmap}{356}{paragraph.13.6.1.3}%
+\contentsline {subparagraph}{\numberline {13.6.1.3.1}Lena}{357}{subparagraph.13.6.1.3.1}%
+\contentsline {subparagraph}{\numberline {13.6.1.3.2}Quadrato grigio uniforme}{357}{subparagraph.13.6.1.3.2}%
+\contentsline {subsubsection}{\numberline {13.6.2}Differential coding}{358}{subsubsection.13.6.2}%
+\contentsline {paragraph}{\numberline {13.6.2.1}Differential Pulse Code Modulation (DPCM) nel caso audio}{358}{paragraph.13.6.2.1}%
+\contentsline {paragraph}{\numberline {13.6.2.2}Differential coding nel caso delle immagini}{359}{paragraph.13.6.2.2}%
+\contentsline {paragraph}{\numberline {13.6.2.3}Codifica predittiva - Lossless JPEG}{361}{paragraph.13.6.2.3}%
+\contentsline {subsection}{\numberline {13.7}Algoritmi lossless universali}{361}{subsection.13.7}%
+\contentsline {subsubsection}{\numberline {13.7.1}LZW(Lempel-Ziv-Welch)}{362}{subsubsection.13.7.1}%
+\contentsline {subsubsection}{\numberline {13.7.2}Huffman vs LZW(TIFF)}{362}{subsubsection.13.7.2}%
+\contentsline {paragraph}{\numberline {13.7.2.1}Lena compressa con Huffman}{363}{paragraph.13.7.2.1}%
+\contentsline {paragraph}{\numberline {13.7.2.2}Lena compressa con LZW}{363}{paragraph.13.7.2.2}%
+\contentsline {subsubsection}{\numberline {13.7.3}Lossless JPEG}{363}{subsubsection.13.7.3}%
+\contentsline {subsection}{\numberline {13.8}Codifica video}{365}{subsection.13.8}%
+\contentsline {subsubsection}{\numberline {13.8.1}Codifica predittiva}{365}{subsubsection.13.8.1}%
+\contentsline {subsubsection}{\numberline {13.8.2}Predizione attraverso la stima di moto}{366}{subsubsection.13.8.2}%
+\contentsline {subsection}{\numberline {13.9}Ridondanza percettiva}{367}{subsection.13.9}%
+\contentsline {subsubsection}{\numberline {13.9.1}Ridondanza psico-uditiva}{368}{subsubsection.13.9.1}%
+\contentsline {subsubsection}{\numberline {13.9.2}Ridondanza psico-visiva}{369}{subsubsection.13.9.2}%
+\contentsline {paragraph}{\numberline {13.9.2.1}IGS (Improved Gray Scale)}{369}{paragraph.13.9.2.1}%
+\contentsline {paragraph}{\numberline {13.9.2.2}Sottocampionamento YCbCr}{370}{paragraph.13.9.2.2}%
+\contentsline {section}{\numberline {14}Trasformata coseno e wavelet}{373}{section.14}%
+\contentsline {subsection}{\numberline {14.1}Trasformate}{374}{subsection.14.1}%
+\contentsline {subsubsection}{\numberline {14.1.1}Trasformata di Fourier discreta (DFT)}{374}{subsubsection.14.1.1}%
+\contentsline {paragraph}{\numberline {14.1.1.1}DFT 1D}{375}{paragraph.14.1.1.1}%
+\contentsline {paragraph}{\numberline {14.1.1.2}DFT 2D}{377}{paragraph.14.1.1.2}%
+\contentsline {subsubsection}{\numberline {14.1.2}Trasformata coseno discreta(DCT)}{377}{subsubsection.14.1.2}%
+\contentsline {paragraph}{\numberline {14.1.2.1}DCT 1D}{378}{paragraph.14.1.2.1}%
+\contentsline {subparagraph}{\numberline {14.1.2.1.1}DCT a confronto}{378}{subparagraph.14.1.2.1.1}%
+\contentsline {subparagraph}{\numberline {14.1.2.1.2}Linearità della DCT}{379}{subparagraph.14.1.2.1.2}%
+\contentsline {subparagraph}{\numberline {14.1.2.1.3}Basi della DCT con $N=8$ campioni}{380}{subparagraph.14.1.2.1.3}%
+\contentsline {paragraph}{\numberline {14.1.2.2}DCT 2D}{380}{paragraph.14.1.2.2}%
+\contentsline {subparagraph}{\numberline {14.1.2.2.1}Basi della DCT 2D}{381}{subparagraph.14.1.2.2.1}%
+\contentsline {subparagraph}{\numberline {14.1.2.2.2}Basi della DCT 2D con $N=4$ campioni}{382}{subparagraph.14.1.2.2.2}%
+\contentsline {subparagraph}{\numberline {14.1.2.2.3}Basi della DCT 2D con $N=8$ campioni}{383}{subparagraph.14.1.2.2.3}%
+\contentsline {subsubsection}{\numberline {14.1.3}DFT vs DCT}{384}{subsubsection.14.1.3}%
+\contentsline {subsection}{\numberline {14.2}Analisi multirisoluzione}{387}{subsection.14.2}%
+\contentsline {subsubsection}{\numberline {14.2.1}Rappresentazione Multirisoluzione (Piramide delle Immagini)}{388}{subsubsection.14.2.1}%
+\contentsline {subsubsection}{\numberline {14.2.2}Analisi o codifica per sottobande}{389}{subsubsection.14.2.2}%
+\contentsline {paragraph}{\numberline {14.2.2.1}Codifica di sottobande 1D}{390}{paragraph.14.2.2.1}%
+\contentsline {paragraph}{\numberline {14.2.2.2}Decodifica di sottobande 2D}{391}{paragraph.14.2.2.2}%
+\contentsline {paragraph}{\numberline {14.2.2.3}Codifica per sottobande 2D}{393}{paragraph.14.2.2.3}%
+\contentsline {paragraph}{\numberline {14.2.2.4}Decodifica per sottobande 2D}{394}{paragraph.14.2.2.4}%
+\contentsline {paragraph}{\numberline {14.2.2.5}Applicazioni di analisi e sintesi su immagine}{394}{paragraph.14.2.2.5}%
+\contentsline {subsubsection}{\numberline {14.2.3}Decomposizione multirisoluzione}{399}{subsubsection.14.2.3}%
+\contentsline {subsubsection}{\numberline {14.2.4}Codifica e multirisoluzione}{400}{subsubsection.14.2.4}%
+\contentsline {subsection}{\numberline {14.3}Trasformata wavelet e funzioni di scala}{401}{subsection.14.3}%
+\contentsline {subsubsection}{\numberline {14.3.1}Trasformata wavelet discreta (DWT)}{401}{subsubsection.14.3.1}%
+\contentsline {subsubsection}{\numberline {14.3.2}Trasformata wavelet discreta 2D}{402}{subsubsection.14.3.2}%
+\contentsline {paragraph}{\numberline {14.3.2.1}Filtri di analisi}{404}{paragraph.14.3.2.1}%
+\contentsline {paragraph}{\numberline {14.3.2.2}Filtri di sintesi}{405}{paragraph.14.3.2.2}%
+\contentsline {paragraph}{\numberline {14.3.2.3}Decomposizione dell'immagine}{406}{paragraph.14.3.2.3}%
+\contentsline {paragraph}{\numberline {14.3.2.4}Ricostruzione}{407}{paragraph.14.3.2.4}%
+\contentsline {subsubsection}{\numberline {14.3.3}Decomposizione a più livelli usando la DWT 2D}{407}{subsubsection.14.3.3}%
+\contentsline {paragraph}{\numberline {14.3.3.1}Rimozione componenti a bassa frequenza}{408}{paragraph.14.3.3.1}%
+\contentsline {paragraph}{\numberline {14.3.3.2}Mantenimento componenti ad alta frequenza verticali}{409}{paragraph.14.3.3.2}%
+\contentsline {subsubsection}{\numberline {14.3.4}Analisi e sintesi nella DWT 2D}{410}{subsubsection.14.3.4}%
+\contentsline {paragraph}{\numberline {14.3.4.1}Analisi}{410}{paragraph.14.3.4.1}%
+\contentsline {paragraph}{\numberline {14.3.4.2}Sintesi}{410}{paragraph.14.3.4.2}%
+\contentsline {subsubsection}{\numberline {14.3.5}Denoising}{411}{subsubsection.14.3.5}%
+\contentsline {paragraph}{\numberline {14.3.5.1}Denoising con soglia elevata}{412}{paragraph.14.3.5.1}%
+\contentsline {paragraph}{\numberline {14.3.5.2}Denoising annullando i coefficienti alla massima risoluzione}{413}{paragraph.14.3.5.2}%
+\contentsline {paragraph}{\numberline {14.3.5.3}Denoising annullando tutti i coefficienti wavelet}{413}{paragraph.14.3.5.3}%
+\contentsline {subsubsection}{\numberline {14.3.6}Pacchetti wavelet}{414}{subsubsection.14.3.6}%
+\contentsline {paragraph}{\numberline {14.3.6.1}Decomposizione a pacchetti wavelet completa}{415}{paragraph.14.3.6.1}%
+\contentsline {paragraph}{\numberline {14.3.6.2}Decomposizione a pacchetti wavelet parziale}{416}{paragraph.14.3.6.2}%
+\contentsline {subsection}{\numberline {14.4}Trasformata di Fourier e wavelet}{417}{subsection.14.4}%
+\contentsline {section}{\numberline {15}Compressione con trasformate e analisi della qualità}{418}{section.15}%
+\contentsline {subsection}{\numberline {15.1}Compressione lossy e error-free}{418}{subsection.15.1}%
+\contentsline {subsubsection}{\numberline {15.1.1}Compressione error-free}{418}{subsubsection.15.1.1}%
+\contentsline {subsubsection}{\numberline {15.1.2}Compressione lossy}{419}{subsubsection.15.1.2}%
+\contentsline {subsection}{\numberline {15.2}Codifica con trasformate}{419}{subsection.15.2}%
+\contentsline {subsubsection}{\numberline {15.2.1}Criteri di fedeltà oggettiva}{422}{subsubsection.15.2.1}%
+\contentsline {subsubsection}{\numberline {15.2.2}Confronoto tra valutazione oggettiva e psicovisuale}{423}{subsubsection.15.2.2}%
+\contentsline {subsubsection}{\numberline {15.2.3}Confronto codifiche con trasformate}{424}{subsubsection.15.2.3}%
+\contentsline {subsubsection}{\numberline {15.2.4}Confronto delle performance tra le varie trasformate}{425}{subsubsection.15.2.4}%
+\contentsline {paragraph}{\numberline {15.2.4.1}Compressione DCT}{426}{paragraph.15.2.4.1}%
+\contentsline {paragraph}{\numberline {15.2.4.2}Compressione JPEG}{427}{paragraph.15.2.4.2}%
+\contentsline {subsubsection}{\numberline {15.2.5}Compressione wavelet}{428}{subsubsection.15.2.5}%
+\contentsline {paragraph}{\numberline {15.2.5.1}Confronto tra DCT e DWT}{429}{paragraph.15.2.5.1}%
+\contentsline {paragraph}{\numberline {15.2.5.2}JPEG2000}{430}{paragraph.15.2.5.2}%
+\contentsline {paragraph}{\numberline {15.2.5.3}Degradazione JPEG2000}{430}{paragraph.15.2.5.3}%
+\contentsline {paragraph}{\numberline {15.2.5.4}Confronto tra DWT di Haar e Daubechies}{431}{paragraph.15.2.5.4}%
+\contentsline {section}{\numberline {16}JPEG (Joint Photographic Experts Group)}{433}{section.16}%
+\contentsline {subsection}{\numberline {16.1}Pipeline JPEG}{433}{subsection.16.1}%
+\contentsline {subsubsection}{\numberline {16.1.1}Conversione dello spazio colore}{434}{subsubsection.16.1.1}%
+\contentsline {paragraph}{\numberline {16.1.1.1}Motivazione della conversione}{434}{paragraph.16.1.1.1}%
+\contentsline {paragraph}{\numberline {16.1.1.2}Sottocampionamento della crominanza}{434}{paragraph.16.1.1.2}%
+\contentsline {subsubsection}{\numberline {16.1.2}Suddivisione in blocchi 8 x 8}{435}{subsubsection.16.1.2}%
+\contentsline {subsubsection}{\numberline {16.1.3}Analisi in frequenza tramite la DCT}{435}{subsubsection.16.1.3}%
+\contentsline {paragraph}{\numberline {16.1.3.1}Coefficienti DCT}{436}{paragraph.16.1.3.1}%
+\contentsline {paragraph}{\numberline {16.1.3.2}Quantizzazione dei coefficienti DCT}{437}{paragraph.16.1.3.2}%
+\contentsline {paragraph}{\numberline {16.1.3.3}Applicazione della DCT e della quantizzazione a blocchi di Lena}{438}{paragraph.16.1.3.3}%
+\contentsline {subparagraph}{\numberline {16.1.3.3.1}Applicazione della DCT a una regione smooth}{438}{subparagraph.16.1.3.3.1}%
+\contentsline {subparagraph}{\numberline {16.1.3.3.2}Applicazione della DCT a una regione con texture}{439}{subparagraph.16.1.3.3.2}%
+\contentsline {subparagraph}{\numberline {16.1.3.3.3}Confronto delle tabelle di valutazione dell'errore di quantizzazione}{441}{subparagraph.16.1.3.3.3}%
+\contentsline {paragraph}{\numberline {16.1.3.4}Analisi DCT al variare del numero di coefficienti conservati}{442}{paragraph.16.1.3.4}%
+\contentsline {subsubsection}{\numberline {16.1.4}Mapping dei coefficienti della DCT}{443}{subsubsection.16.1.4}%
+\contentsline {paragraph}{\numberline {16.1.4.1}Mapping dei coefficienti DC}{443}{paragraph.16.1.4.1}%
+\contentsline {paragraph}{\numberline {16.1.4.2}Mapping dei coefficienti AC}{443}{paragraph.16.1.4.2}%
+\contentsline {subsubsection}{\numberline {16.1.5}Codifica entropica a lunghezza variabile}{444}{subsubsection.16.1.5}%
+\contentsline {subsection}{\numberline {16.2}Codifica sequenziale vs progressiva}{445}{subsection.16.2}%
+\contentsline {subsubsection}{\numberline {16.2.1}Codifica sequenziale}{445}{subsubsection.16.2.1}%
+\contentsline {subsubsection}{\numberline {16.2.2}Codifica progressiva}{445}{subsubsection.16.2.2}%
+\contentsline {subsection}{\numberline {16.3}Prestazioni media JPEG}{446}{subsection.16.3}%
+\contentsline {subsubsection}{\numberline {16.3.1}Compressione frutta}{447}{subsubsection.16.3.1}%
+\contentsline {subsubsection}{\numberline {16.3.2}Compressione burattino}{447}{subsubsection.16.3.2}%
+\contentsline {subsubsection}{\numberline {16.3.3}Compressione dolci}{448}{subsubsection.16.3.3}%
+\contentsline {subsection}{\numberline {16.4}JPEG 2000}{449}{subsection.16.4}%
+\contentsline {subsubsection}{\numberline {16.4.1}Conventional compression method (JPEG)}{449}{subsubsection.16.4.1}%
+\contentsline {subsubsection}{\numberline {16.4.2}Novità di JPEG 2000}{450}{subsubsection.16.4.2}%
+\contentsline {subsubsection}{\numberline {16.4.3}Confronto tra i metodi di compressione JPEG e JPEG 2000}{451}{subsubsection.16.4.3}%
+\contentsline {paragraph}{\numberline {16.4.3.1}Compressione di un mandrillo}{451}{paragraph.16.4.3.1}%
+\contentsline {paragraph}{\numberline {16.4.3.2}Compressione di un albero di ciliego}{452}{paragraph.16.4.3.2}%
+\contentsline {paragraph}{\numberline {16.4.3.3}Compressione di un clown}{453}{paragraph.16.4.3.3}%
+\contentsline {subsubsection}{\numberline {16.4.4}Compressione JPEG 2000 al variare dei pit per pixel}{455}{subsubsection.16.4.4}%
+\contentsline {paragraph}{\numberline {16.4.4.1}Compressione a 0.125 bpp}{455}{paragraph.16.4.4.1}%
+\contentsline {paragraph}{\numberline {16.4.4.2}Compressione a 0.250 bpp}{456}{paragraph.16.4.4.2}%
+\contentsline {paragraph}{\numberline {16.4.4.3}Compressione a 0.5 bpp}{456}{paragraph.16.4.4.3}%
+\contentsline {paragraph}{\numberline {16.4.4.4}Compressione a 0.25pbb con Regione di Interesse (ROI) a 0.75pbb}{457}{paragraph.16.4.4.4}%
+\contentsline {section}{\numberline {17}Formati immagine}{458}{section.17}%
+\contentsline {subsection}{\numberline {17.1}Bitmap}{458}{subsection.17.1}%
+\contentsline {subsection}{\numberline {17.2}GIF}{459}{subsection.17.2}%
+\contentsline {subsection}{\numberline {17.3}TIFF}{459}{subsection.17.3}%
+\contentsline {subsection}{\numberline {17.4}PNG}{460}{subsection.17.4}%
+\contentsline {subsubsection}{\numberline {17.4.1}Alpha channel}{460}{subsubsection.17.4.1}%
+\contentsline {subsection}{\numberline {17.5}JPEG}{461}{subsection.17.5}%
+\contentsline {subsubsection}{\numberline {17.5.1}JPEG vs TIFF}{462}{subsubsection.17.5.1}%
+\contentsline {subsection}{\numberline {17.6}JPEG 2000}{462}{subsection.17.6}%
+\contentsline {subsection}{\numberline {17.7}PostScript}{463}{subsection.17.7}%
+\contentsline {subsection}{\numberline {17.8}Portable Document Format (PDF)}{463}{subsection.17.8}%
+\contentsline {subsection}{\numberline {17.9}Scalable Vector Graphics (SVG)}{464}{subsection.17.9}%
+\contentsline {subsection}{\numberline {17.10}EXIF}{464}{subsection.17.10}%
+\contentsline {subsubsection}{\numberline {17.10.1}Esempio di informazioni EXIF}{465}{subsubsection.17.10.1}%
+\contentsline {subsection}{\numberline {17.11}Scelta del formato}{465}{subsection.17.11}%
+\contentsline {section}{\numberline {18}Compressione video}{468}{section.18}%

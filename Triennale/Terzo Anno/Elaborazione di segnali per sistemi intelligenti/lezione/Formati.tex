@@ -1,1 +1,398 @@
-\section{Formati}
+\section{Formati immagine}
+Gli \textbf{algoritmi di compressione} vengono utilizzati principalmente per ottimizzare:
+
+\begin{enumerate}
+\item l'\textbf{occupazione di spazio in memoria}, riducendo la quantità di dati necessari per memorizzare un'immagine;
+\item la \textbf{velocità di trasmissione}, riducendo la quantità di dati da trasferire attraverso una rete.
+\end{enumerate}
+
+Il \textbf{formato di un file} definisce le regole con cui la descrizione dell'immagine viene organizzata e memorizzata all'interno del file elettronico.
+
+Un formato comprende quindi:
+\begin{itemize}
+\item i \textbf{dati dell'immagine};
+\item le \textbf{informazioni necessarie per leggere e interpretare} tali dati.
+\end{itemize}
+
+Le proprietà dei diversi formati possono variare in termini di:
+\begin{itemize}
+\item \textbf{risoluzione} supportata;
+\item \textbf{profondità di colore};
+\item capacità di rappresentare le informazioni cromatiche;
+\item \textbf{tipo di compressione} utilizzata (lossy o lossless);
+\item possibilità di supportare \textbf{metadati}.
+\end{itemize}
+
+\subsection{Bitmap}
+
+Il \textbf{Bitmap (BMP)} è un formato sviluppato da \textbf{Microsoft} per la memorizzazione di immagini raster. Un'immagine bitmap è costituita da una \textbf{matrice di pixel}, ciascuno dei quali rappresenta un determinato colore.
+
+Il formato BMP è semplice e ampiamente supportato, ma può risultare
+\textbf{inefficiente in termini di spazio} quando si memorizzano immagini di grandi dimensioni.
+
+Le principali caratteristiche sono:
+\begin{itemize}
+    \item supporta immagini a colori a \textbf{1, 4 o 8 bit per pixel} mediante una \textbf{mappa dei colori (palette)};
+    \item supporta immagini a colori a \textbf{24 bit per pixel}, senza palette;
+    \item le immagini a \textbf{livelli di grigio} possono essere rappresentate utilizzando tre componenti di colore uguali:
+    \[
+    R = G = B;
+    \]
+    \item può utilizzare una rappresentazione \textbf{non compressa} oppure una
+    compressione \textbf{lossless}, ad esempio mediante \textbf{Run-Length
+    Encoding (RLE)};
+    \item i pixel sono generalmente memorizzati \textbf{riga per riga,
+    partendo dal basso a sinistra}.
+\end{itemize}
+
+Un file BMP contiene principalmente:
+\begin{itemize}
+    \item \textbf{header}, contenente le informazioni necessarie per interpretare
+    il file;
+    \item \textbf{mappa dei colori}, presente quando viene utilizzata una
+    palette;
+    \item \textbf{dati dell'immagine}, contenenti i valori dei pixel.
+\end{itemize}
+
+\subsection{GIF}
+
+Il \textbf{GIF (Graphics Interchange Format)} è un formato nato nel
+\textbf{1987} per la trasmissione di immagini attraverso le reti.
+
+Le principali caratteristiche sono:
+\begin{itemize}
+    \item utilizza una compressione \textbf{lossless LZW};
+    \item supporta l'\textbf{interlacciamento}, che permette di visualizzare progressivamente l'immagine durante il caricamento;
+    \item supporta la \textbf{trasparenza}, mediante un singolo colore
+    dichiarato trasparente;
+    \item può contenere \textbf{più immagini} nello stesso file e può quindi essere utilizzato per creare \textbf{animazioni};
+    \item è stato ampiamente utilizzato per le immagini sul \textbf{Web};
+    \item utilizza una \textbf{colormap (palette)} con un massimo di
+    \textbf{8 bit per pixel}, corrispondenti a un massimo di
+    \textbf{256 colori}.
+\end{itemize}
+
+
+\subsection{TIFF}
+
+Il \textbf{TIFF (Tagged Image File Format)} è un formato molto versatile,
+utilizzato soprattutto per la memorizzazione e lo scambio di immagini di
+elevata qualità.
+
+Le principali caratteristiche sono:
+\begin{itemize}
+    \item supporta immagini di \textbf{qualsiasi dimensione} in pixel e
+    diverse profondità di bit;
+    \item permette di memorizzare immagini in \textbf{bianco e nero},
+    \textbf{scala di grigio}, \textbf{scala di colore} e a colori
+    \textbf{RGB, CMYK, YCbCr e Lab};
+    \item può essere salvato \textbf{senza compressione} oppure utilizzando
+    algoritmi di compressione;
+    \item può utilizzare una compressione \textbf{lossless}, ad esempio
+    \textbf{LZW}.
+\end{itemize}
+
+Il TIFF è un formato ``\textbf{tagged}'': le informazioni relative
+all'immagine vengono memorizzate tramite strutture chiamate
+\textbf{tag}, che possono descrivere, ad esempio, la risoluzione, il tipo
+di compressione, il modello di colore e il profilo ICC.
+
+Alcune applicazioni possono inoltre inserire \textbf{tag proprietari},
+che possono causare problemi di compatibilità con altri programmi.
+
+
+\subsection{PNG}
+
+Il \textbf{PNG (Portable Network Graphics)} è stato progettato come formato
+per lo scambio di immagini su Internet, anche come alternativa al GIF, con
+l'obiettivo di superarne alcune limitazioni, in particolare quella dei
+\textbf{256 colori}.
+
+Le principali caratteristiche sono:
+\begin{itemize}
+    \item supporta immagini fino a \textbf{24 bit} e \textbf{48 bit} per pixel;
+    \item utilizza una compressione \textbf{senza perdita di informazione
+    (lossless)};
+    \item utilizza una compressione basata su \textbf{DEFLATE}, derivata
+    dalle tecniche LZ77 e Huffman;
+    \item supporta il \textbf{canale alfa (alpha channel)}, permettendo di
+    rappresentare diversi livelli di trasparenza;
+    \item supporta l'\textbf{interlacciamento};
+    \item in molti casi produce file più piccoli rispetto a un
+    \textbf{TIFF non compresso} o a un TIFF con compressione meno efficiente.
+\end{itemize}
+
+\subsubsection{Alpha channel}
+
+Il \textbf{canale alfa} $\alpha$ indica il livello di \textbf{trasparenza} di
+un pixel e assume valori nell'intervallo:
+
+\[
+0 \leq \alpha \leq 1
+\]
+
+In particolare:
+\begin{itemize}
+    \item $\alpha = 1$: pixel completamente \textbf{opaco};
+    \item $\alpha = 0$: pixel completamente \textbf{trasparente};
+    \item $0 < \alpha < 1$: pixel \textbf{parzialmente trasparente}.
+\end{itemize}
+
+Il valore $\alpha$ viene utilizzato per effettuare il \textbf{blending} tra
+due immagini $I_A$ e $I_B$:
+
+\[
+I = \alpha I_A + (1-\alpha)I_B
+\]
+
+dove $\alpha$ determina quanto contribuisce l'immagine $I_A$, mentre
+$(1-\alpha)$ determina il contributo dell'immagine $I_B$.
+
+Nel \textbf{GIF} la trasparenza è di tipo \textbf{binario (ON/OFF)}:
+un colore della palette viene dichiarato trasparente oppure opaco.
+
+Nel \textbf{PNG}, invece, il canale alfa può essere rappresentato con
+\textbf{8 bit}, permettendo di specificare \textbf{256 livelli di
+trasparenza}, da completamente trasparente a completamente opaco.
+
+\subsection{JPEG}
+
+Il \textbf{JPEG (Joint Photographic Experts Group)} è un formato progettato
+principalmente per la memorizzazione di \textbf{immagini fotografiche}.
+
+Le principali caratteristiche sono:
+\begin{itemize}
+    \item utilizza una \textbf{compressione con perdita di informazione
+    (lossy)}, che permette di ottenere una significativa riduzione delle
+    dimensioni del file;
+    \item supporta immagini in \textbf{RGB}, \textbf{CMYK} e \textbf{scala
+    di grigio};
+    \item \textbf{non supporta la trasparenza} tramite canale alfa;
+    \item è ampiamente utilizzato per le \textbf{immagini sul Web};
+    \item è progettato per immagini \textbf{statiche}.
+\end{itemize}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{images/TIFF_vs_JPEG.png}
+    \caption{Confronto tra un'immagine TIFF non compressa e la stessa immagine compressa in JPEG.}
+\end{figure}
+Per la compressione di immagini in movimento viene utilizzato lo standard
+correlato \textbf{MPEG (Moving Picture Experts Group)}, che estende i
+principi della compressione delle immagini alla gestione dei filmati. 
+
+\subsubsection{JPEG vs TIFF}
+JPEG è utile come mezzo di compressione e archiviazione di
+immagini fotografiche. Non è utile come formato intermedio per una
+sequenza di passi di manipolazione. In tal caso serve un formato di
+compressione lossless come per esempio il TIFF:
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{images/fiore_JPEG.png}
+    \caption{Confronto tra un'immagine TIFF non compressa e la stessa immagine compressa in JPEG.}
+\end{figure}
+
+\subsection{JPEG 2000}
+
+Il \textbf{JPEG 2000} è uno standard di compressione delle immagini basato
+sulla \textbf{trasformata wavelet}, che permette di ottenere una maggiore
+efficienza di compressione rispetto al JPEG tradizionale.
+
+Le principali caratteristiche sono:
+\begin{itemize}
+    \item può ottenere file dal \textbf{40--60\% più piccoli} a parità di
+    qualità, mantenendo una buona qualità anche ad \textbf{altissimi livelli
+    di compressione};
+    \item non presenta i tipici \textbf{blocking artifacts} del JPEG,
+    poiché non utilizza la DCT a blocchi 8$\times$8;
+    \item supporta sia la compressione \textbf{lossy} sia quella
+    \textbf{lossless};
+    \item supporta immagini \textbf{multispettrali}, \textbf{CMYK} e
+    \textbf{profili ICC};
+    \item offre meccanismi di \textbf{recupero degli errori}, utili nella
+    trasmissione attraverso canali rumorosi;
+    \item permette la \textbf{ricostruzione progressiva} dell'immagine,
+    visualizzandola progressivamente a partire da una versione a bassa
+    qualità;
+    \item supporta la codifica di \textbf{regioni di interesse (ROI)},
+    permettendo di applicare livelli di compressione differenti alle diverse
+    aree dell'immagine;
+    \item consente l'\textbf{accesso casuale (random access)} ai dati,
+    permettendo di estrarre e ricostruire specifiche aree dell'immagine,
+    oppure dati relativi a una determinata \textbf{risoluzione, qualità o
+    formato colore}.
+\end{itemize}
+
+\subsection{PostScript}
+
+Il \textbf{PostScript (PS)} è un linguaggio di descrizione della pagina
+basato principalmente su una rappresentazione \textbf{vettoriale}. Gli
+elementi della pagina vengono descritti attraverso primitive grafiche e
+vettori.
+
+Le principali caratteristiche sono:
+\begin{enumerate}
+    \item include \textbf{testo} ed \textbf{elementi grafici vettoriali};
+    \item può includere anche \textbf{immagini bitmap};
+    \item i file \textbf{Encapsulated PostScript (EPS)} aggiungono
+    informazioni necessarie per consentire l'inclusione di elementi
+    PostScript all'interno di altri documenti;
+    \item il formato originale non utilizza una compressione specifica e
+    la descrizione viene rappresentata principalmente come \textbf{testo
+    ASCII}.
+\end{enumerate}
+
+
+\subsection{Portable Document Format (PDF)}
+
+Il \textbf{PDF (Portable Document Format)}, sviluppato da
+\textbf{Adobe}, è un formato per la rappresentazione e lo scambio di
+documenti indipendente dall'applicazione e dal sistema operativo.
+
+Le principali caratteristiche sono:
+\begin{itemize}
+    \item un file PDF può contenere \textbf{una o più pagine};
+    \item conserva dal documento sorgente informazioni come
+    \textbf{font, formattazione e colori};
+    \item può contenere \textbf{grafica vettoriale, immagini bitmap,
+    collegamenti ipertestuali, audio e video};
+    \item supporta diversi algoritmi di \textbf{compressione}, tra cui
+    \textbf{JPEG, RLE e LZW};
+    \item supporta i \textbf{profili ICC} per la gestione del colore.
+\end{itemize}
+
+
+\subsection{Scalable Vector Graphics (SVG)}
+
+Il \textbf{SVG (Scalable Vector Graphics)} è un formato basato su XML per
+la rappresentazione di \textbf{grafica bidimensionale (2D)}.
+
+In passato il \textbf{PostScript} era uno dei formati più utilizzati per
+la grafica vettoriale. Tuttavia, il PostScript è principalmente un
+formato di \textbf{page layout}, quindi è pensato per descrivere
+un'intera pagina e non per rappresentare una singola immagine.
+
+Le principali caratteristiche dell'SVG sono:
+\begin{itemize}
+    \item permette la rappresentazione di \textbf{immagini vettoriali,
+    bitmap e testo};
+    \item è particolarmente adatto alla \textbf{visualizzazione sul Web};
+    \item utilizza un modello di grafica vettoriale simile a quello
+    adottato da PostScript;
+    \item essendo basato su XML, è relativamente \textbf{semplice da
+    implementare e trasmettere attraverso una rete};
+    \item essendo vettoriale, permette di \textbf{ridimensionare
+    l'immagine senza perdita di qualità}.
+\end{itemize}
+
+
+\subsection{EXIF}
+
+L'\textbf{EXIF (Exchangeable Image File Format)} è uno standard utilizzato
+principalmente nelle immagini prodotte da \textbf{fotocamere digitali}.
+Permette di memorizzare, insieme all'immagine, numerose informazioni
+relative alla fotocamera e alle condizioni di acquisizione.
+
+Le principali caratteristiche sono:
+\begin{enumerate}
+    \item contiene numerosi \textbf{tag} con informazioni sulla fotocamera
+    e sulle condizioni di acquisizione, in quantità generalmente maggiore
+    rispetto ai tag standard del TIFF;
+    \item lo standard EXIF comprende anche specifiche per la gestione
+    dell'\textbf{audio};
+    \item può contenere \textbf{informazioni proprietarie} del produttore,
+    che in alcuni casi possono essere anche criptate.
+\end{enumerate}
+
+I tag EXIF possono essere suddivisi in tre principali gruppi:
+\begin{enumerate}
+    \item tag relativi alla \textbf{fotocamera};
+    \item tag relativi all'\textbf{immagine};
+    \item \textbf{altri tag}.
+\end{enumerate}
+
+\subsubsection{Esempio di informazioni EXIF}
+
+Un'immagine acquisita con una fotocamera digitale può contenere
+informazioni come:
+
+\begin{itemize}
+    \item \textbf{Fotocamera:}
+    \begin{itemize}
+        \item Make: NIKON CORPORATION
+        \item Camera Model Name: NIKON D100
+        \item Software: Ver. 2.00
+    \end{itemize}
+
+    \item \textbf{Caratteristiche dell'immagine:}
+    \begin{itemize}
+        \item Bits Per Sample: 12
+        \item CFA Pattern: [Blue,Green][Green,Red]
+        \item Compression: Nikon NEF Compressed
+        \item Image Width: 3034
+        \item Image Height: 2024
+    \end{itemize}
+
+    \item \textbf{Condizioni di acquisizione:}
+    \begin{itemize}
+        \item Exposure Time: $1/60$
+        \item F Number: $5.6$
+        \item Exposure Program: Program AE
+        \item Exposure Compensation: $0$
+        \item Metering Mode: Multi-segment
+        \item Flash: Fired, Return detected
+        \item Focal Length: $24.0$ mm
+        \item Create Date: 2004:10:17 11:03:36
+    \end{itemize}
+\end{itemize}
+
+\subsection{Scelta del formato}
+
+Il formato GIF è adatto quando l'immagine originale utilizza una \textbf{palette di colori} limitata, fino a un massimo di 256 colori. Se l'immagine contiene più di 256 colori, può essere comunque conveniente convertirla a una palette ridotta quando la perdita di colori è accettabile:
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{images/GIF_vs_JPEG.png}
+    \caption{Confronto tra un'immagine GIF non compressa e la stessa immagine compressa in JPEG.}
+\end{figure}
+Se invece sono necessari molti colori e tonalità sfumate, è preferibile utilizzare il formato \textbf{JPEG}, particolarmente adatto alle immagini fotografiche:
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{images/immagini.png}
+    \caption{Immagini fotografiche contengono molte tonalità e sfumature, mentre i grafici e i disegni contengono colori saturi, testo, linee e contorni nitidi.}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\begin{tabular}{lp{5cm}p{5cm}}
+
+& \textbf{Immagini fotografiche} & \textbf{Grafici e disegni} \\
+\hline
+\textbf{Caratteristiche} &
+Toni sfumati, colori a 24 bit o immagini a scala di grigio; presenza di poche linee e spigoli netti &
+Colori saturi, fino a 256 colori, testo, linee e contorni nitidi \\
+\textbf{Migliore qualità} &
+TIFF o PNG &
+PNG, GIF o TIFF \\
+\textbf{Minori dimensioni} &
+JPEG, tipicamente con una riduzione significativa delle dimensioni &
+PNG o GIF; TIFF con compressione LZW \\
+\textbf{Maggiore compatibilità} &
+TIFF senza compressione o con LZW &
+TIFF senza compressione o con LZW \\
+\textbf{Scelta peggiore} &
+GIF, perché limitato a 256 colori e quindi inadatto alle fotografie ricche di tonalità &
+JPEG, perché la compressione con perdita può introdurre artefatti e degradare testo, linee e contorni \\
+\end{tabular}
+\caption{Confronto tra immagini fotografiche e grafici/disegni.}
+\end{table}
+
+In generale:
+
+\begin{itemize}
+\item \textbf{JPEG}: preferibile per fotografie e immagini con molte tonalità e sfumature;
+\item \textbf{GIF}: adatto a immagini con pochi colori, testo, linee e contorni netti;
+\item \textbf{PNG}: adatto a grafici, disegni e immagini che richiedono una compressione senza perdita;
+\item \textbf{TIFF}: indicato quando sono importanti qualità e compatibilità, soprattutto in ambito professionale.
+\end{itemize}
+
+La compressione JPEG può ridurre notevolmente le dimensioni del file, ma essendo \textbf{lossy} introduce artefatti che diventano particolarmente evidenti nelle immagini contenenti testo, linee e contorni netti.
