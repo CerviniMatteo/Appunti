@@ -1,1 +1,651 @@
 \section{Compressione video}
+
+Un video consiste in una \textbf{sequenza ordinata di immagini}, dette \textit{frame}. Senza considerare ancora l'audio, è possibile comprimere il video sfruttando la ridondanza presente nelle immagini e tra immagini successive.
+
+Le principali soluzioni sono:
+
+\begin{enumerate}
+\item \textbf{Codifica predittiva e ridondanza spaziale}: si sfruttano le correlazioni tra pixel vicini all'interno dello stesso frame.
+
+\item \textbf{Compressione delle singole immagini}: ogni frame viene compresso indipendentemente, ad esempio utilizzando JPEG. Questa soluzione prende il nome di \textbf{Motion-JPEG (M-JPEG)}.
+
+\item \textbf{Differenza fra frame successivi}: invece di codificare interamente ogni frame, si codificano le differenze rispetto al frame precedente, sfruttando la somiglianza tra immagini consecutive.
+
+\item \textbf{Codifica predittiva e ridondanza temporale}: il contenuto di un frame viene predetto a partire da uno o più frame precedenti, codificando solo le informazioni necessarie per rappresentare le variazioni.
+
+\end{enumerate}
+
+I dati ottenuti possono essere ulteriormente compressi mediante una \textbf{codifica entropica}.
+
+\subsection{Riduzione della ridondanza nel tempo}
+
+La compressione video sfrutta principalmente due tipi di ridondanza:
+
+\begin{itemize}
+\item \textbf{Ridondanza spaziale (intra-frame)}: viene sfruttata all'interno di un singolo frame, considerando le correlazioni tra pixel vicini.
+
+
+\item \textbf{Ridondanza temporale (inter-frame)}: viene sfruttata tra frame consecutivi, considerando la loro elevata somiglianza.
+
+
+\end{itemize}
+
+In sintesi:
+
+$$
+\boxed{\text{Ridondanza spaziale} \rightarrow \text{intra-frame}}
+\qquad
+\boxed{\text{Ridondanza temporale} \rightarrow \text{inter-frame}}
+$$
+
+\subsection{Codifica predittiva e compensazione del moto}
+
+La semplice differenza fra frame successivi è efficace soprattutto nelle zone dell'immagine che cambiano poco o nulla, come \textbf{sfondi e oggetti immobili}. 
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{images/differenza_frame.png}
+\caption{Differenza tra frame successivi.}
+\end{figure}
+È invece poco efficace nelle zone in cui sono presenti \textbf{oggetti o persone in rapido movimento}, ad esempio durante una partita o una gara automobilistica.
+
+Per affrontare questo problema si utilizza la \textbf{codifica predittiva}, sfruttando la \textbf{ridondanza temporale}:
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{images/ridondanza_temporale.png}
+\caption{Ridondanza temporale in un video.}
+\end{figure} 
+In particolare, poiché il problema è dovuto al movimento degli oggetti o della telecamera, si cerca di \textbf{individuare e compensare il movimento}, analizzando il disallineamento dei pixel o delle regioni che costituiscono gli oggetti in movimento.
+
+Si parla quindi di \textbf{Motion Compensation (MC)}, il cui obiettivo è \textbf{rimuovere la correlazione temporale} compensando il movimento tra frame successivi.
+
+\subsubsection{Tipi di frame}
+
+Quando non esiste una forte correlazione tra frame successivi, ad esempio in caso di \textbf{cambio di scena}, si utilizza una strategia di compressione generalmente simile a JPEG. Questi frame sono chiamati \textbf{I-frame} (\textit{Independent frame} o \textit{Intra-frame}).
+
+Gli I-frame sono importanti perché costituiscono dei \textbf{punti di partenza per la predizione}. I frame per i quali viene effettuata la predizione sono invece chiamati \textbf{P-frame} (\textit{Predictive frame}).
+
+\subsubsection{Stima e vettori di moto}
+
+Per effettuare la compensazione del moto, il frame viene suddiviso in \textbf{macroblocchi non sovrapposti} di dimensione $N \times N$. In particolare:
+
+\begin{itemize}
+\item per il canale di intensità si utilizza generalmente $N=16$;
+\item per i canali cromatici si utilizza $N=8$ nel caso di sottocampionamento $4:2:0$.
+\end{itemize}
+
+L'obiettivo è assegnare a ciascun blocco un \textbf{vettore di moto} comune:
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]{images/vettori_moto.png}
+\caption{Vettori di moto in un video.}
+\end{figure} 
+
+\subsubsection{Ricerca del vettore di moto}
+
+Il frame corrente, cioè quello da codificare e predire, viene chiamato \textbf{Target Frame}. Per ogni macroblocco del Target Frame si cerca, all'interno di una \textbf{finestra di ricerca}, il macroblocco più simile nel \textbf{Reference Frame}, che può essere un frame precedente o successivo.
+
+Il \textbf{Motion Vector (MV)} rappresenta il \textbf{disallineamento tra il macroblocco del Target Frame e quello corrispondente nel Reference Frame}.
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{images/ref_tar_frame.png}
+\caption{Schema della ricerca del vettore di moto.}
+\end{figure} 
+
+Applicando i vettori di moto ai macroblocchi del Reference Frame si ottiene il \textbf{frame predetto}, cioè il frame ottenuto mediante \textbf{compensazione del moto}.
+
+\subsubsection{Differenza con compensazione del moto}
+
+Sia:
+
+\begin{itemize}
+\item $F(n)$ il \textbf{Target Frame};
+\item $F(n-1)$ il \textbf{Reference Frame};
+\item $M(n)$ il frame predetto ottenuto mediante compensazione del moto.
+\end{itemize}
+
+L'encoder calcola quindi la differenza tra il frame da codificare e il frame predetto:
+
+$$
+\boxed{
+MCD(n) = F(n) - M(n)
+}
+$$
+
+Questa differenza viene chiamata \textbf{Motion Compensated Difference frame (MCD)}.
+
+La compensazione del moto permette di ottenere una differenza con una \textbf{correlazione tra pixel inferiore} rispetto alla semplice differenza tra frame consecutivi:
+
+$$
+FD(n) = F(n)-F(n-1)
+$$
+
+Pertanto:
+
+$$
+\boxed{
+\text{Motion Compensation}
+\quad\Rightarrow\quad
+\text{minore correlazione nel frame differenza}
+}
+$$
+
+e quindi una maggiore efficacia della compressione.
+
+\subsubsection{Ricerca del vettore di moto dei macroblocchi}
+Per ogni macroblocco del \textbf{Target Frame} si cerca, all'interno di una \textbf{finestra di ricerca} nel \textbf{Reference Frame}, il macroblocco più "simile":
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.5\textwidth]{images/ref_tar_macro.png}\caption{Ricerca del macroblocco più simile nel Reference Frame.}
+\end{figure} 
+
+Il \textbf{Motion Vector (MV)} rappresenta quindi il \textbf{disallineamento spaziale} tra la posizione del macroblocco nel Target Frame e la posizione del macroblocco corrispondente nel Reference Frame.
+
+\subsubsection{Frame di predizione}
+
+L'encoder calcola la differenza tra il \textbf{Target Frame} $F(n)$ e il \textbf{frame predetto} $M(n)$, ottenuto tramite la \textbf{compensazione del moto (MC)}:
+
+$$
+\boxed{MCD(n)=F(n)-M(n)}
+$$
+
+Questa differenza è chiamata \textbf{Motion Compensated Difference frame (MCD)}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]{images/MCD_FD.png}
+\caption{Differenza tra il frame da codificare e il frame predetto (MCD) e differenza tra frame consecutivi (FD).}
+\end{figure}
+
+Grazie alla compensazione del moto, il frame $MCD(n)$ presenta una \textbf{minore correlazione tra i pixel} rispetto al frame differenza ottenuto semplicemente sottraendo due frame consecutivi:
+
+$$
+FD(n)=F(n)-F(n-1)
+$$
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{images/frame_predetto.png}
+\caption{Frame predetto ottenuto tramite compensazione del moto.}
+\end{figure}
+
+Pertanto, la compensazione del moto permette di ottenere un \textbf{residuo più facilmente comprimibile}.
+
+\subsubsection{Codifica e decodifica}
+
+Il decoder conosce il \textbf{MCD(n)}, il \textbf{Reference Frame} $F(n-1)$ e i \textbf{vettori di moto}. Utilizzando i vettori di moto, può ricostruire il frame predetto $M(n)$ tramite la compensazione del moto.
+
+Il \textbf{Target Frame} viene quindi ricostruito come:
+
+\begin{equation}
+F(n)=MCD(n)+M(n)
+\end{equation}
+
+Nel caso di una \textbf{compressione con perdita}, il frame ricostruito non coincide esattamente con quello originale:
+
+\begin{equation}
+F^*(n)\neq F(n)
+\end{equation}
+
+dove $F^*(n)$ rappresenta il \textbf{frame ricostruito} dal decoder.
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{images/codifica_decodifica.png}
+\caption{Schema di codifica e decodifica di un video con compensazione del moto.}
+\end{figure}
+
+\subsubsection{Griglia macroblocchi}
+I blocchi del \textbf{Target Frame}, cioè i blocchi che devono essere predetti, sono organizzati secondo una \textbf{griglia regolare}.
+
+Nel \textbf{Reference Frame}, invece, i blocchi utilizzati per la predizione \textbf{non sono vincolati alla griglia} del Target Frame: per ogni blocco target si ricerca, all'interno della finestra di ricerca, la posizione del blocco più simile:
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{images/griglia_MB.png}
+\caption{Griglia dei macroblocchi nel Target Frame e nel Reference Frame.}
+\end{figure}
+
+Il \textbf{Motion Vector (MV)} indica quindi lo \textbf{spostamento dalla posizione del blocco nel Target Frame alla posizione del blocco corrispondente nel Reference Frame}.
+
+\subsubsection{Compensazione di moto per i canali di crominanza}
+Quanto visto finora viene applicato principalmente al \textbf{canale di luminanza}, che contiene la maggior parte dell'informazione strutturale dell'immagine.
+
+Nei \textbf{canali di crominanza}, invece, l'informazione è meno dettagliata e presenta una minore correlazione spaziale. Per questo motivo, il \textbf{vettore di moto} viene stimato sul canale di luminanza, dove la stima del movimento è più precisa.
+
+I vettori di moto relativi ai canali di crominanza vengono quindi ottenuti \textbf{sottocampionando i vettori di moto stimati sulla luminanza}, adattandoli alla minore risoluzione dei canali cromatici.
+
+\subsubsection{Residuo di predizione}
+
+Il \textbf{residuo di predizione} è la differenza tra il \textbf{Target Frame} e il frame predetto mediante la compensazione del moto:
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{images/residui_moto.png}
+\caption{Residui di predizione per un frame.}
+\end{figure}
+
+La qualità della predizione dipende dalla \textbf{precisione dei Motion Vector}, che può essere:
+
+\begin{itemize}
+\item \textbf{precisione di 1 pixel};
+\item \textbf{precisione di $\frac{1}{2}$ pixel};
+\item \textbf{precisione di $\frac{1}{4}$ di pixel}.
+\end{itemize}
+
+Una maggiore precisione nella stima del moto permette generalmente di ottenere un \textbf{errore di predizione minore}.
+
+Nell'esempio mostrato, il moto degli oggetti avviene da \textbf{sinistra verso destra}. Le regioni a sinistra presentano un errore di predizione maggiore perché rappresentano \textbf{nuove regioni dell'immagine} che non erano presenti nel Reference Frame e che quindi non possono essere efficacemente predette.
+
+\subsubsection{Motion Estimation}
+
+La \textbf{Motion Estimation} consiste nel determinare, per ciascun macroblocco del Target Frame, la posizione più probabile del blocco corrispondente nel Reference Frame. Il vettore che descrive tale spostamento è il \textbf{Motion Vector}:
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{images/motion_estimation.png}
+\caption{Diagramma della Motion Estimation.}
+\end{figure}
+
+Si distinguono principalmente:
+
+\begin{enumerate}
+\item \textbf{Forward prediction}: il Reference Frame appartiene ai frame precedenti. Il frame codificato viene indicato come \textbf{P-frame} (\textit{Predictive Frame}).
+
+\item \textbf{Backward prediction}: il Reference Frame appartiene ai frame successivi.
+
+\item \textbf{Bidirectional prediction}: vengono utilizzati sia frame precedenti sia successivi come riferimento. Il frame codificato viene indicato come \textbf{B-frame} (\textit{Bidirectional Frame}).
+
+\end{enumerate}
+
+\subsubsection{Encoder e stima del moto}
+La stima del moto è un'operazione \textbf{computazionalmente onerosa}, ma viene eseguita esclusivamente dall'\textbf{encoder}. Per questo motivo, la procedura utilizzata per determinare i Motion Vector non è generalmente definita dagli standard di compressione video.
+
+Gli standard si concentrano invece sugli aspetti necessari affinché il \textbf{decoder} possa interpretare correttamente i dati, specificando, ad esempio:
+
+\begin{itemize}
+\item le dimensioni dei macroblocchi;
+\item la precisione dei Motion Vector;
+\item il range massimo di spostamento orizzontale e verticale dei blocchi.
+\end{itemize}
+
+\subsubsection{Ricerca del vettore di moto}
+La \textbf{ricerca del blocco corrispondente (Block Matching)} consiste nel cercare, all'interno di una \textbf{regione di ricerca} del Reference Frame, il blocco più simile al blocco del Target Frame.
+
+La posizione più probabile è quella che \textbf{minimizza una misura di errore} tra i due blocchi. Considerando un blocco di dimensione $N\times N$ e uno spostamento $(i,j)$, la regione di ricerca può essere definita come:
+
+\begin{equation}
+    i,j\in[-p,p]
+\end{equation}
+ì
+
+ottenendo una finestra di dimensioni:
+
+\begin{equation}
+    (2p+1)\times(2p+1)
+\end{equation}
+
+Definiamo inoltre due tipi di pixel:
+\begin{itemize}
+\item I pixel del blocco del Target Frame:
+\begin{equation}
+    C(x+k, y+l)
+\end{equation}
+\item I pixel del blocco del Reference Frame, spostato di $(i,j)$ rispetto al blocco del Target Frame:
+\begin{equation}
+    R(x+k+i, y+l+j)
+\end{equation}
+\end{itemize}
+
+dove k, l $\in [0, N-1]$ sono gli indici dei pixel e i,j  $\in [-p, p]$ sono gli spostamenti del blocco nel Reference Frame.
+
+\paragraph{Mean Absolute Difference (MAD)}
+
+Una possibile misura di errore è la \textbf{MAD (Mean Absolute Difference)}, cioè la differenza media assoluta tra i pixel dei due blocchi:
+
+\begin{equation}
+    MAD(i,j)=
+\frac{1}{N^2}
+\sum_{x=0}^{N-1}
+\sum_{y=0}^{N-1}
+\left|
+C(x+k, y+l)-R(x+k+i, y+l+j)
+\right|
+\end{equation}
+
+dove $C(x+k, y+l)$ sono i pixel del blocco del Target Frame e $R(x+k+i, y+l+j)$ sono i pixel del blocco del Reference Frame spostato di $(i,j)$.
+
+Il \textbf{Motion Vector} corrisponde allo spostamento $(i,j)$ che minimizza la MAD:
+
+\begin{equation}
+\boxed{
+MV=(i,j)=\underset{i,j}{\arg\min};MAD(i,j)
+}
+\end{equation}
+
+Lo spostamento può essere espresso con diverse precisioni, ad esempio:
+
+\begin{equation}
+1,\qquad \frac{1}{2},\qquad \frac{1}{4}\text{ pixel}
+\end{equation}
+
+È possibile utilizzare anche altre misure di errore, come il \textbf{Mean Square Error (MSE)}.
+
+\subsubsection{Ricerca esaustiva}
+
+Il metodo più semplice per effettuare il Block Matching è la \textbf{ricerca esaustiva}. Vengono considerati \textbf{sequenzialmente tutti gli spostamenti possibili} all'interno della finestra di ricerca e, per ciascuno, viene calcolata la misura di errore.
+
+Il metodo garantisce la ricerca del minimo nella regione considerata, ma è \textbf{computazionalmente costoso}, poiché richiede un elevato numero di confronti.
+
+Grazie alla \textbf{ridondanza spaziale}, la probabilità di trovare un blocco simile tende a \textbf{diminuire rapidamente all'aumentare della distanza} dal blocco di partenza. Per questo motivo sono stati sviluppati algoritmi di ricerca più efficienti, che evitano di analizzare tutti i possibili spostamenti.
+
+Tra questi troviamo, ad esempio:
+
+\begin{itemize}
+\item \textbf{Three-Step Search (ricerca in tre passi)}.
+\item \textbf{2D-Logarithmic Search};
+\end{itemize}
+
+\paragraph{Ricerca in tre passi (Three-Step Search)}
+
+La ricerca in tre passi è un algoritmo di ricerca del vettore di moto che utilizza un approccio a multirisoluzione. 
+L'\textbf{approccio a multirisoluzione} effettua la stima del vettore di moto in modo progressivo, partendo da una versione del frame a \textbf{bassa risoluzione}.
+
+Inizialmente, la stima viene effettuata sul frame alla risoluzione minore. Il vettore di moto ottenuto viene quindi utilizzato come \textbf{stima iniziale} per la ricerca alla risoluzione intermedia. Infine, la stima viene ulteriormente raffinata alla \textbf{massima risoluzione}, ottenendo il vettore di moto finale:
+
+In questo modo si riduce il \textbf{costo computazionale} della ricerca, poiché la maggior parte dello spostamento viene determinata alle risoluzioni più basse e solo successivamente raffinata.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{images/ricerca_3passi.png}
+\caption{Diagramma della Three-Step Search.}
+\end{figure}
+
+\paragraph{2D-Logarithmic Search}
+
+Nella \textbf{2D-Logarithmic Search} si valuta la \textbf{MAD in 9 punti} della finestra di ricerca: il punto centrale e gli otto punti disposti attorno ad esso.
+
+Si seleziona il punto che presenta la \textbf{MAD minima} e si centra su di esso la nuova posizione di ricerca. Ad ogni passo la \textbf{distanza di ricerca viene dimezzata}, restringendo progressivamente la finestra:
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{images/2D_log_search.png}
+\caption{Diagramma della 2D-Logarithmic Search.}
+\end{figure}
+
+Il procedimento continua fino a raggiungere la \textbf{precisione desiderata} del Motion Vector.
+
+\subsection{Standard per la codifica video digitale}
+Esistono due principali organizzazioni coinvolte nello sviluppo e nell'approvazione degli \textbf{standard di codifica video digitale}:
+
+\begin{enumerate}
+\item \textbf{ITU-T} (\textit{International Telecommunication Union -- Telecommunication Standardization Sector});
+\item \textbf{ISO} (\textit{International Organization for Standardization}).
+\end{enumerate}
+
+Gli standard ITU-T sono generalmente denominati \textbf{Raccomandazioni} e utilizzano sigle della serie \textbf{H.26x} per la codifica video:
+[
+\text{H.261},\ \text{H.262},\ \text{H.263},\ \text{H.264},\ \text{H.265}.
+]
+
+La famiglia ITU-T comprende inoltre:
+\begin{itemize}
+\item \textbf{H.26x}: codifica video;
+\item \textbf{G.7xx}: codifica audio;
+\item \textbf{H.3xx}: comunicazione e sincronizzazione audio-video.
+\end{itemize}
+
+Le raccomandazioni ITU-T hanno carattere più generale e sono storicamente orientate soprattutto alle \textbf{applicazioni real-time}, come la videoconferenza.
+
+Gli standard sviluppati nell'ambito ISO sono invece comunemente identificati con la sigla \textbf{MPEG} (\textit{Moving Picture Experts Group}), seguita dal numero dello standard:
+[
+\text{MPEG-1},\ \text{MPEG-2},\ \text{MPEG-4},\ldots
+]
+
+Gli standard MPEG sono stati sviluppati per esigenze più ampie, tra cui:
+\begin{itemize}
+\item \textbf{storage}: Video CD, DVD, ecc.;
+\item \textbf{broadcast}: cavo, satellite e televisione digitale terrestre;
+\item \textbf{streaming multimediale}.
+\end{itemize}
+
+Le due organizzazioni hanno lavorato per lo più separatamente, ma in alcuni casi hanno sviluppato standard congiunti o equivalenti:
+
+\begin{itemize}
+\item \textbf{H.262} $\equiv$ \textbf{MPEG-2 Video};
+\item \textbf{H.264} $\equiv$ \textbf{MPEG-4 Part 10}, noto anche come \textbf{MPEG-4 AVC} (\textit{Advanced Video Coding});
+\item \textbf{H.265} $\equiv$ \textbf{MPEG-H Part 2}, noto come \textbf{HEVC} (\textit{High Efficiency Video Coding}).
+\end{itemize}
+
+L'\textbf{H.265/HEVC} è stato standardizzato nel periodo \textbf{2013--2015}
+
+\subsubsection{Standard H-261, H-264 e MPEG}
+Si riporta una tabella che confronta le principali caratteristiche degli standard H.261, H.264 e MPEG:
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{images/H.261_MPEG.png}
+\caption{Confronto tra gli standard H.261, H.264 e MPEG.}
+\end{figure}
+
+\subsubsection{H.261}
+
+Il \textbf{H.261} è uno dei primi standard di compressione video digitale ed è basato principalmente sulla \textbf{Motion Compensation (MC)}. Prevede due tipi principali di frame:
+
+\begin{itemize}
+\item \textbf{Intra-frame (I-frame)}: trattato come un'immagine indipendente, con una codifica simile a quella utilizzata dal JPEG;
+\item \textbf{Inter-frame (P-frame)}: codificato mediante \textbf{Motion Compensation}, utilizzando una predizione di tipo \textbf{forward} a partire da un precedente I-frame o P-frame.
+\end{itemize}
+
+La riduzione della \textbf{ridondanza spaziale} avviene nella codifica degli I-frame, mentre la riduzione della \textbf{ridondanza temporale} viene ottenuta principalmente attraverso la codifica predittiva dei P-frame:
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{images/IPI.png}\caption{Schema della codifica predittiva per i frame P.}
+\end{figure}
+
+La distanza temporale tra gli I-frame è stabilita dall'encoder; in generale si utilizzano circa \textbf{2 I-frame al secondo}. La finestra di ricerca utilizzata per la Motion Compensation è caratterizzata da:
+
+\begin{equation}    
+    p=15\text{ pixel}
+\end{equation}
+
+e quindi da una finestra di ricerca di dimensione:
+
+\begin{equation}  
+(2p+1)\times(2p+1)=31\times31.
+\end{equation}
+
+Il \textbf{disallineamento} (Motion Vector) è espresso con una precisione di \textbf{1 pixel}.
+
+\paragraph{Intra-frame (I-frame) Coding}
+
+Il frame viene suddiviso in \textbf{macroblocchi} composti da:
+
+\begin{itemize}
+\item un blocco di luminanza $Y$ di dimensione $16\times16$ pixel;
+\item blocchi di crominanza $Cb$ e $Cr$ di dimensione $8\times8$ pixel, secondo il formato \textbf{4:2:0}.
+\end{itemize}
+
+I blocchi vengono ulteriormente suddivisi in blocchi $8\times8$. Per ciascun blocco viene applicata la seguente sequenza:
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{images/i_frame_coding.png}
+\caption{Schema della codifica predittiva per i frame I.}
+\end{figure}
+
+
+\paragraph{Inter-frame (P-frame) Predictive Coding}
+
+Per ciascun macroblocco del \textbf{frame target} viene stimato il \textbf{Motion Vector}, individuando il macroblocco corrispondente nel frame di riferimento.
+
+Dalla differenza tra il macroblocco del frame target e quello del frame predetto si ottiene l'\textbf{errore di predizione} (residuo).
+
+Per ciascun blocco $8\times8$ dell'errore viene quindi applicata la stessa sequenza di trasformazione e codifica:
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{images/p_frame_coding.png}
+\caption{Schema della codifica predittiva per i frame P.}
+\end{figure}
+
+Anche i \textbf{Motion Vector} vengono codificati e trasmessi, poiché sono necessari al decoder per ricostruire il frame predetto.
+
+\paragraph{Quantizzazione dei coefficienti DCT}
+
+A differenza del JPEG, H.261 \textbf{non utilizza una matrice di quantizzazione $8\times8$} con un valore diverso per ciascun coefficiente. Viene invece utilizzato un unico parametro, denominato \textbf{step\_size}, applicato ai coefficienti DCT del macroblocco.
+
+In particolare:
+
+\begin{itemize}
+
+\item per gli \textbf{I-frame}:
+
+\begin{equation}
+    \text{step\_size}=8
+\end{equation}
+
+\begin{equation}
+    QDCT = \operatorname{round} = \left(\frac{DCT}{\text{step\_size}}\right) =  \operatorname{round} = \left(\frac{DCT}{8}\right)
+\end{equation}
+
+\item per i \textbf{P-frame}:
+
+\begin{equation}
+    \text{step\_size}=2\cdot\text{scale}
+\end{equation}
+
+\begin{equation}
+    QDCT = \operatorname{round} = \left(\frac{DCT}{\text{step\_size}}\right) = 
+    \operatorname{round}\left(
+    \frac{DCT}{2\cdot\text{scale}}
+    \right)
+\end{equation}
+
+dove
+
+\begin{equation}
+    \text{scale}\in[1,31].
+\end{equation}
+
+\end{itemize}
+
+Questa quantizzazione introduce la componente \textbf{lossy} della compressione: alcuni dettagli dell'immagine vengono persi per ottenere una maggiore riduzione della quantità di dati.
+
+\subsubsection{MPEG}
+
+\textbf{MPEG} (\textit{Moving Picture Experts Group}) è un gruppo di esperti nato nell'ambito dell'\textbf{ISO} per lo sviluppo di tecnologie e standard per la codifica compressa di informazioni audio e video digitali.
+
+MPEG non identifica un singolo standard, ma una \textbf{famiglia di standard}:
+
+\begin{itemize}
+\item \textbf{MPEG-1} (1992);
+\item \textbf{MPEG-2} (1995);
+\item \textbf{MPEG-3}, successivamente abbandonato;
+\item \textbf{MPEG-4} (1998--1999);
+\item \textbf{MPEG-7} (2001);
+\item \textbf{MPEG-21} (2003);
+\item \textbf{MPEG-H} (2013).
+\end{itemize}
+
+Gli standard MPEG definiscono principalmente il \textbf{bitstream} prodotto dall'encoder e il formato che deve essere interpretato dal decoder. Gli algoritmi utilizzati dall'\textbf{encoder} sono invece lasciati in larga parte alla scelta dei produttori, consentendo di sviluppare implementazioni proprietarie e ottimizzate.
+
+\paragraph{Standard MPEG-X}
+
+\subparagraph{MPEG-1}
+
+\textbf{MPEG-1} è stato progettato per la memorizzazione e la trasmissione di contenuti audiovisivi digitali su supporti con capacità e velocità limitate, come i \textbf{CD}.
+
+Caratteristiche principali:
+
+\begin{itemize}
+\item risoluzioni dell'ordine del \textbf{CIF} (\textit{Common Intermediate Format}), ad esempio $320\times240$ e $352\times288$;
+\item data rate relativamente basso, circa \textbf{1,5--1,86 Mbps};
+\item video \textbf{non interlacciato}.
+\end{itemize}
+
+\subparagraph{MPEG-2}
+
+\textbf{MPEG-2} è stato sviluppato per contenuti televisivi con risoluzioni e data rate superiori rispetto a MPEG-1.
+
+È stato utilizzato, tra gli altri, per:
+
+\begin{itemize}
+\item \textbf{televisione digitale};
+\item \textbf{DVD};
+\item \textbf{Video on Demand};
+\item trasmissioni via cavo e satellite.
+\end{itemize}
+
+Il data rate tipico è dell'ordine di \textbf{4--10 Mbps} e lo standard supporta anche il \textbf{video interlacciato}.
+
+\subparagraph{MPEG-3}
+
+\textbf{MPEG-3} era stato inizialmente concepito per la codifica di video ad \textbf{alta definizione}. Successivamente è stato abbandonato, poiché le esigenze previste potevano essere soddisfatte da \textbf{MPEG-2}.
+
+\subparagraph{MPEG-4}
+
+\textbf{MPEG-4} è stato progettato per scenari caratterizzati anche da \textbf{banda limitata}, offrendo una maggiore efficienza di compressione rispetto agli standard precedenti.
+
+Tra le caratteristiche principali:
+
+\begin{itemize}
+\item supporto a data rate molto variabili, da pochi \textbf{Kbps} fino a oltre \textbf{10 Mbps};
+\item maggiore efficienza di compressione;
+\item possibilità di gestire in modo interattivo diversi \textbf{elementi multimediali} oltre al semplice video.
+\end{itemize}
+
+Una delle evoluzioni più importanti associate alla famiglia MPEG-4 è \textbf{MPEG-4 Part 10 / AVC}, corrispondente allo standard \textbf{H.264}.
+
+\subparagraph{MPEG-7}
+
+\textbf{MPEG-7} è orientato alla \textbf{descrizione del contenuto multimediale}, piuttosto che alla sua compressione.
+
+Definisce strumenti per rappresentare informazioni relative ai contenuti audio e video, con l'obiettivo di facilitarne:
+
+\begin{itemize}
+\item \textbf{information retrieval};
+\item \textbf{filtering};
+\item \textbf{management}.
+\end{itemize}
+
+\subparagraph{MPEG-21}
+
+\textbf{MPEG-21} definisce un \textbf{framework unificato} per la gestione e la condivisione di contenuti multimediali, considerando l'intero ciclo di vita delle informazioni digitali.
+
+\subparagraph{MPEG-H}
+
+\textbf{MPEG-H} è una famiglia di standard sviluppata per sistemi multimediali moderni. Comprende, tra gli altri, lo standard \textbf{HEVC}, corrispondente a \textbf{H.265} e formalmente indicato come \textbf{MPEG-H Part 2}.
+
+\paragraph{Struttura gerarchica dei dati MPEG}
+
+La codifica MPEG organizza i dati video secondo una struttura gerarchica composta dai seguenti livelli:
+
+\begin{itemize}
+
+
+\item \textbf{Block}: è la sotto-unità di codifica di base, derivata dal macroblocco. Ha dimensione $8\times8$ pixel.
+
+\item \textbf{Macroblock}: è l'unità elementare di codifica MPEG, composta da più block. Ha dimensione $16\times16$ pixel.
+
+\item \textbf{Slice}: è costituito da uno o più macroblocchi contigui. La sua dimensione è $W\times16$ pixel, dove $W$ dipende dal numero di macroblocchi che lo compongono.
+
+\item \textbf{Picture}: rappresenta un'immagine video opportunamente codificata. Può essere di tipo \textbf{I}, \textbf{P} o \textbf{B}.
+
+\item \textbf{GOP (Group of Pictures)}: è costituito da una o più picture. La struttura del GOP permette, tra le altre cose, di effettuare l'\textbf{accesso casuale} alla sequenza video.
+
+\item \textbf{Sequence}: è il livello gerarchico superiore e comprende uno o più GOP. La sequenza termina con un indicatore di \textbf{end-of-sequence}.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{images/video_seq_MPEG.png}
+\caption{Schema della video sequence secondo lo standard MPEG.}
+\end{figure}
+
+La struttura gerarchica può quindi essere rappresentata come:
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{images/gerarchia_MPEG.png}
+\caption{Schema della struttura gerarchica degli elementi MPEG.}
+\end{figure}
