@@ -197,7 +197,7 @@ dove $F^*(n)$ rappresenta il \textbf{frame ricostruito} dal decoder.
 \caption{Schema di codifica e decodifica di un video con compensazione del moto.}
 \end{figure}
 
-\subsubsection{Griglia macroblocchi}
+\subsubsection{Griglia di organizzazione dei macroblocchi}
 I blocchi del \textbf{Target Frame}, cioè i blocchi che devono essere predetti, sono organizzati secondo una \textbf{griglia regolare}.
 
 Nel \textbf{Reference Frame}, invece, i blocchi utilizzati per la predizione \textbf{non sono vincolati alla griglia} del Target Frame: per ogni blocco target si ricerca, all'interno della finestra di ricerca, la posizione del blocco più simile:
@@ -358,7 +358,7 @@ In questo modo si riduce il \textbf{costo computazionale} della ricerca, poiché
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.6\textwidth]{images/ricerca_3passi.png}
+\includegraphics[width=0.5\textwidth]{images/ricerca_3passi.png}
 \caption{Diagramma della Three-Step Search.}
 \end{figure}
 
@@ -484,8 +484,8 @@ Dalla differenza tra il macroblocco del frame target e quello del frame predetto
 Per ciascun blocco $8\times8$ dell'errore viene quindi applicata la stessa sequenza di trasformazione e codifica:
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.9\textwidth]{images/p_frame_coding.png}
-\caption{Schema della codifica predittiva per i frame P.}
+\includegraphics[width=0.7\textwidth]{images/p_frame_coding.png}
+\caption{Schema dellacdifica predittiva per i frame P.}
 \end{figure}
 
 Anche i \textbf{Motion Vector} vengono codificati e trasmessi, poiché sono necessari al decoder per ricostruire il frame predetto.
@@ -535,6 +535,8 @@ Questa quantizzazione introduce la componente \textbf{lossy} della compressione:
 
 \textbf{MPEG} (\textit{Moving Picture Experts Group}) è un gruppo di esperti nato nell'ambito dell'\textbf{ISO} per lo sviluppo di tecnologie e standard per la codifica compressa di informazioni audio e video digitali.
 
+\subsection{MPEG}
+
 MPEG non identifica un singolo standard, ma una \textbf{famiglia di standard}:
 
 \begin{itemize}
@@ -549,9 +551,9 @@ MPEG non identifica un singolo standard, ma una \textbf{famiglia di standard}:
 
 Gli standard MPEG definiscono principalmente il \textbf{bitstream} prodotto dall'encoder e il formato che deve essere interpretato dal decoder. Gli algoritmi utilizzati dall'\textbf{encoder} sono invece lasciati in larga parte alla scelta dei produttori, consentendo di sviluppare implementazioni proprietarie e ottimizzate.
 
-\paragraph{Standard MPEG-X}
+\subsubsection{Codifica e decodica negli standard MPEG-X}
 
-\subparagraph{MPEG-1}
+\paragraph{MPEG-1}
 
 \textbf{MPEG-1} è stato progettato per la memorizzazione e la trasmissione di contenuti audiovisivi digitali su supporti con capacità e velocità limitate, come i \textbf{CD}.
 
@@ -563,7 +565,7 @@ Caratteristiche principali:
 \item video \textbf{non interlacciato}.
 \end{itemize}
 
-\subparagraph{MPEG-2}
+\paragraph{MPEG-2}
 
 \textbf{MPEG-2} è stato sviluppato per contenuti televisivi con risoluzioni e data rate superiori rispetto a MPEG-1.
 
@@ -578,11 +580,11 @@ Caratteristiche principali:
 
 Il data rate tipico è dell'ordine di \textbf{4--10 Mbps} e lo standard supporta anche il \textbf{video interlacciato}.
 
-\subparagraph{MPEG-3}
+\paragraph{MPEG-3}
 
 \textbf{MPEG-3} era stato inizialmente concepito per la codifica di video ad \textbf{alta definizione}. Successivamente è stato abbandonato, poiché le esigenze previste potevano essere soddisfatte da \textbf{MPEG-2}.
 
-\subparagraph{MPEG-4}
+\paragraph{MPEG-4}
 
 \textbf{MPEG-4} è stato progettato per scenari caratterizzati anche da \textbf{banda limitata}, offrendo una maggiore efficienza di compressione rispetto agli standard precedenti.
 
@@ -596,7 +598,7 @@ Tra le caratteristiche principali:
 
 Una delle evoluzioni più importanti associate alla famiglia MPEG-4 è \textbf{MPEG-4 Part 10 / AVC}, corrispondente allo standard \textbf{H.264}.
 
-\subparagraph{MPEG-7}
+\paragraph{MPEG-7}
 
 \textbf{MPEG-7} è orientato alla \textbf{descrizione del contenuto multimediale}, piuttosto che alla sua compressione.
 
@@ -608,15 +610,15 @@ Definisce strumenti per rappresentare informazioni relative ai contenuti audio e
 \item \textbf{management}.
 \end{itemize}
 
-\subparagraph{MPEG-21}
+\paragraph{MPEG-21}
 
 \textbf{MPEG-21} definisce un \textbf{framework unificato} per la gestione e la condivisione di contenuti multimediali, considerando l'intero ciclo di vita delle informazioni digitali.
 
-\subparagraph{MPEG-H}
+\paragraph{MPEG-H}
 
 \textbf{MPEG-H} è una famiglia di standard sviluppata per sistemi multimediali moderni. Comprende, tra gli altri, lo standard \textbf{HEVC}, corrispondente a \textbf{H.265} e formalmente indicato come \textbf{MPEG-H Part 2}.
 
-\paragraph{Struttura gerarchica dei dati MPEG}
+\subsubsection{Struttura gerarchica dei dati MPEG}
 
 La codifica MPEG organizza i dati video secondo una struttura gerarchica composta dai seguenti livelli:
 
@@ -638,7 +640,7 @@ La codifica MPEG organizza i dati video secondo una struttura gerarchica compost
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=\textwidth]{images/video_seq_MPEG.png}
+\includegraphics[width=0.65\textwidth]{images/video_seq_MPEG.png}
 \caption{Schema della video sequence secondo lo standard MPEG.}
 \end{figure}
 
@@ -646,6 +648,662 @@ La struttura gerarchica può quindi essere rappresentata come:
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.9\textwidth]{images/gerarchia_MPEG.png}
-\caption{Schema della struttura gerarchica degli elementi MPEG.}
+\includegraphics[width=0.7\textwidth]{images/gerarchia_MPEG.png}
+\caption{Schema dell struttura gerarchica degli elementi MPEG.}
 \end{figure}
+
+\paragraph{Slice}
+
+Una \textbf{slice} è costituita da un numero variabile di \textbf{macroblocchi contigui}. Le slice possono iniziare e terminare in posizioni diverse della picture, purché nel loro insieme coprano l'intera immagine.
+
+Ogni slice viene \textbf{codificata indipendentemente} dalle altre. Questa caratteristica rende la codifica più robusta agli errori: se una slice risulta corrotta, il decoder può interrompere la decodifica della slice corrente e proseguire con quella successiva. In questo modo la \textbf{propagazione dell'errore rimane confinata} alla slice danneggiata.
+
+\paragraph{Quantizzazione}
+
+Nella codifica MPEG, ogni slice può utilizzare un \textbf{fattore di scala di quantizzazione} differente. Questo permette di controllare con maggiore flessibilità il \textbf{bitrate} e il livello di qualità delle diverse regioni della picture.
+
+Sono inoltre utilizzate \textbf{diverse tabelle di quantizzazione} per la codifica \textbf{intra} e \textbf{inter}. In particolare, nel caso di \textbf{intra-coding}, i coefficienti di quantizzazione possono variare tra i diversi macroblocchi.
+
+Questo rappresenta una differenza rispetto a \textbf{H.261}, dove la quantizzazione dei coefficienti DCT utilizza un unico \textit{step\_size} per tutti i coefficienti di un macroblocco.
+
+\subsubsection{MPEG-1 Bidirectional Motion Compensation}
+
+In \textbf{H.261} viene utilizzata esclusivamente la \textbf{forward prediction}: il frame corrente viene predetto a partire da un \textbf{frame precedente}.
+
+Tuttavia, il frame precedente può non essere sufficiente per ottenere una buona stima del movimento. Ad esempio, un oggetto presente nel \textbf{target frame} può essere \textbf{parzialmente occluso} nel frame precedente, rendendo difficile trovare un buon macroblocco corrispondente.
+
+È quindi possibile utilizzare anche un \textbf{frame successivo} come riferimento. In questo caso si parla di \textbf{backward prediction}: il frame target viene predetto a partire da un frame successivo:
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{images/frame_occluso.png}
+\caption{Esempio di occlusione di un oggetto tra due frame consecutivi.}
+\end{figure}
+
+La combinazione di \textbf{forward prediction} e \textbf{backward prediction} permette di utilizzare contemporaneamente informazioni provenienti da frame precedenti e successivi, migliorando la stima del movimento e riducendo l'errore di predizione.
+
+Questa tecnica è alla base dei \textbf{B-frame (Bidirectional frames)} utilizzati in MPEG.
+
+\subsubsection{Tipi di Picture in MPEG}
+
+Lo standard MPEG definisce tre tipi principali di \textbf{Picture}, caratterizzati da diverse modalità di codifica e di predizione:
+
+\begin{itemize}
+
+\item \textbf{Intra Picture (I-Picture)}:
+è codificata utilizzando esclusivamente le informazioni contenute nella picture stessa, sfruttando quindi la sola \textbf{ridondanza spaziale}. La codifica è simile a quella utilizzata dal JPEG. Le I-Picture sono quindi \textbf{indipendenti} dalle altre picture.
+
+\item \textbf{Predicted Picture (P-Picture)}:
+viene codificata mediante \textbf{predizione compensata dal moto} rispetto a una precedente I-Picture o P-Picture. Utilizza quindi la \textbf{forward prediction} per sfruttare la ridondanza temporale.
+
+\item \textbf{Bidirectional Picture (B-Picture)}:
+viene codificata mediante \textbf{predizione compensata dal moto} utilizzando:
+\begin{itemize}
+    \item una picture precedente (\textbf{forward prediction});
+    \item una picture successiva (\textbf{backward prediction});
+    \item oppure entrambe.
+\end{itemize}
+
+\end{itemize}
+
+L'utilizzo della \textbf{backward prediction} richiede che il decoder disponga della picture successiva prima di poter ricostruire la B-Picture. Questo introduce un \textbf{ritardo} nelle applicazioni real-time e rende necessario l'utilizzo di un \textbf{buffer} per memorizzare temporaneamente le picture.
+
+\paragraph{IPB Frames}
+
+La combinazione di \textbf{I-Picture}, \textbf{P-Picture} e \textbf{B-Picture} forma il \textbf{GOP (Group of Pictures)}.
+
+Un esempio di struttura di GOP è:
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{images/IPB_frames.png}
+\caption{Esempio di operazione di codifica in un GOP.}
+\end{figure}
+
+Le \textbf{I-Picture} non dipendono da altre picture, mentre le \textbf{P-Picture} utilizzano la \textbf{forward prediction} e le \textbf{B-Picture} possono utilizzare sia la \textbf{forward prediction} sia la \textbf{backward prediction}.
+
+Il GOP termina normalmente con una \textbf{I-Picture o P-Picture}, che può essere utilizzata come riferimento per le successive picture.
+
+\subparagraph{I-Frame Coding}
+
+L'I-frame viene codificato indipendentemente dalle altre picture, sfruttando la sola \textbf{ridondanza spaziale}. Il video viene rappresentato nello spazio colore \textbf{YCbCr}, tipicamente con sottocampionamento \textbf{4:2:0}.
+
+Per ogni macroblocco vengono considerati i componenti:
+
+\begin{itemize}
+\item quattro blocchi $8\times8$ di luminanza $Y$;
+\item un blocco $8\times8$ di crominanza $Cb$;
+\item un blocco $8\times8$ di crominanza $Cr$.
+\end{itemize}
+
+La codifica dei blocchi segue quindi una procedura analoga a quella JPEG: \textbf{DCT}, quantizzazione, scansione \textbf{Zig-Zag} e codifica entropica:
+\begin{figure}[H]
+\centering
+\includegraphics[width=1.1\textwidth]{images/pipeline_i_frame_coding.png}
+\caption{Pipeline di codifica di un I-frame.}
+\end{figure}
+
+\subparagraph{P-Frame Coding}
+
+La \textbf{P-Picture} viene codificata mediante \textbf{forward motion compensation}, utilizzando una precedente I-Picture o P-Picture come riferimento.
+
+Per ogni macroblocco vengono determinati:
+
+\begin{itemize}
+\item il \textbf{Motion Vector}, che descrive lo spostamento del macroblocco;
+\item l'\textbf{errore di predizione}, ottenuto come differenza tra la picture target e quella predetta.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.\textwidth]{images/pipeline_p_frame_coding.png}
+\caption{Pipeline d codifica di un P-frame.}
+\end{figure}
+
+\subparagraph{B-Frame Coding}
+
+La \textbf{B-Picture} utilizza la \textbf{bidirectional motion compensation}. Per ogni macroblocco vengono quindi considerate due possibili predizioni:
+
+\begin{itemize}
+\item \textbf{forward prediction}, ottenuta da una picture precedente;
+\item \textbf{backward prediction}, ottenuta da una picture successiva.
+\end{itemize}
+
+Di conseguenza, per ogni macroblocco possono essere calcolati \textbf{due vettori di moto}, uno per ciascuna direzione.
+
+Se entrambe le predizioni forniscono un buon matching, viene utilizzata una \textbf{media delle due predizioni} per ottenere una stima più accurata del macroblocco target:
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{images/pipeline_b_frame_coding.png}\caption{Pipeline di codifica di un B-frame.}
+\end{figure}
+
+\paragraph{Modalità di codifica dei macroblocchi}
+
+Non tutti i macroblocchi vengono necessariamente codificati allo stesso modo. L'\textbf{encoder} sceglie, per ciascun macroblocco, la modalità di codifica più adatta in funzione dell'informazione contenuta e dell'entità dell'\textbf{errore di predizione}.
+
+\begin{itemize}
+
+\item \textbf{I-Picture}: tutti i macroblocchi sono codificati in modalità \textbf{Intra-Coded}, poiché non viene utilizzata la predizione temporale. L'encoder può inoltre modificare la \textbf{matrice di quantizzazione} tra i diversi macroblocchi:
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{images/intra_block.png}
+\caption{Macroblocco intra-codificato in una I-picture.}
+\end{figure}
+\item \textbf{P-Picture}: normalmente i macroblocchi vengono codificati mediante \textbf{motion compensation} rispetto a una precedente I- o P-Picture. Se la predizione non risulta conveniente, il macroblocco può essere codificato in modalità \textbf{Intra-Coded}:
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{images/intra_p_block.png}
+\caption{Macroblocco intra-codificato in una P-picture.}
+\end{figure}
+
+\item \textbf{B-Picture}: ogni macroblocco può essere predetto utilizzando:
+\begin{itemize}
+    \item la \textbf{past reference picture} (forward prediction);
+    \item la \textbf{future reference picture} (backward prediction);
+    \item una \textbf{interpolazione} delle due predizioni.
+\end{itemize}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{images/intra_p_p_p_block.png}
+\caption{Macroblocco intra-codificato in una B-picture.}
+\end{figure}
+\end{itemize}
+
+La scelta della modalità di codifica viene effettuata dall'\textbf{encoder} valutando principalmente l'entità del \textbf{prediction error}: viene scelta la modalità che consente di rappresentare il macroblocco con il minor numero di dati, mantenendo la qualità desiderata.
+
+\subsubsection{Formati MPEG}
+Analizziamo più nel dettaglio i principali standard MPEG, evidenziandone le caratteristiche e le applicazioni.
+
+\paragraph{MPEG-1: performance}
+
+In MPEG-1, il rapporto di compressione degli \textbf{I-frame} è generalmente inferiore rispetto a quello dei \textbf{P-frame} e dei \textbf{B-frame}, poiché gli I-frame sfruttano solamente la \textbf{ridondanza spaziale}.
+
+I \textbf{B-frame} possono invece raggiungere rapporti di compressione maggiori grazie alla \textbf{predizione bidirezionale}. Inoltre, generalmente viene assegnata loro una priorità inferiore in termini di qualità, permettendo una quantizzazione più aggressiva.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\begin{tabular}{ccc}
+\textbf{Tipo} & \textbf{Dimensione} & \textbf{Compressione} \\
+\hline
+I & 18 kB & 7:1 \\
+P & 6 kB & 20:1 \\
+B & 2.5 kB & 50:1 \\
+\textbf{Media} & \textbf{4.8 kB} & \textbf{27:1}
+\end{tabular}
+\end{table}
+
+\paragraph{MPEG-2}
+
+\textbf{MPEG-2} rappresenta un'evoluzione di MPEG-1. La struttura di base della codifica e dello stream video rimane simile, ma MPEG-2 è stato progettato per supportare \textbf{video di qualità superiore} e \textbf{bitrate maggiori}, tipicamente superiori a $4$ Mbps e fino a circa $60$ Mbps.
+
+Durante il suo sviluppo si è dimostrato adatto anche all'\textbf{HDTV}, rendendo di fatto non necessario lo sviluppo di MPEG-3, inizialmente concepito proprio per la televisione ad alta definizione.
+
+Le principali differenze rispetto a MPEG-1 sono:
+
+\begin{itemize}
+\item presenza di diversi \textbf{profili e livelli}, che permettono una maggiore scalabilità e flessibilità;
+\item supporto sia al \textbf{video interlacciato} sia al \textbf{video progressivo};
+\item estensioni della \textbf{struttura dei dati};
+\item supporto a diversi frame rate:
+\(    23.98,\ 24,\ 25,\ 29.97,\ 30,\ 50,\ 59.94,\ 60\ \text{fps};
+   \)
+\item supporto al sottocampionamento cromatico \textbf{4:2:2} e \textbf{4:4:4}, oltre al 4:2:0.
+\end{itemize}
+
+\paragraph{Profili e livelli}
+
+MPEG-2 definisce diversi \textbf{profili} e \textbf{livelli}, destinati a differenti applicazioni e caratteristiche del video, come video-conferenza, video scalabile e HDTV.
+
+I \textbf{profili} definiscono principalmente le funzionalità e le modalità di codifica disponibili, mentre i \textbf{livelli} definiscono vincoli quantitativi, come risoluzione, bitrate e capacità di elaborazione:
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{images/profili_e_livelli.png}
+\caption{Profili e livelli definiti in MPEG-2.}
+\end{figure}
+
+Questa organizzazione permette di ottenere una maggiore \textbf{flessibilità} rispetto ai diversi formati e requisiti applicativi.
+
+\paragraph{Video interlacciato: MPEG-2}
+
+Nel \textbf{video interlacciato}, un quadro (\textit{frame}) è formato da due \textbf{semi-quadri}, detti \textit{field}:
+
+\begin{itemize}
+\item \textbf{Top Field};
+\item \textbf{Bottom Field}.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{images/interlacciamento_MPEG2.png}
+\caption{Diagramma di interlacciamento in MPEG-2.}
+\end{figure}
+In MPEG-2 ciascun field può essere trattato come una \textbf{picture-field}, sulla quale può essere applicata la compensazione di moto.
+
+Si distinguono principalmente due modalità:
+
+\begin{enumerate}
+\item \textbf{Frame Prediction}: la predizione viene effettuata considerando la frame-picture nel suo complesso. È analoga alla predizione utilizzata in MPEG-1 per P-frame e B-frame.
+
+\item \textbf{Field Prediction}: la predizione viene effettuata separatamente sui field. I macroblocchi hanno dimensione $16\times16$ pixel e la compensazione di moto viene effettuata considerando le informazioni appartenenti ai singoli field.
+
+\end{enumerate}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.5\textwidth]{images/MS_coding.png}
+\caption{Diagramma di frame prediction in MPEG-2.}
+\end{figure}
+
+\paragraph{Scansione dei coefficienti DCT}
+
+La DCT viene applicata a blocchi $8\times8$ anche in MPEG-2. Nel caso di video interlacciato, però, righe consecutive dell'immagine possono appartenere a \textbf{field differenti}. Di conseguenza, la correlazione verticale tra righe consecutive può diminuire.
+
+In questo caso, le componenti DCT associate alle \textbf{alte frequenze verticali} possono assumere valori più elevati e devono essere considerate opportunamente durante la scansione dei coefficienti.
+
+MPEG-1 utilizza obbligatoriamente la scansione \textbf{Zig-Zag}, mentre MPEG-2 permette due modalità:
+
+\begin{itemize}
+\item \textbf{Zig-Zag Scan}: obbligatoria in MPEG-1 e opzionale in MPEG-2;
+\item \textbf{Alternate Scan}: non ammessa in MPEG-1 e opzionale in MPEG-2.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{images/zigzag_vs_alternativ.png}
+\caption{Confronto tra Zig-Zag e Alternate Scan in MPEG-2.}
+\end{figure}
+
+L'\textbf{Alternate Scan} è particolarmente utile nel caso di video interlacciato, poiché tiene maggiormente conto della distribuzione delle componenti ad alta frequenza verticale.
+
+La presenza di molti coefficienti nulli nelle alte frequenze rende efficace la successiva \textbf{codifica entropica}.
+
+\paragraph{MPEG-2: scalabilità}
+
+MPEG-2 supporta la \textbf{codifica scalabile}, nella quale il contenuto viene suddiviso in un \textbf{layer base} e uno o più \textbf{enhancement layer}.
+
+Il \textbf{base layer} può essere codificato, trasmesso e decodificato indipendentemente, fornendo una qualità video di base. Gli \textbf{enhancement layer} dipendono invece dal base layer e permettono di migliorare progressivamente la qualità del video.
+
+La scalabilità è particolarmente utile quando il contenuto deve essere trasmesso attraverso reti con:
+
+\begin{itemize}
+\item bitrate differenti;
+\item condizioni di trasmissione variabili;
+\item differenti capacità dei dispositivi di ricezione.
+\end{itemize}
+
+MPEG-2 definisce cinque modalità principali di scalabilità:
+
+\begin{enumerate}
+\item \textbf{Scalabilità SNR};
+\item \textbf{Scalabilità spaziale};
+\item \textbf{Scalabilità temporale};
+\item \textbf{Scalabilità ibrida};
+\item \textbf{Partizionamento dei dati}.
+\end{enumerate}
+
+\subparagraph{Scalabilità SNR}
+
+Nella \textbf{scalabilità SNR (Signal-to-Noise Ratio)}, i diversi layer si distinguono per la qualità della quantizzazione.
+
+Il \textbf{base layer} utilizza una quantizzazione più grossolana, ottenendo una qualità inferiore. La differenza tra i coefficienti DCT originali e quelli quantizzati grossolanamente viene codificata come \textbf{DCT coefficient refinement}.
+
+L'enhancement layer permette quindi di ottenere una quantizzazione più fine aggiungendo il \textbf{refinement} ai coefficienti del base layer, migliorando la qualità dell'immagine.
+
+\subparagraph{Scalabilità spaziale}
+
+Nella \textbf{scalabilità spaziale}, le informazioni vengono suddivise in due livelli:
+
+\begin{itemize}
+\item il \textbf{base layer} contiene i dati relativi a immagini a risoluzione inferiore;
+\item l'\textbf{enhancement layer} contiene le informazioni necessarie per ricostruire l'immagine a una risoluzione superiore.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.4\textwidth]{images/scalabilità_spaziale.png}
+\footnotesize
+\caption{Diagramma di scalabilità spaziale in MPEG-2.}
+\end{figure}
+
+In questo modo è possibile ottenere una versione a \textbf{bassa risoluzione} utilizzando solamente il base layer oppure una versione a \textbf{risoluzione maggiore} utilizzando anche l'enhancement layer.
+
+\subparagraph{Scalabilità temporale}
+
+Nella \textbf{scalabilità temporale}, le informazioni vengono separate in base alla loro dimensione temporale.
+
+Il \textbf{base layer} permette di ricostruire il video con un frame rate inferiore, mentre gli \textbf{enhancement layer} aggiungono ulteriori frame, permettendo di ottenere un frame rate maggiore.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.4\textwidth]{images/scalabilità_termporale.png}
+\caption{Diagramma di scalabilità temporale in MPEG-2.}
+\end{figure}
+
+\subparagraph{Scalabilità ibrida}
+
+La \textbf{scalabilità ibrida} combina due delle tre modalità precedenti:
+
+\begin{enumerate}
+\item spaziale + temporale;
+\item SNR + spaziale;
+\item SNR + temporale.
+\end{enumerate}
+
+In generale, la combinazione di due modalità di scalabilità può portare alla presenza di \textbf{tre livelli} di codifica.
+
+\subparagraph{Partizionamento dei dati}
+
+Nel \textbf{partizionamento dei dati}, i coefficienti DCT quantizzati vengono suddivisi in differenti partizioni in funzione della loro importanza.
+
+In particolare:
+
+\begin{itemize}
+\item la \textbf{partizione base} contiene i coefficienti DCT relativi alle \textbf{basse frequenze};
+\item la \textbf{partizione successiva} contiene i coefficienti relativi alle \textbf{alte frequenze}.
+\end{itemize}
+
+In caso di trasmissione incompleta, la ricezione della sola partizione base permette quindi di ottenere comunque una ricostruzione del video, sebbene con qualità inferiore.
+
+\subsubsection{MPEG-4}
+
+\textbf{MPEG-4} pone particolare attenzione all'\textbf{interattività} e alla gestione dei contenuti multimediali come insieme di oggetti distinti.
+
+I principali obiettivi sono:
+
+\begin{itemize}
+\item \textbf{Interattività basata sui contenuti}:
+accesso e organizzazione dei dati, manipolazione ed editing e gestione di scene ibride composte da elementi naturali e sintetizzati;
+
+\item \textbf{efficienza di compressione};
+
+\item \textbf{accesso universale}:
+robustezza agli errori per la trasmissione su reti con affidabilità limitata e codifica con qualità adattativa.
+
+
+\end{itemize}
+
+\paragraph{Codifica basata su oggetti}
+
+MPEG-4 si differenzia dagli standard precedenti perché adotta una \textbf{codifica basata su oggetti} (\textit{Video Object}).
+
+Un contenuto multimediale può essere composto da diversi tipi di oggetti, ad esempio:
+
+\begin{itemize}
+\item video;
+\item audio;
+\item testo;
+\item elementi 2D e 3D;
+\item dati interattivi.
+\end{itemize}
+
+Ogni oggetto può essere codificato e trasmesso tramite uno \textbf{stream separato}. Gli stream vengono successivamente decodificati e ricomposti per ottenere la scena originale.
+
+Questo approccio permette di assegnare \textbf{qualità e modalità di codifica differenti} ai diversi oggetti, utilizzando il metodo più adatto alla loro tipologia.
+
+A differenza di MPEG-1 e MPEG-2, caratterizzati principalmente da una codifica \textbf{frame-based}, MPEG-4 utilizza una codifica \textbf{Video Object-based}. La compensazione di moto può quindi essere effettuata considerando il \textbf{movimento degli oggetti} e non solamente quello dei singoli macroblocchi.
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{images/codifica_oggetti.png}
+\footnotesize
+\caption{Codifica basata su oggetti in MPEG-4.}
+\end{figure}
+
+
+
+\paragraph{Video Object Plane}
+
+Un oggetto video viene rappresentato tramite un \textbf{Video Object Plane (VOP)}, che rappresenta l'istanza di un oggetto video in un determinato istante temporale.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{images/VOP.png}
+\footnotesize
+\caption{Video Object Plane in MPEG-4.}
+\end{figure}
+
+\paragraph{Composizione della scena}
+
+Una scena MPEG-4 può essere composta da diversi oggetti, ad esempio:
+
+\begin{itemize}
+\item audio;
+\item video in primo piano (\textit{foreground});
+\item video di sfondo (\textit{background});
+\item oggetti precodificati o sintetizzati.
+\end{itemize}
+
+Gli oggetti vengono codificati \textbf{indipendentemente} mediante encoder dedicati. Successivamente, gli stream risultanti vengono combinati mediante \textbf{multiplexing e sincronizzazione} per ottenere lo stream MPEG-4:
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]{images/composizione_scena.png}
+\footnotesize
+\caption{Composizione della scena in MPEG-4.}
+\end{figure}
+
+In ricezione, lo stream viene separato mediante \textbf{demultiplexing}; i singoli oggetti vengono quindi decodificati e infine ricomposti dal \textbf{compositor} secondo le informazioni contenute nella descrizione della scena:
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]{images/riproduzione_scena.png}
+\footnotesize
+\caption{Riproduzione della scena in MPEG-4.}
+\end{figure}
+
+\paragraph{Descrizione degli oggetti e sincronizzazione}
+
+Una presentazione MPEG-4 può quindi essere costituita da molteplici oggetti audio e video trasportati attraverso diversi stream.
+
+Gli oggetti sono identificati e gestiti tramite gli \textbf{Object Descriptor (OD)}. Le relazioni tra gli oggetti sono definite mediante una \textbf{scene description}, espressa tramite il linguaggio \textbf{BIFS} (\textit{Binary Format for Scenes}).
+
+La scene description contiene informazioni relative a:
+
+\begin{itemize}
+\item posizione degli oggetti nella scena;
+\item relazioni spaziali e temporali;
+\item composizione della scena;
+\item comportamento degli oggetti in risposta alle azioni dell'utente.
+\end{itemize}
+
+Il BIFS permette quindi non solo di descrivere la scena, ma anche di gestire la \textbf{composizione, manipolazione, indicizzazione e interazione} con i contenuti.
+
+\paragraph{Composizione ed effetti speciali}
+
+La descrizione della scena permette di realizzare effetti e comportamenti interattivi, ad esempio:
+
+\begin{itemize}
+\item \textbf{fading} tra sequenze video;
+\item modifica della composizione della scena;
+\item comportamenti condizionati alle azioni dell'utente (\textit{conditional behaviour}).
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{images/composizione.png}
+\footnotesize\caption{Esempio di composizione della scena in MPEG-4.}
+\end{figure}
+
+\paragraph{MPEG-4: 3D Model-Based Coding}
+
+MPEG-4 definisce anche modelli 3D, basati su concetti derivati da \textbf{VRML}, per rappresentare oggetti particolarmente frequenti nei contenuti multimediali, come:
+
+\begin{itemize}
+\item \textbf{face objects};
+\item \textbf{body objects}.
+\end{itemize}
+
+Le superfici dei modelli possono essere arricchite con \textbf{texture} e informazioni relative alle \textbf{ombre}, permettendo di ricostruire e animare oggetti tridimensionali.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{images/MPEG_3D.png}
+\footnotesize
+\caption{Esempio di modello 3D in MPEG-4.}
+\end{figure}
+
+Le principali applicazioni comprendono:
+
+\begin{itemize}
+\item \textbf{teleconferenza};
+\item \textbf{interfacce uomo-macchina};
+\item \textbf{videogiochi};
+\item \textbf{e-commerce}.
+\end{itemize}
+
+\subsubsection{Comparazione dei diversi formati}
+Compariamo ora le principali caratteristiche dei diversi standard MPEG, evidenziandone le differenze in termini di efficienza di compressione, qualità video e applicazioni.
+\paragraph{Algoritmo di Deblocking}
+
+L'\textbf{algoritmo di deblocking} riduce gli \textbf{artefatti a blocchi} introdotti dalla quantizzazione. Il filtro analizza i bordi tra blocchi adiacenti e, quando la discontinuità è riconosciuta come un artefatto, modifica i pixel vicini al bordo per rendere la transizione più uniforme, preservando per quanto possibile i \textbf{bordi reali} dell'immagine:
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{images/deblocking.png}
+\footnotesize
+\caption{Esempio di applicazione dell'algoritmo di deblocking.}
+\end{figure}
+
+\paragraph{Comparazione dei diversi formati MPEG}
+
+Riportiamo di seguito una tabella comparativa dei principali standard MPEG, evidenziandone le caratteristiche principali:
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{images/parametri_codecs.png}
+\footnotesize
+\caption{Parametri dei diversi formati di codifica video.}
+\end{figure}
+
+
+\paragraph{Comparazione delle performance di compressione dei diversi formati}
+Riportiamo di seguito una tabella comparativa delle performance di compressione dei diversi formati:
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{images/compression_ratio.png}
+\footnotesize
+\caption{Performance di compressione dei diversi formati di codifica video.}
+\end{figure}
+
+\paragraph{Comparazione delle features principali dei diversi formati}
+Riportiamo di seguito un'altra tabella comparativa, evidenziando le principali features dei diversi formati di codifica video:
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth, trim=8 0 10 0, clip]{images/features.png}
+\footnotesize\caption{Features dei diversi formati di codifica video.}
+\end{figure}
+
+
+\paragraph{Comprazione componenti dei diversi formati}
+Riportiamo di seguito una tabella comparativa dei diversi formati MPEG, evidenziando le principali caratteristiche relative alla compressione delle componenti video:
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{images/componenti.png}
+\footnotesize
+\caption{Componenti dei diversi formati di codifica video.}
+\end{figure}
+
+\subsubsection{MPEG-7}
+
+\textbf{MPEG-7} definisce gli strumenti per descrivere il \textbf{contenuto audiovisivo} dei dati multimediali, permettendo di \textbf{identificare, filtrare e recuperare} le informazioni rilevanti e di favorire l'interoperabilità tra sistemi e applicazioni.
+
+\paragraph{MPEG-4 $\leftrightarrow$ MPEG-7}
+
+\textbf{MPEG-4} rappresenta il contenuto mediante \textbf{oggetti}, mentre \textbf{MPEG-7} definisce come tali oggetti possono essere \textbf{descritti, strutturati e messi in relazione} tra loro.
+
+In particolare, MPEG-7 definisce la \textbf{sintassi} delle descrizioni e la loro \textbf{semantica}, cioè il significato e le relazioni tra gli oggetti.
+
+\paragraph{Elementi base di MPEG-7}
+
+\begin{itemize}
+\item \textbf{Descriptor (D)}: descrive una caratteristica di un contenuto;
+\item \textbf{Description Scheme (DS)}: definisce la struttura e le relazioni tra più descrittori;
+\item \textbf{Description}: insieme organizzato di descrittori e description scheme;
+\item \textbf{Description Definition Language (DDL)}: linguaggio utilizzato per definire descrittori e description scheme.
+\end{itemize}
+
+\paragraph{Descriptor}
+
+Un \textbf{Descriptor (D)} è una rappresentazione di una \textbf{Feature} e descrive caratteristiche, generalmente di basso livello, di un contenuto visivo o audio, come \textbf{colore, texture e spettro}.
+
+Un Descriptor può essere:
+\begin{itemize}
+\item \textbf{atomico}, se rappresenta una singola caratteristica;
+\item \textbf{composito}, se combina più Descriptor.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{images/color_descriptor.png}
+    \caption{Esempio di color descriptor}
+\end{figure}
+
+Per una stessa Feature possono esistere \textbf{diversi Descriptor}, che possono essere estratti automaticamente o semi-automaticamente:
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{images/tipi_descrittori.png}
+    \caption{Esempi di diversi tipi di descrittori per la stessa Feature.}
+\end{figure}
+
+Il \textbf{Descriptor Value} è una specifica istanza di un Descriptor.
+
+\paragraph{Description Scheme}
+
+Il \textbf{Description Scheme (DS)} specifica la \textbf{struttura e le relazioni tra i Descriptor}.
+
+Ad esempio, nella segmentazione di un video contenente tre oggetti in movimento, il Description Scheme definisce quali Feature descrivere e le relazioni tra gli oggetti, come \textbf{relazioni spaziali e temporali} e informazioni relative al \textbf{movimento}:
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{images/schema_descrittore.png}
+    \caption{Schema di un Description Scheme su un video.}
+\end{figure}
+
+Un ulteriore esempio può essere fatto su un'immagine segmentata in più regioni, ciascuna caratterizzata da un colore predominante. Il Description Scheme definisce le relazioni spaziali tra le regioni e le caratteristiche di ciascuna regione:
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{images/descriptor_scheme.png}
+    \caption{Schema di un Description Scheme su un'immagine.}
+\end{figure}
+
+\paragraph{MPEG-7: Description}
+
+La \textbf{Description} è l'insieme organizzato di \textbf{Descriptor} e \textbf{Description Scheme} utilizzato per descrivere il contenuto audiovisivo.
+
+Permette di rappresentare caratteristiche e informazioni di livello più elevato, come \textbf{regioni, segmenti ed eventi}, e di descrivere le \textbf{relazioni} tra diversi Descriptor e Description Scheme.
+
+La Description permette quindi di modellare il contenuto audiovisivo sia dal punto di vista della \textbf{struttura} sia dal punto di vista della \textbf{semantica}.
+
+In forma semplificata:
+
+\begin{equation}
+\text{Description} =
+\text{Description Scheme} + \text{Descriptor Values}
+\end{equation}
+
+dove i \textbf{Descriptor Values} rappresentano i valori concreti dei Descriptor applicati al contenuto.
+
+\paragraph{MPEG-7: Description Definition Language (DDL)}
+
+Il \textbf{Description Definition Language (DDL)} è il linguaggio utilizzato per definire e creare nuovi \textbf{Descriptor} e \textbf{Description Scheme}.
+
+Il DDL:
+
+\begin{itemize}
+\item fornisce una serie di \textbf{costrutti predefiniti};
+\item permette di \textbf{estendere e modificare} i Description Scheme esistenti;
+\item consente di creare nuovi costrutti oppure di \textbf{derivarli} da quelli esistenti;
+\item è basato su \textbf{XML (Extensible Markup Language)}, estendendone le possibilità per rappresentare le informazioni necessarie a MPEG-7.
+\end{itemize}
+
+\paragraph{MPEG-21}
+
+\textbf{MPEG-21} definisce un \textbf{framework uniforme} per la gestione dei contenuti multimediali durante il loro ciclo di vita.
+
+In particolare, si occupa della:
+
+\begin{itemize}
+\item \textbf{definizione} dei contenuti;
+\item \textbf{identificazione};
+\item \textbf{descrizione};
+\item \textbf{gestione};
+\item \textbf{protezione} dei dati multimediali.
+\end{itemize}
