@@ -142,7 +142,7 @@ Per ogni macroblocco del \textbf{Target Frame} si cerca, all'interno di una \tex
 
 Il \textbf{Motion Vector (MV)} rappresenta quindi il \textbf{disallineamento spaziale} tra la posizione del macroblocco nel Target Frame e la posizione del macroblocco corrispondente nel Reference Frame.
 
-\subsubsection{Frame di predizione}
+\subsubsection{Frame predetto e residuo di predizione}
 
 L'encoder calcola la differenza tra il \textbf{Target Frame} $F(n)$ e il \textbf{frame predetto} $M(n)$, ottenuto tramite la \textbf{compensazione del moto (MC)}:
 
@@ -332,7 +332,7 @@ Lo spostamento può essere espresso con diverse precisioni, ad esempio:
 
 È possibile utilizzare anche altre misure di errore, come il \textbf{Mean Square Error (MSE)}.
 
-\subsubsection{Ricerca esaustiva}
+\subsubsection{Metodi di ricerca del vettore di moto}
 
 Il metodo più semplice per effettuare il Block Matching è la \textbf{ricerca esaustiva}. Vengono considerati \textbf{sequenzialmente tutti gli spostamenti possibili} all'interno della finestra di ricerca e, per ciascuno, viene calcolata la misura di errore.
 
@@ -420,7 +420,7 @@ Le due organizzazioni hanno lavorato per lo più separatamente, ma in alcuni cas
 
 L'\textbf{H.265/HEVC} è stato standardizzato nel periodo \textbf{2013--2015}
 
-\subsubsection{Standard H-261, H-264 e MPEG}
+\subsubsection{Confronto tra gli standard H.261, H.264 e MPEG}
 Si riporta una tabella che confronta le principali caratteristiche degli standard H.261, H.264 e MPEG:
 \begin{figure}[H]
 \centering
@@ -531,11 +531,11 @@ dove
 
 Questa quantizzazione introduce la componente \textbf{lossy} della compressione: alcuni dettagli dell'immagine vengono persi per ottenere una maggiore riduzione della quantità di dati.
 
-\subsubsection{MPEG}
+\subsubsection{MPEG (Moving Picture Experts Group)}
 
 \textbf{MPEG} (\textit{Moving Picture Experts Group}) è un gruppo di esperti nato nell'ambito dell'\textbf{ISO} per lo sviluppo di tecnologie e standard per la codifica compressa di informazioni audio e video digitali.
 
-\subsection{MPEG}
+\subsubsection{Famiglia e codifica degli standard MPEG}
 
 MPEG non identifica un singolo standard, ma una \textbf{famiglia di standard}:
 
@@ -551,7 +551,7 @@ MPEG non identifica un singolo standard, ma una \textbf{famiglia di standard}:
 
 Gli standard MPEG definiscono principalmente il \textbf{bitstream} prodotto dall'encoder e il formato che deve essere interpretato dal decoder. Gli algoritmi utilizzati dall'\textbf{encoder} sono invece lasciati in larga parte alla scelta dei produttori, consentendo di sviluppare implementazioni proprietarie e ottimizzate.
 
-\subsubsection{Codifica e decodica negli standard MPEG-X}
+\subsubsection{Principali standard MPEG}
 
 \paragraph{MPEG-1}
 
@@ -1193,7 +1193,7 @@ Riportiamo di seguito un'altra tabella comparativa, evidenziando le principali f
 \end{figure}
 
 
-\paragraph{Comprazione componenti dei diversi formati}
+\paragraph{Comparazione delle componenti dei diversi formati}
 Riportiamo di seguito una tabella comparativa dei diversi formati MPEG, evidenziando le principali caratteristiche relative alla compressione delle componenti video:
 \begin{figure}[H]
 \centering
@@ -1294,7 +1294,7 @@ Il DDL:
 \item è basato su \textbf{XML (Extensible Markup Language)}, estendendone le possibilità per rappresentare le informazioni necessarie a MPEG-7.
 \end{itemize}
 
-\paragraph{MPEG-21}
+\subsubsection{MPEG-21}
 
 \textbf{MPEG-21} definisce un \textbf{framework uniforme} per la gestione dei contenuti multimediali durante il loro ciclo di vita.
 

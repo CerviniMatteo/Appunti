@@ -1,5 +1,5 @@
 # Fdb version 4
-["pdflatex"] 1788785519.40428 "c:/Users/matte/Documents/Magistrale/Triennale/Terzo Anno/Elaborazione di segnali per sistemi intelligenti/lezione/main.tex" "main.pdf" "main" 1788785549.93281 0
+["pdflatex"] 1788786359.10577 "c:/Users/matte/Documents/Magistrale/Triennale/Terzo Anno/Elaborazione di segnali per sistemi intelligenti/lezione/main.tex" "main.pdf" "main" 1788786391.04131 0
   "Audio.tex" 1788274321 48253 8408a79d19a4dc4d6b985f2ed069dcfc ""
   "C:/Users/matte/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map" 1788544732 81088 29d6fa367ac022d1b69251d68c0742e6 ""
   "C:/Users/matte/AppData/Local/MiKTeX/miktex/data/le/pdftex/pdflatex.fmt" 1777568151 13350272 bc0c1cc9caf4057c7ef93ad917b0ff34 ""
@@ -296,7 +296,7 @@
   "Compressione.tex" 1788458525 62987 4c1f332835236893d14dbbb78648b7f5 ""
   "Compressione_analisi_qualità.tex" 1788638649 25800 15ce67208458a607e91bd63e512a999c ""
   "Compressione_audio.tex" 1788785488 20107 6bfe819845eaa74444ad65f543979a0f ""
-  "Compressione_video.tex" 1788726918 60422 3f1db5dc8d664c0b751354685fd28827 ""
+  "Compressione_video.tex" 1788786326 60542 64088c1a4afe878c6334b6dfa2330fb8 ""
   "Convoluzione.tex" 1787944650 16233 b0c18279543622b41ce79b30e0891866 ""
   "DCT_e_wavelet.tex" 1788548157 62731 8d83dc9b54efabe427f23fb28806e28f ""
   "Equazioni_alle_differenze.tex" 1787944650 30916 70f237bd66e4f350e46a80322ed640bf ""
@@ -769,10 +769,10 @@
   "images/wavelet_2D.png" 1788542307 166308 090beec12bdd9a693d9372cfa91855b8 ""
   "images/z.png" 1787944652 43158 06899bb5871c70bc5349612e7dd121c9 ""
   "images/zigzag_vs_alternativ.png" 1788721962 114969 fb41d6e8ffc64ad394440047a2c8d70f ""
-  "main.aux" 1788785548 224324 d20685541b809fb8194eae9c937c952b "pdflatex"
-  "main.out" 1788785548 163106 7d270374bd17d929bf1edb46134806b5 "pdflatex"
+  "main.aux" 1788786389 224493 d34a256f0ceac13ca516a7618aaf412c "pdflatex"
+  "main.out" 1788786389 163776 70bd6ada118748eb290b706808ea0e0b "pdflatex"
   "main.tex" 1788726918 2911 d3489f87e133e5b8ead8f5ffc01af420 ""
-  "main.toc" 1788785548 77089 99bd9ed4907b502b6aea7692c5105f57 "pdflatex"
+  "main.toc" 1788786389 77258 74a324c8dc06020fdcbac25df2767118 "pdflatex"
   (generated)
   "main.aux"
   "main.log"
