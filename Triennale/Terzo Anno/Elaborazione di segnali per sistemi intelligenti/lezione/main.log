@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.2) (preloaded format=pdflatex 2026.4.30)  7 SEP 2026 14:38
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.2) (preloaded format=pdflatex 2026.4.30)  7 SEP 2026 14:51
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -4163,69 +4163,65 @@ Package pdftex.def Info: images/mascheramento_freq.png  used on input line 136.
 File: images/3_mask_tone.png Graphic file (type png)
 <use images/3_mask_tone.png>
 Package pdftex.def Info: images/3_mask_tone.png  used on input line 147.
-(pdftex.def)             Requested size: 295.90588pt x 152.25256pt.
+(pdftex.def)             Requested size: 227.62206pt x 117.11844pt.
  [516 <./images/mascheramento_freq.png>]
-File: images/3_mask_tone.png Graphic file (type png)
-<use images/3_mask_tone.png>
-Package pdftex.def Info: images/3_mask_tone.png  used on input line 153.
-(pdftex.def)             Requested size: 295.90588pt x 152.25256pt.
 <images/tono_mascheramento.png, id=8418, 454.69875pt x 288.3272pt>
 File: images/tono_mascheramento.png Graphic file (type png)
 <use images/tono_mascheramento.png>
-Package pdftex.def Info: images/tono_mascheramento.png  used on input line 160.
-(pdftex.def)             Requested size: 273.14923pt x 173.20882pt.
- [517 <./images/3_mask_tone.png> <./images/tono_mascheramento.png>]
-<images/bande_critiche.png, id=8429, 511.15968pt x 190.46156pt>
+Package pdftex.def Info: images/tono_mascheramento.png  used on input line 155.
+(pdftex.def)             Requested size: 227.62206pt x 144.33922pt.
+<images/bande_critiche.png, id=8419, 511.15968pt x 190.46156pt>
 File: images/bande_critiche.png Graphic file (type png)
 <use images/bande_critiche.png>
-Package pdftex.def Info: images/bande_critiche.png  used on input line 171.
-(pdftex.def)             Requested size: 318.66948pt x 118.73883pt.
-<images/mascheramento_temp.png, id=8430, 632.3625pt x 246.9225pt>
+Package pdftex.def Info: images/bande_critiche.png  used on input line 166.
+(pdftex.def)             Requested size: 273.14923pt x 101.7753pt.
+ [517 <./images/3_mask_tone.png> <./images/tono_mascheramento.png> <./images/bande_critiche.png>]
+<images/mascheramento_temp.png, id=8431, 632.3625pt x 246.9225pt>
 File: images/mascheramento_temp.png Graphic file (type png)
 <use images/mascheramento_temp.png>
-Package pdftex.def Info: images/mascheramento_temp.png  used on input line 196.
+Package pdftex.def Info: images/mascheramento_temp.png  used on input line 191.
 (pdftex.def)             Requested size: 318.66948pt x 124.433pt.
- [518 <./images/bande_critiche.png>]
-<images/delay_time.png, id=8437, 653.44125pt x 282.30469pt>
+<images/delay_time.png, id=8432, 653.44125pt x 282.30469pt>
 File: images/delay_time.png Graphic file (type png)
 <use images/delay_time.png>
-Package pdftex.def Info: images/delay_time.png  used on input line 210.
+Package pdftex.def Info: images/delay_time.png  used on input line 205.
 (pdftex.def)             Requested size: 318.66948pt x 137.67143pt.
-<images/masking_temporale.png, id=8438, 642.14906pt x 429.10312pt>
+ [518 <./images/mascheramento_temp.png>]
+<images/masking_temporale.png, id=8439, 642.14906pt x 429.10312pt>
 File: images/masking_temporale.png Graphic file (type png)
 <use images/masking_temporale.png>
-Package pdftex.def Info: images/masking_temporale.png  used on input line 222.
+Package pdftex.def Info: images/masking_temporale.png  used on input line 217.
 (pdftex.def)             Requested size: 364.19667pt x 243.37346pt.
- [519 <./images/mascheramento_temp.png> <./images/delay_time.png>] [520 <./images/masking_temporale.png>]
-<images/audio_MPEG.png, id=8454, 496.85625pt x 204.765pt>
+ [519 <./images/delay_time.png> <./images/masking_temporale.png>]
+<images/audio_MPEG.png, id=8448, 496.85625pt x 204.765pt>
 File: images/audio_MPEG.png Graphic file (type png)
 <use images/audio_MPEG.png>
-Package pdftex.def Info: images/audio_MPEG.png  used on input line 260.
-(pdftex.def)             Requested size: 318.66948pt x 131.33034pt.
-<images/MPEG_coding_alg.png, id=8455, 635.37375pt x 158.09062pt>
+Package pdftex.def Info: images/audio_MPEG.png  used on input line 255.
+(pdftex.def)             Requested size: 341.43307pt x 140.71309pt.
+ [520 <./images/audio_MPEG.png>]
+<images/MPEG_coding_alg.png, id=8458, 635.37375pt x 158.09062pt>
 File: images/MPEG_coding_alg.png Graphic file (type png)
 <use images/MPEG_coding_alg.png>
-Package pdftex.def Info: images/MPEG_coding_alg.png  used on input line 278.
-(pdftex.def)             Requested size: 455.24411pt x 113.27515pt.
- [521 <./images/audio_MPEG.png>]
-<images/specifiche_codifica.png, id=8469, 518.6878pt x 283.0575pt>
+Package pdftex.def Info: images/MPEG_coding_alg.png  used on input line 273.
+(pdftex.def)             Requested size: 364.19667pt x 90.62157pt.
+<images/specifiche_codifica.png, id=8459, 518.6878pt x 283.0575pt>
 File: images/specifiche_codifica.png Graphic file (type png)
 <use images/specifiche_codifica.png>
-Package pdftex.def Info: images/specifiche_codifica.png  used on input line 293.
-(pdftex.def)             Requested size: 409.71692pt x 223.6pt.
- [522 <./images/MPEG_coding_alg.png> <./images/specifiche_codifica.png>]
-<images/masking.png, id=8478, 455.45157pt x 277.035pt>
+Package pdftex.def Info: images/specifiche_codifica.png  used on input line 285.
+(pdftex.def)             Requested size: 318.66948pt x 173.91302pt.
+ [521 <./images/MPEG_coding_alg.png> <./images/specifiche_codifica.png>]
+<images/masking.png, id=8473, 455.45157pt x 277.035pt>
 File: images/masking.png Graphic file (type png)
 <use images/masking.png>
-Package pdftex.def Info: images/masking.png  used on input line 334.
+Package pdftex.def Info: images/masking.png  used on input line 326.
 (pdftex.def)             Requested size: 273.14923pt x 166.1504pt.
- [523 <./images/masking.png>]
-<images/quantizzazione.png, id=8486, 475.02469pt x 295.85532pt>
+ [522]
+<images/quantizzazione.png, id=8478, 475.02469pt x 295.85532pt>
 File: images/quantizzazione.png Graphic file (type png)
 <use images/quantizzazione.png>
-Package pdftex.def Info: images/quantizzazione.png  used on input line 353.
+Package pdftex.def Info: images/quantizzazione.png  used on input line 345.
 (pdftex.def)             Requested size: 318.66948pt x 198.47934pt.
- [524 <./images/quantizzazione.png>]) [525] [526] (main.aux)
+ [523 <./images/masking.png> <./images/quantizzazione.png>] [524]) [525] (main.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-03-20>
@@ -4235,20 +4231,20 @@ L3 programming layer <2026-03-20>
 LaTeX Warning: There were multiply-defined labels.
 
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: C3D306BF5E03DDB681C984ED1FB868F0;163097.
+(rerunfilecheck)             Checksum: 7D270374BD17D929BF1EDB46134806B5;163106.
  ) 
 Here is how much of TeX's memory you used:
- 49524 strings out of 467691
- 1107930 string characters out of 5414987
- 1709158 words of memory out of 5000000
+ 49522 strings out of 467691
+ 1107892 string characters out of 5414987
+ 1709161 words of memory out of 5000000
  74580 multiletter control sequences out of 15000+600000
  770214 words of font info for 340 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  84i,17n,94p,1117b,2120s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmbx10.pfb><C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr10.pfb><C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/latxfont/line10.pfb><C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx10.pfb><C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx12.pfb><C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx8.pfb><C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbxi10.pfb><C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmex10.pfb><C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi10.pfb><C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi12.pfb><C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi6.pfb><C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi7.pfb><C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi8.pfb><C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr10.pfb><C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr12.pfb><C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr17.pfb><C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr6.pfb><C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr8.pfb><C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmri10.pfb><C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmri12.pfb><C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmss10.pfb><C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmssbx10.pfb><C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy10.pfb><C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy6.pfb><C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy8.pfb><C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmtk10.pfb><C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmtt12.pfb><C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/symbols/msam10.pfb><C:/Users/matte/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/symbols/msbm10.pfb>
-Output written on main.pdf (526 pages, 72337087 bytes).
+Output written on main.pdf (525 pages, 72336076 bytes).
 PDF statistics:
- 9222 PDF objects out of 10688 (max. 8388607)
- 2843 named destinations out of 2984 (max. 500000)
+ 9217 PDF objects out of 10688 (max. 8388607)
+ 2841 named destinations out of 2984 (max. 500000)
  85226 words of extra memory for PDF output out of 89155 (max. 10000000)
 

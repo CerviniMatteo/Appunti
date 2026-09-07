@@ -144,20 +144,15 @@ Il mascheramento si misura in dB come l'aumento di intensità necessario affinch
 \item Maggiore è la \textbf{potenza} del tono mascherante, maggiore è la banda di frequenze interessata dal mascheramento.
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.65\textwidth]{images/3_mask_tone.png}
+    \includegraphics[width=0.5\textwidth]{images/3_mask_tone.png}
     \caption{Mascheramento in frequenza: tre toni mascheranti a frequenze diverse.}
 \end{figure}
 \item In generale, aumentando la \textbf{frequenza} del tono mascherante, aumenta anche l'ampiezza della banda di frequenze che può essere mascherata.
-\begin{figure}[H]
-\centering
-\includegraphics[width=0.65\textwidth]{images/3_mask_tone.png}
-\caption{Mascheramento in frequenza: tre toni mascheranti a frequenze diverse.}
-\end{figure}
 \item L'effetto di mascheramento diminuisce all'aumentare della distanza tra la frequenza mascherante e quella mascherata.
 \end{itemize}
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.6\textwidth]{images/tono_mascheramento.png}
+    \includegraphics[width=0.5\textwidth]{images/tono_mascheramento.png}
     \caption{Mascheramento in frequenza in funzione della pressione sonora del tono mascherante.}
 \end{figure}
 \subsection{Bande critiche}
@@ -168,7 +163,7 @@ Una \textbf{banda critica} è un intervallo di frequenze all'interno del quale d
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.7\textwidth]{images/bande_critiche.png}
+    \includegraphics[width=0.6\textwidth]{images/bande_critiche.png}
     \caption{Bande critiche in frequenza.}
 \end{figure}
 
@@ -257,7 +252,7 @@ L'algoritmo di codifica può essere schematizzato in tre fasi principali:
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.7\textwidth]{images/audio_MPEG.png}
+    \includegraphics[width=0.75\textwidth]{images/audio_MPEG.png}
     \caption{Processo di codifica MPEG per la compressione audio.}
 \end{figure}
 
@@ -275,12 +270,9 @@ L'algoritmo MPEG Audio può essere riassunto nei seguenti passaggi:
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth]{images/MPEG_coding_alg.png}
+    \includegraphics[width=0.8\textwidth]{images/MPEG_coding_alg.png}
     \caption{Algoritmo di codifica MPEG Audio.}
 \end{figure}
-
-
-Il flusso generale è quindi:
 
 \subsubsection{Sottobande MPEG e bande critiche}
 
@@ -290,7 +282,7 @@ Le 32 sottobande hanno, in prima approssimazione, \textbf{ampiezza costante}, me
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.9\textwidth]{images/specifiche_codifica.png}
+    \includegraphics[width=0.7\textwidth]{images/specifiche_codifica.png}
     \caption{Specifiche della codifica MPEG Audio.}
 \end{figure}
 
@@ -316,7 +308,7 @@ Ogni layer utilizza un proprio schema di:
 \item codifica.
 \end{itemize}
 
-\subsubsection{MPEG Layer I}
+\paragraph{MPEG Layer I}
 
 Il \textbf{Layer I} rappresenta l'algoritmo di base.
 
@@ -337,7 +329,7 @@ Il \textbf{Layer I} rappresenta l'algoritmo di base.
 
 È stato utilizzato principalmente per applicazioni di registrazione digitale in cui il maggiore bit rate era tollerabile.
 
-\subsubsection{MPEG Layer II}
+\paragraph{MPEG Layer II}
 
 Il \textbf{Layer II} aumenta la compressione rispetto al Layer I introducendo una maggiore complessità.
 
@@ -357,7 +349,7 @@ Il \textbf{Layer II} aumenta la compressione rispetto al Layer I introducendo un
 
 È stato utilizzato in applicazioni di \textbf{broadcasting audio, televisione, sistemi multimediali e registrazione professionale}.
 
-\subsubsection{MPEG Layer III -- MP3}
+\paragraph{MPEG Layer III -- MP3}
 
 Il \textbf{Layer III}, noto soprattutto per il formato \textbf{MP3}, utilizza tecniche più sofisticate per ottenere una maggiore compressione.
 
