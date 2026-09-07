@@ -717,3 +717,22 @@
 \contentsline {paragraph}{\numberline {18.4.8.6}MPEG-7: Description Definition Language (DDL)}{511}{paragraph.18.4.8.6}%
 \contentsline {paragraph}{\numberline {18.4.8.7}MPEG-21}{512}{paragraph.18.4.8.7}%
 \contentsline {section}{\numberline {19}Compressione audio}{513}{section.19}%
+\contentsline {subsection}{\numberline {19.1}Metodi di compressione audio lossless}{513}{subsection.19.1}%
+\contentsline {subsection}{\numberline {19.2}Metodi di compressione audio lossy}{514}{subsection.19.2}%
+\contentsline {subsubsection}{\numberline {19.2.1}Metodi di compressione audio lossy basati sulla predizione}{514}{subsubsection.19.2.1}%
+\contentsline {subsubsection}{\numberline {19.2.2}Metodi di compressione audio lossy basati sulla psicoacustica}{514}{subsubsection.19.2.2}%
+\contentsline {subsection}{\numberline {19.3}Campo di udibilità}{515}{subsection.19.3}%
+\contentsline {subsection}{\numberline {19.4}Curve isofone: diagramma di Fletcher e Munson}{515}{subsection.19.4}%
+\contentsline {subsection}{\numberline {19.5}Mascheramento in frequenza}{516}{subsection.19.5}%
+\contentsline {subsection}{\numberline {19.6}Bande critiche}{518}{subsection.19.6}%
+\contentsline {subsection}{\numberline {19.7}Mascheramento temporale}{518}{subsection.19.7}%
+\contentsline {subsection}{\numberline {19.8}Mascheramento combinato tempo-frequenza}{519}{subsection.19.8}%
+\contentsline {subsection}{\numberline {19.9}Mascheramento e compressione audio}{520}{subsection.19.9}%
+\contentsline {subsection}{\numberline {19.10}MPEG Audio}{520}{subsection.19.10}%
+\contentsline {subsubsection}{\numberline {19.10.1}Algoritmo di codifica MPEG}{521}{subsubsection.19.10.1}%
+\contentsline {subsubsection}{\numberline {19.10.2}Sottobande MPEG e bande critiche}{522}{subsubsection.19.10.2}%
+\contentsline {subsubsection}{\numberline {19.10.3}MPEG Audio: Layer I, II e III}{523}{subsubsection.19.10.3}%
+\contentsline {subsubsection}{\numberline {19.10.4}MPEG Layer I}{523}{subsubsection.19.10.4}%
+\contentsline {subsubsection}{\numberline {19.10.5}MPEG Layer II}{524}{subsubsection.19.10.5}%
+\contentsline {subsubsection}{\numberline {19.10.6}MPEG Layer III -- MP3}{524}{subsubsection.19.10.6}%
+\contentsline {subsubsection}{\numberline {19.10.7}Esempio di masking e quantizzazione}{525}{subsubsection.19.10.7}%

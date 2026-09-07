@@ -1,1 +1,425 @@
 \section{Compressione audio}
+
+La compressione audio consiste nel ridurre la quantità di dati necessaria per rappresentare un segnale audio, cercando di limitare il più possibile la perdita di qualità. Una prima forma di compressione può essere ottenuta riducendo il numero di bit utilizzati per campione oppure la frequenza di campionamento.
+
+\begin{itemize}
+
+\item \textbf{Diminuire i livelli di quantizzazione:}
+\begin{itemize}
+    \item Ridurre il numero totale di bit per campione, ad esempio da 32 bit a 16 bit o da 16 bit a 8 bit.
+    \item Passare da 32 bit a 16 bit produce un rapporto di compressione:
+    \[
+    C = \frac{32}{16} = 2:1
+    \]
+    \item La riduzione dei bit aumenta l'errore di quantizzazione e provoca un deterioramento del \textbf{SNR$_q$}.
+\end{itemize}
+
+\item \textbf{Ridurre la frequenza di campionamento:}
+\begin{itemize}
+    \item Ridurre il numero di campioni acquisiti al secondo, ad esempio da 44 kHz a 22 kHz.
+    \item La riduzione da 44 kHz a 22 kHz produce un rapporto di compressione:
+    \[
+    C = \frac{44}{22} = 2:1
+    \]
+    \item Si perdono le componenti ad alta frequenza, poiché la massima frequenza rappresentabile è:
+    \[
+    f_{\max} = \frac{f_s}{2}
+    \]
+    \item Una riduzione non preceduta da un opportuno filtraggio può inoltre causare problemi di \textbf{aliasing}.
+\end{itemize}
+
+\end{itemize}
+
+\subsection{Metodi di compressione audio lossless}
+
+I metodi \textbf{lossless} permettono di ricostruire esattamente il segnale audio originale, senza perdita di informazione.
+
+\begin{itemize}
+
+\item \textbf{Compressione del silenzio:} simile al \textbf{Run-Length Encoding (RLE)}, sfrutta sequenze consecutive di campioni uguali o molto simili.
+
+\item \textbf{DPCM (Differential Pulse Code Modulation):} codifica la differenza tra il campione corrente e il valore predetto. La differenza viene poi sottoposta a una \textbf{codifica entropica}.
+
+
+\end{itemize}
+
+\subsection{Metodi di compressione audio lossy}
+Ci sono anche metodi di compressione audio \textbf{lossy}, che introducono una perdita di informazione, ma permettono di ottenere rapporti di compressione più elevati.
+
+\subsubsection{Metodi di compressione audio lossy basati sulla predizione}
+
+Questi metodi sfruttano la correlazione tra campioni consecutivi per rappresentare il segnale in modo più compatto, introducendo una perdita controllata.
+
+\begin{itemize}
+
+\item \textbf{ADPCM (Adaptive Differential Pulse Code Modulation):}
+\begin{itemize}
+    \item Predice il valore di un campione a partire da uno o più campioni precedenti.
+    \item Codifica l'\textbf{errore di predizione}, che viene successivamente quantizzato.
+    \item La quantizzazione è \textbf{adattiva}: il passo di quantizzazione non è costante, ma dipende dalla dinamica del segnale.
+\end{itemize}
+
+\item Per il \textbf{parlato} vengono utilizzati:
+\begin{itemize}
+    \item \textbf{LPC (Linear Predictive Coding)}
+    \item \textbf{CELP (Code Excited Linear Prediction)}
+\end{itemize}
+
+\item Questi metodi sfruttano un \textbf{modello del sistema vocale} e trasmettono i parametri necessari a descriverlo, invece del segnale audio completo.
+\end{itemize}
+
+\subsubsection{Metodi di compressione audio lossy basati sulla psicoacustica}
+
+Questi metodi sfruttano le caratteristiche della \textbf{percezione uditiva umana}, eliminando le informazioni che risultano poco o per nulla percepibili.
+
+\begin{itemize}
+
+\item \textbf{Udito umano:}
+\begin{itemize}
+    \item Range di frequenze udibili: circa 15--20 Hz fino a 20 kHz.
+    \item Gamma dinamica: circa 96 dB.
+    \item Frequenze del parlato: circa 50 Hz--2 kHz.
+\end{itemize}
+
+\item \textbf{Sensibilità dell'udito:}
+\begin{itemize}
+    \item La soglia di udibilità dipende dalla frequenza.
+    \item L'orecchio umano è maggiormente sensibile alle frequenze comprese indicativamente tra 1 e 5 kHz.
+    \item \textbf{Mascheramento in frequenza:} un suono intenso può rendere impercettibili altri suoni vicini in frequenza.
+    \item \textbf{Mascheramento temporale:} un suono intenso può rendere temporaneamente impercettibili suoni presenti immediatamente prima o dopo di esso.
+\end{itemize}
+
+\end{itemize}
+
+Gli algoritmi di compressione audio con perdita, come quelli dello standard \textbf{MPEG Audio}, sfruttano i fenomeni di \textbf{mascheramento} per eliminare le componenti del segnale che non sono percepibili dall'orecchio umano.
+
+\subsection{Campo di udibilità}
+
+Il \textbf{campo di udibilità} è determinato dai limiti di \textbf{frequenza} e di \textbf{intensità} percepibili dall'orecchio umano.
+
+\begin{itemize}
+\item Il limite inferiore dell'intensità è rappresentato dalla \textbf{soglia di udibilità}.
+\item Il limite superiore è rappresentato dalla \textbf{soglia del dolore}.
+\item Il campo di frequenze udibili si estende indicativamente da circa \textbf{15--20 Hz} fino a circa \textbf{20 kHz}.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.4\textwidth]{images/campo_udabilità.png}\caption{Campo di udibilità dell'orecchio umano.}
+\end{figure}
+
+All'interno del campo di udibilità si trova la \textbf{gamma delle frequenze del parlato}, che occupa principalmente l'intervallo compreso 
+tra circa 50 Hz e 2 kHz.
+
+\subsection{Curve isofone: diagramma di Fletcher e Munson}
+
+Le \textbf{curve isofone} rappresentano suoni percepiti con lo stesso \textbf{volume sonoro} al variare della frequenza e dell'intensità.
+
+Il volume percepito, espresso in \textbf{foni}, dipende quindi sia dall'\textbf{intensità sonora} sia dalla \textbf{frequenza} del suono.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.4\textwidth]{images/diagramma_FM.png}
+\caption{Diagramma di Fletcher e Munson.}
+\end{figure}
+
+L'orecchio umano non presenta infatti la stessa sensibilità a tutte le frequenze: è generalmente più sensibile alle frequenze comprese tra circa \textbf{1 e 5 kHz}.
+
+\subsection{Mascheramento in frequenza}
+
+Il \textbf{mascheramento in frequenza} si verifica quando un suono sufficientemente intenso, detto \textbf{suono mascherante}, rende non percepibile un altro suono, detto \textbf{suono mascherato}, presente a una frequenza vicina.
+
+Il suono mascherante provoca un \textbf{innalzamento della soglia di udibilità} del suono mascherato, cioè una diminuzione della sensibilità dell'orecchio a quella frequenza.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{images/mascheramento_freq.png}
+\caption{Mascheramento in frequenza.}
+\end{figure}
+
+Il mascheramento si misura in dB come l'aumento di intensità necessario affinché il suono mascherato torni a essere udibile. Ad esempio, se sono necessari 10 dB aggiuntivi, si parla di un \textbf{mascheramento di 10 dB}.
+
+\begin{itemize}
+\item Un tono può mascherare sia frequenze \textbf{superiori} sia frequenze \textbf{inferiori}.
+\item Maggiore è la \textbf{potenza} del tono mascherante, maggiore è la banda di frequenze interessata dal mascheramento.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{images/3_mask_tone.png}
+    \caption{Mascheramento in frequenza: tre toni mascheranti a frequenze diverse.}
+\end{figure}
+\item In generale, aumentando la \textbf{frequenza} del tono mascherante, aumenta anche l'ampiezza della banda di frequenze che può essere mascherata.
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.65\textwidth]{images/3_mask_tone.png}
+\caption{Mascheramento in frequenza: tre toni mascheranti a frequenze diverse.}
+\end{figure}
+\item L'effetto di mascheramento diminuisce all'aumentare della distanza tra la frequenza mascherante e quella mascherata.
+\end{itemize}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{images/tono_mascheramento.png}
+    \caption{Mascheramento in frequenza in funzione della pressione sonora del tono mascherante.}
+\end{figure}
+\subsection{Bande critiche}
+
+L'udito umano possiede una \textbf{risoluzione in frequenza limitata}. Il sistema uditivo può essere considerato, in prima approssimazione, come un insieme di \textbf{filtri passa-banda}.
+
+Una \textbf{banda critica} è un intervallo di frequenze all'interno del quale due toni puri simultanei possono interferire percettivamente e non essere percepiti come completamente distinti.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{images/bande_critiche.png}
+    \caption{Bande critiche in frequenza.}
+\end{figure}
+
+Se la distanza tra due toni è \textbf{maggiore della banda critica}, le sensazioni sonore prodotte dai due toni sono approssimativamente indipendenti.
+
+Se invece la distanza è \textbf{inferiore alla banda critica}, i due suoni interferiscono percettivamente e la sensazione sonora risultante è inferiore alla semplice somma delle due sensazioni considerate separatamente.
+
+Sono state individuate circa \textbf{25 bande critiche} nell'intero intervallo delle frequenze udibili.
+
+La larghezza della banda critica dipende dalla frequenza:
+
+\begin{itemize}
+\item per frequenze inferiori a circa 500 Hz, è approssimativamente costante e pari a circa \textbf{100 Hz};
+\item per frequenze superiori a circa 500 Hz, aumenta approssimativamente in modo \textbf{lineare con la frequenza}.
+\end{itemize}
+
+Il mascheramento è quindi particolarmente significativo quando la frequenza del suono mascherato si trova all'interno della stessa \textbf{banda critica} del suono mascherante.
+
+\subsection{Mascheramento temporale}
+
+Il \textbf{mascheramento temporale} si verifica quando un suono intenso rende temporaneamente non percepibili altri suoni presenti nelle sue vicinanze temporali.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{images/mascheramento_temp.png}
+    \caption{Mascheramento temporale.}
+\end{figure}
+
+Un suono ad alta intensità provoca infatti una temporanea riduzione della sensibilità del sistema uditivo, che necessita di un certo tempo per ritornare alle normali condizioni di udibilità.
+
+\begin{itemize}
+\item Maggiore è la \textbf{potenza} del tono mascherante, maggiore è il tempo necessario per il recupero della sensibilità uditiva.
+\item Maggiore è la \textbf{durata} del tono mascherante, maggiore è il tempo necessario affinché un tono di test possa essere nuovamente percepito.
+\item Minore è la \textbf{potenza del tono mascherato}, maggiore è il tempo necessario affinché esso diventi udibile.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{images/delay_time.png}
+    \caption{Mascheramento temporale: tempo necessario affinché un tono di test diventi nuovamente udibile.}
+\end{figure}
+
+Il mascheramento temporale può verificarsi sia per suoni presenti \textbf{prima} del suono mascherante sia per suoni presenti \textbf{dopo} di esso.
+
+\subsection{Mascheramento combinato tempo-frequenza}
+
+Il sistema uditivo presenta contemporaneamente una risoluzione limitata sia nel \textbf{dominio della frequenza} sia nel \textbf{dominio temporale}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{images/masking_temporale.png}
+    \caption{Mascheramento combinato tempo-frequenza.}
+\end{figure}
+
+Di conseguenza, il mascheramento può dipendere contemporaneamente dalla distanza \textbf{temporale} e dalla distanza \textbf{in frequenza} tra il suono mascherante e il suono mascherato.
+
+\subsection{Mascheramento e compressione audio}
+
+I fenomeni di mascheramento sono fondamentali nella \textbf{compressione audio lossy}.
+
+L'obiettivo è eliminare le parti del segnale audio che risultano \textbf{acusticamente irrilevanti}, cioè quelle che non vengono percepite dall'orecchio umano.
+
+In particolare, il sistema uditivo non percepisce il \textbf{rumore di quantizzazione} quando questo si trova al di sotto della soglia di udibilità determinata dalle condizioni di mascheramento.
+
+Gli algoritmi di compressione, come quelli della famiglia \textbf{MPEG Audio}, sfruttano quindi i fenomeni psicoacustici per eliminare informazioni che, pur essendo presenti nel segnale, risultano \textbf{non percepibili}.
+
+\subsection{MPEG Audio}
+
+Lo standard \textbf{MPEG Audio} utilizza i fenomeni psicoacustici, in particolare il \textbf{mascheramento}, per eliminare le componenti audio meno rilevanti dal punto di vista percettivo.
+
+L'algoritmo di codifica può essere schematizzato in tre fasi principali:
+
+\begin{enumerate}
+\item \textbf{Analisi spettrale:} il segnale audio viene scomposto nelle sue componenti in frequenza mediante un banco di filtri.
+
+\item \textbf{Quantizzazione:} viene applicato un modello psicoacustico per determinare la soglia di mascheramento e allocare opportunamente i bit.
+
+\begin{itemize}
+    \item Il rumore di quantizzazione viene mantenuto al di sotto della soglia di mascheramento.
+    \item Le componenti fortemente mascherate possono essere rappresentate con un numero minore di bit o non essere codificate.
+\end{itemize}
+
+\item \textbf{Codifica:} i coefficienti quantizzati vengono ulteriormente compressi mediante una codifica entropica, ad esempio \textbf{Huffman}.
+
+\end{enumerate}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{images/audio_MPEG.png}
+    \caption{Processo di codifica MPEG per la compressione audio.}
+\end{figure}
+
+\subsubsection{Algoritmo di codifica MPEG}
+
+L'algoritmo MPEG Audio può essere riassunto nei seguenti passaggi:
+
+\begin{enumerate}
+\item Il segnale viene suddiviso mediante filtri in \textbf{32 sottobande di frequenza}.
+\item Per ogni sottobanda viene determinato il livello di mascheramento prodotto dalle bande vicine mediante un \textbf{modello psicoacustico}.
+\item Se la potenza di una banda è inferiore alla relativa soglia di mascheramento, la banda può essere \textbf{ignorata}.
+\item Se la potenza supera la soglia, viene determinato il numero di bit necessario per rappresentare il coefficiente in modo che il \textbf{rumore di quantizzazione} rimanga al di sotto della soglia di mascheramento.
+\item I coefficienti quantizzati vengono infine compressi mediante \textbf{codifica di Huffman}.
+\end{enumerate}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{images/MPEG_coding_alg.png}
+    \caption{Algoritmo di codifica MPEG Audio.}
+\end{figure}
+
+
+Il flusso generale è quindi:
+
+\subsubsection{Sottobande MPEG e bande critiche}
+
+Il banco di filtri MPEG divide il segnale audio in \textbf{32 sottobande di frequenza}.
+
+Le 32 sottobande hanno, in prima approssimazione, \textbf{ampiezza costante}, mentre le bande critiche dell'udito umano hanno ampiezza crescente con la frequenza.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{images/specifiche_codifica.png}
+    \caption{Specifiche della codifica MPEG Audio.}
+\end{figure}
+
+\begin{itemize}
+\item A \textbf{bassa frequenza}, una singola sottobanda può contenere più bande critiche. In questo caso la banda critica con il maggiore effetto di mascheramento può determinare la soglia per l'intera sottobanda.
+
+\item Ad \textbf{alta frequenza}, una banda critica può comprendere più sottobande. In questo caso la suddivisione in 32 sottobande può risultare più fine del necessario dal punto di vista percettivo.
+
+\end{itemize}
+
+\subsubsection{MPEG Audio: Layer I, II e III}
+
+MPEG Audio è organizzato in tre livelli di codifica, chiamati \textbf{Layer I, Layer II e Layer III}. I layer sono compatibili tra loro: un decoder di un livello superiore può interpretare anche i livelli inferiori.
+
+I layer successivi utilizzano algoritmi e modelli psicoacustici più complessi, ottenendo una maggiore compressione a parità di qualità, a costo di una maggiore complessità computazionale.
+
+Ogni layer utilizza un proprio schema di:
+
+\begin{itemize}
+\item suddivisione tempo-frequenza;
+\item modello psicoacustico;
+\item quantizzazione;
+\item codifica.
+\end{itemize}
+
+\subsubsection{MPEG Layer I}
+
+Il \textbf{Layer I} rappresenta l'algoritmo di base.
+
+\begin{itemize}
+\item Ogni frame contiene \textbf{12 campioni}.
+\item Utilizza un banco di filtri per suddividere il segnale in 32 sottobande.
+\item Utilizza una \textbf{FFT a 512 punti} per ottenere informazioni spettrali.
+\item Le sottobande hanno intervalli di frequenza approssimativamente uniformi.
+\item Il modello psicoacustico considera principalmente il \textbf{mascheramento in frequenza}.
+\item Offre una qualità abbastanza buona, ma richiede un \textbf{bit rate elevato}.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{images/masking.png}
+    \caption{Diagramma mascheramento della banda}
+\end{figure}
+
+È stato utilizzato principalmente per applicazioni di registrazione digitale in cui il maggiore bit rate era tollerabile.
+
+\subsubsection{MPEG Layer II}
+
+Il \textbf{Layer II} aumenta la compressione rispetto al Layer I introducendo una maggiore complessità.
+
+\begin{itemize}
+\item Utilizza \textbf{tre frame per filtro}.
+\item Considera anche alcuni effetti di \textbf{mascheramento temporale}.
+\item Utilizza una \textbf{FFT a 1024 punti}, ottenendo una maggiore risoluzione in frequenza.
+\item Le sottobande hanno intervalli di frequenza approssimativamente uniformi.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{images/quantizzazione.png}
+    \caption{Diagramma quantizzazione della banda}
+\end{figure}
+
+
+È stato utilizzato in applicazioni di \textbf{broadcasting audio, televisione, sistemi multimediali e registrazione professionale}.
+
+\subsubsection{MPEG Layer III -- MP3}
+
+Il \textbf{Layer III}, noto soprattutto per il formato \textbf{MP3}, utilizza tecniche più sofisticate per ottenere una maggiore compressione.
+
+\begin{itemize}
+\item Utilizza una suddivisione in frequenza più vicina alle \textbf{bande critiche}.
+\item Utilizza bande di frequenza di \textbf{ampiezza non uniforme}.
+\item Il modello psicoacustico considera anche il \textbf{mascheramento temporale}.
+\item Utilizza la \textbf{codifica di Huffman}.
+\item Sfrutta la \textbf{ridondanza tra i canali stereo}.
+\item Combina la \textbf{Sub-Band Coding} con tecniche di \textbf{Adaptive Transform Coding}.
+\end{itemize}
+
+Il Layer III è più complesso, soprattutto durante la codifica, mentre la decodifica è relativamente meno onerosa. Questo ha contribuito alla diffusione dell'MP3 nei dispositivi portatili.
+
+\subsubsection{Esempio di masking e quantizzazione}
+
+Supponiamo di osservare 16 delle 32 sottobande ottenute dal filtraggio. La potenza misurata nelle diverse bande è:
+
+$$
+\begin{array}{c|cccccccccccccccc}
+\text{Banda} & 1&2&3&4&5&6&7&8&9&10&11&12&13&14&15&16\\
+\hline
+\text{Potenza} & 0&8&12&10&6&2&10&60&35&20&15&2&3&5&3&1
+\end{array}
+$$
+
+La banda 8 presenta una potenza di \textbf{60 dB} e produce, secondo il modello psicoacustico adottato:
+
+\begin{itemize}
+\item un mascheramento di \textbf{12 dB} sulla banda 7;
+\item un mascheramento di \textbf{15 dB} sulla banda 9.
+\end{itemize}
+
+Per la banda 7:
+
+$$
+P_7 = 10\,\mathrm{dB} < 12\,\mathrm{dB}
+$$
+
+quindi la componente è completamente mascherata e può essere \textbf{ignorata}.
+
+Per la banda 9:
+
+$$
+P_9 = 35\,\mathrm{dB} > 15\,\mathrm{dB}
+$$
+
+quindi la componente non è completamente mascherata e deve essere \textbf{codificata}.
+
+In questo caso viene considerata principalmente la parte del segnale che supera la soglia di mascheramento:
+
+$$
+P_{\mathrm{utile}} = P_9 - P_{\mathrm{mask}}
+= 35 - 15 = 20\,\mathrm{dB}
+$$
+
+Il numero di bit della quantizzazione viene scelto in modo che il rumore di quantizzazione rimanga al di sotto della soglia di mascheramento.
+
+Riducendo ulteriormente di 2 bit la precisione di quantizzazione, il \textbf{SNR$_q$} peggiora di circa:
+
+$$
+\Delta SNR_q \approx 2 \cdot 6 = 12\,\mathrm{dB}
+$$
+
+Quindi, se la riduzione introduce un rumore di quantizzazione equivalente a circa 12 dB e la soglia di mascheramento è pari a 15 dB, il rumore rimane comunque al di sotto della soglia percettiva e risulta sostanzialmente \textbf{non udibile}.
