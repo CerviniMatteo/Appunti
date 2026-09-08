@@ -1,0 +1,19 @@
+\babel@toc {italian}{}\relax 
+\babel@toc {italian}{}\relax 
+\contentsline {section}{\numberline {1}Introduzione}{3}{section.1}%
+\contentsline {subsection}{\numberline {1.1}Analisi di basso livello}{3}{subsection.1.1}%
+\contentsline {subsection}{\numberline {1.2}Analisi di livello intermedio}{6}{subsection.1.2}%
+\contentsline {subsection}{\numberline {1.3}Analisi di alto livello}{7}{subsection.1.3}%
+\contentsline {subsection}{\numberline {1.4}Visione Umana e Visione Artificiale}{9}{subsection.1.4}%
+\contentsline {subsection}{\numberline {1.5}Tipi di immagini}{9}{subsection.1.5}%
+\contentsline {subsubsection}{\numberline {1.5.1}Lo spettro elettromagnetico}{9}{subsubsection.1.5.1}%
+\contentsline {subsubsection}{\numberline {1.5.2}Interazione tra radiazione e materia}{10}{subsubsection.1.5.2}%
+\contentsline {subsubsection}{\numberline {1.5.3}Immagini fisiche non visibili}{13}{subsubsection.1.5.3}%
+\contentsline {subsubsection}{\numberline {1.5.4}Immagini sintetiche}{13}{subsubsection.1.5.4}%
+\contentsline {subsubsection}{\numberline {1.5.5}Immagini vettoriali}{14}{subsubsection.1.5.5}%
+\contentsline {subsection}{\numberline {1.6}Scala delle immagini}{14}{subsection.1.6}%
+\contentsline {subsection}{\numberline {1.7}Imaging}{15}{subsection.1.7}%
+\contentsline {subsection}{\numberline {1.8}Radiometria}{17}{subsection.1.8}%
+\contentsline {subsection}{\numberline {1.9}Rifrazione}{17}{subsection.1.9}%
+\contentsline {subsubsection}{\numberline {1.9.1}Grandezze radiometriche fondamentali}{17}{subsubsection.1.9.1}%
+\contentsline {subsection}{\numberline {1.10}Sorgenti non monocromatiche}{19}{subsection.1.10}%

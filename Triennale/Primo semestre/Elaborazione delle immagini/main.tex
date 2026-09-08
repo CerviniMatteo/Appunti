@@ -1,0 +1,93 @@
+\documentclass[12pt,a4paper]{article}
+
+% Lingua e codifica
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+% Use scalable fonts to allow microtype font expansion
+\usepackage{lmodern}
+\usepackage[italian]{babel}
+
+\usepackage{microtype}
+\usepackage{geometry}
+\geometry{left=25mm,right=25mm,top=25mm,bottom=25mm}
+\usepackage{setspace}
+\onehalfspacing
+
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools}
+
+\usepackage{float}
+
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{titlesec}
+
+\usepackage{booktabs}
+
+\usepackage{longtable}
+
+\usepackage{listings}
+\usepackage{xcolor}
+\lstset{basicstyle=\ttfamily\small,breaklines=true}
+
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, calc, arrows.meta, fit}
+\tikzset{
+    sum/.style={
+        draw,
+        circle,
+        minimum size=0.7cm,
+        inner sep=0pt,
+        font=\large
+    },
+    delay/.style={
+        draw,
+        rectangle,
+        minimum width=0.9cm,
+        minimum height=0.7cm
+    }
+}
+\usepackage{amsmath}
+\usepackage[italian]{babel}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+\usepackage[hidelinks]{hyperref}
+\usepackage{cleveref}
+\usepackage{cancel}
+\usepackage[table]{xcolor}
+\usepackage{array}
+\makeatletter
+
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}%
+                {-3.25ex\@plus -1ex \@minus -.2ex}%
+                {1.5ex \@plus .2ex}%
+                {\normalfont\normalsize\bfseries}}
+
+\renewcommand\paragraph{\@startsection{paragraph}{4}{0pt}%
+                {2ex \@plus .5ex \@minus .2ex}%
+                {0.5ex}%
+                {\normalfont\normalsize\bfseries}}
+
+\renewcommand\subparagraph{\@startsection{subparagraph}{5}{0pt}% 
+                {1.5ex \@plus .5ex \@minus .2ex}% 
+                {0.5ex}% 
+                {\normalfont\normalsize\bfseries}}
+\makeatother
+
+\setlength{\parindent}{0pt}
+
+\setcounter{secnumdepth}{5}
+\setcounter{tocdepth}{5}
+
+\title{Elaborazione delle immagini}
+
+\begin{document}
+\maketitle
+\clearpage
+\tableofcontents
+\clearpage
+
+\include{Introduzione}
+\end{document}

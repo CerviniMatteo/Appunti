@@ -1,0 +1,416 @@
+\section{Introduzione}
+Il nostro obbiettivo è quello di fornire una panoramica generale dei principali concetti e tecniche utilizzate nell'elaborazione delle immagini. In particolare, ci concentreremo su come le immagini digitali possono essere rappresentate, manipolate e analizzate utilizzando strumenti matematici e algoritmi computazionali.\\
+
+Un immagine digitale una volta acquisita non necessariamente è visualizzabile come la scena originale, ma può essere elaborata per migliorarne la qualità o per estrarre informazioni utili. L'elaborazione delle immagini è un campo interdisciplinare che combina conoscenze di matematica, informatica, fisica e ingegneria.
+Abbiamo due principali componenti del pre-processamento delle immagini: 
+\begin{itemize}
+    \item \textbf{Miglioramento delle immagini o Enhancement:} Tecniche per migliorare la qualità visiva delle immagini, come la riduzione del rumore, l'aumento del contrasto e la correzione dei colori.
+    \item \textbf{Restoration:} Metodi per ripristinare immagini degradate o danneggiate, come la rimozione di artefatti o la correzione di distorsioni.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{images/pipeline_immagini.png}
+    \caption{Pipeline di elaborazione delle immagini.}
+    \label{fig:pipeline}
+\end{figure}
+
+\subsection{Analisi di basso livello}
+
+Nell'analisi di basso livello si parte dalle immagini ottenute durante il processo di acquisizione tramite sensori e si elaborano direttamente i valori dei pixel, con l'obiettivo di ottenere informazioni relative alle caratteristiche visive dell'immagine, come intensità, colore, contrasto, bordi e texture.
+
+Dal punto di vista computazionale, l'analisi di basso livello:
+
+\begin{itemize}
+\item \textbf{È indipendente dal tipo di applicazione finale};
+\item \textbf{si basa su algoritmi di elaborazione delle immagini e, in alcuni casi, su modelli statistici};
+\item \textbf{è legata al processo di riduzione del rumore}, cioè alla rimozione di disturbi e distorsioni introdotti durante l'acquisizione, la digitalizzazione e la trasmissione delle immagini.
+\end{itemize}
+
+In generale, \textbf{entra in ingresso un'immagine ed esce un'altra immagine}, eventualmente migliorata o trasformata.
+
+L'immagine deve essere innanzitutto digitalizzata, passando da una rappresentazione continua a una rappresentazione discreta. Il segnale viene quindi:
+
+\begin{enumerate}
+\item \textbf{campionato}, secondo il teorema di Nyquist, ottenendo una rappresentazione discreta nello spazio;
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{images/campionamento.png}
+\caption{Campionamento di un'immagine a livelli diversi con qualità decrescente.}
+\end{figure}
+
+\item \textbf{quantizzato} in un numero finito di livelli di intensità.
+\end{enumerate}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]{images/quantizzazione.png}
+\caption{Quantizzazione di un'immagine a livelli diversi con qualità decrescente.}
+\end{figure}
+
+Una volta digitalizzata, l'immagine può presentare problemi dovuti alle condizioni di acquisizione. Ad esempio, se nel sensore entra \textbf{troppa luce}, l'immagine risulta \textbf{sovraesposta}, con perdita di dettaglio nelle zone più luminose e un conseguente \textbf{ridotto contrasto}:
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{images/contrasto.png}
+\caption{Contrasto ridotto in immagini sovraesposte.}
+\end{figure}
+
+Al contrario, se entra \textbf{troppa poca luce}, l'immagine risulta \textbf{sottoesposta}, con perdita di dettaglio nelle zone più scure. Altri esempi sono le immagini \textbf{sott'acqua}, che possono presentare una dominante di colore blu o verde, oppure le immagini acquisite in presenza di \textbf{nebbia o foschia}, nelle quali la visibilità e il contrasto risultano ridotti:
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{images/contrasto_2.png}
+\caption{Contrasto ridotto in immagini sott'acqua e in presenza di nebbia.}
+\end{figure}
+
+In questi casi, l'elaborazione delle immagini può essere utilizzata per \textbf{migliorare la qualità visiva} dell'immagine, ad esempio attraverso tecniche di \textbf{correzione del colore}, \textbf{aumento del contrasto}, \textbf{riduzione del rumore} e \textbf{rimozione della nebbia}.
+
+\subsection{Analisi di livello intermedio}
+
+La descrizione della scena basata esclusivamente sui singoli pixel è generalmente troppo dettagliata e poco significativa per le applicazioni pratiche. Il primo passo per ottenere una descrizione più significativa consiste nella \textbf{segmentazione dell'immagine}, attraverso la quale l'immagine viene suddivisa in regioni o oggetti caratterizzati da proprietà omogenee.
+
+Successivamente, a tali regioni vengono applicati dei \textbf{descrittori}, che permettono di estrarre caratteristiche significative, dette \textbf{feature}, come forma, colore, texture o proprietà geometriche.
+
+Complessivamente, si ottiene una trasformazione da \textbf{immagine a feature}:
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.5\textwidth]{images/segmentazione.png}
+\caption{Segmentazione di un'immagine in regioni omogenee.}
+\end{figure}
+
+\subsection{Analisi di alto livello}
+
+L'analisi di alto livello viene definita in analogia con la \textbf{visione umana}, in quanto ha l'obiettivo di interpretare il contenuto della scena.
+
+In genere, riceve in ingresso le \textbf{feature e i descrittori} ottenuti durante l'analisi di livello intermedio e produce in output una rappresentazione semantica dell'immagine, ad esempio \textbf{etichette, classi o simboli} che ne descrivono il contenuto.
+
+Per questo livello possono essere utilizzate tecniche di \textbf{intelligenza artificiale e machine learning}, con l'obiettivo di riconoscere e interpretare gli elementi presenti nella scena:
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]{images/alto_livello.png}
+\caption{Analisi di alto livello di un'immagine.}
+\end{figure}
+
+Tra le principali applicazioni dell'analisi di alto livello troviamo:
+
+\begin{itemize}
+\item \textbf{classificazione delle immagini};
+\item \textbf{rilevamento e riconoscimento degli oggetti};
+\item \textbf{riconoscimento facciale};
+\item \textbf{riconoscimento di scene e attività};
+\item \textbf{comprensione del contesto visivo}.
+\end{itemize}
+
+In sintesi, i tre livelli possono essere interpretati come una progressiva trasformazione:
+
+$$
+\boxed{
+\text{Immagine}
+\rightarrow
+\text{Feature}
+\rightarrow
+\text{Informazione semantica}
+}
+$$
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{images/alto_livello_2.png}
+\caption{Esempio di riconoscimento del movimento, in cui un oggetto in movimento viene riconosciuto e tracciato nel video.}
+\end{figure}
+
+dove l'analisi di basso livello opera principalmente sui \textbf{pixel}, quella di livello intermedio estrae \textbf{feature e descrittori}, mentre quella di alto livello interpreta tali informazioni per ottenere una \textbf{comprensione semantica della scena}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{images/matching_volto.png}
+\caption{Esempio di riconoscimento facciale, in cui un volto viene confrontato con un database di immagini per identificare la persona.}
+\end{figure}
+
+\subsection{Visione Umana e Visione Artificiale}
+
+Il processo visivo può essere analizzato mettendo a confronto il sistema biologico umano con i corrispondenti livelli di elaborazione della visione artificiale.
+
+Nella fase iniziale, la visione umana si affida alla visione retinica, la quale si occupa della pre-elaborazione del segnale immagine, della sua compressione, della selezione della regione di interesse e della focalizzazione dell'attenzione. Parallelamente, nel campo dell'intelligenza artificiale, questo stadio primario corrisponde alle tecniche di elaborazione di immagini.
+
+Successivamente, il flusso biologico passa alla visione corticale, dove i fotorecettori e le strutture cerebrali preposte eseguono l'estrazione delle primitive visuali, come il colore, le forme primitive e le tessiture. In modo analogo, il sistema artificiale procede con la fase di analisi di immagini per estrarre le medesime caratteristiche fondamentali del contenuto visivo.
+
+Infine, si giunge alla fase finale della visione vera e propria. Nel sistema umano, questo livello comporta l'associazione a modelli di conoscenza, il riconoscimento, il ragionamento visuale, la localizzazione, la pianificazione, nonché i processi di classificazione e apprendimento. Nella visione artificiale, questo stadio culmina nella comprensione delle immagini, consentendo alle macchine di interpretare e dare un significato semantico ai dati visivi acquisiti.
+
+\begin{itemize}
+\item \textbf{Livello 1 (Acquisizione e Pre-elaborazione):}
+Visione Retinica (Umano) $\longrightarrow$ Elaborazione di immagini (Artificiale)
+\item \textbf{Livello 2 (Estrazione Feature):}
+Visione Corticale (Umano) $\longrightarrow$ Analisi di immagini (Artificiale)
+\item \textbf{Livello 3 (Interpretazione e Cognizione):}
+Visione (Umano) $\longrightarrow$ Comprensione delle immagini (Artificiale)
+\end{itemize}
+
+\subsection{Tipi di immagini}
+
+Esistono diversi tipi di immagini, che possono essere classificati in base a diversi criteri, come il tipo di dati utilizzati per rappresentarle, il numero di canali, la profondità di bit, la modalità di acquisizione e la natura della rappresentazione.
+
+\subsubsection{Lo spettro elettromagnetico}
+
+Le immagini possono essere ottenute utilizzando praticamente qualsiasi regione dello \textbf{spettro elettromagnetico}, a seconda del tipo di sensore utilizzato.
+
+La banda dello spettro elettromagnetico percepibile dal sistema visivo umano corrisponde alla \textbf{luce visibile}, che si estende approssimativamente da \textbf{400 nm a 700 nm}. Questa rappresenta solamente una piccola porzione dell'intero spettro elettromagnetico.
+
+Al di fuori della luce visibile esistono numerose altre regioni dello spettro che possono essere utilizzate per acquisire immagini, tra cui \textbf{ultravioletto, infrarosso, microonde e raggi X}. L'utilizzo di sensori sensibili a diverse regioni dello spettro permette di ottenere informazioni che non sono percepibili direttamente dall'occhio umano.
+
+Con lo sviluppo tecnologico vengono inoltre realizzati nuovi sensori in grado di rilevare differenti tipi di radiazione e di trasformarli in immagini.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]{images/spettro.png}
+\caption{Spettro elettromagnetico e principali regioni utilizzate per l'acquisizione di immagini.}
+\end{figure}
+
+Una radiazione composta da una sola onda di ampiezza e frequenza fisse è detta monocromatica. La luce non è composta da una sola onda ma dalla somma di onde di ampiezze e frequenze diverse(somma di onde monocromatiche). Lo spettro descrive le ampiezze delle onde monocromatiche che compongono la radiazione. 
+
+\subsubsection{Interazione tra radiazione e materia}
+
+Diverse tipologie di sensori possono acquisire diversi tipi di radiazione elettromagnetica. Il modo in cui la radiazione interagisce con la materia determina il tipo di informazione che può essere acquisita.
+
+In base all'interazione tra radiazione e materia, si possono distinguere tre principali modalità di acquisizione delle immagini:
+
+\begin{itemize}
+
+\item \textbf{Trasmissione:} la radiazione attraversa l'oggetto e viene rilevata da un sensore posto dalla parte opposta rispetto alla sorgente. L'attenuazione della radiazione dipende dalle proprietà e dalla struttura interna dell'oggetto. Questo tipo di acquisizione è tipico delle immagini a raggi X, nelle quali ossa e tessuti molli attenuano la radiazione in modo diverso, permettendo di visualizzare le strutture interne del corpo.
+
+\item \textbf{Riflessione:} la radiazione proveniente da una sorgente illumina l'oggetto e viene parzialmente riflessa dalla sua superficie verso il sensore. Questo tipo di acquisizione è comune nelle immagini fotografiche, nelle quali la luce visibile viene riflessa dagli oggetti e catturata da una fotocamera.
+
+\item \textbf{Emissione:} l'oggetto stesso emette radiazione, che viene rilevata dal sensore. Questo tipo di acquisizione è tipico delle immagini termiche, nelle quali gli oggetti emettono radiazione infrarossa in funzione della loro temperatura, permettendo di visualizzare le differenze termiche presenti nella scena.
+
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.4\textwidth]{images/interazione_radio.png}
+\caption{Principali modalità di interazione tra radiazione e materia.}
+\end{figure}
+
+L'interazione tra radiazione e materia permette di ricavare diverse informazioni sulle proprietà degli oggetti presenti nella scena.
+
+In particolare, possiamo misurare la \textbf{distribuzione spettrale} della radiazione emessa o riflessa da un oggetto. Lo spettro può fornire informazioni sulla sua composizione chimica e sulle sue proprietà fisiche. Ad esempio, l'analisi spettrale può essere utilizzata per identificare differenti materiali presenti in un'immagine satellitare o per analizzare la composizione di un campione.
+
+Possiamo inoltre misurare la \textbf{riflettanza}, cioè il rapporto tra la quantità di radiazione riflessa da una superficie e la quantità di radiazione incidente su di essa. La riflettanza dipende dalle proprietà della superficie e può quindi essere utilizzata per caratterizzare e distinguere diversi materiali. Ad esempio, può essere utilizzata per distinguere differenti tipi di vegetazione in un'immagine aerea oppure per rilevare difetti superficiali in applicazioni industriali.
+
+Un'altra quantità importante è l'\textbf{illuminazione}, cioè la quantità di radiazione incidente sulla superficie di un oggetto. Essa dipende dalla sorgente luminosa e dalla geometria della scena. La combinazione tra illuminazione e riflettanza determina la quantità di radiazione che viene riflessa verso il sensore. Questo principio è alla base della formazione delle immagini fotografiche.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{images/quantità.png}
+\caption{Relazione tra illuminazione, riflettanza e radiazione osservata dal sensore.}
+\end{figure}
+
+Possiamo infine misurare la \textbf{trasmissione}, cioè il rapporto tra la quantità di radiazione che attraversa un oggetto e la quantità di radiazione incidente. La trasmissione dipende dalle proprietà del materiale e dalla sua struttura interna e può quindi fornire informazioni sull'oggetto osservato. Ad esempio, nelle immagini a raggi X, la diversa attenuazione della radiazione permette di visualizzare le strutture interne del corpo.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{images/quantita_2.png}
+\caption{Relazione tra illuminazione, trasmissione e radiazione rilevata dal sensore.}
+\end{figure}
+
+\subsubsection{Immagini fisiche non visibili}
+
+Le \textbf{immagini fisiche non visibili} sono immagini ottenute a partire da fenomeni fisici che non sono direttamente percepibili dall'occhio umano. Possono quindi utilizzare radiazioni elettromagnetiche al di fuori della banda della luce visibile oppure altri fenomeni fisici.
+
+Ad esempio, le immagini a \textbf{infrarossi}, ultravioletti, microonde e raggi X utilizzano regioni dello spettro elettromagnetico non visibili all'occhio umano.
+
+Esistono inoltre tecniche di acquisizione basate su fenomeni fisici diversi dalla radiazione elettromagnetica. Le \textbf{ecografie}, ad esempio, utilizzano onde ultrasoniche, cioè onde meccaniche, per ottenere informazioni sulla struttura interna dei tessuti.
+
+Altri esempi sono:
+
+\begin{itemize}
+\item \textbf{Radar}, che utilizza onde elettromagnetiche, generalmente nella regione delle radiofrequenze e delle microonde;
+\item \textbf{LiDAR}, che utilizza impulsi di luce, generalmente laser, per misurare distanze e ricostruire la geometria della scena;
+\item \textbf{scanner 3D}, che permettono di acquisire la geometria tridimensionale degli oggetti;
+\item \textbf{sensori di pressione}, che possono produrre immagini della distribuzione della pressione esercitata su una superficie, ad esempio nelle impronte digitali.
+\end{itemize}
+
+Queste tecniche permettono quindi di ottenere informazioni che non possono essere ricavate direttamente da una normale immagine nel visibile.
+
+\subsubsection{Immagini sintetiche}
+
+Le \textbf{immagini sintetiche} sono immagini generate artificialmente mediante un computer, generalmente attraverso tecniche di \textbf{computer graphics}. Possono essere generate a partire da modelli geometrici, modelli tridimensionali, texture, sorgenti luminose e algoritmi di rendering.
+
+Queste immagini vengono utilizzate in numerosi ambiti, tra cui:
+
+\begin{itemize}
+\item animazione;
+\item videogiochi;
+\item simulazione;
+\item realtà virtuale;
+\item progettazione e visualizzazione scientifica.
+\end{itemize}
+
+Le immagini sintetiche possono essere utilizzate sia per rappresentare scene realistiche sia per visualizzare concetti astratti, dati scientifici o fenomeni difficili da osservare direttamente.
+
+\subsubsection{Immagini vettoriali}
+
+Le \textbf{immagini vettoriali} rappresentano il contenuto grafico attraverso \textbf{oggetti geometrici}, come punti, linee, curve, poligoni e altre primitive, anziché attraverso una griglia di pixel.
+
+Questa rappresentazione è particolarmente adatta alla grafica di tipo illustrativo e alla creazione di \textbf{loghi, icone, diagrammi e disegni tecnici}, poiché gli oggetti geometrici possono essere ridimensionati senza introdurre la perdita di qualità tipica delle immagini raster.
+
+A differenza delle immagini raster, nelle quali l'informazione è associata ai singoli pixel, nelle immagini vettoriali l'informazione è descritta attraverso \textbf{forme geometriche e le relative proprietà}, come posizione, dimensioni, colore e spessore.
+
+\subsection{Scala delle immagini}
+La dimensione degli oggetti che noi potremmo voler acquisire può variare da pochi nanometri($10^{-10}$m) a centinaia di chilometri($10^{30}$m). Per questo motivo, le immagini possono essere acquisite a diverse scale, a seconda delle dimensioni degli oggetti di interesse e della risoluzione richiesta:
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{images/scala_immagini.png}
+\caption{Relazione tra dimensione degli oggetti e scala delle immagini.}
+\end{figure}
+Una stessa immagine può contenere oggetti di interesse avanti scale diverse oppure certi oggetti posssono avere particolari di interesse a scale diverse.
+
+\subsection{Imaging}
+
+L'\textbf{imaging} è il processo di acquisizione, elaborazione e analisi delle immagini al fine di ottenere informazioni utili sulla scena o sugli oggetti osservati. Può essere utilizzato in diversi ambiti, come la medicina, l'astronomia, la geologia, l'ingegneria e la sicurezza.
+
+\begin{figure}[H]
+
+\centering
+
+\includegraphics[width=0.7\textwidth]{images/imaging.png}
+
+\caption{Diagramma del processo fisico di acquisizione di un'immagine.}
+
+\end{figure}
+
+Il processo di imaging può essere descritto considerando una \textbf{sorgente di radiazione}, un \textbf{oggetto osservato} e un \textbf{sensore}. La sorgente presenta una distribuzione spettrale caratteristica ed emette radiazione elettromagnetica a diverse lunghezze d'onda, con una determinata distribuzione di energia $E(\lambda)$.
+
+La radiazione interagisce con l'oggetto osservato, caratterizzato dalle sue proprietà fisiche e chimiche, rappresentate dalla funzione $R(\lambda)$. A seconda del fenomeno considerato, la radiazione può essere \textbf{riflessa, trasmessa o emessa} dall'oggetto.
+
+Il sensore, o \textit{imaging device}, rileva la radiazione risultante dall'interazione con l'oggetto e la converte in un \textbf{segnale elettrico}. Il segnale prodotto dipende dalla quantità di radiazione ricevuta e dalla sensibilità del sensore alle diverse lunghezze d'onda. Successivamente, il segnale viene elaborato e digitalizzato per ottenere un'immagine digitale che rappresenta le caratteristiche della scena osservata.
+
+Nel caso di un sensore a colori, il dispositivo presenta diverse curve di sensibilità spettrale. Possiamo indicarle con $S_1(\lambda)$, $S_2(\lambda)$ e $S_3(\lambda)$, associate rispettivamente ai canali \textbf{rosso, verde e blu}. Queste funzioni determinano quanto il sensore risponde alla radiazione presente a ciascuna lunghezza d'onda.
+
+Il segnale prodotto da ciascun canale è quindi ottenuto combinando la distribuzione spettrale della radiazione, le proprietà dell'oggetto e la sensibilità del sensore. I tre segnali ottenuti costituiscono le componenti dell'immagine \textbf{RGB}.
+
+In generale, il processo di acquisizione può essere descritto mediante un integrale che somma i contributi delle diverse lunghezze d'onda:
+
+\begin{equation}
+I_i = \int E(\lambda) R(\lambda) S_i(\lambda)\,d\lambda
+\end{equation}
+
+dove:
+
+\begin{itemize}
+
+\item $E(\lambda)$ rappresenta la \textbf{distribuzione spettrale della radiazione incidente};
+
+\item $R(\lambda)$ rappresenta le \textbf{proprietà spettrali dell'oggetto}, ad esempio la riflettanza o la trasmissione;
+
+\item $S_i(\lambda)$ rappresenta la \textbf{sensibilità spettrale del canale $i$ del sensore};
+
+\item $I_i$ rappresenta il \textbf{segnale prodotto dal canale $i$}.
+
+\end{itemize}
+
+Nel caso di un sensore RGB, l'indice $i$ assume tre valori, corrispondenti ai canali rosso, verde e blu. L'immagine a colori risultante è quindi formata dai tre segnali $I_1$, $I_2$ e $I_3$.
+
+Riassumendo, l'integrale significa:
+
+\begin{center}
+\fbox{
+\begin{minipage}{0.9\textwidth}
+
+La radiazione emessa dal luminante, indicata con $E(\lambda)$, viene riflessa dall'oggetto in funzione della sua \textbf{riflettanza spettrale}, indicata con $R(\lambda)$.
+
+La radiazione proveniente dall'oggetto e incidente sull'occhio umano è quindi proporzionale al prodotto spettrale $E(\lambda)R(\lambda)$ e stimola i recettori presenti nella retina o nel dispositivo di acquisizione, caratterizzati da una sensibilità spettrale $S_i(\lambda)$. Il segnale elettrico $I_i$ prodotto da ciascun recettore o canale è proporzionale all'integrale del prodotto spettrale $E(\lambda)R(\lambda)S_i(\lambda)$:
+
+\begin{equation}
+I_i = \int E(\lambda)R(\lambda)S_i(\lambda)\,d\lambda
+\end{equation}
+
+\end{minipage}
+}
+\end{center}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{images/color_imaging.png}
+\caption{Diagramma che rappresenta il processo di acquisizione di un'immagine a colori.}
+\end{figure}
+
+\begin{center}
+\fbox{
+\begin{minipage}{0.9\textwidth}
+La lunghezza d'onda della sorgente deve essere minore delle dimensioni del più piccolo degli oggetti da acquisire, altrimenti non sarà possibile distinguere i dettagli della scena. Ad esempio, per acquisire immagini di oggetti microscopici, come cellule o batteri, è necessario utilizzare radiazioni con lunghezze d'onda molto più piccole rispetto alla luce visibile, come i raggi X o gli elettroni.
+\end{minipage}
+}
+\end{center}
+
+\subsection{Radiometria}
+Ai fini dello studio della interazione con la materia, si considera la luce come una radiazione elettromagnetica, e si definiscono alcune grandezze fisiche che ne descrivono le proprietà. La \textbf{radiometria} è la branca della fisica che si occupa della misura della radiazione elettromagnetica, indipendentemente dalla sua percezione visiva. Essa studia il trasferimento di energia radiante tramite un insieme di grandezze fisiche scalari(ovvero non vettoriali). Queste grandezze sono funzioni della lunghezza d'onda $\lambda$(spettri).
+
+\subsection{Rifrazione}
+Nel vuoto la velocità della luce è costante e pari a $c \approx 3 \cdot 10^8 m/s$. Quando la luce attraversa un mezzo trasparente, come l'acqua o il vetro, la sua velocità diminuisce e dipende dalle proprietà del mezzo stesso. L'indice di rifrazione $n$ di un mezzo è definito come il rapporto tra la velocità della luce nel vuoto e la velocità della luce nel mezzo:
+\begin{equation}
+n = \frac{c}{v}
+\end{equation}
+La rifrazione è la deviazione subitda da un'onda che ha luogo quando questa passa da un mezzo ad un altro nel quale la sua velocità di propagazione è diversa. 
+
+\subsubsection{Grandezze radiometriche fondamentali}
+Le grandezze spettrali viste sono funzioni della lunghezza d'onda $\lambda$. Spesso nelle misure e applicazioni industriali si usano piuttosto i valori totali in cui si considera la quantità di energia a prescindere dalla composizione spettrale.
+La radianza è:
+\begin{equation}
+    L_e = \int_{\lambda} L_e(\lambda) d\lambda
+\end{equation}
+
+L'\textbf{energia totale (o raggiante) $Q$} corrisponde all'energia che arriva sul ricevitore e che si misura in Joule.
+
+Il \textbf{flusso raggiante $F$} è dato dal rapporto tra l'energia totale $Q$ e il tempo necessario al corpo per ricevere una tale energia e si misura in Watt (\text{W}).
+\[
+F = \frac{Q}{\Delta t}
+\]
+
+L'\textbf{irraggiamento (o irradianza) $E$} è il rapporto tra il flusso raggiante che arriva su una certa superficie e la superficie stessa e si misura in $\text{Watt}/\text{m}^2$.
+\[
+E = \frac{F}{A}
+\]
+
+L'\textbf{intensità radiante $I$} si riferisce ad una sorgente puntiforme e ne caratterizza l'emissione in una determinata direzione. È definita come il rapporto tra il flusso raggiante in un certo angolo solido attorno a una certa direzione e l'angolo solido stesso. Si misura in $\text{W}/\text{Steradianti}$.
+\[
+I = \frac{dF}{d\Omega}
+\]
+
+La \textbf{radianza $L$} caratterizza invece l'emissione di una sorgente estesa. La radianza in un determinato punto $P$ di una superficie che emette in una data direzione è il rapporto tra l'intensità di radiazione in quella direzione emessa da un elemento $dS$ di superficie intorno a $P$ e il valore $dS$ dello stesso. Si misura in $\text{Watt}/(\text{Sr}\cdot\text{m}^2)$.
+\[
+L = \frac{dI}{dS \cdot \cos\theta} = \frac{d^2F}{dS \cdot \cos\theta \cdot d\Omega}
+\]
+
+Il \textbf{flusso raggiante $F$} (o potenza radiante) rappresenta la quantità di energia radiante emessa, trasferita o ricevuta nell'unità di tempo. 
+
+È definito matematicamente come la derivata dell'energia totale $Q$ rispetto al tempo $t$, si misura in Watt (\text{W}) ed è una grandezza scalare:
+
+\[
+F = \frac{dQ}{dt}
+\]
+
+Nel caso in cui l'energia venga emessa o ricevuta in modo uniforme nel tempo, la formula si semplifica nel rapporto diretto:
+
+\[
+F = \frac{Q}{\Delta t}
+\]
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.5\textwidth]{images/curva_spettrale.png}
+\caption{Esempio di curva spettrale di una sorgente luminosa, che mostra la distribuzione dell'energia emessa in funzione della lunghezza d'onda.}
+\end{figure}
+
+\subsection{Sorgenti non monocromatiche}
+Alcune sorgenti luminose, come il sole o le lampade a incandescenza, emettono radiazione su un ampio intervallo di lunghezze d'onda. Queste sorgenti sono dette \textbf{non monocromatiche} e la loro emissione può essere descritta mediante una curva spettrale, che mostra la distribuzione dell'energia emessa in funzione della lunghezza d'onda:
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{images/sorgenti_non_mono.png}
+\caption{Esempio di curva spettrale di una sorgente luminosa non monocromatica, che mostra la distribuzione dell'energia emessa in funzione della lunghezza d'onda.}
+\end{figure}
