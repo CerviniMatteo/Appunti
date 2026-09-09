@@ -48,11 +48,6 @@ Nel caso in cui l'energia venga emessa o ricevuta in modo uniforme nel tempo, la
 
 $ F = Q / (Delta t) $
 
-#figure(
-  image("images/curva_spettrale.png", width: 40%),
-  caption: [Esempio di curva spettrale di una sorgente luminosa, che mostra la distribuzione dell'energia emessa in funzione della lunghezza d'onda.],
-)
-
 == Sorgenti non monocromatiche
 
 Alcune sorgenti luminose, come il sole o le lampade a incandescenza, emettono radiazione su un ampio intervallo di lunghezze d'onda. Queste sorgenti sono dette *non monocromatiche* e la loro emissione può essere descritta mediante una curva spettrale, che mostra la distribuzione dell'energia emessa in funzione della lunghezza d'onda:
@@ -67,11 +62,16 @@ Come si descrive la superficie di un oggetto che è colpita, quindi interagisce,
 
 Dove R($lambda$) è una funzione della lunghezza d'onda e rappresenta la percentuale di radiazione riflessa rispetto a quella incidente. La riflettanza può variare in funzione della lunghezza d'onda, e quindi può essere rappresentata mediante una curva spettrale che mostra la riflettanza in funzione della lunghezza d'onda:
 #figure(
+  image("images/curva_spettrale.png", width: 50%),
+  caption: [Esempio di curva spettrale di una sorgente luminosa, che mostra la distribuzione dell'energia emessa in funzione della lunghezza d'onda.],
+)
+Assumendo che la luce che viene emessa dalla sorgente sia bianca, quindi composta da tutte le lunghezze d’onda dello spettro visibile, vediamo come rispondono una mela e un imputo alla riflettanza della luce, e  quale colore percepito dall’occhio umano:
+#figure(
   align(center,
     stack(
       spacing: 2em,
-      image("images/mela_imbuto.png", width: 50%),
-      image("images/spettro_mela_imbuto.png", width: 50%),
+      image("images/mela_imbuto.png", width: 59%),
+      image("images/spettro_mela_imbuto.png", width: 60%),
     )
   ),
   caption: [
@@ -80,7 +80,6 @@ Dove R($lambda$) è una funzione della lunghezza d'onda e rappresenta la percent
     lunghezza d'onda.
   ],
 )
-Assumendo che la luce che viene emessa dalla sorgente sia bianca, quindi composta da tutte le lunghezze d’onda dello spettro visibile, la riflettanza della mela e dell’imbuto determina il colore percepito dall’occhio umano.
 Guardando il grafico della riflettanza della mela, vediamo che nella zona compresa tra circa **550 e 400 nm**, corrispondente alle lunghezze d’onda dal verde scuro al blu, fino al violetto, la luce viene **fortemente assorbita**. Al contrario, nella regione del verde acceso viene **parzialmente riflessa**, mentre nella regione compresa tra circa **630 e 670 nm**, corrispondente all’arancione, viene **abbastanza assorbita**, per poi essere **abbastanza ben riflessa** dopo i 680 nm e **totalmente riflessa** dopo i 700 nm. Nella regione del rosso, quindi, la riflettanza è molto elevata, indicando che una grande parte della luce rossa viene riflessa.
 
 L'assorbimento della lunghezza d'onda dal blu in poi ci fa capire il perchè la mela non appaia blu, ma il fatto che il rosso venga totalmente riflesso non ci fa, per ora, capire perchè la mela appaia di colore verde acceso.
@@ -103,7 +102,7 @@ La componente diffusa, invece, è la parte della luce che viene **diffusa in tut
 Come vediamo dall'immagine sotto, la componente speculare ha un angolo di riflessione uguale all'angolo di incidenza, mentre la componente diffusa viene riflessa in tutte le direzioni. La combinazione di queste due componenti determina l'aspetto visivo dell'oggetto e il colore percepito dall'occhio umano.
 
 #figure(
-image("images/riflettanza.png", width: 70%),
+image("images/riflettanza.png", width: 60%),
 caption: [Esempio delle componenti emesse e riflesse della luce su una superficie, con la componente speculare e diffusa evidenziata.],
 )
 
@@ -115,7 +114,7 @@ Come mostra infatti la figura, gli oggetti presenti all'interno della superficie
 Prendiamo una vecchia fotografia stampata su carta lucida, che presenta una pellicola di plastica trasparente sopra la carta fotografica. La luce che colpisce la superficie della fotografia viene in parte **riflessa dalla pellicola** e in parte **trasmessa attraverso di essa**, raggiungendo la carta fotografica sottostante. La luce che raggiunge la carta fotografica viene assorbita e diffusa, e una parte di essa viene riflessa nuovamente verso l'esterno, attraversando a sua volta la pellicola.
 
 #figure(
-image("images/incidenza.png", width: 40%),
+image("images/incidenza.png", width: 50%),
 caption: [Esempio di come l'angolo di incidenza della luce influisce sulla riflessione speculare e diffusa, e quindi sull'apparenza del colore percepito.],
 )
 
@@ -134,8 +133,9 @@ La **saturazione** è quindi una misura della purezza del colore e dipende anche
 === Riflettanza e colore percepito
 La riflettanza di un oggetto determina il colore percepito dall'occhio umano.
 
+L'immagine mostra la relazione tra la lunghezza d'onda della luce e il colore percepito dall'occhio umano. La luce con lunghezze d'onda comprese tra circa 400 e 700 nm viene percepita come colori diversi, che vanno dal violetto al rosso. La riflettanza di un oggetto determina quali lunghezze d'onda vengono riflesse e quindi quali colori vengono percepiti.
+
 #figure(
-image("images/colori_lunghezza_onda.png", width: 75%),
+image("images/colori_lunghezza_onda.png", width: 100%),
 caption: [Tabella che mostra la relazione tra lunghezza d'onda della luce e colore percepito dall'occhio umano.],
 )
-L'immagine mostra la relazione tra la lunghezza d'onda della luce e il colore percepito dall'occhio umano. La luce con lunghezze d'onda comprese tra circa 400 e 700 nm viene percepita come colori diversi, che vanno dal violetto al rosso. La riflettanza di un oggetto determina quali lunghezze d'onda vengono riflesse e quindi quali colori vengono percepiti.

@@ -1,21 +1,3 @@
-#set document(title: "Elaborazione delle Immagini", author: "")
-#set page(numbering: "1")
-#set heading(numbering: "1.")
-
-#align(center, text(24pt, weight: "bold")[
-  Elaborazione delle Immagini
-])
-
-#align(center, text(12pt)[
-  Corso di Magistrale
-])
-
-#v(2em)
-
-#outline(
-  title: "Indice dei Contenuti",
-  indent: auto
-)
 
 #pagebreak()
 
