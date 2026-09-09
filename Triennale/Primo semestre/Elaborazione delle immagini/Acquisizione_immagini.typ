@@ -113,13 +113,27 @@ L'*imaging* è il processo di acquisizione, elaborazione e analisi delle immagin
   caption: [Diagramma del processo fisico di acquisizione di un'immagine.],
 )
 
-Il processo di imaging può essere descritto considerando una *sorgente di radiazione*, un *oggetto osservato* e un *sensore*. La sorgente presenta una distribuzione spettrale caratteristica ed emette radiazione elettromagnetica a diverse lunghezze d'onda, con una determinata distribuzione di energia $E(lambda)$.
+Il processo di imaging può essere descritto considerando una *sorgente di radiazione*, un *oggetto osservato* e un *sensore*. La sorgente presenta una distribuzione spettrale caratteristica ed emette radiazione elettromagnetica a diverse lunghezze d'onda, con una determinata distribuzione di energia:
 
-La radiazione interagisce con l'oggetto osservato, caratterizzato dalle sue proprietà fisiche e chimiche, rappresentate dalla funzione $R(lambda)$. A seconda del fenomeno considerato, la radiazione può essere *riflessa, trasmessa o emessa* dall'oggetto.
+#align(center, $E(lambda)$)
+
+La radiazione interagisce con l'oggetto osservato, caratterizzato dalle sue proprietà fisiche e chimiche, rappresentate dalla funzione:
+
+#align(center,
+  $R(lambda)$
+) 
+
+A seconda del fenomeno considerato, la radiazione può essere *riflessa, trasmessa o emessa* dall'oggetto.
 
 Il sensore, o _imaging device_, rileva la radiazione risultante dall'interazione con l'oggetto e la converte in un *segnale elettrico*. Il segnale prodotto dipende dalla quantità di radiazione ricevuta e dalla sensibilità del sensore alle diverse lunghezze d'onda. Successivamente, il segnale viene elaborato e digitalizzato per ottenere un'immagine digitale che rappresenta le caratteristiche della scena osservata.
 
-Nel caso di un sensore a colori, il dispositivo presenta diverse curve di sensibilità spettrale. Possiamo indicarle con $S_1 (lambda)$, $S_2 (lambda)$ e $S_3 (lambda)$, associate rispettivamente ai canali *rosso, verde e blu*. Queste funzioni determinano quanto il sensore risponde alla radiazione presente a ciascuna lunghezza d'onda.
+Nel caso di un sensore a colori, il dispositivo presenta diverse curve di sensibilità spettrale. Possiamo indicarle con:
+
+#align(center,
+  [$ S_1 (lambda), quad S_2 (lambda), quad text("e"), quad S_3 (lambda) $]
+)
+
+associate rispettivamente ai canali *rosso, verde e blu*. Queste funzioni determinano quanto il sensore risponde alla radiazione presente a ciascuna lunghezza d'onda.
 
 Il segnale prodotto da ciascun canale è quindi ottenuto combinando la distribuzione spettrale della radiazione, le proprietà dell'oggetto e la sensibilità del sensore. I tre segnali ottenuti costituiscono le componenti dell'immagine *RGB*.
 

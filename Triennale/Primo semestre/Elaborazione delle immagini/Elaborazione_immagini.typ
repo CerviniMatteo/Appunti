@@ -13,6 +13,8 @@
   indent: auto
 )
 
+#let center(body) = align(center, body)
+
 #include "Introduzione.typ"
 
 #pagebreak()
@@ -28,3 +30,12 @@
 #include "Visione_umana.typ"
 
 #pagebreak()
+
+#include "La_luce.typ"
+
+#pagebreak()
+
+#include "Risposta_coni_colore.typ"
+
+#pagebreak()
+
