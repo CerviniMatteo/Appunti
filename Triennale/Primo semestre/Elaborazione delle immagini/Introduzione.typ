@@ -45,14 +45,14 @@ L'immagine deve essere innanzitutto digitalizzata, passando da una rappresentazi
   caption: [Quantizzazione di un'immagine a livelli diversi con qualità decrescente.],
 )
 
-Una volta digitalizzata, l'immagine può presentare problemi dovuti alle condizioni di acquisizione. Ad esempio, se nel sensore entra *troppa luce*, l'immagine risulta *sovraesposta*, con perdita di dettaglio nelle zone più luminose e un conseguente *ridotto contrasto*:
+Una volta digitalizzata, l'immagine può presentare problemi dovuti alle condizioni di acquisizione. Ad esempio, se nel sensore entra *poca luce*, l'immagine risulta *sottoaesposta*, con perdita di dettaglio nelle zone più luminose e un conseguente *ridotto contrasto*:
 
 #figure(
   image("images/contrasto.png", width: 90%),
   caption: [Contrasto ridotto in immagini sovraesposte.],
 )
 
-Al contrario, se entra *troppa poca luce*, l'immagine risulta *sottoesposta*, con perdita di dettaglio nelle zone più scure. Altri esempi sono le immagini *sott'acqua*, che possono presentare una dominante di colore blu o verde, oppure le immagini acquisite in presenza di *nebbia o foschia*, nelle quali la visibilità e il contrasto risultano ridotti:
+Al contrario, se entra *troppa luce*, l'immagine risulta *sovraesposta*, con un effetto tipo abbagliamento. Altri esempi sono le immagini *sott'acqua*, che possono presentare una dominante di colore blu o verde, oppure le immagini acquisite in presenza di *nebbia o foschia*, nelle quali la visibilità e il contrasto risultano ridotti:
 
 #figure(
   image("images/contrasto_2.png", width: 60%),

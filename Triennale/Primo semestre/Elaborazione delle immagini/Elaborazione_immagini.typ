@@ -39,3 +39,7 @@
 
 #pagebreak()
 
+#include "Immagini_digitali.typ"
+
+#pagebreak()
+
