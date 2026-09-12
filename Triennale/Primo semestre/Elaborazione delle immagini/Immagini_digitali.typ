@@ -587,7 +587,7 @@ Sopra il filtro di Bayer sono inoltre presenti delle **micro-lenti**, che permet
 Il filtro di Bayer può essere rappresentato come una matrice delle stesse dimensioni del sensore, in cui ogni elemento indica il filtro colorato associato al corrispondente elemento fotosensibile:
 
 #figure(
-  image("images/bayer_patetrn.png", width: 40%),
+  image("images/bayer_pattern.png", width: 40%),
   caption: [Diagramma del pattern del filtro di Bayer]
 )
 

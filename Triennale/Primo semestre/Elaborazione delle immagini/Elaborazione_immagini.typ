@@ -43,3 +43,7 @@
 
 #pagebreak()
 
+#include "Operatori_puntuali.typ"
+
+#pagebreak()
+
