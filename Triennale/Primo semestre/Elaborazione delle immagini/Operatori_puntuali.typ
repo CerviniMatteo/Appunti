@@ -276,7 +276,7 @@ caption: [Esempio di Look Up Table (LUT) applicata a un'immagine digitale]
 Una LUT può essere, per esempio, applicata a un'immagine per ottenere una rappresentazione termica, nella quale i colori rappresentano le diverse temperature rilevate dai sensori:
 
 #figure(
-image("images/termica.png", width: 20%),
+image("images/termica.png", width: 10%),
 caption: [Esempio di Look Up Table (LUT) applicata a un'immagine digitale per ottenere una rappresentazione termica]
 )
 
@@ -354,7 +354,7 @@ In questo caso, l'istogramma dei livelli di grigio mostra una tipica distribuzio
 La posizione, l'ampiezza e l'altezza dei picchi forniscono informazioni fondamentali sulle caratteristiche geometriche e radiometriche dell'immagine.
 
 #figure(
-  image("images/istogramma_picchi.png", width: 65%),
+  image("images/istogramma_picchi.png", width: 50%),
   caption: [Esempio di istogramma di un'immagine con oggetto scuro su sfondo chiaro e relativo profilo bimodal del conteggio dei pixel.]
 )
 
@@ -384,9 +384,37 @@ Quindi si può concludere che l'immagine non è così tanto contrastata, in quan
 === Valore medio e deviazione standard dei livelli di grigio
 Dall'istogramma è possibile calcolare il valore medio e la deviazione standard dei livelli di grigio, che forniscono ulteriori informazioni sulla luminosità e sul contrasto dell'immagine.
 #figure(
-  image("images/valore_medio_dev_std_isto.png", width: 100%),
+  image("images/valore_medio_dev_std_isto.png", width: 70%),
   caption: [Formula di calcolo del valore medio e della deviazione standard dei livelli di grigio a partire dall'istogramma di un'immagine digitale.]
 )
+
+=== Istrogramma cumulativo
+
+L'*istogramma cumulativo* rappresenta la percentuale di pixel con livello di grigio minore o uguale a $k$ ed è definito come:
+Si definisce come:
+
+#align(center)[
+$A(k) = sum_(j <= k) P(j)$
+]
+
+dove $P(j)$ è l'istogramma normalizzato, ovvero la frequenza relativa di occupazione dei diversi livelli di grigio, inoltre A(k) rispetto ad A(k-1) rappresenta la percentuale di pixel con livello di grigio esattamente uguale a $k$:
+
+#align(center)[
+$A(k) - A(k-1) = P(k)$
+]
+
+Inoltre per ogni livello di grigio $k$ vale la relazione:
+
+#align(center)[
+$sum_(forall j) P(j) = 1$
+]
+
+#figure(
+  image("images/isto_cum.png", width: 40%),
+  caption: [Esempio di istogramma cumulativo di un'immagine digitale.]
+)
+
+
 == Contrasto e luminosita’ 
 La *luminosità* di un'immagine è definita come il valore medio dei livelli di grigio dei pixel che la compongono. In altre parole, rappresenta la quantità di luce percepita nell'immagine:
 #figure(
@@ -401,7 +429,7 @@ normalizzando l'intervallo dei livelli di grigio tra il valore minimo e massimo 
 )
 tuttavia questa formula non rispecchia fedelmente la percezione visiva del contrasto, poiché non tiene conto della distribuzione dei livelli di grigio nell'immagine:
 #figure(
-  image("images/contrasto_form.png", width: 35%),
+  image("images/contrasto_form.png", width: 40%),
   caption: [Esempio di applicazione della formula del contrasto a un'immagine digitale.]
 )
 
@@ -415,7 +443,7 @@ Definiamo la luminosità l'area sotto la curva del valore l, con l funzione che 
   grid(
     align: center,
     columns: 2,
-    image("images/contrasto_dollaro.png", width: 60%),
+    image("images/contrasto_dollaro.png", width: 70%),
     image("images/luminanza_dollaro.png", width: 70%),
   ),
   caption: [Esempio di immagini con luminosità diverse]
@@ -423,13 +451,13 @@ Definiamo la luminosità l'area sotto la curva del valore l, con l funzione che 
 
 invece la definizione di contrasto sulle immagini è più ambigua, in genere si dice che una immagine è ben contrastata se “sfrutta” l’intero range di possibili valori:
 #figure(
-  image("images/contrasto_dollaro_.png", width: 70%),
+  image("images/contrasto_dollaro_.png", width: 60%),
   caption: [Esempio di immagini con contrasti diversi]
 )
 
 osservando l'istogramma dei chicchi di caffe:
 #figure(
-  image("images/istogramma_caffe.png", width: 90%),
+  image("images/istogramma_caffe.png", width: 70%),
   caption: [Esempio di istogramma di un'immagine digitale con chicchi di caffè]
 )
 + Quello in alto a sinistra ci dice che l'immagine non ha un alto contrasto perche i grigi sono tutti distribuiti a metà range dinamico, non è ne chiara, ne scura, ma è grigia.
@@ -438,41 +466,17 @@ osservando l'istogramma dei chicchi di caffe:
 + Quella in basso a destra ci dice che l'immagine è chiara, perche i grigi sono tutti distribuiti nella parte destra del range dinamico e quindi non ha un alto contrasto.
 
 #figure(
-  image("images/contrasti.png", width: 100%),
+  image("images/contrasti.png", width: 60%),
   caption: [Immagini e commenti sui relativi istogrammi e contrasto]
 )
 
 Osservando l'immagine di lena:
 #figure(
-  image("images/lena_isto.png", width: 70%),
+  image("images/lena_isto.png", width: 60%),
   caption: [Esempio di immagine di Lena e relativo istogramma]
 )
 
 l'immagine in alto di Lena ha piu contrasto, perche sfrutta tutto il range dinamico, mentre quella in basso ha meno contrasto, perche i grigi sono tutti distribuiti a metà range dinamico.
-
-== Operatore di thresholding
-Un operatore puntuale calcola il valore di un pixel dell’immagine di uscita in funzione esclusivamente del valore del corrispondente pixel dell’immagine ingresso.
-
-Di conseguenza l’operatore e’ definito mediante una funzione di trasformazione (“mapping function”):
-
-#align(center,
-$S = M(r)$
-)
-
-Un esempio di operatore puntuale e l’operatore di “Thresholding” (sogliatura):
-#align(center,
-$ 
-M(r) = cases(
-  0 & quad "if" r <= T,
- L-1 & quad "if" r > T
-)
-$
-)
-
-#figure(
-  image("images/threshold.png", width: 35%),
-  caption: [Grafico della funzione di trasformazione dell’operatore di thresholding]
-)
 
 == Operatori puntuali lineari
 Un operatore puntuale $h$ applicato all'immagine $f(n)$ è una funzione che viene applicata identicamente a ogni pixel, creando una nuova immagine $g(n)$:
@@ -504,10 +508,34 @@ Un operatore puntuale $h$ applicato all'immagine $f(n)$ è una funzione che vien
   grid(
     align: center,
     columns: 2,
-    image("images/dollari_p.png", width: 70%),
+    image("images/dollari_p.png", width: 65%),
     image("images/grafico_dollari_p.png", width: 100%),
   ),
   caption: [ Esempio di operatore puntuale lineare di traslazione della scala dei grigi applicato a un'immagine digitale]
+)
+
+=== Operatore di thresholding
+Un operatore puntuale calcola il valore di un pixel dell’immagine di uscita in funzione esclusivamente del valore del corrispondente pixel dell’immagine ingresso.
+
+Di conseguenza l’operatore e’ definito mediante una funzione di trasformazione (“mapping function”):
+
+#align(center,
+$S = M(r)$
+)
+
+Un esempio di operatore puntuale e l’operatore di “Thresholding” (sogliatura):
+#align(center,
+$ 
+M(r) = cases(
+  0 & quad "if" r <= T,
+ L-1 & quad "if" r > T
+)
+$
+)
+
+#figure(
+  image("images/threshold.png", width: 30%),
+  caption: [Grafico della funzione di trasformazione dell’operatore di thresholding]
 )
 
 === Negativo di un'immagine
@@ -554,7 +582,7 @@ Questo è dovuto al nostro sistema visivo, che percepisce meglio i dettagli in a
 Pendiamo la seguente immagine:
 
 #figure(
-  image("images/ragazza_1.png", width: 80%),
+  image("images/ragazza_1.png", width: 50%),
   caption: [Applicazione dell'operatore puntuale lineare per la riduzione del contrasto su un'immagine digitale di una ragazza]
 )
 
@@ -576,34 +604,20 @@ La traslazione $L = 200$ sposta tutti i livelli di grigio verso valori elevati. 
 
 *Effetto sul contrasto:*
 
-$P = 0.2$ comprime i livelli di grigio. Ad esempio:
-
-#align(center,
-$0 arrow.r 200$
-)
-
-#align(center,
-$100 arrow.r 220$
-)
-
-#align(center,
-$200 arrow.r 240$
-)
-
-#align(center,
-$255 arrow.r 251$
-)
+$P = 0.2$ comprime i livelli di grigio.
 
 Quindi i livelli che prima erano distribuiti su un intervallo molto ampio vengono concentrati in una zona ristretta, circa tra $200$ e $251$. Di conseguenza l'immagine perde *contrasto* e appare sbiadita.
 
 Anche l'istogramma mostra chiaramente questo comportamento: quello originale ha un ottimo contrasto in quanto sfrutta tutto il range dinamico $0$-$255$, mentre quello trasformato viene *spostato verso destra e compresso* intorno ai valori alti.
 
-Nella seconda immagine viene mostrato l'effetto dello *scaling dell'intensità*:
 
 #figure(
-  image("images/ragazza_2.png", width: 70%),
+  image("images/ragazza_2.png", width: 50%),
   caption: [Applicazione dell'operatore puntuale lineare per lo scaling dell'intensità su un'immagine digitale di una ragazza]
 )
+
+
+Nella seconda immagine(sopra) viene mostrato l'effetto dello *scaling dell'intensità*:
 
 Partendo dall'immagine ottenuta precedentemente, i livelli di grigio vengono riscalati per aumentare la differenza tra le intensità:
 
@@ -615,25 +629,7 @@ con un valore di $P$ maggiore di $1$.
 
 Quando $P > 1$, le differenze tra i livelli di grigio vengono *amplificate*.
 
-Ad esempio, se $P = 2$:
-
-#align(center,
-$50 arrow.r 100$
-)
-
-#align(center,
-$100 arrow.r 200$
-)
-
-#align(center,
-$150 arrow.r 300$
-)
-
-Quest'ultimo valore supera il massimo rappresentabile $K - 1 = 255$, quindi si verifica la *saturazione*:
-
-#align(center,
-$300 arrow.r 255$
-)
+Se un valore supera il massimo rappresentabile, ossia: $K - 1 = 255$, allora si verifica la *saturazione*:
 
 Per questo, nell'immagine finale si vedono zone molto scure e molto chiare più marcate: il *contrasto aumenta*, ma alcuni pixel possono perdere informazione a causa della saturazione.
 
@@ -673,9 +669,80 @@ $ P_"out" = cases(
 ) $
 
 #figure(
-  image("images/contrasto_cielo_stelle.png", width: 60%),
+  image("images/contrasto_cielo_stelle.png", width: 45%),
   caption: [Esempio di applicazione dell'operatore di contrast stretching per migliorare la visibilità di un'immagine digitale del cielo stellato]
 )
+
+=== Binarizzazione di un'immagine
+
+La binarizzazione o sogliatura e’ uno degli esempi più semplici di operatore puntuale locale nell'elaborazione di immagini a livello di pixel.
+
+L’immagine di output è un’immagine binaria:
+
+#align(center,
+$T(r) = cases(
+  M(r) = 0 & quad "se" r < T,
+  L-1 & quad "se" r ≥ T
+)$
+)
+
+)
+
+T e’ una soglia opportuna.
+
+=== Sogliatura interattiva
+
+Tecnica interattiva per la selezione della soglia T, il risultato dipende fortemente dall'immagine, ossia dalle proprietà degli oggetti e dalla condizioni di illuminazione:
+
+#figure(
+image("images/sogliatura_1.png", width: 30%),
+caption: [Esempio di applicazione dell’operatore puntuale di sogliatura interattiva per la binarizzazione di un'immagine digitale]
+)
+
+La soglia va scelta opportunamente, altrimendi alcuni dettagli e bordi vengono persi,
+se messa troppo bassa si rischia di perdere dettagli importanti, se messa troppo alta si rischia di includere rumore e dettagli non desiderati.
+
+Una scelta intermedia della soglia permette di ottenere un buon compromesso tra la conservazione dei dettagli e la riduzione del rumore.
+
+Sotto vediamo un esempio di sogliatura interattiva con tre diverse soglie, che mostrano come la scelta della soglia influisca sul risultato finale della binarizzazione, e che esse si possano scegliere in base alle caratteristiche del suo isotramma, come la posizione dei picchi e la distribuzione dei livelli di grigio:
+
+#figure(
+image("images/sogliatura_2.png", width: 50%),
+caption: [Esempio di applicazione dell’operatore puntuale di sogliatura interattiva per la binarizzazione di un'immagine digitale]
+)
+
+infatti è possibile automatizzare la scelta della soglia T in base all'istogramma dell'immagine, utilizzando metodi come l'algoritmo di Otsu, che cerca di minimizzare la varianza intra-classe dei pixel binarizzati.
+
+#figure(
+image("images/sogliatura_3.png", width: 60%),
+caption: [Esempio di applicazione automatica dell’operatore puntuale di sogliatura interattiva per la binarizzazione di un'immagine digitale]
+)
+
+=== Slicing
+
+Lo *slicing* permette di evidenziare uno specifico intervallo di livelli di grigio $[a,b]$.
+
+#align(center,
+  $s = cases(
+    255 "se" a <= r <= b,
+    0 "altrimenti"
+  )$
+)
+
+In questo modo i pixel appartenenti all’intervallo selezionato vengono evidenziati, mentre gli altri vengono portati a nero.
+
+#figure(
+image("images/slicing.png", width: 60%),
+caption: [Esempio di applicazione dell’operatore puntuale di slicing per la evidenziazione di un intervallo di livelli di grigio]
+)
+
+Il bit-plane slicing consiste nello scomporre un’immagine in N (solitimente 8) immagini
+binarie, rappresentate dai vari piani.
+
+#figure(
+image("images/bit_slicing.png", width: 35%),
+caption: [Esempio di bit-plane slicing di un'immagine digitale, che mostra i diversi piani di bit separati]
+)FL
 
 == Operatori puntuali non lineari
 Altri operatori puntuali non lineari possono essere utilizzati per migliorare la qualità visiva di un'immagine digitale. Questi operatori non seguono una relazione lineare tra i valori di ingresso e uscita, ma possono includere trasformazioni più complesse come funzioni logaritmiche, esponenziali o altre forme di mapping non lineare.
@@ -689,7 +756,7 @@ $s = C log(1 + r)$
 
 dove C è una costante di scala, che va scelta opportunamente per far rientrare i valori trasformati nel range corretto, cioè in [0, L-1]
 #figure(
-  image("images/operatore_log.png", width: 40%),
+  image("images/operatore_log.png", width: 20%),
   caption: [Grafico della funzione di trasformazione dell’operatore puntuale logaritmico]
 )
 
@@ -699,7 +766,7 @@ $[0, 1.5 dot 10^6]$
 )
 quantizzata a 8 bit e applichiamo l'operatore puntuale logaritmico con C = 1:
 #figure(
-  image("images/fourier_spectr.png", width: 90%),
+  image("images/fourier_spectr.png", width: 50%),
   caption: [Esempio dell'applicazione dell'operatore puntuale logaritmico per migliorare la visibilità di un'immagine digitale dello spettro della trasformata di Fourier]
 )
 
@@ -744,13 +811,13 @@ $c = (L-1)/log_R$
 Nell'esempio sotto l'uso dell'operatore puntuale logaritmico ha permesso di migliorare la visibilità dei dettagli dell'immagine, rendendo più evidenti le frequenze più basse e comprimendo quelle più alte, senza perdere informazioni importanti:
 
 #figure(
-  image("images/scaling_log.png", width: 40%),
+  image("images/scaling_log.png", width: 30%),
   caption: [Esempio di applicazione dell'operatore puntuale logaritmico per migliorare la visibilità di un'immagine digitale con range dinamico elevato]
 )
 
 invece in quella seguente:
 #figure(
-  image("images/scaling_log_2.png", width: 40%),
+  image("images/scaling_log_2.png", width: 30%),
   caption: [Esempio di applicazione dell'operatore puntuale logaritmico per migliorare la visibilità di un'immagine digitale con range dinamico elevato]
 )
 
@@ -760,7 +827,7 @@ Lo scaling logaritmico è appropriato quando vogliamo migliorare la leggibilità
 
 Motivo per cui per migliorare l'immagine sotto non è la scelta corretta utilizzare un operatore logaritmico, in quanto l'immagine è già molto chiara e l'uso di questo operatore farebbe risaltare il rumore presente nei toni chiari:
 #figure(
-  image("images/scaling_log_3.png", width: 35%),
+  image("images/scaling_log_3.png", width: 20%),
   caption: [Esempio di applicazione dell'operatore puntuale logaritmico per migliorare la visibilità di un'immagine digitale con range dinamico elevato]
 )
 
@@ -793,7 +860,11 @@ image("images/gamma_correction.png", width: 30%),
 caption: [Grafico della funzione di trasformazione dell’operatore puntuale di gamma correction]
 )
 
-Se i valori in ingresso appartengono a un range dinamico come $[0, 255]$, o comunque a un intervallo con limite superiore maggiore, è buona abitudine *normalizzare i valori di ingresso e di uscita nell’intervallo $[0,1]$*. Questo rende più semplice la scelta del parametro $gamma$ e la comprensione degli effetti della trasformazione.
+Se i valori in ingresso appartengono a un range dinamico come $[0, 255]$, o comunque a un intervallo con limite superiore maggiore, è buona abitudine *normalizzare i valori di ingresso e di uscita nell’intervallo $[0,1]$*. Questo rende più semplice la scelta del parametro $gamma$ e la comprensione degli effetti della trasformazione:
+
+$ y arrow y/255, x arrow x/255 : quad y/255 = (x/255)^r arrow y = 255^(1-r) x^r $
+
+$ P_(o u t) = 255^(1-r) P_(i n)^r $
 
 Successivamente si può applicare la gamma correction ai valori normalizzati e poi rimappare i valori ottenuti nel range originale.
 
@@ -802,7 +873,7 @@ Successivamente si può applicare la gamma correction ai valori normalizzati e p
 Osservando l’immagine medica di una risonanza magnetica della spina dorsale, possiamo notare diverse applicazioni della gamma correction, con valori differenti di $gamma$, utilizzate per migliorare la visibilità dei dettagli nelle zone scure o chiare dell’immagine:
 
 #figure(
-image("images/gamma_correction_1.png", width: 100%),
+image("images/gamma_correction_1.png", width: 60%),
 caption: [Esempio di applicazione dell’operatore puntuale di gamma correction per migliorare la visibilità dei dettagli in un’immagine digitale di una risonanza magnetica della spina dorsale]
 )
 
@@ -815,7 +886,7 @@ Questa osservazione può essere verificata anche attraverso l’analisi dell’i
 Questa immagine, catturata da un elicottero:
 
 #figure(
-image("images/gamma_correction_2.png", width: 100%),
+image("images/gamma_correction_2.png", width: 60%),
 caption: [Esempio di applicazione dell’operatore puntuale di gamma correction per migliorare la visibilità dei dettagli in un’immagine digitale catturata da un elicottero]
 )
 
@@ -839,14 +910,14 @@ $T(r) = cases(
 )
 
 #figure(
-image("images/gamma_tratti.png", width: 100%),
+image("images/gamma_tratti.png", width: 70%),
 caption: [Grafico della funzione di trasformazione dell’operatore puntuale di gamma correction a tratti]
 )
 
 
 
 #figure(
-image("images/gamma_2.png", width: 100%),
+image("images/gamma_2.png", width: 70%),
 caption: [Grafico della funzione di trasformazione dell’operatore puntuale di gamma correction a tratti]
 )
 
@@ -861,76 +932,587 @@ image("images/gamma_3.png", width: 85%),
 caption: [Pipeline di elaborazione delle immagini con gamma correction]
 )
 
+== Equalizzazione dell'istogramma
 
-=== Binarizzazione di un'immagine
+Il limite degli operatori puntuali è che devono essere applicati con supervisione, in quanto non sono in grado di adattarsi automaticamente alle caratteristiche dell'immagine.
 
-La binarizzazione o sogliatura e’ uno degli esempi più semplici di operatore puntuale locale nell'elaborazione di immagini a livello di pixel.
+Un altro punto di debolezza è che agiscono localmente su un singolo pixel, senza considerare il contesto circostante.
 
-L’immagine di output è un’immagine binaria:
+Tuttavia, esistono operatori che possono essere applicati in modo *automatico e adattivo*, come l'equalizzazione dell'istogramma.
+
+Si tratta di una tecnica di *image enhancement* che tende ad *aumentare il contrasto* dell'immagine. È molto popolare, anche se spesso abusata, in quanto non richiede la scelta di alcun parametro.
+
+L'equalizzazione sfrutta il concetto alla base del *contrast stretching*, ovvero utilizzare il maggior numero possibile di livelli di grigio per accentuare il contrasto.
+
+A differenza del *contrast stretching*, però, l'equalizzazione tende a *modificare la forma dell'istogramma*, cercando di ottenere una distribuzione il più possibile uniforme dei livelli di grigio.
+
+In particolare:
+
+- il *contrast stretching* tende a *stirare l'istogramma senza mutarne la forma*;
+- l'equalizzazione tende a *mutare la forma dell'istogramma* per ottenere una distribuzione il più possibile uniforme.
+
+Cerchiamo quindi di definire una trasformazione dell'istogramma che:
+
+- mantenga l'*ordine dei livelli di grigio*, quindi sia una trasformazione monotona;
+- renda l'istogramma risultante il più possibile *piatto*;
+- mantenga l'istogramma sullo *stesso range di valori*;
+- sia *completamente automatica*.
+
+=== Definizione della Trasformazione
+
+Supponiamo inizialmente che:
+
+1. $r$ sia una variabile continua normalizzata, con $r in [0,1]$;
+2. l'operazione sia definita come $s = T(r)$.
+
+La trasformazione $T(r)$ deve soddisfare due condizioni:
+
+- *a)* $T(r)$ deve essere una funzione a un solo valore e *monotonicamente crescente* nell'intervallo $0 <= r <= 1$;
+- *b)* $0 <= T(r) <= 1$ per $0 <= r <= 1$.
+
+
+#figure(
+  image("images/eq_valido.png", width: 60%),
+  caption: [Esempio di funzione di trasformazione valida e non valida per l'equalizzazione dell'istogramma]
+)
+Una funzione $T(r)$ che soddisfa entrambe le condizioni può quindi essere utilizzata per trasformare i livelli di grigio mantenendone l'ordine e il range.
+
+La trasformazione inversa è:
+
+$ r = T^(-1)(s) $
+
+per $0 <= s <= 1$.
+
+Si assume che anche $T^(-1)(s)$ soddisfi le condizioni a) e b) rispetto a $s$.
+
+Se $r$ e $s$ sono viste come variabili aleatorie nell'intervallo $[0,1]$, possono essere caratterizzate mediante le rispettive *densità di probabilità*, indicate con:
+$p_r(r)$ e $p_s(s)$.
+
+Dalla teoria della probabilità, se $p_r(r)$ e $T(r)$ sono note e $T^(-1)(s)$ soddisfa la condizione a), si ha:
+
+#align(center)[
+  $ p_s(s) = [ p_r(r) (d r)/(d s) ]_(r = T^(-1)(s)) $
+]
+
+Difatti, considerati gli intervalli $[r, r + d r]$ e $[s, s + d s]$, tutti i punti di $[r, r + d r]$ devono essere trasformati in punti di $[s, s + d s]$.
+
+Ne segue che le *aree, cioè le probabilità, devono essere uguali*:
+
+$ p_r(r) d r = p_s(s) d s ==> p_s(s) = p_r(r) |(d r)/(d s)| $
+
+Si consideri ora la trasformazione costituita dalla *funzione di distribuzione cumulativa (CDF)* di $r$:
+
+$ s = T(r) = integral_0^r p_r(w) d w, quad 0 <= r <= 1 $
+
+La CDF soddisfa entrambe le condizioni poste per $T(r)$.
+
+Derivando $s$ rispetto a $r$ si ottiene, per il teorema fondamentale del calcolo integrale (regola di Leibniz):
+
+$ (d s)/(d r) = p_r(r) $
+
+e quindi:
+
+$ (d r)/(d s) = 1 / (p_r(r)) $
+
+Sostituendo nella relazione delle densità:
+
+$ p_s(s) = [ p_r(r) (d r)/(d s) ]_(r = T^(-1)(s)) = p_r(r) . 1/(p_r(r)) = 1, quad 0 <= s <= 1 $
+
+Pertanto, la trasformazione mediante la CDF produce una variabile $s$ con *densità uniforme* di valore $1$ nell'intervallo $[0,1]$.
+
+
+Nei sistemi di elaborazione delle immagini a $L$ livelli di grigio (ad esempio $L = 256$), la trasformazione mediante CDF viene scalata nell'intervallo $[0, L-1]$:
+
+$ s = T(r) = (L - 1) integral_0^r p_r(w) d w, quad 0 <= r <= L - 1 $
+
+Derivando $s$ rispetto a $r$:
+
+$ (d s)/(d r) = (d T(r))/(d r) = (L - 1) d/(d r) [ integral_0^r p_r(w) d w ] = (L - 1) p_r(r) $
+
+Sostituendo nella formula della densità di probabilità:
+
+$ p_s(s) = p_r(r) |(d r)/(d s)| = p_r(r) . 1 / ((L - 1) p_r(r)) = 1 / (L - 1), quad 0 <= s <= L - 1 $
+
+Anche in questo caso, l'area totale si conserva ed è unitaria:
+
+$ integral_0^(L-1) p_s(s) d s = integral_0^(L-1) 1 / (L - 1) d s = 1 $
+
+
+La densità di probabilità della variabile trasformata è uniforme nel suo intervallo di
+definizione, indipendentemente dalla funzione di trasformazione inversa:
+ 
+#align(center,
+$ T^(-1)(s) $
+)
+ 
+Utilizzando come trasformazione la funzione di distribuzione cumulativa CDF di r si ottiene dunque una immagine con densità di probabilità uniforme dei livelli di grigio,
+indipendentemente dalla densità di probabilità iniziale.
+
+Ne deriva un incremento nella gamma dinamica dei pixel che può avere notevoli effetti
+sulla "apparenza" della immagine.
+
+#figure(
+  image("images/eq_esempio.png", width: 50%),
+  caption: [Esempio di applicazione dell'operatore puntuale di equalizzazione dell'istogramma per migliorare la visibilità di un'immagine digitale]
+)
+
+=== Caso discreto
+
+Interpretiamo il livello di grigio come una variabile aleatoria discreta. Probabilità di occorrenza dei livelli di grigio:
+
+$ p_r (r_k) = n_k / n quad "per" 0 <= r_k <= 1 "e" k = 0, dots, L-1 $
+
+#v(0.5em)
+
+La funzione per l'equalizzazione dell'istogramma nel caso discreto:
+
+$ s_k = T(r_k) = sum_(j=0)^k p_r (r_j) = sum_(j=0)^k n_j / n, quad 0 <= r_k <= 1 "e" k = 0, 1, dots, L-1 $
+
+dove:
+
+
+- *Livello di grigio normalizzato ($r_k$)*: Intensità del pixel riscaldata nell'intervallo $[0, 1]$, dove $L$ è il numero totale di livelli di grigio (es. $L = 256$).
+- *Probabilità di occorrenza ($p_r(r_k)$)*: $p_r(r_k) = n_k / n$, dove $n_k$ è il conteggio dei pixel di livello $r_k$ ed $n$ è il numero totale di pixel.
+- *Funzione di trasformazione ($T(r_k)$)*: Coincide con la funzione di distribuzione cumulativa (CDF).
+
+La trasformazione consiste nel trasformare ogni pixel di livello $r_k$ in un pixel di livello $s_k$, attraverso la $T(r_k)$ che si calcola direttamente dall'istogramma dell'immagine di input.
+
+
+- Si consideri la seguente immagine di dimensione *20x20*.
+- La prima colonna larga 10 ha colore 0, la seconda colonna larga 5, ha colore 1, la terza colonna larga 3 con colore 3, la quarta colonna larga 2 con colore 4.
+
+#figure(
+  image("images/eq_tab.png", width: 50%),
+  caption: [Esempio di estrazione dell'istogramma di un'immagine digitale di dimensione 20x20 con 4 livelli di grigio]
+)
+
+L’operatore T(r) utilizza le frequenze cumulate per definire i valori s_k
+come segue:
+
+#figure(
+  image("images/eq_lut.png", width: 50%),
+  caption: [Esempio applicazione mappaggio dei livelli di grigio tramite la funzione di trasformazione T(r) per l'equalizzazione dell'istogramma]
+)
+
+e applicando la funzione di trasformazione T(r) a tutti i pixel dell'immagine originale, si ottiene l'immagine equalizzata:
+#figure(
+  image("images/eq_lut2.png", width: 50%),
+  caption: [Esempio applicazione dell'operatore puntuale di equalizzazione dell'istogramma per migliorare la visibilità di un'immagine digitale]
+)
+
+=== Esempio di equalizzazione dell'istogramma positiva
+Di seguito viene mostrato un esempii di equalizzazione dell'istogramma positiva su un'immagine digitale, con il relativo istogramma prima e dopo l'applicazione dell'operatore puntuale di equalizzazione:
+
+#figure(
+  image("images/eq_pos_1.png", width: 100%),
+  caption: [Esempio di applicazione dell'operatore puntuale di equalizzazione dell'istogramma per migliorare la visibilità di un'immagine digitale]
+)
+
+#figure(
+  image("images/eq_pos_2.png", width: 100%),
+  caption: [Esempio di applicazione dell'operatore puntuale di equalizzazione dell'istogramma per migliorare la visibilità di un'immagine digitale]
+)
+
+#figure(
+  image("images/eq_pos_3.png", width: 70%),
+  caption: [Esempio di applicazione dell'operatore puntuale di equalizzazione dell'istogramma per migliorare la visibilità di un'immagine digitale]
+)
+
+#figure(
+  image("images/eq_pos_4.png", width: 70%),
+  caption: [Esempio di applicazione dell'operatore puntuale di equalizzazione dell'istogramma per migliorare la visibilità di un'immagine digitale]
+)
+
+=== Esempio di equalizzazione dell'istogramma negativa
+Di seguito viene mostrato un esempii di equalizzazione dell'istogramma negativa su un'immagine digitale, con il relativo istogramma prima e dopo l'applicazione dell'operatore puntuale di equalizzazione.
+
+
+In questo caso, l'istogramma dell'immagine equalizzata risulta più uniforme rispetto a quello originale, ma presenta un *picco molto alto verso i toni chiari*. Questo può rendere il rumore più evidente e peggiorare la qualità visiva dell'immagine.
+
+Il risultato dipende dalla *forma dell'istogramma di partenza*. Se sono presenti picchi molto concentrati e distanti tra loro, l'equalizzazione può distribuire i livelli di grigio in modo poco uniforme, enfatizzando alcune zone dell'immagine e causando un aumento del rumore o una perdita di dettagli nelle zone più scure o più chiare.
+
+
+#figure(
+  image("images/eq_neg_1.png", width: 65%),
+  caption: [Esempio di applicazione dell'operatore puntuale di equalizzazione dell'istogramma che peggiora la visibilità di un'immagine digitale]
+)
+
+
+Per questo motivo, l'equalizzazione dell'istogramma *non è sempre adatta*: in presenza di istogrammi con picchi molto marcati può produrre risultati indesiderati, come l'amplificazione del rumore e la perdita di dettagli.
+
+
+#figure(
+  image("images/eq_neg_2.png", width: 50%),
+  caption: [Esempio di applicazione dell'operatore puntuale di equalizzazione dell'istogramma che peggiora la visibilità di un'immagine digitale]
+)
+
+Anche immagini che in partenza sono già ben contrastate, possono risultare peggiorate dall'equalizzazione dell'istogramma, in quanto l'operatore cerca di appiattire la distribuzione dei livelli di grigio, portando a una perdita di dettagli e a un aumento del rumore nelle zone più scure o più chiare dell'immagine.
+
+=== Percezione visiva e equalizzazione dell'istogramma
+
+Se prendiamo un'immagine digitale e applichiamo *tre diversi tipi di degradazione*, ottenendo quindi tre immagini separate.
+
+Se applichiamo l'equalizzazione dell'istogramma a ciascuna di esse, possiamo osservare come l'effetto visivo finale dipenda fortemente dalla *percezione visiva* e dalla *distribuzione dei livelli di grigio* nelle immagini degradate in quanto non è detto che gli istrogrammi post equalizzazione siano uguali:
+
+#figure(
+  image("images/eq_neutro.png", width: 60%),
+  caption: [Esempio di applicazione dell'operatore puntuale di equalizzazione dell'istogramma su tre immagini degradate, mostrando come la percezione visiva e la distribuzione dei livelli di grigio influenzino il risultato finale]
+)
+
+L’equalizzazione non sempre migliora la qualità dell’immagine:
+- Non tiene conto delle caratteristiche locali dell’immagine; 
+- Per immagini che hanno un istogramma spiccatamente bimodale o basso contrasto si possono creare falsi contorni;
+- Può esaltare il rumore e sgranare l’immagine.
+- Utile nel confronto fra immagini prese con condizioni di illuminazione diverse.
+- E’ possibile generalizzare la trasformazione al fine di ottenere che gli istogrammi risultanti assumano una certa forma (non necessariamente piatta). 
+
+=== Equalizzazione dell'istogramma locale
+
+L’equalizzazione dell’istogramma da buoni risultati quando
+– Sia il background che il foreground sono molto chiari o molto scuri, quindi nelle
+fotografie sotto-esposte o sovra-esposte.
+– Cosa possiamo fare quando l’immagine ha regione con caratteristiche diverse in
+termini di esposizione ? 
+
+#figure(
+  image("images/eq_sagrada.png", width: 45%),
+  caption: [Esempio di istogramma di un'immagine digitale della Sagrada Familia]
+)
+
+
+Il contrasto nella regione dell’edificio è buono, mentre nella regione del cielo non sono ben distinguibili le nuvole. Si noti che il picco situato nella zona “alta” dell’istogramma è dovuto al numero elevato dei pixel situati nella regione del cielo.
+
+Con l’equalizzazione la qualità complessiva dell’immagine peggiora:
+#figure(
+  image("images/eq_sagrada_2.png", width: 50%),
+  caption: [Esempio di istogramma di un'immagine digitale della Sagrada Familia e applicazione dell'operatore puntuale di equalizzazione dell'istogramma che peggiora la visibilità dei dettagli nell'immagine]
+)
+
+E’ possibile definire la funzione di trasformazione sulla base di una sotto-regione
+dell’immagine. 
+
+L’equalizzazione si può applicare localmente, considerando opportuni
+intorni dei pixel.
+- Diverse strategie per la scelta degli intorni.
+- Se uso finestre non sovrapposte posso creare artefatti.
+#figure(
+  image("images/eq_pizel.png", width:  60%),
+  caption: [Esempio di applicazione dell'operatore puntuale di equalizzazione dell'istogramma locale su un'immagine digitale, mostrando come la scelta della finestra di intorno influisca sul risultato finale]
+)
+- Se uso una singola finestra per ogni pixel (7x7 nell’esempio mostrato) ho un costo computazionale molto elevato.
+- Non è necessario ricalcolare completamente l’istogramma delle sotto finestre: basta
+aggiornarlo.
+- Analogo discorso per molte statistiche locali comunemente usate quali media e varianza:
+
+$ p'_r(r_k) = p_r(r_k) + 1/n [b_k - a_k] $
+
+- Applichiamo allora l'equalizazione su ogni sotto-finestra, ottenendo un'immagine finale con un contrasto migliorato in tutte le regioni, senza perdere dettagli nelle zone più scure o più chiare.
+
+#figure(
+  image("images/eq_pizel_2.png", width: 60%),
+  caption: [Esempio di applicazione dell'operatore puntuale di equalizzazione dell'istogramma locale su un'immagine digitale, mostrando come la scelta della finestra di intorno influisca sul risultato finale]
+)
+
+== Miglioramento locale
+
+Come si gestisce un'immagine che presenta parti già ben contrastate e altre parti con basso contrasto?
+
+Prendiamo l'immagine di un filamento in tungsteno:
+
+#figure(
+  image("images/m_locale.png", width: 25%),
+  caption: [Esempio di applicazione dell'operatore puntuale di miglioramento locale su un'immagine digitale, mostrando come la scelta della finestra di intorno influisca sul risultato finale]
+)
+
+Possiamo considerare, per ogni pixel, una *finestra di intorno* $S_{x y}$ e analizzare la distribuzione dei livelli di grigio all'interno della finestra.
+
+Se nella finestra sono presenti contemporaneamente *pixel scuri, pixel chiari e valori intermedi*, significa che localmente è presente una buona variazione di intensità. L'equalizzazione locale permette di adattare la trasformazione al contenuto della finestra, migliorando il *contrasto e la visibilità dei dettagli locali*.
+
+La finestra viene quindi fatta scorrere sull'immagine e la trasformazione viene calcolata in modo *locale*, tenendo conto dei pixel presenti nell'intorno di ciascun pixel.
+
+Per evitare di alterare le regioni già ben contrastate e intervenire solo su quelle scure e a basso contrasto, si utilizzano le *statistiche locali* calcolate all'interno dell'intorno $S_{x y}$:
+
+- *Intensità media locale ($m_{S_{x y}}$)*: misura la luminosità media dell'intorno.
+  $ m = sum_(i=0)^(L-1) r_i p(r_i) $
+
+- *Varianza locale ($sigma^2_{S_{x y}}$)*: misura la variazione o contrasto dell'intorno (la deviazione standard $sigma$ ne è la radice quadrata).
+  $ sigma^2(r) = \mu_2(r) = sum_(i=0)^(L-1) (r_i - m)^2 p(r_i) $
+
+
+Per applicare l'amplificazione del contrasto $E$ solo nelle zone d'interesse (ovvero aree scure e a basso contrasto), si definisce una funzione di trasformazione condizionale:
+
+$ g(x, y) = cases(
+  E dot f(x, y) &quad "se" m_{S_{x y}} <= k_0 M_G "AND" k_1 D_G <= sigma_{S_{x y}} <= k_2 D_G, 
+  f(x, y)   &quad "altrimenti"
+) $
+
+Dove:
+- $M_G$ è la media globale dell'intera immagine.
+- $D_G$ è la deviazione standard globale dell'intera immagine.
+- $k_0, k_1, k_2$ sono parametri scalari di soglia (es. $E = 4.0, k_0 = 0.4, k_1 = 0.02, k_2 = 0.4$):
+
+In questo modo:
+1. La condizione $m_{S_{x y}} <= k_0 M_G$ individua solo le regioni *scure*.
+2. La condizione $k_1 D_G <= sigma_{S_{x y}} <= k_2 D_G$ individua solo le regioni a *basso contrasto*, evitando di toccare le aree con varianza molto alta o nulla.
+
+Calcoliamo 3 immagini 
+
+#figure(
+  image("images/m_locale_2.png", width: 60%),
+  caption: [Esempio di applicazione dell'operatore puntuale di miglioramento locale su un'immagine digitale, mostrando come la scelta della finestra di intorno influisca sul risultato finale]
+)
+
+dove:
+- Nella prima immagine sostituiamo ogni pixel con la *media dei pixel dell'intorno* $S_(x y)$. Abbiamo quindi applicato un *filtro di media locale*, che permette di ridurre il rumore e uniformare le variazioni locali dell'immagine.
+
+- Nella seconda immagine sostituiamo ogni pixel con la *deviazione standard dei pixel dell'intorno* $S_(x y)$. Abbiamo quindi applicato un *filtro di deviazione standard locale*, che permette di evidenziare le zone in cui sono presenti variazioni di intensità. Le aree a basso contrasto risultano più scure, mentre le zone con forti variazioni chiaro/scuro, come i *bordi*, risultano più evidenti. Per questo motivo può essere utilizzato anche per mettere in evidenza i contorni degli oggetti: *edge detection*.
+
+- Nella terza immagine sostituiamo ogni pixel con il *prodotto tra la media e la deviazione standard* dei pixel dell'intorno $S_(x y)$. Abbiamo quindi applicato un *filtro di prodotto locale*, che combina l'informazione sulla luminosità media con quella sulla variazione locale. In questo modo permette di evidenziare i dettagli nelle zone scure con maggiore variabilità, evitando di modificare significativamente le zone già ben contrastate.
+
+Se il nostro obbiettivo è quello di migliorare la visibilità dei dettagli nelle zone scure e a basso contrasto, possiamo applicare l'amplificazione del contrasto $E$ solo nelle aree che soddisfano le condizioni sopra descritte. 
+
+Un esempio di costanti corrette secondo il nostro algoritmo di miglioramento locale è il seguente:
+- $E = 4.0$
+- $k_0 = 0.4$
+- $k_1 = 0.02$
+- $k_2 = 0.4$
+
+#figure(
+  image("images/m_locale_3.png", width: 40%),
+  caption: [Esempio di applicazione dell'operatore puntuale di miglioramento locale su un'immagine digitale, mostrando come la scelta della finestra di intorno influisca sul risultato finale]
+)
+
+tuttavia va osservato l'effetto di *Halo* sui contorni degli oggetti.
+
+Quando si valuta un'immagine è sempre bene osservare i bordi.
+
+Se dovessimo valutare l'algoritmo, esso presenta troppe costanti scalari, che vanno scelte opportunamente per ogni immagine, e quindi non è un algoritmo completamente automatico. 
+
+Non è facilmente generalizzabile, se dovessimo applicarlo per valutare al posto dello stato di un filo di tungsteno, lo stato di un filo di rame, dovremmo ricalibrare tutte le costanti scalari.
+
+L'algrotimo funzione qundi bene se sappiamo trovare il giusto valore delle costanti e dell’intorno su cui calcolare media e varianza. 
+
+Quando definiamo un metodo dobbiamo sempre chiederci come facciamo a definirne i parametri.
+
+Il DiSCO ha sviluppato un metodo per la scelta automatica dei parametri di un algoritmo di contrast enhancement, basato sulla gamma correction adattiva, e mostra come rispetto al metodo di equalizzazione dell'istrogramma, il metodo automatico sviluppato dal DiSCO sia più efficente:
+#figure(
+  image("images/eq_vs_gamma_corr_ad.png", width: 60%),
+  caption: [Esempio di confronto tra l'operatore puntuale di equalizzazione dell'istogramma e l'operatore puntuale di gamma correction adattiva sviluppato dal DiSCO per migliorare la visibilità di un'immagine digitale]
+)
+== Algoritmi genetici
+
+Gli algoritmi genetici sono metodi di ottimizzazione ispirati al processo di *selezione naturale*. Una soluzione al problema viene rappresentata come un individuo, mentre i suoi parametri costituiscono i suoi geni. Attraverso generazioni successive, le soluzioni migliori vengono selezionate e combinate per cercare una soluzione ottimale.
+
+Nel caso del *contrast enhancement*, possiamo utilizzare un algoritmo genetico per determinare automaticamente i valori ottimali dei parametri dell'algoritmo di miglioramento del contrasto. Ad esempio, i parametri possono essere i coefficienti di una trasformazione, i limiti dell'intervallo dei livelli di grigio o altri parametri che controllano l'aumento del contrasto.
+
+Per valutare ogni possibile combinazione di parametri si definisce una *funzione di errore* o una *funzione obiettivo*. Ad esempio, possiamo confrontare pixel per pixel l'immagine ottenuta con un'immagine di riferimento utilizzando il *Mean Squared Error (MSE)*:
 
 #align(center,
-$T(r) = cases(
-  M(r) = 0 & quad "se" r < T,
-  L-1 & quad "se" r ≥ T
-)$
+$ "MSE" = 1/(N) sum_(i=1)^N (I_i - I'_i)^2 $
 )
 
-)
+dove $I_i$ è il valore del pixel dell'immagine di riferimento, mentre $I'_i$ è il valore del pixel dell'immagine ottenuta con i parametri considerati.
 
-T e’ una soglia opportuna.
+L'algoritmo genetico modifica progressivamente i parametri e valuta l'errore ottenuto. Le combinazioni che producono un errore minore vengono considerate migliori e hanno maggiore probabilità di essere selezionate nelle generazioni successive.
 
-=== Sogliatura interattiva
+In questo modo, la scelta dei parametri del contrast enhancement può essere automatizzata: invece di scegliere manualmente i parametri, l'algoritmo cerca la combinazione che minimizza l'errore rispetto al risultato desiderato
 
-Tecnica interattiva per la selezione della soglia T, il risultato dipende fortemente dall'immagine, ossia dalle proprietà degli oggetti e dalla condizioni di illuminazione:
+== Grid Search e Random Search
+
+Per automatizzare la scelta dei parametri di un algoritmo di *contrast enhancement*, possiamo utilizzare metodi di ricerca come *Grid Search* e *Random Search*.
+
+Per ogni combinazione di parametri applichiamo l'algoritmo all'immagine e calcoliamo una funzione di errore, ad esempio il *Mean Squared Error (MSE)*.
+
++ *Grid Search*: definiamo a priori un insieme di valori possibili per ogni parametro e proviamo *tutte le combinazioni*. Ad esempio, se $a in {0.5, 1, 1.5}$ e $b in {1, 2, 3}$, vengono provate tutte le 9 combinazioni. La combinazione che produce l'MSE minore viene scelta come soluzione ottimale.
+
++ *Random Search*: invece di provare sistematicamente tutte le combinazioni, scegliamo *casualmente* un certo numero di combinazioni di parametri e calcoliamo l'MSE per ciascuna. Anche in questo caso viene scelta la combinazione che produce l'errore minore.
+
+La differenza principale è quindi che la *Grid Search* esplora sistematicamente tutto lo spazio dei parametri considerato, mentre la *Random Search* ne esplora casualmente una parte. Entrambi i metodi permettono di *automatizzare*
+
+
+== Operatori logici
+Le operazioni logiche di AND e di OR possono essere utilizzate, in particolare per
+l’estrazione dalla immagine di una parte significativa (ROI –Region of Interest) che debba essere successivamente elaborata. 
+
+Questa operazione, detta anche di masking, può essere condotta come mostrano gli
+esempi seguenti, ricordando che l’operazione logica è effettuata bit per bit, tra pixel
+nella stessa posizione nelle due immagini.
 
 #figure(
-image("images/sogliatura_1.png", width: 40%),
-caption: [Esempio di applicazione dell’operatore puntuale di sogliatura interattiva per la binarizzazione di un'immagine digitale]
+  image("images/op_log.png", width: 40%),
+  caption: [Esempio di applicazione dell'operatore logico di AND, XOR e di OR per l'estrazione di una regione di interesse (ROI) da un'immagine digitale]
 )
 
-La soglia va scelta opportunamente, altrimendi alcuni dettagli e bordi vengono persi,
-se messa troppo bassa si rischia di perdere dettagli importanti, se messa troppo alta si rischia di includere rumore e dettagli non desiderati.
+Defianiamo l’operazione di estrazione della (ROI –Region of Interest) come:
 
-Una scelta intermedia della soglia permette di ottenere un buon compromesso tra la conservazione dei dettagli e la riduzione del rumore.
+$ "masking" $
 
-Sotto vediamo un esempio di sogliatura interattiva con tre diverse soglie, che mostrano come la scelta della soglia influisca sul risultato finale della binarizzazione, e che esse si possano scegliere in base alle caratteristiche del suo isotramma, come la posizione dei picchi e la distribuzione dei livelli di grigio:
+la quale
+può essere facilmente implementata mediante operatori logici applicati bit per bit,
+tra pixel nella stessa posizione nelle due immagini. 
+
+Per ottenere una certa porzione di immagine, si può utilizzare un’immagine di maschera (mask) che contenga valori binari (0 o 1) per indicare quali pixel dell’immagine originale devono essere mantenuti e quali devono essere eliminati.
+
+Se applichiamo l'AND tra l'immagine originale e la maschera, otteniamo un'immagine in cui solo i pixel corrispondenti ai valori 1 nella maschera vengono mantenuti, mentre gli altri vengono impostati a 0, e come sfondo otteniamo un'immagine nera. In questo modo possiamo isolare la regione di interesse (ROI) dall'immagine originale.
+
+Se applichiamo l'OR tra l'immagine originale e la maschera, otteniamo un'immagine in cui 
+i pixel corrispondenti ai valori 1 nella maschera vengono mantenuti, mentre gli altri vengono impostati a 1, e come sfondo otteniamo un'immagine bianca. In questo modo possiamo evidenziare la regione di interesse (ROI) sull'immagine originale.
 
 #figure(
-image("images/sogliatura_2.png", width: 70%),
-caption: [Esempio di applicazione dell’operatore puntuale di sogliatura interattiva per la binarizzazione di un'immagine digitale]
+  image("images/lena_or_and.png", width: 50%),
+  caption: [Esempio di applicazione dell'operatore logico di AND e di OR per l'estrazione di una regione di interesse (ROI) da un'immagine digitale]
 )
-
-infatti è possibile automatizzare la scelta della soglia T in base all'istogramma dell'immagine, utilizzando metodi come l'algoritmo di Otsu, che cerca di minimizzare la varianza intra-classe dei pixel binarizzati.
 
 #figure(
-image("images/sogliatura_3.png", width: 80%),
-caption: [Esempio di applicazione automatica dell’operatore puntuale di sogliatura interattiva per la binarizzazione di un'immagine digitale]
+  image("images/guglia_or_and.png", width: 50%),
+  caption: [Esempio di applicazione dell'operatore logico di AND e di OR per l'estrazione di una regione di interesse (ROI) da un'immagine digitale]
 )
+
+== Operazioni aritmetiche fra pixel
+
+Supponiamo di avere n  immagini f_1, … , f_n di dimensioni 
+
+$ N times M $
+
+e di avere le 4 operazioni aritmetiche elementari:
+- somma
+- differenza
+- moltiplicazione 
+- divisione
+
+fra le immagini che sono definite fra pixel omologhi (ovvero fra pixel e pixel nella stessa posizione)
+
+Sono operazioni puntuali in quanto il risultato nella generica posizione (x,y) dipende
+solo dal valore dei pixel nella stessa posizione nelle immagini di input.
 
 === Slicing
 
-Lo *slicing* permette di evidenziare uno specifico intervallo di livelli di grigio $[a,b]$.
-
-#align(center,
-  $s = cases(
-    255 "se" a <= r <= b,
-    0 "altrimenti"
-  )$
-)
-
-In questo modo i pixel appartenenti all’intervallo selezionato vengono evidenziati, mentre gli altri vengono portati a nero.
+Se effettuiamo un’analisi dei piani di bit di un’immagine digitale, possiamo osservare che i piani di bit più significativi contengono informazioni sulla struttura dell’immagine, mentre quelli via via meno significativi forniscono i dettagli sempre più piccoli:
 
 #figure(
-image("images/slicing.png", width: 90%),
-caption: [Esempio di applicazione dell’operatore puntuale di slicing per la evidenziazione di un intervallo di livelli di grigio]
+  image("images/slicing_2.png", width: 30%),
+  caption: [Esempio di applicazione dell'operatore puntuale di slicing per evidenziare i piani di bit più significativi di un'immagine digitale]
 )
 
-Il bit-plane slicing consiste nello scomporre un’immagine in N (solitimente 8) immagini
-binarie, rappresentate dai vari piani.
+=== Miglioramento delle immagini differenze
+Possiamo effettuare anche enhancement tramite differenze fra immagini. Ad esempio, possiamo sottrarre un’immagine da un’altra per evidenziare le differenze tra di esse. Questo può essere utile per rilevare cambiamenti o anomalie in una scena:
 
 #figure(
-image("images/bit_slicing.png", width: 70%),
-caption: [Esempio di bit-plane slicing di un'immagine digitale, che mostra i diversi piani di bit separati]
+  image("images/diff_contr.png", width: 50%),
+  caption: [Esempio di applicazione dell'operatore puntuale di differenza per evidenziare le differenze tra due immagini digitali]
 )
 
-== Equalizzazione dell'istogramma
+Possiamo applicare la differenza tra un immagine e la stessa con slicing a livello di bit per evidenziare le variazioni di luminosità o di colore tra due scatti della stessa scena,
+per poi applicare equalizzazione dell'istogramma o altri operatori per migliorare la qualità dell'immagine:
+#figure(
+  image("images/eq.png", width: 40%),
+  caption: [Esempio di applicazione dell'operatore puntuale di differenza tra un'immagine digitale e la stessa con slicing a livello di bit, seguito da equalizzazione dell'istogramma per migliorare la qualità dell'immagine]
+)
+
+== Correzzione puntuale dall'illuminazione
+Nelle immagini digitali acquisite da sensori ottici, la luminosità dei pixel può essere influenzata da diversi fattori, tra cui:
+
+- L'illuminazione della scena può non essere uniforme.
+- L'ottica può attenuare maggiormente la luce in certe zone.
+- I sensori possono essere non perfettamente omogenei in sensitività.
+
+Se la degradazione dell'immagine è stabile possiamo procedere come segue.
+
+- $g(i,j)$, immagine ideale (non degradata)
+- $e(i,j)$ descrive il cambiamento rispetto al sistema ideale
+- $f(i,j)$, immagine degradata.
+
+#v(0.5em)
+
+$ f(i,j) = e(i,j) g(i,j) $
+
+#v(0.5em)
+
+$e(i,j)$ può essere stimata se si acquisisce una immagine costante di cui si conosce la brightness $C$.
+
+#v(0.8em)
+
+$ f_c (i,j) = e(i,j) C quad ==> quad e(i,j) = (f_c (i,j)) / C quad ==> quad g(i,j) = f(i,j) / e(i,j) = f(i,j) C / (f_c (i,j)) $
+
+Questa catena di formule descrive l'operazione di *Flat-Field Correction*, usata per compensare artefatti di illuminazione non uniforme o ombreggiature introdotte dalle lenti (vignettatura):
+
+1. *Modello Teorico del Degrado*:
+   L'immagine osservata $f(i,j)$ è modellata come il prodotto pixel per pixel tra l'immagine reale $g(i,j)$ e la mappa di efficienza/degrado del sensore $e(i,j)$.
+
+2. *Passo 1: Stima del degrado $e(i,j)$*:
+   Si acquisisce un'immagine di test $f_c(i,j)$ inquadrando una superficie a luminosità uniforme nota $C$ (ad esempio un pannello bianco omogeneo). Poiché l'ingresso è una costante $C$, qualsiasi variazione nell'immagine acquisita $f_c$ è dovuta unicamente al sensore:
+   $ e(i,j) = (f_c (i,j)) / C $
+
+3. *Passo 2: Ripristino dell'immagine ideale $g(i,j)$*:
+   Isolando $g(i,j)$ dalla formula iniziale si divide l'immagine degradata $f(i,j)$ per la mappa $e(i,j)$. Sostituendo l'espressione di $e(i,j)$ trovata al punto precedente si ottiene la formula di correzione:
+   $ g(i,j) = f(i,j) / e(i,j) = f(i,j) dot C / (f_c (i,j)) $
+
+ Se in una zona la lente attenuava la luce ($f_c (i,j) < C$), il fattore di correzione $C / (f_c (i,j))$ sarà maggiore di $1$, amplificando il segnale e riportando il valore al suo valore reale non degradato.
+
+== Miglioramento delle immagini - media
+
+Noi valuteremo solo rumori addittivi, quindi rumori che si sommano al segnale.
+
+Non consideriamo rumori moltiplicativi, come il rumore di speckle, che si manifesta in immagini radar o medicali.
+
+Assumiamo rumore con media zero e posizione aleatoria, quindi il rumore non è costante e non è prevedibile.
+
+Una immagine rumorosa con rumores correlato a media zero può essere scritto come:
+
+$ g(x,y) = f(x,y) + eta (x,y) $
+
+l'obbiettivo è quello di ridurre il rumore mediando N immagini rumorose:
+
+$ {g_i(x,y)}_(i=1,dots,K) = {f(x,y) + eta_i(x,y)}_(i=1,dots,K) $
+
+#figure(
+  image("images/rumore_media.png", width: 30%),
+  caption: [Esempio di applicazione dell'operatore puntuale di media per ridurre il rumore in un'immagine digitale, mostrando come la media di più immagini rumorose possa migliorare la qualità complessiva dell'immagine]
+)
+
+Più una distribuzione statistica è “larga” e più è frequente trovare grandi scarti d_i=x_i-media, sia positivi che negativi. 
+
+Quindi, come la media può essere utilizzata per valutare la posizione tipica dei dati sperimentali, così
+la media degli scarti potrebbe essere utilizzata come misura della dispersione dei dati.
+
+Ma poiche’ gli scarti positivi sono compensati da scarti negativi, la media degli scarti, presi con il loro segno, è nulla. 
+
+Si potrebbe ovviare a questo inconveniente considerando la media del modulo degli scarti, ma per comodità si preferisce calcolare la media dei quadrati degli scarti e prendere poi la radice quadrata (positiva). 
+
+Queste due grandezze sono chiamate rispettivamente varianza e deviazione standard (o scarto quadratico medio). I simboli utilizzati in questo testo sono Var e $sigma^2$ per la varianza, e $sigma$  per la deviazione standard:
+
+#figure(
+  image("images/rumore_2.png", width: 40%),
+  caption: [ Esempio di applicazione dell'operatore puntuale di media per ridurre il rumore in un'immagine digitale, mostrando come la media di più immagini rumorose possa migliorare la qualità complessiva dell'immagine]
+)
+
+Dato il modello dell'immagine corrotta da rumore additivo $eta(x, y)$:
+
+$ g(x, y) = f(x, y) + eta(x, y) $
+
+Definiamo la media di $K$ immagini corrotte distinte:
+
+$ bar(g) = 1/K sum_(i=1)^K g_i = 1/K sum_(i=1)^K f_i + 1/K sum_(i=1)^K eta_i $
+
+
+Il valore atteso della media mostra che l'operazione è non distorta (unbiased):
+
+$ E{bar(g)(x, y)} = f(x, y) $
+
+Calcoliamo la varianza dell'immagine mediata $bar(g)$:
+
+$ sigma_(bar(g))^2 = sigma_(bar(f))^2 + 1/K^2 [sigma_(eta_1)^2 + sigma_(eta_2)^2 + dots + sigma_(eta_K)^2] $
+
+
+Ipotizzando che il rumore abbia varianza costante $sigma_eta^2$ e sia non correlato:
+
+$ sigma_(bar(g))^2 = K/K^2 sigma_eta^2 = 1/K sigma_eta^2 $
+
+Ne consegue che la deviazione standard dell'immagine mediata si riduce di un fattore $sqrt(K)$:
+
+$ sigma_(bar(g)(x,y)) = 1/sqrt(K) sigma_(eta(x,y)) $
+
+- Il valore massimo di $g$ è sicuramente minore o uguale a $255$.
+
+- Di conseguenza posso normalizzare l'immagine mediata $bar(g)$ nell'intervallo $[0, 255]$.
+
