@@ -46,3 +46,7 @@
 #include "Operatori_puntuali.typ"
 
 #pagebreak()
+
+#include "Operatori_locali.typ"
+
+#pagebreak()
