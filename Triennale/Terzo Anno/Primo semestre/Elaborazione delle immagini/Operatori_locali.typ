@@ -1348,27 +1348,41 @@ Un filtro con maschera rotante è un filtro lineare che utilizza una maschera (k
 
 
 #figure(
-  image("images/filtri_donna.png", width: 50%),
-  caption: [Applicazioni di filtri diversi su un immagine di una donna ]
+  image("images/filtri_donna.png", width: 40%),
+  caption: [Applicazione di filtri diversi su un immagine di una donna ]
 ) 
 
 == Recap 
 
 #figure(
-  image("images/filtri_recap.png", width: 80%),
+  image("images/filtri_recap.png", width: 50%),
   caption: [Diagramma delle relazioni tra i diversi filtri discussi]
 )
 
 *Obiettivo*: ridurre il rumore preservando i dettagli- scelta del filtro in base al tipo di rumore:
 
 #figure(
-  image("images/filtri_recap_2.png", width: 100%),
+  image("images/filtri_recap_2.png", width: 85%),
 )  
 
 #figure(
-  image("images/filtri_recap_3.png", width: 100%),
+  image("images/filtri_recap_3.png", width: 70%),
   caption: [Tabelle riassuntive dei filtri e delle loro caratteristiche principali, con indicazioni sul tipo di rumore per cui sono più efficaci.]
 )
+
+Se applico un filtro di smoothing e uno mediano su una immagine:
+
+#figure(
+  image("images/ragazza_filtri.png", width: 40%),
+  caption: [Confronto tra l'applicazione di un filtro di smoothing e un filtro mediano su un'immagine.]
+)  
+
+il filtro gaussiano smussa i bordi, perdendo dettagli, mentre il filtro mediano preserva i bordi e rimuove il rumore impulsivo senza introdurre sfocatura significativa, se quindi faccio una immagine differenza tra orignale e filtrata con la mediana, ottengo un immagine con solo i bordi:
+
+#figure(
+  image("images/ragazza_bordi.png", width: 30%),
+  caption: [Immagine differenza tra l'immagine originale e quella filtrata con il filtro mediano, evidenziando i bordi.]
+)  
 
 Suggerimenti operativi:
 - Aumentare la dimensione del kernel → maggiore smoothing, minori deƩagli.

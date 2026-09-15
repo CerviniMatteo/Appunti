@@ -13,7 +13,6 @@
   indent: auto
 )
 
-#let center(body) = align(center, body)
 
 #include "Introduzione.typ"
 
@@ -50,3 +49,8 @@
 #include "Operatori_locali.typ"
 
 #pagebreak()
+
+#include "Operatori_locali_derivativi.typ"
+
+#pagebreak()
+
