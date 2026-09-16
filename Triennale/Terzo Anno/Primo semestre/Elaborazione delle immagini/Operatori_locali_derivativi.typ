@@ -370,7 +370,7 @@ Possiamo anche pesare il Lapliaciano:
 
 Infatti ricordiamo sempre che il Laplaciano è sensibile al rumore, quindi un aumento eccessivo del contrasto locale può portare a un peggioramento della qualità dell’immagine.
 
-== Filtri Derivativi e Calcolo del Gradiente nelle Immagini
+== Calcolo del Gradiente nelle Immagini
 
 L'elaborazione delle immagini richiede spesso di quantificare quanto rapidamente cambiano i valori di intensità dei pixel nello spazio. Questo ci permette di individuare strutture fondamentali, come i contorni degli oggetti. A tale scopo, si ricorre all'uso di filtri derivativi e al calcolo del gradiente.
 
@@ -437,11 +437,19 @@ L'angolo del gradiente comunica anche i livelli di grigio che si incontrano lung
 Questo è utile per l'individuazione dei contorni, poiché il gradiente punta sempre verso la zona più chiara, e quindi la direzione del gradiente può essere utilizzata per determinare la posizione dei bordi.
 
 == Filtri derivativi:
+Sebbene esistano filtri differenziali di dimensioni ridotte (come le versioni $2 times 2$ dell'operatore di Roberts o le semplici differenze mobili), nell'elaborazione delle immagini sono preferibili i metodi che utilizzano maschere $3 times 3$. 
+
+Il vantaggio fondamentale di questa dimensione è che definisce in modo chiaro e simmetrico un pixel centrale di riferimento (spesso denotato come $z_5$ in un intorno di 9 pixel da $z_1$ a $z_9$).
+
+Un principio teorico imprescindibile che accomuna tutti questi operatori derivativi è la regola della somma nulla: la somma dei pesi (o coefficienti) all'interno di qualsiasi maschera derivativa deve essere rigorosamente pari a zero. Questa proprietà è essenziale affinché la risposta del filtro sia nulla sulle regioni dell'immagine che presentano un livello di grigio costante (aree omogenee), reagendo esclusivamente in presenza di variazioni di intensità.
+
+Calcoliamo il gradiente di un'immagine $f(x,y)$ in un punto $[x,y]$:
+
 Gradiente:
 
 $ nabla f = mat(G_x; G_y) = mat((partial f)/(partial x); (partial f)/(partial y)) $
 
-il modulo:
+il suo modulo viene calcolato come segue:
 
 $ nabla f = sqrt(G_x^2 + G_y^2) approx |G_x| + |G_y| $
 
@@ -453,11 +461,11 @@ Storicamente i calcolatori di immagini hanno utilizzato operatori derivativi dis
 Preso un filtro derivativo:
 
 #figure(
-  image("images/filtro_z.png", width: 20%),
+  image("images/filtro_z.png", width: 30%),
   caption: [Esempio di un filtro derivativo discreto utilizzato per calcolare il gradiente di un'immagine.]
 )
 
-G_x e G_y erano così calcolati:
+$G_x e G_y$ erano così calcolati:
 $ G_x = (z_8 - z_5) quad "e" quad G_y = (z_6 - z_5) $
 
 oppure un altra scelta poteva essere:
@@ -487,29 +495,278 @@ L'operatore di Roberts presenta alcuni vantaggi e svantaggi distintivi:
 - *Semplicità d'uso:* Non richiede l'impostazione di alcun parametro specifico.
 - *Svantaggi:* Essendo la maschera molto piccola, il calcolo della derivata coinvolge pochissimi pixel. Questo rende l'operatore di Roberts particolarmente sensibile al rumore, rischiando di generare falsi contorni in presenza di variazioni di intensità spurie.
 
-== Pipeline per l'Individuazione dei Bordi
+=== Estrazione dei Contorni (Edge Detection)
 
 Per ovviare alla sensibilità al rumore dei filtri più semplici, si utilizzano comunemente maschere leggermente più ampie, come l'operatore di Sobel ($3 times 3$), che intrinsecamente forniscono un blando effetto di smoothing. 
 
 Il processo standard per isolare i bordi di un'immagine $I$ segue un flusso di lavoro composto da tre fasi principali:
 
-1. *Calcolo delle Derivate Discrete:* L'immagine originale viene convoluta in parallelo con due kernel spaziali che ne approssimano le derivate. Nel caso dei filtri di Sobel, la derivata orizzontale ($d/(d x) I$) viene calcolata con la maschera $mat(1, 0, -1; 2, 0, -2; 1, 0, -1)$, mentre la derivata verticale ($d/(d y) I$) utilizza la maschera $mat(1, 2, 1; 0, 0, 0; -1, -2, -1)$.
-2. *Calcolo della Norma del Gradiente:* Le due componenti direzionali ottenute vengono fuse per calcolare la magnitudo del gradiente pixel per pixel. Questa operazione quantifica la forza della variazione d'intensità complessiva, calcolata come $sqrt( (d/(d x)I)^2 + (d/(d y)I)^2 )$.
-3. *Sogliatura (Thresholding):* L'immagine risultante contiene valori elevati in corrispondenza delle transizioni marcate e valori bassi nelle aree omogenee. Per estrarre i contorni finali (*Edges*), si applica una soglia: solo i pixel il cui gradiente supera un determinato livello di intensità vengono mantenuti, separando così i bordi effettivi dal resto dell'immagine.
-=== Estrazione dei Contorni (Edge Detection)
+1. *Calcolo delle Derivate Discrete:* L'immagine originale viene convoluta in parallelo con due kernel spaziali che ne approssimano le derivate. 
 
-La teoria dei filtri derivativi e del gradiente trova la sua applicazione per eccellenza nell'individuazione dei contorni (edge detection). L'intero processo può essere descritto come una _pipeline_ sequenziale di operazioni.
+Nel caso dei filtri di Sobel, la derivata orizzontale:
 
-Dato un'immagine di input $I$, il primo passo consiste nell'estrarre le derivate discrete. Invece di usare le semplici differenze finite viste in precedenza, è prassi comune applicare kernel più ampi che includono un effetto di smussamento (smoothing) per mitigare il rumore, come gli operatori di Sobel. 
-L'immagine viene convoluta separatamente con due maschere $3 times 3$:
+$ d/(d x) I $
 
-1. Per la derivata orizzontale $d / (d x) I$: 
-   $ mat(1, 0, -1; 2, 0, -2; 1, 0, -1) $
-2. Per la derivata verticale $d / (d y) I$:
-   $ mat(1, 2, 1; 0, 0, 0; -1, -2, -1) $
+viene calcolata con la maschera 
+ 
+$ mat(1, 0, -1; 2, 0, -2; 1, 0, -1) $
 
-Una volta ottenute le mappe delle derivate lungo i due assi, queste vengono combinate calcolando la norma del gradiente pixel per pixel:
+mentre la derivata verticale 
+
+$ d/(d y) I $
+
+utilizza la maschera 
+
+
+$ mat(1, 2, 1; 0, 0, 0; -1, -2, -1) $.
+2. *Calcolo della Norma del Gradiente:* Le due componenti direzionali ottenute vengono fuse per calcolare la magnitudo del gradiente pixel per pixel. 
+
+Questa operazione quantifica la forza della variazione d'intensità complessiva, calcolata come:
 
 $ sqrt( (d/(d x)I)^2 + (d/(d y)I)^2 ) $
 
-La mappa delle norme del gradiente evidenzia con valori alti le zone di forte transizione di intensità (i potenziali contorni). L'ultimo passaggio della pipeline prevede l'applicazione di una sogliatura (*Threshold*) su questi valori: i pixel la cui norma supera una soglia prestabilita vengono classificati come contorni effettivi (*Edges*), producendo in output un'immagine binaria che delinea la struttura degli oggetti presenti.
+3. *Sogliatura (Thresholding):* L'immagine risultante contiene valori elevati in corrispondenza delle transizioni marcate e valori bassi nelle aree omogenee. Per estrarre i contorni finali (*Edges*), si applica una soglia: solo i pixel il cui gradiente supera un determinato livello di intensità vengono mantenuti, separando così i bordi effettivi dal resto dell'immagine.
+
+=== L'Operatore di Prewitt
+
+Il gradiente di Prewitt rappresenta uno degli approcci standard su base $3 times 3$.
+
+Le componenti del gradiente vengono calcolate valutando la differenza tra le somme dei pixel situati su righe o colonne opposte rispetto al centro:
+
+- La derivata parziale $G_x$ è calcolata come: $G_x = (z_7 + z_8 + z_9) - (z_1 + z_2 + z_3)$.
+- La derivata parziale $G_y$ è calcolata come: $G_y = (z_3 + z_6 + z_9) - (z_1 + z_4 + z_7)$.
+
+Le maschere di convoluzione corrispondenti per il filtro di Prewitt sono strutturate con pesi unitari ($-1, 0, 1$) distribuiti in modo uniforme. Nello specifico, le due maschere assumono questa forma:
+
+$ G_x = mat(-1, -1, -1; 0, 0, 0; 1, 1, 1) quad quad G_y = mat(-1, 0, 1; -1, 0, 1; -1, 0, 1) $
+
+L'operatore di Prewitt è uno strumento classico nell'elaborazione delle immagini per estrarre le geometrie e i contorni. A livello pratico, comporta l'applicazione di due maschere (o _kernel_) di dimensione $3 times 3$ che scorrono, pixel per pixel, sull'intera griglia dell'immagine originale.
+
+Il cuore dell'operatore di Prewitt, e ciò che lo differenzia da operatori più basilari, risiede nel modo in cui combina il calcolo della derivata con un'intrinseca operazione di smussamento spaziale (smoothing). 
+
+L'idea alla base è effetture prima un filtraggio di sfocatura lungo la direzione perpendicolare a quella della derivata, così da rimuovere una parte del rumore e solo successivamente calcolare la differenza tra le due regioni filtrate.
+
+Osservando la formula per il calcolo, ad esempio, della componente $G_x$:
+
+$ G_x = (z_7 + z_8 + z_9) - (z_1 + z_2 + z_3) $
+
+Notiamo che il filtro non esegue una banale sottrazione tra due singoli pixel verticalmente adiacenti. Al contrario, l'operazione procede per fasi:
+1. *Aggregazione:* Il filtro prima somma i valori di tutti e tre i pixel che compongono la riga inferiore dell'intorno considerato $(z_7, z_8, z_9)$ e fa lo stesso per i tre pixel della riga superiore $(z_1, z_2, z_3)$. 
+2. *Effetto Media:* Matematicamente, sommare tre valori è equivalente a calcolarne la media (a meno di un fattore di scala costante diviso $3$). Pertanto, la maschera sta effettivamente valutando l'intensità "media" della regione inferiore e l'intensità "media" della regione superiore.
+3. *Sottrazione Direzionale:* Solo a questo punto avviene la sottrazione tra queste due righe aggregate.
+
+Questo passaggio è fondamentale: facendo una media lungo la direzione perpendicolare a quella della derivata, l'operatore agisce come un leggero filtro passa-basso. Un singolo pixel difettoso o rumoroso (ad esempio un puntino bianco casuale) viene "diluito" sommandolo ai suoi vicini orizzontali, evitando che generi un falso contorno marcato. La stessa logica, applicata alle colonne, vale per la componente $G_y$.
+
+Il risultato in output è una mappa (il gradiente) che evidenzia lo "scheletro" strutturale dell'immagine:
+- Le *aree omogenee* (es. un cielo sereno o uno sfondo a tinta unita) vengono annullate, risultando nere. Poiché la media della riga superiore e quella della riga inferiore sono quasi identiche, la loro differenza è prossima allo zero.
+- Le *transizioni nette* e i contorni degli oggetti generano uno sbilanciamento forte tra le righe (o le colonne), producendo valori alti che vengono renderizzati come linee chiare.
+
+=== L'Operatore di Sobel
+
+L'operatore di Sobel è concettualmente simile a quello di Prewitt, ma introduce un importante affinamento per mitigare gli effetti del rumore. Pur mantenendo la struttura $3 times 3$, il filtro assegna un peso maggiore (pari a $2$) ai pixel immediatamente adiacenti al centro in direzione orizzontale e verticale (ovvero i pixel $z_2$, $z_4$, $z_6$ e $z_8$).
+
+L'ampiezza del gradiente calcolata tramite Sobel viene comunemente approssimata dalla seguente espressione, che somma il valore assoluto delle variazioni:
+
+$ nabla f approx |(z_7 + 2z_8 + z_9) - (z_1 + 2z_2 + z_3)| + |(z_3 + 2z_6 + z_9) - (z_1 + 2z_4 + z_7)| $
+
+Le maschere di Sobel risultanti, che impiegano i valori $-1, -2, -1$ da un lato e $1, 2, 1$ dall'altro, incorporano così un effetto di smussamento che rende il rilevamento dei contorni più robusto:
+
+$ G_x = mat(-1, -2, -1; 0, 0, 0; 1, 2, 1) quad quad G_y = mat(-1, 0, 1; -2, 0, 2; -1, 0, 1) $
+
+Seguendo esattamente la stessa logica analizzata per l'operatore di Prewitt, anche l'operatore di Sobel combina il calcolo della derivata spaziale con un'operazione di smussamento (smoothing) perpendicolare all'asse di derivazione. Tuttavia, Sobel introduce un raffinamento cruciale: sostituisce la media semplice con un filtro che si avvicina a un filtro gaussiano, dando maggiore peso ai pixel centrali.
+
+Per comprendere il funzionamento, analizziamo nuovamente la formula della derivata parziale $G_x$ (o l'analoga per $G_y$), questa volta applicata dall'operatore di Sobel:
+
+$ G_x = (z_7 + 2z_8 + z_9) - (z_1 + 2z_2 + z_3) $
+
+Anche in questo caso, il filtro aggrega un'intera riga superiore e un'intera riga inferiore prima di sottrarle. La differenza sostanziale risiede nei coefficienti utilizzati:
+
+1. *Aggregazione Pesata:* Nella riga inferiore, il pixel centrale $z_8$ viene moltiplicato per 2, mentre i pixel diagonali $z_7$ e $z_9$ mantengono un peso unitario. Lo stesso principio si applica alla riga superiore, dove $z_2$ assume un peso doppio rispetto a $z_1$ e $z_3$.
+2. *Effetto di Smoothing Localizzato:* Questa operazione corrisponde matematicamente al calcolo di una media pesata (a meno di un fattore di scala). Assegnando un peso maggiore al pixel centrale della riga o della colonna, il filtro attribuisce maggiore rilevanza all'informazione visiva che si trova esattamente in asse con il pixel che stiamo elaborando (il centro della maschera, $z_5$).
+3. *Sottrazione Direzionale:* Solo dopo aver calcolato queste medie pesate per le due regioni opposte, avviene la sottrazione che quantifica il gradiente spaziale.
+
+A livello pratico, questa ponderazione dei valori produce vantaggi evidenti nella qualità dei contorni estratti rispetto a Prewitt:
+
+- *Migliore Localizzazione del Contorno:* Poiché i pixel centrali "tirano" maggiormente la media, l'effetto di sfocatura (blur) introdotto dal filtro è meno dispersivo. I contorni estratti risultano leggermente più definiti e spessi nel punto esatto di transizione dell'immagine originale, riducendo l'effetto di sbavatura periferica.
+- *Maggiore Tolleranza al Rumore Diagonale:* Se un pixel difettoso o rumoroso si trova in uno degli angoli della maschera (ad esempio in $z_1$ o $z_9$), il suo impatto sul risultato finale è mitigato. Avendo peso 1 contro il peso 2 del pixel centrale adiacente, il rumore periferico viene assorbito e "schiacciato" con maggiore efficacia.
+
+In sintesi, l'introduzione della media pesata rende l'operatore di Sobel uno strumento più accurato e "centrato", motivando la sua adozione come standard di riferimento per l'edge detection di primo livello nella stragrande maggioranza delle applicazioni pratiche di _computer vision_.
+
+=== Filtri di Sobel e Prewitt: confronto
+
+Nella pratica della _computer vision_, la scelta di Prewitt si valuta in base ai seguenti fattori:
+- *Robustezza superiore rispetto a Roberts:* Usando un "vicinato" di 9 pixel ($3 times 3$) invece di soli 4 ($2 times 2$), Prewitt è molto meno incline a scambiare il rumore ad alta frequenza per veri bordi.
+- *Confronto con Sobel:* Le maschere di Prewitt usano pesi puramente unitari (valori $\pm 1$). L'operatore di Sobel, invece, assegna un peso doppio ($\pm 2$) al pixel centrale della matrice. Questa differenza fa sì che Sobel fornisca uno smussamento spaziale ancora più raffinato, ponendo maggiore enfasi al centro del contorno. Per questo motivo, pur essendo Prewitt un pilastro didattico e storicamente validissimo, nei sistemi moderni si tende spesso a preferire Sobel per ottenere contorni marginalmente più nitidi in contesti rumorosi.
+
+== Filtri Derivativi Diagonali
+
+Sia i filtri differenziali di Sobel che quelli di Prewitt sono spesso utilizzati anche nella loro versione diagonale. Queste varianti sono ottimizzate per evidenziare le transizioni e i contorni inclinati (a $45°$ o $-45°$) anziché puramente orizzontali o verticali.
+
+Per ottenere questo risultato, la struttura delle maschere viene ruotata: la diagonale principale (o secondaria) viene riempita con coefficienti nulli ($0$), mentre i valori positivi e negativi si dispongono sui vertici opposti. 
+
+- *Nei filtri diagonali di Prewitt*, si impiegano esclusivamente pesi unitari ($\pm 1$) distribuiti in modo triangolare rispetto allo zero:
+
+$ mat(0, 1, 1; -1, 0, 1; -1, -1, 0) quad quad mat(-1, -1, 0; -1, 0, 1; 0, 1, 1) $
+
+- *Nei filtri diagonali di Sobel*, si mantiene la logica della ponderazione, posizionando il peso maggiore ($\pm 2$) esattamente negli angoli estremi della maschera lungo l'asse della derivazione:
+
+$ mat(0, 1, 2; -1, 0, 1; -2, -1, 0) quad quad mat(-2, -1, 0; -1, 0, 1; 0, 1, 2) $
+
+== Applicazioni reali dei filtri derivativi
+
+Un filtro derivativo del tipo:
+$ G_x = 
+  kernel(
+    0, 0, 0,
+    0, 1, -1,
+    0, 0, 0
+  ) quad  quad 
+  G_y = kernel(
+      0, 0, 0,
+      0, 1, 0,
+      0, -1, 0
+  )
+$
+
+corrisponde a una semplice approssimazione della derivata parziale rispetto a $x$ e $y$. Tuttavia, questo approccio è estremamente sensibile al rumore, poiché considera solo due pixel adiacenti per calcolare la variazione di intensità.
+
+Sommando le due immagini ottenute dall'applicazione dei due filtri, si ottiene un'immagine che evidenzia le transizioni di intensità in entrambe le direzioni:
+#figure(
+  image("images/d_1.png", width: 70%),
+  caption: [Esempio di applicazione di un filtro derivativo per l'estrazione dei contorni. L'immagine originale viene filtrata con due kernel che approssimano le derivate parziali rispetto a $x$ e $y$, e i risultati vengono combinati per evidenziare le transizioni di intensità.]
+)
+
+allo stesso modo possiamo utillizzare un filtro derivativo con un'altra struttura, come ad esempio:
+$ G_x = 
+  kernel(
+    0, 0, 0,
+    0, 1, 0,
+    0, 0, -1
+  ) quad  quad 
+  G_y = kernel(
+      0, 0, 0,
+      0, 0, 1,
+      0, -1, 0
+  )
+$
+
+e si ottiene un risultato simile, ma con una diversa sensibilità alle direzioni delle variazioni di intensità:
+#figure(
+  image("images/d_2.png", width: 70%),
+  caption: [Esempio di applicazione di un filtro derivativo per l'estrazione dei contorni. L'immagine originale viene filtrata con due kernel che approssimano le derivate parziali rispetto a $x$ e $y$, e i risultati vengono combinati per evidenziare le transizioni di intensità.]
+)
+
+Se applichiamo un filtro derivativo di prewitt, otteniamo un risultato più robusto e meno sensibile al rumore, grazie alla media dei pixel adiacenti:
+
+#figure(
+  image("images/d_3.png", width: 60%),
+  caption: [Esempio di applicazione di un filtro derivativo per l'estrazione dei contorni utilizzando l'operatore di Prewitt..]
+)
+
+infatti i contorni risultano più definiti, finemente dettagliati e meno soggetti a distorsioni dovute a variazioni di intensità spurie, riusciamo a ottenre dei contorni meno grossolani, e più nitidi:
+
+Inoltre l'operatore perde in luminosità, ma guadagna in robustezza e definizione dei contorni.
+
+Confrontiamo ora il risultato di Prewitt con quello ottenuto utilizzando l'operatore di Sobel, che introduce un effetto di smoothing più marcato grazie alla ponderazione dei pixel centrali:
+#figure(
+  image("images/d_4.png", width: 70%),
+  caption: [Esempio di applicazione di un filtro derivativo per l'estrazione dei contorni utilizzando l'operatore di Sobel.]
+)
+
+L'immagine edge non ha soglia, al confronto con Prewitt.
+
+Si puo’ notare che il metodo di Sobel accentua gli edge e riduce il rumore.
+
+Se prendiamo un'immagine di un'edificio con molta texture, e applichiamo il filtro di Sobel:
+#figure(
+  image("images/d_5.png", width: 70%),
+  caption: [Esempio di applicazione di un filtro derivativo per l'estrazione dei contorni utilizzando l'operatore di Sobel.]
+)
+i dettagli sulle pareti della casa sono troppo in evidenza.
+
+== Sensibilità delle derivate al rumore
+
+Il rumore influenza l’identificazione di un contorno.
+
+La prima riga dell’immagine appresenta l’edge senza rumore, le righe successive rappresentano lo stesso edge con rumore gaussiano additivo via via crescente. 
+
+Nella seconda colonna è rappresentata la derivata prima e nella terza la derivata seconda:
+- Al crescere del rumore, la derivata prima e seconda diventano sempre meno riconoscibili.
+- La derivata seconda è più sensibile al rumore
+- L’effetto del rumore non impedisce di riconoscere il contorno nell’immagine, ma rende
+via via sempre meno interpretabili le corrispondenti derivate.
+
+#figure(
+  image("images/local.png", width: 35%),
+  caption: [Sensibilità delle derivate al rumore. Nella prima colonna è rappresentato l’edge senza rumore, nelle righe successive lo stesso edge con rumore gaussiano additivo via via crescente.]
+)
+
+Nell'edge detection per evitare la degradazione delle derivate a causa del rumore, si applica un filtro di smoothing prima dell'applicazione dell'operatore derivativo.
+
+L'immagine che segue:
+
+#figure(
+  image("images/d_9.png", width: 50%),
+  caption: [Esempio di applicazione di un filtro di smoothing 5x5 prima dell'estrazione dei contorni utilizzando un gradiente.]
+)
+
+mostra come un filtro di un pixel che applica smoothing prima dell'estrazione dei contorni, provoca un'estrazione dei contorni che è molto molto nitida in risoluzione, ma sensibile al rumore, e si fa ingannare dalle texture del pelo della zembra. Aumentando la dimensione del filtro di smoothing a 3x3 e poi a 7x7, l'immagine risulta più sfocata, ma i contorni principali sono più evidenti e meno sensibili al rumore, in quanto man mano, si perde la texture del pelo della zembra, e si mantengono solo i contorni principali.
+
+Applicando successivamente un filtro di sharpening, si può ottenre immagine più nitida, ma con contorni più definiti e meno sensibili al rumore. 
+
+Usiamo la stessa filosofia, su l'immagine dell'edificio, applicando un filtro di smoothing 5x5 prima dell'applicazione dell'operatore derivativo di Sobel, e otteniamo un'immagine più nitida e meno sensibile al rumore:
+#figure(
+  image("images/d_6.png", width: 30%),
+  caption: [Esempio di applicazione di un filtro di smoothing 5x5 prima dell'applicazione dell'operatore derivativo per l'estrazione dei contorni utilizzando l'operatore di Sobel ]
+)
+
+questo permette di risolvere il problema della sensibilità alle texture, l'immagine riesce a mantenere i contorni principali.
+
+== Maschere diagonali di Sobel
+
+Tuttavia le maschere di Sobel orizzontali e verticali rispondono con lo stesso peso agli edge diagonali.
+
+Per evidenziare gli edge diagonali devono essere applicate le corrispondenti maschere
+edge a -45°:
+$ kernel(0, 1, 2,
+        -1, 0, 1,
+        2, -1, 0
+) $
+e edge a 45°:
+$ kernel(2, -1, 0,
+        -1, 0, 1,
+         0, 1, 2
+) $
+
+queste maschere sono più sensibili agli edge diagonali, ma meno sensibili agli edge orizzontali e verticali, uniti però a quelli orizzontali e verticali, permettono di ottenere una mappa completa degli edge dell'immagine.
+
+#figure(
+  image("images/d_7.png", width: 50%),
+  caption: [Esempio di applicazione di un filtro di smoothing 5x5 prima dell'applicazione dell'operatore derivativo per l'estrazione dei contorni utilizzando l'operatore di Sobel diagonale a 45° e -45° ]
+)
+
+Infatti rispetto alla soluzione precedente dove avevamo applicato il filtro di smoothing 5x5 prima dell'applicazione dell'operatore derivativo e poi quelli verticali e orizzontali, in questo usando anche le maschere diagonali, siamo in grado di rilevare i contorni diagonali senza amplificare il rumore.
+
+== Approccio ibrido all'Enhancement
+
+Come discusso e dimostrato visivamente, gli operatori di gradiente e le derivate (in particolare quelle di ordine superiore come il Laplaciano) risultano poco efficaci se applicati singolarmente in presenza di rumore, poiché tendono ad amplificare le componenti ad alta frequenza indesiderate.
+
+Si può limitare questo inconveniente estendendo le dimensioni del filtro (ad es. maschere di Prewitt o Sobel più ampie) e realizzando un'operazione di media, oppure operando con un filtraggio di smoothing preliminare. Sebbene questo riduca il rumore, causa inevitabilmente anche una perdita di intensità e precisione dell'edge rilevato.
+
+Per superare questo compromesso e ottenere un'immagine nitida con contorni ben definiti, è necessario combinare metodi di enhancement spaziale multipli. 
+
+La strategia ottimale si articola nei seguenti passaggi:
+
++ *Estrazione del Dettaglio*: Utilizzo del filtro Laplaciano per estrarre i dettagli ad alta frequenza (con conseguente presenza di rumore).
++ *Creazione della Maschera di Bordo*: Calcolo del gradiente (es. Sobel) per rilevare i contorni strutturali predominanti.
++ *Smoothing del Gradiente*: Applicazione di un filtro di media (es. $5 times 5$) sull'immagine gradiente per attenuare i falsi bordi dovuti al rumore.
++ *Filtraggio Moltiplicativo (Gating)*: Moltiplicazione dell'immagine laplaciana (dettaglio) per la maschera del gradiente smussata. Questo passaggio cruciale preserva lo sharpening *solo* in corrispondenza dei bordi reali, sopprimendo il rumore nelle aree omogenee.
++ *Somma e Correzione Finale*: Somma del dettaglio filtrato all'immagine originale e applicazione di una trasformazione dell'intensità (es. trasformazione di potenza $s = c r^gamma$) per espandere il range dinamico e ottimizzare il contrasto.
+
+
+In sintesi, combinando l'azione passa-alto delle derivate seconde con l'azione passa-basso dei filtri di media e sfruttando le derivate prime come funzione di controllo, si ottiene un miglioramento qualitativo globale, massimizzando l'esaltazione dei dettagli e minimizzando il degrado causato dal rumore.
+
+#figure(
+  image("images/d_8.png", width: 100%),
+  caption: [Esempio di applicazione di un approccio ibrido all'enhancement: l'immagine originale viene filtrata con un filtro Laplaciano per estrarre i dettagli, mentre il gradiente viene calcolato e smussato per creare una maschera di bordo. La moltiplicazione della maschera del gradiente con l'immagine dei dettagli preserva lo sharpening solo in corrispondenza dei bordi reali, riducendo il rumore nelle aree omogenee. Infine, la somma del dettaglio filtrato all'immagine originale e l'applicazione di una trasformazione dell'intensità ottimizzano il contrasto complessivo.]
+)
