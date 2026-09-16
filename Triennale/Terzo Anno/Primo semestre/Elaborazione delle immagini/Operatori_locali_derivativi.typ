@@ -299,21 +299,217 @@ caption: [Foto della Luna della NASA. L'immagine originale viene elaborata con u
 
 Nella figura:
 
-- l'immagine *A* rappresenta l'immagine originale;
-- l'immagine *B* rappresenta il risultato dell'applicazione del filtro Laplaciano;
-- l'immagine *C* è ottenuta riscalando l'immagine *B* per rendere più visibili i dettagli;
-- l'immagine *D* è ottenuta sottraendo l'immagine *C* dall'immagine originale *A*.
+* l’immagine *A* rappresenta l’immagine originale;
+* l’immagine *B* rappresenta il risultato dell’applicazione del *filtro Laplaciano*;
+* l’immagine *C* è ottenuta riscalando l’immagine *B* per rendere più visibili le variazioni presenti;
+* l’immagine *D* è ottenuta sottraendo l’immagine *C* dall’immagine originale *A*.
 
-L'obiettivo dell'immagine *B* è evidenziare i *bordi* e le variazioni locali di intensità. Per questo motivo, il risultato del Laplaciano viene successivamente riscalato per ottenere l'immagine *C* e rendere visibili le variazioni presenti.
+L’obiettivo dell’immagine *B* è evidenziare i *bordi* e le variazioni locali di intensità. Il Laplaciano, infatti, misura le variazioni di secondo ordine dell’intensità e assume valori significativi nelle regioni in cui l’intensità dell’immagine varia rapidamente, come in corrispondenza dei bordi.
 
-Nell'immagine *C*, le zone uniformi risultano relativamente omogenee, mentre in corrispondenza dei bordi compaiono variazioni più marcate. Questo è dovuto al fatto che il Laplaciano assume valori significativi dove l'intensità dell'immagine varia rapidamente.
+Una caratteristica importante del risultato del Laplaciano è che esso può assumere *valori sia positivi sia negativi*. In corrispondenza di un bordo, infatti, il segno del Laplaciano dipende dalla forma della variazione di intensità e dalla direzione del cambiamento. Se il risultato viene rappresentato direttamente come immagine a livelli di grigio, i valori negativi possono essere soggetti a *clipping*, cioè essere portati al valore minimo rappresentabile. In questo caso, le variazioni negative vengono visualizzate come zone scure, mentre quelle positive come zone chiare.
 
-In particolare, il Laplaciano può assumere valori *positivi e negativi* in corrispondenza di un bordo. Dopo il riscalamento, questi valori vengono rappresentati attraverso differenti livelli di grigio, rendendo il bordo particolarmente evidente.
+Per rendere maggiormente visibili queste variazioni, il risultato del Laplaciano viene quindi *riscalato*, ottenendo l’immagine *C*. Il riscalamento permette di distribuire i valori del risultato nell’intervallo di intensità disponibile per la visualizzazione, rendendo più evidenti anche variazioni di intensità che nell’immagine originale risultavano poco visibili.
 
-L'immagine *C* costituisce quindi una rappresentazione delle *variazioni locali di intensità* dell'immagine *A*, con particolare evidenza dei bordi.
+Nell’immagine *C*, le regioni uniformi risultano relativamente omogenee, mentre in corrispondenza dei bordi compaiono variazioni più marcate. Questo comportamento è dovuto al fatto che il Laplaciano assume valori elevati dove l’intensità dell’immq agine presenta variazioni locali rapide.
 
-Infine, sottraendo l'immagine *C* dall'immagine originale *A* otteniamo:
+L’immagine *C* può quindi essere interpretata come una rappresentazione delle *variazioni locali di intensità* dell’immagine *A*, con particolare evidenza delle strutture corrispondenti ai bordi.
 
-$ D = A - C $
+Infine, sottraendo l’immagine *C* dall’immagine originale *A* si ottiene:
 
-In questo modo, le variazioni evidenziate dal Laplaciano vengono utilizzate per modificare localmente l'immagine originale. Il risultato *D* presenta quindi bordi e dettagli più marcati rispetto all'immagine *A*, ottenendo l'effetto di *sharpening*.
+$$
+D = A - C
+$$
+
+In questo modo, le variazioni locali evidenziate dal Laplaciano vengono utilizzate per modificare l’immagine originale. Le transizioni associate ai bordi vengono rese più marcate e il risultato *D* presenta quindi un maggiore contrasto locale e dettagli più evidenti rispetto all’immagine *A*, producendo un effetto di *sharpening* (aumento della nitidezza). 
+
+Se valutiamo due diversi filtri Laplaciani applicati alla stessa immagine:
+#figure(
+image("images/differenza_l.png", width: 50%),
+caption: [Confronto tra due diversi filtri Laplaciani applicati alla stessa immagine.]
+)
+il secondo filtro presenta valori non nulli anche negli angoli, questo permette di filtrare l'immagine anche in dierezione obliqua.
+
+Osservando l'immagine nelle direzioni vertiali e orizzontali il filtraggio è pressoche identico, ma osservando l'immagine in direzione obliqua, per esempio lungo le fibre diagonali, il secondo filtro produce un risultato più uniforme e meno soggetto a distorsioni.
+
+#text(red)[I metodi basati sul laplaciano sono molto sensibili al rumore]
+
+=== Unsharp masking - high-boost filtering
+Siccome il Laplaciano è sensibile al rumore, un approccio alternativo per lo *sharpening* consiste nell’utilizzare il metodo di *unsharp masking* (mascheratura non nitida). Questo metodo si basa sull’idea di sottrarre all’immagine originale una versione “sfocata” della stessa, ottenendo così un’immagine che evidenzia le variazioni locali di intensità.
+
+Il procedimento di unsharp masking si puo’ implementare in due passi:
++ Si sottrae all’immagine originaria una versione “smooth” della stessa
+  #figure(
+  image("images/unsharping.png", width: 60%),
+  caption: [Esempio di unsharp masking: l’immagine originale di lena viene filtrata con un filtro di smoothing per ottenere una versione sfocata, che viene poi sottratta dall’immagine originale.]
+  )
++ Quindi si somma l’immagine risultante all’immagine originaria
+  #figure(
+  image("images/unsharping_2.png", width: 60%),
+  caption: [Pipeline di unsharp masking.]
+  )
+
+Alcune volte la correzione è troppo forte e genera un effetto halo sui bordi, si può quindi modulare l’intensità della correzione con un fattore di *boosting*:
+#figure(
+  image("images/boosting_u.png", width: 30%),
+  caption: [Schema di unsharp masking con boosting..]
+  )
+
+I filtri unsharp masking enfatizzano le alte frequenze basandosi sul fatto che una immagine dei dettagli (alte frequenze) può essere ottenuta sottraendo all’originale una immagine filtrata con un passa basso.
+
+Tipicamente nel sommare l’immagine *“high-pass” (g(x, y))* all’immagine originaria si usa un opportuno fattore di scala che controlla l’entità’ dell’effetto di esaltazione dei contorni.
+
+Possiamo anche pesare il Lapliaciano:
+#figure(
+  image("images/laplaciano_A.png", width: 80%),
+  caption: [Esempio di Pesatura del Laplaciano.]
+  )
+
+- Se A = 0 otteniamo il Laplaciano puro, che evidenzia i contorni ma non produce un effetto di sharpening.
+- Se A = 1 otteniamo un effetto di sharpening, che enfatizza i contorni e aumenta il contrasto locale dell’immagine.
+- Se A > 1 otteniamo un effetto di sharpening più marcato e un aumento del contrasto, che può produrre un aumento del rumore e la comparsa di artefatti indesiderati.
+
+Infatti ricordiamo sempre che il Laplaciano è sensibile al rumore, quindi un aumento eccessivo del contrasto locale può portare a un peggioramento della qualità dell’immagine.
+
+== Filtri Derivativi e Calcolo del Gradiente nelle Immagini
+
+L'elaborazione delle immagini richiede spesso di quantificare quanto rapidamente cambiano i valori di intensità dei pixel nello spazio. Questo ci permette di individuare strutture fondamentali, come i contorni degli oggetti. A tale scopo, si ricorre all'uso di filtri derivativi e al calcolo del gradiente.
+
+=== Approssimazione Discreta delle Derivate
+
+Nel dominio continuo, la derivata parziale di una funzione $f(x,y)$ rispetto alla variabile $x$ (o $y$) è definita tramite l'operazione di limite per un incremento che tende a zero. Ad esempio, per la derivata orizzontale e verticale abbiamo:
+
+$ (partial f(x, y)) / (partial x) = lim_(epsilon -> 0) (f(x + epsilon, y) - f(x, y)) / epsilon $
+$ (partial f(x, y)) / (partial y) = lim_(epsilon -> 0) (f(x, y + epsilon) - f(x, y)) / epsilon $
+
+Tuttavia, un'immagine digitale è un segnale campionato su una griglia discreta di pixel. Non è quindi possibile calcolare il limite per $epsilon -> 0$. Si ricorre pertanto a un'approssimazione discreta, sostituendo l'incremento infinitesimo con un intervallo finito, tipicamente la distanza tra due pixel adiacenti ($Delta x$ o $Delta y$):
+
+$ (partial f(x, y)) / (partial x) approx (f(x_(n+1), y_m) - f(x_n, y_m)) / (Delta x) $
+$ (partial f(x, y)) / (partial y) approx (f(x_n, y_(m+1)) - f(x_n, y_m)) / (Delta y) $
+
+Queste approssimazioni possono essere implementate calcolando la convoluzione dell'immagine con specifici _kernel_ (o maschere). Ad esempio, l'approssimazione in avanti per la derivata orizzontale corrisponde all'applicazione del kernel $mat(1, -1)$, mentre per quella verticale si utilizza il vettore colonna $mat(1; -1)$.
+
+Un metodo alternativo e spesso più robusto consiste nell'utilizzare le differenze centrali, che considerano i pixel antecedenti e successivi al punto di interesse. Partendo dalla definizione:
+
+$ (partial I(x, y)) / (partial y) = lim_(h -> 0) (I(x, y + h) - I(x, y - h)) / (2h) $
+
+La sua trasposizione nel dominio discreto delle immagini diventa:
+
+$ I_y [x, y] = (partial I) / (partial y) [x, y] = 1/2 (I[x, y + 1] - I[x, y - 1]) $
+
+In termini di convoluzione, il kernel per la derivata parziale rispetto a $y$ utilizzando la differenza centrale si esprime come:
+
+$ partial_y = 1/2 mat(-1; 0; 1) $
+
+#figure(
+  image("images/derivata.png", width: 60%),
+  caption: [Appicazione dei kernel per il calcolo delle derivate parziali.]
+  )
+
+=== Il Gradiente dell'Immagine
+
+Estendendo il concetto di derivata alle due dimensioni spaziali dell'immagine, si introduce il gradiente. Il gradiente di un'immagine è a tutti gli effetti un campo vettoriale. 
+
+Ogni vettore di questo campo possiede un'interpretazione geometrica e fisica molto precisa: punta nella direzione in cui localmente l'immagine presenta il maggior incremento di intensità, e ha una lunghezza (o norma) che rappresenta proprio il tasso di tale variazione.
+
+Matematicamente, il vettore gradiente in un punto $[x,y]$ raggruppa le derivate parziali calcolate rispetto a $x$ e $y$:
+
+$ nabla I[x,y] = mat(I_x [x,y]; I_y [x,y]) $
+
+Essendo un vettore, il gradiente può essere utilmente rappresentato in coordinate polari, definendone la lunghezza e l'angolo di orientamento come funzioni delle derivate dell'immagine originale:
+
+- *Norma (Modulo):* $||nabla I[x,y]|| = sqrt((I_x [x,y])^2 + (I_y [x,y])^2)$
+- *Fase (Angolo):* $phi(x,y) = "atan2"(I_y [x,y], I_x [x,y])$
+
+#figure(
+  image("images/gradiente.png", width: 40%),
+  caption: [Schema del significato geometrico del gradiente di un'immagine: la direzione del vettore indica la direzione di massima variazione di intensità, mentre la lunghezza rappresenta l'entità di tale variazione.]
+)
+
+Quando parleremo di gradiente per *l'enhancement* di un'immagine, ci riferiremo sempre al modulo del gradiente, che rappresenta l'entità della variazione di intensità locale. L'angolo del gradiente, invece, indica la direzione in cui avviene tale variazione.
+
+#figure(
+  image("images/gradiente_fiore.png", width: 60%),
+  caption: [Esempio di calcolo del gradiente su un'immagine reale: la lunghezza dei vettori rappresenta l'entità della variazione di intensità, mentre il colore indica la direzione del gradiente.]
+)
+
+L'angolo del gradiente comunica anche i livelli di grigio che si incontrano lungo la direzione del gradiente. Infatti, se il gradiente punta verso l'alto, significa che la zona più chiara si trova in alto e quella più scura in basso. Se il gradiente punta verso destra, la zona più chiara si trova a destra e quella più scura a sinistra. 
+
+Questo è utile per l'individuazione dei contorni, poiché il gradiente punta sempre verso la zona più chiara, e quindi la direzione del gradiente può essere utilizzata per determinare la posizione dei bordi.
+
+== Filtri derivativi:
+Gradiente:
+
+$ nabla f = mat(G_x; G_y) = mat((partial f)/(partial x); (partial f)/(partial y)) $
+
+il modulo:
+
+$ nabla f = sqrt(G_x^2 + G_y^2) approx |G_x| + |G_y| $
+
+e la direazione:
+$ alpha(x,y) = "atan2"(G_y / G_x) $
+
+Storicamente i calcolatori di immagini hanno utilizzato operatori derivativi discreti per calcolare il gradiente, come gli operatori di Sobel, Prewitt e Roberts. Questi operatori sono implementati tramite kernel di convoluzione che approssimano le derivate parziali dell'immagine.
+
+Preso un filtro derivativo:
+
+#figure(
+  image("images/filtro_z.png", width: 20%),
+  caption: [Esempio di un filtro derivativo discreto utilizzato per calcolare il gradiente di un'immagine.]
+)
+
+G_x e G_y erano così calcolati:
+$ G_x = (z_8 - z_5) quad "e" quad G_y = (z_6 - z_5) $
+
+oppure un altra scelta poteva essere:
+
+$ G_x = (z_9 - z_5) quad "e" quad G_y = (z_8 - z_6) $
+
+l'apporissimazione quindi considerava solo coppie di pixel.
+
+=== L'Operatore di Roberts
+
+L'operatore di Roberts è uno dei metodi più semplici per l'estrazione dei contorni. A differenza di altri filtri che valutano le variazioni lungo gli assi orizzontale e verticale, l'operatore di Roberts si concentra sulle differenze incrociate lungo le diagonali di un intorno di pixel $2 times 2$.
+
+L'ampiezza (o norma) del gradiente $nabla f$ è calcolata teoricamente come la radice quadrata della somma dei quadrati delle differenze diagonali tra i valori di intensità dei pixel (qui denotati come $z$):
+
+$ nabla f = [ (z_9 - z_5)^2 + (z_8 - z_6)^2 ]^(1/2) $
+
+Per ridurre il carico computazionale, questa operazione viene molto spesso approssimata sommando direttamente il valore assoluto delle differenze diagonali:
+
+$ nabla f approx |z_9 - z_5| + |z_8 - z_6| $
+
+A livello pratico, questo calcolo si traduce nell'applicare all'immagine due maschere di convoluzione di dimensione minima ($2 times 2$):
+
+$ mat(-1, 0; 0, 1) quad "e" quad mat(0, -1; 1, 0) $
+
+L'operatore di Roberts presenta alcuni vantaggi e svantaggi distintivi:
+- *Efficienza:* È estremamente facile e veloce da calcolare. Richiede l'analisi di soli quattro pixel per generare ogni valore di uscita, utilizzando esclusivamente operazioni basilari come somme e sottrazioni.
+- *Semplicità d'uso:* Non richiede l'impostazione di alcun parametro specifico.
+- *Svantaggi:* Essendo la maschera molto piccola, il calcolo della derivata coinvolge pochissimi pixel. Questo rende l'operatore di Roberts particolarmente sensibile al rumore, rischiando di generare falsi contorni in presenza di variazioni di intensità spurie.
+
+== Pipeline per l'Individuazione dei Bordi
+
+Per ovviare alla sensibilità al rumore dei filtri più semplici, si utilizzano comunemente maschere leggermente più ampie, come l'operatore di Sobel ($3 times 3$), che intrinsecamente forniscono un blando effetto di smoothing. 
+
+Il processo standard per isolare i bordi di un'immagine $I$ segue un flusso di lavoro composto da tre fasi principali:
+
+1. *Calcolo delle Derivate Discrete:* L'immagine originale viene convoluta in parallelo con due kernel spaziali che ne approssimano le derivate. Nel caso dei filtri di Sobel, la derivata orizzontale ($d/(d x) I$) viene calcolata con la maschera $mat(1, 0, -1; 2, 0, -2; 1, 0, -1)$, mentre la derivata verticale ($d/(d y) I$) utilizza la maschera $mat(1, 2, 1; 0, 0, 0; -1, -2, -1)$.
+2. *Calcolo della Norma del Gradiente:* Le due componenti direzionali ottenute vengono fuse per calcolare la magnitudo del gradiente pixel per pixel. Questa operazione quantifica la forza della variazione d'intensità complessiva, calcolata come $sqrt( (d/(d x)I)^2 + (d/(d y)I)^2 )$.
+3. *Sogliatura (Thresholding):* L'immagine risultante contiene valori elevati in corrispondenza delle transizioni marcate e valori bassi nelle aree omogenee. Per estrarre i contorni finali (*Edges*), si applica una soglia: solo i pixel il cui gradiente supera un determinato livello di intensità vengono mantenuti, separando così i bordi effettivi dal resto dell'immagine.
+=== Estrazione dei Contorni (Edge Detection)
+
+La teoria dei filtri derivativi e del gradiente trova la sua applicazione per eccellenza nell'individuazione dei contorni (edge detection). L'intero processo può essere descritto come una _pipeline_ sequenziale di operazioni.
+
+Dato un'immagine di input $I$, il primo passo consiste nell'estrarre le derivate discrete. Invece di usare le semplici differenze finite viste in precedenza, è prassi comune applicare kernel più ampi che includono un effetto di smussamento (smoothing) per mitigare il rumore, come gli operatori di Sobel. 
+L'immagine viene convoluta separatamente con due maschere $3 times 3$:
+
+1. Per la derivata orizzontale $d / (d x) I$: 
+   $ mat(1, 0, -1; 2, 0, -2; 1, 0, -1) $
+2. Per la derivata verticale $d / (d y) I$:
+   $ mat(1, 2, 1; 0, 0, 0; -1, -2, -1) $
+
+Una volta ottenute le mappe delle derivate lungo i due assi, queste vengono combinate calcolando la norma del gradiente pixel per pixel:
+
+$ sqrt( (d/(d x)I)^2 + (d/(d y)I)^2 ) $
+
+La mappa delle norme del gradiente evidenzia con valori alti le zone di forte transizione di intensità (i potenziali contorni). L'ultimo passaggio della pipeline prevede l'applicazione di una sogliatura (*Threshold*) su questi valori: i pixel la cui norma supera una soglia prestabilita vengono classificati come contorni effettivi (*Edges*), producendo in output un'immagine binaria che delinea la struttura degli oggetti presenti.
