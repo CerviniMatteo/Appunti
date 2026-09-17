@@ -55,3 +55,7 @@
 #pagebreak()
 
 #include "Operatori_geometrici.typ"
+
+#pagebreak()
+
+#include "Spazi_colore.typ"
