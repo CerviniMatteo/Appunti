@@ -661,5 +661,3 @@ Infatti il nostro cervello è più sensibile alle variazioni di luminosità risp
 Siccome il verde ha un peso maggiore nella percezione della luminosità, la componente Y (luminanza) viene calcolata dando un peso maggiore al canale verde rispetto a quello rosso e blu.
 
 In questo modo in YCbCr, la componente Y rappresenta la luminosità percepita, mentre le componenti Cb e Cr rappresentano le informazioni di colore, e queste due componenti contengono meno informazioni rispetto alla luminanza, permettendo di comprimere i dati senza perdere qualità visiva, di fatti vengono campionate per esempio in JEPG, con un rapporto di 4:2:0, dove la luminanza viene campionata a piena risoluzione, mentre le componenti di crominanza vengono campionate a metà risoluzione sia in orizzontale che in verticale.
-
-== Operatori sulle immagini

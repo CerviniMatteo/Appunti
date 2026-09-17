@@ -59,3 +59,7 @@
 #pagebreak()
 
 #include "Spazi_colore.typ"
+
+#pagebreak()
+
+#include "Elaborazione_immagini_colori.typ"
