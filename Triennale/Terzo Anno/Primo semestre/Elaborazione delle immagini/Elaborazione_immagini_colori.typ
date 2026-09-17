@@ -323,7 +323,7 @@ Gli operatori per l'edge detection possono essere applicati alle immagini a colo
 
 Non sempre la soluzione facile è quella migliore:
 #figure(
-image("images/edge_colori.png", width: 60%),
+image("images/edge_colori.png", width: 55%),
 caption: [Applicazione di operatori per l'edge detection su un'immagine a colori]
 )
 
@@ -331,7 +331,7 @@ La somma del modulo dei tre gradienti nel punto centrale è la stessa per entram
 
 $ G(x,y) = || nabla I_r(x,y) ||_2 + || nabla I_g(x,y) ||_2 + || nabla I_b(x,y) ||_2 $
 #figure(
-image("images/edge_det_colori.png", width: 50%),
+image("images/edge_det_colori.png", width: 45%),
 caption: [Applicazione di operatori per l'edge detection su un'immagine a colori]
 )
 
@@ -342,7 +342,7 @@ Vi e’ quindi un metodo piu’corretto e sofisticato per calcolarlo.
 
 Applicazioni diverse di edge detection su immagini a colori possono ottenere risultati differenti a seconda dello spazio colore utilizzato e della strategia di combinazione dei gradienti dei canali.
 #figure(
-image("images/edge_det_colori_diversi.png", width: 50%),
+image("images/edge_det_colori_diversi.png", width: 45%),
 caption: [Applicazione di operatori per l'edge detection su un'immagine a colori in diversi spazi colore]
 )
 
@@ -354,3 +354,62 @@ Denotando quindi il colore di un pixel come:
 $ I (p) $
 
 la segmentazione di un’immagine può essere ottenuta calcolando per ogni pixel la distanza (e.g. euclidea) rispetto al colore atteso ( $mu$ ) dell’oggetto di interesse e marcando come sfondo i pixel per i quali tale distanza è inferiore ad una soglia:
+
+#align(center)[
+  $ s_i = cases(
+    0.5 quad &"if" quad [|r_j - a_j| > W/2]_("any " 1 <= j <= n),
+    r_i quad &"otherwise"
+  ), quad i = 1, 2, ..., n. $
+
+  $ s_i = cases(
+    0.5 quad & "if" quad sum_(j=1)^n (r_j - a_j)^2 > R_0^2,
+    r_i quad &"otherwise"
+  ), quad i = 1, 2, ..., n. $
+]
+
+Queste due equazioni rappresentano tecniche di *Color Slicing* (segmentazione basata sul colore), utilizzate nell'elaborazione delle immagini digitali per isolare una specifica gamma di colori di interesse e oscurare o attenuare i colori rimanenti nello sfondo.
+
+In entrambe le espressioni:
+- $r_i$ rappresenta il valore originario della componente $i$-esima del pixel in ingresso (ad esempio $i=1, 2, 3$ per i canali RGB).
+- $s_i$ è il valore della componente $i$-esima del pixel nell'immagine in uscita.
+- $a_j$ è il colore "bersaglio" (o colore medio di riferimento) che si desidera mettere in risalto.
+- Il valore $0.5$ (spesso corrispondente a un grigio neutro a media intensità) viene assegnato allo sfondo per de-enfatizzarlo, mentre ai pixel di interesse viene mantenuto il colore originale ($r_i$).
+
+Le due formule differiscono per la forma geometrica del volume di tolleranza attorno al colore bersaglio:
+
+La prima equazione valuta il colore utilizzando una metrica di distanza basata sui valori assoluti massimi. 
+Il pixel viene "scartato" (impostato a $0.5$) se *almeno una* delle sue componenti cromatiche ($j$) si discosta dal colore bersaglio $a_j$ per un valore superiore a $W/2$. Geometricamente, questo definisce un volume di tolleranza a forma di cubo (o ipercubo per $n > 3$) di lato $W$ centrato in $a$. È computazionalmente molto veloce ma meno preciso rispetto alla percezione visiva umana.
+
+La seconda equazione utilizza la distanza euclidea al quadrato. 
+Il pixel viene scartato se la somma dei quadrati delle differenze tra i suoi canali e quelli del colore bersaglio supera il raggio al quadrato ($R_0^2$). Questo definisce un volume di tolleranza sferico centrato in $a$. Sebbene richieda operazioni di moltiplicazione (più costose in termini di calcolo rispetto alla prima), questa metrica isola il colore in modo molto più naturale, poiché tutti i punti sul bordo della sfera sono equidistanti dal colore centrale.
+
+#figure(
+image("images/color_processing.png", width: 55%),
+caption: [Segmentazione di un'immagine a colori basata sulla distanza del colore dei pixel rispetto al colore atteso dell'oggetto di interesse]
+)
+
+I tre grafici tridimensionali mostrano lo spazio dei colori RGB con gli assi Rosso (R), Verde (G) e Blu (B):
+
+#figure(
+image("images/seg_rgb.png", width: 90%),
+caption: [Segmentazione di un'immagine a colori nello spazio RGB: (a) volume sferico, (b) volume ellissoidale, (c) volume cubico]
+)
+
+ Le figure geometriche rappresentano tre diversi approcci matematici per definire un "volume di appartenenza" attorno a un colore di riferimento (il centro). Tutti i pixel dell'immagine il cui colore cade all'interno di questo volume vengono classificati come appartenenti all'oggetto di interesse, gli altri vengono scartati.
+
+- *Sfera (Figura a):* Utilizza la distanza Euclidea. Corrisponde alla seconda formula vista in precedenza. Definisce un raggio di tolleranza uniforme in tutte le direzioni (canali).
+- *Ellissoide (Figura b):* Utilizza la distanza di Mahalanobis. È un approccio più avanzato che tiene conto della varianza e della correlazione tra i canali cromatici. È utile quando la "nuvola" dei punti colore del nostro oggetto non è sferica ma allungata lungo certe direzioni nello spazio RGB.
+- *Cubo (Figura c):* Utilizza la distanza di Chebyshev (o norma massima). Corrisponde alla prima formula analizzata. Definisce una tolleranza a forma di "scatola" limitando i valori massimi di scostamento per i singoli canali. È il più semplice e veloce da calcolare.
+
+I quattro punti elencati in basso riassumono l'algoritmo decisionale per implementare la segmentazione:
+
++ *Scelta dei centroidi (colori rappresentativi):* Identificare il vettore o i vettori colore esatti ($a_j$ nelle formule) che rappresentano l'oggetto da isolare.
++ *Scelta dello spazio colore:* Stabilire in quale sistema di coordinate operare. Spesso si usa RGB (come nella figura), ma a seconda dell'applicazione potrebbero essere più efficaci spazi come HSI, YCbCr o CIELAB.
++ *Metrica per valutare la similarità:* Scegliere quale formula di distanza applicare per calcolare quanto un pixel differisce dal centroide (ovvero decidere se usare la sfera, l'ellissoide o il cubo).
++ *Condizioni di appartenenza:* Definire la soglia di tolleranza numerica (il raggio della sfera $R_0$, la larghezza del cubo $W$) che stabilisce il limite esatto tra "appartenente alla regione" e "appartenente allo sfondo".
+
+Nella segmentazione i colori sono importanti.
+
+Alcuni colori sono piu’ importanti di altri, quindi quando si effettua classificazione tramie la segmentazione, è necessario considerare:
+- Disponibilità di training set adeguati
+- Scelta dello spazio colore 
