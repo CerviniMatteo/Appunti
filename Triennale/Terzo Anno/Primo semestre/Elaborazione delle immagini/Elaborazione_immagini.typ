@@ -54,3 +54,4 @@
 
 #pagebreak()
 
+#include "Operatori_geometrici.typ"
