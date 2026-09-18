@@ -63,3 +63,16 @@
 #pagebreak()
 
 #include "Elaborazione_immagini_colori.typ"
+
+#pagebreak()
+
+#include "Classificazione_ immagini_colori.typ"
+
+
+#pagebreak()
+
+#include "Componenti_connesse.typ"
+
+#pagebreak()
+
+#include "Binarizzazione.typ"
