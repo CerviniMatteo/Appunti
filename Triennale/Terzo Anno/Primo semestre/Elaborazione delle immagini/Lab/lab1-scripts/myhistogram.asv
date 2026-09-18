@@ -1,0 +1,19 @@
+function histogram = myhistogram(image)
+
+    if isa(image, 'double')
+        % L'immagine è double
+        histogram = imhist(image);
+
+    elseif isa(image, 'uint8')
+        % L'immagine è uint8
+        histogram = imhist(image);
+
+    elseif isa(image, 'uint16')
+        % L'immagine è uint16
+        histogram = imhist(image);
+
+    else
+        error("Tipo di immagine non supportato");
+    end
+
+end
