@@ -76,3 +76,7 @@
 #pagebreak()
 
 #include "Binarizzazione.typ"
+
+#pagebreak()
+
+#include "Segmentazione_per_regioni.typ"

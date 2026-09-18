@@ -1,6 +1,8 @@
 = Componenti connesse
 
-La segmentazione per regioni è un approccio alla segmentazione delle immagini che si basa sull'idea di raggruppare i pixel in regioni omogenee, caratterizzate da proprietà simili, come colore, intensità o texture. Questo metodo è particolarmente efficace per le immagini a colori, dove le differenze tra le regioni possono essere più facilmente identificate.
+Le componenti connesse sono insiemi di pixel in un'immagine che sono collegati tra loro secondo una specifica relazione di adiacenza. In altre parole, due pixel appartengono alla stessa componente connessa se esiste un percorso continuo di pixel adiacenti che li collega.
+
+Sono sfruttare per identificare e separare oggetti o regioni all'interno di un'immagine, specialmente in immagini binarie, dove i pixel sono classificati come appartenenti a un oggetto (foreground) o allo sfondo (background).
 
 == La legge della Gestalt
 
