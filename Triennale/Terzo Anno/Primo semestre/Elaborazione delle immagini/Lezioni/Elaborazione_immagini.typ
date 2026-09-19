@@ -80,3 +80,7 @@
 #pagebreak()
 
 #include "Segmentazione_per_regioni.typ"
+
+#pagebreak()
+
+#include "Segmentazione_immagini_colori.typ"
