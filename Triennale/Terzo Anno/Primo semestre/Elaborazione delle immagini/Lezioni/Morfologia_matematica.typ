@@ -283,7 +283,7 @@ image("images/opening_5.png", width: 60%),
   caption: [Esempio di opening]
 )
 
-== Proprieta’ degli operatori morfologici
+== Proprietà degli operatori morfologici
 
 Indichiamo con $A^((r))$ una sequenza di $r$ dilazioni, e con $A^((-r))$ un sequenza di $r$ erosioni con cerchio unitario.
 
@@ -561,7 +561,7 @@ image("images/morf_15.png", width: 50%),
   caption: [Esempio di applicazione di gradiente morfologico.]
 )
 
-== Hat transform
+== Transformata Hat
 
 La Trasformata Top-Hat e’ definito come il residuo dell’opening:
 
