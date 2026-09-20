@@ -84,3 +84,7 @@
 #pagebreak()
 
 #include "Segmentazione_immagini_colori.typ"
+
+#pagebreak()
+
+#include "Texture.typ"
