@@ -97,3 +97,7 @@
 
 #include "Descrizione_regioni_contorni.typ"
 
+#pagebreak()
+
+#include "Edge_detection.typ"
+
