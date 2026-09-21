@@ -92,3 +92,8 @@
 #pagebreak()
 
 #include "Morfologia_matematica.typ"
+
+#pagebreak()
+
+#include "Descrizione_regioni_contorni.typ"
+
