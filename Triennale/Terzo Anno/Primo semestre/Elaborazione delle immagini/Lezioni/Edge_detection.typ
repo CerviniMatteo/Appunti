@@ -505,4 +505,228 @@ caption: [Applicazione del gradiente a immagini a colori con somma delle magnitu
 
 Per la prima immagine dovrebbe essere maggiore poiché i gradienti dei tre canali sono concordi, mentre nella seconda solo due gradienti su tre hanno la stessa direzione.
 
-== Color edge detection"
+=== Metodo di Di Zenzo
+
+Il metodo di *Di Zenzo* è una tecnica per il *rilevamento dei bordi nelle immagini a colori*.
+
+A differenza dei metodi applicati separatamente ai singoli canali, considera congiuntamente le variazioni dei diversi canali dell'immagine.
+
+Il metodo costruisce una *matrice $2 times 2$* a partire dalle derivate spaziali dei canali e ne analizza gli autovalori per determinare la *forza* e la *direzione del bordo*.
+
+In questo modo è possibile rilevare sia i bordi dovuti a variazioni di intensità, sia quelli dovuti a variazioni di colore.
+
+
+=== Color edge detection
+
+Il metodo di Di Zenzo risulta spesso più efficace rispetto alle tecniche derivative applicate all’immagine di luminanza.
+
+La maggiore accuratezza si paga come costo computazionale.
+
+Il risultato dei metodi di color edge detection dipendono anche dallo spazio colore di lavoro:
+
+    #figure(
+image("images/color_detection.png", width: 80%)
+)
+
+    #figure(
+image("images/color_detection_2.png", width: 80%)
+    )
+
+    #figure(
+image("images/color_detection_2.png", width: 80%),
+caption: [Applicazione del metodo di Di Zenzo a immagini a colori con spazio colore HSV.],
+)
+
+== Edge Linking
+
+
+    #figure(
+image("images/edge_l.png", width: 80%),
+caption: [Esempio di edge linking con treshold diversi],
+)
+
+I metodi di edge linking consentono di rielaborare una mappa degli edge:
+  - Connettendo edge interrotti
+  - Rimuovendo edge spuri
+Metodi locali:
+- Gli edge sono raggruppati considerando le relazioni fra pixel che appartengono ad uno stesso vicinato
+Metodi globali:
+- Tutti gli edge dell’immagine sono considerati per cercare sottoinsiemi che abbiano determinate proprietà di similarità, ad esempio l’appartenenza ad una stessa curva
+
+=== Metodi locali
+
+Per ogni pixel di edge, si analizzano le caratteristiche dei pixel vicini, alla ricerca di pixel “simili”: 
+- Magnitudine del gradiente
+- Direzione (normale) del gradiente
+
+$ ( abs(norm(nabla I(x_1, y_1))_2 - norm(nabla I(x_2, y_2))_2) < t ) and ( abs(n(x_1, y_1) dot n(x_2, y_2)) < s ) $
+
+Pixel simili vengono connessi e inclusi in un unico contorno.
+
+Dopo aver raggruppato gli edge in insiemi è possibile eliminare i piccoli gruppi di edge.
+
+Questo modo di procedere suggerisce di impostare i parametri per la localizzazione degli edge in modo da selezionare molti punti.
+
+=== Trasformata di Hough: Metodi globali
+
+•utti i punti di edge nell’immagine vengono considerati e vengono mantenuti solo quelli che soddisfano determinati criteri globali come, ad esempio, l’appartenenza a
+determinate forme.
+
+Un esempio tipico consiste nella ricerca nella mappa degli edge di punti collineari, cioè che giacciono su una stessa retta:
+- Dati n punti edge ci sono n(n-1)/2 possibili rette
+- Per ogni retta occorre calcolare la distanza dagli n punti
+- Totale: O($$n^3$$) confronti
+
+La trasformata di Hough è  una tecnica che permette di riconoscere particolari
+configurazioni di punti presenti nell’immagine, come segmenti, curve o altre forme prefissate.
+
+E’ un tipico operatore globale.
+
+Il principio fondamentale è che la forma cercata può essere espressa tramite una funzione nota che fa uso di un insieme di parametri.
+
+Una particolare istanza della forma cercata è quindi completamente precisata dal valore assunto dall’insieme di parametri.
+
+Consente di analizzare la collinearità dei punti di edge in modo efficiente.
+
+Permette di individuare la presenza di particolari curve parametriche (circonferenze, ellissi, parabole, …).
+
+La trasformata di Hough è un esempio di metodo ad accumulo di evidenza.
+
+Ogni pixel di edge contribuisce ad indicare la presenza delle curve a cui appartiene.
+
+Una retta (non verticale) nel piano cartesiano può essere
+determinata dalla coppia di parametri (m,q):
+- m è il coefficiente angolare e rappresenta la pendenza della retta
+- q indica l’intersezione con l’asse delle ordinate (x=0)
+
+#figure(
+image("images/retta.png", width: 40%),
+caption: [Esempio di retta nel piano cartesiano.],
+)
+
+Dato il punto nel piano di coordinate $(x_i ,y_i)$, ci sono infinite rette che passano per esse (fascio).
+
+I parametri di ciascuna retta del fascio soddisfano la relazione:
+
+$ q = y_i - m x_i $
+
+Disegnando in un grafico i parametri delle rette del fascio passanti per $(x_i ,y_i)$ si ottiene una retta nello spazio dei parametri.
+
+Ad un punto nel piano cartesiano corrisponde una retta nello spazio dei parametri:
+
+    #figure(
+image("images/retta_2.png", width: 70%),
+caption: [Esempio di retta nello spazio dei parametri.],
+)
+
+Dati due punti, le rette corrispondenti nello spazio dei parametri si intersecano, individuando i parametri (m\*,q\*) della retta passante per entrambi i punti:
+
+    #figure(
+image("images/retta_3.png", width: 70%),
+caption: [Esempio di retta nello spazio dei parametri.],
+)
+
+Punti collineari producono intersezioni nello spazio dei parametri:
+
+    #figure(
+image("images/retta_4.png", width: 70%),
+caption: [Esempio di retta nello spazio dei parametri.],
+)
+
+La trasformata di Hough individua le rette su cui giacciono i punti collineari tramite l’analisi dello spazio dei parametri opportunamente discretizzato.
+
+Il piano dei parametri è quantizzato con una matrice A , i cui elementi (inizializzati a 0) fungono da accumulatori.
+
+La dimensione di A dipende dal numero di valori nei quali sono stati discretizzati i parametri m e q.
+
+Per ciascun pixel di edge $(x_k,, y_k)$ si individua l’insieme dei valori ${(m_i,q_j)}$ (m e q discretizzati) tale per cui:
+
+$ y_k = m_i x_k + q_j $ 
+
+è soddisfatta.
+
+Per ogni elemento in ${(m_i ,q_j)}$ si aggiorna A:
+
+$ A(i , j ) = A(i , j ) +1 $
+
+Al termine del calcolo della trasformata, l’elemento A(i , j ) contiene il numero di punti nel piano cartesiano che giacciono (circa) sulla retta di equazione:
+
+$ y = m_i x + q_j $
+
+Grandi valori di A sono rappresentativi di linee significative,
+mentre piccoli valori corrispondono o a punti isolati o a
+segmenti corti che possono essere rimossi.
+
+La trasformata non risente di eventuali interruzioni lungo le
+linee nel piano cartesiano.
+
+La quantizzazione uniforme del coefficiente angolare m
+causa una disomogeneità della precisione della trasformata
+rispetto all’inclinazioni delle rette.
+
+Ad esempio, prendendo m a valori interi nell’intervallo [-3,3]:
+
+    #figure(
+image("images/retta_5.png", width: 60%),
+caption: [Esempio di retta nello spazio dei parametri.],
+)
+
+La parametrizzazione della retta $y= m_i x+ q$ non è quindi particolarmente adatta:
+
+- Per m grande in modulo corrisponde un piccolo angolo della retta corrispondente (se mè quantizzato uniformemente)
+- Non possono essere rappresentate rette verticali. occorrerebbe $ m = +infinity $ 
+- Questo tipo di problemi può essere risolto considerando una parametrizzazione differente: 
+
+$ x cos(theta ) + y sin (theta ) = r, quad theta\in[0, 2 pi), r >= 0 $
+
+    #figure(
+image("images/retta_6.png", width: 60%),
+caption: [Esempio di retta nello spazio dei parametri.],
+)
+
+Di solito i contorni vengono rilevati in maniera frammentaria: la trasformata di Hough può essere utilizzata come strumento di edge linking.
+
+Le rette corrispondenti ai punti di massima accumulazione indicano le rette su cui giacciono gli edge.
+
+Una procedura di edge linking tramite la trasformata di
+Hough può essere organizzata nei seguenti passi:
++ Calcolo del gradiente
++ Sogliatura del gradiente e formazione di un’immagine binaria
++ Quantizzazione dello spazio dei parametri e costruzione della matrice di accumulazione
++ Ricerca dei massimi nell’array di accumulazione
++ Analisi delle relazioni fra i pixel accumulati in una determinata cella
+ (soprattutto in termini di continuità).
+
+  Ad esempio le lacune fra punti allineati, ma disconnessi sono
+  considerate significative se superiori ad un certo valore di soglia.
+
+    #figure(
+image("images/retta_7.png", width: 70%),
+caption: [Applicazione della trasformata di Hough per l’edge linking.],
+)
+
+    #figure(
+image("images/retta_8.png", width:60%),
+caption: [Applicazione della trasformata di Hough per l’edge linking in presenza di 0 rette.],
+)
+
+Più in generale, la trasformata di Hough può essere utilizzata per rilevare forme parametriche:
+
+$ F (x,y,p_1, p_2,…,p_N)=0 $-
+- Cerchi
+- Parabole
+- Ellissi 
+-  …
+
+Gli estremi del dominio quantizzato dello spazio dei parametri sono scelti in modo da potere includere tutte le rette significative nell’immagine.
+
+Se m è quantizzato in M valori:
+- Per ogni punto di edge si ottengono allora M coppie (m,q)
+- Se i punti di edge sono n il numero degli aggiornamenti è nM
+
+C’è un trade-off tra localizzazione e sensibilità al rumore
+
+    #figure(
+image("images/retta_9.png", width: 70%),
+caption: [Applicazione della trasformata di Hough per l’edge linking in presenza di rumore.],
+)
