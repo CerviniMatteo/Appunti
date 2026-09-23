@@ -101,3 +101,12 @@
 
 #include "Edge_detection.typ"
 
+#pagebreak()
+
+#include "Riconoscimento.typ"
+
+
+#pagebreak()
+
+#include "Classificazione.typ"
+
