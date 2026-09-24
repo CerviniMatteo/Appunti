@@ -1,0 +1,29 @@
+im1 = im2double(imread("lawrence1.png"));
+im2 = im2double(imread("lawrence2.png"));
+
+figure;
+
+subplot(1,2,1);
+imshow(im1);
+
+subplot(1, 2, 2);
+imshow(im2);
+
+G1 = fspecial("gaussian", [3,3], 4);
+
+im1 = imfilter(im1, G1, 0, "same", "conv");
+
+
+im3 = medfilt1(im2, 3);
+im4 = medfilt1(im2, 5);
+im5 = medfilt1(im2, 7);
+
+subplot(1,4,1);
+imshow(im1);
+
+subplot(1, 4, 2);
+imshow(im3);
+
+
+subplot(1, 4, 3);
+imshow(im4);
