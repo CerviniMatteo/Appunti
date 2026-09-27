@@ -2,18 +2,19 @@ img = im2double(imread("img.png"));
 
 img = im2gray(img);
 
-filter = [1 1 1;
-          1 1 1;
-          1 1 1] / 9;
+imshow(img);
 
-filtered = myfiltering(im2gray(img), filter);
+img2 = img;
+
+F = fspecial("log", [9,9]);
+
+filtered = myfiltering(img, F);
 
 figure;
 imshow(filtered);
 
-F = fspecial("average", [3,3]);
 
-cat = imfilter(img, F, 0, "same", "conv");
+cat = imfilter(img2, F, 0, "same", "conv");
 
 figure;
 imshow(cat);

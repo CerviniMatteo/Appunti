@@ -9,9 +9,9 @@ for i = 1:size(image, 1)
         contribute = 0; 
         for k = 1:size(filter, 1) 
             for l = 1:size(filter, 2) 
-                if ((i-k) >= 1 && (j-l) >= 1) || ... 
+                if ((i-k) >= 1 && (j-l) >= 1) && ... 
                         ((i+k) <= size(image,1) && (j+l) <= size(image,2))
-                    contribute = contribute + (image(i,j) * filter(k,l)); 
+                    contribute = contribute + (image((i-k),(j-l)) * filter(k,l)); 
                 end 
             end 
         end 
