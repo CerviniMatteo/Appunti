@@ -6,7 +6,7 @@ imshow(img);
 
 img2 = img;
 
-F = fspecial("log", [9,9]);
+F = fspecial("sobel");
 
 filtered = myfiltering(img, F);
 
