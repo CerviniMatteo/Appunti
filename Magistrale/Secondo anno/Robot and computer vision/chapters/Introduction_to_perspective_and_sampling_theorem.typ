@@ -282,21 +282,6 @@ caption: [Comparison of front-side and back-side illuminated CMOS image sensor a
   - Higher production costs.
   - Higher risk of crosstalk between adjacent pixels.
 
-== Telecentric optics
-
-It is interesting to note that by placing a diaphragm with a hole in correspondence of
-the focus F
-
-#figure(
-image("../images/telecentric_camera.png", width: 70%),
-caption: [Telecentric camera setup]
-)
-
-rays leaving M in a direction parallel to the optical axis are selected, while other rays are blocked. 
-
-This results in a device that produces an image according to a pattern that is obviously different from the pinhole/perspective model.
-
-The image of the point M, in fact, does not depend on its depth: this is indeed a telecentric camera, which realises an orthographic projection.
 
 
 == Thin Lenses
@@ -367,7 +352,7 @@ geometric constructions. The other light rays that leave M and are collected by 
 lens increase the light reaching M′.
 
 #figure(
-image("../images/conjugate_point.png", width: 80%),
+image("../images/conjugate_point.png", width: 75%),
 caption: [Schema of the conjugate point construction using the thin lens model.]
 )
 
@@ -385,6 +370,23 @@ of the lens.
 pinhole camera. Two different notations, f and D, were used on purpose,
 although, unfortunately, the two quantities have the same name. In a slightly more
 common American spelling, this is also referred to as the lens' behavior.")
+
+== Telecentric optics
+
+It is interesting to note that by placing a diaphragm with a hole in correspondence of
+the focus F
+
+#figure(
+image("../images/telecentric_camera.png", width: 65%),
+caption: [Telecentric camera setup]
+)
+
+rays leaving M in a direction parallel to the optical axis are selected, while other rays are blocked. 
+
+This results in a device that produces an image according to a pattern that is obviously different from the pinhole/perspective model.
+
+The image of the point M, in fact, does not depend on its depth: this is indeed a telecentric camera, which realises an orthographic projection.
+
 
 == Radiometry 
 
@@ -560,40 +562,112 @@ caption: [Schema of *aliasing*.]
 When aliasing occurs, high-frequency components of the signal are *misrepresented* as lower-frequency components in the sampled data. This can result in *artifacts* and *visual distortions* in images, such as *moiré patterns* or *jagged edges*.
 
 == Pinhole Camera Model
-Light rays from different points travel towards the pinhole. Since the
-hole is extremely small, only a single ray, or a very small number of
-rays, from each point can pass through it and reach the image plane.
 
-The resulting image is inverted with respect to the scene because rays
-from the upper part reach the lower part of the image plane, and vice
-versa.
+The geometric model of the camera that we will adopt is the so-called *pinhole* or *perspective model*. It consists of the *image plane* $Q$ and the *centre of projection* (*COP*) $C$, located at a distance $f$, called the *focal length*, from the image plane. The bundle of lines passing through $C$ is called the *projective bundle*.
 
-These equations define the perspective projection. The minus signs
-indicate that the image is inverted with respect to the scene.
+#figure(
+image("../images/pinhole.png", width: 60%),
+caption: [Schema of the *pinhole* camera model.]
+)
 
-The focal length $f$ determines the magnification: increasing $f$
-increases the image size. Since the image plane has a fixed working area,
-moving it farther from the pinhole also reduces the field of view, i.e.,
-the portion of the scene visible in the image.
+The line through $C$ orthogonal to $Q$ is the *principal axis*, and its intersection with $Q$ is the *principal point*. The plane $F$ parallel to $Q$ and containing $C$ is called the *focal plane*. Points on $F$ are projected to infinity on $Q$.
 
-The division by $Z$ causes the foreshortening effect: objects appear
-smaller as their distance from the observer increases. For example,
-railway sleepers with the same actual length appear progressively shorter
-in the image.
+In the pinhole model, light rays coming from scene points pass through the centre of projection $C$ and intersect the image plane, producing the corresponding image points. Since the pinhole is extremely small, only a single ray from each scene point reaches the image plane.
 
-The geometry of image formation allows us to start from a point on the image plane and trace a line through the pinhole into the scene, finding the corresponding point in 3D space. This process is called *back-projection*.
+The resulting image is *inverted* with respect to the scene. The focal length $f$ determines the scale of the projection: increasing $f$ makes objects appear larger and reduces the *field of view*.
 
-In computer vision, the camera is more than a flat image sensor. The imaging sensor captures the projection of the scene onto the image plane, while the camera system processes this data to extract relevant information about the scene, such as the position and distance of objects.
+The division by $Z$ produces the *foreshortening effect*: objects appear smaller as their distance from the camera increases.
 
-By combining the imaging sensor, the processing software, and the projection model, we can reconstruct the lines that pass from points on the image plane through the pinhole and into the scene. This allows us to infer spatial information from the 2D image.
+Conversely, a point on the image plane defines a ray passing through $C$ and extending into the scene. This process is called *back-projection*. The position of the image plane determines the scale at which these projection rays are represented.
 
-Therefore, computer vision uses the image plane not only to represent the scene, but also as a starting point for recovering information about its 3D structure.
+=== Simplified Pinhole Model 
+The coordinate system in which the points of the three-dimensional space are 
+represented is called the world (or object) coordinate system. 
 
-If the sensor measures only lines, why does the position of the image plane matter if we obtain the same lines? The answer is that the image plane is crucial for determining the scale of the scene.
+Let us introduce the *camera reference frame*, a right-handed triplet (X, Y, Z) of 
+axes centred in C and with the Z axis coincident with the principal axis. In this 
+simplified model, the world reference frame is chosen coincident with the camera 
+reference frame. 
 
-The physical dimensions represented on the image plane are not always known exactly. The distance between the pinhole and the image plane, i.e. the focal length, determines the scale of the projection: it affects both the portion of the scene captured by the camera and the apparent size of objects in the image.
+We also introduce a reference frame (u,v) for the plane $Q$ centred at the principal 
+point and with the axes u and v oriented as X and Y, respectively, as shown:
 
-We measure it using an adimentional quantity called pixel.
+#figure(
+image("../images/pinhole.png", width: 60%),
+caption: [Schema of the simplified *pinhole* camera model.]
+)
 
-If we need to obtain the same line independently of the position of the image plane, wer need everything to scale proportionally in the image plane, and in the orthogonal image plane called optical axis, optical axis of the projection model, not about the lenses.
+Now consider a point $M$ of coordinates $ bold(tilde(M)) = [X, Y, Z]^T$ in 3D space and let $m$
+of coordinates $bold(tilde(m)) = [u, v]^T$ be its projection onto $Q$ through $C$. In the following,
+unless otherwise noted, we will always use $tilde$ to denote Cartesian coordinates and
+distinguish them from homogeneous coordinates.
+By simple considerations on the similitude of triangles:
 
+#figure(
+image("../images/triangles.png", width: 60%),
+caption: [Schema of the triangles used to derive the pinhole camera model.]
+)
+we arrive at the following relation:
+
+$ f/Z = (-u)/X = (-v)/Y $
+
+that is
+
+$ cases(
+  u = -f  X/F ,
+  v = -f Y/F
+) $
+
+This is the perspective projection. The transformation in Cartesian coordinates is 
+clearly non-linear because of the division by Z. 
+
+Using homogeneous coordinate instead it becomes linear. 
+
+Let therefore be:
+
+$ bold(m) = mat(delim: "[", u; v; 1) quad "and" bold(M) = mat(delim: "[", X; Y; Z; 1) $
+
+the homogeneous coordinates of m and M, respectively. 
+
+#note("Note that by setting the last coordinate to 1, we have excluded the points at infinity (to include them we would have used a generic last component).")
+
+So the equation for perspective projection, in 
+this simplified case, rewrites:
+
+$ Z mat(delim: "[", u; v; 1) = Z mat(delim: "[", -f(X/Z); -f(Y/Z); 1) = mat(delim: "[", -f X; -f Y; Z) = underbrace(
+  mat(delim: "[",
+    -f, 0, 0, 0;
+    0, -f, 0, 0;
+    0, 0, 1, 0
+  ),
+  "P"
+) 
+  mat(delim: "[",
+    X; Y; Z; 1
+  ) $
+
+Switching to matrix notation: 
+ 
+
+$ bold(m) = 1/Z P bold(M) $
+
+or, also:
+
+$ bold(m) #sym.tilde.eq P bold(M) $
+
+where #sym.tilde.eq means “equal up to a scaling factor”. 
+
+The matrix P represents the geometric model of the camera and is called Perspective Projection Matrix (PPM)or camera matrix. 
+
+=== General Pinhole Model 
+A realistic model of a camera, describing the transformation from 3D coordinates to pixel coordinates, as well as the perspective transformation:
+
+#figure(
+image("../images/generic_camera.png", width: 60%),
+caption: [General camera model.]
+)
+
+must take into account:
+
+- The change of coordinates from metres in the sensor plane to pixels in the image. 
+- The change of coordinates between the camera reference frame and the world reference frame.
