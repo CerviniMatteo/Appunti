@@ -695,4 +695,65 @@ perspective transformation, without any parameters.
 
 It is obtained when the world
 reference frame coincides with the camera reference frame and the image points are
-expressed in normalised image coordinates, that is,
+expressed in normalized image coordinates, that is:
+
+$ bold(q) = K^(-1) bold(m) $
+
+Note that whereas pixel coordinates are always measurable in the image, to step to 
+normalised image coordinates the matrix of intrinsic parameters is needed.
+
+The most general K includes also the skew angle. $theta$ that corresponds to the angle between the u and v axes, that normally is $pi/2$:
+
+$ K = mat(delim: "[", f k_u, (-f k_u) / (tan theta), u_0; 0, (f k_v) / (sin theta), v_0; 0, 0, 1) $
+
+Let us define the focal length expressed in (horizontal) pixels $alpha_u = f k_u$, and the pixel aspect ratio $tau = k_v / k_u$, then the most general matrix of intrinsic parameters writes:
+
+$ K = mat(delim: "[", alpha_u, (-alpha_u) / (tan theta), u_0; 0, (tau alpha_u) / (sin theta), v_0; 0, 0, 1) $
+
+It has five degrees of freedom, for it depends on five intrinsic parameters:
+
+$ alpha_u, u_0, v_0, tau, theta $
+
+A reduced parametrization from five to one parameter can be obtained by making educated assumptions about some of them. Normally, it is safe to assume $theta = pi/2$, as we implicitly did at the beginning. Also, the pixels often have a square footprint, that is, $tau = 1$. Pushing this further, one could reduce the intrinsic parameters to the sole focal length $alpha_u$ by fixing the principal point $(u_0, v_0)$ at the centre of the image.
+
+Although physically the image plane can only be behind the pinhole, it can ideally be placed in front of it, at the same distance $f$, obtaining the so-called *positive image*. This image has the same size as the negative image but is not inverted.
+
+
+#figure(
+image("../images/pinhole_imgs.png", width: 70%),
+caption: [Schema of the positive and negative images.]
+)
+
+
+The choice between positive and negative image is only a convention: it corresponds to changing the sign of the focal length $f$.
+
+So far, we have considered the real camera model, with negative focal length $-f$, where the image plane is behind the pinhole and the image is inverted. 
+
+Since digital cameras produce non-inverted images, we will adopt the *positive focal length* model $+f$ from now on.
+
+With this convention, the intrinsic parameters satisfy $K_11 < 0$ and $K_22 < 0$.
+
+\
+\
+The *field of view* is the _opening angle_ of the pyramid of vision. The pyramid of vision is the region of space that can be seen by the camera: its vertex is at the *COP (Centre of Projection)*, and it extends outward along the optical axis, encompassing all the points of the world that can be imaged by the camera.
+
+The image plane forms the base of this pyramid, while the COP is its vertex. The distance between the COP and the image plane is the focal length $f$.
+
+#figure(
+image("../images/pyramid.png", width: 70%),
+caption: [Schema of the pyramid of vision.]
+)
+
+Since the image is generally rectangular, the pyramid of vision has two opening angles: one horizontal and one vertical. The horizontal field of view $nu$, for example, is related to the focal length $alpha_u$ and the image width $w$ by:
+
+$ nu = 2 arctan(w / (2 alpha_u)) $
+
+and conversely:
+ 
+$ alpha_u = w / (2 tan(nu/2)) $
+
+Focal length and field of view are related, but the *second* is a more intuitive parameter than focal length in pixels. 
+
+A reasonable range for $nu$ is approximately $15°$ to $135°$.
+
+=== Extrinsic Parameters 
