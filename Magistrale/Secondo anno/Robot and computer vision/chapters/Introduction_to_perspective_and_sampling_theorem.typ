@@ -657,7 +657,7 @@ $ bold(m) #sym.tilde.eq P bold(M) $
 
 where #sym.tilde.eq means “equal up to a scaling factor”. 
 
-The matrix P represents the geometric model of the camera and is called Perspective Projection Matrix (PPM)or camera matrix. 
+The matrix P represents the geometric model of the camera and is called *Perspective Projection Matrix (PPM)* or camera matrix. 
 
 === General Pinhole Model 
 A realistic model of a camera, describing the transformation from 3D coordinates to pixel coordinates, as well as the perspective transformation:
@@ -671,3 +671,28 @@ must take into account:
 
 - The change of coordinates from metres in the sensor plane to pixels in the image. 
 - The change of coordinates between the camera reference frame and the world reference frame.
+
+=== Intrinsic Parameters
+The transformation from the sensor coordinates to pixels is modelled by an affine transformation A that takes into account the translation of the origin at the upper
+left corner, the independent rescaling of the u and v axes for changing the unit of
+measurement from metres to pixels and the reversal of the direction of the axes:
+
+$ A = mat(delim: "[", -k_u, 0, u_0; 0, -k_v, v_0; 0, 0, 1) $
+
+where $(u_0,v_0)$ are the coordinates in pixels of the principal point and $k_u$ $(k_v)$ is the inverse of the effective pixel size along the direction u (v), measured in $m^(−1)$.
+
+The matrix A transforms the coordinates from metres to pixels; hence, it
+pre-multiplies the PPM, which becomes:
+
+$ P = mat(delim: "[", -k_u, 0, u_0; 0, -k_v, v_0; 0, 0, 1) mat(delim: "[", -f, 0, 0, 0; 0, -f, 0, 0; 0, 0, 1, 0) =  mat(delim: "[", f k_u 0, u_0, 0; f 0, k_v, v_0, 0; 0, 0, 1, 0)  = K[I_3, bold(0)] $
+
+dove
+
+$ K = mat(delim: "[", f k_u, 0, u_0; 0, f k_v, v_0; 0, 0, 1) $
+
+*K* is the matrix of intrinsic parameters, while [$I_3$, *0*] encodes the essence of the
+perspective transformation, without any parameters. 
+
+It is obtained when the world
+reference frame coincides with the camera reference frame and the image points are
+expressed in normalised image coordinates, that is,
