@@ -16,13 +16,11 @@ output_img = img;
 output_img2 = img;
 output_img3 = img;
 
-
 for i = 1:size(img, 1)
     for j = 1:size(img, 2)
 
         pixel = img(i,j,:);
 
-        % imcolordiff - CIEDE2000 esplicito
         dE = imcolordiff(pixel, meanColor, ...
             isInputLab=true, Standard="CIEDE2000");
 
@@ -30,14 +28,12 @@ for i = 1:size(img, 1)
             output_img(i,j,:) = 0;
         end
 
-        % deltaE
         dE = deltaE(pixel, meanColor, isInputLab=true);
 
         if dE <= treshold
             output_img2(i,j,:) = 0;
         end
 
-        % imcolordiff - standard di default
         dE = imcolordiff(pixel, meanColor, isInputLab=true);
 
         if dE <= treshold
@@ -51,6 +47,32 @@ original = lab2rgb(img);
 output_img = lab2rgb(output_img);
 output_img2 = lab2rgb(output_img2);
 output_img3 = lab2rgb(output_img3);
+
+
+if ~exist("img", "dir")
+    mkdir("img");
+end
+
+[~, area_name, ~] = fileparts(area_name);
+
+imwrite(output_img, ...
+    "img/" + area_name + "_CIEDE2000.png");
+
+imwrite(original - output_img, ...
+    "img/" + area_name + "_CIEDE2000_diff.png");
+
+imwrite(output_img2, ...
+    "img/" + area_name + "_deltaE.png");
+
+imwrite(original - output_img2, ...
+    "img/" + area_name + "_deltaE_diff.png");
+
+imwrite(output_img3, ...
+    "img/" + area_name + "_imcolordiff_default.png");
+
+imwrite(original - output_img3, ...
+    "img/" + area_name + "_imcolordiff_default_diff.png");
+
 
 figure;
 imshow(output_img);
