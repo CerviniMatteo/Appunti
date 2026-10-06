@@ -684,7 +684,7 @@ where $(u_0,v_0)$ are the coordinates in pixels of the principal point and $k_u$
 The matrix A transforms the coordinates from metres to pixels; hence, it
 pre-multiplies the PPM, which becomes:
 
-$ P = mat(delim: "[", -k_u, 0, u_0; 0, -k_v, v_0; 0, 0, 1) mat(delim: "[", -f, 0, 0, 0; 0, -f, 0, 0; 0, 0, 1, 0) =  mat(delim: "[", f k_u 0, u_0, 0; f 0, k_v, v_0, 0; 0, 0, 1, 0)  = K[I_3, bold(0)] $
+$ P = mat(delim: "[", -k_u, 0, u_0; 0, -k_v, v_0; 0, 0, 1) mat(delim: "[", -f, 0, 0, 0; 0, -f, 0, 0; 0, 0, 1, 0) =  mat(delim: "[", f k_u, 0, u_0, 0; 0, f k_v, v_0, 0; 0, 0, 1, 0)  = K[I_3, bold(0)] $
 
 dove
 
@@ -757,3 +757,249 @@ Focal length and field of view are related, but the *second* is a more intuitive
 A reasonable range for $nu$ is approximately $15°$ to $135°$.
 
 === Extrinsic Parameters 
+
+To account for the fact that—in general—the world reference frame does not 
+coincide with the camera reference frame, we must introduce a coordinate change 
+consisting of a direct isometry, that is, a rotation
+
+$ R in "SO(3)" $
+
+followed by a translation *t*.
+
+Let us denote by $M_c$ the homogeneous coordinates of a point in the camera coordinate system and *M* the homogeneous coordinates of the same point in 
+the world coordinate system. 
+
+We can therefore write:
+
+$  M_c = G M $
+
+where:
+
+$ G = mat(delim: "[", R, bold(t); 0, 1) $
+
+The matrix G encodes the exterior orientation (position and angular attitude) 
+of the camera with respect to the world reference frame. 
+
+The matrix $G$ combines the rotation and translation into a single homogeneous transformation:
+
+$
+G = mat(
+delim: "[",
+r_11, r_12, r_13, t_x;
+r_21, r_22, r_23, t_y;
+r_31, r_32, r_33, t_z;
+0, 0, 0, 1
+)
+$
+
+where $R in "SO(3)"$ describes the orientation of the camera reference frame with respect to the world reference frame, while $bold(t) = (t_x, t_y, t_z)^T$ describes the translation between the two origins.
+
+Therefore, for a point $M = (X, Y, Z, 1)^T$ in the world reference frame:
+
+$
+M_c = G M =
+mat(
+delim: "[",
+r_11, r_12, r_13, t_x;
+r_21, r_22, r_23, t_y;
+r_31, r_32, r_33, t_z;
+0, 0, 0, 1
+)
+mat(
+delim: "[",
+X;
+Y;
+Z;
+1
+)
+=
+
+mat(
+delim: "[",
+r_11 X + r_12 Y + r_13 Z + t_x;
+r_21 X + r_22 Y + r_23 Z + t_y;
+r_31 X + r_32 Y + r_33 Z + t_z;
+1
+).
+$
+
+Thus, the transformation can be interpreted as a rotation followed by a translation:
+
+$
+M_c = R M + bold(t).
+$
+
+The rows of $R$ correspond to the $X$, $Y$, and $Z$ axes of the camera reference frame expressed in the world coordinate system.
+
+By appropriately parameterising the rotation R, the exterior 
+orientation of the camera is encoded by six extrinsic parameters: 
+- Three Euler angles:
+$ omega, phi, kappa $ 
+that specify the rotation
+- Three components:
+$ t_1, t_2, t_3 $ 
+that specify the translation. 
+
+Combining the intrinsic and extrinsic parameters, we obtain the complete camera model:
+$ bold(m) tilde.eq K[I_3, bold(0)] bold(M_c) tilde.eq K[I_3, bold(0)] G bold(M) $
+
+and therefore
+
+$ bold(P) = K[I_3, bold(0)] G $
+
+This is the most general form of the perspective projection matrix: $G$ encodes the *extrinsic parameters* (or *exterior orientation*) of the camera, while $K$ contains its *intrinsic parameters*. The matrix $[I_3, bold(0)]$ represents the perspective projection from camera coordinates to *normalised image coordinates*.
+
+By substituting the extrinsic transformation $G$ into the projection matrix, we can rewrite the perspective projection matrix as
+
+$ P = K [I_3, bold(0)] G = K [R, bold(t)]. $
+
+By letting;
+
+$ R = mat(delim: "[", bold(r)_1^T; bold(r)_2^T; bold(r)_3^T) "e" bold(t) = mat(delim: "[", t_1; t_2; t_3) $
+
+we get the following expression for P as a function of the elements of the matrices
+K and G: 
+
+$ P = mat(
+  delim: "[",
+  alpha_u bold(r)_1^upright(T) + u_0 bold(r)_3^upright(T), quad alpha_u t_1 + u_0 t_3;
+  alpha_v bold(r)_2^upright(T) + v_0 bold(r)_3^upright(T), quad alpha_v t_2 + v_0 t_3;
+  bold(r)_3^upright(T), t_3
+). $
+
+The rotation matrix $R$ can be parameterised by the angles $omega$, $phi$ and $kappa$. A perspective projection matrix (PPM) has 12 entries, but only 11 degrees of freedom because it is defined up to an arbitrary non-zero scale factor: $P$ and $lambda P$ represent the same projection, due to the norm of $bold(r)_3$ which is one. These 11 degrees of freedom correspond to 5 intrinsic parameters and 6 extrinsic parameters.
+
+#note[
+The main coordinate systems introduced are:
+
+- *World coordinates*: represent points in 3D space, denoted by $tilde(M) = (X,Y,Z)$.
+- *Camera coordinates*: represent 3D points with respect to a reference frame centred at the camera's centre of projection (COP), denoted by $tilde(M_c) = (X_c,Y_c,Z_c)$.
+- *Normalised image coordinates*: are measured in metres on the image plane, with origin at the principal point, and denoted by $tilde(q) = (x,y)$.
+- *Image coordinates*: are measured in pixels, with origin at the upper-left corner of the image, and denoted by $tilde(m) = (u,v)$.
+  ]
+
+#figure(
+image("../images/coordinate_systems.png", width: 100%),
+caption: [Coordinate systems involved in camera modelling ]
+)
+
+=== Dissection of the Perspective Projection Matrix
+
+Lets derive some properties of the perspective projection matrix $P$ and its components:
+
+$ P = mat(
+  delim: "[", bold(p)_1^T; bold(p)_2^T; bold(p)_3^T
+) $
+
+then:
+
+$ bold(m) tilde.eq mat(
+  delim: "[", bold(p)_1^T bold(M); bold(p)_2^T bold(M); bold(p)_3^T bold(M)
+) = mat(
+  delim: "[", bold(p)_1^T; bold(p)_2^T; bold(p)_3^T
+) bold(M) $
+
+so that we can rewrite the perspective projection equation of the  coordinates of $m = mat(delim: "[", u; v)$ as:
+
+$ cases(
+  u = (bold(p)_1^T bold(M)) / (bold(p)_3^T bold(M)), 
+  v = (bold(p)_2^T bold(M)) / (bold(p)_3^T bold(M))
+) $
+
+The *focal plane* $F$ is defined by $bold(p)_3^T bold(M) = 0$ and contains the points that project to infinity, excluding the centre of projection (COP). Similarly, the planes $bold(p)_1^T bold(M) = 0$ and $bold(p)_2^T bold(M) = 0$ contain the points that project onto the image axes $u = 0$ and $v = 0$, respectively.
+
+The COP $C$ is therefore the intersection of these three planes, so
+
+$ bold(P C) = 0. $
+
+Thus, $C$ belongs to the null space of $P$. Since $P$ has rank 3, the rank-nullity theorem implies that its null space has dimension one, defining the COP up to scale. The COP is the only point for which the perspective projection is not defined.
+
+Partitioning the projection matrix and the homogeneous coordinates of the COP as
+
+$ P = [tilde(P), bold(p)_4], quad bold(C) = [tilde(C), 1]^T $
+
+the equation $P C = 0$ becomes
+
+$ tilde(P) bold(tilde(C)) + bold(p)_4 = 0 $
+
+from which
+
+$ bold(C) = -tilde(P)^(-1) bold(p)_4. $
+
+Finally, substituting $P = K[R,t]$ gives the relation between the COP and the translation component of the extrinsic parameters:
+
+$ bar(C) = -R^T t. $
+
+#note[
+Although Euler angles $omega$, $phi$, $kappa$ and the translation $t$ provide a mathematically convenient parameterisation of the camera's exterior orientation, they are not very intuitive. Graphics libraries typically specify a camera through its *position*, a point indicating the viewing direction, and an *up* point defining the vertical direction. This provides a more intuitive way to place a camera in simulated experiments. The resulting parameters describe only the exterior orientation, $P = [R,t]$.
+]
+
+The *optical ray* of an image point $m$ is the line passing through the COP $C$ and all 3D points $M$ that project onto $m$.
+
+Its parametric equation is
+
+$ bold(M) = bold(C) + lambda mat(delim: "[", tilde(P)^(-1) bold(m); 0) quad lambda in RR union {infinity}. $
+
+=== Radial Distortion
+
+Real photographic objectives are complex optical systems made of non-thin lenses. Under the *orthoscopy condition*, the optical system can be simplified to the thin-lens model: the rays passing through the two nodal points are parallel, so the distance between them can be considered negligible.
+
+When the orthoscopy condition is violated, the thin-lens model no longer perfectly describes the optical system. This produces a deviation from the ideal pinhole model, resulting in *radial distortion*, which causes image points to move along directions radiating from the principal point.
+
+The standard model in computer vision defines *radial distortion* directly in normalised image coordinates. It maps the ideal coordinates $(x,y)$ to the observed distorted coordinates $(hat(x),hat(y))$:
+
+$ hat(x) = x(1 + k_1 r^2 + k_2 r^4 + k_3 r^6 + dots) $
+$ hat(y) = y(1 + k_1 r^2 + k_2 r^4 + k_3 r^6 + dots) $
+
+where
+
+$ r^2 = x^2 + y^2. $
+
+The coefficients $k_i$ determine the amount of distortion. Increasing the polynomial degree allows a more accurate model, but using too many coefficients may cause the model to fit measurement noise rather than the actual distortion. In practice, one often uses only the first coefficient and rarely goes beyond the fourth.
+
+We denote this mapping by $tilde(rho): RR^2 -> RR^2$:
+
+$ tilde(rho)(mat(delim: "[", x; y)) = (mat(delim: "[", hat(x); hat(y))). $
+
+To apply radial distortion to pixel coordinates, we first transform them into normalised image coordinates, apply the distortion, and then transform them back to pixel coordinates:
+
+$ mat(delim: "[",
+hat(u);
+hat(v);
+1
+) = K rho(
+K^(-1)
+mat(delim: "[", 
+u;
+v;
+1
+)
+). $
+
+This order is important because the radial distortion model is defined in *normalised image coordinates*, not directly in pixels.
+
+The inverse mapping, which transforms distorted coordinates back into ideal coordinates, is not generally convenient to express in closed form. Although one could analytically invert the polynomial, the resulting polynomial has a higher degree and may have poorly behaved coefficients, making the inversion unstable.
+
+We therefore prefer a *numerical inversion*. For each distorted point $(hat(x),hat(y))$, we solve
+
+$ tilde(rho)(mat(delim: "[", x; y)) - mat(delim: "[", hat(x); hat(y)) = bold(0). $
+
+For example, with only one coefficient $k_1$, the system becomes
+
+$ x + k_1 x^3 + k_1 x y^2 - hat(x) = 0 $
+$ y + k_1 y^3 + k_1 x^2 y - hat(y) = 0. $
+
+This is a non-linear system of two equations in the unknowns $x$ and $y$. It can be solved numerically, for example using the Gauss–Newton method, which requires the Jacobian of $tilde(rho)$.
+
+For the single-coefficient model, the Jacobian is
+
+$ D tilde(rho)(x,y) = mat(
+1 + k_1(3x^2 + y^2), 2k_1 x y;
+2k_1 x y, 1 + k_1(x^2 + 3y^2)
+). $
+
+The complete implementation can extend the Jacobian to higher-order coefficients. To undistort an image point in pixel coordinates, the procedure is therefore:
+
+ $ bold("normalise the coordinates → invert the radial distortion numerically →") \ bold(" → transform back to pixel coordinates") $
+
+#note[The inverse model is only used to correct sparse points. If, on the other hand, we intend to transform the whole image, the direct transformation is sufficient because backward mapping is used in that case.]
