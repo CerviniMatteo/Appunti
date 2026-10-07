@@ -713,7 +713,7 @@ $ t_1, t_2, t_3 $
 that specify the translation. 
 
 Combining the intrinsic and extrinsic parameters, we obtain the complete camera model:
-$ bold(m) tilde.eq K[I_3, bold(0)] bold(M_c) tilde.eq K[I_3, bold(0)] G bold(M) $
+$ bold(m) tilde.eq K[I_3, bold(0)] bold(M_c) = K[I_3, bold(0)] G bold(M) $
 
 and therefore
 
@@ -1001,6 +1001,17 @@ table.hline(start: 0, end: 3, y: 5, stroke: 0.8pt),
 )
 ]
 
+=== Shatttering Issue
+The term *“shattering issue”* (a problem involving fragmentation or breakage) when referring to CCD sensors can have different meanings depending on the context, since image sensors do not literally shatter on their own unless they are subjected to a strong physical impact.
+
+The three main interpretations of this issue in photography and electronics are discussed below:
+
+In the terminology used by videographers and photographers, *Rolling Shutter Distortion (Jello Effect)* or *shattering* or image breakage is sometimes confused with or associated with shutter-related artifacts:
+
+- *The advantage of CCDs:* CCD sensors almost always use a *global shutter*. This means that the entire sensor captures the image at exactly the same instant.
+- *The problem:* In contrast, CMOS sensors often read the image line by line (*rolling shutter*), causing noticeable distortions (the so-called *“jello effect”* or vertical lines that appear to bend or break) when capturing fast-moving subjects. In this context, CCD sensors do not suffer from this type of image “shattering”, which is why they were traditionally preferred for scientific cameras and applications involving fast motion.
+
+
 === HDR
 
 When taking a picture, the sensor captures a limited range of light intensities. If a scene contains both very bright and very dark regions, details may be lost in the highlights or shadows, resulting in overexposure or underexposure.
@@ -1099,6 +1110,12 @@ They are also called RGB-D cameras, where the D stands for depth. They can there
 $ (R, G, B, D) $
 
 Depth can be obtained using different techniques, such as stereo vision, structured light, or *Time-of-Flight (ToF)*.
+
+FARE DIFFERENZA LIDAR AND Tof CHE LANCAI UN FLASH DI RAGGI, NON UN SINGOLO RGGIO.
+
+VEDERE LE DIFFICLTA PRATICHE DI TELECAMERE ToF.
+
+VEDERE I COSTI.
 
 A ToF camera emits infrared light towards the scene and measures the time or phase shift of the reflected light. For a light pulse, the distance $d$ is ideally given by
 
