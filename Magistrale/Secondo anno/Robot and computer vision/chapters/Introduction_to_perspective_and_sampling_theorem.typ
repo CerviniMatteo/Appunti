@@ -567,7 +567,7 @@ distinguish them from homogeneous coordinates.
 By simple considerations on the similitude of triangles:
 
 #figure(
-image("../images/triangles.png", width: 60%),
+image("../images/triangles.png", width: 50%),
 caption: [Schema of the triangles used to derive the pinhole camera model.]
 )
 we arrive at the following relation:
@@ -713,7 +713,7 @@ The *field of view* is the _opening angle_ of the pyramid of vision. The pyramid
 The image plane forms the base of this pyramid, while the COP is its vertex. The distance between the COP and the image plane is the focal length $f$.
 
 #figure(
-image("../images/pyramid.png", width: 70%),
+image("../images/pyramid.png", width: 60%),
 caption: [Schema of the pyramid of vision.]
 )
 
