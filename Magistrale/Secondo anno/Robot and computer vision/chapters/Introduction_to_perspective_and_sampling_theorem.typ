@@ -167,17 +167,31 @@ Therefore, points at different depths are projected onto the image plane with th
 
 Orthographic projection can therefore be seen as a further simplification of weak perspective: while weak perspective retains a constant scale factor $f/Z_0$, orthographic projection removes this scale factor altogether.
 
-== Thin Lenses
+Although weak-perspective projection is an acceptable model for many imaging conditions, as
+suming pure orthographic projection is usually unrealistic.
+
+== Lenses
+
 In a real camera, the pinhole of the ideal *pinhole camera* is replaced by a *lens*. A lens allows a much larger amount of light to reach the image sensor while still forming a focused image. This enables shorter exposure times and generally improves image quality.
 
-The *optical axis* is the line passing through the optical centre of the lens and perpendicular to the image plane. It represents the main axis of the optical system.
+The *optical axis* is the line passing through the optical centre $O$ of the lens and perpendicular to the image plane. It represents the main axis of the optical system.
 
-The operation of a lens is based on *refraction*: when light passes between media with different refractive indices, its direction changes according to Snell's law:
+#definition[Refraction][
+
+The operation of a lens is based on *refraction*: refraction is the change in direction of light as it passes from one medium to another with a different refractive index. This change in direction is governed by Snell's law, which relates the angles of incidence and refraction to the refractive indices of the two media.
+
+]
+
+According to Snell's law:
 
 #definition[Snell's Law][
+
 Snell's law describes how light changes direction when it passes from one medium to another with a different refractive index. It states that
+
 $ n_1 sin(theta_1) = n_2 sin(theta_2) $
+
 where $n_1$ and $n_2$ are the refractive indices of the two media, while $theta_1$ and $theta_2$ are the angles of incidence and refraction.
+
 ]
 
 Since the lens material has a different refractive index from air, light is refracted at the lens surfaces. The *curvature of the surfaces* determines how strongly the rays are deviated, allowing rays coming from the same scene point to converge onto the same point of the image plane.
@@ -187,17 +201,33 @@ image("../images/snell.png", width: 40%),
 caption: [Optical refraction according to Snell's law.]
 )
 
+=== Thins lenses
+
+Let us now consider a lens with two spherical surfaces of radius $R$ and index of refraction $n$. We assume that the lens is surrounded by vacuum, or to an excellent approximation by air, with an index of refraction equal to $1$. We also assume that the lens is *thin*, meaning that a ray entering the lens and being refracted at one surface is effectively refracted again at the other surface without any significant propagation distance inside the lens.
+
 For an ideal *thin lens*, two properties are particularly useful:
 
-1. Rays parallel to the optical axis are refracted so that they pass through the *focus* $F$.
-2. A ray passing through the optical centre $C$ is approximately undeviated.
+1. Rays parallel to the optical axis are refracted so that they pass through the corresponding *focal point*.
 
-The distance between $C$ and $F$ is the *focal length* $f$. It depends on the curvature of the lens surfaces and on the refractive index of the material.
+2. A ray passing through the optical centre $O$ is approximately undeviated.
+
+Consider a point $P$ located at negative depth $z$ with respect to the optical centre and denote by $(P O)$ the ray passing through $P$ and the centre $O$ of the lens.
 
 #figure(
-image("../images/optical_axis.png", width: 60%),
-caption: [Schema of the optical axis, optical centre, and focal point.]
+image("../images/thin_lense.png", width: 60%),
+caption: [Schema of a thin lens.]
 )
+
+As follows from Snell's law and the geometric relations of the thin-lens model, the ray $(P O)$ passing through the point $P$ and the optical centre $O$ is not deviated by the lens. The other rays leaving $P$ are refracted by the lens and converge at a single point $P'$ on the opposite side of the lens. Therefore, $P$ and $P'$ are *conjugate points*, and $P'$ lies on the same line $(P O)$ at depth $z'$.
+
+The *focal points* $F$ and $F'$ are the two points on the optical axis where rays parallel to the optical axis are focused: $F$ lies on the object side of the lens, while $F'$ lies on the image side. The *focal length* $f$ is not a point, but the distance between the optical centre $O$ and either focal point:
+
+$ O F = O F' = f $
+
+Thus, $F$ and $F'$ denote points, whereas $f$ denotes the corresponding focal length.
+
+
+The *focal length* $f$ depends on the curvature of the lens surfaces and on the refractive index of the lens material.
 
 For a simplified symmetric thin lens, the focal length can be approximated by
 
@@ -205,54 +235,115 @@ $ f = R / (2(n - 1)) $
 
 where $R$ is the radius of curvature of the lens surfaces and $n$ is the refractive index of the lens material.
 
-The focal length determines the *scale of the projection* and the *field of view*: a longer focal length produces a larger image and a narrower field of view, while a shorter focal length produces a smaller image and a wider field of view.
+On the image below, the focal length $f$ is labeled as D, to be sure to make no confusion with the focal length of the camera:
+#figure(
+image("../images/optical_axis.png", width: 60%),
+caption: [Schema of the optical axis, optical centre, and focal points.]
+)
 
-Unlike the ideal pinhole model, a real lens has a *finite aperture*, allowing many rays from the same scene point to reach the sensor. The lens bends these rays so that they converge at the corresponding image point, collecting much more light than a pinhole.
+The focal length determines the *scale of the projection* and contributes to determining the *field of view*: a longer focal length produces a larger image and a narrower field of view, while a shorter focal length produces a smaller image and a wider field of view. However, the field of view is not determined by the focal length alone; it also depends on the effective area of the image sensor.
 
-Real lenses are not perfect and can introduce *optical aberrations*, causing rays to deviate from their ideal paths and reducing image sharpness. Lens design aims to minimize these effects.
+The positions of a scene point $P$ and its image $P'$ are related by the *thin lens equation*.
 
-#note("For a non-thin lens, there is no single physical point that can be considered its optical centre. Instead, two *nodal points*, a front and a rear one, characterize its optical behaviour. A ray directed toward the front nodal point emerges from the rear nodal point with the same angle relative to the optical axis. For a thin lens, the two nodal points approximately coincide with the optical centre.")
+#definition[Equation of the thin lens][
 
-Thus, a real camera extends the pinhole camera model: the lens collects many rays and uses refraction to focus them onto the image sensor. The resulting projection can still be approximated by the geometric perspective model, while the lens determines the amount of collected light, focal length, field of view, and image quality.
+Given a point $P$ of the scene, its image (or conjugate point) $P'$ can be constructed using two special rays departing from $P$: the ray parallel to the optical axis, which after refraction passes through the focal point $F'$, and the ray that passes through the optical centre $O$ without being deviated.
 
+Using this construction and the similarity of the resulting triangles, we obtain the *thin lens equation*:
 
-#definition[Equation of the thin lens][Given a point of the scene M it is possible to construct graphically the image
-(or conjugate point) M′ using two special rays that depart from M: the ray parallel
-to the optical axis, which after refraction, passes through F and the ray that passes
-unchanged through C (Fig. 2.5).
-Due to this construction and the similitude of the triangles, we obtain the
-conjugate points formula (or equation of the thin lens):
-$ 1/Z + 1/Z' = 1/D $
+$ 1/Z + 1/Z' = 1/f $
+
+where $Z=z$ is the positive distance of the scene point from the lens, $Z'=z'$ is the positive distance of its image from the lens, and $f$ is the focal length.
 ]
 
-The image of a point in the scene at distance Z from the lens is produced (in focus)
-at a distance Z′ from the lens, which depends on the depth Z of the point and the
-focal length D of the lens.
-The image of the point M, when in focus, is formed on the image plane at the
-same point predicted by the pinhole model with the pinhole coincident with the
-centre of the lens C: in fact, the ray passing through C is common to the two
-geometric constructions. The other light rays that leave M and are collected by the
-lens increase the light reaching M′.
+The image of a point in the scene at distance $Z$ from the lens is produced, when in focus, at a distance $Z'$ from the lens. Thus, unlike the ideal pinhole model, the position of the image plane required for sharp focus depends on the depth of the scene point.
+
+The image of the point $P$, when in focus, is formed at the same image position predicted by the pinhole model, with the pinhole located at the optical centre $O$ of the lens. In fact, the ray passing through $O$ is common to the two geometric constructions. The other light rays collected by the lens increase the amount of light reaching $P'$ while being refracted so that they converge at the same image point.
 
 #figure(
 image("../images/conjugate_point.png", width: 75%),
 caption: [Schema of the conjugate point construction using the thin lens model.]
 )
 
-If the equation is not verified, one gets a blurred image of the point, that is, a circle which is named *circle of confusion*. 
+The relation between the thin-lens model and the pinhole model becomes particularly clear for objects located very far from the lens.
 
-The photosensitive elements have a small but finite
-size. As long as the circle of confusion does not exceed the size of the photosensitive element, the image is in focus. Therefore, there is an interval of depths for which the points are in focus.
+Letting $Z arrow infinity$ in the thin lens equation gives $Z' arrow f$. Thus, $f$ is the distance between the optical centre $O$ and the plane where objects such as stars, which are effectively located at infinity, are focused.
 
-This range is called depth of field. It is inversely proportional
-to the diameter of the lens; in fact, the pinhole camera has an infinite depth of field.
-The light that is collected, on the other hand, is directly proportional to the diameter
-of the lens.
+Unlike the ideal pinhole model, a real lens has a *finite aperture*, allowing many rays from the same scene point to reach the sensor. The diameter of this aperture determines the amount of light collected by the lens.
 
-#note("The focal length of the lens is a different notion from the focal length of the
-pinhole camera. Two different notations, f and D, were used on purpose,
-although, unfortunately, the two quantities have the same name. In a slightly more
-common American spelling, this is also referred to as the lens' behavior.")
+#note[
+If the image plane is not located at the position prescribed by the thin lens equation, the rays do not converge exactly on the image plane. Instead, the image of a point is spread over a blurred disk called the *circle of confusion*.]
+
+The photosensitive elements of the sensor have a small but finite size. As long as the circle of confusion remains sufficiently small with respect to the size of a photosensitive element, the image is considered to be acceptably in focus. Therefore, there is an interval of scene depths for which points are acceptably in focus.
+
+This range of depths is called the *depth of field*. It increases as the aperture diameter decreases, or equivalently as the *f-number* increases. The f-number is defined as the ratio between the focal length and the aperture diameter:
+
+$ N = f / D $
+
+where $D$ is the diameter of the aperture. In the limiting case of a pinhole camera, the depth of field is theoretically infinite. On the other hand, increasing the aperture diameter increases the amount of light collected by the lens.
+
+Real lenses are not perfect and can introduce *optical aberrations*, causing rays to deviate from their ideal paths and reducing image sharpness. Lens design aims to minimize these effects.
+
+#note[
+
+For a non-thin lens, there is no single physical point that can be considered its optical centre. Instead, two *nodal points*, a front and a rear one, characterize its optical behaviour. A ray directed toward the front nodal point emerges from the rear nodal point with the same angle relative to the optical axis. For a thin lens, the two nodal points approximately coincide with the optical centre $O$.
+
+]
+
+=== Thick Lenses
+
+A more realistic model of a simple optical system is the *thick lens*. Unlike a thin lens, a thick lens cannot be represented by a single optical centre. Instead, its geometry is characterized by two *principal points* $H$ and $H'$, associated with the object and image sides of the lens. The equations describing a thick lens have the same form as the pinhole perspective and thin-lens equations, but with an offset introduced by the principal points. In particular, the distances $-z$ and $z'$ are measured from the planes perpendicular to the optical axis passing through $H$ and $H'$, respectively. 
+
+In this model, the only ray that is not deviated is the ray travelling along the optical axis.
+
+The behaviour of a lens can be described using the *paraxial refraction equation*, which is valid when the angle $alpha$ between a ray and the optical axis is small and the approximation $sin(alpha) approx alpha$ holds. 
+
+For refraction at a spherical interface, the paraxial equation is
+
+$ n_1 / d_1 + n_2 / d_2 = (n_2 - n_1) / R $
+
+where $n_1$ and $n_2$ are the refractive indices of the two media, $d_1$ and $d_2$ are the distances of the object and image from the interface, and $R$ is the radius of curvature of the interface.
+
+For rays farther from the optical axis, the paraxial approximation is no longer sufficiently accurate. The higher-order terms depend on the distance $h$ between the optical axis and the point where the ray intersects the interface. Consequently, rays striking the lens farther from the optical axis are generally focused at positions different from those predicted by the paraxial model.
+
+==== Abberrations
+
+This effect produces *spherical aberration*.
+
+Consider a point $P$ on the optical axis and its ideal paraxial image $P'$. Rays passing through $P$ at different distances from the optical axis are focused at different positions along the optical axis. The displacement between the paraxial image $P'$ and the intersection of a non-paraxial ray with the optical axis is called *longitudinal spherical aberration*. If the rays are observed on a fixed image plane, their displacement from the optical axis is called *transverse spherical aberration*.
+
+Consequently, rays originating from a single object point do not converge to a single point but form a *circle of confusion* on the image plane. The circle with the smallest diameter is called the *circle of least confusion* and does not, in general, coincide with the paraxial image point.
+
+Other primary monochromatic aberrations are *coma*, *astigmatism*, *field curvature*, and *distortion*. These aberrations generally reduce image quality by blurring object points. Distortion differs from the others because it changes the overall geometric shape of the image rather than simply reducing its sharpness.
+
+
+Lenses can also suffer from *chromatic aberration*. Since the refractive index of a material depends on wavelength, the focal length also varies with wavelength. Consequently, different wavelengths can be focused at different positions. This produces *longitudinal chromatic aberration* along the optical axis and *transverse chromatic aberration* in the image plane.
+
+#figure(
+image("../images/abberrations.png", width: 65%)
+)
+
+
+Optical aberrations can be reduced by combining several simple lenses with carefully chosen shapes and refractive indices, forming *compound lenses*. These systems can still be described using the thick-lens model. However, the different lens elements and apertures can partially block light rays coming from scene points away from the optical axis. This phenomenon is called *vignetting*.
+
+==== Vignetting
+
+The *vignetting effect* is a phenomenon in which the brightness of an image decreases progressively from the center toward the edges and corners. For points of the scene located far from the optical axis, the corresponding light rays reach the lens at larger angles and can be partially blocked by the *lens barrel*, the aperture, or other optical elements inside the lens.
+
+#figure(
+image("../images/vigneting.png", width: 53%),
+caption: [Vignetting diagram.]
+)
+As a result, less light reaches the corresponding regions of the sensor, producing a gradual *darkening effect* toward the image periphery. Vignetting is therefore particularly noticeable in the corners of the image, where the reduction in the amount of collected light is generally greatest.
+
+Vignetting can be caused by the physical design of the camera, including the lens aperture, the arrangement of optical elements, and mechanical structures that partially obstruct off-axis light rays. The effect can be corrected during image processing by applying a *spatially varying gain* that compensates for the reduced illumination.
+
+
+#figure(
+image("../images/vigneting2.png", width: 50%),
+caption: [Vignetting effect.]
+)
+
 
 == Telecentric optics
 
@@ -426,7 +517,7 @@ caption: [Schema of *frequency content*.]
 ]
 
 #figure(
-image("../images/aliasing.png", width: 60%),
+image("../images/aliasing.png", width: 50%),
 caption: [Schema of *aliasing*.]
 )
 
@@ -531,8 +622,9 @@ where #sym.tilde.eq means “equal up to a scaling factor”.
 
 The matrix P represents the geometric model of the camera and is called *Perspective Projection Matrix (PPM)* or camera matrix. 
 
-=== General Pinhole Model 
-A realistic model of a camera, describing the transformation from 3D coordinates to pixel coordinates, as well as the perspective transformation:
+=== General Pinhole Model
+
+A realistic camera model, describing the transformation from 3D coordinates to pixel coordinates, as well as the perspective transformation,
 
 #figure(
 image("../images/generic_camera.png", width: 60%),
@@ -541,8 +633,17 @@ caption: [General camera model.]
 
 must take into account:
 
-- The change of coordinates from metres in the sensor plane to pixels in the image. 
+- The change of coordinates from metres in the sensor plane to pixels in the image.
 - The change of coordinates between the camera reference frame and the world reference frame.
+
+Moreover, instead of considering a fixed image plane in space, it is sometimes convenient to consider a *virtual image* associated with a plane lying in front of the pinhole, at the same distance from it as the actual image plane:
+
+#figure(
+image("../images/virtual.png", width: 60%),
+caption: [Virtual image.]
+)
+
+This virtual image is not inverted, but is otherwise strictly equivalent to the actual image. Depending on the context, it may be more convenient to consider one or the other. The apparent size of objects depends on their distance from the camera.
 
 === Intrinsic Parameters
 The transformation from the sensor coordinates to pixels is modelled by an affine transformation A that takes into account the translation of the origin at the upper
@@ -894,11 +995,29 @@ We denote by $I(u, v)$ the brightness value of the pixel located at column $u$ a
 
 A *CCD* (Charge-Coupled Device) is a type of image sensor in which the electrical charges generated by the photosensitive elements are physically transferred through the sensor to a common output circuit.
 
+A CCD sensor uses a *rectangular grid* of electron-collection sites laid over a thin silicon wafer to record a measure of the amount of light energy reaching each of them:
+
+
+#figure(
+image("../images/CCD0.png", width: 60%),
+caption: [CCD sensor array.]
+)
+
+Each site is formed by growing a layer of silicon dioxide on the wafer and then depositing a conductive gate structure over the
+dioxide. When photons strike the silicon, electron-hole pairs are generated (photo-conversion),
+and the electron are captured by the potential well formed by applying a positive electrical potential to the corresponding gate. The electrons generated at each site are collected over a fixed
+period of time T.
+
 The key idea behind a CCD is that the charge generated by each photosensitive element is not directly converted into a digital value at that element. Instead, the accumulated charges are progressively *shifted* from one storage element to the next until they reach the output amplifier.
+
+The charges stored at the individual sites are moved using charge coupling: Charge packets are transfered from site to site by manipulating the gate potentials, preserving the separation of the packets. The image is read out of the CCD one row at a time, each row being transfered in parallel to a serial output register with one element in each column. Between two row reads, the register transfers its charges one at a time to an output amplifier that generates
+a signal proportional to the charge it receives. This process continues until the entire image has been read out.
 
 This transfer is performed using *shift registers*. A shift register is a chain of storage elements that moves its stored charge by one position whenever a clock pulse is applied. In a CCD image sensor, these registers allow the charges to be transferred in a controlled sequence from the sensor array to the output.
 
-For a typical CCD architecture, the readout proceeds in two stages. First, the charges corresponding to a row of pixels are transferred into the *vertical CCD registers*. Clock pulses then shift these charges downward through the vertical registers until they reach a *horizontal CCD register*. The horizontal register subsequently shifts the charges one position at a time toward the output amplifier.
+For a typical CCD architecture, the readout proceeds in two stages.
+
+First, the charges corresponding to a row of pixels are transferred into the *vertical CCD registers*. Clock pulses then shift these charges downward through the vertical registers until they reach a *horizontal CCD register*. The horizontal register subsequently shifts the charges one position at a time toward the output amplifier.
 
 #figure(
 image("../images/CCD.png", width: 60%),
@@ -920,6 +1039,15 @@ The conversion from the continuous physical signal to a digital image involves t
 Typically, 8-bit quantization is used, which allows for 256 discrete intensity levels. This means that the continuous range of light intensities is divided into 256 intervals, and each pixel value is assigned to the corresponding interval based on the measured brightness.
 
 In this way, the continuous light distribution is transformed into a finite matrix of pixels, each containing a discrete numerical value representing the measured brightness.
+
+A CCD sensor can be read out repeatedly, for example at about 30 frames per second for video applications, or much more slowly to allow longer *exposure times*. In low-light applications such as astronomy, the charge can be accumulated for seconds, minutes, or even hours before being read out, increasing the amount of collected light.
+
+In many CCD cameras, the sensor output is internally converted into an analog video signal before being passed to a *frame grabber*, which reconstructs the final digital image.
+
+Consumer-grade color CCD cameras can use a single CCD sensor with different photosensitive elements made sensitive to red, green, and blue light through color filters. A common arrangement is the *Bayer pattern*, consisting of $2 times 2$ blocks containing two green, one red, and one blue filter.
+
+For higher color quality and spatial resolution, *3-CCD cameras* use a beam splitter to divide the incoming light into three color channels. Each channel is directed to a separate CCD through an appropriate color filter, allowing the red, green, and blue components to be acquired independently. The channels can then be digitized separately as an RGB signal or combined into a composite video signal, such as *NTSC*, or other video formats.
+
 
 === Interline Transfer CCD
 
@@ -1171,25 +1299,3 @@ It occurs when the amount of incident light exceeds the sensor's capacity to sto
 Bloom is particularly common in *CCD sensors*, where charge may overflow from one photosensitive element into neighboring elements. This can produce vertical or horizontal streaks around very bright objects, depending on the sensor architecture.
 
 Bloom should not be confused with optical blur or lens flare: it is primarily a *sensor-related artifact* caused by charge saturation and overflow.
-
-=== Vignetting
-
-The *vignetting effect* is a phenomenon in which the brightness of an image decreases progressively from the center toward the edges and corners.
-
-It is mainly caused by the geometry and optical properties of the camera lens. Light rays reaching the sensor near its edges are generally less effective than those reaching the center, resulting in a gradual loss of illumination. Those lost rays reach the inner parts of the lens and are blocked by the lens barrel or other optical elements, producing a *darkening effect* in the corners of the image. 
-
-This happens for those points that are far from the optical axis, where the angle of incidence is larger and the light rays are more likely to be obstructed or scattered.
-
-Vignetting can also be introduced by the physical design of the camera, such as the lens aperture, optical elements, or mechanical structures that partially obstruct off-axis light rays.
-
-The effect is usually characterized by *darker image corners* and can be corrected during image processing by applying a spatially varying gain to compensate for the reduced illumination.
-
-#figure(
-image("../images/vigneting.png", width: 70%),
-caption: [Vignetting diagram.]
-)
-
-#figure(
-image("../images/vigneting2.png", width: 50%),
-caption: [Vignetting effect.]
-)
