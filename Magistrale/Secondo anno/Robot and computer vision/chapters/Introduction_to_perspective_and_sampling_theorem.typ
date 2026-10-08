@@ -1233,40 +1233,48 @@ It is obvious that the 3-CCD system is more complex and expensive, but this does
 
 A *3D camera* is a multi-channel camera that acquires not only the intensity and/or color of the light, but also the *depth* of the scene, assigning a distance value to each pixel.
 
-They are also called RGB-D cameras, where the D stands for depth. They can therefore be regarded as a 4-channel imaging system:
+They are also commonly called RGB-D cameras, where the D stands for depth. They can therefore be regarded as a 4-channel imaging system:
 
 $ (R, G, B, D) $
 
-Depth can be obtained using different techniques, such as stereo vision, structured light, or *Time-of-Flight (ToF)*.
+Depth can be obtained using different techniques, such as stereo vision, structured light, and *Time-of-Flight (ToF)*.
 
-FARE DIFFERENZA LIDAR AND Tof CHE LANCAI UN FLASH DI RAGGI, NON UN SINGOLO RGGIO.
+A ToF camera actively illuminates the scene with infrared (IR) light and measures the delay or phase shift of the light reflected by the objects. The illumination is not a single narrow ray: the infrared emitter illuminates a *field of view*, so a large number of scene points are measured simultaneously, with the depth sensor producing a distance estimate for each pixel.
 
-VEDERE LE DIFFICLTA PRATICHE DI TELECAMERE ToF.
-
-VEDERE I COSTI.
-
-A ToF camera emits infrared light towards the scene and measures the time or phase shift of the reflected light. For a light pulse, the distance $d$ is ideally given by
+For a light pulse, the distance $d$ is ideally given by
 
 $ d = (c t) / 2 $
 
-where $c$ is the speed of light and $t$ is the round-trip travel time. In practice, ToF cameras commonly use modulated continuous-wave light and estimate the distance from the phase difference between the emitted and received signals. The result is a *depth map*, where each pixel contains the estimated distance from the camera.
+where $c$ is the speed of light and $t$ is the round-trip travel time. The factor $2$ accounts for the fact that the light travels from the camera to the object and then back to the sensor.
 
-ToF measurements can be affected by ambient light, surface reflections, and *multipath interference*, which occurs when light reaches the sensor after following multiple paths.
+In practice, most consumer ToF cameras use *Amplitude-Modulated Continuous-Wave (AMCW) ToF*. Instead of measuring the extremely short travel time of an individual pulse directly, the intensity of the emitted infrared light is periodically modulated. The sensor detects the reflected signal and estimates its *phase shift* relative to the emitted signal. This phase difference is related to the time delay and therefore to the distance of the object. The result is a *depth map*, in which each pixel contains an estimated distance from the camera.
 
 #figure(
 image("../images/tof.png", width: 50%),
 caption: [Time-of-Flight (ToF) camera.]
 )
 
-These devices provide their own illumination, allowing them to operate in low-light conditions. However, they are generally more expensive than standard RGB cameras and may have lower spatial resolution.
+The main advantage of ToF cameras is that they provide their own illumination. They can therefore operate even in low-light conditions, unlike passive techniques such as stereo vision. However, the measurement is affected by several practical limitations.
 
-The major problem is that light is very fast, so the time-of-flight is extremely short. For example, for a distance of 1 meter, the round-trip time is only about 6.67 nanoseconds. This requires very precise timing and fast electronics to accurately measure the time-of-flight.
+First, ambient infrared light, especially sunlight, can interfere with the emitted signal and reduce the accuracy of the depth measurement. Second, the reflectivity and optical properties of the observed surfaces affect the amount of light returned to the sensor: very dark or highly reflective surfaces can therefore be difficult to measure reliably. Another important problem is *multipath interference*. This occurs when the emitted light reaches the sensor through multiple optical paths, for example after being reflected by different surfaces. The sensor then receives a combination of signals corresponding to different path lengths, which can produce an incorrect depth estimate.
 
-These devices are used in applications such as geological surveying, object detection and tracking, gesture recognition, and augmented reality.
+A further limitation is the finite spatial resolution of ToF sensors. Since the depth measurement is performed over an array of pixels, the depth map generally has a lower spatial resolution than a conventional high-resolution RGB image. The depth and RGB images must therefore often be calibrated and registered with each other before they can be combined into a single RGB-D representation.
 
-Most consumer 3D cameras are based on *Amplitude-Modulated Continuous-Wave (AMCW) ToF* technology, which is practical for real-time applications. This technology modulates the intensity of the emitted light and measures the phase shift of the reflected light to estimate depth. The resulting depth map can then be combined with the RGB image to create a complete RGB-D representation of the scene.
+The measurement is also challenging because light travels extremely fast. For example, for an object at a distance of $1$ meter, the round-trip travel time is only approximately $6.67$ nanoseconds. Directly measuring such a short interval requires extremely fast electronics and very precise timing. AMCW ToF avoids the need to measure this interval directly, but it still requires accurate phase measurements and synchronization between the emitter and the sensor.
 
-In a conventional RGB camera, the sensor captures the intensity and color information independently for each pixel, without directly measuring the distance of the objects in the scene. In a ToF camera, the infrared emitter and depth sensor operate in a synchronized system: the emitter sends modulated infrared light towards the scene, and the sensor detects the reflected signal and measures its phase shift to estimate the distance. The RGB image can then be acquired by a separate RGB sensor and combined with the depth information, producing a synchronized RGB-D representation of the scene.
+=== LiDAR vs ToF Cameras
+
+ToF cameras should be distinguished from *LiDAR (Light Detection and Ranging)* systems, although both technologies use active illumination and the time of flight of light to estimate distance. A typical LiDAR system emits highly directional laser light, often in the form of individual pulses or a rapidly scanned beam, and determines the distance of specific points by measuring the return time of the laser signal. By scanning the beam over the scene, a LiDAR system can progressively build a 3D point cloud.
+
+A ToF camera, in contrast, generally illuminates a *large portion of the scene simultaneously* using a diffuse or wide-angle infrared source and measures the returned signal with a 2D sensor array. It therefore produces a dense depth map directly, with a depth value associated with each pixel. The two technologies can consequently be summarized as follows: LiDAR typically provides highly accurate and long-range geometric measurements through directional laser illumination and scanning, whereas ToF cameras are designed to obtain dense depth information over a field of view in real time.
+
+The distinction is also relevant in terms of cost and complexity. Conventional RGB cameras are relatively inexpensive because they only need to measure the intensity and color of incoming light. ToF cameras require additional infrared emitters, specialized depth sensors, optical filters, synchronization electronics, and signal-processing hardware, making them more expensive than ordinary RGB cameras. LiDAR systems are generally more complex and can be considerably more expensive, especially when they require high measurement accuracy, long range, fast scanning, or mechanical and optical components for beam steering. However, compact solid-state and automotive-oriented LiDAR technologies have progressively reduced the cost of some LiDAR systems.
+
+ToF cameras are therefore particularly attractive when *dense, real-time depth* is required at relatively short or moderate distances, while LiDAR is often preferred when *longer range, higher geometric accuracy, or sparse but precise 3D measurements* are required.
+
+In a conventional RGB camera, the sensor captures intensity and color information independently for each pixel, without directly measuring the distance of objects in the scene. In a ToF camera, the infrared emitter and depth sensor operate as a synchronized system: the emitter illuminates the scene with modulated infrared light, and the sensor detects the reflected signal and measures its phase shift to estimate the distance. A separate RGB sensor can then acquire the color image, which is geometrically registered with the depth map to produce a synchronized RGB-D representation of the scene.
+
+ToF cameras are used in applications such as object detection and tracking, gesture recognition, robotics, augmented reality, indoor mapping, and 3D reconstruction. Their combination of active illumination, dense depth measurements, compact size, and real-time operation makes them particularly suitable for consumer electronics and interactive systems.
 
 === Kinect Cameras
 
