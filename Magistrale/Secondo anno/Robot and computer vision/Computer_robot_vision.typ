@@ -11,5 +11,4 @@
 
 #pagebreak()
 
-
 #include "chapters/Image Formation.typ"

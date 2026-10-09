@@ -659,7 +659,7 @@ pre-multiplies the PPM, which becomes:
 
 $ P = mat(delim: "[", -k_u, 0, u_0; 0, -k_v, v_0; 0, 0, 1) mat(delim: "[", -f, 0, 0, 0; 0, -f, 0, 0; 0, 0, 1, 0) =  mat(delim: "[", f k_u, 0, u_0, 0; 0, f k_v, v_0, 0; 0, 0, 1, 0)  = K[I_3, bold(0)] $
 
-dove
+where
 
 $ K = mat(delim: "[", f k_u, 0, u_0; 0, f k_v, v_0; 0, 0, 1) $
 
@@ -675,7 +675,7 @@ $ bold(q) = K^(-1) bold(m) $
 Note that whereas pixel coordinates are always measurable in the image, to step to 
 normalised image coordinates the matrix of intrinsic parameters is needed.
 
-The most general K includes also the skew angle. $theta$ that corresponds to the angle between the u and v axes, that normally is $pi/2$:
+The most general K includes also the skew angle $theta$ that corresponds to the angle between the u and v axes, that normally is $pi/2$:
 
 $ K = mat(delim: "[", f k_u, (-f k_u) / (tan theta), u_0; 0, (f k_v) / (sin theta), v_0; 0, 0, 1) $
 
@@ -687,7 +687,7 @@ It has five degrees of freedom, for it depends on five intrinsic parameters:
 
 $ alpha_u, u_0, v_0, tau, theta $
 
-A reduced parametrization from five to one parameter can be obtained by making educated assumptions about some of them. Normally, it is safe to assume $theta = pi/2$, as we implicitly did at the beginning. Also, the pixels often have a square footprint, that is, $tau = 1$. Pushing this further, one could reduce the intrinsic parameters to the sole focal length $alpha_u$ by fixing the principal point $(u_0, v_0)$ at the centre of the image.
+A reduced parametrization from five to one parameter can be obtained by making educated assumptions about some of them. Normally, it is safe to assume $theta = pi/2 = 90°$, as we implicitly did at the beginning, due to the fact that the image plane is typically perpendicular to the optical axis. Also, the pixels often have a square footprint, that is, $tau = 1$. Pushing this further, one could reduce the intrinsic parameters to the sole focal length $alpha_u$ by fixing the principal point $(u_0, v_0)$ at the centre of the image.
 
 Although physically the image plane can only be behind the pinhole, it can ideally be placed in front of it, at the same distance $f$, obtaining the so-called *positive image*. This image has the same size as the negative image but is not inverted.
 
@@ -757,7 +757,7 @@ Our goal is to describe the camera's position and orientation relative to the wo
 ==== Degrees of Freedom
 
 #definition[Degrees of Freedom][
-Degrees of freedom (DOF) are the number of independent parameters required to describe the configuration of a system. A rigid body in three-dimensional space has six degrees of freedom: three translational movements along the $X$, $Y$, and $Z$ axes, and three rotations around these axes.
+Degrees of freedom (DoF) are the number of independent parameters required to describe the configuration of a system. A rigid body in three-dimensional space has six degrees of freedom: three translational movements along the $X$, $Y$, and $Z$ axes, and three rotations around these axes.
 ]
 
 To describe a point attached to a rigid body in the world reference frame, we need three parameters for its coordinates in the body-attached reference frame and six parameters for the rototranslation between the two reference frames. Therefore, nine parameters are involved in the description, but the rigid body's degrees of freedom remain six.
@@ -978,7 +978,8 @@ mat(
 mat(x'; y'; z'; 1)
 $
 
-The resulting $4 times 4$ matrix combines rotation and translation into a single homogeneous transformation, allowing points to be converted between reference frames through a single matrix multiplication.
+The resulting $4 times 4$ matrix combines rotation and translation into a single homogeneous transformation, allowing points to be converted between reference frames through a single matrix multiplication. 
+
 === Extrinsic Parameters 
 
 To account for the fact that—in general—the world reference frame does not 
@@ -1652,3 +1653,122 @@ Bloom should not be confused with optical blur or lens flare: it is primarily a 
 
 === Smear
 Smear denotes the undesired bloom effect above and below the bright light source, caused by charges' accumulation of the light source during the vertical transfer process.
+
+== Camera calibration
+
+We have seen that the camera projection matrix $P$ can be decomposed into the product of a matrix of intrinsic parameters $K$ and a matrix of extrinsic parameters $[R, bold(t)]$:
+$  P = K [R | bold(t)] $
+
+We need to calibrate the camera to determine the intrinsic parameters $K$ and the extrinsic parameters $[R, bold(t)]$ for a given scene. This process is known as *camera calibration*.
+
+The idea of the resection methods for calibration is that by knowing the image 
+projections of 3D points of known coordinates (control points), it should be possible 
+to obtain the unknown parameters by solving the perspective projection equation. 
+
+The specific algorithm we will illustrate, called Direct Linear Transform (DLT), 
+directly estimates the PPM, from which the intrinsic and extrinsic parameters can 
+subsequently be derived.
+
+Non-resection methods also exist, which do not require the knowledge of the 3D coordinates of the control points.
+
+=== Direct Linear Transform (DLT)
+
+The camera projection equation relates a 3D world point to its corresponding 2D image point:
+
+$ lambda mat(delim: "[", u; v; 1) = K mat(delim: "[", R | t) mat(delim: "[", X_w; Y_w; Z_w; 1) $
+
+When the intrinsic matrix $K$ and the extrinsic parameters $R$ and $t$ are known, the projection of a 3D point onto the image plane can be computed directly. In camera calibration, however, we are given several correspondences between known 3D world points and their measured 2D image coordinates, and we want to estimate the camera projection matrix.
+
+Expanding the intrinsic and extrinsic parameters gives:
+
+$ lambda mat(delim: "[", u; v; 1) =
+mat(delim: "[", a_u, 0, u_0; 0, a_v, v_0; 0, 0, 1)
+mat(delim: "[", r_11, r_12, r_13, t_1; r_21, r_22, r_23, t_2; r_31, r_32, r_33, t_3)
+mat(delim: "[", X_w; Y_w; Z_w; 1) $
+
+The product $K [R | t]$ can be represented by a $3 times 4$ projection matrix $M$, yielding:
+
+$ lambda mat(delim: "[", u; v; 1) = M mat(delim: "[", X_w; Y_w; Z_w; 1) $
+
+The matrix $M$ contains 12 coefficients and is defined up to an arbitrary nonzero scale factor. Consequently, it has 11 independent degrees of freedom. Although its coefficients can be expressed in terms of the intrinsic and extrinsic parameters, the DLT method estimates them directly, without explicitly enforcing the camera parameterization during the initial linear estimation.
+
+Let $P = (X_w, Y_w, Z_w, 1)^T$ denote the homogeneous coordinates of a 3D world point, and let $m_1^T$, $m_2^T$ and $m_3^T$ denote the three rows of $M$. The projection equation becomes:
+
+$ lambda mat(delim: "[", u; v; 1) =
+mat(delim: "[", m_1^T; m_2^T; m_3^T) P $
+
+Converting the image coordinates from homogeneous to Cartesian coordinates gives:
+
+$ u = (m_1^T P) / (m_3^T P), quad
+v = (m_2^T P) / (m_3^T P) $
+
+Rearranging these equations eliminates the unknown scale $lambda$ and produces two homogeneous linear constraints for each 3D–2D correspondence:
+
+$ (m_1^T - u m_3^T) P = 0 $
+$ (m_2^T - v m_3^T) P = 0 $
+
+These equations can be rewritten as a matrix system. Stacking the unknown coefficients into the vector
+
+$ M_v = mat(delim: "[", m_1; m_2; m_3) $
+
+where each $m_i$ contains the four coefficients of the corresponding row of the projection matrix, gives:
+
+$ mat(delim: "[", P^T, 0^T, -u P^T; 0^T, P^T, -v P^T) mat(delim: "[", m_1; m_2; m_3) =
+mat(delim: "[", 0; 0) $
+
+For $n$ point correspondences, the individual systems can be stacked into a single homogeneous linear system:
+
+$ Q M_v = 0 $
+
+where $Q$ is the $2n times 12$ coefficient matrix:
+
+$ Q =
+mat(
+P_1^T, 0^T, -u_1 P_1^T;
+0^T, P_1^T, -v_1 P_1^T;
+dots.v, dots.v, dots.v;
+P_n^T, 0^T, -u_n P_n^T;
+0^T, P_n^T, -v_n P_n^T
+) $
+
+==== Minimal solution:
+To have a unique (up to a scale) non-zero solution for $M_v$, the matrix $Q_(2n times 12)$ should have rank 11. Because each 3D-to-2D point correspondence provides 2 independent equations, $5 + 1/2$ point correspondences are theoretically needed. In practice, *6 point correspondences* are required.
+
+==== Over-determined solution:
+For $n >= 6$ points, measurement noise and inaccuracies mean that the equations generally cannot all be satisfied exactly.
+
+The DLT method therefore estimates the projection matrix by finding the *Least Square solution*, which minimizes the sum of squared residuals:
+
+$ ||Q M_v||^2 $
+
+subject to the constraint:
+
+$ ||M_v||^2 = 1 $
+
+The normalization constraint prevents the trivial zero solution and fixes the otherwise arbitrary scale. 
+
+This can be solved through Singular Value Decomposition (SVD). 
+
+The solution is the eigenvector corresponding to the smallest eigenvalue of the matrix:
+
+$ Q^T Q $
+ 
+(because it is the unit vector $x$ that minimizes:
+
+$ ||Q x||^2 = x^T Q^T Q x $
+
+Reshaping this vector into a $3 times 4$ matrix yields the estimated projection matrix $M$.
+
+ ==== Degenerate configurations:
+Having at least six points is a necessary count, not a guarantee of a unique or accurate solution: the points must also be in a suitable geometric configuration, and the resulting system must have sufficient rank. The system will fail to provide a unique valid solution in degenerate configurations, such as:
++ Points lying on a *plane* and/or along a single *line* passing through the *center of projection*.
+
+  #figure(
+  image("../images/image_formation/line_plane_points.png", width: 50%),
+  )
+
++ Camera and points lying on a *twisted cubic* (i.e., a smooth curve in 3D space of degree 3).
+
+The estimated projection matrix can subsequently be decomposed into intrinsic and extrinsic camera parameters, typically using matrix factorization techniques such as RQ decomposition.
+
+We are very sensitive to the noise in the measurements, so we need to normalize the data before applying DLT. 
