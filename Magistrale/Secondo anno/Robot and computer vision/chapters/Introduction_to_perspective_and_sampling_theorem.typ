@@ -1,4 +1,5 @@
 #import "@preview/scholia:0.1.0": *
+#import "@preview/cetz:0.3.4": canvas, draw
 
 = Introduction to Perspective and digital imaging
 
@@ -169,6 +170,7 @@ Orthographic projection can therefore be seen as a further simplification of wea
 
 Although weak-perspective projection is an acceptable model for many imaging conditions, as
 suming pure orthographic projection is usually unrealistic.
+
 
 == Lenses
 
@@ -728,6 +730,148 @@ $ alpha_u = w / (2 tan(nu/2)) $
 Focal length and field of view are related, but the *second* is a more intuitive parameter than focal length in pixels. 
 
 A reasonable range for $nu$ is approximately $15°$ to $135°$.
+
+=== Rototranslation Model
+
+To describe the translation and rotation of a camera in space, we first introduce the concept of a *rigid body*.
+
+#definition[Rigid Body][
+A rigid body is an ideal solid object in which the distance between any two points remains constant, regardless of the forces applied to it. Its shape and dimensions do not change, and its motion in three-dimensional space can be described by a combination of *translation* and *rotation*.
+]
+
+An articulated body, in contrast, consists of multiple rigid parts connected by joints, which allow specific relative motions between the parts.
+
+In our context, we can consider the camera as a rigid body, since its shape and dimensions remain constant during movement.
+
+Let's attach a reference frame to the camera, called a *body-attached reference frame*. Its position and orientation remain fixed with respect to the camera.
+
+#figure(
+image("../images/intro/attached_body.png", width: 40%),
+caption: [Schematic representation of a body-attached reference frame.]
+)
+
+In the figure, the reference frame $(x_b, y_b, z_b)$ is attached to the rigid body, with its origin at a specific point on the body. Its axes move together with the camera, so the body's position and orientation relative to this frame remain constant.
+
+Now, consider an independent reference frame, called the *world reference frame*, which does not move with the camera.
+
+Our goal is to describe the camera's position and orientation relative to the world reference frame. To do so, we introduce the *rototranslation model*, which combines rotation and translation to express the relationship between the two reference frames.
+
+==== Degrees of Freedom
+
+#definition[Degrees of Freedom][
+Degrees of freedom (DOF) are the number of independent parameters required to describe the configuration of a system. A rigid body in three-dimensional space has six degrees of freedom: three translational movements along the $X$, $Y$, and $Z$ axes, and three rotations around these axes.
+]
+
+To describe a point attached to a rigid body in the world reference frame, we need three parameters for its coordinates in the body-attached reference frame and six parameters for the rototranslation between the two reference frames. Therefore, nine parameters are involved in the description, but the rigid body's degrees of freedom remain six.
+
+The additional three parameters specify the point's position relative to the body, rather than an independent motion of the body.
+
+#note[
+A free rigid body in 3D space has six degrees of freedom, regardless of whether it is moving or stationary. If its motion is constrained, the number of independent degrees of freedom may be lower.
+
+In 2D space, a rigid body has three degrees of freedom: two translations along the $X$ and $Y$ axes and one rotation around the axis perpendicular to the plane.
+]
+
+==== Analisi degli Angoli di Eulero
+
+L'immagine mostra la sequenza dei *tre angoli di Eulero* (nella convenzione $z$-$y'$-$z''$), utilizzati per descrivere l'orientamento di un corpo rigido o di un sistema di riferimento nello spazio tridimensionale attraverso tre rotazioni successive:
+
++ *Prima rotazione (Precessione):* Rotazione intorno all'asse originale $z$ di un angolo $phi$.
+  - Gli assi $x$ e $y$ si spostano in $x'$ e $y'$.
+  - L'asse $z$ rimane invariato ($z = z'$).
+
++ *Seconda rotazione (Nutazione):* Rotazione intorno al nuovo asse delle $y$ (ovvero $y'$) di un angolo $theta$.
+  - Gli assi $x'$ e $z'$ si spostano in $x''$ e $z''$.
+  - L'asse $y'$ rimane invariato ($y' = y''$).
+
++ *Terza rotazione (Rotazione propria / Spin):* Rotazione intorno al nuovo asse delle $z$ (ovvero $z''$) di un angolo $psi$.
+  - Gli assi $x''$ e $y''$ si spostano in $x'''$ e $y'''$.
+  - L'asse $z''$ rimane invariato ($z'' = z'''$).
+
+#let euler-panel(step) = {
+  import "@preview/cetz:0.3.4": canvas, draw
+
+  // Angoli di Eulero (ZYZ)
+  let a-phi = 60deg
+  let a-theta = 40deg
+  let a-psi = 45deg
+
+  let rz(a) = ((calc.cos(a), -calc.sin(a), 0), (calc.sin(a), calc.cos(a), 0), (0, 0, 1))
+  let ry(a) = ((calc.cos(a), 0, calc.sin(a)), (0, 1, 0), (-calc.sin(a), 0, calc.cos(a)))
+  let mul(A, B) = range(3).map(i => range(3).map(j =>
+    range(3).map(k => A.at(i).at(k) * B.at(k).at(j)).sum()))
+  let col(R, j) = (R.at(0).at(j), R.at(1).at(j), R.at(2).at(j))
+  let sc(v, k) = v.map(c => c * k)
+  let add(u, v) = (u.at(0) + v.at(0), u.at(1) + v.at(1), u.at(2) + v.at(2))
+
+  // Vista da camera: azimut 25°, elevazione 25°
+  let az = 25deg
+  let el = 25deg
+  let proj(v) = (
+    -calc.sin(az) * v.at(0) + calc.cos(az) * v.at(1),
+    calc.cos(el) * v.at(2)
+      - calc.sin(el) * (calc.cos(az) * v.at(0) + calc.sin(az) * v.at(1)),
+  )
+
+  let I3 = ((1, 0, 0), (0, 1, 0), (0, 0, 1))
+  let R1 = rz(a-phi)
+  let R2 = mul(R1, ry(a-theta))
+  let R3 = mul(R2, rz(a-psi))
+  let L = 1.6
+
+  canvas(length: 1.5cm, {
+    import draw: *
+
+    let axes(R, labs, clr, dashed) = {
+      let st = if dashed {
+        (paint: clr, dash: "dashed", thickness: 0.7pt)
+      } else {
+        (paint: clr, thickness: 1pt)
+      }
+      for j in range(3) {
+        line((0, 0), proj(sc(col(R, j), L)), stroke: st, mark: (end: ">", fill: clr))
+        if labs.at(j) != none {
+          content(proj(sc(col(R, j), L * 1.15)), labs.at(j))
+        }
+      }
+    }
+
+    // Arco di angolo `ang` nel piano generato da u e w (da u verso w)
+    let arc3(u, w, ang, r, lab) = {
+      let n = 24
+      let pts = range(n + 1).map(k => {
+        let t = ang * k / n
+        proj(add(sc(u, r * calc.cos(t)), sc(w, r * calc.sin(t))))
+      })
+      line(..pts, stroke: 0.6pt, mark: (end: ">", fill: black, scale: 0.6))
+      let m = ang / 2
+      content(
+        proj(add(sc(u, (r + 0.3) * calc.cos(m)), sc(w, (r + 0.3) * calc.sin(m)))),
+        text(size: 8pt, lab),
+      )
+    }
+
+    if step == 1 {
+      axes(I3, ($x$, $y$, none), gray, true)
+      axes(R1, ($x'$, $y'$, $z, z'$), black, false)
+      arc3(col(I3, 0), col(I3, 1), a-phi, 0.8, $phi$)
+    } else if step == 2 {
+      axes(R1, ($x'$, none, $z'$), gray, true)
+      axes(R2, ($x''$, $y', y''$, $z''$), black, false)
+      arc3(col(R1, 2), col(R1, 0), a-theta, 1.0, $theta$)
+    } else {
+      axes(R2, ($x''$, $y''$, none), gray, true)
+      axes(R3, ($x'''$, $y'''$, $z'', z'''$), black, false)
+      arc3(col(R2, 0), col(R2, 1), a-psi, 0.8, $psi$)
+    }
+  })
+}
+
+#figure(euler-panel(1), caption: [Prima rotazione: $phi$ attorno a $z$.])
+
+#figure(euler-panel(2), caption: [Seconda rotazione: $theta$ attorno a $y'$.])
+
+#figure(euler-panel(3), caption: [Terza rotazione: $psi$ attorno a $z''$.])
 
 === Extrinsic Parameters 
 
