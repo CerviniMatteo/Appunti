@@ -12,4 +12,4 @@
 #pagebreak()
 
 
-#include "chapters/Introduction_to_perspective_and_sampling_theorem.typ"
+#include "chapters/Image Formation.typ"
