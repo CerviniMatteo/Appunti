@@ -1,6 +1,4 @@
 #import "@preview/scholia:0.1.0": *
-#import "@preview/cetz:0.3.4": canvas, draw
-
 = Introduction to Perspective and digital imaging
 
 An imaging device works by collecting light reflected from objects in the scene and  creating a two-dimensional image. 
@@ -645,7 +643,7 @@ image("../images/intro/virtual.png", width: 60%),
 caption: [Virtual image.]
 )
 
-This virtual image is not inverted, but is otherwise strictly equivalent to the actual image. Depending on the context, it may be more convenient to consider one or the other. The apparent size of objects depends on their distance from the camera.
+This virtual image is not inverted, but is otherwise strictly equivalent to the actual image. Depending on the con#text, it may be more convenient to consider one or the other. The apparent size of objects depends on their distance from the camera.
 
 === Intrinsic Parameters
 The transformation from the sensor coordinates to pixels is modelled by an affine transformation A that takes into account the translation of the origin at the upper
@@ -731,7 +729,7 @@ Focal length and field of view are related, but the *second* is a more intuitive
 
 A reasonable range for $nu$ is approximately $15°$ to $135°$.
 
-=== Rototranslation Model
+=== Roto-translation Model
 
 To describe the translation and rotation of a camera in space, we first introduce the concept of a *rigid body*.
 
@@ -741,7 +739,7 @@ A rigid body is an ideal solid object in which the distance between any two poin
 
 An articulated body, in contrast, consists of multiple rigid parts connected by joints, which allow specific relative motions between the parts.
 
-In our context, we can consider the camera as a rigid body, since its shape and dimensions remain constant during movement.
+In our con#text, we can consider the camera as a rigid body, since its shape and dimensions remain constant during movement.
 
 Let's attach a reference frame to the camera, called a *body-attached reference frame*. Its position and orientation remain fixed with respect to the camera.
 
@@ -772,107 +770,215 @@ A free rigid body in 3D space has six degrees of freedom, regardless of whether 
 In 2D space, a rigid body has three degrees of freedom: two translations along the $X$ and $Y$ axes and one rotation around the axis perpendicular to the plane.
 ]
 
-==== Analisi degli Angoli di Eulero
+==== Unit Vectors
 
-L'immagine mostra la sequenza dei *tre angoli di Eulero* (nella convenzione $z$-$y'$-$z''$), utilizzati per descrivere l'orientamento di un corpo rigido o di un sistema di riferimento nello spazio tridimensionale attraverso tre rotazioni successive:
+The orientation of a rigid body in three-dimensional space can be described by expressing the unit vectors of its body-attached reference frame in the world reference frame.
 
-+ *Prima rotazione (Precessione):* Rotazione intorno all'asse originale $z$ di un angolo $phi$.
-  - Gli assi $x$ e $y$ si spostano in $x'$ e $y'$.
-  - L'asse $z$ rimane invariato ($z = z'$).
+Let $i$, $j$, and $k$ denote the unit vectors along the three axes of the body-attached reference frame, expressed in world coordinates. Since the reference frame is orthonormal, these vectors have unit length and are mutually orthogonal.
 
-+ *Seconda rotazione (Nutazione):* Rotazione intorno al nuovo asse delle $y$ (ovvero $y'$) di un angolo $theta$.
-  - Gli assi $x'$ e $z'$ si spostano in $x''$ e $z''$.
-  - L'asse $y'$ rimane invariato ($y' = y''$).
+Given two orthogonal unit vectors, the third can be obtained using their *cross product*. For a right-handed coordinate system, the following relations hold:
 
-+ *Terza rotazione (Rotazione propria / Spin):* Rotazione intorno al nuovo asse delle $z$ (ovvero $z''$) di un angolo $psi$.
-  - Gli assi $x''$ e $y''$ si spostano in $x'''$ e $y'''$.
-  - L'asse $z''$ rimane invariato ($z'' = z'''$).
+$ i = j times k $
 
-#let euler-panel(step) = {
-  import "@preview/cetz:0.3.4": canvas, draw
+$ j = k times i $
 
-  // Angoli di Eulero (ZYZ)
-  let a-phi = 60deg
-  let a-theta = 40deg
-  let a-psi = 45deg
+$ k = i times j $
 
-  let rz(a) = ((calc.cos(a), -calc.sin(a), 0), (calc.sin(a), calc.cos(a), 0), (0, 0, 1))
-  let ry(a) = ((calc.cos(a), 0, calc.sin(a)), (0, 1, 0), (-calc.sin(a), 0, calc.cos(a)))
-  let mul(A, B) = range(3).map(i => range(3).map(j =>
-    range(3).map(k => A.at(i).at(k) * B.at(k).at(j)).sum()))
-  let col(R, j) = (R.at(0).at(j), R.at(1).at(j), R.at(2).at(j))
-  let sc(v, k) = v.map(c => c * k)
-  let add(u, v) = (u.at(0) + v.at(0), u.at(1) + v.at(1), u.at(2) + v.at(2))
+The order of the operands is important because reversing the order of a cross product reverses the direction of the resulting vector. These relations ensure that the three unit vectors form a right-handed orthonormal basis.
 
-  // Vista da camera: azimut 25°, elevazione 25°
-  let az = 25deg
-  let el = 25deg
-  let proj(v) = (
-    -calc.sin(az) * v.at(0) + calc.cos(az) * v.at(1),
-    calc.cos(el) * v.at(2)
-      - calc.sin(el) * (calc.cos(az) * v.at(0) + calc.sin(az) * v.at(1)),
+#figure(
+image("../images/intro/r_hand.png", width: 50%),
+caption: [Right-handed coordinate system.]
+)
+
+==== Roto-translations in 2D
+
+Let the frame $X' O' Y'$ be translated with respect to the frame $X O Y$ by the vector $(X_0, Y_0)$ and rotated by an angle $alpha$ with respect to $X O Y$.
+
+Given a point $(x', y')$ expressed in the frame $X' O' Y'$, its coordinates in $X O Y$ are:
+
+$ x = X_0 + x' cos alpha - y' sin alpha $
+
+$ y = Y_0 + x' sin alpha + y' cos alpha $
+
+#figure(
+  image("../images/intro/2d_rt.png", width: 60%),
+  caption: [Roto-translation in 2D.],
+)
+
+The unit vector along the $X'$-axis has positive components along both $X$ and $Y$:
+
+$ arrow(e)_(x') = mat(delim: "[", #text(fill: orange)[$cos alpha$] ; #text(fill: purple)[$sin alpha$]) $
+
+The unit vector along the $Y'$-axis points upward and to the left. Therefore, its component along $X$ is negative, while its component along $Y$ is positive:
+
+$ arrow(e)_(y') = mat(delim: "[", #text(fill: orange)[$-sin alpha$] ; #text(fill: purple)[$cos alpha$]) $
+
+By combining the translation with the contributions of the two rotated unit vectors, we obtain the coordinates of the point $(x', y')$ in the frame $X O Y$:
+
+$ x = X_0 + x' #text(fill: orange)[$cos alpha$] - y' #text(fill: orange)[$sin alpha$] $
+
+$ y = Y_0 + x' #text(fill: purple)[$sin alpha$] + y' #text(fill: purple)[$cos alpha$] $
+
+We can also represent the roto-translation using homogeneous coordinates:
+
+$ mat(delim: "[", x; y; 1) =
+  mat(delim: "[",
+    #text(fill: orange)[$cos alpha$], #text(fill: orange)[$-sin alpha$], X_0;
+    #text(fill: purple)[$sin alpha$], #text(fill: purple)[$cos alpha$], Y_0;
+    0, 0, 1
   )
+  mat(delim: "[", x'; y'; 1) $
 
-  let I3 = ((1, 0, 0), (0, 1, 0), (0, 0, 1))
-  let R1 = rz(a-phi)
-  let R2 = mul(R1, ry(a-theta))
-  let R3 = mul(R2, rz(a-psi))
-  let L = 1.6
+The transformation can be expressed in terms of the rotation matrix $R$ and the translation vector $T$:
 
-  canvas(length: 1.5cm, {
-    import draw: *
+$ R = mat(delim: "[",
+  #text(fill: orange)[$cos alpha$], #text(fill: orange)[$-sin alpha$];
+  #text(fill: purple)[$sin alpha$], #text(fill: purple)[$cos alpha$]
+) $
 
-    let axes(R, labs, clr, dashed) = {
-      let st = if dashed {
-        (paint: clr, dash: "dashed", thickness: 0.7pt)
-      } else {
-        (paint: clr, thickness: 1pt)
-      }
-      for j in range(3) {
-        line((0, 0), proj(sc(col(R, j), L)), stroke: st, mark: (end: ">", fill: clr))
-        if labs.at(j) != none {
-          content(proj(sc(col(R, j), L * 1.15)), labs.at(j))
-        }
-      }
-    }
+$ T = mat(delim: "[", X_0; Y_0) $
 
-    // Arco di angolo `ang` nel piano generato da u e w (da u verso w)
-    let arc3(u, w, ang, r, lab) = {
-      let n = 24
-      let pts = range(n + 1).map(k => {
-        let t = ang * k / n
-        proj(add(sc(u, r * calc.cos(t)), sc(w, r * calc.sin(t))))
-      })
-      line(..pts, stroke: 0.6pt, mark: (end: ">", fill: black, scale: 0.6))
-      let m = ang / 2
-      content(
-        proj(add(sc(u, (r + 0.3) * calc.cos(m)), sc(w, (r + 0.3) * calc.sin(m)))),
-        text(size: 8pt, lab),
-      )
-    }
+The corresponding homogeneous transformation matrix $A$ is:
 
-    if step == 1 {
-      axes(I3, ($x$, $y$, none), gray, true)
-      axes(R1, ($x'$, $y'$, $z, z'$), black, false)
-      arc3(col(I3, 0), col(I3, 1), a-phi, 0.8, $phi$)
-    } else if step == 2 {
-      axes(R1, ($x'$, none, $z'$), gray, true)
-      axes(R2, ($x''$, $y', y''$, $z''$), black, false)
-      arc3(col(R1, 2), col(R1, 0), a-theta, 1.0, $theta$)
-    } else {
-      axes(R2, ($x''$, $y''$, none), gray, true)
-      axes(R3, ($x'''$, $y'''$, $z'', z'''$), black, false)
-      arc3(col(R2, 0), col(R2, 1), a-psi, 0.8, $psi$)
-    }
-  })
-}
+$ A = mat(delim: "[", R, T; bold(0)^T, 1) =
+  mat(delim: "[",
+    #text(fill: orange)[$cos alpha$], #text(fill: orange)[$-sin alpha$], X_0;
+    #text(fill: purple)[$sin alpha$], #text(fill: purple)[$cos alpha$], Y_0;
+    0, 0, 1
+  ) $
 
-#figure(euler-panel(1), caption: [Prima rotazione: $phi$ attorno a $z$.])
+Therefore, given a point $P' equiv (x', y', 1)$ expressed in the $X' O' Y'$ reference frame, its coordinates $P equiv (x, y, 1)$ in the $X O Y$ reference frame are obtained by applying the transformation:
 
-#figure(euler-panel(2), caption: [Seconda rotazione: $theta$ attorno a $y'$.])
+$ P = A P' $
 
-#figure(euler-panel(3), caption: [Terza rotazione: $psi$ attorno a $z''$.])
+Conversely, given a point $P equiv (x, y, 1)$ expressed in the $X O Y$ reference frame, its coordinates $P' equiv (x', y', 1)$ in the $X' O' Y'$ reference frame are obtained using the inverse transformation:
 
+$ P' = A^(-1) P $
+
+
+==== Euler Angles
+
+There are several ways to represent a rotation in three-dimensional space. One common approach is to combine three elementary rotations about the axes of a reference frame. These rotations are described by the *Euler angles*:
+
+- *Roll* $phi$: rotation about the $x$-axis.
+- *Pitch* $theta$: rotation about the $y$-axis.
+- *Yaw* $psi$: rotation about the $z$-axis.
+
+#figure(
+  image("../images/intro/aircraft.png", width: 60%),
+  caption: [Roll, pitch, and yaw angles of an aircraft.],
+)
+
+These angles are widely used in robotics and avionics to describe the orientation, or *attitude*, of a rigid body, such as an aircraft, in three-dimensional space. In the following, we adopt the roll-pitch-yaw convention, with the rotation matrix defined as $R = R_psi R_theta R_phi$.
+
+#figure(
+  image("../images/intro/eulero.png", width: 80%),
+  caption: [Euler angles and successive rotations.],
+)
+
+The image above illustrates the sequence of three intrinsic rotations (rotations performed with respect to the axes of the current, moving reference frame), using the classic $Z-X'-Z''$ convention:
+
+1. *First rotation* (left): A rotation by an angle $Phi$ about the initial axis $Z_0$. This rotation moves the axes $X_0$ and $Y_0$ to their new positions $X_1$ and $Y_1$, while the rotation axis remains unchanged. This first transformation defines the intermediate reference frame.
+2. *Second rotation* (center): A rotation by an angle $Theta$ about the *new* axis $X_1$. This rotation leaves the $X$ axis unchanged and tilts the axes $Y_1$ and $Z_0$ to their new positions $Y_2$ and $Z_2$. This step introduces the tilt or nutation of the system.
+3. *Third rotation* (right): A final rotation by an angle $Psi$ about the new axis $Z_2$. This rotation moves the axes $X_1$ and $Y_2$ to their final positions $X_3$ and $Y_3$, while the $Z$ axis remains fixed.
+
+This sequence of three successive rotations allows a rigid body to be oriented in any direction in three-dimensional space, starting from an initial reference frame (shown in blue) and arriving at the final frame (shown in black).
+
+==== Elementary Rotations in 3D
+
+Each elementary rotation affects only the two coordinates in the plane perpendicular to its rotation axis, while the coordinate along that axis remains unchanged.
+
+#figure(
+  image("../images/intro/3D_axes.png", width: 60%),
+  caption: [Roll, pitch, and yaw angles of an aircraft.],
+)
+
+*Yaw* $psi$ represents the rotation about the $z$-axis, affecting the $x y$-plane. Its rotation matrix is
+
+$ R_psi = mat(
+  cos psi, -sin psi, 0;
+  sin psi, cos psi, 0;
+  0, 0, 1
+) $
+
+The $x$ and $y$ coordinates change, while $z$ remains unchanged.
+
+*Pitch* $theta$ represents the rotation about the $y$-axis, affecting the $x z$-plane. Its rotation matrix is
+
+$ R_theta = mat(
+  cos theta, 0, sin theta;
+  0, 1, 0;
+  -sin theta, 0, cos theta
+) $
+
+The $x$ and $z$ coordinates change, while $y$ remains unchanged.
+
+*Roll* $phi$ represents the rotation about the $x$-axis, affecting the $y z$-plane. Its rotation matrix is
+
+$ R_phi = mat(
+  1, 0, 0;
+  0, cos phi, -sin phi;
+  0, sin phi, cos phi
+) $
+
+The $y$ and $z$ coordinates change, while $x$ remains unchanged.
+
+==== Properties and Composition of Rotation Matrices
+
+Rotation matrices possess specific orthogonal properties. The transpose of a rotation matrix is equal to its inverse  :
+
+$ R^T = R^(-1) $
+
+Furthermore, applying a rotation by a negative angle $- theta.alt$ around any axis $k in {x, y, z}$ is mathematically equivalent to the transpose of the rotation matrix for the positive angle $ theta.alt$  :
+
+$ R_k(- theta.alt) = R_k^T( theta.alt) $
+
+When combining multiple rotations, the order of matrix multiplication is crucial because three-dimensional rotations are generally not commutative. The multiplication rule depends on the reference frame  :
+
+- *Successive Frames:* The composition of successive rotations is obtained by postmultiplication of the rotation matrices, following the given order of rotations  . 
+- *Fixed Frame:* The composition of successive rotations with respect to a fixed frame is obtained by premultiplication of the single rotation matrices in the order of the given sequence of rotations .
+
+The notation used compactly describes how to transform the coordinates of a point across different reference frames:
+
+- *Vectors ($p^0, p^1, p^2$)*: The letter $p$ represents a point or vector in space. The superscript indicates the _reference frame_ in which its coordinates are expressed. For instance, $p^2$ indicates the point's coordinates read in frame 2, while $p^1$ indicates the same point's coordinates read in frame 1.
+- *Rotation matrices ($R_2^1, R_1^0, R_2^0$)*: The letter $R$ represents the rotation matrix. The subscript indicates the _source_ frame, while the superscript indicates the _destination_ frame. Consequently, the matrix $R_2^1$ transforms coordinates expressed in frame 2 into coordinates expressed in frame 1.
+- *Transformation equation ($p^1 = R_2^1 p^2$)*: This formula indicates that to calculate the point's coordinates in frame 1 ($p^1$), the rotation matrix $R_2^1$ is multiplied by the original coordinates of the point expressed in frame 2 ($p^2$).
+- *Composition of rotations ($R_2^0 = R_1^0 R_2^1$)*: For rotations with respect to successive frames, the total transformation is obtained via postmultiplication of the matrices. The combined matrix $R_2^0$, which translates a point directly from frame 2 to frame 0, is the product of $R_1^0$ and $R_2^1$. Visually, the inner indices (the superscript $1$ of the right matrix and the subscript $1$ of the left matrix) act as a bridge and cancel out, directly connecting the source frame 2 to the destination frame 0.
+
+A complete three-dimensional rotation can be represented by combining the three elementary rotations. With the chosen convention for successive frames, the resulting rotation matrix is obtained by multiplying the individual matrices in the following order:
+
+$ R_(psi theta phi) = R_psi R_theta R_phi $
+
+Expanding the product gives:
+
+$ R_(psi theta phi) = mat(
+  cos theta cos psi, cos psi sin theta sin phi - sin psi cos phi, cos psi sin theta cos phi + sin psi sin phi;
+  cos theta sin psi, sin psi sin theta sin phi + cos psi cos phi, sin psi sin theta cos phi - cos psi sin phi;
+  -sin theta, cos theta sin phi, cos theta cos phi
+) $
+
+==== Roto-translation in 3D
+
+Let $X Y Z$ be the original reference frame and $X' Y' Z'$ a second frame whose origin $O'$ is translated to the point $O' equiv (X_0, Y_0, Z_0)$ and whose orientation is described by the roll, pitch, and yaw angles.
+
+Given a point $P' equiv (x', y', z')$ expressed in the frame $X' Y' Z'$, its coordinates $P equiv (x, y, z)$ in the original frame $X Y Z$ are obtained by applying the rotation matrix and the translation vector:
+
+$ mat(x; y; z) = R_(psi theta phi) mat(x'; y'; z') + mat(X_0; Y_0; Z_0) $
+
+Using homogeneous coordinates, the transformation can be written as
+
+$ mat(x; y; z; 1) =
+mat(
+  R_(psi theta phi, 1 1), R_(psi theta phi, 1 2), R_(psi theta phi, 1 3), X_0;
+  R_(psi theta phi, 2 1), R_(psi theta phi, 2 2), R_(psi theta phi, 2 3), Y_0;
+  R_(psi theta phi, 3 1), R_(psi theta phi, 3 2), R_(psi theta phi, 3 3), Z_0;
+  0, 0, 0, 1
+)
+mat(x'; y'; z'; 1)
+$
+
+The resulting $4 times 4$ matrix combines rotation and translation into a single homogeneous transformation, allowing points to be converted between reference frames through a single matrix multiplication.
 === Extrinsic Parameters 
 
 To account for the fact that—in general—the world reference frame does not 
@@ -1291,14 +1397,14 @@ table.hline(start: 0, end: 3, y: 5, stroke: 0.8pt),
 ]
 
 === Shatttering Issue
-The term *“shattering issue”* (a problem involving fragmentation or breakage) when referring to CCD sensors can have different meanings depending on the context, since image sensors do not literally shatter on their own unless they are subjected to a strong physical impact.
+The term *“shattering issue”* (a problem involving fragmentation or breakage) when referring to CCD sensors can have different meanings depending on the con#text, since image sensors do not literally shatter on their own unless they are subjected to a strong physical impact.
 
 The three main interpretations of this issue in photography and electronics are discussed below:
 
 In the terminology used by videographers and photographers, *Rolling Shutter Distortion (Jello Effect)* or *shattering* or image breakage is sometimes confused with or associated with shutter-related artifacts:
 
 - *The advantage of CCDs:* CCD sensors almost always use a *global shutter*. This means that the entire sensor captures the image at exactly the same instant.
-- *The problem:* In contrast, CMOS sensors often read the image line by line (*rolling shutter*), causing noticeable distortions (the so-called *“jello effect”* or vertical lines that appear to bend or break) when capturing fast-moving subjects. In this context, CCD sensors do not suffer from this type of image “shattering”, which is why they were traditionally preferred for scientific cameras and applications involving fast motion.
+- *The problem:* In contrast, CMOS sensors often read the image line by line (*rolling shutter*), causing noticeable distortions (the so-called *“jello effect”* or vertical lines that appear to bend or break) when capturing fast-moving subjects. In this con#text, CCD sensors do not suffer from this type of image “shattering”, which is why they were traditionally preferred for scientific cameras and applications involving fast motion.
 
 
 === HDR
