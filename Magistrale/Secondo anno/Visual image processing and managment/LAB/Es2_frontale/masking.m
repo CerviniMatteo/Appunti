@@ -10,6 +10,9 @@ nRows = size(img, 1);
 nCols = size(img, 2);
 nChannels = size(img, 3);
 
+h = fspecial('gaussian', [5 5], 0.05);
+img = imfilter(img, h);
+
 for i = 1:nRows
     for j = 1:nCols
 
@@ -18,7 +21,7 @@ for i = 1:nRows
 
         for s = 1:numel(layers)
             currentMean = mean(meanLayersValue{s}, 1);
-            threshold = 0.1;
+            threshold = 0.2;
 
             if (all(abs(pixel - currentMean) <= threshold))
                 layers{s}(i,j,:) = pixel;
