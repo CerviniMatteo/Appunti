@@ -1671,13 +1671,17 @@ Other calibration methods do not require known 3D coordinates for a general set 
 
 === Tsai and Huang algorithm, 1984: Direct Linear Transform (DLT)
 
-==== Projection model
-
 The camera projection equation relates a 3D world point to its corresponding 2D image point:
 
 $ lambda mat(delim: "[", u; v; 1) = K mat(delim: "[", R | bold(t)) mat(delim: "[", X_w; Y_w; Z_w; 1) $
 
-When the intrinsic matrix $K$ and the extrinsic parameters $R$ and $bold(t)$ are known, the projection of a 3D point onto the image plane can be computed directly. In camera calibration, however, we are given several correspondences between known 3D world points and their measured 2D image coordinates, and we want to estimate the camera projection matrix.
+When the intrinsic matrix $K$ and the extrinsic parameters $R$ and $bold(t)$ are known, the projection of a 3D point onto the image plane can be computed directly.
+
+In camera calibration, however, we are given several correspondences between known 3D world points and their measured 2D image coordinates. The objective is to estimate the camera projection matrix from these correspondences.
+
+==== Direct Linear Transform (DLT)
+
+The *Direct Linear Transform (DLT)* estimates the projection matrix by formulating the calibration problem as a homogeneous linear system. Instead of estimating the intrinsic and extrinsic parameters separately, it initially estimates the coefficients of the projection matrix directly.
 
 Expanding the intrinsic and extrinsic parameters gives:
 
@@ -1686,7 +1690,7 @@ mat(delim: "[", alpha_u, 0, u_0; 0, alpha_v, v_0; 0, 0, 1)
 mat(delim: "[", r_11, r_12, r_13, t_1; r_21, r_22, r_23, t_2; r_31, r_32, r_33, t_3)
 mat(delim: "[", X_w; Y_w; Z_w; 1) $
 
-The product $K [R | bold(t)]$ can be represented by a $3 times 4$ projection matrix $M$:
+The product of the intrinsic and extrinsic matrices can be represented by a $3 times 4$ projection matrix $M$:
 
 $ M = K [R | bold(t)] $
 
@@ -1694,39 +1698,59 @@ Therefore, the projection equation becomes:
 
 $ lambda mat(delim: "[", u; v; 1) = M mat(delim: "[", X_w; Y_w; Z_w; 1) $
 
-Let $P = (X_w, Y_w, Z_w, 1)^T$ denote the homogeneous coordinates of a 3D world point. Then:
+Let $P = (X_w, Y_w, Z_w, 1)^T$ denote the homogeneous coordinates of a 3D world point. The projection equation can then be written as:
 
 $ lambda mat(delim: "[", u; v; 1) = M P $
 
-The matrix $M$ contains 12 coefficients but is defined up to an arbitrary nonzero scale factor. Consequently, it has 11 independent degrees of freedom. Although its coefficients can be expressed in terms of the intrinsic and extrinsic parameters, DLT estimates them directly, without explicitly enforcing the camera parameterization during the initial linear estimation.
-
+The matrix $M = K [R | bold(t)]$ contains 12 coefficients, but these do not represent 12 independent degrees of freedom. Since the projection equation is expressed in homogeneous coordinates, multiplying $M$ by any nonzero scalar does not change the resulting image coordinates. Therefore, one degree of freedom corresponds to the arbitrary global scale, leaving 11 independent degrees of freedom.
+Although $M$ is defined in terms of the intrinsic and extrinsic parameters, DLT estimates its coefficients directly, without initially enforcing the physical constraints of the camera model. These include the zero-skew assumption, the orthogonality of the rotation matrix, and the relationship between the focal length and the sensor-axis sampling factors, which determine the effective focal lengths expressed in pixels.
 ==== Linear formulation
 
-Let $m_1^T$, $m_2^T$ and $m_3^T$ denote the three rows of $M$. The projection equation becomes:
+Given $n$ correspondences between known 3D control points and their measured image projections, we want to estimate the projection matrix $M$.
 
-$ lambda mat(delim: "[", u; v; 1) =
-mat(delim: "[", m_1^T; m_2^T; m_3^T) P $
+Let the $i$-th 3D world point be represented by its homogeneous coordinates:
+
+$ P_i = (X_(w,i), Y_(w,i), Z_(w,i), 1)^T $
+
+and let its corresponding image point be:
+
+$ bold(m)_i = (u_i, v_i, 1)^T $
+
+The image coordinates of the control points can be obtained manually or through classical image-processing methods.
+
+The projection equation for each correspondence is:
+
+$ lambda_i bold(m)_i = M P_i quad i = 1, dots, n $
+
+Here, $n$ denotes the number of point correspondences, while each homogeneous image point has three components. The unknown scale $lambda_i$ may differ for each correspondence.
+
+Let $m_1^T$, $m_2^T$ and $m_3^T$ denote the three rows of the projection matrix $M$. Then:
+
+$ lambda_i mat(delim: "[", u_i; v_i; 1) =
+mat(delim: "[", m_1^T; m_2^T; m_3^T) P_i $
 
 Converting the image coordinates from homogeneous to Cartesian coordinates gives:
 
-$ u = (m_1^T P)/(m_3^T P), quad v = (m_2^T P)/(m_3^T P) $
+$ u_i = (m_1^T P_i)/(m_3^T P_i), quad v_i = (m_2^T P_i)/(m_3^T P_i) $
 
-Rearranging these equations eliminates the unknown scale $lambda$ and produces two homogeneous linear constraints for each 3D–2D correspondence:
+Rearranging these equations eliminates the unknown scale $lambda_i$ and produces two homogeneous linear constraints for each 3D–2D correspondence:
 
-$ (m_1^T - u m_3^T) P = 0 $
+$ (m_1^T - u_i m_3^T) P_i = 0 $
 
-$ (m_2^T - v m_3^T) P = 0 $
+$ (m_2^T - v_i m_3^T) P_i = 0 $
 
-These equations can be rewritten as a matrix system. Stacking the unknown coefficients into the vector
+These equations can be rewritten as a matrix system by stacking the unknown coefficients into the 12-dimensional vector:
 
 $ M_v = mat(delim: "[", m_1; m_2; m_3) $
 
-where each $m_i$ contains the four coefficients of the corresponding row of the projection matrix, gives:
+where each $m_j$ contains the four coefficients of the corresponding row of the projection matrix.
+
+For a single correspondence, the resulting system is:
 
 $ mat(
-  P^T, 0^T, -u P^T;
-  0^T, P^T, -v P^T
-) mat(delim: "[", m_1; m_2; m_3) =
+  P_i^T, 0^T, -u_i P_i^T;
+  0^T, P_i^T, -v_i P_i^T
+) M_v =
 mat(delim: "[", 0; 0) $
 
 For $n$ point correspondences, the individual systems can be stacked into a single homogeneous linear system:
@@ -1743,41 +1767,65 @@ $ Q = mat(
   0^T, P_n^T, -v_n P_n^T
 ) $
 
+Each point correspondence contributes two equations because the third homogeneous image coordinate is used to eliminate the unknown scale.
+
+The resulting system is homogeneous, so the zero vector is always a solution. However, the zero vector cannot represent a valid projection matrix. We therefore seek a nonzero solution, which is possible because the projection matrix is defined only up to scale.
+
 ==== Minimal solution
 
-To obtain a unique non-trivial solution for $M_v$, up to an arbitrary scale, the matrix $Q$ must have rank 11.
+In theory, six 3D–2D point correspondences in a suitable geometric configuration are sufficient to estimate a general projective camera matrix. A common general-position condition is that no four of the six 3D control points are coplanar. If the points do not satisfy the required geometric conditions, the rank of $Q$ may decrease and the DLT algorithm may fail (Faugeras, 1993).
 
-Each 3D-to-2D point correspondence provides two independent equations. Since there are 11 independent unknowns, the theoretical minimum is $11/2 = 5.5$ correspondences. Therefore, at least *6 point correspondences* are required in a generic configuration.
+To obtain a unique non-trivial solution for $M_v$, up to an arbitrary scale, the coefficient matrix $Q$ must have rank 11.
 
-However, the number of points alone does not guarantee a unique solution: the correspondences must also satisfy suitable geometric conditions so that $Q$ has the required rank.
+The reason is that $M_v$ has 12 components but only 11 independent degrees of freedom. Thus, when $Q$ has rank 11, its null space has dimension:
+
+$ dim(ker(Q)) = 12 - "rank"(Q) = 1 $
+
+The null space consequently contains a single independent solution direction, corresponding to the estimated projection matrix up to scale.
+
+Each 3D-to-2D point correspondence provides two independent equations. Since there are 11 independent unknowns, the theoretical minimum number of correspondences must satisfy:
+
+$ 2n >= 11 $
+
+Therefore:
+
+$ n >= ceil(11/2) = 6 $
+
+At least *6 point correspondences* are required in a generic configuration.
+
+However, the number of points alone does not guarantee a unique solution. Their geometric distribution must also ensure that $Q$ has the required rank.
+
+#note[Preconditioning improves the numerical accuracy of DLT by transforming the coordinates before estimation. It is generally recommended for image points. For 3D points, Hartley and Zisserman (2003) particularly emphasize its importance in shallow configurations, where depth variation is small relative to the camera distance.]
 
 ==== Overdetermined solution
 
-For $n >= 6$ points, measurement noise and inaccuracies generally prevent all equations from being satisfied exactly.
+For $n >= 6$ points, measurement noise and inaccuracies generally prevent all the equations from being satisfied exactly.
 
-The DLT method therefore estimates the projection matrix by finding the *least-squares solution*, which minimizes the sum of squared residuals:
+The DLT method therefore estimates the projection matrix by finding the *least-squares solution*, which minimizes the squared residual:
 
 $ min_(M_v) norm(Q M_v)^2 $
 
-subject to the constraint:
+subject to the normalization constraint:
 
 $ norm(M_v)^2 = 1 $
 
-The normalization constraint prevents the trivial zero solution and fixes the otherwise arbitrary scale.
+The normalization constraint prevents the trivial zero solution and fixes the otherwise arbitrary scale of the estimated vector.
 
-The solution can be computed through *Singular Value Decomposition (SVD)*. Specifically, the solution is the right singular vector of $Q$ associated with its smallest singular value, equivalently the eigenvector of $Q^T Q$ corresponding to its smallest eigenvalue.
+The solution can be computed using *Singular Value Decomposition (SVD)*. Specifically, the estimated vector $M_v$ is the right singular vector of $Q$ associated with its smallest singular value. Equivalently, it is an eigenvector of $Q^T Q$ corresponding to its smallest eigenvalue.
 
-Indeed, for a unit vector $M_v$:
+Indeed, for a unit-norm vector $M_v$:
 
 $ norm(Q M_v)^2 = M_v^T Q^T Q M_v $
 
 Minimizing this quadratic form under the unit-norm constraint gives the eigenvector associated with the smallest eigenvalue of $Q^T Q$.
 
-Reshaping this vector into a $3 times 4$ matrix yields the estimated projection matrix $M$.
+When the system is exactly determined and has rank 11, the smallest singular value is zero in exact arithmetic. In the presence of measurement noise, it is generally nonzero, and the corresponding right singular vector minimizes the algebraic residual.
+
+Finally, reshaping the estimated 12-dimensional vector into a $3 times 4$ matrix yields the estimated projection matrix $M$.
 
 ==== Degenerate configurations
 
-Having at least six point correspondences is a necessary count, not a guarantee of a unique or accurate solution. The points must also have a suitable geometric distribution, and the resulting system must have sufficient rank.
+Having at least six point correspondences is a necessary count, not a guarantee of a unique or accurate solution. The points must have a suitable geometric distribution, and the resulting coefficient matrix must have sufficient rank.
 
 Degenerate configurations include points lying on a single plane or along a single line. In particular, coplanar points do not provide enough information to determine a general 3D projective camera uniquely from a single view using the unrestricted DLT formulation.
 
@@ -1785,9 +1833,9 @@ Degenerate configurations include points lying on a single plane or along a sing
   image("../images/image_formation/line_plane_points.png", width: 50%),
 )
 
-Another critical configuration is a *twisted cubic*, a smooth space curve of degree three. Point correspondences constrained to such a curve can also lead to ambiguities in projective camera estimation.
+Another critical configuration is a *twisted cubic*, a smooth space curve of degree three. Point correspondences constrained to such a curve can also lead to ambiguities in projective camera estimation. This illustrates that degeneracy depends not only on the number of correspondences but also on the geometric constraints relating the points.
 
-==== Recovering the intrinsic and extrinsic parameters
+=== Factorisation of the Perspective Projection Matrix
 
 The DLT estimate does not explicitly enforce the constraint that $R$ is an orthogonal rotation matrix:
 
@@ -1799,19 +1847,50 @@ $ det(R) = 1 $
 
 The estimated projection matrix can subsequently be decomposed into intrinsic and extrinsic camera parameters, typically using *RQ decomposition*.
 
-Let $M = [A | bold(p)]$, where $A$ is the left $3 times 3$ block of $M$ and $bold(p)$ is its last column. The matrix $A$ can be factored into an upper triangular matrix and an orthogonal matrix:
 
-$ A = K R $
+Given a 3 × 4 matrix P of full rank, we are required to decompose it as
 
-where $K$ is the intrinsic matrix and $R$ is the rotation matrix. After choosing the appropriate signs and normalization, the translation vector can be recovered from:
+$ P tilde.eq K[R, bold(t)] $
 
-$ bold(t) = K^(-1) bold(p) $
+Let:
 
-The recovered parameters must satisfy the conventional intrinsic-matrix normalization and the rotation constraints. Since the initial DLT estimate is affected by measurement noise, the resulting rotation matrix may need to be adjusted to the nearest valid rotation matrix.
+$ tilde(P) in P " such as " P = [tilde(P) | bold(p_4)] $
 
-The estimated projection matrix is also sensitive to noise in the measured coordinates. Therefore, the 3D world points and 2D image points should be normalized before applying DLT. Coordinate normalization improves numerical conditioning by bringing the coordinates to comparable scales. After estimation, the projection matrix must be transformed back to the original coordinate systems.
+where $tilde(p)$ is the left $3 times 3$ block of $P$ and $bold(p)$ is its last column.
 
-==== Re-projection error
+The matrix $tilde(P)$ can be factored into an upper triangular matrix K and an orthogonal matrix R(with positive determinant):
+
+$ tilde(P) = K R $
+
+where $K$ is the intrinsic matrix and $R$ is the rotation matrix.
+
+Let:
+
+$ tilde(P)^(-1) = Q U $
+
+be the QR factorization of $tilde(P)^(-1)$, with Q orthogonal and U upper triangular.
+
+Since $tilde(P)^(-1) = R^(-1) K^(-1) $, it is sufficient to set:
+
+$ R = det(Q) Q^T " and " K=U^(-1) $
+
+where the product $det(Q) Q^T$ ensures that the rotation matrix has a positive determinant, as required for a valid rotation matrix. We are allowd to change sign to R since this results in changin sign to P. which can absor  an arbitrary scale factor. The intrinsic matrix K can be normalized to satisfy the conventional camera calibration model, which requires that the diagonal elements of K be positive and that the skew parameter be zero and $K_33$ = 1.
+
+After choosing the appropriate signs and normalizing the intrinsic matrix according to the conventional camera calibration model, the translation vector can be recovered from:
+
+$ bold(t) = det(Q)K^(-1) bold(p_4) = det(Q) U bold(p)_4 $
+where we take into account the possible change of sign of P.
+
+#note[
+The estimated projection matrix $P$ is affected by measurement noise, so the recovered rotation matrix $R$ may not be exactly orthogonal and may need to be adjusted to the nearest valid rotation matrix.
+
+To improve numerical conditioning, the 3D world points and 2D image points should be normalized before applying DLT.
+
+If $T$ and $U$ are the image and world coordinate normalization transformations, respectively, and $P_n$ is the estimated projection matrix in normalized coordinates, the original projection matrix is recovered as:
+$ P = T^(-1) P_n U $
+]
+
+=== Re-projection error
 
 The *re-projection error* measures how well the estimated camera parameters fit the observed data. It is defined as the Euclidean distance between an observed image point and the corresponding 3D point re-projected onto the image plane.
 
@@ -1866,6 +1945,10 @@ Unlike the initial linear DLT estimation, this refinement directly optimizes the
 
 === Zhang's algorithm, 2000: calibration from planar patterns
 
+In calibration by resection, one needs a non-
+planar object on which the coordinates of the control points have to be measured
+with great accuracy. In practice, such an object is difficult to construct.
+
 Tsai and Huang's DLT method requires 3D points with known coordinates and a suitable non-degenerate 3D configuration. A set of coplanar points alone is insufficient to estimate a general 3D projection matrix uniquely.
 
 Zhang's algorithm, on the other hand, allows camera calibration using a *planar calibration pattern*, such as a checkerboard. The pattern is easier to create and manipulate because its points have known coordinates in a single plane.
@@ -1887,7 +1970,10 @@ The algorithm uses multiple views of the same planar grid. Although the grid rem
 
 As in DLT, we begin with the perspective projection equation, neglecting lens distortion during the initial estimation.
 
-The difference is that Zhang's algorithm uses a planar grid, so all its points satisfy:
+We begin by establishing that the map between a plane $Pi$ in object space and its perspective image is a homography, as can be easily verified by choosing the world coordinate system so that the plane $Pi$ has equation Z = 0 (see
+Fig. 4.2).
+
+Here stays the difference is that Zhang's algorithm uses a planar grid, so all its points satisfy:
 
 $ Z_w = 0 $
 
@@ -1906,9 +1992,9 @@ Since $Z_w = 0$, the third column of the rotation matrix is multiplied by zero a
 
 We can therefore define a new $3 times 3$ matrix $H$, called the *homography matrix*, as:
 
-$ H = K mat(delim: "[", bold(r)_1, bold(r)_2, bold(t)) $
+$ H = lambda K mat(delim: "[", bold(r)_1, bold(r)_2, bold(t)) $
 
-where $bold(r)_1$ and $bold(r)_2$ are the first two columns of the rotation matrix.
+where $bold(r)_1$ and $bold(r)_2$ are the first two columns of the rotation matrix, and bold(t) is the translation vector and $lambda$ is an unknown scalar that accounts for the fact that the homography H computed with DLT is given up to a scaling factor.
 
 Explicitly, the homography is:
 
@@ -1917,6 +2003,10 @@ $ H = mat(
   h_21, h_22, h_23;
   h_31, h_32, h_33
 ) $
+
+where the map from $Pi$ to the image is represented by this non-singular $3 times 3$ matrix H, that is a homography. 
+
+We assume that there is a plane in the scene of which we are able to calculate the homography that maps it to the image. It is customary to prepare for this purpose a planar calibration object, on which a grid or a chessboard is drawn.
 
 The projection equation can now be rewritten as:
 
@@ -1930,7 +2020,6 @@ $ lambda bold(m) = H bold(P) $
 where $bold(P) = (X_w, Y_w, 1)^T$ denotes a point on the calibration plane.
 
 ==== Estimating the homography
-
 Let $bold(P)_i = (X_w^i, Y_w^i, 1)^T$ denote the homogeneous coordinates of the $i$-th planar point, and let $h_1^T$, $h_2^T$ and $h_3^T$ denote the rows of $H$.
 
 The image coordinates satisfy:
