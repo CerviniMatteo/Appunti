@@ -1856,7 +1856,7 @@ Let:
 
 $ tilde(P) in P " such as " P = [tilde(P) | bold(p_4)] $
 
-where $tilde(p)$ is the left $3 times 3$ block of $P$ and $bold(p)$ is its last column.
+where $tilde(P)$ is the left $3 times 3$ block of $P$ and $bold(p)_4$ is its last column.
 
 The matrix $tilde(P)$ can be factored into an upper triangular matrix K and an orthogonal matrix R(with positive determinant):
 
@@ -1923,9 +1923,9 @@ A smaller re-projection error indicates that the estimated camera model better f
 
 The camera parameters estimated through DLT can be refined by minimizing the re-projection error using non-linear least squares.
 
-Let $bold(p)^i$ denote the observed image coordinates and $P_W^i$ the corresponding 3D world points. The optimization problem can be written as:
+Let $bold(p)_i$ denote the observed image coordinates and $P^W_i$ the corresponding 3D world points. The optimization problem can be written as:
 
-$ (K, R, bold(t), bold(k)) = arg min_(K,R,bold(t),bold(k)) sum_(i=1)^n norm(bold(p)^i - pi(P_W^i, K, R, bold(t), bold(k)))^2 $
+$ (K, R, bold(t), bold(k)) = arg min_(K,R,bold(t),bold(k)) sum_(i=1)^n norm(bold(p)_i - pi(P_W^i, K, R, bold(t), bold(k)))^2 $
 
 where $bold(k)$ contains the lens distortion parameters. In the simplest radial distortion model, $bold(k)$ may contain the coefficient $k_1$.
 
@@ -1962,7 +1962,7 @@ The algorithm uses multiple views of the same planar grid. Although the grid rem
 )
 
 #figure(
-  image("../images/image_formation/zhang2.png", width: 60%),
+  image("../images/image_formation/zhang2.png", width: 50%),
   caption: [Zhang's algorithm for camera calibration.]
 )
 
@@ -1970,8 +1970,12 @@ The algorithm uses multiple views of the same planar grid. Although the grid rem
 
 As in DLT, we begin with the perspective projection equation, neglecting lens distortion during the initial estimation.
 
-We begin by establishing that the map between a plane $Pi$ in object space and its perspective image is a homography, as can be easily verified by choosing the world coordinate system so that the plane $Pi$ has equation Z = 0 (see
-Fig. 4.2).
+We begin by establishing that the map between a plane $Pi$ in object space and its perspective image is a homography, as can be easily verified by choosing the world coordinate system so that the plane $Pi$ has equation Z = 0:
+
+#figure(
+  image("../images/image_formation/Z_map.png", width: 60%),
+  caption: [Mapping a planar surface to its perspective image through a homography.]
+)
 
 Here stays the difference is that Zhang's algorithm uses a planar grid, so all its points satisfy:
 
@@ -2020,7 +2024,7 @@ $ lambda bold(m) = H bold(P) $
 where $bold(P) = (X_w, Y_w, 1)^T$ denotes a point on the calibration plane.
 
 ==== Estimating the homography
-Let $bold(P)_i = (X_w^i, Y_w^i, 1)^T$ denote the homogeneous coordinates of the $i$-th planar point, and let $h_1^T$, $h_2^T$ and $h_3^T$ denote the rows of $H$.
+Let $bold(P)_i = (X_i^w, Y_i^w, 1)^T$ denote the homogeneous coordinates of the $i$-th planar point, and let $h_1^T$, $h_2^T$ and $h_3^T$ denote the rows of $H$.
 
 The image coordinates satisfy:
 
@@ -2119,97 +2123,63 @@ $ norm(bold(r)_1^j) = norm(bold(r)_2^j) = 1 $
 
 These constraints provide equations for estimating the intrinsic parameters.
 
-The number of views required depends on the assumptions made about the camera intrinsics. Under the standard Zhang formulation, at least three suitably independent views are generally needed to estimate all five intrinsic parameters without additional assumptions. If the intrinsic parameters are more restricted, fewer views may suffice.
+The number of views required depends on the assumptions made about the camera intrinsics parameters. Under the standard Zhang formulation, at least three suitably independent views are generally needed to estimate all five intrinsic parameters without additional assumptions. If the intrinsic parameters are more restricted, fewer views may be sufficent.
 
 In practice, *the more diverse the views, the better the calibration*, provided that the pattern is accurately detected and covers the field of view. Approximately 20–50 well-distributed views can be useful for high-quality calibration.
-
 ==== Estimating the intrinsic parameters
-
+The intrinsic matrix $K$ can be estimated from multiple homographies by exploiting the geometric properties of a rotation matrix.
 Define the symmetric matrix:
-
 $ B := K^(-T) K^(-1) $
-
 Let $bold(h)_1^j$, $bold(h)_2^j$ and $bold(h)_3^j$ denote the columns of the homography $H_j$.
-
 From the homography decomposition:
-
+$ H_j = K mat(bold(r)_1^j, bold(r)_2^j, bold(t)^j) $
+the first two columns satisfy:
 $ bold(h)_1^j = K bold(r)_1^j $
-
 $ bold(h)_2^j = K bold(r)_2^j $
-
-we obtain:
-
+Multiplying by $K^(-1)$ gives:
 $ bold(r)_1^j = K^(-1) bold(h)_1^j $
-
 $ bold(r)_2^j = K^(-1) bold(h)_2^j $
-
-Using the orthogonality constraint:
-
+Since the first two columns of a rotation matrix are orthogonal and have unit norm, they provide two constraints.
+Orthogonality:
 $ (bold(r)_1^j)^T bold(r)_2^j = 0 $
-
-gives:
-
+Substituting the expressions above gives:
 $ (bold(h)_1^j)^T B bold(h)_2^j = 0 $
-
-Similarly, using the equality of the norms:
-
+Equal norms:
 $ norm(bold(r)_1^j)^2 = norm(bold(r)_2^j)^2 $
-
-gives:
-
+Substituting again gives:
 $ (bold(h)_1^j)^T B bold(h)_1^j - (bold(h)_2^j)^T B bold(h)_2^j = 0 $
-
-Each homography therefore provides two linear equations in the six independent entries of the symmetric matrix $B$.
-
-Writing these six entries as a vector $bold(b)$ and stacking the constraints from $N$ views gives:
-
+Both constraints are linear in the entries of $B$. Since $B$ is symmetric, it has six independent entries:
+$ B = mat(b_11, b_12, b_13; b_12, b_22, b_23; b_13, b_23, b_33) $
+These entries can be collected into a vector $bold(b)$. Each homography provides two linear equations, so stacking the constraints from $N$ views yields:
 $ A bold(b) = bold(0) $
-
-where $A$ contains the $2N$ linear constraints.
-
-The vector $bold(b)$ can be estimated using SVD, and the matrix $B$ can then be reconstructed. The intrinsic matrix $K$ is recovered from $B$ through matrix factorization, such as Cholesky decomposition when the estimated matrix satisfies the necessary positive-definiteness conditions.
-
-The number of independent constraints must be sufficient for the assumed intrinsic model, and the homographies must come from sufficiently diverse camera poses.
-
+where $A$ contains the $2N$ constraints.
+The homogeneous system is solved using Singular Value Decomposition (SVD). The solution is the right singular vector associated with the smallest singular value of $A$, from which $B$ is reconstructed.
+Finally, $K$ is recovered by factorizing $B$, for example through Cholesky decomposition when the estimated matrix satisfies the required positive-definiteness conditions.
+The homographies must provide enough independent constraints for the assumed intrinsic camera model. Therefore, multiple views with sufficiently diverse camera orientations are required.
 ==== Recovering the extrinsic parameters
-
-Once the intrinsic matrix $K$ has been estimated, the extrinsic parameters for each view can be recovered from its homography $H_j$.
-
-Let $H_j(:,1)$, $H_j(:,2)$ and $H_j(:,3)$ denote the first, second and third columns of the homography matrix.
-
-The first two rotation columns and the translation vector are proportional to:
-
-$ bold(r)_1^j tilde K^(-1) H_j(:,1) $
-
-$ bold(r)_2^j tilde K^(-1) H_j(:,2) $
-
-$ bold(t)^j tilde K^(-1) H_j(:,3) $
-
-The scale factor is estimated as:
-
-$ lambda_j = 1 / norm(K^(-1) H_j(:,1)) $
-
-The first two rotation columns and translation vector are therefore computed as:
-
-$ bold(r)_1^j = lambda_j K^(-1) H_j(:,1) $
-
-$ bold(r)_2^j = lambda_j K^(-1) H_j(:,2) $
-
-$ bold(t)^j = lambda_j K^(-1) H_j(:,3) $
-
+Once $K$ is known, the extrinsic parameters can be recovered independently for each view from its homography $H_j$.
+Let $bold(h)_1^j$, $bold(h)_2^j$ and $bold(h)_3^j$ denote the columns of $H_j$. From the homography decomposition:
+$ H_j = K mat(bold(r)_1^j, bold(r)_2^j, bold(t)^j) $
+we obtain three proportional relationships:
+$ K^(-1) bold(h)_1^j tilde bold(r)_1^j $
+$ K^(-1) bold(h)_2^j tilde bold(r)_2^j $
+$ K^(-1) bold(h)_3^j tilde bold(t)^j $
+The scale factor is estimated using the unit norm of the first rotation column:
+$ lambda_j = 1 / norm(K^(-1) bold(h)_1^j) $
+The first two rotation columns and the translation vector are then recovered as:
+$ bold(r)_1^j = lambda_j K^(-1) bold(h)_1^j $
+$ bold(r)_2^j = lambda_j K^(-1) bold(h)_2^j $
+$ bold(t)^j = lambda_j K^(-1) bold(h)_3^j $
 The third rotation column is obtained from the cross product:
-
 $ bold(r)_3^j = bold(r)_1^j times bold(r)_2^j $
-
 The rotation matrix is assembled as:
+$ R_j = mat(bold(r)_1^j, bold(r)_2^j, bold(r)_3^j) $
+Since the homography is defined up to scale, the sign of $lambda_j$ must be chosen consistently with the camera's visibility convention, ensuring that the calibration points lie in front of the camera.
+Due to measurement noise, the estimated rotation matrix may not be exactly orthogonal. It can be projected onto the nearest valid rotation matrix using SVD, enforcing:
+$ R_j R_j^T = I $
+$ det(R_j) = 1 $
 
-$ R_j = mat(
-  bold(r)_1^j, bold(r)_2^j, bold(r)_3^j
-) $
-
-Because the homography is defined up to scale, the sign of the recovered scale must also be chosen consistently with the camera's visibility convention. Due to measurement noise, the estimated rotation matrix may not be exactly orthogonal. It should therefore be adjusted to satisfy the rotation constraints.
-
-==== Calibration procedure
+=== Calibration procedure
 
 The complete calibration procedure can be summarized as follows:
 
@@ -2302,101 +2272,20 @@ How many point are needed to solve the problem?
   + Successively eliminate two of the unknown 3-DOFs (angles) algebraically and arrive at a *quartic polynomial equation.*
 
   Outperforms previous methods in terms of speed, accuracy, and robustness to close-to-singular cases.
+#figure(
+    image("../images/image_formation/p3p.png", width: 70%),
+    caption: [P3P problem: 3 points in 3D space and their projections in the image plane.]
+  )
 
-#align(center)[
-  #canvas(length: 0.9cm, {
-    import draw: *
-
-    // Define coordinates
-    let O = (9, -1)
-    let P1 = (0, 1)
-    let P2 = (6, 1)
-    let P3 = (3, 2.5)
-    let C = (7, 4)
-
-    // Draw World Frame O
-    line(O, (rel: (1, 0.5), to: O), mark: (end: ">"), stroke: (dash: "dashed"))
-    line(O, (rel: (0, 1.5), to: O), mark: (end: ">"), stroke: (dash: "dashed"))
-    line(O, (rel: (-1.5, 0.5), to: O), mark: (end: ">"), stroke: (dash: "dashed"))
-    content((rel: (0.3, -0.3), to: O), $O$)
-
-    // Draw P1 Frame
-    line(P1, (rel: (2, 0), to: P1), mark: (end: ">"))
-    content((rel: (2, -0.4), to: P1), $vec(n)_x$)
-    line(P1, (rel: (0, 2), to: P1), mark: (end: ">"))
-    content((rel: (-0.4, 1.8), to: P1), $vec(n)_z$)
-    line(P1, (rel: (1.2, 1), to: P1), mark: (end: ">"))
-    content((rel: (1.5, 0.8), to: P1), $vec(n)_y$)
-
-    // Draw Camera Frame C
-    line(C, (rel: (-2, -1.5), to: C), mark: (end: ">"), stroke: (dash: "dashed"))
-    content((rel: (-1.8, -1.7), to: C), $vec(t)_x$)
-    line(C, (rel: (1.5, -2), to: C), mark: (end: ">"), stroke: (dash: "dashed"))
-    content((rel: (1.7, -1.7), to: C), $vec(t)_y$)
-    line(C, (rel: (1.5, 0.5), to: C), mark: (end: ">"), stroke: (dash: "dashed"))
-    content((rel: (1.5, 0.1), to: C), $vec(t)_z$)
-
-    // Connections between points
-    line(P1, P2, stroke: (dash: "dashed"))
-    line(P1, P3, stroke: (dash: "dashed"))
-    
-    line(C, P1, stroke: (dash: "dashed", paint: luma(150)))
-    line(C, P2, stroke: (dash: "dashed", paint: luma(150)))
-    line(C, P3, stroke: (dash: "dashed", paint: luma(150)))
-
-    // Draw points
-    circle(P1, radius: 0.08, fill: black, name: "P1")
-    content((rel: (-0.4, -0.3), to: "P1"), $P_1$)
-    
-    circle(P2, radius: 0.08, fill: black, name: "P2")
-    content((rel: (-0.3, -0.4), to: "P2"), $P_2$)
-    
-    circle(P3, radius: 0.08, fill: black, name: "P3")
-    content((rel: (0, 0.4), to: "P3"), $P_3$)
-    
-    circle(C, radius: 0.1, fill: black, name: "C")
-    content((rel: (0.3, 0), to: "C"), $C$)
-
-    // Red vectors f1, f2, f3
-    line(C, (rel: (-2.5, -1.07), to: C), mark: (end: ">"), stroke: red)
-    content((rel: (-2, -1.1), to: C), text(fill: red, $vec(f)_1$))
-    
-    line(C, (rel: (-0.5, -1.5), to: C), mark: (end: ">"), stroke: red)
-    content((rel: (-0.7, -1.6), to: C), text(fill: red, $vec(f)_2$))
-    
-    line(C, (rel: (-1.8, -0.67), to: C), mark: (end: ">"), stroke: red)
-    content((rel: (-1.6, -0.4), to: C), text(fill: red, $vec(f)_3$))
-
-    // Arcs and Transformations
-    // N arc (Purple)
-    bezier(O, P1, (4, -2.5), mark: (end: ">"), stroke: purple)
-    content((4, -1.8), text(fill: purple, $N$))
-
-    // T arc (Purple)
-    bezier((rel: (-0.5, 1.5), to: C), (rel: (-1.5, -0.8), to: C), (rel: (-2.5, 0.5), to: C), mark: (end: ">"), stroke: purple)
-    content((rel: (-1.8, 0.2), to: C), text(fill: purple, $T$))
-
-    // Circled symbols
-    circle((rel: (0.7, -0.4), to: P1), radius: 0.25)
-    content((rel: (0.7, -0.4), to: P1), $eta$)
-    
-    circle((rel: (0, -1.4), to: C), radius: 0.25)
-    content((rel: (0, -1.4), to: C), $tau$)
-    
-    circle((rel: (-0.1, 1), to: C), radius: 0.25)
-    content((rel: (-0.1, 1), to: C), $nu$)
-  })
-]
 - 4 Points: unique solution, if the points are in general position (not coplanar).
 
-
-En efficient algbraic solution to the PnP problems when $n>= 4$ was developed by Lepetit et al. in 2009, and is called EPnP (Efficient Perspective-n-Point):
-- EPnP expresses the n world's point as a weighted sum of four virtual control points, which are expressed in the camera frame as a function of the unknown pose. The problem is then solved by minimizing the reprojection error.
-- The coordinates of these virtual control points become the unknowns of the problem, which can be solved in O(n) time by solving a constants number of quartic plynomiial points.
-- The final pose of the camera si then solved from control points.
-- All the PnP problems(solved by DLT, EPnP or P3P algorithms) are naturally prone to errors if there are outliers in the set of 3D-2D point correspondences. 
-- Therefore, it is common to use a robust estimation method such as RANSAC to identify and exclude outliers before solving for the camera pose.
-- RANSAC can be used in conjunction with any of the PnP algorithms, to remove the outliers.
+  En efficient algbraic solution to the PnP problems when $n>= 4$ was developed by Lepetit et al. in 2009, and is called EPnP (Efficient Perspective-n-Point):
+  - EPnP expresses the n world's point as a weighted sum of four virtual control points, which are expressed in the camera frame as a function of the unknown pose. The problem is then solved by minimizing the reprojection error.
+  - The coordinates of these virtual control points become the unknowns of the problem, which can be solved in O(n) time by solving a constants number of quartic plynomial points.
+  - The final pose of the camera is then solved from control points.
+  - All the PnP problems(solved by DLT, EPnP or P3P algorithms) are naturally prone to errors if there are outliers in the set of 3D-2D point correspondences. 
+  - Therefore, it is common to use a robust estimation method such as RANSAC to identify and exclude outliers before solving for the camera pose.
+  - RANSAC can be used in conjunction with any of the PnP algorithms, to remove the outliers.
 
 === Random Sample Consensus (RANSAC)
 
