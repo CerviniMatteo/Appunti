@@ -1943,6 +1943,22 @@ Unlike the initial linear DLT estimation, this refinement directly optimizes the
   caption: [Camera calibration and re-projection illustrations.]
 )
 
+=== Calibrating Radial Distortion
+Let us now see how to calibrate the radial distortion: the goal is to derive the coefficients $k_1 , k_2, dots, k_n$.  Suppose initially that we know the PPM with its parameters and the 3D coordinates of a number of control points, let M be one of them and let m = [u, v, 1]T be the corresponding ideal image point, according to the pinhole:
+$ bold(m) tilde.eq P bold(M) $
+
+Due to radial distortion the point $bold(hat(m)) = hat(u), hat(v), 1]^T$ observed in the image does not coincide with the ideal point bolde(m). Each point gives two linear
+equations (in normalised image coordinates) in the unknown coefficients $k_1 , k_2 , dots k_n$.
+
+Since there are usually more points than coefficients, we obtain an overdetermined system to be solved with least-squares.
+
+The assumption that the PPM is known, however, is unrealistic, since the radial distortion must be estimated at the same time as the calibration, thus the
+ideal points are not accessible. It is therefore necessary to proceed iteratively,alternating between resection and radial distortion estimation, by which the distorted
+coordinates are corrected, until convergence is achieved.
+
+#note[In the iterative step we use the inverse model of radial distortion to correct the observed coordinates given the current estimate of the radial distortion coefficients
+(thus approximating the ideal undistorted coordinates)]
+
 === Zhang's algorithm, 2000: calibration from planar patterns
 
 In calibration by resection, one needs a non-
