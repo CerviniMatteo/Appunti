@@ -1,6 +1,7 @@
-function classificatore(img_name, area_name, treshold)
+function classificatore(img_name, area_name)
 
 img = imread(img_name);
+
 
 figure;
 imshow(img);
@@ -11,6 +12,7 @@ img = rgb2lab(img);
 intorno = rgb2lab(imread(area_name));
 
 meanColor = mean(intorno, [1 2]);
+treshold = var(reshape(intorno, [], 3), 0, 1);
 
 output_img = img;
 output_img2 = img;

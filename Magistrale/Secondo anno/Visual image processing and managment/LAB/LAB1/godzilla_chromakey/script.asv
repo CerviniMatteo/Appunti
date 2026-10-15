@@ -1,0 +1,54 @@
+im1 = im2double(imread("godzilla_1.jpg"));
+im2 = im2double(imread("godzilla_2.jpg"));
+
+figure, imshow(im1);
+figure, imshow(im2);
+
+% Save the original image dimensions
+S = size(im1);
+
+% Convert the image into a list of RGB pixels
+pixels = reshape(im1, [], 3);
+
+% Initialize the segmentation mask
+mask = false(S(1), S(2));
+M = false(S(1), S(2)
+
+% Classification threshold
+T = 0.1;
+
+for i = 1:3
+    % Select the reference region
+    crop = imcrop(im1);
+
+    % Extract unique RGB colors from the reference region
+    modello = reshape(crop, [], 3);
+    modello = unique(modello, "rows");
+
+    % Compute the distance of each pixel from the reference colors
+    d = pdist2(pixels, modello);
+
+    % Classify pixels based on the minimum color distance
+    M(min(d, [], 2) > T) = 1;
+
+    % Reconstruct the binary mask
+    M = reshape(M, S(1:2));
+
+    % Accumulate the masks
+    mask = mask | M;
+
+    % Display results
+    figure(i+2);
+    subplot(1, 3, 1), imshow(im1), title("Original image");
+    subplot(1, 3, 2), imshow(crop), title("Reference region");
+    subplot(1, 3, 3), imshow(mask), title("Segmentation mask");
+end
+
+% Apply the final mask to both images
+segmented = im1 .* mask;
+figure(6), imshow(segmented);
+
+segmented2 = im2 .* (~mask);
+figure(7), imshow(segmented2);
+
+figure(8), imshow(segmented + segmented2);

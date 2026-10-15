@@ -1,0 +1,1 @@
+classificatore_SVM("bear.png", "intorno.png");
