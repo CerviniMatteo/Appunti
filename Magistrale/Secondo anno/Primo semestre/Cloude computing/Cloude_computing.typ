@@ -12,3 +12,7 @@
 #pagebreak()
 
 #include "chapters/Introduction.typ"
+
+#pagebreak()
+
+#include "chapters/Properties_and_characteristics.typ"
