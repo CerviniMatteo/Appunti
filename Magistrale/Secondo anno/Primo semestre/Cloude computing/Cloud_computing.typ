@@ -19,4 +19,4 @@
 
 #pagebreak()
 
-#include "chapters/Virtualizzazion.typ"
+#include "chapters/Virtualization.typ"
