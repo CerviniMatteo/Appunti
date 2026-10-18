@@ -1,3 +1,8 @@
+% Create the output folder if it does not exist
+if ~exist("output", "dir")
+    mkdir("output");
+end
+
 im1 = im2double(imread("godzilla_1.jpg"));
 im2 = im2double(imread("godzilla_2.jpg"));
 
@@ -11,14 +16,14 @@ S = size(im1);
 pixels = reshape(im1, [], 3);
 
 % Initialize the segmentation mask
-mask = false(S(1), S(2));
-M = false(S(1), S(2)
+mask = ones(S(1), S(2));
 
 % Classification threshold
 T = 0.1;
 
 for i = 1:3
     % Select the reference region
+    figure;
     crop = imcrop(im1);
 
     % Extract unique RGB colors from the reference region
@@ -30,25 +35,41 @@ for i = 1:3
 
     % Classify pixels based on the minimum color distance
     M(min(d, [], 2) > T) = 1;
-
-    % Reconstruct the binary mask
     M = reshape(M, S(1:2));
 
-    % Accumulate the masks
-    mask = mask | M;
+    mask = mask .* M;
+    croppedImg = im1 .* M;
 
+    imwrite(M, fullfile("output", sprintf("mask_%d.png", i)));
+    imwrite(crop, fullfile("output", sprintf("crop_%d.png", i)));
+    imwrite(croppedImg, fullfile("output", sprintf("crop_%d.png", i)));
+    
     % Display results
-    figure(i+2);
-    subplot(1, 3, 1), imshow(im1), title("Original image");
-    subplot(1, 3, 2), imshow(crop), title("Reference region");
-    subplot(1, 3, 3), imshow(mask), title("Segmentation mask");
+    subplot(3, 1, 1), imshow(im1 .* M), title("Original image");
+    subplot(3, 1, 2), imshow(crop), title("Reference region");
+    subplot(3, 1, 3), imshow(M), title("Segmentation mask");
+    
+    clear M;
+    clear crop;
+    clear d;
 end
 
+% Save the final mask
+imwrite(mask, fullfile("output", "mask_final.png"));
+
 % Apply the final mask to both images
+figure, imshow(mask);
+
 segmented = im1 .* mask;
-figure(6), imshow(segmented);
+figure, imshow(segmented);
+imwrite(segmented, fullfile("output", "segmented_im1.png"));
 
 segmented2 = im2 .* (~mask);
-figure(7), imshow(segmented2);
+figure, imshow(segmented2);
+imwrite(segmented2, fullfile("output", "segmented_im2.png"));
 
-figure(8), imshow(segmented + segmented2);
+% Combine the two segmented images
+result = segmented + segmented2;
+
+figure, imshow(result);
+imwrite(result, fullfile("output", "result.png"));

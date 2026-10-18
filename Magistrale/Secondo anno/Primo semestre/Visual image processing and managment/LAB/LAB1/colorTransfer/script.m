@@ -1,5 +1,6 @@
-img1 = im2double(imread("porto1.jpg"));
-img2 = im2double(imread("porto2.jpeg"));
+img1 = im2double(imread("montanga_innevata.jpeg"));
+img2 = im2double(imread("epico-tramonto-al-di-sopra-di-un-stratificato-montagna.jpg"));
+
 
 figure(1);
 imshow(img1);
@@ -48,9 +49,6 @@ cr11 = ((cr11 - mean11) / std11) * std11 + mean22;
 img1_ycbcr(:,:,2) = cr1;
 img1_ycbcr(:,:,3) = cr11;
 
-figure(5);
-imshow(img1_ycbcr);
-
 img1_ycbcr = reshape(img1_ycbcr, size(img1));
 img2_ycbcr = reshape(img2_ycbcr, size(img2));
 
@@ -60,7 +58,7 @@ img1_rgb = im2uint8(img1_rgb);
 img2_rgb = ycbcr2rgb(img2_ycbcr);
 img2_rgb = im2uint8(img2_rgb);
 
-figure(6);
+figure(5);
 imshow(img1_rgb);
-figure(7);
+figure(6);
 imshow(img2_rgb);

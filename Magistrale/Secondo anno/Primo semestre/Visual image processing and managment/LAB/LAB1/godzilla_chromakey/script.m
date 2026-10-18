@@ -19,7 +19,7 @@ pixels = reshape(im1, [], 3);
 mask = ones(S(1), S(2));
 
 % Classification threshold
-T = 0.1;
+T = 0.10;
 
 for i = 1:3
     % Select the reference region
@@ -37,18 +37,22 @@ for i = 1:3
     M(min(d, [], 2) > T) = 1;
     M = reshape(M, S(1:2));
 
-    imwrite(M, fullfile("output", sprintf("mask_%d.png", i)));
-
     mask = mask .* M;
+    croppedImg = im1 .* M;
+
+    imwrite(M, fullfile("output", sprintf("mask_%d.png", i)));
+    imwrite(crop, fullfile("output", sprintf("crop_%d.png", i)));
+    imwrite(croppedImg, fullfile("output", sprintf("cropedImg_%d.png", i)));
     
     % Display results
-    subplot(3, 1, 1), imshow(im1), title("Original image");
+    subplot(3, 1, 1), imshow(croppedImg), title("Original image");
     subplot(3, 1, 2), imshow(crop), title("Reference region");
     subplot(3, 1, 3), imshow(M), title("Segmentation mask");
     
     clear M;
     clear crop;
     clear d;
+    clear croppedImg;
 end
 
 % Save the final mask
