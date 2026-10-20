@@ -6,7 +6,7 @@ An imaging device works by collecting light reflected from objects in the scene 
 
 If we want to use the image to gain information about the scene, we need to be familiar with the nature of this process that we would like to be able to reverse.
 
-#note("The word “camera” is the Latin word for “chamber”. It was originally used in  reference to the camera obscura (dark chamber), a dark, enclosed room used by artists and scientists in the sixteenth century to observe the projected image of an external object through a small hole. Over time, the term was adapted to refer to the devices used to capture and record images, such as cameras")
+#note("The word “camera” is the Latin word for “chamber”. It was originally used in reference to the camera obscura (dark chamber), a dark, enclosed room used by artists and scientists in the sixteenth century to observe the projected image of an external object through a small hole. Over time, the term was adapted to refer to the devices used to capture and record images, such as cameras")
 
 == Perspective Projection
 
@@ -48,7 +48,7 @@ $ X' =-f X / Z quad Y' = -f Y / Z quad Z' = -f $
 
 The image plane is placed at a fixed distance $f$ from the camera center $C$. Therefore, its depth coordinate is constant:
 
-$Z' = -f$
+$ Z' = -f $
 
 The scene point $M$, instead, has depth coordinate $Z$. Thus, $f$ is not equal to $Z$: $Z$ is the depth of the scene point with respect to the camera, while $f$ is the fixed distance between the camera center and the image plane.
 
@@ -64,18 +64,11 @@ Note that the image is inverted with respect to the scene, both left-right and t
 
 These equations define the image formation process, which is called perspective projection.
 
-The parameter *f* determines the scale of the projected image: if the image
-
-plane is closer to the pinhole, the image is reduced in size, while it becomes
-
-larger as $f$ increases. Since the physical size of the image plane is fixed,
-
-moving the image plane farther from the pinhole also reduces the field of view,
-
+The parameter *f* determines the scale of the projected image: if the image plane is closer to the pinhole, the image is reduced in size, while it becomes larger as $f$ increases. Since the physical size of the image plane is fixed, 
+moving the image plane farther from the pinhole also reduces the field of view, 
 that is, the solid angle containing the portion of the scene that appears in the image.
 
-The division by $Z$ produces the *foreshortening effect*.
-Objects appear smaller as their distance from the camera increases.
+The division by $Z$ produces the *foreshortening effect*: objects appear smaller as their distance from the camera increases.
 Thus, equal-sized objects have progressively smaller projections in the image.
 
 *Foreshortening* is the apparent shortening of an object's length.
@@ -103,7 +96,9 @@ $ abs(Delta Z) / Z_0 << 1 $
 
 then the perspective scale factor $f/Z$ can be approximated by the constant
 
-$f/Z_0$. The projection equations then become:
+$ f/Z_0 $.
+
+The projection equations then become:
 
 $ X' = -f / Z_0 X, quad Y' = -f / Z_0 Y, $
 
@@ -221,9 +216,11 @@ caption: [Schema of a thin lens.]
 
 As follows from Snell's law and the geometric relations of the thin-lens model, the ray $(P O)$ passing through the point $P$ and the optical centre $O$ is not deviated by the lens. The other rays leaving $P$ are refracted by the lens and converge at a single point $P'$ on the opposite side of the lens. Therefore, $P$ and $P'$ are *conjugate points*, and $P'$ lies on the same line $(P O)$ at depth $z'$.
 
-The *focal points* $F$ and $F'$ are the two points on the optical axis where rays parallel to the optical axis are focused: $F$ lies on the object side of the lens, while $F'$ lies on the image side. The *focal length* $f$ is not a point, but the distance between the optical centre $O$ and either focal point:
+#definition[Focal points][The *focal points* $F$ and $F'$ are the two points on the optical axis where rays parallel to the optical axis are focused: $F$ lies on the object side of the lens, while $F'$ lies on the image side.]
+#definition[Focal length][The *focal length* $f$ is the distance between the optical centre $O$ and either focal point:
 
 $ O F = O F' = f $
+]
 
 Thus, $F$ and $F'$ denote points, whereas $f$ denotes the corresponding focal length.
 
@@ -287,9 +284,9 @@ Real lenses are not perfect and can introduce *optical aberrations*, causing ray
 
 #note[
 
-For a non-thin lens, there is no single physical point that can be considered its optical centre. Instead, two *nodal points*, a front and a rear one, characterize its optical behaviour. A ray directed toward the front nodal point emerges from the rear nodal point with the same angle relative to the optical axis. For a thin lens, the two nodal points approximately coincide with the optical centre $O$.
+For a non-thin lens, there is no single physical point that can be considered its optical center. Instead, two *nodal points*, a front and a rear one, characterize its optical behaviour. A ray directed toward the front nodal point emerges from the rear nodal point with the same angle relative to the optical axis. For a thin lens, the two nodal points approximately coincide with the optical centre $O$.
 
-]
+]k
 
 === Thick Lenses
 
