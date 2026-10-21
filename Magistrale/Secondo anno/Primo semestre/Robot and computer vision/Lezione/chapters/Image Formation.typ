@@ -14,7 +14,7 @@ The simplest geometric model of image formation is the pinhole camera, represent
 
 #figure(
 
-image("../images/image_formation/pinhole_camera.png", width: 70%),
+image("../images/image_formation/pinhole_camera.png", width: 60%),
 
 caption: [Schema of a pinhole camera.]
 
@@ -124,7 +124,7 @@ y_c = -f Y / Z_0
 
 #figure(
 
-image("../images/image_formation/weak_perspective.png", width: 70%),
+image("../images/image_formation/weak_perspective.png", width: 60%),
 
 caption: [Weak perspective projection diagram.]
 
@@ -193,7 +193,7 @@ where $n_1$ and $n_2$ are the refractive indices of the two media, while $theta_
 Since the lens material has a different refractive index from air, light is refracted at the lens surfaces. The *curvature of the surfaces* determines how strongly the rays are deviated, allowing rays coming from the same scene point to converge onto the same point of the image plane.
 
 #figure(
-image("../images/image_formation/snell.png", width: 40%),
+image("../images/image_formation/snell.png", width: 30%),
 caption: [Optical refraction according to Snell's law.]
 )
 
@@ -259,7 +259,7 @@ The image of a point in the scene at distance $Z$ from the lens is produced, whe
 The image of the point $P$, when in focus, is formed at the same image position predicted by the pinhole model, with the pinhole located at the optical centre $O$ of the lens. In fact, the ray passing through $O$ is common to the two geometric constructions. The other light rays collected by the lens increase the amount of light reaching $P'$ while being refracted so that they converge at the same image point.
 
 #figure(
-image("../images/image_formation/conjugate_point.png", width: 75%),
+image("../images/image_formation/conjugate_point.png", width: 60%),
 caption: [Schema of the conjugate point construction using the thin lens model.]
 )
 
@@ -318,7 +318,7 @@ Other primary monochromatic aberrations are *coma*, *astigmatism*, *field curvat
 Lenses can also suffer from *chromatic aberration*. Since the refractive index of a material depends on wavelength, the focal length also varies with wavelength. Consequently, different wavelengths can be focused at different positions. This produces *longitudinal chromatic aberration* along the optical axis and *transverse chromatic aberration* in the image plane.
 
 #figure(
-image("../images/image_formation/abberrations.png", width: 65%)
+image("../images/image_formation/abberrations.png", width: 50%)
 )
 
 
@@ -338,7 +338,7 @@ Vignetting can be caused by the physical design of the camera, including the len
 
 
 #figure(
-image("../images/image_formation/vigneting2.png", width: 50%),
+image("../images/image_formation/vigneting2.png", width: 30%),
 caption: [Vignetting effect.]
 )
 
@@ -349,7 +349,7 @@ It is interesting to note that by placing a diaphragm with a hole in corresponde
 the focus F
 
 #figure(
-image("../images/image_formation/telecentric_camera.png", width: 65%),
+image("../images/image_formation/telecentric_camera.png", width: 50%),
 caption: [Telecentric camera setup]
 )
 
@@ -365,7 +365,7 @@ The image of the point M, in fact, does not depend on its depth: this is indeed 
 Light is emitted by the Sun or by other light sources and interacts with the objects in the scene. Part of the light is absorbed by the objects, while another part is scattered and propagates in different directions. Some of these directions point towards the camera sensor and contribute to the formation of the image.
 
 #figure(
-image("../images/image_formation/reflectance.png", width: 70%),
+image("../images/image_formation/reflectance.png", width: 60%),
 caption: [Scattering of light by a surface.]
 )
 
@@ -424,7 +424,7 @@ $ [P] = cases(
 
 ]
 
-It ensures that only light arriving from directions forming an acute angle with the surface normal contributes to the illumination. In MATLAB, this behaviour is obtained automatically because logical values are represented as $1$ and $0$.
+It ensures that only light arriving from directions forming an acute angle with the surface normal contributes to the illumination. 
 
 === Diffuse and Specular Reflection
 
@@ -475,7 +475,7 @@ $ f_s >= 2 f_(max) $
 This ensures that the original signal can be *reconstructed from its samples* without loss of information.
 ]
 
-This limit is theoretical, and in practice, we often sample at a higher rate to account for imperfections in the sampling process and to ensure accurate reconstruction. This is due to the nature of real-world signals and of the reconstruction filters used in the sampling process, which do not have a ideal response and an infinite slope, so we do sample like from 3 to 5 times the Nyquist rate.
+#note[This limit is theoretical, and in practice, we often sample at a higher rate to account for imperfections in the sampling process and to ensure accurate reconstruction. This is due to the nature of real-world signals and of the reconstruction filters used in the sampling process, which do not have a ideal response and an infinite slope, so we do sample like from 3 to 5 times the Nyquist rate.]
 
 An *analog-to-digital converter (ADC)* is a hardware component used to convert a *continuous signal* into a *digital representation*. The ADC first *samples* the continuous signal at discrete time intervals. At each sampling instant, it measures the signal's *amplitude*, producing a sequence of samples that represents the original signal.
 
@@ -489,11 +489,7 @@ $ "levels" = 2^N $
 
 where $N$ is the number of *bits* used in the quantization process.
 
-For example, if *8 bits* are used, there are:
-
-$ 2^8 = 256 $
-
-*discrete levels*. This means that the continuous amplitude values are mapped to one of *256 possible digital levels*. Since the original amplitude is continuous while the digital representation is discrete, this *quantization process introduces an error* called *quantization error*, which affects the accuracy of the digital representation.
+Since the original amplitude is continuous while the digital representation is discrete, this *quantization process introduces an error* called *quantization error*, which affects the accuracy of the digital representation.
 
 When we change the value of the *least significant bit (LSB)*, we change the *spacing between the discrete quantization levels*. A *smaller LSB value* results in *higher resolution*, allowing for a more precise representation of the original signal. Conversely, a *larger LSB value* reduces the resolution and increases the *quantization error*.
 
@@ -506,7 +502,7 @@ A single complex signal can be represented as a combination of *sinusoidal signa
 Slower sinusoidal signals correspond to *lower frequencies*, while faster sinusoidal signals correspond to *higher frequencies*. The slower components generally contain more *energy*, while the faster components contain less energy. We are interested in the *lower-frequency components* because they are important for *image representation*. The higher-frequency components may be less important and can sometimes be *discarded*, depending on the *application* and its requirements.
 
 #figure(
-image("../images/image_formation/frequency.png", width: 60%),
+image("../images/image_formation/frequency.png", width: 40%),
 caption: [Schema of *frequency content*.]
 )
 
@@ -515,7 +511,7 @@ caption: [Schema of *frequency content*.]
 ]
 
 #figure(
-image("../images/image_formation/aliasing.png", width: 50%),
+image("../images/image_formation/aliasing.png", width: 30%),
 caption: [Schema of *aliasing*.]
 )
 
@@ -565,7 +561,7 @@ distinguish them from homogeneous coordinates.
 By simple considerations on the similitude of triangles:
 
 #figure(
-image("../images/image_formation/triangles.png", width: 50%),
+image("../images/image_formation/triangles.png", width: 45%),
 caption: [Schema of the triangles used to derive the pinhole camera model.]
 )
 we arrive at the following relation:
@@ -625,7 +621,7 @@ The matrix P represents the geometric model of the camera and is called *Perspec
 A realistic camera model, describing the transformation from 3D coordinates to pixel coordinates, as well as the perspective transformation,
 
 #figure(
-image("../images/image_formation/generic_camera.png", width: 60%),
+image("../images/image_formation/generic_camera.png", width: 55%),
 caption: [General camera model.]
 )
 
@@ -664,16 +660,7 @@ $ K = mat(delim: "[", f k_u, 0, u_0; 0, f k_v, v_0; 0, 0, 1) $
 *K* is the matrix of intrinsic parameters, while [$I_3$, *0*] encodes the essence of the
 perspective transformation, without any parameters. 
 
-It is obtained when the world
-reference frame coincides with the camera reference frame and the image points are
-expressed in normalized image coordinates, that is:
-
-$ bold(q) = K^(-1) bold(m) $
-
-Note that whereas pixel coordinates are always measurable in the image, to step to 
-normalised image coordinates the matrix of intrinsic parameters is needed.
-
-The most general K includes also the skew angle $theta$ that corresponds to the angle between the u and v axes, that normally is $pi/2$:
+The most general K matrix includes also the skew angle $theta$ that corresponds to the angle between the u and v axes, that normally is $pi/2$:
 
 $ K = mat(delim: "[", f k_u, (-f k_u) / (tan theta), u_0; 0, (f k_v) / (sin theta), v_0; 0, 0, 1) $
 
@@ -691,7 +678,7 @@ Although physically the image plane can only be behind the pinhole, it can ideal
 
 
 #figure(
-image("../images/image_formation/pinhole_imgs.png", width: 70%),
+image("../images/image_formation/pinhole_imgs.png", width: 60%),
 caption: [Schema of the positive and negative images.]
 )
 
@@ -704,14 +691,12 @@ Since digital cameras produce non-inverted images, we will adopt the *positive f
 
 With this convention, the intrinsic parameters satisfy $K_11 < 0$ and $K_22 < 0$.
 
-\
-\
 The *field of view* is the _opening angle_ of the pyramid of vision. The pyramid of vision is the region of space that can be seen by the camera: its vertex is at the *COP (Centre of Projection)*, and it extends outward along the optical axis, encompassing all the points of the world that can be imaged by the camera.
 
 The image plane forms the base of this pyramid, while the COP is its vertex. The distance between the COP and the image plane is the focal length $f$.
 
 #figure(
-image("../images/image_formation/pyramid.png", width: 60%),
+image("../images/image_formation/pyramid.png", width: 45%),
 caption: [Schema of the pyramid of vision.]
 )
 
@@ -742,7 +727,7 @@ In our con#text, we can consider the camera as a rigid body, since its shape and
 Let's attach a reference frame to the camera, called a *body-attached reference frame*. Its position and orientation remain fixed with respect to the camera.
 
 #figure(
-image("../images/image_formation/attached_body.png", width: 40%),
+image("../images/image_formation/attached_body.png", width: 25%),
 caption: [Schematic representation of a body-attached reference frame.]
 )
 
@@ -785,7 +770,7 @@ $ k = i times j $
 The order of the operands is important because reversing the order of a cross product reverses the direction of the resulting vector. These relations ensure that the three unit vectors form a right-handed orthonormal basis.
 
 #figure(
-image("../images/image_formation/r_hand.png", width: 50%),
+image("../images/image_formation/r_hand.png", width: 30%),
 caption: [Right-handed coordinate system.]
 )
 
@@ -800,7 +785,7 @@ $ x = X_0 + x' cos alpha - y' sin alpha $
 $ y = Y_0 + x' sin alpha + y' cos alpha $
 
 #figure(
-  image("../images/image_formation/2d_rt.png", width: 60%),
+  image("../images/image_formation/2d_rt.png", width: 40%),
   caption: [Roto-translation in 2D.],
 )
 
@@ -864,14 +849,14 @@ There are several ways to represent a rotation in three-dimensional space. One c
 - *Yaw* $psi$: rotation about the $z$-axis.
 
 #figure(
-  image("../images/image_formation/aircraft.png", width: 60%),
+  image("../images/image_formation/aircraft.png", width: 40%),
   caption: [Roll, pitch, and yaw angles of an aircraft.],
 )
 
 These angles are widely used in robotics and avionics to describe the orientation, or *attitude*, of a rigid body, such as an aircraft, in three-dimensional space. In the following, we adopt the roll-pitch-yaw convention, with the rotation matrix defined as $R = R_psi R_theta R_phi$.
 
 #figure(
-  image("../images/image_formation/eulero.png", width: 80%),
+  image("../images/image_formation/eulero.png", width: 70%),
   caption: [Euler angles and successive rotations.],
 )
 
@@ -888,7 +873,7 @@ This sequence of three successive rotations allows a rigid body to be oriented i
 Each elementary rotation affects only the two coordinates in the plane perpendicular to its rotation axis, while the coordinate along that axis remains unchanged.
 
 #figure(
-  image("../images/image_formation/3D_axes.png", width: 60%),
+  image("../images/image_formation/3D_axes.png", width: 40%),
   caption: [Roll, pitch, and yaw angles of an aircraft.],
 )
 
@@ -939,22 +924,25 @@ When combining multiple rotations, the order of matrix multiplication is crucial
 
 The notation used compactly describes how to transform the coordinates of a point across different reference frames:
 
-- *Vectors ($p^0, p^1, p^2$)*: The letter $p$ represents a point or vector in space. The superscript indicates the _reference frame_ in which its coordinates are expressed. For instance, $p^2$ indicates the point's coordinates read in frame 2, while $p^1$ indicates the same point's coordinates read in frame 1.
-- *Rotation matrices ($R_2^1, R_1^0, R_2^0$)*: The letter $R$ represents the rotation matrix. The subscript indicates the _source_ frame, while the superscript indicates the _destination_ frame. Consequently, the matrix $R_2^1$ transforms coordinates expressed in frame 2 into coordinates expressed in frame 1.
-- *Transformation equation ($p^1 = R_2^1 p^2$)*: This formula indicates that to calculate the point's coordinates in frame 1 ($p^1$), the rotation matrix $R_2^1$ is multiplied by the original coordinates of the point expressed in frame 2 ($p^2$).
-- *Composition of rotations ($R_2^0 = R_1^0 R_2^1$)*: For rotations with respect to successive frames, the total transformation is obtained via postmultiplication of the matrices. The combined matrix $R_2^0$, which translates a point directly from frame 2 to frame 0, is the product of $R_1^0$ and $R_2^1$. Visually, the inner indices (the superscript $1$ of the right matrix and the subscript $1$ of the left matrix) act as a bridge and cancel out, directly connecting the source frame 2 to the destination frame 0.
+#table(
+  columns: (auto, auto, 1fr),
+  table.hline(),
+  stroke: none,
+  table.header[Concept][Notation][Meaning],
+  table.hline(),
+  [Vectors], [$p^0, p^1, p^2$], [The superscript identifies the reference frame of the coordinates.],
+  table.hline(),
+  [Rotation matrices], [$R_2^1, R_1^0, R_2^0$], [The subscript is the source frame; the superscript is the destination frame.],
+  table.hline(),
+  [Transformation], [$p^1 = R_2^1 p^2$], [Transforms coordinates from frame 2 to frame 1.],
+  table.hline(),
+  [Composition], [$R_2^0 = R_1^0 R_2^1$], [Successive-frame rotations are composed by multiplying the matrices in sequence.],
+  table.hline(),
+)
 
 A complete three-dimensional rotation can be represented by combining the three elementary rotations. With the chosen convention for successive frames, the resulting rotation matrix is obtained by multiplying the individual matrices in the following order:
 
 $ R_(psi theta phi) = R_psi R_theta R_phi $
-
-Expanding the product gives:
-
-$ R_(psi theta phi) = mat(
-  cos theta cos psi, cos psi sin theta sin phi - sin psi cos phi, cos psi sin theta cos phi + sin psi sin phi;
-  cos theta sin psi, sin psi sin theta sin phi + cos psi cos phi, sin psi sin theta cos phi - cos psi sin phi;
-  -sin theta, cos theta sin phi, cos theta cos phi
-) $
 
 ==== Roto-translation in 3D
 
@@ -1101,7 +1089,7 @@ The main coordinate systems introduced are:
   ]
 
 #figure(
-image("../images/image_formation/coordinate_systems.png", width: 100%),
+image("../images/image_formation/coordinate_systems.png", width: 70%),
 caption: [Coordinate systems involved in camera modelling ]
 )
 
@@ -1230,136 +1218,116 @@ The complete implementation can extend the Jacobian to higher-order coefficients
 
 
 == Digital Imaging
+
 In a digital camera, the image plane contains a silicon image sensor based on either *CCD* (Charge-Coupled Device) or *CMOS* (Complementary Metal-Oxide-Semiconductor) technology.
 
-The sensor is an integrated circuit composed of an array of *photosensitive elements*, which receive the light captured by the camera lens. A portion of the incoming light is absorbed or reflected by the optical system dependeing of the surface properties and its refraction index, while the remaining light is transmitted through the lens and reaches the sensor. These elements detect the incoming light and convert the absorbed light energy into *electrical charge*. The amount of accumulated charge is related to the intensity of the incident light.
+The sensor is an integrated circuit composed of an array of *photosensitive elements* that receive the light captured by the camera lens. Part of the incoming light is absorbed or reflected by the optical system, depending on its surface properties and refractive index, while the remaining light reaches the sensor. The photosensitive elements convert the absorbed light energy into *electrical charge*, whose amount depends on the intensity of the incident light and the exposure time.
 
+From a modeling point of view, the sensor provides measurements that software can process as program variables. Through *sampling*, the continuous light distribution of the scene is converted into a discrete representation and stored in memory as a matrix.
 
-From a modeling point of view, the hardware sensor provides measurements that can be represented as program variables, allowing software to process the captured information. The combination of the sensor hardware and the software driver produces a digital image through the process of *sampling*, which converts the continuous light distribution of the scene into a discrete representation.
+The photosensitive elements are arranged in an \(n times m\) array, while the resulting digital image is represented by an \(N times M\) matrix. These dimensions do not necessarily coincide: each image pixel may correspond to a rectangular area on the sensor, called the *pixel footprint*, covering one or more sensor cells. Its effective size is typically on the order of \(10^(-6)\) m.
 
-The overall process starts with the real-world scene being projected onto the image plane. The sensor samples the resulting light distribution, producing a set of discrete measurements that are converted into digital values and stored in memory as a matrix. The resulting digital image can then be displayed or further processed.
+Each matrix element represents a *pixel* (picture element). We denote by \(I(u, v)\) the brightness value of the pixel at column \(u\) and row \(v\). In an 8-bit grayscale image, pixel values range from 0 to 255.
 
-The photosensitive elements are arranged in an $n times m$ array of small rectangular cells. Each cell detects the incident light and contributes a measurement to the digital image. The electrical signals produced by the sensor are read and converted into an $N times M$ matrix of integer values. For example, an 8-bit grayscale image uses values in the range $0$ to $255$, where each matrix element represents a *pixel* (picture element).
+=== CCD Sensors
 
-We denote by $I(u, v)$ the brightness value of the pixel located at column $u$ and row $v$. The sensor array and the digital image do not necessarily have the same dimensions. Consequently, each image pixel corresponds to a rectangular area on the sensor, called the *pixel footprint*, which may cover one or more sensor cells. The size of this footprint is called the *effective pixel size* and is typically on the order of $10^(-6)$ m.
-
-=== CCD sensors
-
-A *CCD* (Charge-Coupled Device) is a type of image sensor in which the electrical charges generated by the photosensitive elements are physically transferred through the sensor to a common output circuit. A CCD sensor uses a *rectangular grid* of electron-collection sites distributed over a thin silicon wafer to measure the amount of light reaching each site.
+A *CCD* (Charge-Coupled Device) is an image sensor in which the electrical charges generated by photosensitive elements are physically transferred through the sensor toward a common output circuit.
 
 #figure(
-image("../images/image_formation/CCD0.png", width: 60%),
-caption: [CCD sensor array.]
+  image("../images/image_formation/CCD0.png", width: 50%),
+  caption: [CCD sensor array.]
 )
 
 ==== CCD Readout Process
 
-The image acquisition process begins when light from the scene is focused onto the CCD sensor. When photons strike the silicon, they generate electron-hole pairs through *photo-conversion*. The electrons are captured in potential wells formed by applying suitable electrical potentials to the gate structures above the silicon. The amount of accumulated charge is proportional to the amount of light received by each photosensitive element during the exposure time $T$.
+When photons strike the silicon, they generate electron-hole pairs through *photo-conversion*. The electrons accumulate in potential wells formed by electrical potentials applied to the sensor gates. The accumulated charge is proportional to the light received during the exposure time \(T\).
 
-Each photosensitive element therefore acts as a small storage well in which the generated electrons accumulate. Brighter regions of the scene produce more electrons and consequently a larger accumulated charge, while darker regions produce less charge.
+Unlike CMOS sensors, CCDs do not normally convert the charge into a voltage independently at each pixel. Instead, the charge packets are progressively *shifted* between neighboring storage elements through *charge coupling*, controlled by clock signals.
 
-The key characteristic of a CCD is that the accumulated charge is not directly converted into a digital value at each photosensitive element. Instead, the charge packets are progressively *shifted* from one storage element to the next until they reach a common output circuit.
-
-The charges are transferred using *charge coupling*, in which the potentials applied to the gate structures are controlled by clock signals. By appropriately manipulating these potentials, charge packets are moved from one site to the next while preserving their separation.
-
-This transfer is performed using *shift registers*. A shift register is a chain of storage elements that moves its stored charge by one position whenever a clock pulse is applied. In a CCD image sensor, the registers provide a controlled path through which the accumulated charges are transferred from the sensor array to the output circuit.
-
-For a typical CCD architecture, the readout proceeds in two stages. First, the charges corresponding to a row of pixels are transferred into the *vertical CCD registers*. Clock pulses then shift these charges downward through the vertical registers until they reach a *horizontal CCD register*. The horizontal register subsequently shifts the charges one position at a time toward the output amplifier.
+The readout typically proceeds in two stages. First, an entire row of charges is transferred into the *vertical CCD registers*, which shift the charges toward a *horizontal CCD register*. The horizontal register then transfers the charges sequentially to the output amplifier.
 
 #figure(
-image("../images/image_formation/CCD.png", width: 60%),
-caption: [CCD readout process.]
+  image("../images/image_formation/CCD.png", width: 50%),
+  caption: [CCD readout process.]
 )
 
-The image is therefore read out one row at a time. Each row is transferred in parallel from the sensor array to the horizontal register, which contains one storage element for each column. The horizontal register then transfers its charges sequentially, one at a time, to the output amplifier. This process is repeated until the entire image has been read out.
-
-The output amplifier converts each transferred charge packet into an electrical voltage. The resulting analog signal is proportional to the amount of charge stored in the corresponding pixel and therefore to the amount of light captured by that pixel. The voltage is then sampled and converted into a digital value by an *analog-to-digital converter (ADC)*.
+The output amplifier converts each charge packet into an analog voltage proportional to the collected charge. An *analog-to-digital converter (ADC)* then converts the voltage into a digital value.
 
 #figure(
-image("../images/image_formation/CCD2.png", width: 45%),
-caption: [CCD pipeline.]
+  image("../images/image_formation/CCD2.png", width: 35%),
+  caption: [CCD pipeline.]
 )
 
-The conversion from the continuous physical signal to a digital image involves two fundamental operations: *sampling* and *quantization*. Sampling discretizes the spatial coordinates by associating measurements with discrete pixels, while quantization maps the measured signal amplitudes to a finite set of discrete intensity values.
+Two fundamental operations produce the digital image: *sampling* discretizes the spatial coordinates, while *quantization* maps the measured signal amplitudes to a finite set of intensity levels. For example, 8-bit quantization provides 256 possible values.
 
-For example, with 8-bit quantization, 256 discrete intensity levels are available. The continuous range of measured signal values is divided into 256 levels, and each pixel is assigned the corresponding digital value. In this way, the continuous light distribution is transformed into a finite matrix of pixels, each containing a discrete numerical value representing the measured brightness.
+CCD sensors can support long exposure times, making them suitable for low-light applications such as astronomy. They typically expose the image simultaneously, allowing *global shutter* operation and avoiding the geometric distortions associated with rolling shutters.
 
-A CCD can be read out repeatedly, for example at around 30 frames per second in video applications, or much more slowly to allow longer *exposure times*. In low-light applications such as astronomy, charge can be accumulated for seconds, minutes, or even hours before being read out, increasing the amount of collected light.
-
-CCD sensors typically acquire the entire image during the exposure rather than exposing different rows at different times. This corresponds to *global shutter* operation and avoids the geometric distortions that can occur with a rolling shutter when imaging moving objects.
-
-In many CCD cameras, the sensor output can be converted into an analog video signal before being passed to a *frame grabber*, which samples the signal and reconstructs the final digital image.
+In some CCD cameras, the sensor output is converted into an analog video signal before a *frame grabber* samples it and reconstructs the digital image.
 
 ==== Interline Transfer CCD
 
-In an *interline transfer CCD*, each column of photosensitive elements is placed next to a *vertical CCD register*. At the end of the exposure, the charge accumulated by each pixel is rapidly transferred to the adjacent register. The image area can then start a new exposure while the previous frame is shifted through the vertical registers to the horizontal register and finally to the output amplifier.
+In an *interline transfer CCD*, each column of photosensitive elements is adjacent to a *vertical CCD register*. At the end of the exposure, the accumulated charges are rapidly transferred into these registers. The image area can then begin a new exposure while the previous frame is read out.
 
-This allows *image acquisition and readout to occur almost simultaneously*, increasing the achievable frame rate. However, the vertical registers occupy part of the sensor area and therefore reduce the fraction of the surface that is directly photosensitive.
+This architecture enables almost simultaneous acquisition and readout, increasing the achievable frame rate. However, the registers occupy part of the sensor surface, reducing the area available for light collection.
 
 ==== Frame Transfer CCD
 
-In a *frame transfer CCD*, the sensor is divided into an *image area* and a light-shielded *storage area*. At the end of the exposure, the entire frame is rapidly transferred from the image area to the storage area. The image area can then begin a new exposure while the previous frame is read from the storage area through the vertical and horizontal registers.
+In a *frame transfer CCD*, the sensor contains an *image area* and a light-shielded *storage area*. At the end of the exposure, the entire frame is rapidly transferred to the storage area, allowing the image area to begin a new exposure while the previous frame is read out.
 
-This architecture allows the image area to use a large fraction of the available surface for light collection, but requires an additional storage area on the sensor.
+This architecture provides a large photosensitive area but requires additional space for storing the frame.
 
 #figure(
-image("../images/image_formation/CCD3.png", width: 80%),
-caption: [CCD frame transfer.]
+  image("../images/image_formation/CCD3.png", width: 60%),
+  caption: [CCD frame transfer.]
 )
 
 ==== Color CCD Cameras
 
-Consumer-grade color CCD cameras can use a single CCD sensor in which different photosensitive elements are made sensitive to red, green, and blue light through color filters. A common arrangement is the *Bayer pattern*, consisting of $2 times 2$ blocks containing two green, one red, and one blue filter. The resulting color image is reconstructed from the measurements acquired by the different filtered pixels.
+Color CCD cameras can use a single sensor covered by color filters. A common arrangement is the *Bayer pattern*, consisting of \(2 times 2\) blocks with two green filters, one red filter, and one blue filter. Since each filtered pixel measures only one color component, the full-color image must be reconstructed.
 
-For higher color quality and spatial resolution, *3-CCD cameras* use a beam splitter to divide the incoming light into three color channels. Each channel is directed to a separate CCD through an appropriate color filter, allowing the red, green, and blue components to be acquired independently. The three channels can then be digitized separately as an RGB signal or combined into a composite video signal, such as *NTSC*, or another video format.
+Alternatively, *3-CCD cameras* use a beam splitter to separate the incoming light into red, green, and blue channels, each directed toward a dedicated CCD sensor. The three channels are then combined to produce a color image or video signal.
 
-The fundamental characteristic of a CCD is therefore the *sequential transfer of accumulated charge*: the sensor first converts incident light into electrical charge, stores the charge during the exposure, and then shifts the charge through the CCD registers toward a common output amplifier, where it is converted into a voltage and subsequently digitized by the ADC.
-
+The fundamental characteristic of a CCD is the *sequential transfer of accumulated charge* toward a common output amplifier, followed by analog-to-digital conversion.
 
 === CMOS Image Sensor
 
-A *CMOS* (Complementary Metal-Oxide-Semiconductor) image sensor is a type of digital image sensor in which each photosensitive pixel converts incident light into an electrical signal and can be read *independently*.
+A *CMOS* (Complementary Metal-Oxide-Semiconductor) image sensor is a digital image sensor in which each photosensitive pixel contains circuitry that allows its signal to be converted and read locally.
 
 #figure(
-image("../images/image_formation/CMOS.png", width: 80%),
-caption: [CMOS image sensor.]
+  image("../images/image_formation/CMOS.png", width: 50%),
+  caption: [CMOS image sensor.]
 )
 
-The image acquisition process begins when light from the scene is focused onto the CMOS sensor. The sensor consists of a *rectangular array* of millions of pixels, each containing a photodiode and additional transistor circuitry. When photons strike the photodiode, they generate electron-hole pairs in the silicon, and the resulting electrons accumulate during the exposure. The amount of accumulated charge is proportional to the amount of light reaching the pixel.
+A CMOS sensor consists of a rectangular array of pixels, each typically containing a photodiode and additional transistors. When photons strike the photodiode, they generate electron-hole pairs, and the resulting charge accumulates during the exposure.
 
-Unlike a CCD, where the accumulated charge is sequentially transferred through the sensor toward a common output amplifier, a CMOS sensor typically performs the charge-to-voltage conversion locally at the pixel. The transistors associated with each pixel allow the stored charge to be converted into a voltage and the pixel to be addressed directly through the sensor's row and column circuitry.
+Unlike a CCD, which transfers charge through the sensor toward a common output, a CMOS sensor typically converts the charge into a voltage locally at each pixel. This architecture is known as an *Active Pixel Sensor (APS)*.
 
-This architecture is commonly referred to as an *Active Pixel Sensor (APS)*. In an APS, each pixel contains a photodiode together with active transistor circuitry that performs functions such as charge-to-voltage conversion, pixel selection, and signal buffering. The pixels can therefore be accessed individually rather than having their charges physically shifted through the entire sensor.
+==== CMOS Readout Process
 
-The readout operates similarly to a matrix. A particular row is selected by the row-selection circuitry, and the signals from the pixels in that row are transferred to the corresponding *column circuits*. Column amplifiers can then amplify and condition the analog signals before they are sampled and converted into digital values by an *analog-to-digital converter (ADC)*. Modern CMOS sensors can integrate the ADCs and additional signal-processing circuitry directly on the sensor chip, although the exact architecture varies between sensor designs.
+The readout operates similarly to a matrix. The row-selection circuitry activates a particular row, and the signals are transferred to the corresponding *column circuits*. These circuits amplify and condition the signals before they are sampled and converted into digital values by an *analog-to-digital converter (ADC)*. Modern sensors may integrate the ADCs and additional processing circuitry directly onto the sensor chip.
 
 #figure(
-image("../images/image_formation/CMOS2.png", width: 100%),
-caption: [Typical CMOS image sensor readout.]
+  image("../images/image_formation/CMOS2.png", width: 65%),
+  caption: [Typical CMOS image sensor readout.]
 )
 
-The main advantage of this architecture is that it enables *parallel and selective readout*. Multiple columns can be processed simultaneously, and specific regions of the sensor can be addressed without necessarily reading the entire image. This allows CMOS sensors to achieve high readout speeds and makes them particularly suitable for applications requiring high frame rates.
+The main advantage of CMOS architecture is *selective and parallel readout*. Multiple columns can be processed simultaneously, and specific regions of the sensor can be accessed without necessarily reading the entire image. Local conversion and on-chip integration also help reduce power consumption and system complexity.
 
-The local conversion and amplification of the pixel signals also avoid the need to transfer charge across the entire sensor before measurement. In combination with the high degree of on-chip integration, this can reduce power consumption and allow additional circuitry for timing control, amplification, analog-to-digital conversion, and signal processing to be incorporated directly into the sensor.
+==== CMOS Shutter Types
 
-In many CMOS sensors, pixels are read sequentially by rows. When successive rows are exposed and read at slightly different times, the sensor operates with a *rolling shutter*. As a result, rapidly moving objects or a moving camera can produce geometric distortions because different parts of the image correspond to different exposure times. Some CMOS sensors instead employ a *global shutter*, in which all pixels begin and end their exposure simultaneously, avoiding this type of distortion.
+Many CMOS sensors use a *rolling shutter*, in which successive rows are exposed or read at slightly different times. Consequently, moving objects or a moving camera can produce geometric distortions because different image regions correspond to different exposure times.
 
-After conversion to digital form, the image data can undergo further processing. Typical operations include *noise reduction*, color reconstruction from filtered pixels, dynamic-range processing, and other image corrections. In a color CMOS camera using a Bayer pattern, each pixel generally measures only one color component, so *demosaicing* is required to reconstruct a full-color RGB image.
+Other CMOS sensors implement a *global shutter*, in which all pixels begin and end their exposure simultaneously, avoiding these distortions.
 
-The resulting digital image can then be stored, displayed, or transmitted in an appropriate format. Depending on the camera architecture, the sensor may also perform part of the signal processing internally before the data are passed to the camera processor.
+==== Color Reconstruction and Image Processing
 
-The high level of integration of CMOS sensors makes it possible to combine the photodetector, pixel-level transistors, row and column circuitry, amplifiers, ADCs, timing circuits, and other processing components on a relatively compact chip. This contributes to the low power consumption, high operating speed, small size, and low system cost that have made CMOS sensors dominant in applications such as smartphones, digital cameras, machine vision, automotive imaging, and high-speed industrial systems.
-
-#note[Thus, the fundamental difference is that a CCD transfers charge through the sensor toward a common output, whereas a CMOS sensor uses locally addressed pixel circuitry to convert and read the signals. This enables selective and highly parallel readout, high operating speeds, and low power consumption]
-
-This diagram compares two main architectures for CMOS image sensors, focusing on the light path and sensitivity
+In color CMOS cameras using
 #figure(
-image("../images/image_formation/fotodiodi.png", width: 90%),
+image("../images/image_formation/fotodiodi.png", width: 65%),
 caption: [Comparison of front-side and back-side illuminated CMOS image sensor architectures.]
 
 )
-#scale(x: 85%, y: 85%)[
-  #table(
+#table(
 columns: (1.2fr, 2fr, 2fr),
 align: (left, left, left),
 stroke: none,
@@ -1393,97 +1361,65 @@ table.hline(start: 0, end: 3, y: 5, stroke: 0.8pt),
 • Higher production costs.\ 
 • Greater risk of crosstalk between adjacent pixels.],
 )
-]
 
-=== Shatttering Issue
-The term *“shattering issue”* (a problem involving fragmentation or breakage) when referring to CCD sensors can have different meanings depending on the con#text, since image sensors do not literally shatter on their own unless they are subjected to a strong physical impact.
+=== Shutter Distortion
 
-The three main interpretations of this issue in photography and electronics are discussed below:
+The term *rolling shutter distortion* refers to image artifacts caused by capturing different rows of an image at different times. This can produce bent vertical lines or a *jello effect* when imaging fast-moving objects or moving the camera.
 
-In the terminology used by videographers and photographers, *Rolling Shutter Distortion (Jello Effect)* or *shattering* or image breakage is sometimes confused with or associated with shutter-related artifacts:
+CCD sensors traditionally use *global shutter* operation, capturing the entire image simultaneously. Many CMOS sensors use a *rolling shutter*, although global-shutter CMOS sensors are also available.
 
-- *The advantage of CCDs:* CCD sensors almost always use a *global shutter*. This means that the entire sensor captures the image at exactly the same instant.
-- *The problem:* In contrast, CMOS sensors often read the image line by line (*rolling shutter*), causing noticeable distortions (the so-called *“jello effect”* or vertical lines that appear to bend or break) when capturing fast-moving subjects. In this con#text, CCD sensors do not suffer from this type of image “shattering”, which is why they were traditionally preferred for scientific cameras and applications involving fast motion.
+=== HDR (High Dynamic Range)
 
+Image sensors have a limited *dynamic range*, defined as the ratio between the maximum and minimum measurable light intensities. When a scene contains both bright and dark regions, details may be lost through overexposure or underexposure.
 
-=== HDR
-
-When taking a picture, the sensor captures a limited range of light intensities. If a scene contains both very bright and very dark regions, details may be lost in the highlights or shadows, resulting in overexposure or underexposure.
+*High Dynamic Range (HDR)* imaging extends the range of intensities represented in an image through multiple exposures or specialized sensor architectures.
 
 #figure(
-
-image("../images/image_formation/exposure.png", width: 80%),
-
-caption: [Exposure levels in photography.]
-
+  image("../images/image_formation/exposure.png", width: 80%),
+  caption: [Exposure levels in photography.]
 )
-
-Most imaging sensors have a limited *dynamic range*, defined as the ratio between the maximum and minimum light intensities that can be captured.
-
-*High Dynamic Range (HDR) imaging* addresses this limitation by combining information acquired at different exposure levels or by using sensor architectures specifically designed to capture a wider range of intensities.
 
 ==== Multiple-Exposure HDR
 
-A common approach to HDR imaging is to combine multiple exposures of the same scene. Typically, a short exposure preserves details in bright regions, while a long exposure captures details in dark regions. The resulting images are then merged to obtain a wider dynamic range.
+Multiple-exposure HDR combines images captured at different exposure times. Short exposures preserve details in bright regions, while long exposures capture details in dark regions. The images are merged to produce a wider dynamic range.
 
 #figure(
-
-block(width: 70%, height: 5cm, clip: true)[
-
-#move(dy: -1cm)[
-
-#image("../images/image_formation/dual_exposure.png", width: 100%)
-
-]
-
-],
-
-caption: [Exposure fusion in HDR imaging.]
-
+  image("../images/image_formation/dual_exposure.png", width: 50%),
+  caption: [Exposure fusion in HDR imaging.]
 )
 
-The exposures must be taken close enough in time for the scene to be considered static. In dynamic scenes, motion between exposures can produce artifacts. Specialized sensors can instead capture multiple exposures simultaneously, reducing or eliminating this limitation.
+The main limitation is motion between exposures, which can introduce artifacts. Specialized sensors can capture multiple exposure levels simultaneously to reduce this problem.
 
-==== Single Exposure
+==== Single-Exposure HDR
 
-Single-exposure HDR techniques allow a high-dynamic-range image to be obtained from a single exposure. This is possible because CMOS sensors can perform a certain amount of processing directly at the pixel level.
+Single-exposure HDR captures a wide range of intensities from a single exposure, using specialized pixel readout and processing techniques.
 
-During the exposure, each pixel can be read multiple times at different integration levels. The resulting measurements can then be combined to estimate a single pixel value covering a wider range of intensities.
+The resulting measurements must be mapped to a finite digital range. A *linear mapping* distributes digital values uniformly across the input range, but may provide insufficient precision for dark regions.
 
-A challenge arises when the resulting values have a greater dynamic range than the sensor's readout circuitry can represent directly. The captured dynamic range must therefore be mapped to the available digital representation. With a linear mapping, the values are uniformly distributed over the available n-bit digital range. This is simple to implement, but may provide insufficient resolution for low-intensity regions when the dynamic range is very large.
-
-Alternatively, a logarithmic or linear-logarithmic mapping can be used to compress the dynamic range. In this case, more digital resolution is allocated to lower intensities, while larger intensity intervals are represented with progressively larger steps. Such mappings are particularly suitable for signals spanning a wide dynamic range and can be efficiently implemented in hardware.
+Alternatively, *logarithmic* or *linear-logarithmic mapping* compresses the dynamic range, allowing a wider range of intensities to be represented with limited digital precision.
 
 #figure(
-
-image("../images/image_formation/singleExposureCompression.png", width: 60%),
-
-caption: [Single-exposure HDR imaging.]
-
+  image("../images/image_formation/singleExposureCompression.png", width: 45%),
+  caption: [Single-exposure HDR imaging.]
 )
-
 
 ==== Dual-Gain Sensors
 
-Another hardware-based approach is the *dual-gain sensor*, in which each pixel is read using two different gain settings.
-
-The *low-gain* readout provides a larger capacity for bright signals and therefore preserves details in highly illuminated regions. The *high-gain* readout provides greater sensitivity to weak signals and improves the representation of dark regions.
-
-The two measurements can then be combined to produce a single HDR image with an extended dynamic range.
+A *dual-gain sensor* reads each pixel using two gain settings. *Low gain* preserves details in bright regions by providing greater signal capacity, while *high gain* improves sensitivity to weak signals in dark regions. Combining both measurements produces an image with an extended dynamic range.
 
 ==== Photon Counting
 
-Photon counting provides another hardware-based approach to extending the dynamic range. Instead of continuously accumulating charge until the pixel saturates, each pixel counts the incident photons and can be reset when its capacity is reached.
+*Photon counting* extends the measurable range by counting incoming photons rather than relying exclusively on a single charge-accumulation cycle.
 
-Through photon refilling, the pixel can continue accumulating photons after reaching saturation. The number of saturation events can therefore be used to extend the measurable range beyond the physical capacity of a single accumulation cycle.
+When a pixel reaches its capacity, its accumulated charge can be recorded and the pixel reset to continue counting. The total measurement can combine complete accumulation cycles with the final partial cycle.
 
-A partial accumulation can also be used to account for the charge collected at the moment of saturation. For example, the accumulated photon count can be represented as
+For example, the accumulated signal can be represented conceptually as
 
-$ 2n + 0.5m $
+\(2n + 0.5m\)
 
-where $n$ represents the number of complete accumulation cycles and $m$ represents the number of partial accumulation cycles.
+where \(n\) represents the number of complete accumulation cycles and \(m\) represents the contribution from a partial cycle.
 
-These operations are performed directly by the sensor and are therefore transparent to the user.
+This technique can extend the measurable dynamic range beyond the capacity of a single accumulation cycle, provided the sensor supports photon counting or equivalent charge-counting circuitry.
 
 == Cameras
 
@@ -1504,7 +1440,7 @@ In general, both $E$ and $q$ depend on the light wavelength $lambda$, and $E$ an
 The output amplifier of the CCD transforms the charge collected at each site into a measurable voltage. In most cameras, this voltage is then transformed into a low-pass-filtered (generally a mean) video signal by the camera electronics with a magnitude proportional to $I$.
 The analog image can be once again transformed into a digital one using a frame grabber that spatially samples the video signal and quantizes the brightness value at each image point or pixel (from picture element).
 #figure(
-	image("../images/image_formation/quantumEfficiency.png",width: 50%),caption: [quantum efficiency of Hubble camera 2]
+	image("../images/image_formation/quantumEfficiency.png",width: 40%),caption: [quantum efficiency of Hubble camera 2]
 )
 In addition to this, we can create a diagram that shows us the relation between the amount of energy incoming into the device (independently of the wavelength) and the "amount" of signal coming out of the device, the so-called *in/out diagram*. 
 Of course, we ideally want it to be linear.
@@ -1521,19 +1457,19 @@ G, B
 )
 $
 
+The idea of a Bayer filter is to *filter the different RGB wavelengths* using a mosaic of color filters, so that each photosensitive element measures only one color component. The higher number of green elements reflects the greater sensitivity of the human visual system to luminance information.
+
 #figure(
-image("../images/image_formation/bayern_filter.png", width: 50%),
+image("../images/image_formation/bayern_filter.png", width: 40%),
 caption: [Bayer filter pattern.]
 )
-
-The idea of a Bayer filter is to *filter the different RGB wavelengths* using a mosaic of color filters, so that each photosensitive element measures only one color component. The higher number of green elements reflects the greater sensitivity of the human visual system to luminance information.
 
 Since each sensor element measures only one color component, the other two components are missing at each pixel. In fact we are sub-sampling the color information. These missing values must be estimated from neighboring pixels using a process called *demosaicing*, which interpolates the missing color components based on the surrounding pixels.
 
 After demosaicing, the three estimated color components are combined to produce a full RGB image, where each pixel is represented by three values corresponding to the red, green, and blue channels.
 
 #figure(
-image("../images/image_formation/interplation.png", width: 100%),
+image("../images/image_formation/interplation.png", width: 80%),
 caption: [Comparison of a Bayer-filtered image and the result of demosaicing.]
 )
 
@@ -1555,7 +1491,7 @@ The main disadvantage is the increased complexity, size, and cost of the optical
 And the costs of such a system are significantly higher than those of a single-sensor Bayer-filter camera, making it less common in consumer applications. However, 3-CCD cameras are still used in professional video and broadcast applications where color fidelity is critical.
 
 #figure(
-image("../images/image_formation/3CCD.png", width: 60%),
+image("../images/image_formation/3CCD.png", width: 40%),
 caption: [3-CCD filter vs Bayer filter.]
 )
 
@@ -1566,7 +1502,7 @@ It is obvious that the 3-CCD system is more complex and expensive, but this does
 Three different layers of sensors are stacked on top of each other, with each layer sensitive to a different range of wavelengths (red, green, or blue). This allows for full-color capture at each pixel location without the need for demosaicing. Stacked sensors can provide high color fidelity and resolution, but they can be more complex and expensive to manufacture compared to traditional single-layer sensors with color filter arrays.
 
 #figure(
-image("../images/image_formation/foveon.png", width: 60%),
+image("../images/image_formation/foveon.png", width: 50%),
 caption: [Foveon sensor structure vs. Bayer filter.]
 )
 
@@ -1591,7 +1527,7 @@ where $c$ is the speed of light and $t$ is the round-trip travel time. The facto
 In practice, most consumer ToF cameras use *Amplitude-Modulated Continuous-Wave (AMCW) ToF*. Instead of measuring the extremely short travel time of an individual pulse directly, the intensity of the emitted infrared light is periodically modulated. The sensor detects the reflected signal and estimates its *phase shift* relative to the emitted signal. This phase difference is related to the time delay and therefore to the distance of the object. The result is a *depth map*, in which each pixel contains an estimated distance from the camera.
 
 #figure(
-image("../images/image_formation/tof.png", width: 50%),
+image("../images/image_formation/tof.png", width: 30%),
 caption: [Time-of-Flight (ToF) camera.]
 )
 
@@ -1620,7 +1556,7 @@ ToF cameras are used in applications such as object detection and tracking, gest
 === Kinect Cameras
 
 #figure(
-image("../images/image_formation/kinect.png", width: 50%),
+image("../images/image_formation/kinect.png", width: 30%),
 caption: [Kinect 1, 2 , and Azure Kinect.]
 )
 
@@ -1631,11 +1567,11 @@ The *Kinect 2* instead uses a *Time-of-Flight (ToF)* sensor. It emits modulated 
 The *Azure Kinect* also uses *Time-of-Flight (ToF)* technology for depth sensing. It combines the depth sensor with RGB cameras and other sensors, providing a more advanced RGB-D imaging system designed for applications such as robotics, computer vision, and human tracking.
 
 #figure(
-image("../images/image_formation/azure_k1.png", width: 50%),
+image("../images/image_formation/azure_k1.png", width: 40%),
 )
 
 #figure(
-image("../images/image_formation/azure_k2.png", width: 50%),
+image("../images/image_formation/azure_k2.png", width: 40%),
 caption: [Azure Kinect.]
 )
 
@@ -1908,11 +1844,11 @@ $ "RMSE" = sqrt((1/n) sum_(i=1)^n e_i^2) $
 A smaller re-projection error indicates that the estimated camera model better fits the observed correspondences. Ideally, the error would be zero, although measurement noise and model inaccuracies generally prevent this in practice.
 
 #figure(
-  image("../images/image_formation/re-projectioon.png", width: 80%),
+  image("../images/image_formation/re-projectioon.png", width: 65%),
 )
 
 #figure(
-  image("../images/image_formation/re-rprojection2.png", width: 80%),
+  image("../images/image_formation/re-rprojection2.png", width: 45%),
   caption: [Re-projection error.]
 )
 
@@ -1931,11 +1867,10 @@ Unlike the initial linear DLT estimation, this refinement directly optimizes the
 #figure(
   grid(
     columns: 2,
-    gutter: 1em,
-    image("../images/image_formation/re-rprojection2.png", width: 100%),
-    image("../images/image_formation/re-projection3.png", width: 100%),
-    image("../images/image_formation/re-projection4.png", width: 100%),
-    image("../images/image_formation/re-projection5.png", width: 100%),
+    image("../images/image_formation/re-rprojection2.png", width: 80%),
+    image("../images/image_formation/re-projection3.png", width: 80%),
+    image("../images/image_formation/re-projection4.png", width: 80%),
+    image("../images/image_formation/re-projection5.png", width: 80%),
   ),
   caption: [Camera calibration and re-projection illustrations.]
 )
@@ -1975,7 +1910,7 @@ The algorithm uses multiple views of the same planar grid. Although the grid rem
 )
 
 #figure(
-  image("../images/image_formation/zhang2.png", width: 50%),
+  image("../images/image_formation/zhang2.png", width: 40%),
   caption: [Zhang's algorithm for camera calibration.]
 )
 
@@ -1986,7 +1921,7 @@ As in DLT, we begin with the perspective projection equation, neglecting lens di
 We begin by establishing that the map between a plane $Pi$ in object space and its perspective image is a homography, as can be easily verified by choosing the world coordinate system so that the plane $Pi$ has equation Z = 0:
 
 #figure(
-  image("../images/image_formation/Z_map.png", width: 60%),
+  image("../images/image_formation/Z_map.png", width: 50%),
   caption: [Mapping a planar surface to its perspective image through a homography.]
 )
 
@@ -2205,7 +2140,7 @@ The complete calibration procedure can be summarized as follows:
 Each view has its own homography and extrinsic parameters, but all views share the same intrinsic matrix $K$. Using multiple views with diverse orientations and positions provides stronger constraints and generally improves calibration accuracy.
 
 #figure(
-  image("../images/image_formation/type_of_t.png", width: 100%),
+  image("../images/image_formation/type_of_t.png", width: 80%),
   caption: [Type of 2D transformations.]
 )
 
@@ -2237,7 +2172,7 @@ $
 $
 
 #figure(
-  image("../images/image_formation/projecttive.png", width: 50%),
+  image("../images/image_formation/projecttive.png", width: 40%),
   caption: [Example of projective transformation.]
 )
 
@@ -2253,7 +2188,7 @@ The DLT can be used to solve this problem, but is suboptimal.
 
 We want to study algebraic solutions to the problem:
 #figure(
-  image("../images/image_formation/c_local.png", width: 100%),
+  image("../images/image_formation/c_local.png", width: 70%),
   caption: [Camera localization problem.]
 )
 
@@ -2261,19 +2196,19 @@ How many point are needed to solve the problem?
 - 1 Point: infinite solutions
 
   #figure(
-    image("../images/image_formation/point1.png", width: 100%),
+    image("../images/image_formation/point1.png", width: 80%),
     caption: [1 point: infinite solutions.]
   )
 - 2 Points: infinitly many solutions, but these are bounded
 
   #figure(
-    image("../images/image_formation/point2.png", width: 100%),
+    image("../images/image_formation/point2.png", width: 80%),
     caption: [1 point: infinite solutions.]
   )
 - 3 Points: finite number of solutions, but can be up to 4
 
   #figure(
-    image("../images/image_formation/point3.png", width: 100%),
+    image("../images/image_formation/point3.png", width: 80%),
     caption: [1 point: infinite solutions.]
   )
 
@@ -2285,10 +2220,6 @@ How many point are needed to solve the problem?
   + Successively eliminate two of the unknown 3-DOFs (angles) algebraically and arrive at a *quartic polynomial equation.*
 
   Outperforms previous methods in terms of speed, accuracy, and robustness to close-to-singular cases.
-#figure(
-    image("../images/image_formation/p3p.png", width: 70%),
-    caption: [P3P problem: 3 points in 3D space and their projections in the image plane.]
-  )
 
 - 4 Points: unique solution, if the points are in general position (not coplanar).
 
@@ -2305,7 +2236,7 @@ How many point are needed to solve the problem?
 RANSAC (Random Sample Consensus) is an iterative, non-deterministic algorithm used to estimate model parameters from data containing inliers (consistent with the model, possibly affected by noise) and outliers (inconsistent data). It repeatedly selects random subsets of observations to estimate the model and identifies the inliers that best fit it. By reducing the influence of outliers, RANSAC provides robust estimates, with the probability of finding a good solution increasing with the number of iterations.
 
   #figure(
-    image("../images/image_formation/RANSAC.png", width: 100%)
+    image("../images/image_formation/RANSAC.png", width: 60%)
     )
 
 RANSAC iteratively estimates a model from data containing both inliers and outliers by repeating the following steps:
@@ -2316,5 +2247,5 @@ RANSAC iteratively estimates a model from data containing both inliers and outli
 The process is repeated for a fixed number of iterations, aiming to find the model that best fits the largest consensus set, using least squares estimation or other optimization techniques.
 
 #figure(
-    image("../images/image_formation/RANSAC2.png", width: 70%)
+    image("../images/image_formation/RANSAC2.png", width: 60%)
     )
