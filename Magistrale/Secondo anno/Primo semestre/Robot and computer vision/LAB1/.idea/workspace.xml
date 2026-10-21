@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="3e7330cd-e1d5-4da2-a644-a1865fc3c5cf" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/../Computer_robot_vision.pdf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Computer_robot_vision.typ" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../chapters/Image Formation.typ" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../images/image_formation/2d_rt.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../images/image_formation/2d_rt2.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../images/image_formation/3CCD.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../images/image_formation/3D_axes.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../images/image_formation/CCD.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../images/image_formation/CCD0.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../images/image_formation/CCD2.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../images/image_formation/CCD3.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../images/image_formation/CMOS.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../images/image_formation/CMOS2.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../images/image_formation/RANSAC.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../images/image_formation/RANSAC2.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../images/image_formation/Z_map.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../images/image_formation/abberrations.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../images/image_formation/aircraft.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../images/image_formation/aliasing.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../images/image_formation/attached_body.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../images/image_formation/azure_k1.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../images/image_formation/azure_k2.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../images/image_formation/bayern_filter.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../images/image_formation/c_local.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../images/image_formation/conjugate_point.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../images/image_formation/coordinate_systems.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../images/image_formation/dual_exposure.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../images/image_formation/eulero.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../images/image_formation/exposure.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../images/image_formation/fotodiodi.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../images/image_formation/foveon.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../images/image_formation/frequency.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../images/image_formation/generic_camera.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../images/image_formation/interplation.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../images/image_formation/kinect.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../images/image_formation/line_plane_points.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../images/image_formation/optical_axis.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../images/image_formation/orthographic_projection.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../images/image_formation/p3p.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../images/image_formation/pinhole.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../images/image_formation/pinhole2.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../images/image_formation/pinhole_camera.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../images/image_formation/pinhole_imgs.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../images/image_formation/point1.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../images/image_formation/point2.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../images/image_formation/point3.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../images/image_formation/projection.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../images/image_formation/projection2.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../images/image_formation/projecttive.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../images/image_formation/pyramid.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../images/image_formation/quantumEfficiency.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../images/image_formation/r_hand.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../images/image_formation/railway.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../images/image_formation/re-projection3.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../images/image_formation/re-projection4.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../images/image_formation/re-projection5.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../images/image_formation/re-projectioon.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../images/image_formation/re-rprojection2.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../images/image_formation/reflectance.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../images/image_formation/singleExposureCompression.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../images/image_formation/snell.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../images/image_formation/telecentric_camera.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../images/image_formation/thin_lense.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../images/image_formation/tof.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../images/image_formation/triangles.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../images/image_formation/type_of_t.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../images/image_formation/vigneting.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../images/image_formation/vigneting2.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../images/image_formation/virtual.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../images/image_formation/weak_perspective.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../images/image_formation/zhang.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../images/image_formation/zhang2.png" beforeDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/../../../../.." />
+  </component>
+  <component name="ProjectColorInfo"><![CDATA[{
+  "associatedIndex": 4,
+  "fromUser": false
+}]]></component>
+  <component name="ProjectId" id="3L123Rw3WiZhFr5Ocl8PFqublfv" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "codeWithMe.voiceChat.enabledByDefault": "false",
+    "git-widget-placeholder": "main",
+    "last_opened_file_path": "/home/teo/Documents/Appunti/Magistrale/Secondo anno/Primo semestre/Robot and computer vision/LAB/LAB1",
+    "python.packages.toolwindow.project.migrated.to.right.top.v2": "true"
+  }
+}]]></component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-python-sdk-eff1e8def5f5-5bd6d13a2a75-com.jetbrains.pycharm.pro.sharedIndexes.bundled-PY-262.10315.174" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="3e7330cd-e1d5-4da2-a644-a1865fc3c5cf" name="Changes" comment="" />
+      <created>1792607053759</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1792607053759</updated>
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+</project>
