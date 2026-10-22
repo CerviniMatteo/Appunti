@@ -95,13 +95,19 @@
   )
 
 #figure(
+        image("godzilla_chromakey/output/mask_final.png", width: 100%),
+      caption: "Maschera"
+  )
+
+
+#figure(
       image("godzilla_chromakey/output/segmented_im1.png", width: 100%),
-    caption: "Immagine 1 segmnentata"
+    caption: "Immagine 1 segmentata"
 )
 
 #figure(
       image("godzilla_chromakey/output/segmented_im2.png", width: 100%),
-    caption: "Immagine 2 segmnentata"
+    caption: "Immagine 2 segmentata"
 )
 
 #figure(

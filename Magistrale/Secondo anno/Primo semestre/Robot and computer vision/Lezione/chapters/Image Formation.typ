@@ -286,7 +286,7 @@ Real lenses are not perfect and can introduce *optical aberrations*, causing ray
 
 For a non-thin lens, there is no single physical point that can be considered its optical center. Instead, two *nodal points*, a front and a rear one, characterize its optical behaviour. A ray directed toward the front nodal point emerges from the rear nodal point with the same angle relative to the optical axis. For a thin lens, the two nodal points approximately coincide with the optical centre $O$.
 
-]k
+]
 
 === Thick Lenses
 
@@ -1225,9 +1225,9 @@ The sensor is an integrated circuit composed of an array of *photosensitive elem
 
 From a modeling point of view, the sensor provides measurements that software can process as program variables. Through *sampling*, the continuous light distribution of the scene is converted into a discrete representation and stored in memory as a matrix.
 
-The photosensitive elements are arranged in an \(n times m\) array, while the resulting digital image is represented by an \(N times M\) matrix. These dimensions do not necessarily coincide: each image pixel may correspond to a rectangular area on the sensor, called the *pixel footprint*, covering one or more sensor cells. Its effective size is typically on the order of \(10^(-6)\) m.
+The photosensitive elements are arranged in an $n times m$ array, while the resulting digital image is represented by an $N times M$ matrix. These dimensions do not necessarily coincide: each image pixel may correspond to a rectangular area on the sensor, called the *pixel footprint*, covering one or more sensor cells. Its effective size is typically on the order of $10^(-6)$ m.
 
-Each matrix element represents a *pixel* (picture element). We denote by \(I(u, v)\) the brightness value of the pixel at column \(u\) and row \(v\). In an 8-bit grayscale image, pixel values range from 0 to 255.
+Each matrix element represents a *pixel* (picture element). We denote by $I(u, v)$ the brightness value of the pixel at column $u$ and row $v$. In an 8-bit grayscale image, pixel values range from 0 to 255.
 
 === CCD Sensors
 
@@ -1240,7 +1240,7 @@ A *CCD* (Charge-Coupled Device) is an image sensor in which the electrical charg
 
 ==== CCD Readout Process
 
-When photons strike the silicon, they generate electron-hole pairs through *photo-conversion*. The electrons accumulate in potential wells formed by electrical potentials applied to the sensor gates. The accumulated charge is proportional to the light received during the exposure time \(T\).
+When photons strike the silicon, they generate electron-hole pairs through *photo-conversion*. The electrons accumulate in potential wells formed by electrical potentials applied to the sensor gates. The accumulated charge is proportional to the light received during the exposure time $T$.
 
 Unlike CMOS sensors, CCDs do not normally convert the charge into a voltage independently at each pixel. Instead, the charge packets are progressively *shifted* between neighboring storage elements through *charge coupling*, controlled by clock signals.
 
@@ -1283,7 +1283,7 @@ This architecture provides a large photosensitive area but requires additional s
 
 ==== Color CCD Cameras
 
-Color CCD cameras can use a single sensor covered by color filters. A common arrangement is the *Bayer pattern*, consisting of \(2 times 2\) blocks with two green filters, one red filter, and one blue filter. Since each filtered pixel measures only one color component, the full-color image must be reconstructed.
+Color CCD cameras can use a single sensor covered by color filters. A common arrangement is the *Bayer pattern*, consisting of $2 times 2$ blocks with two green filters, one red filter, and one blue filter. Since each filtered pixel measures only one color component, the full-color image must be reconstructed.
 
 Alternatively, *3-CCD cameras* use a beam splitter to separate the incoming light into red, green, and blue channels, each directed toward a dedicated CCD sensor. The three channels are then combined to produce a color image or video signal.
 
@@ -1415,9 +1415,9 @@ When a pixel reaches its capacity, its accumulated charge can be recorded and th
 
 For example, the accumulated signal can be represented conceptually as
 
-\(2n + 0.5m\)
+$2n + 0.5m$
 
-where \(n\) represents the number of complete accumulation cycles and \(m\) represents the contribution from a partial cycle.
+where $n$ represents the number of complete accumulation cycles and $m$ represents the contribution from a partial cycle.
 
 This technique can extend the measurable dynamic range beyond the capacity of a single accumulation cycle, provided the sensor supports photon counting or equivalent charge-counting circuitry.
 
@@ -2036,96 +2036,108 @@ As with general DLT, coordinate normalization is recommended to improve numerica
 
 The homography can be decomposed into the intrinsic matrix and the first two columns of the rotation matrix, together with the translation vector:
 
-$ mat(
-  h_11, h_12, h_13;
-  h_21, h_22, h_23;
-  h_31, h_32, h_33
-)
-=
-mat(
-  alpha_u, 0, u_0;
-  0, alpha_v, v_0;
-  0, 0, 1
-)
-mat(
-  r_11, r_12, t_1;
-  r_21, r_22, t_2;
-  r_31, r_32, t_3
-) $
+$
+H = K [bold(r)_1, bold(r)_2, bold(t)]
+$
 
-Equivalently:
+The intrinsic matrix $K$ is shared by all views of the same camera, while each view $j$ has different extrinsic parameters:
 
-$ H = K [bold(r)_1, bold(r)_2, bold(t)] $
-
-where $bold(r)_1$ and $bold(r)_2$ are the first two columns of $R$.
-
-The intrinsic matrix $K$ is shared by all views of the same camera, while each view $j$ has a different rotation, translation and homography:
-
-$ H_j = K [bold(r)_1^j, bold(r)_2^j, bold(t)^j] $
+$
+H_j = K [bold(r)_1^j, bold(r)_2^j, bold(t)^j]
+$
 
 The rotation constraints are:
 
-$ (bold(r)_1^j)^T bold(r)_2^j = 0 $
+$
+(bold(r)_1^j)^T bold(r)_2^j = 0
+$
 
-$ norm(bold(r)_1^j) = norm(bold(r)_2^j) = 1 $
+$
+norm(bold(r)_1^j) = norm(bold(r)_2^j) = 1
+$
 
-These constraints provide equations for estimating the intrinsic parameters.
+These constraints allow the intrinsic parameters to be estimated from multiple homographies. Under the standard Zhang formulation, at least three suitably independent views are generally required to estimate all five intrinsic parameters without additional assumptions. In practice, approximately 20–50 diverse, well-distributed views can improve calibration accuracy.
 
-The number of views required depends on the assumptions made about the camera intrinsics parameters. Under the standard Zhang formulation, at least three suitably independent views are generally needed to estimate all five intrinsic parameters without additional assumptions. If the intrinsic parameters are more restricted, fewer views may be sufficent.
-
-In practice, *the more diverse the views, the better the calibration*, provided that the pattern is accurately detected and covers the field of view. Approximately 20–50 well-distributed views can be useful for high-quality calibration.
 ==== Estimating the intrinsic parameters
-The intrinsic matrix $K$ can be estimated from multiple homographies by exploiting the geometric properties of a rotation matrix.
-Define the symmetric matrix:
-$ B := K^(-T) K^(-1) $
-Let $bold(h)_1^j$, $bold(h)_2^j$ and $bold(h)_3^j$ denote the columns of the homography $H_j$.
-From the homography decomposition:
-$ H_j = K mat(bold(r)_1^j, bold(r)_2^j, bold(t)^j) $
-the first two columns satisfy:
-$ bold(h)_1^j = K bold(r)_1^j $
-$ bold(h)_2^j = K bold(r)_2^j $
-Multiplying by $K^(-1)$ gives:
-$ bold(r)_1^j = K^(-1) bold(h)_1^j $
-$ bold(r)_2^j = K^(-1) bold(h)_2^j $
-Since the first two columns of a rotation matrix are orthogonal and have unit norm, they provide two constraints.
-Orthogonality:
-$ (bold(r)_1^j)^T bold(r)_2^j = 0 $
-Substituting the expressions above gives:
-$ (bold(h)_1^j)^T B bold(h)_2^j = 0 $
-Equal norms:
-$ norm(bold(r)_1^j)^2 = norm(bold(r)_2^j)^2 $
-Substituting again gives:
-$ (bold(h)_1^j)^T B bold(h)_1^j - (bold(h)_2^j)^T B bold(h)_2^j = 0 $
-Both constraints are linear in the entries of $B$. Since $B$ is symmetric, it has six independent entries:
-$ B = mat(b_11, b_12, b_13; b_12, b_22, b_23; b_13, b_23, b_33) $
-These entries can be collected into a vector $bold(b)$. Each homography provides two linear equations, so stacking the constraints from $N$ views yields:
-$ A bold(b) = bold(0) $
-where $A$ contains the $2N$ constraints.
-The homogeneous system is solved using Singular Value Decomposition (SVD). The solution is the right singular vector associated with the smallest singular value of $A$, from which $B$ is reconstructed.
-Finally, $K$ is recovered by factorizing $B$, for example through Cholesky decomposition when the estimated matrix satisfies the required positive-definiteness conditions.
-The homographies must provide enough independent constraints for the assumed intrinsic camera model. Therefore, multiple views with sufficiently diverse camera orientations are required.
+
+The intrinsic matrix $K$ can be estimated by exploiting the geometric properties of a rotation matrix. Define the symmetric matrix:
+
+$
+B := K^(-T) K^(-1)
+$
+
+Let $bold(h)_1^j$, $bold(h)_2^j$ and $bold(h)_3^j$ denote the columns of the homography $H_j$. Since:
+
+$
+bold(r)_1^j = K^(-1) bold(h)_1^j
+$
+
+$
+bold(r)_2^j = K^(-1) bold(h)_2^j
+$
+
+the orthogonality and equal-norm constraints yield two linear equations:
+
+$
+(bold(h)_1^j)^T B bold(h)_2^j = 0
+$
+
+$
+(bold(h)_1^j)^T B bold(h)_1^j - (bold(h)_2^j)^T B bold(h)_2^j = 0
+$
+
+Since $B$ is symmetric, it has six independent entries. Collecting them into a vector $bold(b)$, the constraints from $N$ views form the homogeneous system:
+
+$
+A bold(b) = bold(0)
+$
+
+The system is solved using Singular Value Decomposition (SVD), selecting the right singular vector associated with the smallest singular value. The matrix $B$ is reconstructed from this vector, and $K$ is recovered through matrix factorization, such as Cholesky decomposition, when the estimated matrix satisfies the required positive-definiteness conditions.
+
 ==== Recovering the extrinsic parameters
-Once $K$ is known, the extrinsic parameters can be recovered independently for each view from its homography $H_j$.
-Let $bold(h)_1^j$, $bold(h)_2^j$ and $bold(h)_3^j$ denote the columns of $H_j$. From the homography decomposition:
-$ H_j = K mat(bold(r)_1^j, bold(r)_2^j, bold(t)^j) $
-we obtain three proportional relationships:
-$ K^(-1) bold(h)_1^j tilde bold(r)_1^j $
-$ K^(-1) bold(h)_2^j tilde bold(r)_2^j $
-$ K^(-1) bold(h)_3^j tilde bold(t)^j $
+
+Once $K$ is known, the extrinsic parameters can be recovered independently for each view. The homography columns satisfy:
+$
+bold(r)_1^j tilde K^(-1) bold(h)_1^j
+$
+
+$
+bold(r)_2^j tilde K^(-1) bold(h)_2^j
+$
+
+$
+bold(t)^j tilde K^(-1) bold(h)_3^j
+$
+
 The scale factor is estimated using the unit norm of the first rotation column:
-$ lambda_j = 1 / norm(K^(-1) bold(h)_1^j) $
-The first two rotation columns and the translation vector are then recovered as:
-$ bold(r)_1^j = lambda_j K^(-1) bold(h)_1^j $
-$ bold(r)_2^j = lambda_j K^(-1) bold(h)_2^j $
-$ bold(t)^j = lambda_j K^(-1) bold(h)_3^j $
+
+$
+lambda_j = 1 / norm(K^(-1) bold(h)_1^j)
+$
+
+The rotation columns and translation vector are then recovered as:
+
+$
+bold(r)_1^j = lambda_j K^(-1) bold(h)_1^j
+$
+
+$
+bold(r)_2^j = lambda_j K^(-1) bold(h)_2^j
+$
+
+$
+bold(t)^j = lambda_j K^(-1) bold(h)_3^j
+$
+
 The third rotation column is obtained from the cross product:
-$ bold(r)_3^j = bold(r)_1^j times bold(r)_2^j $
-The rotation matrix is assembled as:
-$ R_j = mat(bold(r)_1^j, bold(r)_2^j, bold(r)_3^j) $
-Since the homography is defined up to scale, the sign of $lambda_j$ must be chosen consistently with the camera's visibility convention, ensuring that the calibration points lie in front of the camera.
-Due to measurement noise, the estimated rotation matrix may not be exactly orthogonal. It can be projected onto the nearest valid rotation matrix using SVD, enforcing:
-$ R_j R_j^T = I $
-$ det(R_j) = 1 $
+
+$
+bold(r)_3^j = bold(r)_1^j times bold(r)_2^j
+$
+
+The rotation matrix is assembled from the three columns. Since the homography is defined up to scale, the sign of $lambda_j$ must be chosen consistently with the camera's visibility convention, ensuring that the calibration points lie in front of the camera.
+
+Due to measurement noise, the estimated rotation matrix may not be exactly orthogonal. It can be projected onto the nearest valid rotation matrix using SVD, enforcing orthogonality and $det(R_j) = 1$.
 
 === Calibration procedure
 
