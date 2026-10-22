@@ -95,7 +95,10 @@
   )
 
 #figure(
-        image("godzilla_chromakey/output/mask_final.png", width: 100%),
+  rect(
+    stroke: black,
+    image("godzilla_chromakey/output/mask_final.png", width: 100%)
+  ),
       caption: "Maschera"
   )
 
