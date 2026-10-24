@@ -2098,15 +2098,7 @@ The system is solved using Singular Value Decomposition (SVD), selecting the rig
 
 Once $K$ is known, the extrinsic parameters can be recovered independently for each view. The homography columns satisfy:
 $
-bold(r)_1^j tilde K^(-1) bold(h)_1^j
-$
-
-$
-bold(r)_2^j tilde K^(-1) bold(h)_2^j
-$
-
-$
-bold(t)^j tilde K^(-1) bold(h)_3^j
+bold(r)_i^j = K^(-1) bold(h)_i^j
 $
 
 The scale factor is estimated using the unit norm of the first rotation column:
@@ -2118,16 +2110,9 @@ $
 The rotation columns and translation vector are then recovered as:
 
 $
-bold(r)_1^j = lambda_j K^(-1) bold(h)_1^j
+bold(r)_i^j = lambda_j K^(-1) bold(h)_i^j
 $
 
-$
-bold(r)_2^j = lambda_j K^(-1) bold(h)_2^j
-$
-
-$
-bold(t)^j = lambda_j K^(-1) bold(h)_3^j
-$
 
 The third rotation column is obtained from the cross product:
 

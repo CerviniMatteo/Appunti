@@ -1,5 +1,5 @@
-img1 = im2double(imread("montanga_innevata.jpeg"));
-img2 = im2double(imread("epico-tramonto-al-di-sopra-di-un-stratificato-montagna.jpg"));
+img1 = im2double(imread("porto1.jpg"));
+img2 = im2double(imread("deserto.png"));
 
 
 figure(1);

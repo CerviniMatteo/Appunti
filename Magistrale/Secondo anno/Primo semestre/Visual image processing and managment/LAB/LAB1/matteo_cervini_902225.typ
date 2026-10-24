@@ -11,14 +11,14 @@
 
   grid.cell(
     figure(
-      image("colorTransfer/montanga_innevata.jpeg", width: 100%),
+      image("colorTransfer/porto1.jpg", width: 100%),
       caption: "Immagine senza color transfer"
     )
   ),
   grid.cell(
     align(horizon)[
       #figure(
-        image("colorTransfer/epico-tramonto-al-di-sopra-di-un-stratificato-montagna.jpg", width: 100%),
+        image("colorTransfer/deserto.png", width: 100%),
         caption: "Immagine 2 da cui prendere i colori"
       )
     ]

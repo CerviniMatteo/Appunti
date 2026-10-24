@@ -45,7 +45,7 @@ for i = 1:3
     imwrite(croppedImg, fullfile("output", sprintf("cropedImg_%d.png", i)));
     
     % Display results
-    subplot(3, 1, 1), imshow(croppedImg), title("Original image");
+    subplot(3, 1, 1), imshow(croppedImg), title("Cropped image");
     subplot(3, 1, 2), imshow(crop), title("Reference region");
     subplot(3, 1, 3), imshow(M), title("Segmentation mask");
     
