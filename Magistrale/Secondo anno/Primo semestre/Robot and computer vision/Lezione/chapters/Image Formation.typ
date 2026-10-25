@@ -14,7 +14,7 @@ The simplest geometric model of image formation is the pinhole camera, represent
 
 #figure(
 
-image("../images/image_formation/pinhole_camera.png", width: 60%),
+image("../images/1/pinhole_camera.png", width: 60%),
 
 caption: [Schema of a pinhole camera.]
 
@@ -79,7 +79,7 @@ This effect is caused by perspective scaling and depends on distance.
 For example, the sleepers of a railway track have approximately the same length in reality, but the ones farther from the camera appear progressively shorter in the image.
 
 #figure(
-image("../images/image_formation/railway.png", width: 79%),
+image("../images/1/railway.png", width: 79%),
 caption: [Foreshortening effect in a railway track.]
 )
 
@@ -124,7 +124,7 @@ y_c = -f Y / Z_0
 
 #figure(
 
-image("../images/image_formation/weak_perspective.png", width: 60%),
+image("../images/1/weak_perspective.png", width: 60%),
 
 caption: [Weak perspective projection diagram.]
 
@@ -152,7 +152,7 @@ y_c = Y
 
 #figure(
 
-image("../images/image_formation/orthographic_projection.png", width: 60%),
+image("../images/1/orthographic_projection.png", width: 60%),
 
 caption: [Orthographic projection diagram.]
 
@@ -193,7 +193,7 @@ where $n_1$ and $n_2$ are the refractive indices of the two media, while $theta_
 Since the lens material has a different refractive index from air, light is refracted at the lens surfaces. The *curvature of the surfaces* determines how strongly the rays are deviated, allowing rays coming from the same scene point to converge onto the same point of the image plane.
 
 #figure(
-image("../images/image_formation/snell.png", width: 30%),
+image("../images/1/snell.png", width: 30%),
 caption: [Optical refraction according to Snell's law.]
 )
 
@@ -210,7 +210,7 @@ For an ideal *thin lens*, two properties are particularly useful:
 Consider a point $P$ located at negative depth $z$ with respect to the optical centre and denote by $(P O)$ the ray passing through $P$ and the centre $O$ of the lens.
 
 #figure(
-image("../images/image_formation/thin_lense.png", width: 60%),
+image("../images/1/thin_lense.png", width: 60%),
 caption: [Schema of a thin lens.]
 )
 
@@ -235,7 +235,7 @@ where $R$ is the radius of curvature of the lens surfaces and $n$ is the refract
 
 On the image below, the focal length $f$ is labeled as D, to be sure to make no confusion with the focal length of the camera:
 #figure(
-image("../images/image_formation/optical_axis.png", width: 60%),
+image("../images/1/optical_axis.png", width: 60%),
 caption: [Schema of the optical axis, optical centre, and focal points.]
 )
 
@@ -259,7 +259,7 @@ The image of a point in the scene at distance $Z$ from the lens is produced, whe
 The image of the point $P$, when in focus, is formed at the same image position predicted by the pinhole model, with the pinhole located at the optical centre $O$ of the lens. In fact, the ray passing through $O$ is common to the two geometric constructions. The other light rays collected by the lens increase the amount of light reaching $P'$ while being refracted so that they converge at the same image point.
 
 #figure(
-image("../images/image_formation/conjugate_point.png", width: 60%),
+image("../images/1/conjugate_point.png", width: 60%),
 caption: [Schema of the conjugate point construction using the thin lens model.]
 )
 
@@ -318,7 +318,7 @@ Other primary monochromatic aberrations are *coma*, *astigmatism*, *field curvat
 Lenses can also suffer from *chromatic aberration*. Since the refractive index of a material depends on wavelength, the focal length also varies with wavelength. Consequently, different wavelengths can be focused at different positions. This produces *longitudinal chromatic aberration* along the optical axis and *transverse chromatic aberration* in the image plane.
 
 #figure(
-image("../images/image_formation/abberrations.png", width: 50%)
+image("../images/1/abberrations.png", width: 50%)
 )
 
 
@@ -329,7 +329,7 @@ Optical aberrations can be reduced by combining several simple lenses with caref
 The *vignetting effect* is a phenomenon in which the brightness of an image decreases progressively from the center toward the edges and corners. For points of the scene located far from the optical axis, the corresponding light rays reach the lens at larger angles and can be partially blocked by the *lens barrel*, the aperture, or other optical elements inside the lens.
 
 #figure(
-image("../images/image_formation/vigneting.png", width: 53%),
+image("../images/1/vigneting.png", width: 53%),
 caption: [Vignetting diagram.]
 )
 As a result, less light reaches the corresponding regions of the sensor, producing a gradual *darkening effect* toward the image periphery. Vignetting is therefore particularly noticeable in the corners of the image, where the reduction in the amount of collected light is generally greatest.
@@ -338,7 +338,7 @@ Vignetting can be caused by the physical design of the camera, including the len
 
 
 #figure(
-image("../images/image_formation/vigneting2.png", width: 30%),
+image("../images/1/vigneting2.png", width: 30%),
 caption: [Vignetting effect.]
 )
 
@@ -349,7 +349,7 @@ It is interesting to note that by placing a diaphragm with a hole in corresponde
 the focus F
 
 #figure(
-image("../images/image_formation/telecentric_camera.png", width: 50%),
+image("../images/1/telecentric_camera.png", width: 50%),
 caption: [Telecentric camera setup]
 )
 
@@ -365,7 +365,7 @@ The image of the point M, in fact, does not depend on its depth: this is indeed 
 Light is emitted by the Sun or by other light sources and interacts with the objects in the scene. Part of the light is absorbed by the objects, while another part is scattered and propagates in different directions. Some of these directions point towards the camera sensor and contribute to the formation of the image.
 
 #figure(
-image("../images/image_formation/reflectance.png", width: 60%),
+image("../images/1/reflectance.png", width: 60%),
 caption: [Scattering of light by a surface.]
 )
 
@@ -502,7 +502,7 @@ A single complex signal can be represented as a combination of *sinusoidal signa
 Slower sinusoidal signals correspond to *lower frequencies*, while faster sinusoidal signals correspond to *higher frequencies*. The slower components generally contain more *energy*, while the faster components contain less energy. We are interested in the *lower-frequency components* because they are important for *image representation*. The higher-frequency components may be less important and can sometimes be *discarded*, depending on the *application* and its requirements.
 
 #figure(
-image("../images/image_formation/frequency.png", width: 40%),
+image("../images/1/frequency.png", width: 40%),
 caption: [Schema of *frequency content*.]
 )
 
@@ -511,7 +511,7 @@ caption: [Schema of *frequency content*.]
 ]
 
 #figure(
-image("../images/image_formation/aliasing.png", width: 30%),
+image("../images/1/aliasing.png", width: 30%),
 caption: [Schema of *aliasing*.]
 )
 
@@ -523,7 +523,7 @@ When aliasing occurs, high-frequency components of the signal are *misrepresente
 The geometric model of the camera that we will adopt is the so-called *pinhole* or *perspective model*. It consists of the *image plane* $Q$ and the *centre of projection* (*COP*) $C$, located at a distance $f$, called the *focal length*, from the image plane. The bundle of lines passing through $C$ is called the *projective bundle*.
 
 #figure(
-image("../images/image_formation/pinhole.png", width: 60%),
+image("../images/1/pinhole.png", width: 60%),
 caption: [Schema of the *pinhole* camera model.]
 )
 
@@ -550,7 +550,7 @@ We also introduce a reference frame (u,v) for the plane $Q$ centred at the princ
 point and with the axes u and v oriented as X and Y, respectively, as shown:
 
 #figure(
-image("../images/image_formation/pinhole.png", width: 60%),
+image("../images/1/pinhole.png", width: 60%),
 caption: [Schema of the simplified *pinhole* camera model.]
 )
 
@@ -561,7 +561,7 @@ distinguish them from homogeneous coordinates.
 By simple considerations on the similitude of triangles:
 
 #figure(
-image("../images/image_formation/triangles.png", width: 45%),
+image("../images/1/triangles.png", width: 45%),
 caption: [Schema of the triangles used to derive the pinhole camera model.]
 )
 we arrive at the following relation:
@@ -621,7 +621,7 @@ The matrix P represents the geometric model of the camera and is called *Perspec
 A realistic camera model, describing the transformation from 3D coordinates to pixel coordinates, as well as the perspective transformation,
 
 #figure(
-image("../images/image_formation/generic_camera.png", width: 55%),
+image("../images/1/generic_camera.png", width: 55%),
 caption: [General camera model.]
 )
 
@@ -633,7 +633,7 @@ must take into account:
 Moreover, instead of considering a fixed image plane in space, it is sometimes convenient to consider a *virtual image* associated with a plane lying in front of the pinhole, at the same distance from it as the actual image plane:
 
 #figure(
-image("../images/image_formation/virtual.png", width: 60%),
+image("../images/1/virtual.png", width: 60%),
 caption: [Virtual image.]
 )
 
@@ -678,7 +678,7 @@ Although physically the image plane can only be behind the pinhole, it can ideal
 
 
 #figure(
-image("../images/image_formation/pinhole_imgs.png", width: 60%),
+image("../images/1/pinhole_imgs.png", width: 60%),
 caption: [Schema of the positive and negative images.]
 )
 
@@ -696,7 +696,7 @@ The *field of view* is the _opening angle_ of the pyramid of vision. The pyramid
 The image plane forms the base of this pyramid, while the COP is its vertex. The distance between the COP and the image plane is the focal length $f$.
 
 #figure(
-image("../images/image_formation/pyramid.png", width: 45%),
+image("../images/1/pyramid.png", width: 45%),
 caption: [Schema of the pyramid of vision.]
 )
 
@@ -727,7 +727,7 @@ In our con#text, we can consider the camera as a rigid body, since its shape and
 Let's attach a reference frame to the camera, called a *body-attached reference frame*. Its position and orientation remain fixed with respect to the camera.
 
 #figure(
-image("../images/image_formation/attached_body.png", width: 25%),
+image("../images/1/attached_body.png", width: 25%),
 caption: [Schematic representation of a body-attached reference frame.]
 )
 
@@ -770,7 +770,7 @@ $ k = i times j $
 The order of the operands is important because reversing the order of a cross product reverses the direction of the resulting vector. These relations ensure that the three unit vectors form a right-handed orthonormal basis.
 
 #figure(
-image("../images/image_formation/r_hand.png", width: 30%),
+image("../images/1/r_hand.png", width: 30%),
 caption: [Right-handed coordinate system.]
 )
 
@@ -785,7 +785,7 @@ $ x = X_0 + x' cos alpha - y' sin alpha $
 $ y = Y_0 + x' sin alpha + y' cos alpha $
 
 #figure(
-  image("../images/image_formation/2d_rt.png", width: 40%),
+  image("../images/1/2d_rt.png", width: 40%),
   caption: [Roto-translation in 2D.],
 )
 
@@ -849,14 +849,14 @@ There are several ways to represent a rotation in three-dimensional space. One c
 - *Yaw* $psi$: rotation about the $z$-axis.
 
 #figure(
-  image("../images/image_formation/aircraft.png", width: 40%),
+  image("../images/1/aircraft.png", width: 40%),
   caption: [Roll, pitch, and yaw angles of an aircraft.],
 )
 
 These angles are widely used in robotics and avionics to describe the orientation, or *attitude*, of a rigid body, such as an aircraft, in three-dimensional space. In the following, we adopt the roll-pitch-yaw convention, with the rotation matrix defined as $R = R_psi R_theta R_phi$.
 
 #figure(
-  image("../images/image_formation/eulero.png", width: 70%),
+  image("../images/1/eulero.png", width: 70%),
   caption: [Euler angles and successive rotations.],
 )
 
@@ -873,7 +873,7 @@ This sequence of three successive rotations allows a rigid body to be oriented i
 Each elementary rotation affects only the two coordinates in the plane perpendicular to its rotation axis, while the coordinate along that axis remains unchanged.
 
 #figure(
-  image("../images/image_formation/3D_axes.png", width: 40%),
+  image("../images/1/3D_axes.png", width: 40%),
   caption: [Roll, pitch, and yaw angles of an aircraft.],
 )
 
@@ -1089,7 +1089,7 @@ The main coordinate systems introduced are:
   ]
 
 #figure(
-image("../images/image_formation/coordinate_systems.png", width: 70%),
+image("../images/1/coordinate_systems.png", width: 70%),
 caption: [Coordinate systems involved in camera modelling ]
 )
 
@@ -1234,7 +1234,7 @@ Each matrix element represents a *pixel* (picture element). We denote by \(I(u, 
 A *CCD* (Charge-Coupled Device) is an image sensor in which the electrical charges generated by photosensitive elements are physically transferred through the sensor toward a common output circuit.
 
 #figure(
-  image("../images/image_formation/CCD0.png", width: 50%),
+  image("../images/1/CCD0.png", width: 50%),
   caption: [CCD sensor array.]
 )
 
@@ -1247,14 +1247,14 @@ Unlike CMOS sensors, CCDs do not normally convert the charge into a voltage inde
 The readout typically proceeds in two stages. First, an entire row of charges is transferred into the *vertical CCD registers*, which shift the charges toward a *horizontal CCD register*. The horizontal register then transfers the charges sequentially to the output amplifier.
 
 #figure(
-  image("../images/image_formation/CCD.png", width: 50%),
+  image("../images/1/CCD.png", width: 50%),
   caption: [CCD readout process.]
 )
 
 The output amplifier converts each charge packet into an analog voltage proportional to the collected charge. An *analog-to-digital converter (ADC)* then converts the voltage into a digital value.
 
 #figure(
-  image("../images/image_formation/CCD2.png", width: 35%),
+  image("../images/1/CCD2.png", width: 35%),
   caption: [CCD pipeline.]
 )
 
@@ -1277,7 +1277,7 @@ In a *frame transfer CCD*, the sensor contains an *image area* and a light-shiel
 This architecture provides a large photosensitive area but requires additional space for storing the frame.
 
 #figure(
-  image("../images/image_formation/CCD3.png", width: 60%),
+  image("../images/1/CCD3.png", width: 60%),
   caption: [CCD frame transfer.]
 )
 
@@ -1294,7 +1294,7 @@ The fundamental characteristic of a CCD is the *sequential transfer of accumulat
 A *CMOS* (Complementary Metal-Oxide-Semiconductor) image sensor is a digital image sensor in which each photosensitive pixel contains circuitry that allows its signal to be converted and read locally.
 
 #figure(
-  image("../images/image_formation/CMOS.png", width: 50%),
+  image("../images/1/CMOS.png", width: 50%),
   caption: [CMOS image sensor.]
 )
 
@@ -1307,7 +1307,7 @@ Unlike a CCD, which transfers charge through the sensor toward a common output, 
 The readout operates similarly to a matrix. The row-selection circuitry activates a particular row, and the signals are transferred to the corresponding *column circuits*. These circuits amplify and condition the signals before they are sampled and converted into digital values by an *analog-to-digital converter (ADC)*. Modern sensors may integrate the ADCs and additional processing circuitry directly onto the sensor chip.
 
 #figure(
-  image("../images/image_formation/CMOS2.png", width: 65%),
+  image("../images/1/CMOS2.png", width: 65%),
   caption: [Typical CMOS image sensor readout.]
 )
 
@@ -1323,7 +1323,7 @@ Other CMOS sensors implement a *global shutter*, in which all pixels begin and e
 
 In color CMOS cameras using
 #figure(
-image("../images/image_formation/fotodiodi.png", width: 65%),
+image("../images/1/fotodiodi.png", width: 65%),
 caption: [Comparison of front-side and back-side illuminated CMOS image sensor architectures.]
 
 )
@@ -1375,7 +1375,7 @@ Image sensors have a limited *dynamic range*, defined as the ratio between the m
 *High Dynamic Range (HDR)* imaging extends the range of intensities represented in an image through multiple exposures or specialized sensor architectures.
 
 #figure(
-  image("../images/image_formation/exposure.png", width: 80%),
+  image("../images/1/exposure.png", width: 80%),
   caption: [Exposure levels in photography.]
 )
 
@@ -1384,7 +1384,7 @@ Image sensors have a limited *dynamic range*, defined as the ratio between the m
 Multiple-exposure HDR combines images captured at different exposure times. Short exposures preserve details in bright regions, while long exposures capture details in dark regions. The images are merged to produce a wider dynamic range.
 
 #figure(
-  image("../images/image_formation/dual_exposure.png", width: 50%),
+  image("../images/1/dual_exposure.png", width: 50%),
   caption: [Exposure fusion in HDR imaging.]
 )
 
@@ -1399,7 +1399,7 @@ The resulting measurements must be mapped to a finite digital range. A *linear m
 Alternatively, *logarithmic* or *linear-logarithmic mapping* compresses the dynamic range, allowing a wider range of intensities to be represented with limited digital precision.
 
 #figure(
-  image("../images/image_formation/singleExposureCompression.png", width: 45%),
+  image("../images/1/singleExposureCompression.png", width: 45%),
   caption: [Single-exposure HDR imaging.]
 )
 
@@ -1440,7 +1440,7 @@ In general, both $E$ and $q$ depend on the light wavelength $lambda$, and $E$ an
 The output amplifier of the CCD transforms the charge collected at each site into a measurable voltage. In most cameras, this voltage is then transformed into a low-pass-filtered (generally a mean) video signal by the camera electronics with a magnitude proportional to $I$.
 The analog image can be once again transformed into a digital one using a frame grabber that spatially samples the video signal and quantizes the brightness value at each image point or pixel (from picture element).
 #figure(
-	image("../images/image_formation/quantumEfficiency.png",width: 40%),caption: [quantum efficiency of Hubble camera 2]
+	image("../images/1/quantumEfficiency.png",width: 40%),caption: [quantum efficiency of Hubble camera 2]
 )
 In addition to this, we can create a diagram that shows us the relation between the amount of energy incoming into the device (independently of the wavelength) and the "amount" of signal coming out of the device, the so-called *in/out diagram*. 
 Of course, we ideally want it to be linear.
@@ -1460,7 +1460,7 @@ $
 The idea of a Bayer filter is to *filter the different RGB wavelengths* using a mosaic of color filters, so that each photosensitive element measures only one color component. The higher number of green elements reflects the greater sensitivity of the human visual system to luminance information.
 
 #figure(
-image("../images/image_formation/bayern_filter.png", width: 40%),
+image("../images/1/bayern_filter.png", width: 40%),
 caption: [Bayer filter pattern.]
 )
 
@@ -1469,7 +1469,7 @@ Since each sensor element measures only one color component, the other two compo
 After demosaicing, the three estimated color components are combined to produce a full RGB image, where each pixel is represented by three values corresponding to the red, green, and blue channels.
 
 #figure(
-image("../images/image_formation/interplation.png", width: 80%),
+image("../images/1/interplation.png", width: 80%),
 caption: [Comparison of a Bayer-filtered image and the result of demosaicing.]
 )
 
@@ -1491,7 +1491,7 @@ The main disadvantage is the increased complexity, size, and cost of the optical
 And the costs of such a system are significantly higher than those of a single-sensor Bayer-filter camera, making it less common in consumer applications. However, 3-CCD cameras are still used in professional video and broadcast applications where color fidelity is critical.
 
 #figure(
-image("../images/image_formation/3CCD.png", width: 40%),
+image("../images/1/3CCD.png", width: 40%),
 caption: [3-CCD filter vs Bayer filter.]
 )
 
@@ -1502,7 +1502,7 @@ It is obvious that the 3-CCD system is more complex and expensive, but this does
 Three different layers of sensors are stacked on top of each other, with each layer sensitive to a different range of wavelengths (red, green, or blue). This allows for full-color capture at each pixel location without the need for demosaicing. Stacked sensors can provide high color fidelity and resolution, but they can be more complex and expensive to manufacture compared to traditional single-layer sensors with color filter arrays.
 
 #figure(
-image("../images/image_formation/foveon.png", width: 50%),
+image("../images/1/foveon.png", width: 50%),
 caption: [Foveon sensor structure vs. Bayer filter.]
 )
 
@@ -1527,7 +1527,7 @@ where $c$ is the speed of light and $t$ is the round-trip travel time. The facto
 In practice, most consumer ToF cameras use *Amplitude-Modulated Continuous-Wave (AMCW) ToF*. Instead of measuring the extremely short travel time of an individual pulse directly, the intensity of the emitted infrared light is periodically modulated. The sensor detects the reflected signal and estimates its *phase shift* relative to the emitted signal. This phase difference is related to the time delay and therefore to the distance of the object. The result is a *depth map*, in which each pixel contains an estimated distance from the camera.
 
 #figure(
-image("../images/image_formation/tof.png", width: 30%),
+image("../images/1/tof.png", width: 30%),
 caption: [Time-of-Flight (ToF) camera.]
 )
 
@@ -1556,7 +1556,7 @@ ToF cameras are used in applications such as object detection and tracking, gest
 === Kinect Cameras
 
 #figure(
-image("../images/image_formation/kinect.png", width: 30%),
+image("../images/1/kinect.png", width: 30%),
 caption: [Kinect 1, 2 , and Azure Kinect.]
 )
 
@@ -1567,11 +1567,11 @@ The *Kinect 2* instead uses a *Time-of-Flight (ToF)* sensor. It emits modulated 
 The *Azure Kinect* also uses *Time-of-Flight (ToF)* technology for depth sensing. It combines the depth sensor with RGB cameras and other sensors, providing a more advanced RGB-D imaging system designed for applications such as robotics, computer vision, and human tracking.
 
 #figure(
-image("../images/image_formation/azure_k1.png", width: 40%),
+image("../images/1/azure_k1.png", width: 40%),
 )
 
 #figure(
-image("../images/image_formation/azure_k2.png", width: 40%),
+image("../images/1/azure_k2.png", width: 40%),
 caption: [Azure Kinect.]
 )
 
@@ -1763,7 +1763,7 @@ Having at least six point correspondences is a necessary count, not a guarantee 
 Degenerate configurations include points lying on a single plane or along a single line. In particular, coplanar points do not provide enough information to determine a general 3D projective camera uniquely from a single view using the unrestricted DLT formulation.
 
 #figure(
-  image("../images/image_formation/line_plane_points.png", width: 50%),
+  image("../images/1/line_plane_points.png", width: 50%),
 )
 
 Another critical configuration is a *twisted cubic*, a smooth space curve of degree three. Point correspondences constrained to such a curve can also lead to ambiguities in projective camera estimation. This illustrates that degeneracy depends not only on the number of correspondences but also on the geometric constraints relating the points.
@@ -1844,11 +1844,11 @@ $ "RMSE" = sqrt((1/n) sum_(i=1)^n e_i^2) $
 A smaller re-projection error indicates that the estimated camera model better fits the observed correspondences. Ideally, the error would be zero, although measurement noise and model inaccuracies generally prevent this in practice.
 
 #figure(
-  image("../images/image_formation/re-projectioon.png", width: 65%),
+  image("../images/1/re-projectioon.png", width: 65%),
 )
 
 #figure(
-  image("../images/image_formation/re-rprojection2.png", width: 45%),
+  image("../images/1/re-rprojection2.png", width: 45%),
   caption: [Re-projection error.]
 )
 
@@ -1867,10 +1867,10 @@ Unlike the initial linear DLT estimation, this refinement directly optimizes the
 #figure(
   grid(
     columns: 2,
-    image("../images/image_formation/re-rprojection2.png", width: 80%),
-    image("../images/image_formation/re-projection3.png", width: 80%),
-    image("../images/image_formation/re-projection4.png", width: 80%),
-    image("../images/image_formation/re-projection5.png", width: 80%),
+    image("../images/1/re-rprojection2.png", width: 80%),
+    image("../images/1/re-projection3.png", width: 80%),
+    image("../images/1/re-projection4.png", width: 80%),
+    image("../images/1/re-projection5.png", width: 80%),
   ),
   caption: [Camera calibration and re-projection illustrations.]
 )
@@ -1906,11 +1906,11 @@ Zhang's algorithm, on the other hand, allows camera calibration using a *planar 
 The algorithm uses multiple views of the same planar grid. Although the grid remains planar, its apparent projection changes as the camera or the pattern moves, providing different constraints on the camera's intrinsic parameters.
 
 #figure(
-  image("../images/image_formation/zhang.png", width: 100%)
+  image("../images/1/zhang.png", width: 100%)
 )
 
 #figure(
-  image("../images/image_formation/zhang2.png", width: 40%),
+  image("../images/1/zhang2.png", width: 40%),
   caption: [Zhang's algorithm for camera calibration.]
 )
 
@@ -1921,7 +1921,7 @@ As in DLT, we begin with the perspective projection equation, neglecting lens di
 We begin by establishing that the map between a plane $Pi$ in object space and its perspective image is a homography, as can be easily verified by choosing the world coordinate system so that the plane $Pi$ has equation Z = 0:
 
 #figure(
-  image("../images/image_formation/Z_map.png", width: 50%),
+  image("../images/1/Z_map.png", width: 50%),
   caption: [Mapping a planar surface to its perspective image through a homography.]
 )
 
@@ -2140,7 +2140,7 @@ The complete calibration procedure can be summarized as follows:
 Each view has its own homography and extrinsic parameters, but all views share the same intrinsic matrix $K$. Using multiple views with diverse orientations and positions provides stronger constraints and generally improves calibration accuracy.
 
 #figure(
-  image("../images/image_formation/type_of_t.png", width: 80%),
+  image("../images/1/type_of_t.png", width: 80%),
   caption: [Type of 2D transformations.]
 )
 
@@ -2172,7 +2172,7 @@ $
 $
 
 #figure(
-  image("../images/image_formation/projecttive.png", width: 40%),
+  image("../images/1/projecttive.png", width: 40%),
   caption: [Example of projective transformation.]
 )
 
@@ -2188,7 +2188,7 @@ The DLT can be used to solve this problem, but is suboptimal.
 
 We want to study algebraic solutions to the problem:
 #figure(
-  image("../images/image_formation/c_local.png", width: 70%),
+  image("../images/1/c_local.png", width: 70%),
   caption: [Camera localization problem.]
 )
 
@@ -2196,19 +2196,19 @@ How many point are needed to solve the problem?
 - 1 Point: infinite solutions
 
   #figure(
-    image("../images/image_formation/point1.png", width: 80%),
+    image("../images/1/point1.png", width: 80%),
     caption: [1 point: infinite solutions.]
   )
 - 2 Points: infinitly many solutions, but these are bounded
 
   #figure(
-    image("../images/image_formation/point2.png", width: 80%),
+    image("../images/1/point2.png", width: 80%),
     caption: [1 point: infinite solutions.]
   )
 - 3 Points: finite number of solutions, but can be up to 4
 
   #figure(
-    image("../images/image_formation/point3.png", width: 80%),
+    image("../images/1/point3.png", width: 80%),
     caption: [1 point: infinite solutions.]
   )
 
@@ -2236,7 +2236,7 @@ How many point are needed to solve the problem?
 RANSAC (Random Sample Consensus) is an iterative, non-deterministic algorithm used to estimate model parameters from data containing inliers (consistent with the model, possibly affected by noise) and outliers (inconsistent data). It repeatedly selects random subsets of observations to estimate the model and identifies the inliers that best fit it. By reducing the influence of outliers, RANSAC provides robust estimates, with the probability of finding a good solution increasing with the number of iterations.
 
   #figure(
-    image("../images/image_formation/RANSAC.png", width: 60%)
+    image("../images/1/RANSAC.png", width: 60%)
     )
 
 RANSAC iteratively estimates a model from data containing both inliers and outliers by repeating the following steps:
@@ -2247,5 +2247,5 @@ RANSAC iteratively estimates a model from data containing both inliers and outli
 The process is repeated for a fixed number of iterations, aiming to find the model that best fits the largest consensus set, using least squares estimation or other optimization techniques.
 
 #figure(
-    image("../images/image_formation/RANSAC2.png", width: 60%)
+    image("../images/1/RANSAC2.png", width: 60%)
     )

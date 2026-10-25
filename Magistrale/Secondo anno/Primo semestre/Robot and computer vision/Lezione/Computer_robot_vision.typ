@@ -12,3 +12,5 @@
 #pagebreak()
 
 #include "chapters/Image Formation.typ"
+#pagebreak()
+#include "chapters/Stereoscopy.typ"
