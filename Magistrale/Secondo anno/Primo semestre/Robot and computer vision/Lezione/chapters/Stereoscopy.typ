@@ -387,7 +387,7 @@ This constraint reduces the search space for correspondences from a 2D region to
 Given a point $P' = x_L$ in the primary image, its corresponding point $P'' = x_R$ in the secondary image can be located by exploiting the epipolar geometry. The 3D point $P$ must lie on the projection ray originating from the primary camera center $L$ and passing through $x_L$. This ray defines an epipolar plane together with the two camera centers $L$ and $R$. The intersection of this plane with the secondary image plane defines the epipolar line associated with $x_L$. Therefore, the corresponding point $x_R$ must lie on this line, reducing the correspondence search from two dimensions to one.
 
 #figure(
-  image("../images/2/epipolar_constraint2.png", width: 70%),
+  image("../images/2/epipolar_constraint2.png", width: 65%),
   caption: [The epipolar constraint in stereoscopy: corresponding points must lie on the epipolar line.]
 )
 
