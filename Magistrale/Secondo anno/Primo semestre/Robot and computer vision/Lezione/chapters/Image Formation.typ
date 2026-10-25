@@ -13,11 +13,8 @@ If we want to use the image to gain information about the scene, we need to be f
 The simplest geometric model of image formation is the pinhole camera, represented in the figure below:
 
 #figure(
-
 image("../images/1/pinhole_camera.png", width: 60%),
-
 caption: [Schema of a pinhole camera.]
-
 )
 
 #note("It is based on the principle of the camera obscura. A tiny hole in one wall of a dark room allows light rays to enter and form an image of the outside world on the opposite wall, called the image plane.")
