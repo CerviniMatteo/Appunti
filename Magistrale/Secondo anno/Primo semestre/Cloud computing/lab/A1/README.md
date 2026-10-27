@@ -69,6 +69,10 @@ The backend communicates with PostgreSQL using the environment variables defined
 
 ## Configuration
 
+A multi-stage Dockerfile separates the Maven build environment from the runtime image, using JDK 21 to compile the application and JRE 21 Alpine to run it. This avoids unnecessary build tools, reducing the final image size to **385 MB**, smaller than the PostgreSQL image(646MB).
+
+The multi-stage Dockerfile is introduced due to a specific requirement of the assignment: *Create a Dockerfile for the service and build a small image for the service*.
+
 Service configuration is defined in the Docker Compose file.
 
 The main backend environment variables are:
