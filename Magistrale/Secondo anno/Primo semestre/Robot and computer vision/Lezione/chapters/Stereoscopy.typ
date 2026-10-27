@@ -125,33 +125,85 @@ $.
 
 === Epipolar geometry model
 
-We can add other information to the geometric model, such as the *epipolar geometry*:
+We can extend the stereo camera geometric model by introducing *epipolar geometry*, which describes the geometric relationship between two images of the same scene and constrains the possible locations of corresponding points.
+
 #definition[Epipolar geometry][
-  *Epipolar geometry* is the geometric relationship between two images of the same scene, which constrains the possible locations of corresponding points to lie on epipolar lines in each image.
+  *Epipolar geometry* describes the geometric relationship between two camera views of the same 3D scene. It constrains the position of a point corresponding to a given image point to lie on a specific line, called the *epipolar line*, in the other image.
 ]
 
 Let's define the following terms:
 
 - *Baseline:* The line connecting the two camera centers $C'$ and $C''$. It represents the relative position of the two cameras.
 
-- *Epipolar plane:* The plane passing through the two camera centers $C'$, $C''$ and a 3D point $overline(P)$. It contains the baseline and the two projection rays of $P$: 
-$ #polygon(
-  fill: rgb("#E8A0BF"),
-  stroke: 0.5pt,
-  (0pt, 8pt),
-  (8pt, 8pt),
-  (4pt, 0pt),
-) (overline(P), C', C'') $
+- *Epipolar plane:* The plane passing through the two camera centers $C'$, $C''$ and a 3D point $overline(P)$. It contains the baseline and the two projection rays associated with $overline(P)$.
 
-- *Epipolar lines:* The intersections of the epipolar plane with the two image planes. Each epipolar line constrains the possible location of the corresponding point in an image.
+  #figure(
+    polygon(
+      fill: rgb("#E8A0BF"),
+      stroke: 0.5pt,
+      (0pt, 8pt),
+      (8pt, 8pt),
+      (4pt, 0pt),
+    ),
+    caption: [Schematic representation of a plane],
+  )
 
-- *Epipoles (epipolar points):* The points where the baseline intersects the image planes, or their extensions $(E')$ and $(E'')$. Each epipole is the projection of one camera center onto the other camera's image plane.
+- *Epipolar lines:* The intersections of the epipolar plane with the two image planes. The epipolar lines are the projections of the same epipolar plane onto the two images.
 
-The baseline belongs to every epipolar plane. For a given 3D point $overline(P)$, the epipolar plane intersects both image planes, producing two corresponding epipolar lines. Therefore, if a point is identified in one image, its corresponding point in the other image must lie on its epipolar line, reducing the search from a 2D region to a 1D line.
+- *Epipoles (epipolar points):* The points where the baseline intersects the image planes, or their extensions, denoted by $E'$ and $E''$. Equivalently, each epipole is the projection of the opposite camera center onto the corresponding image plane.
+
+The baseline belongs to every epipolar plane. Consequently, all epipolar planes form a *pencil of planes* sharing the baseline as their common line. Each epipolar plane intersects both image planes, producing a pair of corresponding epipolar lines that pass through their respective epipoles.
+
+
 #figure(
   image("../images/2/stereoscopy3.png", width: 65%),
-  caption: [Epipolar geometry: the epipolar plane intersects the image planes, producing epipolar lines that constrain the possible locations of corresponding points]
+  caption: [Epipolar geometry: the epipolar plane intersects the image planes, producing epipolar lines that constrain the possible locations of corresponding points.]
 )
+
+Given a point $bold(m')$ in the first image, its corresponding point $bold(m'')$ in the second image must lie on the epipolar line associated with $bold(m')$. This constraint arises because the 3D point corresponding to $bold(m')$ can lie anywhere along its projection ray, and the epipolar plane containing this ray and both camera centers determines the possible locations of its projections in the second image.
+
+Therefore, epipolar geometry reduces the search for corresponding points from a two-dimensional image region to a one-dimensional line, simplifying the stereo matching process.
+
+Fixed a world coordinate system, given two PMMs:
+
+$ P' = [tilde(P'), bold(p')_4] $
+
+$ P'' = [tilde(P''), bold(p'')_4] $
+
+we know that:
+
+$ cases(
+  bold(m') tilde.eq P' bold(M),
+  bold(m'') tilde.eq P'' bold(M),
+) $
+
+The epipolar line corresponding to $bold(m')$ is the projection, according to $P''$, of the optical ray associated with $bold(m')$. Assuming $tilde(P')$ is invertible, this ray has equation:
+
+$ bold(M)(lambda) = bold(C') + lambda mat(delim: "[", tilde(P')^(-1) bold(m'); quad 0 ) $
+
+Since the camera center $bold(C')$ belongs to the null space of $P'$, we have:
+
+$ bold(C') = mat(delim: "[", -tilde(P')^(-1) bold(p')_4; quad 1 ) $
+
+Therefore, its projection onto the second image is:
+
+$ P'' bold(C') = bold(p'')_4 - tilde(P'') tilde(P')^(-1) bold(p')_4 = bold(e'') $
+
+where $bold(e'')$ is the epipole in the second image.
+
+Furthermore:
+
+$ P'' mat(delim: "[", tilde(P')^(-1) bold(m'); quad 0 ) = tilde(P'') tilde(P')^(-1) bold(m') $
+
+Thus, the projection of the optical ray onto the second image is:
+
+$ bold(m'') tilde.eq bold(e'') + lambda tilde(P'') tilde(P')^(-1) bold(m') $
+
+This is the parametric equation, in homogeneous coordinates, of the epipolar line passing through the epipole $bold(e'')$ and the point at infinity associated with the projected ray direction $tilde(P'') tilde(P')^(-1) bold(m')$.
+
+When the camera center $bold(C')$ lies in the focal plane of the second camera, the epipole $bold(e'')$ lies at infinity. Consequently, the epipolar lines in the second image form a bundle of parallel lines.
+
+#note[A special case occurs when both epipoles lie at infinity. This happens when the baseline is parallel to both image planes. In the usual normal stereo configuration, the image planes are parallel to each other and the optical axes are parallel. The epipolar lines are then parallel in both images and, with the usual aligned image coordinates, horizontal.]
 
 === Stereo camera model - stereo rig in standard form
 
@@ -277,6 +329,31 @@ In practice, image noise, imperfect calibration, and errors in point localizatio
 One approach is to find the point on each viewing ray that minimizes the distance between the two rays, and then take the midpoint of the resulting shortest segment as the reconstructed 3D point. More generally, triangulation can be formulated as a least-squares optimization problem that minimizes the reprojection error in the two images.
 
 The reconstruction process is repeated for many corresponding point pairs to recover the 3D structure of the scene. Its accuracy depends on the quality of the correspondences, camera calibration, image resolution, and relative camera positions. In particular, a small angle between the viewing rays generally leads to greater uncertainty in the estimated depth.
+
+=== Triangulation
+
+Given homologous points in the two images and given the two PPMs, triangulation(also known as forward intersection) aims to reconstruct the position in object space of the respective tie points.
+
+Consider m', the projection of point $bold(M')$ onto the camera whose PPMs is P. 
+
+From the perspective projection equation, we derived that:
+
+$ [bold(m')]_times P bold(M') = bold(0) $
+
+These are three equations in the four unknowns of bold(M') (the fourth component of bold(M') is left free and figures among the unknown), but only two of them are linearly independent, being: 
+$ bold([bold(m')]_times P') = 2 $
+
+Let us now also consider $m''$, the homologous point of m in the second image, and let $P''$ be the second PPMs. Since $m''$ and $m'$ are projections of the same tie point $M'$, the equations given by both can be stacked, yielding a homogeneous linear system of six equations (of which no more than four are independent) in four unknowns:
+$ underbrace(mat(delim: "[", bold([bold(m')]_times P'); bold([bold(m'')]_times P'')),A
+) bold(M) = bold(0)_(4 times 1) $
+
+The solution is the null space of the $6 times 4$ matrix A, which therefore must have rank three, otherwise, the only solution would be the trivial one:
+$ bold(M = 0) $ 
+
+In the presence of noise, however, the condition on rank is not satisfied exactly, and so a least-squares solution is obtained as the least right singular vector of A.
+
+The above generalises to the case of m > 2 images: each image adds two
+equations and we obtain a homogeneous system of 2m equations in four unknowns.
 
 === The role of the baseline
 
