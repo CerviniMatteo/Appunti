@@ -1599,6 +1599,27 @@ The *Direct Linear Transform (DLT)* is a resection method that directly estimate
 
 Other calibration methods do not require known 3D coordinates for a general set of control points. In particular, Zhang's algorithm estimates the camera parameters from multiple views of a planar calibration pattern.
 
+=== Single value decomposition
+
+The *Singular Value Decomposition (SVD)* is a fundamental matrix factorization technique that decomposes a matrix $M$ into the product of three matrices:
+$ M = U Sigma V^T $
+where U and V are orthogonal matrices, and $Sigma$ is a diagonal matrix containing the singular values of M.
+
+For instance U and V matrices have some well known properties, in fact orthogonal matrices are square matrices whose columns and rows are orthonormal vectors, in a more common way, the product between U(V) and $U^T(V^T)$ is the identity matrix, hence:
+$  U^T U = I $ and $  V^T V = I $
+
+Instead the $Sigma$ matrix contains on the main diagonal the singular values of M, which are the square roots of the eigenvalues of $M^T M$ or $M M^T$.
+
+The singular values measure how much a matrix stretches space along particular orthogonal directions. The largest singular value corresponds to the direction of maximum stretching, while the smallest corresponds to the direction of minimum stretching.
+
+The singular values are conventionally sorted in *descending order*, such that:
+$ sigma_1 >= sigma_2 >= dots >= sigma_n $ 
+
+
+
+This property is closely related to *Principal Component Analysis (PCA)*, which identifies the orthogonal directions that maximize data variance. In fact, applying SVD to a centered data matrix allows us to obtain the principal directions from the columns of \(V\), while the squared singular values are proportional to the variance explained by each component. Retaining only the largest singular values and their corresponding singular vectors provides a low-rank approximation that preserves as much information as possible.
+
+
 === Tsai and Huang algorithm, 1984: Direct Linear Transform (DLT)
 
 The camera projection equation relates a 3D world point to its corresponding 2D image point:
@@ -1752,6 +1773,7 @@ Minimizing this quadratic form under the unit-norm constraint gives the eigenvec
 When the system is exactly determined and has rank 11, the smallest singular value is zero in exact arithmetic. In the presence of measurement noise, it is generally nonzero, and the corresponding right singular vector minimizes the algebraic residual.
 
 Finally, reshaping the estimated 12-dimensional vector into a $3 times 4$ matrix yields the estimated projection matrix $M$.
+
 
 ==== Degenerate configurations
 
