@@ -1,2 +1,66 @@
-Magistrale/Secondo anno/Primo semestre/Robot and computer vision/LAB/LAB1/.idea/LAB1.iml
-Magistrale/Secondo anno/Primo semestre/Robot and computer vision/LAB/LAB1/.idea/vcs.xml
+# ==============================
+# Python
+# ==============================
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+wheels/
+dist/
+build/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Python tools
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.nox/
+.coverage
+htmlcov/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# ==============================
+# IDEs and editors
+# ==============================
+.idea/
+.vscode/
+*.iml
+
+# ==============================
+# MATLAB
+# ==============================
+*.asv
+*.m~
+slprj/
+codegen/
+
+# ==============================
+# Operating systems
+# ==============================
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# ==============================
+# Temporary and backup files
+# ==============================
+*.tmp
+*.temp
+*.bak
+*~
+*.swp
+*.swo
+
+# ==============================
+# Logs
+# ==============================
+*.log
