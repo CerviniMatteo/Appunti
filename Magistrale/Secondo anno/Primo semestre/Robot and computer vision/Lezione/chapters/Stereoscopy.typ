@@ -397,7 +397,7 @@ All points $P_i$ within the grey region may be reconstructed as the same 3D poin
 The *point cloud density* (PCD) depends on several factors, including the distance from the cameras, the baseline length, the image resolution, and the correspondence-matching process. As the distance increases, the spatial density of reconstructed points generally decreases. For a fixed image resolution and a suitable stereo configuration, a larger baseline can improve depth resolution and increase the number of distinguishable depth variations, although it does not necessarily increase the number of reconstructed points.
 
 #figure(
-  image("../images/2/PDF.png", width: 50%),
+  image("../images/2/PDF.png", width: 40%),
   caption: [Point cloud density in stereoscopy: the spatial distribution of reconstructed points depends on distance, baseline length, image resolution, and correspondence quality.]
 )
 
@@ -406,29 +406,96 @@ The probability distribution of the depth reconstruction error can often be appr
 In the literature, several approaches have been proposed to address these limitations, including improved stereo matching, multi-view reconstruction, and depth estimation from multiple observations. We will discuss some of these solutions when studying VSLAM (Visual Simultaneous Localization and Mapping).
 
 
-=== Disparity
+=== Disparity and Depth
+
 #definition[Disparity][
-  The *disparity* is the difference between the image coordinates of two corresponding points $P_i$ and $P_j$, representing the same 3D point in the primary and secondary images, respectively.
+  The *disparity* is the difference between the image coordinates of two corresponding points in the primary and secondary images, representing the same 3D point.
 ]
 
 In the general case, with non-rectified cameras:
 - The optical axes are not parallel.
 - The epipolar lines are not horizontal and do not generally have the same $v$ coordinates.
 
-Disparity has two components: horizontal and vertical ($u$, $v$). The horizontal disparity is the difference in the $u$ coordinates, $Delta u(u, v)$, while the vertical disparity is the difference in the $v$ coordinates, $Delta v(u, v)$.
+Therefore, disparity has two components: horizontal and vertical ($u$, $v$). The horizontal disparity is the difference in the $u$ coordinates, $Delta u(u,v)$, while the vertical disparity is the difference in the $v$ coordinates, $Delta v(u,v)$.
 
-The corresponding point of $(u_A, v_A)$ is:
-$ (u_B, v_B) = (u_A + Delta u(u_A, v_A), v_A + Delta v(u_A, v_A)) $
+The corresponding point of $(u_A,v_A)$ is:
 
-In the rectified case, the epipolar lines are horizontal, and the vertical disparity is zero. Therefore, disparity is defined as the difference in the horizontal coordinates of corresponding points:
-$ (u_B, v_B) = (u_A + Delta(u_A, v_A), v_A) $
+$
+(u_B,v_B) = (u_A+Delta u(u_A,v_A), v_A+Delta v(u_A,v_A))
+$
+
+In the rectified case, the epipolar lines are horizontal, and the vertical disparity is zero. Therefore, disparity is reduced to a scalar representing the difference between the horizontal coordinates of corresponding points:
+
+$
+(u_B,v_B) = (u_A+Delta(u_A,v_A),v_A)
+$
+
+==== Disparity and depth relationship
+
+Given a stereo rig in standard form, the cameras are rectified and their optical axes are parallel. The disparity $d$ is defined as the difference between the horizontal coordinates of corresponding points in the left and right images:
+
+$
+d = x_L-x_R
+$
+
+By considering the geometry of the stereo rig, the relationship between disparity and depth $Z$ can be derived using similar triangles.
+
+#figure(
+  image("../images/2/stereo_rig.png", width: 50%),
+  caption: [Stereo camera rig in standard form.]
+)
+
+Let $f$ be the focal length of the cameras and $b$ the baseline distance between the two camera centers. From the projection geometry:
+
+$
+x_L = (f X)/Z
+\qquad
+x_R = (f(X-b))/Z
+$
+
+Subtracting the two expressions gives:
+
+$
+d = x_L-x_R = (f b)/Z
+$
+
+Therefore, the depth can be computed as:
+
+$
+Z = (f dot b)/(d)
+$
+
+This relationship shows that depth is inversely proportional to disparity: closer points produce larger disparities, while farther points produce smaller disparities.
+
+==== Disparity maps
+
+The disparity of each pixel can be represented as a grayscale intensity value, producing a *disparity map*. Typically, closer points have larger disparity values, while farther points have smaller disparity values. The grayscale representation depends on the adopted intensity mapping.
+
+#figure(
+  image("../images/2/d_map2.png", width: 80%),
+)
+
+#figure(
+  image("../images/2/d_map.png", width: 100%),
+  caption: [Disparity map: disparity values are encoded using grayscale intensities.]
+)
+
+The disparity map obtained above is in fact computed thanks to the current(2011) state of the art in stereo matching algorithms, the traditional one instead compared below w.r.t the current one, is  way difficult to observer, use and understand, but it is still a good example to understand the concept of disparity map.
+
+#figure(
+  image("../images/2/d_map_alg.png", width: 100%),
+  caption: [Disparity map computed using a traditional stereo matching algorithm. The current state-of-the-art algorithms produce more accurate and visually interpretable disparity maps.]
+)
+
+
+The 2011 algorithm isn't state of the art anymore, but is still the base of current optimized and well working algorithms, and is still used in many applications, especially in robotics, where the speed of the algorithm is more important than the quality of the disparity map.
 
 === Stereoscopic Vision: Horopter and Depth Limits
 
 The horopter concept defines the specific three-dimensional region where two cameras can successfully overlap images to calculate valid depth. The boundaries of this depth perception space are mathematically defined by the baseline ($b$), focal length ($f$), and disparity limits ($d$):
 
-- *Minimum distance:* The closest boundary corresponds to the minimum measurable depth where disparity is at its maximum, calculated as $(b dot f) / d_"max"$.
-- *Maximum distance:* The furthest boundary defines the maximum measurable depth where disparity is at its minimum, calculated as $(b dot f) / d_"min"$.
+- *Minimum distance:* The closest boundary corresponds to the minimum measurable depth where disparity is at its maximum, calculated as $ (b dot f) / d_"max" $
+- *Maximum distance:* The furthest boundary defines the maximum measurable depth where disparity is at its minimum, calculated as $ (b dot f) / d_"min" $.
 
 #figure(
   image("../images/2/disparity.png", width: 45%),
@@ -443,40 +510,254 @@ Depth resolution in a stereoscopic vision system is inherently non-linear, visua
 - *Non-linear spacing:* Planes are densely packed near the cameras (indicating high precision) and become progressively more spaced out as distance increases.
 - *Inverse proportionality:* This uneven spacing occurs because depth is inversely proportional to disparity, causing the system's measurement accuracy to degrade rapidly at large distances.
 
+Point are reconstructed only at one distance based on the depth plane that has been selected. The depth resolution is higher for points closer to the cameras, while it decreases for points farther away. You should try to be able to get as subpixel as you can.
+
 #figure(
-  image("../images/2/disparity2.png", width: 50%),
+  image("../images/2/disparity2.png", width: 60%),
   caption: [Non-linear depth resolution in stereoscopic vision: discrete depth planes are densely packed near the cameras and become more spaced out with increasing distance, reflecting the inverse relationship between depth and disparity.]
 )
 
-=== Epipolar constraint
+=== Epipolar Constraint
 
 #definition[Epipolar constraint][
-  The *epipolar constraint* states that, for a point $P' = x_L$ in the primary image, its corresponding point $P'' = x_R$ in the secondary image must lie on the epipolar line associated with $x_L$.
+  The *epipolar constraint* states that, given a point $x_L$ in the primary (left) image, its corresponding point $x_R$ in the secondary (right) image must lie on the epipolar line associated with $x_L$.
 ]
 
-This constraint reduces the search space for correspondences from a 2D region to a 1D line, simplifying the matching process.
+This constraint reduces the correspondence search space from a two-dimensional image region to a one-dimensional line, significantly simplifying the matching process.
 
 #figure(
-  image("../images/2/epipolar_constraint.jpg", width: 100%),
-  caption: [The epipolar constraint in stereoscopy: corresponding points must lie on the epipolar line.]
+  image("../images/2/epipolar_constraint.jpg", width: 90%),
+  caption: [The epipolar constraint in stereoscopy: corresponding points must lie on the corresponding epipolar line.]
 )
 
-Given a point $P' = x_L$ in the primary image, its corresponding point $P'' = x_R$ in the secondary image can be located by exploiting the epipolar geometry. The 3D point $P$ must lie on the projection ray originating from the primary camera center $L$ and passing through $x_L$. This ray defines an epipolar plane together with the two camera centers $L$ and $R$. The intersection of this plane with the secondary image plane defines the epipolar line associated with $x_L$. Therefore, the corresponding point $x_R$ must lie on this line, reducing the correspondence search from two dimensions to one.
+Given a point $x_L$ in the primary image, its corresponding point $x_R$ in the secondary image can be constrained using epipolar geometry.
+
+The 3D point $P$ must lie on the projection ray originating from the primary camera center $L$ and passing through $x_L$. This ray, together with the two camera centers $L$ and $R$, defines an *epipolar plane*. The intersection of this plane with the secondary image plane generates the corresponding *epipolar line*. Therefore, $x_R$ must lie on this line.
 
 #figure(
-  image("../images/2/epipolar_constraint2.png", width: 65%),
-  caption: [The epipolar constraint in stereoscopy: corresponding points must lie on the epipolar line.]
+  image("../images/2/epipolar_constraint2.png", width: 55%),
+  caption: [Epipolar geometry showing the epipoles, epipolar lines and corresponding projections in the two image planes.]
 )
 
-The diagram represents two projection centers ("Left NP" and "Right NP") and their respective image planes ("Left Image" and "Right Image").
+The diagram illustrates the epipolar geometry of a stereo camera system, consisting of two projection centers (Left NP and Right NP) and their respective image planes (Left Image and Right Image).
 
-This setup defines the epipolar constraint, which simplifies the search for correspondences between the two views.
+The main geometric elements are:
 
-- *3D space points ($X^p$, $X^q$)*: Physical points in 3D space that are projected onto the two cameras.
-- *Projections ($p^L, q^L$ and $p^R, q^R$)*: The intersections of the visual rays originating from the 3D points and passing through the projection centers (NP) with their respective image planes.
-- *Epipoles*: The intersection points between the baseline (the line connecting "Left NP" and "Right NP") and the image planes. The diagram explicitly indicates the "Right Epipole".
-- *Epipolar lines ($e(p^L)$, $e(q^L)$)*: Lines on the right image plane that converge towards the epipole.
+- *3D space points ($X^p$, $X^q$)*: Physical points in 3D space that are observed by both cameras.
+- *Projections ($p^L, q^L$ and $p^R, q^R$)*: Image points obtained from the projection of the corresponding 3D points onto the left and right image planes.
+- *Epipoles*: Points where the baseline, connecting the two projection centers, intersects the image planes. The diagram explicitly indicates the Right Epipole.
+- *Epipolar lines ($e(p^L)$, $e(q^L)$)*: Lines on the right image plane along which the corresponding points must lie. All epipolar lines converge at the right epipole.
 
-== The Epipolar Constraint
+== Overview of the stereoscopic vision pipeline
+The stereo vision pipeline consists of several processing stages that transform a stereo pair into a 3D representation of the observed scene.
 
-Geometrically, the ray passing through "Left NP" and $p^L$ defines a plane (the epipolar plane) together with "Right NP". The intersection of this plane with the right image plane generates the epipolar line $e(p^L)$. Consequently, the corresponding point $p^R$ must lie on this line, reducing the correspondence search from two dimensions to one.
+#figure(
+  image("../images/2/pipeline_overiew.png", width: 100%),
+  caption: [Overview of the stereoscopic vision pipeline.]
+)
+
+
+- *Camera calibration (offline)*: estimates the intrinsic parameters (focal lengths, principal point and distortion coefficients) and extrinsic parameters (rotation and translation) of the cameras. These parameters describe the camera geometry and their relative position.
+
+- *Rectification*: applies geometric transformations to the stereo images so that corresponding epipolar lines become horizontal. Consequently, corresponding points share the same vertical coordinate, simplifying the correspondence search.
+
+  #figure(
+    image("../images/2/rectification.png", width: 100%),
+    caption: [Rectification step of the stereoscopic vision pipeline.]
+  )
+
+  Rectification transforms the original stereo images into an equivalent configuration in which the epipolar lines are parallel and horizontal, allowing correspondence searches to be performed along the same image rows.
+
+  The transformation requires determining which pixels in the original images contribute to each pixel in the rectified images. This is generally achieved through *inverse mapping*: for each pixel in the rectified image, the corresponding location in the original image is computed using the inverse geometric transformation.
+
+  Since the resulting coordinates do not necessarily correspond to integer pixel positions, interpolation is required to estimate their intensity values from neighboring pixels. The number of contributing pixels depends on the interpolation method (e.g., bilinear or bicubic interpolation).
+
+  The rectification process therefore involves resampling the original images, potentially introducing interpolation artifacts and invalid regions where no original image data is available. The resulting rectified images can then be used for the subsequent stereo correspondence and depth reconstruction stages.
+
+  Two important distinctions:
+  - Rectification does not necessarily correct lens distortion. Lens distortion correction is a separate calibration-based operation, although both transformations are often combined in the same remapping process.
+  - Inverse mapping is preferred because it ensures that every output pixel is assigned a source location, avoiding holes that could arise from forward mapping.
+
+- *Stereo correspondence*: identifies matching points in the left and right images that represent the same 3D scene points.
+
+- *Disparity map*: computes the horizontal displacement between corresponding pixels. Larger disparities generally correspond to closer objects.
+
+- *Triangulation*: uses the corresponding image points and calibrated camera parameters to reconstruct their 3D positions.
+
+The resulting *depth map* represents the estimated distance of each observed point from the camera, providing a 3D representation of the scene.
+
+Camera calibration is generally performed offline, while rectification, correspondence and triangulation can be executed repeatedly for each acquired stereo pair. These processing stages can be implemented on a PC or FPGA for real-time applications.
+
+ #figure(
+    image("../images/2/cameras.png", width: 80%),
+    caption: [Example of a stereo camera rig used in stereoscopic vision applications.]
+  )
+
+== Correspondence and reconstruction problems
+
+The pipeline can stuck in some steps, due to well known problems, some of them are reported in the images below.
+ #figure(
+    image("../images/2/pipeline_p1.png", width: 80%),
+    caption:[Photometric distortion, noise and specular surfaces.] 
+  )
+   #figure(
+    image("../images/2/pipeline_p2.png", width: 80%),
+    caption: [Foreshortening]
+  )
+   #figure(
+    image("../images/2/pipeline_p3.png", width: 80%),
+    caption: [Perspective distortion and uniform/ambiguous regions]
+  )
+    #figure(
+    image("../images/2/pipeline_p4.png", width: 80%),
+    caption: [Repetitive patterns]
+  )
+
+    #figure(
+    image("../images/2/pipeline_p5.png", width: 80%),
+    caption: [Transparent surfaces]
+  )
+
+    #figure(
+    image("../images/2/pipeline_p6.png", width: 80%),
+    caption: [Occlusions]
+  )
+
+Most stereo algorithms perform these steps:
+0. Pre-processing (e.g., filtering, normalization, etc.)
++ Matching cost computation
++ Cost aggregation
++ Disparity computation / optimization
++ Disparity refinement
+
+Where pixel-based or local algorithms compute these steps:
+$ 1 arrow.double 2 arrow.double 3("with a simple Winner Takes All(WTA) strategy)" $
+
+while global algorithms compute these steps:
+$ 1 arrow.double 2 arrow.double 3 arrow.double ("with global or semi-global reasoning)") $
+
+Sometimes is deployed a  pre-processing (0.) stage mainly to compensate for photometric distortions, as well as noise reduction. Typical operation include:
+- Laplacian of Gaussian (LoG) filtering
+- Subtraction of mean values computed in nearby pixels
+- Bilateral filtering
+- Census transform
+
+=== The simplest local approach (naive and unused)
+
+#figure(
+  image("../images/2/s_local.png", width: 80%),
+  caption: [The simplest local approach to stereo matching: for each pixel in the reference image, search for the corresponding pixel along the epipolar line in the target image within a limited disparity range.]
+)
+
+This approach considers one pixel in the reference image (with discrete coordinates) and searches for its corresponding pixel in the target image along the epipolar line. The possible positions are constrained by a maximum disparity value, meaning that the search is performed within a limited range around the reference pixel's horizontal coordinate.
+
+Stereo matching can be performed at different levels:
+
+- *Single-pixel matching*: the simplest and most naive approach. It compares individual pixel intensities, making it extremely sensitive to noise and photometric distortions.
+- *Local matching*: instead of considering a single pixel, it compares a window (or neighborhood) around each pixel. This provides more robust matching by exploiting local spatial information.
+- *Global matching*: considers the entire image simultaneously, introducing global constraints to enforce consistency between neighboring disparity estimates. It is generally more computationally expensive.
+
+For the computation of the similarity between corresponding pixels or neighborhoods, different *matching costs* can be used:
+
+- *Absolute Difference (AD)*: computes the absolute difference between the intensity values of two corresponding pixels. It is computationally inexpensive but very sensitive to noise and photometric distortions. When applied to individual pixels, it provides a particularly weak matching criterion.
+
+Once the matching costs have been computed for the different candidate disparities, the disparity can be estimated using the *Winner-Takes-All (WTA)* strategy. WTA selects, independently for each pixel, the disparity associated with the minimum matching cost.
+
+In simple words, we select the green rectangle in the diagram below:
+
+#figure(
+  image("../images/2/DC.png", width: 80%),
+  caption: [Disparity computation using the WTA strategy.]
+)
+
+#note[
+More robust approaches exist, both local and global. They build upon the same fundamental idea of evaluating matching costs for different candidate disparities, but introduce more sophisticated cost functions, aggregation strategies and consistency constraints to improve robustness against noise, ambiguous matches and photometric distortions. Some local approaches still rely on WTA to select the final disparity.
+]
+
+=== Local algorithms
+
+These algorithms use the WTA disparity selection strategy, but reduce matching ambiguity (increasing the SNR) by aggregating matching costs over a local neighborhood, also called a *support window*, *kernel* or *correlation window*.
+
+Instead of evaluating the matching cost using only individual pixels, the algorithm considers the similarity between two local neighborhoods. This makes the matching process more robust to noise and reduces the ambiguity of individual pixel correspondences.
+
+Remembering the stereo pipeline steps listed before, this approach uses:
+
+$ 1 arrow.double 2 ("+ WTA") $
+
+#figure(
+  image("../images/2/LA.png", width: 100%),
+  caption: [Local algorithms.]
+)
+
+=== Global (and semi-global) algorithms
+
+These algorithms search for disparity assignments that minimize an energy function ($E$) over the whole stereo pair, using pixel-based matching costs (sometimes the matching costs are also aggregated over a local support window).
+
+The energy function is defined as:
+
+$ E(d) = E_"data"(d) + E_"smooth"(d) $
+
+The *data term* $E_"data"(d)$ measures how well the disparity assignment $d$ fits the observed image data, while the *smoothness term* $E_"smooth"(d)$ encourages neighboring pixels to have similar disparities, promoting piecewise smoothness in the disparity map.
+
+In simple words, minimizing only the data term could produce a disparity map that fits the observed image intensities well, but contains noisy estimates and abrupt disparity variations between neighboring pixels.
+
+By introducing the smoothness term, the algorithm penalizes unnecessary disparity variations, reducing noise and improving the overall consistency of the disparity map.
+
+This approach uses:
+
+$ 1 arrow.double 3 $
+
+#note[
+Both local and global approaches rely on the assumption that the scene is piecewise smooth, meaning that neighboring pixels generally belong to surfaces with similar depths and therefore similar disparities.
+
+However, this assumption is treated differently:
+
+- *Local approaches*: the assumption is implicitly introduced through the aggregation of matching costs over a support window.
+- *Global approaches*: the assumption is explicitly modelled through the smoothness term in the energy function.
+
+This assumption can be violated at depth discontinuities, object boundaries, and occlusion regions, where neighboring pixels can have significantly different disparities.
+]
+
+=== Matching cost computation
+There are different ways to compute the matching cost between corresponding pixels or local neighborhoods in the stereo images. The choice of matching cost function can significantly affect the accuracy and robustness of the stereo matching process:
+- Pixel-based matching cost:
+  #figure(
+  image("../images/2/PB.png", width: 40%),
+  caption: [Pixel-based matching costs.]
+)
+  - Absolute Difference (AD)
+  $ e(x,y,d) = |I_R(x,y) - I_T(x+d,y)| $
+  - Squared Difference (SD)
+  $ e(x,y,d) = (I_R(x,y) - I_T(x+d,y))^2 $
+  - There are robust matching measures(M-estimators) that are less sensitive to outliers, one example is the Truncated Absolute Difference (TSD):
+  $ e(x,y,d) = min{(|I_R(x,y) - I_T(x+d,y)|, t)} $
+
+- Area-based matching costs:
+  #figure(
+  image("../images/2/AB.png", width: 50%),
+  caption: [Area-based matching costs.]
+) 
+  - Sum of Absolute Differences (SAD)
+  $ e(x,y,d) = sum_{x in S} |I_R(x,y) - I_T(x+d,y)| $
+  - Sum of Squared Differences (SSD)
+  $ e(x,y,d) = sum_{x in S} (I_R(x,y) - I_T(x+d,y))^2 $
+  - Sum of truncated Absolute Differences (STAD)
+  $ e(x,y,d) = sum_{x in S} min{(|I_R(x,y) - I_T(x+d,y)|, t)} $
+  - Normalized Cross-Correlation (NCC)
+  $ e(x,y,d) = 1/(n sigma_"f" sigma_"t") sum_{x, y} f(x,y) g(x,y) $
+
+      #figure(
+    image("../images/2/NCC.png", width: 80%),
+    caption: [Area-based matching costs using normalized cross-correlation (NCC).]
+  ) 
+
+  #note[Where the missing values at the start and and the end of the graph are due to the fact that the NCC is computed only for the pixels where the support window is fully contained in the image, so they correspond to half of the support window size at the start and end of the image.]
+
+  - Zero mean normalized cross-correlation (ZNCC)
+  $ e(x,y,d) = 1/(n sigma_"f" sigma_"t") sum_{x, y} (f(x,y) - mu_"f")(g(x,y) - mu_"t") $
+  - Gradient-based matching costs
+  - Non parametric matching costs (e.g., Census Transform, Rank Transform)
+  - Mutual information-based matching costs
+
+  === Cost aggregation
+  
