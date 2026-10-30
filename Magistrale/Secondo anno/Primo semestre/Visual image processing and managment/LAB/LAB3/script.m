@@ -91,7 +91,7 @@ figure, imshow(im_crop);
 %%
 x=round(x);
 y=round(y);
-raggio = 3.5; % ----> TBD: settare il valore dell'intorno su cui fare la media
+raggio = 2.5; % ----> TBD: settare il valore dell'intorno su cui fare la media
 RGB = [];
 for ii=1:24
     crop = im_crop(y(ii)-raggio:y(ii)+raggio, ...
@@ -108,7 +108,7 @@ im = reshape(im, S);
 figure, imshow(im)
 
 %% tone mapping / image enhancement
-Sfactor = 2; % ----> TODO: modificare il fattore per aumento saturazione
+Sfactor = 0.9; % ----> TODO: modificare il fattore per aumento saturazione
 im = rgb2hsv(im);
 im(:,:,2) = im(:,:,2) * Sfactor;
 im = hsv2rgb(im);
