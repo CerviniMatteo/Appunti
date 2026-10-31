@@ -747,7 +747,7 @@ There are different ways to compute the matching cost between corresponding pixe
   $ e(x,y,d) = 1/(n sigma_"f" sigma_"t") sum_{x, y} f(x,y) g(x,y) $
 
       #figure(
-    image("../images/2/NCC.png", width: 80%),
+    image("../images/2/NCC.png", width: 100%),
     caption: [Area-based matching costs using normalized cross-correlation (NCC).]
   ) 
 
@@ -759,5 +759,56 @@ There are different ways to compute the matching cost between corresponding pixe
   - Non parametric matching costs (e.g., Census Transform, Rank Transform)
   - Mutual information-based matching costs
 
-  === Cost aggregation
-  
+=== Issues of cost aggregation using a fixed window approach
+
+Computing matching costs independently for each pixel can lead to ambiguous or noisy disparity estimates, especially in low-texture regions or repetitive patterns.
+
+To improve robustness, *cost aggregation* combines the matching costs of neighboring pixels within a local region, called a *support window*. The simplest strategy is the *Fixed Window (FW) approach*, which aggregates the costs within a fixed-size window centered on each pixel, for every disparity candidate. The resulting costs are then used by the Winner-Takes-All (WTA) strategy to select the disparity with the minimum aggregated cost.
+
+  #figure(
+    image("../images/2/FW.png", width: 80%),
+    caption: [Fixed window cost aggregation.]
+  ) 
+
+  However, this approach can be sensitive to depth discontinuities and occlusions, as the fixed window may include pixels from different depth planes, leading to incorrect disparity estimates.
+
+  In fact is fails in most points for the following reasons:
+    #figure(
+    image("../images/2/FW2.png", width: 80%),
+    caption: [Fixed window cost aggregation.]
+  ) 
+  - Implicitly assumes frontal-parallel surfaces
+    #figure(
+    image("../images/2/FW3.png", width: 80%),
+    caption: [Fixed window cost aggregation: implicit assumption of frontal-parallel surfaces.]
+  ) 
+  - Ignores depth discontinuities
+      #figure(
+    image("../images/2/FW4.png", width: 80%)
+  ) 
+   - Ignores depth discontinuities
+      #figure(
+    image("../images/2/FW5.png", width: 80%),
+    caption: [Fixed window cost aggregation: ignores depth discontinuities.]
+  ) 
+  - Does not deal explicitly with unique or ambiguous areas
+  - Does not deal explicitly with repetitive patterns 
+
+   - Ignores depth discontinuities
+      #figure(
+    image("../images/2/FW6.png", width: 80%),
+    caption: [Fixed window cost aggregation: does not deal explicitly with unique or ambiguous areas and repetitive patterns.]
+  ) 
+
+== Multiresolution approach
+
+In stereo matching, *multiresolution* uses an image pyramid to progressively estimate correspondences from coarse to fine scales. Each level is obtained by applying a *low-pass filter* to reduce high-frequency details and avoid aliasing, followed by downsampling.
+
+ #figure(
+    image("../images/2/multirisoluzione.png", width: 80%),
+    caption: [Multiresolution approach in stereo matching.]
+  )
+
+Matching starts at the coarsest level, where images have lower resolution and fewer details, reducing the search space and matching ambiguities. The estimated correspondences are then projected onto the next finer level and used as constraints to refine the disparity estimates. This process is repeated until the original resolution is reached, progressively recovering spatial details while reducing computational complexity.
+
+== Epipolar geometry
