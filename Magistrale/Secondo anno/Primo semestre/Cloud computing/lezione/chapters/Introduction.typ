@@ -84,14 +84,16 @@ To be able to handle the increasing demand for computing resources, data centers
 
 Applications can be distributed across multiple AZs to improve availability and fault tolerance.
 
-#definition[Region][A Region is a geographical area containing multiple AZs (e.g., Milan)]
+#definition[Region][A Region is a geographical area containing multiple AZs, typically consisting of geographically close data centers (e.g., Milan).]
 
 #figure(
     image("../images/1/AWS.png"),
     caption: "AWS Regions and Availability Zones",
 )
 
-AZs within a region are connected through low-latency networks, and to keep services up for the most of the time, large cloud providers operate regions worldwide to provide geographical redundancy, fault tolerance and service stability.
+- AZs within a region are interconnected through low-latency networks, enabling communication and coordination between data centers.
+- Large cloud providers operate regions worldwide to provide geographical redundancy, fault tolerance and high availability.
+- Distributing services across multiple AZs helps maintain service continuity even if one data center experiences a failure.
 
 == Virtual Infrastructure Manager (VIM)
 
