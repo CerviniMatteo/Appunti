@@ -1,28 +1,29 @@
-function [im] = pipeline(im)
-%% autoexposure (finto)
+function [im] = pipeline(im, imclean)
+
+noise = nargin >= 2;
+
+%% Autoexposure
 im = autoexposure(im);
 
-%% demosaicing
-% configurazione del sensore
-% R G R G
-% G B G B
-% R G R G
-% G B G B
-% ---->> TODO: implementare interpolazione
+%% Demosaicing
 im = demosaicing(im);
+
+%% Noise reduction
+if noise
+    im = estimte_bilateral_sigmas(imclean, im);
+
+    figure;
+    imshow(im);
+    title("Denoised image");
+end
+
 %% AWB
-% ----->> TODO: implementare WhitePatch o WhitePoint o MaxRGB
-im =  AWB_maxRGB(im);
+im = AWB_maxRGB(im);
 
 %% Color Correction
-% ----> TODO: 
-% 1. matrice 24x3 da prendere da articolo dei vari valori della 
-% 2. colorchecker e dividerli per 255
-% 3. cropping della color table
-% 4. calcolo della CCM
-% 5. applicazione all'immagin della CCM
-im = color_correction(im);
+im = color_correction(im, noise);
 
-%% tone mapping / image enhancement
-% ----> TODO: modificare il fattore per aumento saturazione
-im =  tone_mapping(im);
+%% Tone mapping / image enhancement
+im = tone_mapping(im);
+
+end

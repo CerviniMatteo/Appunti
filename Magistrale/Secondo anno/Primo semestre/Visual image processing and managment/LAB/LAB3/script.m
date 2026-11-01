@@ -1,33 +1,40 @@
 clear, clc;
-mkdir("output");
-%% lettura immagine
-im = imread('IMG_1295ss.tiff');
-figure, imshow(im)
 
-%% conversione in double nel range [0 1]
-im = im2double(im);
+if ~exist("output", "dir")
+    mkdir("output");
+end
 
-%% pipeline immagine senza rumore
-im = pipeline(im);
+%% Clean image
+im = im2double(imread('IMG_1295ss.tiff'));
 
-%% compressione jpeg e salvataggio
-imwrite(im2uint8(im),'output/immagine_raw_to_srgb.jpg');
+figure;
+imshow(im);
+title("Original RAW image (without noise)");
 
-%% pipieline immagine con rumore
+%% Pipeline without noise
+imclean = pipeline(im);
 
-im2 = imread('IMG_1295ss_w_noise.tiff');
-figure, imshow(im2)
+figure;
+imshow(imclean);
+title("Processed image (without noise)");
 
-%% conversione in double nel range [0 1]
-im2 = im2double(im2);
+imwrite(im2uint8(imclean), ...
+    'output/immagine_raw_to_srgb.jpg');
 
-im2 = pipeline(im2);
+%% Noisy image
+im2 = im2double(imread('IMG_1295ss_w_noise.tiff'));
 
-%% compressione jpeg e salvataggio
-imwrite(im2uint8(im2),'output/immagine_raw_to_srgb_w_noise.jpg');
+figure;
+imshow(im2);
+title("Original RAW image (with noise)");
 
-%% Calcolo tramtie SIMM delle sigma ottimali
-imclean = imread('output/immagine_raw_to_srgb.jpg');
-imnoise = imread('output/immagine_raw_to_srgb_w_noise.jpg');
+%% Pipeline with noise
+imnoise = pipeline(im2, imclean);
 
-estimte_bilateral_sigmas(imclean, imnoise);
+figure;
+imshow(imnoise);
+title("Processed image (with noise)");
+
+%% Save result
+imwrite(im2uint8(imnoise), ...
+    'output/immagine_raw_to_srgb_w_noise.jpg');

@@ -1,5 +1,4 @@
-
-function [] = estimte_bilateral_sigmas(im, im_w_noise)
+function [best_filtered] = estimte_bilateral_sigmas(im, im_w_noise)
 
 figure;
 imshow(im);
@@ -11,7 +10,7 @@ title("Original noisy image");
 
 %% Sigma ranges
 sigma_range = 0.1:0.1:1;
-spatial_range = 1:0.25:5;
+spatial_range = 1:0.25:10;
 
 % SSIM results matrix
 ssim_results = zeros(length(sigma_range), length(spatial_range));
@@ -81,5 +80,4 @@ imwrite(im2uint8(best_filtered), ...
 figure;
 imshow(best_filtered);
 title(sprintf("Best Bilateral Filtered Image (SSIM: %.5f)", best_ssim));
-
 end
