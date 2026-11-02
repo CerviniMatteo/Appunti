@@ -40,10 +40,4 @@ for i = 2:size(im,1)-1
 end
 
 im = cat(3, R, G, B);
-
-figure;
-imshow(im);
-title("Bayer Demosaicing - Bilinear Interpolation");
-subtitle("RGGB pattern - Reconstruction of RGB channels");
-
 end

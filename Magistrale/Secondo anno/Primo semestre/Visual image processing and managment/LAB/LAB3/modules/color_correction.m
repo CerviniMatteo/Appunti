@@ -1,5 +1,4 @@
-
-function [im] = color_correction(im, noise)
+function [im] = color_correction(im)
 
 %% sRGB ColorChecker reference values
 sR = [115 196 93 90 130 99 220 72 195 91 160 229 43 71 176 ...
@@ -16,13 +15,19 @@ sRGB = [sR(:), sG(:), sB(:)] / 255;
 %% Check if Color Correction Matrix already exists
 matrix_path = 'output/M.mat';
 
-if isfile(matrix_path)
+if evalin('base', 'exist("M", "var")')
 
-    %% Load previously computed CCM
-    data = load(matrix_path);
+    M = evalin('base', 'M');
+    disp("Loaded Color Correction Matrix from workspace.");
+
+elseif isfile(matrix_path)
+
+    data = load(matrix_path, 'M');
     M = data.M;
 
-    disp("Loaded existing Color Correction Matrix.");
+    assignin('base', 'M', M);
+
+    disp("Loaded Color Correction Matrix from file.");
 
 else
 
@@ -62,6 +67,8 @@ else
     %% Save CCM
     save(matrix_path, 'M', 'x', 'y', 'rect');
 
+    assignin('base', 'M', M);
+
 end
 
 %% Apply Color Correction Matrix
@@ -70,11 +77,5 @@ S = size(im);
 im = reshape(im, [], 3);
 im = im * M;
 im = reshape(im, S(1), S(2), 3);
-
-im = min(max(im, 0), 1);
-
-figure;
-imshow(im);
-title("Color corrected image");
 
 end
