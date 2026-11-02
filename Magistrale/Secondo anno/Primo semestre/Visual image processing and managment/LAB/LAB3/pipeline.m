@@ -11,6 +11,7 @@ im = demosaicing(im);
 %% Noise reduction
 if noise
     im = estimte_bilateral_sigmas(imclean, im);
+
     figure;
     imshow(im);
     title("Denoised image");
