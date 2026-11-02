@@ -1,4 +1,5 @@
 function [im] = demosaicing(im)
+
 R = zeros(size(im,1), size(im,2));
 G = zeros(size(im,1), size(im,2));
 B = zeros(size(im,1), size(im,2));
@@ -39,6 +40,10 @@ for i = 2:size(im,1)-1
 end
 
 im = cat(3, R, G, B);
-figure
+
+figure;
 imshow(im);
+title("Bayer Demosaicing - Bilinear Interpolation");
+subtitle("RGGB pattern - Reconstruction of RGB channels");
+
 end

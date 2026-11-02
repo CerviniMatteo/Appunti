@@ -32,7 +32,7 @@ else
 end
 
 %% Compute RGB values of the 24 patches
-raggio = 1;
+raggio = 5;
 RGB = zeros(24, 3);
 
 for ii = 1:24
@@ -58,6 +58,7 @@ S = size(im);
 im = reshape(im, [], 3);
 im = im * M;
 im = reshape(im, S);
+im= rescale(im, 0, 1);
 
 figure;
 imshow(im);

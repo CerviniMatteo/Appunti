@@ -2,11 +2,11 @@ function [best_filtered] = estimte_bilateral_sigmas(im, im_w_noise)
 
 figure;
 imshow(im);
-title("Original image");
+title("Original image (Ground Truth)");
 
 figure;
 imshow(im_w_noise);
-title("Original noisy image");
+title("Original image with Gaussian noise");
 
 %% Sigma ranges
 sigma_range = 0.1:0.1:1;
@@ -57,6 +57,7 @@ shading interp;
 grid on;
 
 exportgraphics(gcf, "output/ssim_surface.png", "Resolution", 300);
+
 %% Find optimal parameters
 
 [best_ssim, idx] = max(ssim_results(:));
@@ -79,5 +80,10 @@ imwrite(im2uint8(best_filtered), ...
 
 figure;
 imshow(best_filtered);
-title(sprintf("Best Bilateral Filtered Image (SSIM: %.5f)", best_ssim));
+title(sprintf("Optimal bilateral filtering (SSIM: %.5f)", best_ssim));
+
+% Add parameter information
+subtitle(sprintf("Degree of Smoothing: %.2f | Spatial Sigma: %.2f", ...
+    best_s1, best_s2));
+
 end
