@@ -340,7 +340,7 @@ From the perspective projection equation, we derived that:
 
 $ [bold(m')]_times P bold(M') = bold(0) $
 
-These are three equations in the four unknowns of bold(M') (the fourth component of bold(M') is left free and figures among the unknown), but only two of them are linearly independent, being: 
+These are three equations in the four unknowns of bold(M') (the fourth component of $bold(M')$ is left free and figures among the unknown), but only two of them are linearly independent, being: 
 $ bold([bold(m')]_times P') = 2 $
 
 Let us now also consider $m''$, the homologous point of m in the second image, and let $P''$ be the second PPMs. Since $m''$ and $m'$ are projections of the same tie point $M'$, the equations given by both can be stacked, yielding a homogeneous linear system of six equations (of which no more than four are independent) in four unknowns:
@@ -812,3 +812,167 @@ In stereo matching, *multiresolution* uses an image pyramid to progressively est
 Matching starts at the coarsest level, where images have lower resolution and fewer details, reducing the search space and matching ambiguities. The estimated correspondences are then projected onto the next finer level and used as constraints to refine the disparity estimates. This process is repeated until the original resolution is reached, progressively recovering spatial details while reducing computational complexity.
 
 == Epipolar geometry
+
+Instead of searching for the corresponding point across the entire secondary image, we can exploit the *epipolar constraint* to reduce the search space to a one-dimensional line, called the *epipolar line*, following the stereo camera model:
+
+#figure(
+  image("../images/2/epipolar.png", width: 80%),
+  caption: [Epipolar geometry model.]
+)
+
+=== Computing the epipolar line from a reference point in one of the cameras
+Knowing the relative pose (rotation and translation) between the two cameras, we can establish a geometric relationship between their image planes.
+
+Given a point in the left image, its back-projection defines a ray originating from the left camera center. Together with the baseline connecting the two camera centers, this ray defines an *epipolar plane*.
+
+The intersection of this plane with the two image planes defines the corresponding epipolar lines. Therefore, the matching point in the right image must lie along the epipolar line associated with the selected point in the left image, reducing the correspondence search from two dimensions to one.
+
+The reference frames of the left and right cameras are related by a rigid transformation, which can be described by a rotation matrix $R$ and a translation vector $T$, where T is defines as:
+$ bold(T) = (O_r-O_l) $
+
+Given a point P in space, the relation between $bold(P)_l$ and $bold(P)_r$ is given by:
+$ bold(P)_r = R(bold(P)_l - T) $
+
+So we are fixing the left camera, and we are moving the right camera, and we are taking a point on the left image, and we are projecting it in space, and then we are projecting it on the right image.
+
+The epipolar plane passing through the 3D point $P$ can be expressed through the coplanarity condition of the three vectors $T$, $P_l$ and $P_l - T$:
+
+$ (P_l - T)^T (T times P_l) = 0 $
+
+The cross product $T times P_l$ produces a vector perpendicular to the plane spanned by $T$ and $P_l$. The dot product with $P_l - T$ must therefore be zero if the three vectors are coplanar.
+
+Using the relationship between the coordinates of the 3D point in the two camera reference frames:
+
+$ P_r = R (P_l - T) $
+
+Since $R$ is a rotation matrix, it is orthogonal, meaning that its inverse coincides with its transpose:
+
+$ R^(-1) = R^T $
+
+Multiplying both sides by $R^T$, we obtain:
+
+$ R^T P_r = R^T R (P_l - T) $
+
+Since $R^T R = I$, we can simplify the expression:
+
+$ P_l - T = R^T P_r $
+
+Substituting this expression into the original coplanarity condition, we obtain:
+
+$ (R^T P_r)^T (T times P_l) = 0 $
+
+We have therefore expressed the same coplanarity condition using the coordinates of the 3D point in the right camera reference frame, instead of explicitly using $P_l - T$.
+
+Recalling that a vector product can be written as a multiplication by a rank-deficient matrix, and we can write:
+$ bold(T) times bold(P)_l = S bold(P)_l $
+where S is the skew-symmetric matrix associated with the vector T, defined as:
+$ S = mat(delim:"[", 0, -T_z, T_y; T_z, 0, -T_x; -T_y, T_x, 0) $
+given:
+$ E = R S $
+we can finally express the coplanarity condition in terms of the coordinates of the 3D point in the right camera reference frame:
+$ bold(P)_r^T E bold(P)_l = 0 $
+
+In this equation we have 2 free variables, the coordinates of the 3D point in the right camera reference frame, and we can write it in terms of the image coordinates of the projections of the 3D point on the two image planes.
+
+#definition[Essential Matrix][An essential matrix is a 3x3 matrix that encodes the relative pose between two cameras, it establishes the geometric relationship between the epipolar constraints. and the extrinsic parameters of the cameras. 
+
+By construction, the matrix E is rank-deficient and has rank 2, since it is the product of a rotation matrix (which is full rank) and a skew-symmetric matrix (which is rank 2).]
+Dividing by the third coordinates $Z_l$ and $Z_r$ of the homogeneous coordinates, we can express the coplanarity condition in terms of the 2D homogeneous image coordinates $p_l$ and $p_r$, obtaining:
+
+$ p_r^T E p_l = 0 $
+
+Since $p_l$ and $p_r$ belong to the left and right image planes, respectively, they can be regarded as points in the projective planes $P^2$ defined by the two image planes.
+
+We can interpret the product $E p_l$ as the homogeneous representation of an *epipolar line* $u_r$ in the right image plane:
+
+$ u_r = E p_l $
+
+This line passes through the right epipole $e_r$ and the corresponding point $p_r$. Therefore, the epipolar constraint can also be written as:
+
+$ p_r^T u_r = 0 $
+
+which expresses the incidence condition between a point and a line in projective geometry.
+
+We know that the mapping between points and epipolar lines can be obtain from corresponding points only if we don't have prior information on the stereo system.
+
+Let $K_l " and " K_r$ be the matrices of the intrinsic parameters of the left and right cameras, respectively, if $tilde(bold(p)_l) " and " tilde(bold(p))_r$ are the points in pixel coordinates corresponding to the homogeneous coordinates $bold(p)_l$ and $bold(p)_r$, we can express the epipolar constraint in terms of pixel coordinates as:
+$ bold(p)_l = M_l^(-1)tilde(bold(p))_l  $
+and 
+$ bold(p)_r = M_r^(-1)tilde(bold(p))_r  $
+given a new matrix F called the *fundamental matrix* defined as:
+$ F = M_r^(-T) E M_l^(-1) $
+we can express the epipolar constraint in terms of pixel coordinates as:
+$ tilde(bold(p))_r^T F tilde(bold(p))_l = 0 $
+As before we can write the epipolar constraint in terms of the epipolar line $tilde(bold(u))_r$ in the right image plane:
+$ tilde(bold(u))_r = F tilde(bold(p))_l $
+#note[Where the difference between the essential matrix and the fundamental matrix is that the essential matrix is defined in normalized coordinates, while the fundamental matrix is defined in pixel coordinates. The fundamental matrix can be computed from corresponding points in pixel coordinates, while the essential matrix requires knowledge of the intrinsic parameters of the cameras.]
+
+The fundamental matrix provides the practical relationship we were looking for: given a point in one image, we can directly compute its corresponding epipolar line in the other image, without explicitly reconstructing the 3D point or applying an additional rigid transformation.
+
+Given a point in the left image, its corresponding epipolar line in the right image is:
+
+$ tilde(bold(u))_r = F tilde(bold(p))_l $
+
+Conversely, given a point in the right image, we can compute the corresponding epipolar line in the left image using the transpose of the fundamental matrix:
+
+$ tilde(bold(u))_l = F^T tilde(bold(p))_r $
+
+This allows us to constrain the correspondence search to a one-dimensional line rather than the entire image plane.
+
+=== The eight-point algorithm: computing the E and F matrices
+ The *eight-point algorithm* is a simple method for estimating the fundamental matrix from point correspondences between two images.
+
+Each correspondence provides one linear equation involving the nine unknown elements of the fundamental matrix. Given at least eight correspondences ($n >= 8$), we can construct a homogeneous linear system:
+
+$ A f = 0 $
+
+where $f$ is the vector containing the nine elements of $F$.
+
+With exactly eight correspondences, the system admits a non-trivial solution, which is unique up to scale, provided that the points are in a non-degenerate configuration.
+
+When more than eight correspondences are available, the system becomes overdetermined. In this case, we use *Singular Value Decomposition (SVD)* to find the least-squares solution, corresponding to the right singular vector associated with the smallest singular value of $A$.
+
+The resulting matrix must then be constrained to have rank 2, since a valid fundamental matrix is rank-deficient. This is achieved by setting its smallest singular value to zero.
+
+The *essential matrix* $E$ can be obtained in two different ways, depending on the available information.
+
+- *From the fundamental matrix:* if the intrinsic camera matrices $K_l$ and $K_r$ are known, we can recover the essential matrix from the fundamental matrix:
+
+  $ E = K_r^T F K_l $
+
+  This converts the pixel-coordinate representation into normalized camera coordinates.
+
+- *From the relative camera pose:* if the relative rotation $R$ and translation $T$ between the cameras are known, we can directly compute:
+
+  $ E = R S $
+
+The essential matrix must satisfy two additional constraints: it must have rank 2, and its two non-zero singular values must be equal.
+
+Therefore, its Singular Value Decomposition has the form:
+
+$ E = U Sigma V^T $
+
+where:
+
+$ Sigma = mat(sigma, 0, 0; 0, sigma, 0; 0, 0, 0) $
+
+These constraints ensure that the estimated matrix represents a physically valid epipolar geometry.
+
+== Feature-based methods
+
+Feature-based methods rely on independent processing pipelines to extract a set of features from each image of the stereo rig. Each feature is represented by a descriptor consisting of $n$ values, which characterize its properties, such as:
+- The coordinates of the segment barycentre
+- Its orientation
+- The average gradient across the segment and
+- The average image intensity on its darker side.
+- $dots$
+
+Each feature is also associated with its position in the image, which allows the epipolar constraint to be checked and helps discard geometrically inconsistent correspondences.
+
+Matching is then performed by comparing feature descriptors in the $n$-dimensional descriptor space. Corresponding features are identified as pairs with the minimum descriptor distance, which can also be weighted to account for the relative importance of each descriptor component. 
+
+For example, a similarity score can be defined as:
+
+$ S = 1 / (w_0 (l_l - l_r)^2 + w_1 (theta_l - theta_r)^2 + w_2 (m_l - m_r)^2 + w_3 (c_l - c_r)^2) $
+
+where $l$, $theta$, $m$ and $c$ represent the descriptor components, while $w_i$ are weighting coefficients. A higher similarity score indicates a better match.

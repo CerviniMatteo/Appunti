@@ -14,3 +14,5 @@
 #include "chapters/Image Formation.typ"
 #pagebreak()
 #include "chapters/Stereoscopy.typ"
+#pagebreak()
+#include "chapters/Bayesian_filtering.typ"
