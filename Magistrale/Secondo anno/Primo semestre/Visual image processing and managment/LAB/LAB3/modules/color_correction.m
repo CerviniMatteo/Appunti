@@ -77,5 +77,5 @@ S = size(im);
 im = reshape(im, [], 3);
 im = im * M;
 im = reshape(im, S(1), S(2), 3);
-
+im = lin2rgb(im);
 end
