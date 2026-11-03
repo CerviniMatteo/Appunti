@@ -1617,7 +1617,7 @@ $ sigma_1 >= sigma_2 >= dots >= sigma_n $
 
 
 
-This property is closely related to *Principal Component Analysis (PCA)*, which identifies the orthogonal directions that maximize data variance. In fact, applying SVD to a centered data matrix allows us to obtain the principal directions from the columns of \(V\), while the squared singular values are proportional to the variance explained by each component. Retaining only the largest singular values and their corresponding singular vectors provides a low-rank approximation that preserves as much information as possible.
+This property is closely related to *Principal Component Analysis (PCA)*, which identifies the orthogonal directions that maximize data variance. In fact, applying SVD to a centered data matrix allows us to obtain the principal directions from the columns of $V$, while the squared singular values are proportional to the variance explained by each component. Retaining only the largest singular values and their corresponding singular vectors provides a low-rank approximation that preserves as much information as possible.
 
 
 === Tsai and Huang algorithm, 1984: Direct Linear Transform (DLT)
@@ -1632,91 +1632,169 @@ In camera calibration, however, we are given several correspondences between kno
 
 ==== Direct Linear Transform (DLT)
 
-The *Direct Linear Transform (DLT)* estimates the projection matrix by formulating the calibration problem as a homogeneous linear system. Instead of estimating the intrinsic and extrinsic parameters separately, it initially estimates the coefficients of the projection matrix directly.
+The *Direct Linear Transform (DLT)* estimates the projection matrix by formulating the camera calibration problem as a homogeneous linear system. Instead of estimating the intrinsic and extrinsic parameters separately, it initially estimates the coefficients of the projection matrix directly.
 
 Expanding the intrinsic and extrinsic parameters gives:
 
-$ lambda mat(delim: "[", u; v; 1) =
+$
+lambda mat(delim: "[", u; v; 1) =
 mat(delim: "[", alpha_u, 0, u_0; 0, alpha_v, v_0; 0, 0, 1)
 mat(delim: "[", r_11, r_12, r_13, t_1; r_21, r_22, r_23, t_2; r_31, r_32, r_33, t_3)
-mat(delim: "[", X_w; Y_w; Z_w; 1) $
+mat(delim: "[", X_w; Y_w; Z_w; 1)
+$
 
 The product of the intrinsic and extrinsic matrices can be represented by a $3 times 4$ projection matrix $M$:
 
-$ M = K [R | bold(t)] $
+$
+M = K [R | bold(t)]
+$
 
 Therefore, the projection equation becomes:
 
-$ lambda mat(delim: "[", u; v; 1) = M mat(delim: "[", X_w; Y_w; Z_w; 1) $
+$
+lambda mat(delim: "[", u; v; 1) = M mat(delim: "[", X_w; Y_w; Z_w; 1)
+$
 
 Let $P = (X_w, Y_w, Z_w, 1)^T$ denote the homogeneous coordinates of a 3D world point. The projection equation can then be written as:
 
-$ lambda mat(delim: "[", u; v; 1) = M P $
+$
+lambda bold(m) = M P
+$
 
-The matrix $M = K [R | bold(t)]$ contains 12 coefficients, but these do not represent 12 independent degrees of freedom. Since the projection equation is expressed in homogeneous coordinates, multiplying $M$ by any nonzero scalar does not change the resulting image coordinates. Therefore, one degree of freedom corresponds to the arbitrary global scale, leaving 11 independent degrees of freedom.
+where $bold(m) = (u,v,1)^T$ represents the corresponding homogeneous image point.
+
+The matrix $M$ contains 12 coefficients, but these do not represent 12 independent degrees of freedom. Since the projection equation is expressed in homogeneous coordinates, multiplying $M$ by any nonzero scalar does not change the resulting image coordinates. Therefore, one degree of freedom corresponds to the arbitrary global scale, leaving 11 independent degrees of freedom.
+
 Although $M$ is defined in terms of the intrinsic and extrinsic parameters, DLT estimates its coefficients directly, without initially enforcing the physical constraints of the camera model. These include the zero-skew assumption, the orthogonality of the rotation matrix, and the relationship between the focal length and the sensor-axis sampling factors, which determine the effective focal lengths expressed in pixels.
+
 ==== Linear formulation
 
 Given $n$ correspondences between known 3D control points and their measured image projections, we want to estimate the projection matrix $M$.
 
 Let the $i$-th 3D world point be represented by its homogeneous coordinates:
 
-$ P_i = (X_(w,i), Y_(w,i), Z_(w,i), 1)^T $
+$
+P_i = (X_(w,i), Y_(w,i), Z_(w,i), 1)^T
+$
 
 and let its corresponding image point be:
 
-$ bold(m)_i = (u_i, v_i, 1)^T $
+$
+bold(m)_i = (u_i, v_i, 1)^T
+$
 
 The image coordinates of the control points can be obtained manually or through classical image-processing methods.
 
 The projection equation for each correspondence is:
 
-$ lambda_i bold(m)_i = M P_i quad i = 1, dots, n $
+$
+lambda_i bold(m)_i = M P_i
+$
 
-Here, $n$ denotes the number of point correspondences, while each homogeneous image point has three components. The unknown scale $lambda_i$ may differ for each correspondence.
+where $lambda_i$ is an unknown scale factor that may differ for each correspondence.
 
 Let $m_1^T$, $m_2^T$ and $m_3^T$ denote the three rows of the projection matrix $M$. Then:
 
-$ lambda_i mat(delim: "[", u_i; v_i; 1) =
-mat(delim: "[", m_1^T; m_2^T; m_3^T) P_i $
+$
+M = mat(delim: "[", m_1^T; m_2^T; m_3^T)
+$
+
+The projection equation can consequently be expanded as:
+
+$
+lambda_i mat(delim: "[", u_i; v_i; 1) =
+mat(delim: "[", m_1^T; m_2^T; m_3^T) P_i
+$
 
 Converting the image coordinates from homogeneous to Cartesian coordinates gives:
 
-$ u_i = (m_1^T P_i)/(m_3^T P_i), quad v_i = (m_2^T P_i)/(m_3^T P_i) $
+$
+u_i = (m_1^T P_i)/(m_3^T P_i)
+$
+
+$
+v_i = (m_2^T P_i)/(m_3^T P_i)
+$
 
 Rearranging these equations eliminates the unknown scale $lambda_i$ and produces two homogeneous linear constraints for each 3D–2D correspondence:
 
-$ (m_1^T - u_i m_3^T) P_i = 0 $
+$
+(m_1^T - u_i m_3^T) P_i = 0
+$
 
-$ (m_2^T - v_i m_3^T) P_i = 0 $
+$
+(m_2^T - v_i m_3^T) P_i = 0
+$
 
-These equations can be rewritten as a matrix system by stacking the unknown coefficients into the 12-dimensional vector:
 
-$ M_v = mat(delim: "[", m_1; m_2; m_3) $
+To express these constraints as a matrix equation, we arrange the unknown coefficients into a 12-dimensional vector:
 
-where each $m_j$ contains the four coefficients of the corresponding row of the projection matrix.
+$
+M_v = (m_1^T, m_2^T, m_3^T)^T
+$
 
-For a single correspondence, the resulting system is:
+where each row of $M$ contributes four consecutive coefficients.
 
-$ mat(
-  P_i^T, 0^T, -u_i P_i^T;
-  0^T, P_i^T, -v_i P_i^T
+For a single correspondence, the two equations can be rewritten as:
+
+$
+mat(
+-P_i^T, 0^T, u_i P_i^T;
+0^T, -P_i^T, v_i P_i^T
 ) M_v =
-mat(delim: "[", 0; 0) $
+mat(delim: "[", 0; 0)
+$
+
+The signs of the two rows can be reversed without changing the system. An equivalent formulation is:
+
+$
+mat(
+P_i^T, 0^T, -u_i P_i^T;
+0^T, P_i^T, -v_i P_i^T
+) M_v =
+mat(delim: "[", 0; 0)
+$
+
+For clarity, the individual coefficient rows are:
+
+$
+a_(x_i)^T = (P_i^T, 0^T, -u_i P_i^T)
+$
+
+$
+a_(y_i)^T = (0^T, P_i^T, -v_i P_i^T)
+$
+
+For example, the first row can be explicitly expanded as:
+
+$
+a_(x_i)^T =
+(
+X_(w,i), Y_(w,i), Z_(w,i), 1,
+0, 0, 0, 0,
+-u_i X_(w,i), -u_i Y_(w,i), -u_i Z_(w,i), -u_i
+)
+$
+
+The second row is constructed analogously, with the nonzero coefficients in the second and third blocks.
 
 For $n$ point correspondences, the individual systems can be stacked into a single homogeneous linear system:
 
-$ Q M_v = 0 $
+$
+Q M_v = 0
+$
 
 where $Q$ is the $2n times 12$ coefficient matrix:
 
-$ Q = mat(
-  P_1^T, 0^T, -u_1 P_1^T;
-  0^T, P_1^T, -v_1 P_1^T;
-  dots.v, dots.v, dots.v;
-  P_n^T, 0^T, -u_n P_n^T;
-  0^T, P_n^T, -v_n P_n^T
-) $
+$
+Q = mat(
+P_1^T, 0^T, -u_1 P_1^T;
+0^T, P_1^T, -v_1 P_1^T;
+dots.v, dots.v, dots.v;
+P_n^T, 0^T, -u_n P_n^T;
+0^T, P_n^T, -v_n P_n^T
+)
+$
 
 Each point correspondence contributes two equations because the third homogeneous image coordinate is used to eliminate the unknown scale.
 
@@ -1724,27 +1802,39 @@ The resulting system is homogeneous, so the zero vector is always a solution. Ho
 
 ==== Minimal solution
 
-In theory, six 3D–2D point correspondences in a suitable geometric configuration are sufficient to estimate a general projective camera matrix. A common general-position condition is that no four of the six 3D control points are coplanar. If the points do not satisfy the required geometric conditions, the rank of $Q$ may decrease and the DLT algorithm may fail (Faugeras, 1993).
+In theory, six 3D–2D point correspondences in a suitable geometric configuration are sufficient to estimate a general projective camera matrix.
 
-To obtain a unique non-trivial solution for $M_v$, up to an arbitrary scale, the coefficient matrix $Q$ must have rank 11.
+The reason is that $M_v$ has 12 components but only 11 independent degrees of freedom. To obtain a unique non-trivial solution up to an arbitrary scale, the coefficient matrix $Q$ must have rank 11.
 
-The reason is that $M_v$ has 12 components but only 11 independent degrees of freedom. Thus, when $Q$ has rank 11, its null space has dimension:
+According to the rank-nullity theorem:
 
-$ dim(ker(Q)) = 12 - "rank"(Q) = 1 $
+$
+dim(ker(Q)) = 12 - "rank"(Q)
+$
+
+Therefore, when $Q$ has rank 11, its null space has dimension:
+
+$
+dim(ker(Q)) = 12 - 11 = 1
+$
 
 The null space consequently contains a single independent solution direction, corresponding to the estimated projection matrix up to scale.
 
 Each 3D-to-2D point correspondence provides two independent equations. Since there are 11 independent unknowns, the theoretical minimum number of correspondences must satisfy:
 
-$ 2n >= 11 $
+$
+2n >= 11
+$
 
 Therefore:
 
-$ n >= ceil(11/2) = 6 $
+$
+n >= ceil(11/2) = 6
+$
 
 At least *6 point correspondences* are required in a generic configuration.
 
-However, the number of points alone does not guarantee a unique solution. Their geometric distribution must also ensure that $Q$ has the required rank.
+However, the number of points alone does not guarantee a unique solution. Their geometric distribution must also ensure that $Q$ has the required rank. A common sufficient general-position condition is that no four of the six 3D control points are coplanar (Faugeras, 1993).
 
 #note[Preconditioning improves the numerical accuracy of DLT by transforming the coordinates before estimation. It is generally recommended for image points. For 3D points, Hartley and Zisserman (2003) particularly emphasize its importance in shallow configurations, where depth variation is small relative to the camera distance.]
 
@@ -1754,26 +1844,41 @@ For $n >= 6$ points, measurement noise and inaccuracies generally prevent all th
 
 The DLT method therefore estimates the projection matrix by finding the *least-squares solution*, which minimizes the squared residual:
 
-$ min_(M_v) norm(Q M_v)^2 $
+$
+min_(M_v) norm(Q M_v)^2
+$
 
 subject to the normalization constraint:
 
-$ norm(M_v)^2 = 1 $
+$
+norm(M_v)^2 = 1
+$
 
 The normalization constraint prevents the trivial zero solution and fixes the otherwise arbitrary scale of the estimated vector.
 
-The solution can be computed using *Singular Value Decomposition (SVD)*. Specifically, the estimated vector $M_v$ is the right singular vector of $Q$ associated with its smallest singular value. Equivalently, it is an eigenvector of $Q^T Q$ corresponding to its smallest eigenvalue.
+The solution can be computed using *Singular Value Decomposition (SVD)*. Specifically, the estimated vector $M_v$ is the right singular vector of $Q$ associated with its smallest singular value.
+
+If the SVD of $Q$ is:
+
+$
+Q = U Sigma V^T
+$
+
+the solution is given by the last column of $V$, corresponding to the smallest singular value.
+
+Equivalently, $M_v$ is an eigenvector of $Q^T Q$ corresponding to its smallest eigenvalue.
 
 Indeed, for a unit-norm vector $M_v$:
 
-$ norm(Q M_v)^2 = M_v^T Q^T Q M_v $
+$
+norm(Q M_v)^2 = M_v^T Q^T Q M_v
+$
 
 Minimizing this quadratic form under the unit-norm constraint gives the eigenvector associated with the smallest eigenvalue of $Q^T Q$.
 
 When the system is exactly determined and has rank 11, the smallest singular value is zero in exact arithmetic. In the presence of measurement noise, it is generally nonzero, and the corresponding right singular vector minimizes the algebraic residual.
 
 Finally, reshaping the estimated 12-dimensional vector into a $3 times 4$ matrix yields the estimated projection matrix $M$.
-
 
 ==== Degenerate configurations
 
@@ -1791,55 +1896,104 @@ Another critical configuration is a *twisted cubic*, a smooth space curve of deg
 
 The DLT estimate does not explicitly enforce the constraint that $R$ is an orthogonal rotation matrix:
 
-$ R R^T = I $
+$
+R R^T = I
+$
 
 A valid rotation matrix must additionally satisfy:
 
-$ det(R) = 1 $
+$
+det(R) = 1
+$
 
-The estimated projection matrix can subsequently be decomposed into intrinsic and extrinsic camera parameters, typically using *RQ decomposition*.
+The estimated projection matrix can subsequently be decomposed into intrinsic and extrinsic camera parameters, typically using *RQ decomposition* or an equivalent factorization.
 
+Given a $3 times 4$ matrix $M$ of full rank, we want to decompose it as:
 
-Given a 3 × 4 matrix P of full rank, we are required to decompose it as
-
-$ P tilde.eq K[R, bold(t)] $
+$
+M = K [R | bold(t)]
+$
 
 Let:
 
-$ tilde(P) in P " such as " P = [tilde(P) | bold(p_4)] $
+$
+M = [tilde(M) | bold(m)_4]
+$
 
-where $tilde(P)$ is the left $3 times 3$ block of $P$ and $bold(p)_4$ is its last column.
+where $tilde(M)$ is the left $3 times 3$ block of $M$ and $bold(m)_4$ is its last column.
 
-The matrix $tilde(P)$ can be factored into an upper triangular matrix K and an orthogonal matrix R(with positive determinant):
+The matrix $tilde(M)$ can be factored into an upper triangular matrix $K$ and an orthogonal matrix $R$:
 
-$ tilde(P) = K R $
+$
+tilde(M) = K R
+$
 
 where $K$ is the intrinsic matrix and $R$ is the rotation matrix.
 
-Let:
+One way to obtain this factorization is to perform a QR decomposition of the inverse matrix:
 
-$ tilde(P)^(-1) = Q U $
+$
+tilde(M)^(-1) = Q U
+$
 
-be the QR factorization of $tilde(P)^(-1)$, with Q orthogonal and U upper triangular.
+where $Q$ is orthogonal and $U$ is upper triangular.
 
-Since $tilde(P)^(-1) = R^(-1) K^(-1) $, it is sufficient to set:
+Since:
 
-$ R = det(Q) Q^T " and " K=U^(-1) $
+$
+tilde(M)^(-1) = R^(-1) K^(-1) = R^T K^(-1)
+$
 
-where the product $det(Q) Q^T$ ensures that the rotation matrix has a positive determinant, as required for a valid rotation matrix. We are allowd to change sign to R since this results in changin sign to P. which can absor  an arbitrary scale factor. The intrinsic matrix K can be normalized to satisfy the conventional camera calibration model, which requires that the diagonal elements of K be positive and that the skew parameter be zero and $K_33$ = 1.
+we can identify:
 
-After choosing the appropriate signs and normalizing the intrinsic matrix according to the conventional camera calibration model, the translation vector can be recovered from:
+$
+R = Q^T
+$
 
-$ bold(t) = det(Q)K^(-1) bold(p_4) = det(Q) U bold(p)_4 $
-where we take into account the possible change of sign of P.
+$
+K = U^(-1)
+$
+
+However, the decomposition must also satisfy the rotation constraint $det(R)=1$. If $det(Q)=-1$, a sign correction is required.
+
+Defining:
+
+$
+s = det(Q)
+$
+
+we obtain:
+
+$
+R = s Q^T
+$
+
+$
+K = s U^(-1)
+$
+
+This sign correction preserves the factorization up to the arbitrary global scale of the projection matrix. The projection matrix can be multiplied by $-1$ without changing the image projections.
+
+The intrinsic matrix $K$ can then be normalized according to the conventional camera calibration model, which requires positive diagonal elements, zero skew when assumed by the model, and $K_(3,3)=1$.
+
+After choosing the appropriate signs and normalizing the intrinsic matrix, the translation vector can be recovered from:
+
+$
+bold(t) = K^(-1) bold(m)_4
+$
+
+If the projection matrix has been rescaled during the sign correction, the same scale must be applied consistently to its last column.
 
 #note[
-The estimated projection matrix $P$ is affected by measurement noise, so the recovered rotation matrix $R$ may not be exactly orthogonal and may need to be adjusted to the nearest valid rotation matrix.
+The estimated projection matrix $M$ is affected by measurement noise, so the recovered rotation matrix $R$ may not be exactly orthogonal and may need to be adjusted to the nearest valid rotation matrix.
 
 To improve numerical conditioning, the 3D world points and 2D image points should be normalized before applying DLT.
 
-If $T$ and $U$ are the image and world coordinate normalization transformations, respectively, and $P_n$ is the estimated projection matrix in normalized coordinates, the original projection matrix is recovered as:
-$ P = T^(-1) P_n U $
+If $T$ and $U$ are the image and world coordinate normalization transformations, respectively, and $M_n$ is the estimated projection matrix in normalized coordinates, the original projection matrix is recovered as:
+
+$
+M = T^(-1) M_n U
+$
 ]
 
 === Re-projection error
@@ -1912,9 +2066,7 @@ coordinates are corrected, until convergence is achieved.
 
 === Zhang's algorithm, 2000: calibration from planar patterns
 
-In calibration by resection, one needs a non-
-planar object on which the coordinates of the control points have to be measured
-with great accuracy. In practice, such an object is difficult to construct.
+In calibration by resection, one needs a non-planar object on which the coordinates of the control points have to be measured with great accuracy. In practice, such an object is difficult to construct.
 
 Tsai and Huang's DLT method requires 3D points with known coordinates and a suitable non-degenerate 3D configuration. A set of coplanar points alone is insufficient to estimate a general 3D projection matrix uniquely.
 
@@ -1937,103 +2089,139 @@ The algorithm uses multiple views of the same planar grid. Although the grid rem
 
 As in DLT, we begin with the perspective projection equation, neglecting lens distortion during the initial estimation.
 
-We begin by establishing that the map between a plane $Pi$ in object space and its perspective image is a homography, as can be easily verified by choosing the world coordinate system so that the plane $Pi$ has equation Z = 0:
+We begin by establishing that the mapping between a plane $Pi$ in object space and its perspective image is a *homography*.
+
+#definition[Homography][A homography is a projective transformation that maps points from one plane to another, preserving straight lines. It can be represented by a non-singular $3 times 3$ matrix and is defined up to scale.]
+ This can be verified by choosing the world coordinate system so that the plane $Pi$ has equation $Z_w = 0$.
 
 #figure(
   image("../images/1/Z_map.png", width: 50%),
   caption: [Mapping a planar surface to its perspective image through a homography.]
 )
 
-Here stays the difference is that Zhang's algorithm uses a planar grid, so all its points satisfy:
+In Zhang's algorithm, all calibration points lie on the same plane, so their world coordinates satisfy:
 
-$ Z_w = 0 $
+$
+Z_w = 0
+$
 
 The homogeneous coordinates of a point on the grid are therefore:
 
-$ P = mat(delim: "[", X_w; Y_w; 0; 1) $
+$
+P = (X_w, Y_w, 0, 1)^T
+$
 
 Substituting these coordinates into the perspective projection equation gives:
 
-$ lambda mat(delim: "[", u; v; 1) =
-mat(delim: "[", alpha_u, 0, u_0; 0, alpha_v, v_0; 0, 0, 1)
-mat(delim: "[", r_11, r_12, t_1; r_21, r_22, t_2; r_31, r_32, t_3)
-mat(delim: "[", X_w; Y_w; 1) $
+$
+lambda mat(delim: "[", u; v; 1) =
+K
+mat(delim: "[", bold(r)_1, bold(r)_2, bold(t))
+mat(delim: "[", X_w; Y_w; 1)
+$
 
 Since $Z_w = 0$, the third column of the rotation matrix is multiplied by zero and disappears from the equation.
 
 We can therefore define a new $3 times 3$ matrix $H$, called the *homography matrix*, as:
 
-$ H = lambda K mat(delim: "[", bold(r)_1, bold(r)_2, bold(t)) $
+$
+H = K [bold(r)_1, bold(r)_2, bold(t)]
+$
 
-where $bold(r)_1$ and $bold(r)_2$ are the first two columns of the rotation matrix, and bold(t) is the translation vector and $lambda$ is an unknown scalar that accounts for the fact that the homography H computed with DLT is given up to a scaling factor.
+where $bold(r)_1$ and $bold(r)_2$ are the first two columns of the rotation matrix, and $bold(t)$ is the translation vector.
 
-Explicitly, the homography is:
+The homography is explicitly represented as:
 
-$ H = mat(
-  h_11, h_12, h_13;
-  h_21, h_22, h_23;
-  h_31, h_32, h_33
-) $
+$
+H = mat(
+h_11, h_12, h_13;
+h_21, h_22, h_23;
+h_31, h_32, h_33
+)
+$
 
-where the map from $Pi$ to the image is represented by this non-singular $3 times 3$ matrix H, that is a homography. 
+It is a non-singular matrix defined up to an arbitrary nonzero scale factor. Consequently, the mapping from the calibration plane to the image can be expressed as:
 
-We assume that there is a plane in the scene of which we are able to calculate the homography that maps it to the image. It is customary to prepare for this purpose a planar calibration object, on which a grid or a chessboard is drawn.
-
-The projection equation can now be rewritten as:
-
-$ lambda mat(delim: "[", u; v; 1) =
-H mat(delim: "[", X_w; Y_w; 1) $
+$
+lambda mat(delim: "[", u; v; 1) =
+H mat(delim: "[", X_w; Y_w; 1)
+$
 
 or, in compact form:
 
-$ lambda bold(m) = H bold(P) $
+$
+lambda bold(m) = H bold(P)
+$
 
 where $bold(P) = (X_w, Y_w, 1)^T$ denotes a point on the calibration plane.
 
+The important observation is that *each view of the planar pattern provides a different homography*, while the intrinsic matrix $K$ remains constant for the same camera.
+
 ==== Estimating the homography
+
 Let $bold(P)_i = (X_i^w, Y_i^w, 1)^T$ denote the homogeneous coordinates of the $i$-th planar point, and let $h_1^T$, $h_2^T$ and $h_3^T$ denote the rows of $H$.
 
 The image coordinates satisfy:
 
-$ u_i = (h_1^T bold(P)_i)/(h_3^T bold(P)_i), quad v_i = (h_2^T bold(P)_i)/(h_3^T bold(P)_i) $
+$
+u_i = (h_1^T bold(P)_i)/(h_3^T bold(P)_i)
+$
+
+$
+v_i = (h_2^T bold(P)_i)/(h_3^T bold(P)_i)
+$
 
 Rearranging these equations eliminates the unknown scale and gives two homogeneous linear constraints:
 
-$ (h_1^T - u_i h_3^T) bold(P)_i = 0 $
+$
+(h_1^T - u_i h_3^T) bold(P)_i = 0
+$
 
-$ (h_2^T - v_i h_3^T) bold(P)_i = 0 $
+$
+(h_2^T - v_i h_3^T) bold(P)_i = 0
+$
 
 These equations can be rewritten as:
 
-$ mat(
-  bold(P)_i^T, 0^T, -u_i bold(P)_i^T;
-  0^T, bold(P)_i^T, -v_i bold(P)_i^T
+$
+mat(
+bold(P)_i^T, 0^T, -u_i bold(P)_i^T;
+0^T, bold(P)_i^T, -v_i bold(P)_i^T
 )
 mat(delim: "[", h_1; h_2; h_3)
 =
-mat(delim: "[", 0; 0) $
+mat(delim: "[", 0; 0)
+$
 
 For $n$ point correspondences from a single view, the individual systems can be stacked into a single homogeneous linear system:
 
-$ Q_H h = 0 $
+$
+Q_H h = 0
+$
 
 where:
 
-$ Q_H = mat(
-  bold(P)_1^T, 0^T, -u_1 bold(P)_1^T;
-  0^T, bold(P)_1^T, -v_1 bold(P)_1^T;
-  dots.v, dots.v, dots.v;
-  bold(P)_n^T, 0^T, -u_n bold(P)_n^T;
-  0^T, bold(P)_n^T, -v_n bold(P)_n^T
-) $
+$
+Q_H = mat(
+bold(P)_1^T, 0^T, -u_1 bold(P)_1^T;
+0^T, bold(P)_1^T, -v_1 bold(P)_1^T;
+dots.v, dots.v, dots.v;
+bold(P)_n^T, 0^T, -u_n bold(P)_n^T;
+0^T, bold(P)_n^T, -v_n bold(P)_n^T
+)
+$
 
 and:
 
-$ h = mat(delim: "[", h_1; h_2; h_3) $
+$
+h = (h_1^T, h_2^T, h_3^T)^T
+$
 
 The resulting system can be written compactly as:
 
-$ bold(Q_H) dot bold(h) = bold(0) $
+$
+Q_H h = 0
+$
 
 ==== Minimal solution
 
@@ -2053,19 +2241,15 @@ As with general DLT, coordinate normalization is recommended to improve numerica
 
 ==== Recovering the intrinsic and extrinsic parameters from H
 
-The homography can be decomposed into the intrinsic matrix and the first two columns of the rotation matrix, together with the translation vector:
-
-$
-H = K [bold(r)_1, bold(r)_2, bold(t)]
-$
-
-The intrinsic matrix $K$ is shared by all views of the same camera, while each view $j$ has different extrinsic parameters:
+Once the homography has been estimated for each view, it can be decomposed into the intrinsic matrix and the first two columns of the rotation matrix, together with the translation vector:
 
 $
 H_j = K [bold(r)_1^j, bold(r)_2^j, bold(t)^j]
 $
 
-The rotation constraints are:
+The intrinsic matrix $K$ is shared by all views of the same camera, while each view $j$ has different extrinsic parameters.
+
+Since the columns of a rotation matrix are orthonormal, they satisfy:
 
 $
 (bold(r)_1^j)^T bold(r)_2^j = 0
@@ -2075,17 +2259,31 @@ $
 norm(bold(r)_1^j) = norm(bold(r)_2^j) = 1
 $
 
-These constraints allow the intrinsic parameters to be estimated from multiple homographies. Under the standard Zhang formulation, at least three suitably independent views are generally required to estimate all five intrinsic parameters without additional assumptions. In practice, approximately 20–50 diverse, well-distributed views can improve calibration accuracy.
+These constraints allow the intrinsic parameters to be estimated from multiple homographies.
+
+The key idea is that each view contributes two independent constraints on the same intrinsic matrix $K$. By combining multiple views, we can recover the camera's intrinsic parameters without requiring any known 3D points outside the calibration plane.
 
 ==== Estimating the intrinsic parameters
 
-The intrinsic matrix $K$ can be estimated by exploiting the geometric properties of a rotation matrix. Define the symmetric matrix:
+The intrinsic matrix $K$ can be estimated by exploiting the geometric properties of a rotation matrix.
+
+Define the symmetric matrix:
 
 $
 B := K^(-T) K^(-1)
 $
 
-Let $bold(h)_1^j$, $bold(h)_2^j$ and $bold(h)_3^j$ denote the columns of the homography $H_j$. Since:
+Since $K$ is invertible, $B$ is symmetric positive definite.
+
+Let $bold(h)_1^j$, $bold(h)_2^j$ and $bold(h)_3^j$ denote the columns of the homography $H_j$.
+
+From:
+
+$
+H_j = K [bold(r)_1^j, bold(r)_2^j, bold(t)^j]
+$
+
+we obtain:
 
 $
 bold(r)_1^j = K^(-1) bold(h)_1^j
@@ -2095,53 +2293,246 @@ $
 bold(r)_2^j = K^(-1) bold(h)_2^j
 $
 
-the orthogonality and equal-norm constraints yield two linear equations:
+Substituting the expressions of the rotation columns into the orthogonality constraint gives:
+
+$
+(K^(-1) bold(h)_1^j)^T
+(K^(-1) bold(h)_2^j) = 0
+$
+
+Using the transpose property $(A B)^T = B^T A^T$, we obtain:
+
+$
+(bold(h)_1^j)^T (K^(-1))^T K^(-1)
+bold(h)_2^j = 0
+$
+
+For convenience, define the symmetric matrix:
+
+$
+B := K^(-T) K^(-1)
+$
+
+Thus, the orthogonality constraint becomes:
 
 $
 (bold(h)_1^j)^T B bold(h)_2^j = 0
 $
 
-$
-(bold(h)_1^j)^T B bold(h)_1^j - (bold(h)_2^j)^T B bold(h)_2^j = 0
-$
-
-Since $B$ is symmetric, it has six independent entries. Collecting them into a vector $bold(b)$, the constraints from $N$ views form the homogeneous system:
+The same substitution applied to the equal-norm constraint yields:
 
 $
-A bold(b) = bold(0)
+(bold(h)_1^j)^T B bold(h)_1^j -
+(bold(h)_2^j)^T B bold(h)_2^j = 0
 $
 
-The system is solved using Singular Value Decomposition (SVD), selecting the right singular vector associated with the smallest singular value. The matrix $B$ is reconstructed from this vector, and $K$ is recovered through matrix factorization, such as Cholesky decomposition, when the estimated matrix satisfies the required positive-definiteness conditions.
+*Construction of the linear system*
+
+Since $B$ is symmetric, it can be represented using six independent coefficients:
+
+$
+B = mat(
+B_11, B_12, B_13;
+B_12, B_22, B_23;
+B_13, B_23, B_33
+)
+$
+
+We collect these unknowns into the vector:
+
+$
+bold(b) =
+(B_11, B_12, B_22, B_13, B_23, B_33)^T
+$
+
+To obtain linear equations in these unknowns, we expand the first constraint:
+
+$
+(bold(h)_1^j)^T B bold(h)_2^j =
+B_11 h_11^j h_12^j
++ B_12(h_11^j h_22^j + h_21^j h_12^j)
+$
+
+$
++ B_22 h_21^j h_22^j
++ B_13(h_31^j h_12^j + h_11^j h_32^j)
+$
+
+$
++ B_23(h_31^j h_22^j + h_21^j h_32^j)
++ B_33 h_31^j h_32^j
+$
+
+This expression is linear in the six independent entries of $B$.
+
+For convenience, define the six-dimensional vector:
+
+$
+v_(i j) =
+(
+h_(1i)^j h_(1j)^j,
+h_(1i)^j h_(2j)^j + h_(2i)^j h_(1j)^j,
+h_(2i)^j h_(2j)^j,
+h_(3i)^j h_(1j)^j + h_(1i)^j h_(3j)^j,
+h_(3i)^j h_(2j)^j + h_(2i)^j h_(3j)^j,
+h_(3i)^j h_(3j)^j
+)^T
+$
+
+where $h_i^j$ denotes the $i$-th column of the homography, with its components written as $h_(1i)^j$, $h_(2i)^j$, and $h_(3i)^j$.
+
+The two constraints from each view can then be expressed as:
+
+$
+v_(12)^T bold(b) = 0
+$
+
+$
+(v_(11) - v_(22))^T bold(b) = 0
+$
+
+Collecting the constraints from $N$ views gives the homogeneous linear system:
+
+$
+V bold(b) = 0
+$
+
+where $V$ is a $2N times 6$ matrix:
+
+$
+V = mat(
+v_(12)^T;
+(v_(11)-v_(22))^T;
+dots.v;
+v_(12)^T;
+(v_(11)-v_(22))^T
+)
+$
+
+The system is solved using SVD, selecting the right singular vector associated with the smallest singular value. This provides the estimate of the six independent coefficients of $B$, up to scale.
+
+*Recovering K from B*
+
+Once $B$ has been estimated, the intrinsic matrix $K$ can be recovered through matrix factorization.
+
+Since:
+
+$
+B = K^(-T) K^(-1)
+$
+
+we can use Cholesky decomposition to obtain:
+
+$
+B = L L^T
+$
+
+where $L$ is lower triangular.
+
+Comparing the two expressions gives:
+
+$
+L = K^(-T)
+$
+
+and therefore:
+
+$
+K = L^(-T)
+$
+
+The resulting intrinsic matrix is then normalized to satisfy the conventional camera calibration model, including $K_(3,3)=1$ and the appropriate sign conventions.
+
+The Cholesky decomposition requires $B$ to be positive definite. In the presence of measurement noise, the estimated matrix may not satisfy this condition, in which case an appropriate positive-definite correction is necessary.
 
 ==== Recovering the extrinsic parameters
 
-Once $K$ is known, the extrinsic parameters can be recovered independently for each view. The homography columns satisfy:
+Once the intrinsic matrix $K$ is known, the extrinsic parameters can be recovered independently for each view.
+
+Starting from the homography:
+
 $
-bold(r)_i^j = K^(-1) bold(h)_i^j
+H_j = K [bold(r)_1^j, bold(r)_2^j, bold(t)^j]
 $
 
-The scale factor is estimated using the unit norm of the first rotation column:
+we can directly compute:
+
+$
+K^(-1)H_j =
+[bold(r)_1^j, bold(r)_2^j, bold(t)^j]
+$
+
+However, since the homography is defined up to an arbitrary scale, the recovered vectors must be rescaled to satisfy the rotation constraints.
+
+*Scale normalization*
+
+The first two columns of a rotation matrix must have unit norm. Therefore, we estimate the scale factor as:
 
 $
 lambda_j = 1 / norm(K^(-1) bold(h)_1^j)
 $
 
-The rotation columns and translation vector are then recovered as:
+The extrinsic parameters are then obtained as:
 
 $
-bold(r)_i^j = lambda_j K^(-1) bold(h)_i^j
+bold(r)_1^j = lambda_j K^(-1) bold(h)_1^j
 $
 
+$
+bold(r)_2^j = lambda_j K^(-1) bold(h)_2^j
+$
 
-The third rotation column is obtained from the cross product:
+$
+bold(t)^j = lambda_j K^(-1) bold(h)_3^j
+$
+
+*Recovering the rotation matrix*
+
+The third rotation column is computed using the cross product of the first two columns:
 
 $
 bold(r)_3^j = bold(r)_1^j times bold(r)_2^j
 $
 
-The rotation matrix is assembled from the three columns. Since the homography is defined up to scale, the sign of $lambda_j$ must be chosen consistently with the camera's visibility convention, ensuring that the calibration points lie in front of the camera.
+The rotation matrix is assembled as:
 
-Due to measurement noise, the estimated rotation matrix may not be exactly orthogonal. It can be projected onto the nearest valid rotation matrix using SVD, enforcing orthogonality and $det(R_j) = 1$.
+$
+R_j = [bold(r)_1^j, bold(r)_2^j, bold(r)_3^j]
+$
+
+Since the homography is defined up to scale, the sign of the scale factor must be chosen so that the calibration points lie in front of the camera.
+
+*Rotation refinement*
+
+Due to measurement noise, the estimated rotation matrix may not be perfectly orthogonal. It can be corrected using SVD, projecting it onto the nearest valid rotation matrix and enforcing:
+
+$
+R_j^T R_j = I, quad det(R_j)=1
+$
+
+==== Minimum number of views and practical calibration
+
+The matrix $B$ is symmetric and contains six independent coefficients. However, since the system $V bold(b)=0$ is homogeneous, its solution is defined up to scale. Consequently, it has five independent degrees of freedom.
+
+Each calibration view provides two independent constraints on $B$. Therefore, the minimum number of views must satisfy:
+
+$
+2N >= 5
+$
+
+and hence:
+
+$
+N >= ceil(5/2) = 3
+$
+
+Thus, *at least three suitably independent views* are generally required to estimate all five intrinsic degrees of freedom without additional assumptions.
+
+However, this is only a theoretical minimum. The views must have sufficiently different orientations to provide independent constraints. Repeated or very similar views may lead to a poorly conditioned system, even when their number is sufficient.
+
+In practice, approximately 20–50 diverse, well-distributed views can improve calibration accuracy. The calibration pattern should cover different image regions and be observed with different tilts and orientations, rather than simply translated while remaining parallel to the image plane.
+
+Finally, lens distortion is estimated separately using the observed point correspondences and the recovered camera parameters, typically through nonlinear optimization that minimizes the reprojection error.
 
 === Calibration procedure
 
@@ -2150,7 +2541,7 @@ The complete calibration procedure can be summarized as follows:
 + Detect the known planar calibration points in each image.
 + Estimate the homography $H_j$ for each view using DLT.
 + Determine the intrinsic matrix $K$ by combining the linear constraints from all homographies.
-+ Recover the extrinsic parameters $R_j$ and $bold(t)^j$ for each view.
++ Recover the extrinsic parameters $R_j$ and $bold(t)_j$ for each view.
 + Refine the intrinsic parameters, extrinsic parameters and lens distortion coefficients by minimizing the non-linear re-projection error.
 
 Each view has its own homography and extrinsic parameters, but all views share the same intrinsic matrix $K$. Using multiple views with diverse orientations and positions provides stronger constraints and generally improves calibration accuracy.
