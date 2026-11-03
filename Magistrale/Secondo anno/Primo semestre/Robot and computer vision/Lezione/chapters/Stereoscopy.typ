@@ -43,7 +43,7 @@ Therefore, recovering the scene's absolute scale requires additional information
 
 However, two images alone do not directly provide a complete 3D reconstruction: a processing pipeline is needed to extract and interpret their geometric information.
 
-Stereoscopy derives from the Greek words *stereos* (solid) and *skopein* (to look). It is also associated with *stereopsis*, *binocular vision* and *3D vision*.
+#note[Stereoscopy derives from the Greek words *stereos* (solid) and *skopein* (to look). It is also associated with *stereopsis*, *binocular vision* and *3D vision*.]
 
 #figure(
   image("../images/2/stereoscopia.png", width: 50%),
@@ -119,7 +119,7 @@ $.
 - Right image point: $P''$, the projection of $overline(P)$ onto $Pi''$.
 
 #figure(
-  image("../images/2/stereoscopy2.png", width: 50%),
+  image("../images/2/stereoscopy2.png", width: 40%),
   caption: [Geometric model of stereoscopy: two cameras with parallel optical axes capture images of a 3D point, which is projected onto the image planes]
 )
 
@@ -156,7 +156,7 @@ The baseline belongs to every epipolar plane. Consequently, all epipolar planes 
 
 
 #figure(
-  image("../images/2/stereoscopy3.png", width: 65%),
+  image("../images/2/stereoscopy3.png", width: 50%),
   caption: [Epipolar geometry: the epipolar plane intersects the image planes, producing epipolar lines that constrain the possible locations of corresponding points.]
 )
 
@@ -164,60 +164,71 @@ Given a point $bold(m')$ in the first image, its corresponding point $bold(m'')$
 
 Therefore, epipolar geometry reduces the search for corresponding points from a two-dimensional image region to a one-dimensional line, simplifying the stereo matching process.
 
-Fixed a world coordinate system, given two PMMs:
+Consider two cameras with projection matrices:
 
-$ P' = [tilde(P'), bold(p')_4] $
+$
+P' = [tilde(P'), bold(p')_4], quad
+P'' = [tilde(P''), bold(p'')_4]
+$
 
-$ P'' = [tilde(P''), bold(p'')_4] $
+The optical ray associated with $bold(m')$ is:
 
-we know that:
+$
+bold(M)(lambda) =
+bold(C') + lambda
+mat(delim: "[", tilde(P')^(-1) bold(m'); 0)
+$
 
-$ cases(
-  bold(m') tilde.eq P' bold(M),
-  bold(m'') tilde.eq P'' bold(M),
-) $
+where the first camera center is obtained from $P' bold(C') = bold(0)$:
 
-The epipolar line corresponding to $bold(m')$ is the projection, according to $P''$, of the optical ray associated with $bold(m')$. Assuming $tilde(P')$ is invertible, this ray has equation:
+$
+bold(C') =
+mat(delim: "[", -tilde(P')^(-1) bold(p')_4; 1)
+$
 
-$ bold(M)(lambda) = bold(C') + lambda mat(delim: "[", tilde(P')^(-1) bold(m'); quad 0 ) $
+Projecting this ray onto the second image gives:
 
-Since the camera center $bold(C')$ belongs to the null space of $P'$, we have:
+$
+bold(m'') tilde.eq P'' bold(C') +
+lambda P'' mat(delim: "[", tilde(P')^(-1) bold(m'); 0)
+$
 
-$ bold(C') = mat(delim: "[", -tilde(P')^(-1) bold(p')_4; quad 1 ) $
+Hence:
 
-Therefore, its projection onto the second image is:
+$
+bold(m'') tilde.eq
+bold(e'') + lambda
+tilde(P'') tilde(P')^(-1) bold(m')
+$
 
-$ P'' bold(C') = bold(p'')_4 - tilde(P'') tilde(P')^(-1) bold(p')_4 = bold(e'') $
+where:
 
-where $bold(e'')$ is the epipole in the second image.
+$
+bold(e'') =
+bold(p'')_4 -
+tilde(P'') tilde(P')^(-1) bold(p')_4
+$
 
-Furthermore:
+is the *second epipole*. Therefore, the epipolar line passes through the epipole and the projected ray direction.
 
-$ P'' mat(delim: "[", tilde(P')^(-1) bold(m'); quad 0 ) = tilde(P'') tilde(P')^(-1) bold(m') $
+==== Special Cases
 
-Thus, the projection of the optical ray onto the second image is:
+- *Epipole at infinity:* If the baseline is parallel to the image plane, the epipole lies at infinity and the epipolar lines are parallel.
 
-$ bold(m'') tilde.eq bold(e'') + lambda tilde(P'') tilde(P')^(-1) bold(m') $
-
-This is the parametric equation, in homogeneous coordinates, of the epipolar line passing through the epipole $bold(e'')$ and the point at infinity associated with the projected ray direction $tilde(P'') tilde(P')^(-1) bold(m')$.
-
-When the camera center $bold(C')$ lies in the focal plane of the second camera, the epipole $bold(e'')$ lies at infinity. Consequently, the epipolar lines in the second image form a bundle of parallel lines.
-
-#note[A special case occurs when both epipoles lie at infinity. This happens when the baseline is parallel to both image planes. In the usual normal stereo configuration, the image planes are parallel to each other and the optical axes are parallel. The epipolar lines are then parallel in both images and, with the usual aligned image coordinates, horizontal.]
-
+- *Rectified stereo:* When the image planes are parallel and the baseline is parallel to both, the epipolar lines are horizontal and parallel in both images.
 === Stereo camera model - stereo rig in standard form
 
 In the *stereo camera model*, two cameras have known intrinsic and extrinsic parameters. Intrinsic parameters describe the internal characteristics of each camera, such as focal length and principal point, while extrinsic parameters describe their position and orientation in 3D space.
 
 #figure(
-  image("../images/2/stereoscopy4.png", width: 75%),
+  image("../images/2/stereoscopy4.png", width: 65%),
   caption: [Epipolar geometry: the epipolar plane intersects the image planes, producing epipolar lines that constrain the locations of corresponding points.]
 )
 
 In the *standard stereo configuration*, the two optical axes are parallel, the image planes are coplanar, and the projection centers are separated by a known baseline distance $B$. This configuration simplifies the geometric relationship between the two images.
 
 #figure(
-  image("../images/2/stereoscopy5.png", width: 65%),
+  image("../images/2/stereoscopy5.png", width: 50%),
   caption: [Standard stereo configuration: parallel optical axes, coplanar image planes, and a known baseline distance.]
 )
 
@@ -227,7 +238,7 @@ If the cameras are not initially in the standard configuration, rectification ca
 
 Epipols might be outside the area of the image plane where we have the sensors:
 #figure(
-  image("../images/2/stereoscopy6.png", width: 80%),
+  image("../images/2/stereoscopy6.png", width: 65%),
   caption: [Standard stereo configuration: parallel optical axes, coplanar image planes, and a known baseline distance.]
 )
 
@@ -332,35 +343,46 @@ The reconstruction process is repeated for many corresponding point pairs to rec
 
 === Triangulation
 
-Given homologous points in the two images and given the two PPMs, triangulation(also known as forward intersection) aims to reconstruct the position in object space of the respective tie points.
+Given homologous points in two images and the corresponding PPMs, triangulation (also known as *forward intersection*) aims to reconstruct the position in object space of the corresponding tie point.
 
-Consider m', the projection of point $bold(M')$ onto the camera whose PPMs is P. 
+Consider $m'$, the projection of the point $bold(M)$ onto the first camera, whose PPM is $P'$.
 
-From the perspective projection equation, we derived that:
+From the perspective projection equation, we obtain:
 
-$ [bold(m')]_times P bold(M') = bold(0) $
+$
+[bold(m')]_times P' bold(M) = bold(0)
+$
 
-These are three equations in the four unknowns of bold(M') (the fourth component of $bold(M')$ is left free and figures among the unknown), but only two of them are linearly independent, being: 
-$ bold([bold(m')]_times P') = 2 $
+This gives three equations in the four unknowns of $bold(M)$ (the fourth homogeneous coordinate is also unknown), but only two of them are linearly independent, since the cross-product matrix $[bold(m')]_times$ has rank two.
 
-Let us now also consider $m''$, the homologous point of m in the second image, and let $P''$ be the second PPMs. Since $m''$ and $m'$ are projections of the same tie point $M'$, the equations given by both can be stacked, yielding a homogeneous linear system of six equations (of which no more than four are independent) in four unknowns:
-$ underbrace(mat(delim: "[", bold([bold(m')]_times P'); bold([bold(m'')]_times P'')),A
-) bold(M) = bold(0)_(4 times 1) $
+Let us now also consider $bold(m'')$, the homologous point of $bold(m')$ in the second image, whose PPM is $P''$.
 
-The solution is the null space of the $6 times 4$ matrix A, which therefore must have rank three, otherwise, the only solution would be the trivial one:
-$ bold(M = 0) $ 
+Since $bold(m)'$ and $bold(m'')$ are projections of the same tie point $bold(M)$, the equations obtained from both images can be stacked, yielding a homogeneous linear system of six equations (of which no more than four are independent) in four unknowns:
 
-In the presence of noise, however, the condition on rank is not satisfied exactly, and so a least-squares solution is obtained as the least right singular vector of A.
+$
+A bold(M) = bold(0)
+$
 
-The above generalises to the case of m > 2 images: each image adds two
-equations and we obtain a homogeneous system of 2m equations in four unknowns.
+where:
+
+$
+A = mat(delim: "[", [bold(m')]_times P'; [bold(m'')]_times P'')
+$
+
+The solution belongs to the null space of the $6 times 4$ matrix $A$. For a unique solution in homogeneous coordinates, $A$ must have rank three, so that its null space has dimension one.
+
+In the absence of noise, the system admits an exact non-trivial solution.
+
+In the presence of noise, however, the equations are generally inconsistent, and the rank condition is no longer exactly satisfied. Therefore, a least-squares solution is obtained as the right singular vector associated with the smallest singular value of $A$.
+
+The above formulation generalises to the case of $m > 2$ images: each additional image contributes three equations, of which only two are linearly independent, resulting in a homogeneous system of $3m$ equations in four unknowns.
 
 === The role of the baseline
 
 Lets consider the length of the baseline:
 $ overline(C'C'') $
 and the ones of the viewing rays:
-$ overline(C'P')  quad "and"  quad overline(C''P'') $.
+$ overline(C'P')  quad "and"  quad overline(C''P'') $
 
 The smaller is $overline(C'C'')$ more similar are the images, so it's easier to find correspondences, but the 3D triangulation is less accurate. 
 

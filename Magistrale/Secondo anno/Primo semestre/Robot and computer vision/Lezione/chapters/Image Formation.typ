@@ -1709,7 +1709,7 @@ where $bold(m) = (u,v,1)^T$ represents the corresponding homogeneous image point
 
 The matrix $M$ contains 12 coefficients, but these do not represent 12 independent degrees of freedom. Since the projection equation is expressed in homogeneous coordinates, multiplying $M$ by any nonzero scalar does not change the resulting image coordinates. Therefore, one degree of freedom corresponds to the arbitrary global scale, leaving 11 independent degrees of freedom.
 
-Although $M$ is defined in terms of the intrinsic and extrinsic parameters, DLT estimates its coefficients directly, without initially enforcing the physical constraints of the camera model. These include the zero-skew assumption, the orthogonality of the rotation matrix, and the relationship between the focal length and the sensor-axis sampling factors, which determine the effective focal lengths expressed in pixels.
+Although $M$ is defined in terms of the intrinsic and extrinsic parameters, DLT estimates its coefficients directly, without initially enforcing the physical constraints of the camera model. These include the zero-skew assumption, the orthogonality of the rotation matrix, and the relationship between the physical focal length and the sensor pixel sampling densities along the two axes, which determine the effective focal lengths expressed in pixels.
 
 ==== Linear formulation
 
