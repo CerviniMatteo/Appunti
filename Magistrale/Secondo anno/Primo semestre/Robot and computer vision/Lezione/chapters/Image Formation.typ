@@ -1213,6 +1213,50 @@ The complete implementation can extend the Jacobian to higher-order coefficients
 
 === Tangential Distortion
 
+Tangential distortion is caused by a misalignment between the optical elements and the image sensor. In an ideal camera, the lens optical axis is perpendicular to the image plane. However, small manufacturing imperfections or assembly errors can cause the lens and sensor to be slightly tilted or decentered. As a result, light rays do not intersect the image plane exactly as predicted by the ideal pinhole model.
+
+Unlike radial distortion, which displaces points along directions radiating from the principal point, tangential distortion introduces a displacement that is not purely radial.
+
+The standard model defines tangential distortion in normalised image coordinates. It maps ideal coordinates $(x,y)$ to distorted coordinates $(hat(x),hat(y))$:
+
+$
+hat(x) = x + 2p_1 x y + p_2(r^2 + 2x^2)
+$
+
+$
+hat(y) = y + p_1(r^2 + 2y^2) + 2p_2 x y
+$
+
+where
+
+$
+r^2 = x^2 + y^2.
+$
+
+The coefficients $p_1$ and $p_2$ determine the magnitude and direction of the tangential distortion.
+
+In practice, radial and tangential distortion are considered together. The complete distortion model becomes:
+
+$
+hat(x) = x(1 + k_1r^2 + k_2r^4 + dots) + 2p_1x y + p_2(r^2 + 2x^2)
+$
+
+$
+hat(y) = y(1 + k_1r^2 + k_2r^4 + dots) + p_1(r^2 + 2y^2) + 2p_2x y
+$
+
+The mapping can still be denoted by $tilde(rho): RR^2 -> RR^2$, combining both radial and tangential effects.
+
+To recover ideal coordinates from distorted ones, we can use the same numerical inversion procedure described for radial distortion. We solve
+
+$
+tilde(rho)(mat(delim: "[", x; y)) -
+mat(delim: "[", hat(x); hat(y)) = bold(0)
+$
+
+using an iterative method such as Gauss–Newton. The Jacobian must now include the derivatives of both radial and tangential components.
+
+#note[In most practical camera calibration applications, tangential distortion is modelled using only the two coefficients $p_1$ and $p_2$, while radial distortion is modelled using a polynomial with one or more coefficients. Both effects are estimated jointly during camera calibration.]
 
 == Digital Imaging
 
