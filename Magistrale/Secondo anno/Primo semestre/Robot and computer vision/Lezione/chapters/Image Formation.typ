@@ -1510,7 +1510,7 @@ Since each sensor element measures only one color component, the other two compo
 After demosaicing, the three estimated color components are combined to produce a full RGB image, where each pixel is represented by three values corresponding to the red, green, and blue channels.
 
 #figure(
-image("../images/1/interplation.png", width: 80%),
+image("../images/1/interplation.png", width: 65%),
 caption: [Comparison of a Bayer-filtered image and the result of demosaicing.]
 )
 
@@ -1608,11 +1608,11 @@ The *Kinect 2* instead uses a *Time-of-Flight (ToF)* sensor. It emits modulated 
 The *Azure Kinect* also uses *Time-of-Flight (ToF)* technology for depth sensing. It combines the depth sensor with RGB cameras and other sensors, providing a more advanced RGB-D imaging system designed for applications such as robotics, computer vision, and human tracking.
 
 #figure(
-image("../images/1/azure_k1.png", width: 40%),
+image("../images/1/azure_k1.png", width: 30%),
 )
 
 #figure(
-image("../images/1/azure_k2.png", width: 40%),
+image("../images/1/azure_k2.png", width: 30%),
 caption: [Azure Kinect.]
 )
 
@@ -1931,7 +1931,7 @@ Having at least six point correspondences is a necessary count, not a guarantee 
 Degenerate configurations include points lying on a single plane or along a single line. In particular, coplanar points do not provide enough information to determine a general 3D projective camera uniquely from a single view using the unrestricted DLT formulation.
 
 #figure(
-  image("../images/1/line_plane_points.png", width: 50%),
+  image("../images/1/line_plane_points.png", width: 30%),
 )
 
 Another critical configuration is a *twisted cubic*, a smooth space curve of degree three. Point correspondences constrained to such a curve can also lead to ambiguities in projective camera estimation. This illustrates that degeneracy depends not only on the number of correspondences but also on the geometric constraints relating the points.
@@ -2061,11 +2061,11 @@ $ "RMSE" = sqrt((1/n) sum_(i=1)^n e_i^2) $
 A smaller re-projection error indicates that the estimated camera model better fits the observed correspondences. Ideally, the error would be zero, although measurement noise and model inaccuracies generally prevent this in practice.
 
 #figure(
-  image("../images/1/re-projectioon.png", width: 65%),
+  image("../images/1/re-projectioon.png", width: 50%),
 )
 
 #figure(
-  image("../images/1/re-rprojection2.png", width: 45%),
+  image("../images/1/re-rprojection2.png", width: 35%),
   caption: [Re-projection error.]
 )
 
@@ -2121,7 +2121,7 @@ Zhang's algorithm, on the other hand, allows camera calibration using a *planar 
 The algorithm uses multiple views of the same planar grid. Although the grid remains planar, its apparent projection changes as the camera or the pattern moves, providing different constraints on the camera's intrinsic parameters.
 
 #figure(
-  image("../images/1/zhang.png", width: 100%)
+  image("../images/1/zhang.png", width: 80%)
 )
 
 #figure(
@@ -2139,7 +2139,7 @@ We begin by establishing that the mapping between a plane $Pi$ in object space a
  This can be verified by choosing the world coordinate system so that the plane $Pi$ has equation $Z_w = 0$.
 
 #figure(
-  image("../images/1/Z_map.png", width: 50%),
+  image("../images/1/Z_map.png", width: 45%),
   caption: [Mapping a planar surface to its perspective image through a homography.]
 )
 
@@ -2623,7 +2623,7 @@ $
 $
 
 #figure(
-  image("../images/1/projecttive.png", width: 40%),
+  image("../images/1/projecttive.png", width: 30%),
   caption: [Example of projective transformation.]
 )
 
