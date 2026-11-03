@@ -1,5 +1,5 @@
 function [best_filtered, best_steps] = estimte_bilateral_sigmas_pipeline(im, im_w_noise)
-
+%% Show input images
 figure;
 imshow(im);
 title("Original image (Ground Truth)");
@@ -9,19 +9,40 @@ imshow(im_w_noise);
 title("Original image with Gaussian noise");
 
 
-%% Reference image
+%% Check that the Color Correction Matrix is already available
+has_M = evalin('base', 'exist("M", "var")') || isfile('output/M.mat');
+assert(has_M, ...
+    "Color Correction Matrix not found. Calibrate it on the clean image first.");
+
+
+%% Reference image (ground truth in YCbCr)
 reference_ycbcr = rgb2ycbcr(im);
 
+Y_ref  = reference_ycbcr(:,:,1);
 
-%% Sigma ranges
-sigma_range = [0.01 0.05 0.1 0.15 0.25 0.5];
-spatial_range = 1:1:8;
+% Chroma subsampling (4:2:0) of the reference, computed only once
+Cb_ref = imresize(reference_ycbcr(:,:,2), 0.5, "bicubic");
+Cr_ref = imresize(reference_ycbcr(:,:,3), 0.5, "bicubic");
+
+% Autoexposure
+ae = autoexposure(im_w_noise);
+
+% Demosaicing
+dm = demosaicing(ae);
+
+% Convert to YCbCr (input of the bilateral filter)
+dm_ycbcr = rgb2ycbcr(dm);
+
+
+%% Parameter ranges
+sigma_range = [0.01 0.05 0.1 0.15 0.25 0.5];   % degree of smoothing
+spatial_range = 1:1:8;                         % spatial sigma
 
 % SSIM results matrix
 ssim_results = zeros(length(sigma_range), length(spatial_range));
 
 
-%% Pipeline stages
+%% Pipeline stages (names used for the final plot)
 stage_names = {
     "Autoexposure"
     "Demosaicing"
@@ -37,14 +58,14 @@ best_ssim = -Inf;
 best_s1 = NaN;
 best_s2 = NaN;
 
-% Store only the best pipeline stages
+% Store only the intermediate images of the best pipeline
 best_steps = cell(length(stage_names), 1);
 
 % Store the final output of the best pipeline
 best_output = [];
 
 
-%% SSIM optimization
+%% SSIM optimization (grid search)
 for i = 1:length(sigma_range)
 
     for j = 1:length(spatial_range)
@@ -55,38 +76,23 @@ for i = 1:length(sigma_range)
         fprintf("Testing Sigma1: %.2f | Sigma2: %.2f\n", s1, s2);
 
 
-        %% Temporary vector for current pipeline
+        %% Intermediate images of the current run
         current_steps = cell(length(stage_names), 1);
 
-
-        %% Start from original noisy image
-        current = im_w_noise;
-
-
-        %% Autoexposure
-        current = autoexposure(current);
-        current_steps{1} = current;
+        % Stages 1 and 2 are shared by all the runs
+        current_steps{1} = ae;
+        current_steps{2} = dm;
 
 
-        %% Demosaicing
-        current = demosaicing(current);
-        current_steps{2} = current;
-
-
-        %% Convert to YCbCr
-        current_ycbcr = rgb2ycbcr(current);
-
-
-        %% Bilateral filtering
-        filtered_ycbcr = zeros(size(current_ycbcr));
+        %% Bilateral filtering (applied independently to Y, Cb, Cr)
+        filtered_ycbcr = zeros(size(dm_ycbcr));
 
         for c = 1:3
             filtered_ycbcr(:,:,c) = imbilatfilt( ...
-                current_ycbcr(:,:,c), s1, s2);
+                dm_ycbcr(:,:,c), s1, s2);
         end
 
-
-        %% Convert back to RGB
+        % Convert back to RGB and clip to the valid range
         current = ycbcr2rgb(filtered_ycbcr);
         current = min(max(current, 0), 1);
 
@@ -98,12 +104,12 @@ for i = 1:length(sigma_range)
         current_steps{4} = current;
 
 
-        %% Color Correction
+        %% Color correction (uses the pre-calibrated matrix M)
         current = color_correction(current);
         current_steps{5} = current;
 
 
-        %% Tone Mapping
+        %% Tone mapping
         current = tone_mapping(current);
         current_steps{6} = current;
 
@@ -111,29 +117,17 @@ for i = 1:length(sigma_range)
         %% Convert final output to YCbCr
         current_ycbcr = rgb2ycbcr(current);
 
-
-        %% Extract reference channels
-        Y_ref = reference_ycbcr(:,:,1);
-        Cb_ref = reference_ycbcr(:,:,2);
-        Cr_ref = reference_ycbcr(:,:,3);
-
-
-        %% Extract processed channels
-        Y = current_ycbcr(:,:,1);
+        Y  = current_ycbcr(:,:,1);
         Cb = current_ycbcr(:,:,2);
         Cr = current_ycbcr(:,:,3);
 
-
-        %% Chroma subsampling (4:2:0)
+        % Chroma subsampling (4:2:0)
         Cb = imresize(Cb, 0.5, "bicubic");
         Cr = imresize(Cr, 0.5, "bicubic");
 
-        Cb_ref = imresize(Cb_ref, 0.5, "bicubic");
-        Cr_ref = imresize(Cr_ref, 0.5, "bicubic");
 
-
-        %% Calculate SSIM
-        ssim_Y = ssim(Y, Y_ref, DynamicRange=1);
+        %% Compute SSIM on each channel and average
+        ssim_Y  = ssim(Y,  Y_ref,  DynamicRange=1);
         ssim_Cb = ssim(Cb, Cb_ref, DynamicRange=1);
         ssim_Cr = ssim(Cr, Cr_ref, DynamicRange=1);
 
@@ -152,7 +146,7 @@ for i = 1:length(sigma_range)
             best_s1 = s1;
             best_s2 = s2;
 
-            % Keep only the intermediate images of the best run
+            % Keep the intermediate images of the best run
             best_steps = current_steps;
 
             % Keep the final tone-mapped image
@@ -179,6 +173,10 @@ colorbar;
 shading interp;
 grid on;
 
+% Make sure the output folder exists before exporting
+if ~isfolder("output")
+    mkdir("output");
+end
 exportgraphics(gcf, "output/ssim_surface.png", "Resolution", 300);
 
 
@@ -188,7 +186,8 @@ fprintf("Degree of Smoothing: %.2f\n", best_s1);
 fprintf("Spatial Sigma: %.2f\n", best_s2);
 fprintf("Maximum SSIM (YCbCr 4:2:0): %.5f\n", best_ssim);
 
-%% Display best pipeline stages
+
+%% Display the intermediate stages of the best pipeline
 figure;
 tiledlayout(2,3);
 
@@ -204,7 +203,7 @@ sgtitle(sprintf("Best pipeline - SSIM: %.5f | Sigma1: %.2f | Sigma2: %.2f", ...
     best_ssim, best_s1, best_s2));
 
 
-%% Return final tone-mapped image
+%% Return the final tone-mapped image of the best run
 best_filtered = best_output;
 
 end

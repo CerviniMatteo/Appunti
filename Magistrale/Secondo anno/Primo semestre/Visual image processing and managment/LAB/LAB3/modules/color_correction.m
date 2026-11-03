@@ -10,7 +10,7 @@ sG = [81 149 123 108 129 191 123 92 84 59 189 161 62 149 48 ...
 sB = [67 129 157 65 176 171 45 168 98 105 62 41 147 72 56 ...
     22 150 166 240 201 161 121 85 50];
 
-sRGB = [sR(:), sG(:), sB(:)] / 255;
+sRGB = rgb2lin([sR(:), sG(:), sB(:)] / 255);
 
 %% Check if Color Correction Matrix already exists
 matrix_path = 'output/M.mat';
@@ -44,7 +44,7 @@ else
     y = round(y);
 
     %% Compute RGB values of the 24 patches
-    radius = 2;
+    radius = 3;
     RGB = zeros(24, 3);
 
     for ii = 1:24
@@ -64,7 +64,22 @@ else
     disp("Color Correction Matrix:");
     disp(M);
 
+    %% Evaluate Color Correction Matrix
+    RGB_corrected = RGB * M;
+
+    errors = sqrt(mean((RGB_corrected - sRGB).^2, 2));
+
+    fprintf("\nPer-patch error (linear RGB):\n");
+    disp(errors');
+
+    fprintf("Mean patch error: %.5f\n", mean(errors));
+    fprintf("Maximum patch error: %.5f\n", max(errors));
+
     %% Save CCM
+    if ~isfolder('output')
+        mkdir('output');
+    end
+
     save(matrix_path, 'M', 'x', 'y', 'rect');
 
     assignin('base', 'M', M);
@@ -77,5 +92,11 @@ S = size(im);
 im = reshape(im, [], 3);
 im = im * M;
 im = reshape(im, S(1), S(2), 3);
+
+%% Clip corrected linear RGB values
+im = min(max(im, 0), 1);
+
+%% Convert linear RGB to sRGB
 im = lin2rgb(im);
+
 end

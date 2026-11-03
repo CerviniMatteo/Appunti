@@ -1,24 +1,35 @@
-function [im] = AWB_maxRGB(im)
+function [im] = AWB_whitePatch(im)
 
-%% Estimate maximum RGB values using the 99th percentile
-pR = prctile(im(:,:,1), 99, "all");
-pG = prctile(im(:,:,2), 99, "all");
-pB = prctile(im(:,:,3), 99, "all");
+%% Convert image to intensity
+intensity = max(im, [], 3);
 
-maxRGB = [pR, pG, pB];
+%% Select brightest pixels (top 1%)
+threshold = prctile(intensity, 99, "all");
+mask = intensity >= threshold;
 
-%% Calculate reference intensity
-target = max(maxRGB);
+%% Estimate white patch RGB values
+whiteRGB = zeros(1, 3);
+
+for c = 1:3
+    channel = im(:,:,c);
+    whiteRGB(c) = mean(channel(mask));
+end
+
+%% Reference intensity: green channel
+target = whiteRGB(2);
 
 %% Calculate channel gains
-gains = target ./ maxRGB;
+gains = target ./ whiteRGB;
 
 %% Apply white balance
-im(:,:,1) = im(:,:,1) * gains(1);
-im(:,:,2) = im(:,:,2) * gains(2);
-im(:,:,3) = im(:,:,3) * gains(3);
+for c = 1:3
+    im(:,:,c) = im(:,:,c) * gains(c);
+end
 
-fprintf("MaxRGB gains: R = %.3f | G = %.3f | B = %.3f\n", ...
+%% Clip values to [0, 1]
+im = min(max(im, 0), 1);
+
+fprintf("White Patch gains: R = %.3f | G = %.3f | B = %.3f\n", ...
     gains(1), gains(2), gains(3));
 
 end
