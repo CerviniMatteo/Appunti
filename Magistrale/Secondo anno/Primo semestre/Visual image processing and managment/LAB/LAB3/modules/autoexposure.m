@@ -1,12 +1,10 @@
 function [im] = autoexposure(im)
 
-    pMin = prctile(im(:), 1);
-    pMax = prctile(im(:), 99);
+%% Gain unico: il 99.9° percentile diventa il bianco
+pMax = prctile(im(:), 99.9);
+im = im / pMax;
 
-    % Contrast stretching (con margine del 10% per evitare la sovraesposizione)
-    im = (im - pMin) ./ (pMax - pMin) * 0.9;
-
-    % Clip values to [0, 1]
-    im = min(max(im, 0), 1);
+%% Clip di sicurezza
+im = min(max(im, 0), 1);
 
 end
