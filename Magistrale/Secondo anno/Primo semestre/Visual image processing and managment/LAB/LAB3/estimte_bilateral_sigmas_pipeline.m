@@ -34,29 +34,8 @@ ae = autoexposure(im_w_noise);
 %% Demosaicing
 dm_demosaiced = demosaicing(ae);
 
-
-%% RGB chroma subsampling (4:2:0)
-
-R = dm_demosaiced(:,:,1);
-G = dm_demosaiced(:,:,2);
-B = dm_demosaiced(:,:,3);
-
-% Keep green at full resolution
-G_sub = G;
-
-% Subsample red and blue
-R_sub = imresize(R, 0.5, "bicubic");
-B_sub = imresize(B, 0.5, "bicubic");
-
-% Reconstruct original resolution
-R_sub = imresize(R_sub, size(R), "bicubic");
-B_sub = imresize(B_sub, size(B), "bicubic");
-
-dm = cat(3, R_sub, G_sub, B_sub);
-
-
 %% Convert to YCbCr
-dm_ycbcr = rgb2ycbcr(dm);
+dm_ycbcr = rgb2ycbcr(dm_demosaiced);
 
 
 %% Parameter ranges
@@ -70,7 +49,6 @@ ssim_results = zeros(length(sigma_range), length(spatial_range));
 stage_names = {
     "Autoexposure"
     "Demosaicing"
-    "RGB 4:2:0 subsampling"
     "Bilateral filtering"
     "AWB"
     "Color correction"
@@ -103,7 +81,6 @@ for i = 1:length(sigma_range)
 
         current_steps{1} = ae;
         current_steps{2} = dm_demosaiced;
-        current_steps{3} = dm;
 
 
         %% Bilateral filtering
@@ -117,22 +94,22 @@ for i = 1:length(sigma_range)
         current = ycbcr2rgb(filtered_ycbcr);
         current = min(max(current, 0), 1);
 
-        current_steps{4} = current;
+        current_steps{3} = current;
 
 
         %% AWB
         current = AWB_maxRGB(current);
-        current_steps{5} = current;
+        current_steps{4} = current;
 
 
         %% Color correction
         current = color_correction(current);
-        current_steps{6} = current;
+        current_steps{5} = current;
 
 
         %% Tone mapping
         current = tone_mapping(current);
-        current_steps{7} = current;
+        current_steps{6} = current;
 
 
         %% Convert final output to YCbCr
@@ -185,11 +162,10 @@ end
 step_names = {
     "01_autoexposure.png"
     "02_demosaicing.png"
-    "03_rgb_420_subsampling.png"
-    "04_bilateral_filtering.png"
-    "05_awb.png"
-    "06_color_correction.png"
-    "07_tone_mapping.png"
+    "03_bilateral_filtering.png"
+    "04_awb.png"
+    "05_color_correction.png"
+    "06_tone_mapping.png"
 };
 
 for k = 1:length(best_steps)

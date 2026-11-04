@@ -6,6 +6,8 @@ end
 
 %% Pipeline without noise
 
+"Clean pipeline"
+
 im = im2double(imread('IMG_1295ss.tiff'));
 
 figure;
@@ -23,6 +25,8 @@ imwrite(im2uint8(imclean), ...
 
 
 %% Pipeline with noise
+
+"noisy pipeline"
 
 im2 = im2double(imread('IMG_1295ss_w_noise.tiff'));
 
