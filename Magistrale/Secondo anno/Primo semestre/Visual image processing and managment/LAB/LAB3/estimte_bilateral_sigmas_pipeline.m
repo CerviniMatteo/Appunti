@@ -41,7 +41,8 @@ dm_ycbcr = rgb2ycbcr(dm_demosaiced);
 %% Parameter ranges
 sigma_range = [0.01 0.05 0.1 0.15 0.25 0.5];
 spatial_range = 1:8;
-
+%%sigma_range = 0.25;
+%%spatial_range=8;
 ssim_results = zeros(length(sigma_range), length(spatial_range));
 
 
@@ -185,34 +186,37 @@ imwrite(best_filtered, ...
     fullfile(output_folder, "08_best_filtered.png"));
 
 
-%% 3D SSIM surface
-[S1, S2] = meshgrid(spatial_range, sigma_range);
+%% 3D SSIM surface (solo se la griglia è almeno 2x2)
+if numel(sigma_range) > 1 && numel(spatial_range) > 1
 
-figure;
-surf(S1, S2, ssim_results);
+    [S1, S2] = meshgrid(spatial_range, sigma_range);
 
-hold on;
+    figure;
+    surf(S1, S2, ssim_results);
 
-plot3(best_s2, best_s1, best_ssim, ...
-    'ro', ...
-    'MarkerSize', 10, ...
-    'MarkerFaceColor', 'r');
+    hold on;
 
-hold off;
+    plot3(best_s2, best_s1, best_ssim, ...
+        'ro', ...
+        'MarkerSize', 10, ...
+        'MarkerFaceColor', 'r');
 
-xlabel("Spatial Sigma");
-ylabel("Degree of Smoothing");
-zlabel("SSIM (YCbCr 4:2:0)");
-title("Bilateral filtering - YCbCr SSIM optimization");
+    hold off;
 
-colorbar;
-shading interp;
-grid on;
+    xlabel("Spatial Sigma");
+    ylabel("Degree of Smoothing");
+    zlabel("SSIM (YCbCr 4:2:0)");
+    title("Bilateral filtering - YCbCr SSIM optimization");
 
-exportgraphics(gcf, ...
-    "output/ssim_surface.png", ...
-    "Resolution", 300);
+    colorbar;
+    shading interp;
+    grid on;
 
+    exportgraphics(gcf, ...
+        "output/ssim_surface.png", ...
+        "Resolution", 300);
+
+end
 
 %% Optimal parameters
 fprintf("\nOptimal parameters:\n");
