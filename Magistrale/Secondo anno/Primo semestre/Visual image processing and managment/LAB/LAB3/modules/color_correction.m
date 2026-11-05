@@ -32,19 +32,17 @@ else
     y = round(y);
 
     %% Compute RGB values of the 24 patches
-    radius = 3;
-    [h, w, ~] = size(im_crop);
-    RGB = zeros(24, 3);
-    for ii = 1:24
-        y0 = max(y(ii) - radius, 1);
-        y1 = min(y(ii) + radius, h);
-        x0 = max(x(ii) - radius, 1);
-        x1 = min(x(ii) + radius, w);
-        crop = im_crop(y0:y1, x0:x1, :);
-        crop = reshape(crop, [], 3);
-        RGB(ii, :) = mean(crop, 1);
+    RGB = [];
+    x=round(x);
+    y=round(y);
+    raggio = 3;
+    for ii=1:24
+        crop = im_crop(y(ii)-raggio:y(ii)+raggio, ...
+            x(ii)-raggio:x(ii)+raggio,:);
+        crop = reshape(crop,[],3);
+        RGB = [RGB; mean(crop)];
     end
-
+    
     %% Compute Color Correction Matrix (all 24 patches)
     M = pinv(RGB) * referenceLinear;
     M = M ./ sum(M, 1);   % white in = white out

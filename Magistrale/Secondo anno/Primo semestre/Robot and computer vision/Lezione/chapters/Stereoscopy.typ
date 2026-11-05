@@ -471,7 +471,7 @@ Let $f$ be the focal length of the cameras and $b$ the baseline distance between
 
 $
 x_L = (f X)/Z
-\qquad
+quad quad
 x_R = (f(X-b))/Z
 $
 
@@ -833,6 +833,7 @@ In stereo matching, *multiresolution* uses an image pyramid to progressively est
 
 Matching starts at the coarsest level, where images have lower resolution and fewer details, reducing the search space and matching ambiguities. The estimated correspondences are then projected onto the next finer level and used as constraints to refine the disparity estimates. This process is repeated until the original resolution is reached, progressively recovering spatial details while reducing computational complexity.
 
+
 == Epipolar geometry
 
 Instead of searching for the corresponding point across the entire secondary image, we can exploit the *epipolar constraint* to reduce the search space to a one-dimensional line, called the *epipolar line*, following the stereo camera model:
@@ -843,19 +844,22 @@ Instead of searching for the corresponding point across the entire secondary ima
 )
 
 === Computing the epipolar line from a reference point in one of the cameras
+
 Knowing the relative pose (rotation and translation) between the two cameras, we can establish a geometric relationship between their image planes.
 
 Given a point in the left image, its back-projection defines a ray originating from the left camera center. Together with the baseline connecting the two camera centers, this ray defines an *epipolar plane*.
 
 The intersection of this plane with the two image planes defines the corresponding epipolar lines. Therefore, the matching point in the right image must lie along the epipolar line associated with the selected point in the left image, reducing the correspondence search from two dimensions to one.
 
-The reference frames of the left and right cameras are related by a rigid transformation, which can be described by a rotation matrix $R$ and a translation vector $T$, where T is defines as:
+The reference frames of the left and right cameras are related by a rigid transformation, which can be described by a rotation matrix $R$ and a translation vector $T$, where $T$ is defined as:
+
 $ bold(T) = (O_r-O_l) $
 
-Given a point P in space, the relation between $bold(P)_l$ and $bold(P)_r$ is given by:
+Given a point $P$ in space, the relation between $bold(P)_l$ and $bold(P)_r$ is given by:
+
 $ bold(P)_r = R(bold(P)_l - T) $
 
-So we are fixing the left camera, and we are moving the right camera, and we are taking a point on the left image, and we are projecting it in space, and then we are projecting it on the right image.
+So we are fixing the left camera, and we are moving the right camera, and we are taking a point on the left image, projecting it in space, and then projecting it on the right image.
 
 The epipolar plane passing through the 3D point $P$ can be expressed through the coplanarity condition of the three vectors $T$, $P_l$ and $P_l - T$:
 
@@ -885,20 +889,28 @@ $ (R^T P_r)^T (T times P_l) = 0 $
 
 We have therefore expressed the same coplanarity condition using the coordinates of the 3D point in the right camera reference frame, instead of explicitly using $P_l - T$.
 
-Recalling that a vector product can be written as a multiplication by a rank-deficient matrix, and we can write:
+Recalling that a vector product can be written as a multiplication by a rank-deficient matrix, we can write:
+
 $ bold(T) times bold(P)_l = S bold(P)_l $
-where S is the skew-symmetric matrix associated with the vector T, defined as:
+
+where $S$ is the skew-symmetric matrix associated with the vector $T$, defined as:
+
 $ S = mat(delim:"[", 0, -T_z, T_y; T_z, 0, -T_x; -T_y, T_x, 0) $
-given:
+
+Given:
+
 $ E = R S $
+
 we can finally express the coplanarity condition in terms of the coordinates of the 3D point in the right camera reference frame:
+
 $ bold(P)_r^T E bold(P)_l = 0 $
 
-In this equation we have 2 free variables, the coordinates of the 3D point in the right camera reference frame, and we can write it in terms of the image coordinates of the projections of the 3D point on the two image planes.
+In this equation we have two free variables, the coordinates of the 3D point in the right camera reference frame, and we can write it in terms of the image coordinates of the projections of the 3D point on the two image planes.
 
-#definition[Essential Matrix][An essential matrix is a 3x3 matrix that encodes the relative pose between two cameras, it establishes the geometric relationship between the epipolar constraints. and the extrinsic parameters of the cameras. 
+#definition[Essential Matrix][An essential matrix is a $3 times 3$ matrix that encodes the relative pose between two cameras. It establishes the geometric relationship between the epipolar constraints and the extrinsic parameters of the cameras.
 
-By construction, the matrix E is rank-deficient and has rank 2, since it is the product of a rotation matrix (which is full rank) and a skew-symmetric matrix (which is rank 2).]
+By construction, the matrix $E$ is rank-deficient and has rank 2, since it is the product of a rotation matrix (which is full rank) and a skew-symmetric matrix (which is rank 2).]
+
 Dividing by the third coordinates $Z_l$ and $Z_r$ of the homogeneous coordinates, we can express the coplanarity condition in terms of the 2D homogeneous image coordinates $p_l$ and $p_r$, obtaining:
 
 $ p_r^T E p_l = 0 $
@@ -915,19 +927,33 @@ $ p_r^T u_r = 0 $
 
 which expresses the incidence condition between a point and a line in projective geometry.
 
-We know that the mapping between points and epipolar lines can be obtain from corresponding points only if we don't have prior information on the stereo system.
+We know that the mapping between points and epipolar lines can be obtained from corresponding points only if we don't have prior information on the stereo system.
 
-Let $K_l " and " K_r$ be the matrices of the intrinsic parameters of the left and right cameras, respectively, if $tilde(bold(p)_l) " and " tilde(bold(p))_r$ are the points in pixel coordinates corresponding to the homogeneous coordinates $bold(p)_l$ and $bold(p)_r$, we can express the epipolar constraint in terms of pixel coordinates as:
-$ bold(p)_l = M_l^(-1)tilde(bold(p))_l  $
-and 
-$ bold(p)_r = M_r^(-1)tilde(bold(p))_r  $
-given a new matrix F called the *fundamental matrix* defined as:
-$ F = M_r^(-T) E M_l^(-1) $
+Let $K_l$ and $K_r$ be the matrices of the intrinsic parameters of the left and right cameras, respectively. If $tilde(bold(p))_l$ and $tilde(bold(p))_r$ are the points in pixel coordinates corresponding to the homogeneous coordinates $bold(p)_l$ and $bold(p)_r$, we can express the epipolar constraint in terms of pixel coordinates as:
+
+$ bold(p)_l = K_l^(-1) tilde(bold(p))_l $
+
+and
+
+$ bold(p)_r = K_r^(-1) tilde(bold(p))_r $
+
+Given a new matrix $F$ called the *fundamental matrix* defined as:
+
+$ F = K_r^(-T) E K_l^(-1) $
+
 we can express the epipolar constraint in terms of pixel coordinates as:
+
 $ tilde(bold(p))_r^T F tilde(bold(p))_l = 0 $
-As before we can write the epipolar constraint in terms of the epipolar line $tilde(bold(u))_r$ in the right image plane:
+
+As before, we can write the epipolar constraint in terms of the epipolar line $tilde(bold(u))_r$ in the right image plane:
+
 $ tilde(bold(u))_r = F tilde(bold(p))_l $
-#note[Where the difference between the essential matrix and the fundamental matrix is that the essential matrix is defined in normalized coordinates, while the fundamental matrix is defined in pixel coordinates. The fundamental matrix can be computed from corresponding points in pixel coordinates, while the essential matrix requires knowledge of the intrinsic parameters of the cameras.]
+
+#definition[Fundamental Matrix][A fundamental matrix is a $3 times 3$ matrix that encodes the epipolar geometry between two cameras. It establishes the geometric relationship between the epipolar constraints and the pixel coordinates of the two images.
+
+By construction, the matrix $F$ is rank-deficient and has rank 2.]
+
+#note[The difference between the essential matrix and the fundamental matrix is that the essential matrix is defined in normalized camera coordinates, while the fundamental matrix is defined in pixel coordinates. The fundamental matrix can be computed from corresponding points in pixel coordinates, while the essential matrix requires knowledge of the intrinsic parameters of the cameras.]
 
 The fundamental matrix provides the practical relationship we were looking for: given a point in one image, we can directly compute its corresponding epipolar line in the other image, without explicitly reconstructing the 3D point or applying an additional rigid transformation.
 
@@ -942,7 +968,8 @@ $ tilde(bold(u))_l = F^T tilde(bold(p))_r $
 This allows us to constrain the correspondence search to a one-dimensional line rather than the entire image plane.
 
 === The eight-point algorithm: computing the E and F matrices
- The *eight-point algorithm* is a simple method for estimating the fundamental matrix from point correspondences between two images.
+
+The *eight-point algorithm* is a simple method for estimating the fundamental matrix from point correspondences between two images.
 
 Each correspondence provides one linear equation involving the nine unknown elements of the fundamental matrix. Given at least eight correspondences ($n >= 8$), we can construct a homogeneous linear system:
 
@@ -955,6 +982,30 @@ With exactly eight correspondences, the system admits a non-trivial solution, wh
 When more than eight correspondences are available, the system becomes overdetermined. In this case, we use *Singular Value Decomposition (SVD)* to find the least-squares solution, corresponding to the right singular vector associated with the smallest singular value of $A$.
 
 The resulting matrix must then be constrained to have rank 2, since a valid fundamental matrix is rank-deficient. This is achieved by setting its smallest singular value to zero.
+
+==== Eight-point algorithm (overdetermined case)
+
+The input consists of $n$ point correspondences, with $n > 8$.
+
++ Construct the system from the $n$ correspondences. Let $A$ be the $n times 9$ matrix of coefficients and compute its SVD:
+
+  $ A = U Sigma V^T $
+
++ The entries of $F$, up to an unknown signed scale factor, are the components of the column of $V$ corresponding to the smallest singular value of $A$.
+
++ To enforce the singularity constraint, compute the SVD of $F$:
+
+  $ F = U Sigma V^T $
+
++ Set the smallest singular value on the diagonal of $Sigma$ equal to zero, obtaining the corrected diagonal matrix $Sigma'$.
+
++ The corrected estimate of the fundamental matrix is:
+
+  $ F' = U Sigma' V^T $
+
+The output is the estimate of the fundamental matrix, $F'$.
+
+==== Essential matrix estimation
 
 The *essential matrix* $E$ can be obtained in two different ways, depending on the available information.
 
@@ -979,6 +1030,169 @@ where:
 $ Sigma = mat(sigma, 0, 0; 0, sigma, 0; 0, 0, 0) $
 
 These constraints ensure that the estimated matrix represents a physically valid epipolar geometry.
+
+=== Epipoles localization
+
+We can establish a direct relationship between the epipoles and the fundamental matrix $F$.
+
+Recall that, given a point $p_l$ in the left image, its corresponding epipolar line in the right image is:
+
+$ u_r = F p_l $
+
+All epipolar lines in the right image pass through the right epipole $e_r$. Therefore, the incidence constraint must hold:
+
+$ e_r^T u_r = 0 $
+
+Substituting the expression of the epipolar line:
+
+$ e_r^T F p_l = 0 $
+
+Since this relation must hold for every point $p_l$, and $F$ is not identically zero, we obtain:
+
+$ F^T e_r = 0 $
+
+Similarly, considering a point $p_r$ in the right image, its corresponding epipolar line in the left image is:
+
+$ u_l = F^T p_r $
+
+All epipolar lines in the left image pass through the left epipole $e_l$. Therefore:
+
+$ e_l^T u_l = 0 $
+
+Substituting:
+
+$ e_l^T F^T p_r = 0 $
+
+which gives:
+
+$ F e_l = 0 $
+
+Consequently, the epipoles correspond to the nullspaces of the fundamental matrix and its transpose:
+
+$ F e_l = 0 \
+  F^T e_r = 0 $
+
+Since the fundamental matrix has rank 2, both nullspaces have dimension one. Therefore, each epipole is uniquely determined up to an arbitrary scale factor.
+
+The same reasoning applies to the essential matrix $E$, since it also has rank 2. In this case, the epipoles can be obtained from the nullspaces of $E$ and $E^T$, respectively.
+
+==== Epipoles localization using SVD
+
+We can exploit the previous result to determine the epipoles directly from the Singular Value Decomposition (SVD) of the fundamental matrix.
+
+Recall that the SVD decomposition of $F$ is:
+
+$ F = U Sigma V^T $
+
+where $U$ and $V$ are orthogonal matrices and $Sigma$ is a diagonal matrix containing the singular values, conventionally ordered from largest to smallest:
+
+$ Sigma = mat(sigma_1, 0, 0; 0, sigma_2, 0; 0, 0, sigma_3) $
+
+Since $F$ has rank 2, its smallest singular value is zero:
+
+$ sigma_3 = 0 $
+
+Therefore:
+
+$ Sigma = mat(sigma_1, 0, 0; 0, sigma_2, 0; 0, 0, 0) $
+
+Starting from the SVD decomposition, we can determine the nullspace of $F$:
+
+$ F e_l = 0 $
+
+Substituting the SVD:
+
+$ U Sigma V^T e_l = 0 $
+
+Since $U$ is orthogonal and therefore invertible, its inverse coincides with its transpose:
+
+$ U^(-1) = U^T $
+
+Multiplying both sides by $U^T$, we obtain:
+
+$ Sigma V^T e_l = 0 $
+
+The only direction mapped to zero by $Sigma$ is its third coordinate. Therefore, $V^T e_l$ must be proportional to the third canonical basis vector:
+
+$ V^T e_l = k (0, 0, 1)^T $
+
+where $k$ is an arbitrary scale factor.
+
+Multiplying both sides by $V$, we obtain:
+
+$ e_l = k V (0, 0, 1)^T $
+
+Therefore, the left epipole is given by the third column of $V$, corresponding to the smallest singular value:
+
+$ e_l = V[:,3] $
+
+Similarly, for the right epipole, we consider the nullspace of $F^T$:
+
+$ F^T e_r = 0 $
+
+Using the SVD decomposition:
+
+$ V D U^T e_r = 0 $
+
+Since $V$ is orthogonal, multiplying both sides by $V^T$ gives:
+
+$ D U^T e_r = 0 $
+
+Following the same reasoning:
+
+$ U^T e_r = k (0, 0, 1)^T $
+
+and consequently:
+
+$ e_r = k U (0, 0, 1)^T $
+
+Thus, the right epipole is given by the third column of $U$:
+
+$ e_r = U[:,3] $
+
+*Why do we use the last column of U and V?*
+
+The singular values are conventionally ordered in descending order:
+
+$ sigma_1 >= sigma_2 >= sigma_3 $
+
+Since $F$ has rank 2, the smallest singular value is zero. Each column of $V$ is a right singular vector, while each column of $U$ is a left singular vector.
+
+The singular vectors associated with the zero singular value describe the nullspaces of $F$ and $F^T$.
+
+Therefore:
+
+- The third column of $V$ belongs to the nullspace of $F$, giving the left epipole $e_l$.
+- The third column of $U$ belongs to the nullspace of $F^T$, giving the right epipole $e_r$.
+
+Notice that if we work directly with $V^T$ instead of $V$, the left epipole corresponds to the third row of $V^T$, transposed into a column vector. This is because $V^T$ is the transpose of $V$.
+
+In practice, numerical computations may produce a very small singular value instead of exactly zero. We therefore select the singular vector associated with the smallest singular value.
+
+==== Algorithm: EPIPOLES_LOCATION
+
+The input is the fundamental matrix $F$.
+
++ Compute the SVD of the fundamental matrix:
+
+  $ F = U Sigma V^T $
+
++ Extract the left epipole from the right singular vector associated with the smallest singular value:
+
+  $ e_l = V[:,3] $
+
++ Extract the right epipole from the left singular vector associated with the smallest singular value:
+
+  $ e_r = U[:,3] $
+
+The output consists of the two epipoles, $e_l$ and $e_r$.
+
+#note[We can safely assume that there is exactly one zero singular value because the eight-point algorithm explicitly enforces the rank-2 constraint by setting the smallest singular value of the estimated fundamental matrix to zero. In numerical computations, this value may be very close to zero rather than exactly zero.]
+
+Accurate epipole localization is useful for refining the position of corresponding epipolar lines, checking the geometric consistency of the entire construction, simplifying stereo geometry, and recovering 3D structure in the case of uncalibrated stereo.
+
+The same algorithm can also be applied to the essential matrix, since it shares the same rank-2 property.
+
 
 == Feature-based methods
 

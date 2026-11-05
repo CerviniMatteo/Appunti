@@ -17,9 +17,10 @@ di laboratorio ", subtitle: "Corso di Visual Image Processing e Management", aut
 
 #figure(
 image("output/ssim_surface.png", width: 100%),
-caption: "Grafico della superficie di SSIM tra l'immagine non rumorosa e quella rumorosa Optimal parameters:
+caption: "Grafico della superficie di SSIM tra l'immagine non rumorosa e quella rumorosa
+Optimal parameters:
 Degree of Smoothing: 0.10
 Spatial Sigma: 7.00
-Maximum SSIM (YCbCr 4:2:0): 0.82814"
+Maximum SSIM (YCbCr 4:2:0): 0.85655"
 )
 
