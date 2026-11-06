@@ -70,3 +70,161 @@ For example, allowing TCP traffic on port 443 from any IP address enables incomi
 - *Elastic MapReduce (EMR)*: Managed platform for distributed data processing using frameworks such as Apache Spark.
 - *Elastic Load Balancing (ELB)*: Distributes incoming traffic across multiple targets, such as EC2 instances.
 - *AWS Lambda*: Executes code in response to events without requiring users to provision or manage servers.
+
+== EC2
+#definition[Elastic Compute Cloud (EC2)][EC2 is a web service that provides resizable computing capacity in the cloud through virtual servers (instances).]
+
+=== EC2 Overview
+
+Amazon EC2 implements the *programmable data center* metaphor, also known as *Infrastructure as Code (IaC)*.
+
+It allows users to access multiple Availability Zones across different geographic regions and provision a virtualized data center on demand.
+
+The following resources can be provisioned within seconds:
+- Virtual servers (instances).
+- Operating system images.
+- Firewall rules.
+- Load balancers.
+- IP addresses.
+- Disk storage volumes.
+
+All these resources can be managed programmatically by simply making web service requests to the cloud.
+
+=== Amazon Machine Image (AMI)
+
+We will now introduce the key concepts of *image* and *instance*, which are fundamental to understanding EC2.
+
+==== Amazon Machine Image (AMI)
+
+An *Amazon Machine Image (AMI)* is a template used to launch EC2 instances. It contains:
+- The operating system.
+- Additional software and application layers, such as database servers, middleware, and web servers.
+
+Other characteristics:
+- Prebuilt AMIs can be launched directly.
+- AMIs can be customized, shared, or even sold.
+- Each AMI has a unique identifier (e.g., `ami-bf5eb9d6`).
+
+==== Instance
+
+An *instance* represents one running copy of an AMI.
+
+- Any number of instances can be launched from the same AMI.
+- Each instance is an independent virtual machine.
+
+==== Elastic IP Address
+
+An *Elastic IP Address* is a static public IP address that can be allocated to an AWS account and associated with an EC2 instance.
+
+- Each instance can have at most one Elastic IP address associated with it.
+- If an instance fails, the Elastic IP can be remapped to another instance, allowing services to remain reachable through the same IP address.
+
+=== Choosing the Right EC2 Instance
+
+An EC2 instance can run different operating systems, including Linux and Windows Server.
+
+When launching an instance, it is necessary to specify its *instance type*, which determines its computational resources and hardware characteristics.
+
+Modern EC2 instance types specify:
+- Number of virtual CPUs (vCPUs).
+- Processor model (e.g., Intel Xeon, AMD EPYC, AWS Graviton).
+- Processor clock speed.
+- Number of physical cores and threads.
+- Memory and local storage capacity.
+
+The instance type should be selected according to the computational requirements of the application.
+
+=== Ephemeral Resources
+
+EC2 instances are considered *ephemeral resources*: they are not designed to provide permanent storage of application state.
+
+In case of instance failures, locally stored data and state information may be lost. Therefore, production workloads should implement:
+
+- *Redundancy*: run multiple instances across different Availability Zones.
+- *Failover*: automatically replace failed instances.
+- *Recovery*: use regular backups and automation scripts.
+
+EC2 instances are particularly suited to *stateless application patterns*, where application state is stored externally rather than on the instance itself.
+
+#figure(
+    image("../images/4/EC2_storage.png", width: 50%),
+    caption: "EC2 ephemeral instances and persistent resources",
+)
+
+
+The local disk storage included with an EC2 instance is ephemeral.
+
+- Data remains intact when a running instance is rebooted.
+- Data is permanently lost when the instance is terminated.
+
+For persistent data storage, AWS provides:
+- *Amazon EBS*: persistent block storage.
+- *Amazon S3*: persistent object storage.
+- *Amazon EFS*: shared file storage.
+
+=== Persistent Resources
+
+*Persistent resources* are resources expected to remain available even in the presence of transient or permanent hardware or software failures.
+
+AWS provides persistence through mechanisms such as:
+- Redundancy.
+- Automated failover.
+- Automatic recovery.
+
+The following EC2-related resources are persistent:
+- *Elastic IP Addresses*: static IP addresses that can be reassigned to instances.
+- *EBS Volumes*: persistent block storage volumes.
+- *Elastic Load Balancers*: distribute incoming traffic across multiple instances.
+- *Security Groups*: persistent virtual firewall configurations.
+- *AMIs*: stored in Amazon S3 or represented by Amazon EBS snapshots.
+
+=== Elastic Compute Cloud (EC2): Key Takeaways
+
+- Multiple instances can be launched from a set of AMIs.
+- Different instance types provide a wide range of memory, processing power, and local disk storage.
+- Instances can be launched in any EC2 Region, with a specific Availability Zone selected when needed.
+- Each instance can be attached to persistent storage.
+- Instances can be associated with multiple Security Groups, which define their network access rules.
+
+#figure(
+    image("../images/4/key_service.png", width: 50%),
+    caption: "Key AWS services: EC2, S3, and EBS",
+)
+
+*Amazon EBS* provides persistent block storage with high reliability and availability.
+
+To use EBS:
+1. Create an EBS volume.
+2. Attach the volume to an EC2 instance.
+3. Use it as persistent storage for the instance.
+
+An EBS volume can be attached to an instance only if both are located in the *same Availability Zone*.
+
+=== Amazon EC2 pricing
+The pricing model determines how compute capacity is paid for—and what flexibility you retain.  
+
+#figure(
+    image("../images/4/pricing.png", width: 100%),
+    caption: "EC2 pricing models",
+)
+
+=== The main EC2 purchasing options
+
+#figure(
+    image("../images/4/key_service.png", width: 100%),
+    caption: "EC2 purchasing options",
+)
+
+== Choose by workload characteristics
+The right option depends on how predictable the workload is and whether interruptions are acceptable.
+
+#figure(
+    image("../images/4/workloads_characteristics.png", width: 100%),
+    caption: "Choosing EC2 purchasing options based on workload characteristics",
+)
+
+=== How to obtain current prices
+#figure(
+    image("../images/4/pricing_2.png", width: 100%),
+    caption: "How to obtain current EC2 prices",
+)
