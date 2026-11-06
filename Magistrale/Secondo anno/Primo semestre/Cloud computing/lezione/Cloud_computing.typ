@@ -21,7 +21,10 @@
 
 #include "chapters/Virtualization.typ"
 
+#pagebreak()
+
+#include "chapters/Amazon_AWS.typ"
 
 #pagebreak()
 
-#include "chapters/Amazon AWS.typ"
+#include "chapters/Serveless_computing.typ"
