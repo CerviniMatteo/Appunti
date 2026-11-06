@@ -27,4 +27,8 @@
 
 #pagebreak()
 
+#include "chapters/Amazon_auto_scaling.typ"
+
+#pagebreak()
+
 #include "chapters/Serveless_computing.typ"

@@ -2,7 +2,7 @@
 = Serverless Computing
 
 #figure(
-    image("../images/5/SC.png", width: 60%),
+    image("../images/7/SC.png", width: 60%),
     caption: "Serverless Computing",
 )
 
@@ -23,7 +23,7 @@ It can be understood by comparing three cloud computing service models:
 - *Serverless Computing*: pushes compute resource abstraction to its logical conclusion. Developers focus on application logic, while the cloud provider manages the underlying infrastructure, resource allocation and execution environment.
 
 #figure(
-    image("../images/5/evolution.png", width: 60%),
+    image("../images/7/evolution.png", width: 60%),
     caption: "Evolution of Compute Resource Abstraction",
 )
 
@@ -97,27 +97,27 @@ These functions and their execution containers are usually characterized by thre
 The developer therefore focuses on implementing individual functions, while the provider handles their execution, resource allocation and infrastructure management.
 
 #figure(
-    image("../images/5/faas.png", width: 80%),
+    image("../images/7/faas.png", width: 80%),
     caption: "Functions as a Service (FaaS)",
 )
 
 ==== FaaS architecture
 
 #figure(
-    image("../images/5/faas_architecture.png", width: 100%),
+    image("../images/7/faas_architecture.png", width: 100%),
     caption: "Functions as a Service (FaaS)",
 )
 
 ==== Synchronous path
 #figure(
-    image("../images/5/SC_2.png", width: 100%),
+    image("../images/7/SC_2.png", width: 100%),
     caption: "Synchronous path",
 )
 
 ==== Asynchronous path
 
 #figure(
-    image("../images/5/ASC.png", width: 100%),
+    image("../images/7/ASC.png", width: 100%),
     caption: "Asynchronous path",
 )
 
@@ -130,7 +130,7 @@ If we use cloud infrastructure, we can achieve significant cost savings.
 
 
 #figure(
-    image("../images/5/fast.png", width: 60%),
+    image("../images/7/fast.png", width: 60%),
     caption: "Fast deployment and scaling",
 )
 
@@ -147,7 +147,7 @@ The client is mostly *unintelligent*, acting primarily as an interface to intera
 Functionalities such as authentication, page navigation, searching and transactions are implemented by the server-side application.
 
 #figure(
-  image("../images/5/serverless.png", width: 60%),
+  image("../images/7/serverless.png", width: 60%),
   caption: "Serverless architecture",
 )
 
@@ -183,7 +183,7 @@ The click-processing functionality can be implemented as a FaaS function:
 This avoids maintaining a continuously running backend service and allows resources to be allocated according to the actual workload.
 
 #figure(
-  image("../images/5/serverless2.png", width: 100%),
+  image("../images/7/serverless2.png", width: 100%),
   caption: "Serverless UI-driven architecture",
 )
 
@@ -206,7 +206,7 @@ The long-lived message-consumer application is replaced by a FaaS function:
 This approach is particularly suitable for event-driven workloads because computing resources are used only when messages need to be processed.
 
 #figure(
-  image("../images/5/serverless3.png", width: 100%),
+  image("../images/7/serverless3.png", width: 100%),
   caption: "Serverless message-driven architecture",
 )
 
@@ -227,7 +227,7 @@ But higher complexity and, possibly, vendor lock-in
 
 === Takeaways
 #figure(
-  image("../images/5/takeway.png", width: 100%),
+  image("../images/7/takeway.png", width: 100%),
   caption: "Takeaways",
 )
 
@@ -343,7 +343,7 @@ Beyond request routing, API Gateways may also provide additional functionalities
 Amazon API Gateway is itself a BaaS service: it is configured by the developer but does not need to be provisioned or operated manually.
 
 #figure(
-  image("../images/5/gateaway.png", width: 100%),
+  image("../images/7/gateaway.png", width: 100%),
   caption: "API Gateway",
 )
 
@@ -396,7 +396,7 @@ Their duration depends on several factors:
 - The configuration and resources allocated to the function environment.
 
 #figure(
-  image("../images/5/faas2.png", width: 100%),
+  image("../images/7/faas2.png", width: 100%),
   caption: "FaaS execution scenarios",
 )
 
