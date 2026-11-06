@@ -211,7 +211,7 @@ The pricing model determines how compute capacity is paid for—and what flexibi
 === The main EC2 purchasing options
 
 #figure(
-    image("../images/4/key_service.png", width: 100%),
+    image("../images/4/key_service.png", width: 80%),
     caption: "EC2 purchasing options",
 )
 
