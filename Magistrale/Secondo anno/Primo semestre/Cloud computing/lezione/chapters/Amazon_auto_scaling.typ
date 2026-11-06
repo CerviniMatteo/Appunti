@@ -321,20 +321,30 @@ The system continuously monitors the metric through CloudWatch and dynamically s
 
 Unlike traditional threshold-based scaling, target tracking does not require the user to define separate scale-out and scale-in alarms. AWS manages the underlying alarms and feedback mechanism automatically.
 
-#set page(width: 21cm, height: auto, margin: 0pt)
-#set block(spacing: 0pt)
+#let importa-pdf() = {
+  set page(width: 21cm, height: auto, margin: 0pt)
+  set block(spacing: 0pt)
 
-#let taglio-sopra = 2cm
-#let taglio-sotto = 1cm
+  let taglio-sopra = 2cm
+  let taglio-sotto = 1.3cm
 
-#for i in range(1, 7) {
-  block(
-    width: 100%,
-    clip: true,
-    breakable: false,
-    pad(top: -taglio-sopra, bottom: -taglio-sotto, image("../images/5/T.pdf", page: i, width: 21cm)),
-  )
+  for i in range(1, 7) {
+    block(
+      width: 100%,
+      clip: true,
+      breakable: false,
+      pad(
+        top: -taglio-sopra,
+        bottom: -taglio-sotto,
+        image("../images/5/T.pdf", page: i, width: 21cm),
+      ),
+    )
+  }
 }
+
+#importa-pdf()
+
+
 === Cooldown: Stabilizing the Scaling Feedback Loop
 
 A *cooldown period* is a configurable interval following a scaling activity during which Auto Scaling temporarily suspends additional scaling actions for the affected group.
