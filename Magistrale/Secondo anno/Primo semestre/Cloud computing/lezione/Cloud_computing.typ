@@ -36,3 +36,11 @@
 #pagebreak()
 
 #include "chapters/Serveless_computing.typ"
+
+#pagebreak()
+
+#include "chapters/Service_computing.typ"
+
+#pagebreak()
+
+#include "chapters/Microservices.typ"
