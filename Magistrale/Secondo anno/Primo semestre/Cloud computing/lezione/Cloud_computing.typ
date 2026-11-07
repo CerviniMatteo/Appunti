@@ -31,4 +31,8 @@
 
 #pagebreak()
 
+#include "chapters/Azure_PaaS.typ"
+
+#pagebreak()
+
 #include "chapters/Serveless_computing.typ"
