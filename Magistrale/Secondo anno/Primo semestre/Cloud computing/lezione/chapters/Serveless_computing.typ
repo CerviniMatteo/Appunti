@@ -410,26 +410,26 @@ Several open-source tools and platforms are available to simplify the developmen
 - *OpenFaaS*: an open-source framework for deploying and managing serverless functions.
 - *Azure Functions*: Microsoft's serverless computing platform, with much of its platform made open source.
 
-=== Serverless vs PaaS
+== Serverless vs PaaS
 
 The main differences between Serverless Computing and Platform as a Service (PaaS) concern the *level of abstraction, scalability and billing model*.
 
-==== Level of Abstraction
+=== Level of Abstraction
 
 - *PaaS*: the cloud provider offers a platform where developers can deploy and run complete applications. The provider manages the underlying hardware and operating system, but developers still have responsibilities concerning the runtime, application configuration and deployment.
 - *Serverless*: takes abstraction a step further. Developers focus on writing individual functions or small services, while the provider manages the execution environment, infrastructure, operating systems and resource allocation.
 
-==== Scaling
+=== Scaling
 
 - *PaaS*: applications can be scaled manually or automatically, but developers are responsible for ensuring that the application can handle the increased workload. Typically, a baseline allocation of resources remains active even when traffic is low.
 - *Serverless*: scaling is automatic and dynamic, adapting to workload demands. Functions can scale horizontally and the platform can scale to zero when there are no requests to process. No manual intervention is required to manage the underlying resources.
 
-==== Billing Model
+=== Billing Model
 
 - *PaaS*: billing is generally based on the resources allocated to the application, regardless of whether they are fully utilized. Therefore, costs may still be incurred when the application is running but receiving little or no traffic.
 - *Serverless*: billing is based primarily on actual function execution time and the number of invocations. There are no compute charges when functions are idle, potentially resulting in significant savings for applications with variable workloads.
 
-=== Benefits of Serverless Computing
+== Benefits of Serverless Computing
 
 - *Reduced operational costs*: server infrastructure management is outsourced to the cloud provider. At its simplest, serverless can be considered an outsourcing solution.
 - *Reduced development costs*: developers can focus on application logic instead of infrastructure management.
@@ -440,7 +440,7 @@ The main differences between Serverless Computing and Platform as a Service (Paa
 - *Reduced execution costs*: FaaS can be cheaper than traditional server-based solutions when traffic is variable. However, if a system has a very steady workload and continuously uses the full capacity of its servers, traditional infrastructure may be more cost-effective.
 - *Greener computing*: dynamic resource allocation can reduce inefficiencies and avoid wasting computing resources when there is no workload.
 
-=== Drawbacks of Serverless Computing
+== Drawbacks of Serverless Computing
 
 - *Vendor control and Vendor Lock-in*: applications become dependent on the cloud provider's services, APIs and infrastructure. This can lead to several problems:
   - System downtime.

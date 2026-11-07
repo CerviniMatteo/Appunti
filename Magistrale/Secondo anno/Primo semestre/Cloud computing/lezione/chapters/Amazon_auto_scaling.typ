@@ -165,7 +165,7 @@ Examples of monitored metrics include:
 
 These metrics provide information about the current workload and can be used as triggers for scaling policies.
 
-==== 2. Elastic Load Balancer (ELB)
+==== Elastic Load Balancer (ELB)
 
 The Elastic Load Balancer distributes incoming traffic across multiple EC2 instances, potentially located in different Availability Zones within the same Region.
 
