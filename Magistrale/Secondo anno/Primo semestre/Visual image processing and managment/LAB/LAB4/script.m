@@ -1,18 +1,25 @@
 %% read images
 % template
+%% read images
+% template
 boxImage = imread("immaginiObjectDetection/elephant.jpg");
-boxImage = imgaussfilt(boxImage, 1.5);
+boxImage = imgaussfilt(boxImage, 1.5, ...
+    'FilterSize', 5, ...
+    'Padding', 'replicate');
+
 % desk
 sceneImage = imread("immaginiObjectDetection/clutteredDesk.jpg");
 
 %% keypoint detection
-boxPoints = detectSURFFeatures(boxImage);
-scenePoints = detectSURFFeatures(sceneImage);
+boxPoints = detectSURFFeatures(boxImage, ...
+    'MetricThreshold', 1, ...
+    'NumOctaves', 6, ...
+    'NumScaleLevels', 6);
 
-% --- filtro sulla scala: tengo solo i keypoint "grandi" (raggio > soglia) ---
-scaleThreshold = 3;   % da regolare: piu' alto = meno texture
-boxPoints   = boxPoints(boxPoints.Scale > scaleThreshold);
-scenePoints = scenePoints(scenePoints.Scale > scaleThreshold);
+scenePoints = detectSURFFeatures(sceneImage, ...
+    'MetricThreshold', 1, ...
+    'NumOctaves', 6, ...
+    'NumScaleLevels', 6);
 
 figure, imshow(boxImage), hold on
 plot(selectStrongest(boxPoints, 400)), hold off;
@@ -21,10 +28,17 @@ figure, imshow(sceneImage), hold on
 plot(selectStrongest(scenePoints, 100)), hold off;
 
 %% feature extraction e matching
-[boxFeatures, boxPoints] = extractFeatures(boxImage, boxPoints);
-[sceneFeatures, scenePoints] = extractFeatures(sceneImage, scenePoints);
+[boxFeatures, boxPoints] = extractFeatures(boxImage, boxPoints, ...
+    'Method', 'SURF');
 
-boxPairs = matchFeatures(boxFeatures, sceneFeatures, 'MatchThreshold', 100);
+[sceneFeatures, scenePoints] = extractFeatures(sceneImage, scenePoints, ...
+    'Method', 'SURF');
+
+boxPairs = matchFeatures(boxFeatures, sceneFeatures, ...
+    'MatchThreshold', 10, ...
+    'MaxRatio', 0.8, ...
+    'Unique', false, ...
+    'Method', 'Exhaustive');
 matchedBoxPoints = boxPoints(boxPairs(:,1),:);
 matchedScenePoints = scenePoints(boxPairs(:,2),:);
 
@@ -34,7 +48,10 @@ showMatchedFeatures(boxImage, sceneImage, matchedBoxPoints, ...
 
 %% stima trasformazione geometrica
 [tform, inlierBoxPoints, inlierScenePoints] = ...
-    estimateGeometricTransform(matchedBoxPoints, matchedScenePoints, 'affine');
+    estimateGeometricTransform(matchedBoxPoints, matchedScenePoints, 'affine', ...
+    'MaxDistance', 10, ...
+    'Confidence', 99, ...
+    'MaxNumTrials', 2000);
 
 figure
 showMatchedFeatures(boxImage, sceneImage, inlierBoxPoints, inlierScenePoints, 'montage');
