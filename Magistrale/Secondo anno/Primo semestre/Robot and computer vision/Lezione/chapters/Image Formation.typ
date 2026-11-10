@@ -1305,22 +1305,51 @@ CCD sensors can support long exposure times, making them suitable for low-light 
 
 In some CCD cameras, the sensor output is converted into an analog video signal before a *frame grabber* samples it and reconstructs the digital image.
 
-==== Interline Transfer CCD
+==== Full-frame CCD
 
-In an *interline transfer CCD*, each column of photosensitive elements is adjacent to a *vertical CCD register*. At the end of the exposure, the accumulated charges are rapidly transferred into these registers. The image area can then begin a new exposure while the previous frame is read out.
+In a *full-frame CCD*, the entire sensor array is photosensitive. Incoming photons generate charges that are accumulated during the exposure.
 
-This architecture enables almost simultaneous acquisition and readout, increasing the achievable frame rate. However, the registers occupy part of the sensor surface, reducing the area available for light collection.
+At the end of the exposure, the accumulated charges are shifted vertically, row by row, into the *serial readout register*. Each row is then shifted horizontally to read out the individual pixels. This process is known as *progressive scan readout*.
 
-==== Frame Transfer CCD
+A major disadvantage is *charge smearing*: while the charges are being transferred across the photosensitive area, incoming light can generate additional charges, contaminating the signal. To prevent this, a mechanical shutter is often used to cover the sensor during readout. However, mechanical shutters are relatively slow and have a limited lifetime.
 
-In a *frame transfer CCD*, the sensor contains an *image area* and a light-shielded *storage area*. At the end of the exposure, the entire frame is rapidly transferred to the storage area, allowing the image area to begin a new exposure while the previous frame is read out.
+Despite this limitation, full-frame CCDs offer a large photosensitive area and high light sensitivity. They are particularly suitable for applications involving spectrographic measurements or pulsed light sources, where a mechanical shutter may not be necessary.
 
-This architecture provides a large photosensitive area but requires additional space for storing the frame.
+==== Frame-transfer CCD
+
+In a *frame-transfer CCD*, the sensor is divided into two regions:
+
+- *Image area*: the photosensitive region where incoming photons generate and accumulate charges.
+- *Storage area*: a light-shielded region used to temporarily store the acquired frame.
+
+At the end of the exposure, the entire frame is rapidly transferred from the image area to the storage area. The image area can then begin a new exposure while the previous frame is read out from the storage area through the serial output register.
+
+This architecture provides a high duty cycle, since the sensor can continue collecting light during readout. It also reduces charge smearing compared with full-frame CCDs, although some smearing can still occur during the transfer from the image area to the storage area.
+
+Its main disadvantage is the need for an additional storage area, which increases the required sensor size and manufacturing cost.
 
 #figure(
   image("../images/1/CCD3.png", width: 60%),
-  caption: [CCD frame transfer.]
+  caption: [Frame-transfer CCD architecture.]
 )
+
+==== Interline-transfer CCD
+
+In an *interline-transfer CCD*, each column of photosensitive elements is adjacent to a vertical CCD register. These registers are covered by an opaque mask and act as temporary storage channels.
+
+At the end of the exposure, the accumulated charges are rapidly transferred from the photodiodes into the adjacent vertical registers. The image area can then immediately begin a new exposure while the previous frame is read out.
+
+This architecture enables almost simultaneous image acquisition and readout, significantly reducing charge smearing and allowing high frame rates. It can also provide an electronic shutter, without requiring mechanical components.
+
+However, the vertical registers occupy part of the sensor surface, reducing the area available for light collection. This decreases the *fill factor* and consequently the sensor's sensitivity.
+
+To compensate for this limitation, microlens arrays can be placed above the photodiodes to concentrate incoming light onto the photosensitive regions. Their effectiveness, however, depends on the illumination angle.
+
+#figure(
+  image("../images/1/interline.png", width: 50%),
+  caption: [Interline-transfer CCD architecture.]
+)
+
 
 ==== Color CCD Cameras
 
@@ -1475,7 +1504,13 @@ In this integral:
 - $E$ is is the power per unit area and unit wavelength arriving at the point $p$
 -  $R$ is the spatial response of the site
 -  $q$ is the quantum efficiency of the device 
-#definition[Quantum efficiency of a device][The quantum efficiency of a device is the number of electrons generated per unit of incident light energy]
+#definition[Quantum efficiency of a device][The quantum efficiency of a device is the number of electrons generated per unit of incident light energy.
+
+The quantum efficiency $(q(lambda))$ is the probability that an incident photon is absorbed in the sensor's depletion region, where it can generate a detectable electrical charge.]
+
+#note[In a front-illuminated CCD, incoming X-ray photons must first pass through the gate electrodes, oxide layer and possible anti-reflection coating. These structures form a dead zone, where photons may be absorbed without contributing to the detected signal.
+
+The absorption length increases with photon energy. Therefore, higher-energy X-rays are more likely to pass through the dead zone without being absorbed in the depletion region, reducing $q(lambda)$.]
 In general, both $E$ and $q$ depend on the light wavelength $lambda$, and $E$ and $R$ depend on the point location $p$ within $S(r, c)$.
 
 The output amplifier of the CCD transforms the charge collected at each site into a measurable voltage. In most cameras, this voltage is then transformed into a low-pass-filtered (generally a mean) video signal by the camera electronics with a magnitude proportional to $I$.
