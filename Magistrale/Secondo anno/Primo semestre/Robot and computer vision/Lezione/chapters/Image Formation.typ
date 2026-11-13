@@ -1643,12 +1643,12 @@ The *Kinect 2* instead uses a *Time-of-Flight (ToF)* sensor. It emits modulated 
 The *Azure Kinect* also uses *Time-of-Flight (ToF)* technology for depth sensing. It combines the depth sensor with RGB cameras and other sensors, providing a more advanced RGB-D imaging system designed for applications such as robotics, computer vision, and human tracking.
 
 #figure(
-image("../images/1/azure_k1.png", width: 30%),
-)
-
-#figure(
-image("../images/1/azure_k2.png", width: 30%),
-caption: [Azure Kinect.]
+  grid(
+    columns: 2,
+    image("../images/1/azure_k1.png", width: 100%),
+    image("../images/1/azure_k2.png", width: 100%),
+  ),
+  caption: [Azure Kinect.]
 )
 
 === Bloom Effect
@@ -2160,7 +2160,7 @@ The algorithm uses multiple views of the same planar grid. Although the grid rem
 )
 
 #figure(
-  image("../images/1/zhang2.png", width: 40%),
+  image("../images/1/zhang2.png", width: 37%),
   caption: [Zhang's algorithm for camera calibration.]
 )
 
@@ -2626,7 +2626,7 @@ The complete calibration procedure can be summarized as follows:
 Each view has its own homography and extrinsic parameters, but all views share the same intrinsic matrix $K$. Using multiple views with diverse orientations and positions provides stronger constraints and generally improves calibration accuracy.
 
 #figure(
-  image("../images/1/type_of_t.png", width: 80%),
+  image("../images/1/type_of_t.png", width: 70%),
   caption: [Type of 2D transformations.]
 )
 
@@ -2682,19 +2682,19 @@ How many point are needed to solve the problem?
 - 1 Point: infinite solutions
 
   #figure(
-    image("../images/1/point1.png", width: 80%),
+    image("../images/1/point1.png", width: 75%),
     caption: [1 point: infinite solutions.]
   )
 - 2 Points: infinitly many solutions, but these are bounded
 
   #figure(
-    image("../images/1/point2.png", width: 80%),
+    image("../images/1/point2.png", width: 75%),
     caption: [1 point: infinite solutions.]
   )
 - 3 Points: finite number of solutions, but can be up to 4
 
   #figure(
-    image("../images/1/point3.png", width: 80%),
+    image("../images/1/point3.png", width: 75%),
     caption: [1 point: infinite solutions.]
   )
 

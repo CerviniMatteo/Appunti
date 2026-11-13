@@ -717,9 +717,9 @@ These algorithms search for disparity assignments that minimize an energy functi
 
 The energy function is defined as:
 
-$ E(d) = E_"data"(d) + E_"smooth"(d) $
+$ E(d) = E_"data" (d) + E_"smooth" (d) $
 
-The *data term* $E_"data"(d)$ measures how well the disparity assignment $d$ fits the observed image data, while the *smoothness term* $E_"smooth"(d)$ encourages neighboring pixels to have similar disparities, promoting piecewise smoothness in the disparity map.
+The *data term* $E_"data" (d)$ measures how well the disparity assignment $d$ fits the observed image data, while the *smoothness term* $E_"smooth" (d)$ encourages neighboring pixels to have similar disparities, promoting piecewise smoothness in the disparity map.
 
 In simple words, minimizing only the data term could produce a disparity map that fits the observed image intensities well, but contains noisy estimates and abrupt disparity variations between neighboring pixels.
 
