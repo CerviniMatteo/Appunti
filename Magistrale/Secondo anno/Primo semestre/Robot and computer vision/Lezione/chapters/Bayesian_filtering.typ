@@ -1,4 +1,5 @@
 #import "@preview/scholia:0.1.0": *
+#import "@preview/cetz:0.3.4"
 = Bayesian Filtering
 Robotics is the science of perceiving and manipulating the physical world through computer-controlled devices. Robots interact with their environment using sensors and actuators, but their operation is affected by several sources of uncertainty. These include unpredictable environments, sensor limitations and noise, inaccurate actuation, approximations in internal models, and computational constraints that require the use of approximate algorithms. While uncertainty can be minimized in structured environments, it becomes a major challenge in dynamic and unpredictable scenarios, such as autonomous driving or domestic robotics. Therefore, managing uncertainty is essential for developing robust and reliable robotic systems capable of operating in the real world.
 
@@ -119,3 +120,298 @@ Robots rely on sensors to estimate variables such as their position and the loca
 Probabilistic algorithms represent the robot's knowledge through *belief distributions* over possible world states, explicitly accounting for uncertainty.
 
 #note[Robot localization is a typical example: the robot combines motion information and sensor measurements to estimate its position.]
+
+== Robot Environment Interaction
+
+In robotics, entropy is used in *information gathering* to quantify the uncertainty associated with the robot's knowledge of its environment and the information it may gain by executing specific actions and collecting new sensor measurements.
+
+A robot interacts with its environment through two main mechanisms:
+
+#figure(
+  image("../images/3/robot.png", width: 80%),
+  caption: [Robot–environment interaction.],
+)
+
+- *Sensing:* the robot acquires information about its environment through its sensors. However, measurements are affected by noise, and many aspects of the environment cannot be observed directly. Consequently, the robot cannot know the actual environment state with certainty and must maintain an internal *belief* about it.
+
+- *Actuation:* the robot influences its environment through its actuators by executing control actions. However, the effects of these actions are often unpredictable, introducing uncertainty into the resulting environment state.
+
+The environment, or world, can therefore be viewed as a dynamical system characterized by an internal state that evolves over time. Through sensing, the robot gathers information about this state, while through actuation, it influences its evolution.
+
+As a consequence, each control action affects both the actual environment state and the robot's internal belief about that state. This continuous interaction between sensing and actuation forms the basis of *probabilistic state estimation*.
+
+=== State
+
+Environments are characterized by a *state*, denoted by $x$, which represents all aspects of the robot and its environment that can influence the future. The state at time $t$ is denoted by $x_t$.
+
+Some state variables change over time, while others tend to remain constant. This distinction leads to two categories:
+
+- *Dynamic state:* variables that change over time, such as the positions and velocities of people or other moving objects.
+- *Static state:* variables that generally remain unchanged, such as the location of walls in a building.
+
+The state also includes variables describing the robot itself, such as its pose, velocity and the operating conditions of its sensors.
+
+Typical state variables include:
+
+- *Robot pose:* describes the robot's position and orientation relative to a global coordinate frame. A rigid mobile robot moving in three-dimensional space has six pose variables: three Cartesian coordinates describing its position and three angular coordinates describing its orientation (pitch, roll and yaw). For robots operating in planar environments, the pose is usually represented by three variables: two position coordinates and the heading direction (yaw).
+
+- *Robot configuration:* in robotic manipulation, the state includes the configuration of the robot's actuators. For example, a robotic arm may be described by the joint angles of its revolute joints. Each degree of freedom contributes a one-dimensional configuration variable. The collection of these variables is commonly referred to as the *kinematic state* of the robot.
+
+- *Robot velocity:* the velocities of the robot and its joints describe how its configuration changes over time. These variables are commonly referred to as the *dynamic state*. A rigid robot moving in three-dimensional space can have up to six velocity variables, corresponding to its three translational and three rotational degrees of freedom. Dynamic state will play only a minor role in this book.
+
+- *Environment objects:* the locations and features of surrounding objects are also part of the state. Objects may include trees, walls or even individual pixels within a larger surface. Their features may describe visual properties such as color and texture. Depending on the level of detail, a robotic environment may contain from a few dozen to hundreds of billions of state variables. In many applications, the locations of objects are assumed to be static. Some objects are represented as *landmarks*, meaning distinct and stationary environmental features that can be reliably recognized by the robot.
+
+- *Moving objects and people:* the positions and velocities of other moving entities are also potential state variables. A robot is often not the only moving actor in its environment, and these entities possess their own kinematic and dynamic states.
+
+- *Additional variables:* other aspects that may influence the robot's operation can also be included in the state. Examples include whether a sensor is malfunctioning or the remaining battery charge of a battery-powered robot.
+
+The set of possible state variables is therefore extremely large and depends on the specific robotic application being considered.
+
+=== Complete and incomplete state
+
+#definition[Complete state][
+A state $x_t$ is called *complete* if it contains all the information necessary to predict the future.
+
+More precisely, knowledge of past states, measurements or control actions must not provide any additional information about future states once the current state $x_t$ is known.
+]
+
+Completeness does not imply that the future is deterministic. The evolution of the system may still be stochastic, but its probability distribution must depend on the past exclusively through the current state.
+
+Processes satisfying this condition are called *Markov processes*. In the discrete-state case, they are commonly referred to as *Markov chains*.
+
+#figure(
+  image("../images/3/MC.png", width: 80%),
+  caption: [A Markov chain is a discrete-state Markov process in which the system]
+)
+
+#definition[Markov process][A stochastic process is called a *Markov process* if the conditional probability distribution of future states depends only on the current state and not on past states.]
+
+#definition[Markov chain][A *Markov chain* is a discrete-state Markov process in which the system transitions between a finite or countable set of states according to a probability distribution that depends only on the current state.] 
+
+
+
+The notion of state completeness is mainly theoretical. In practice, specifying a complete state for a realistic robotic system is virtually impossible. A complete state would need to include not only all relevant aspects of the environment, but also the robot itself, its internal computer memory and even information about surrounding people that may influence future events.
+
+Consequently, practical implementations consider only a subset of all possible state variables, selecting those that are relevant to the problem being addressed. Such a representation is called an *incomplete state*.
+
+=== State spaces
+
+In most robotics applications, the state is *continuous*, meaning that its variables take values over a continuum. A typical example is the robot pose, which can assume arbitrary position and orientation values relative to an external coordinate system.
+
+In other situations, the state may be *discrete*, meaning that its variables take values from a finite or countable set. For example, a binary variable can represent whether a sensor is functioning correctly or is broken.
+
+State spaces containing both continuous and discrete variables are called *hybrid state spaces*.
+
+In most interesting robotic applications, the state changes over time. Throughout this notebook, time is assumed to be *discrete*, meaning that all relevant events are considered to occur at discrete time steps:
+
+$ t = 0, 1, 2, dots $
+
+If the robot starts operating at a specific instant, that initial instant is denoted by $t=0$.
+
+=== Environment interaction
+
+A robot interacts with its environment through two fundamental mechanisms:
+
+- *Sensor measurements (perception):* Perception is the process by which a robot uses its sensors to gather information about the state of its environment. Examples include capturing camera images, performing range scans, or querying tactile sensors. The result of this interaction is called a measurement, also referred to as an observation or percept. Since sensor measurements typically arrive with some delay, they provide information about the environment's state at a previous moment in time.
+
+- *Control actions*: Control actions change the state of the environment by applying forces through the robot's actuators. Examples include robot motion and object manipulation. Even when the robot does not actively move its motors, the environment may still change. Therefore, we assume that the robot always executes a control action, even if that action simply consists of remaining stationary. In practice, control actions and sensor measurements occur continuously and concurrently.
+
+The robot can hypothetically maintain a record of all past sensor measurements and control actions. We refer to this collection as data, regardless of whether it is explicitly stored.
+
+Accordingly, the robot has access to two types of data streams:
+
+- *Measurement data:* provides information about the environment's state at a particular moment. Examples include camera images and range scans. For simplicity, we generally ignore small timing effects and assume that each measurement corresponds to a specific point in time. The measurement acquired at time $t$ is denoted by $z_t$.
+
+  Throughout this notes, we simply assume that the robot takes exactly one measurement at a time. This assumption is mostly for notational
+  convenience, as nearly all algorithms in this notes can easily be extended   to robots that can acquire variable numbers of measurements within a  single time step. 
+  The notation:
+  $ z_(t_1 : t_2) = z_(t_1), z_(t_1 + 1), z_(t_1 + 2), ..., z_(t_2) $
+  denotes the set of all measurements acquired from time $t_1 $ to time $t_2$, for $t_1 <= t_2$.
+- *Control data:* carry information about the change of state in the   environment. In mobile robotics, a typical example of control data is the velocity of a robot. 
+
+  #note[Setting the velocity to 10 cm per second for the duration of 5 seconds suggests that the robot’s pose, after executing this motion
+  command, is approximately 50 cm ahead of its pose before command execution. Thus, control conveys information regarding the change of state.]
+  #definition[Oometry][*Odometry* is the use of data from motion sensors to estimate a system's change in position and orientation over time relative to a starting point]
+
+  Odometers are an alternative source of control data. Although they are sensors, we treat odometry as control data because it measures the effect of a control action, providing information about the change in the robot's state.
+
+  Control data is denoted by $u_t$, and it always corresponds to the change of state during the time interval $(t-1, t)$.
+
+  A sequence of control data between two time steps $t_1$ and $t_2$, with $t_1 <= t_2$, is denoted by:
+  $ u_(t_1:t_2) = u_(t_1), u_(t_1+1), u_(t_1+2) , dots, u_(t_2) $
+
+  Since the environment can change even when the robot does not execute an explicit action, the passage of time itself represents a form of control information. Therefore, we assume that exactly one control data item exists for each time step, including the possibility of executing a do-nothing action.
+
+The distinction between *measurement data* and *control data* is fundamental because they play different roles in state estimation:
+- Perception (measurements) provides information about the environment's state, generally increasing the robot's knowledge and reducing uncertainty.
+- Motion (control actions) tends to decrease the robot's knowledge because of noise in robot actuation and the stochastic nature of the environment, introducing uncertainty about the resulting state.
+This distinction does not imply that perception and control occur separately in time. In practice, they take place concurrently. Their separation is introduced purely for conceptual and notational convenience.
+
+=== Probabilistic Generative Laws
+
+The evolution of state and measurements is governed by probabilistic laws.
+In general, the state $x_t$ is generated stochastically from the state $x_t(−1)$. 
+
+At first glance, the emergence of state $x_t$ might be conditioned on all
+past states, measurements, and controls. Hence, the probabilistic law characterizing the evolution of state might be given by a probability distribution of the following form: 
+$ p(x_t | x_(0:t−1),z_(1:t−1),u_(1:t)) $
+where:
+- $x_(0:t−1)$ represents the sequence of all past states from time 0 to time t−1,
+- $z_(1:t−1)$ represents the sequence of all past measurements from time 1 to time t−1, and
+- $u_(1:t)$ represents the sequence of all past control actions from time 1 to time t.
+
+Notice that through no particular motivation we assume here that the robot executes a control action $u_1$ first, and then takes a measurement $z_1$.
+
+An important insight is the following: If the state x is complete then it is a sufficient summary of all that happened in previous time steps. In particular, $x_(t−1)$ is a sufficient statistic of all previous controls and measurements up to this point in time, that is, $u_(1:t−1)$ and $z_(1:t−1)$. 
+
+From all the variables in the expression above, only the control $u_t$ matters if we know the state $x_(t−1)$.
+
+In probabilistic terms, this insight is expressed by the following equality:
+$ p(x_t | x_(0:t−1),z_(1:t−1),u_(1:t))= p(x_t | x_(t−1),u_t) $
+
+The property expressed by this equality is an example of conditional independence. 
+
+It states that certain variables are independent of others if one knows
+the values of a third group of variables, the conditioning variables. 
+
+One might also want to model the process by which measurements are being generated. Again, if $x_t$ is complete, we have an important conditional
+independence:
+$ p(z_t | x_(0:t),z_(1:t−1),u_(1:t))= p(z_t | x_t) $
+
+In other words, the state $x_t$ is sufficient to predict the (potentially noisy) measurement $z_t$. Knowledge of any other variable, such as past measurements, controls, or even past states, is irrelevant if $x_t$ is complete.
+
+The probability $p(x_t | x_(t-1), u_t)$ is the state transition probability. It specifies how the environmental state evolves
+over time as a function of robot controls $u_t$. 
+
+Robot environments are stochastic, which is reflected by the fact that $p(x_t | x_(t-1), u_t)$ is a probability distribution, not a deterministic function. 
+
+Sometimes the state transition distribution does not depend on the time index $t$, in which case we may write it as:
+$ p(x' | u, x) $
+where $x'$ is the successor and $x$ the predecessor state.
+
+The probability $p(z_t | x_t)$ is called the measurement probability. It also may not depend on the time index t, in which case it shall be written as p(z | x). 
+
+The measurement probability specifies the probabilistic law according
+to which measurements z are generated from the environment state x. It is
+appropriate to think of measurements as noisy projections of the state.
+#note[The state transition probability and the measurement probability together describe the dynamical stochastic system of the robot and its environment.]
+
+#figure(
+  image("../images/3/bayes_network.png", width: 60%),
+  caption: [The dynamic Bayes network that characterizes the evolution of controls, states, and measurements],
+)
+
+The state at time t is stochastically dependent on the state at time t − 1 and the control $u_t$.
+The measurement $z_t$ depends stochastically on the state at time t.
+
+Such a temporal generative model is also known as hidden Markov model (HMM) or dynamic Bayes network (DBN).
+
+#definition[Hidden Markov model][A *hidden Markov model* (HMM) is a statistical model that describes a system evolving over time, where the system's state is not directly observable (hidden) but can be inferred through observable measurements that depend probabilistically on the hidden state.]
+
+#definition[Dynamic Bayes network][A *dynamic Bayes network* (DBN) is a graphical model that represents the probabilistic dependencies among a set of random variables evolving over time, where the state at each time step is conditionally dependent on the previous state and control inputs, and measurements are conditionally dependent on the current state.]
+
+=== Belief distribution
+
+Another fundamental concept in probabilistic robotics is the belief, which represents the robot's internal knowledge about the state of its environment.
+
+Since the true state cannot be measured directly, the robot must infer it from available data. 
+
+#example[For example, a robot's actual pose might be:
+$
+x_t = (14.12, 12.7, 45°)
+$
+
+in a global coordinate system. However, the robot cannot directly know its exact pose, since position and orientation are not directly measurable, not even with GPS. Instead, it must estimate its state using sensor measurements and control data.]
+
+Therefore, we distinguish between the true state of the environment and the robot's belief about that state. 
+
+#note[In the literature, belief is also referred to as state of knowledge or information state (not to be confused with the information vector and information matrix introduced later).]
+
+In probabilistic robotics, beliefs are represented through conditional probability distributions. A belief distribution assigns a probability (or probability density) to each possible hypothesis about the true state.
+
+More precisely, belief distributions are posterior probability distributions over state variables, conditioned on the available data.
+
+The belief over a state variable $x_t$ is denoted by:
+$ "bel"(x_t) $
+and is defined as:
+$ "bel"(x_t) = p(x_t | z_(1:t), u_(1:t)) $
+where $z_(1:t)$ and $u_(1:t)$ represent all measurements and control data available up to time t.
+
+The posterior belief represents the probability distribution over the state $x_t$ at time $t$, conditioned on all measurements received up to time $t$, $z_(1:t)$, and all control data up to time $t$, $u_(1:t)$:
+$
+"bel"(x_t) = p(x_t | z_(1:t), u_(1:t))
+$
+
+By default, we assume that the belief is calculated after incorporating the current measurement $z_t$.
+
+However, it is sometimes useful to calculate the posterior before incorporating the current measurement, immediately after executing the control action $u_t$. 
+
+This distribution is denoted by:
+$
+overline("bel")(x_t) = p(x_t | z_(1:t-1), u_(1:t) )
+$
+
+This distribution is called the prediction in probabilistic filtering because it estimates the state at time $t$ using the previous posterior belief and the latest control action, without incorporating the current measurement $z_t$.
+
+The process of calculating the predicted belief from the previous posterior belief is called the prediction step. Incorporating the new measurement to obtain the updated belief is called correction or the measurement update:
+$
+"bel"(x_t) arrow.l "measurement update"(overline("bel")(x_t))
+$
+
+#figure(
+  cetz.canvas({
+    import cetz.draw: *
+
+    // Belief precedente
+    rect(
+      (-3, 5), (3, 6.5),
+      fill: rgb("#E8F1FC"),
+      stroke: rgb("#5B9BD5"),
+      radius: 5pt
+    )
+    content((0, 5.75), [
+      #text(fill: rgb("#5B9BD5"))[*Belief precedente*] \
+      $ "bel"(x_(t-1)) $
+    ])
+
+    // Prediction
+    line((0, 5), (0, 4.3), stroke: 1.2pt + gray)
+    line((0, 4.3), (0, 3.9), mark: (end: "stealth"), stroke: 1.2pt + gray)
+
+    rect(
+      (-3, 1.8), (3, 3.6),
+      fill: rgb("#FFF4D6"),
+      stroke: rgb("#D6A32A"),
+      radius: 5pt
+    )
+    content((0, 3.3), [
+      #text(fill: rgb("#D6A32A"))[*Prediction*]
+    ])
+
+    content((0, 2.4), [
+      *Applico il controllo u_t* \
+      $ overline("bel")(x_t) $
+    ])
+
+    // Correction
+    line((0, 1.8), (0, 1.1), stroke: 1.2pt + gray)
+    line((0, 1.1), (0, 0.7), mark: (end: "stealth"), stroke: 1.2pt + gray)
+
+    rect(
+      (-3, -1.5), (3, 0.4),
+      fill: rgb("#E5F5EA"),
+      stroke: rgb("#52A36B"),
+      radius: 5pt
+    )
+    content((0, 0.1), [
+      #text(fill: rgb("#52A36B"))[*Correction*] \
+    ])
+    content((0, -0.8), [
+      *Incorporo la misura $z_t$* \
+      $ "bel"(x_t) $
+    ])
+  }),
+  caption: [Prediction and correction steps in recursive state estimation.]
+)
+
+== Bayes Filters

@@ -464,17 +464,24 @@ For a multivariate normal distribution $N(x;mu,Sigma)$, $\mu$ is the mean vector
 The covariance matrix is symmetric and positive semi-definite, meaning that for any vector $v$, the quadratic form $v^T Sigma v$ is non-negative.
 ]
 == Entropy
+#definition[Entropy][
+*Entropy* measures the uncertainty associated with a probability distribution. It is defined as the expected value of the information content:
 
-*Entropy* measures the uncertainty associated with a probability distribution. It is defined as the expected value of the negative logarithm of the probability:
-
-$ H(p(x)) = E[-log_2 p(x)] $
+$ H(X) = E[-log_2 p(X)] $
 
 For discrete random variables:
 
-$ H(p(x)) = -sum_x p(x) log_2 p(x) $
+$ H(X) = -sum_x p(x) log_2 p(x) $
 
 For continuous random variables:
 
-$ H(p(x)) = -integral p(x) log_2 p(x) d x $
+$ H(X) = -integral p(x) log_2 p(x) d x $
+]
 
 Entropy is expressed in bits when the logarithm is taken to base 2. Higher entropy generally indicates greater uncertainty in the probability distribution.
+
+The concept of entropy originates in information theory. The information content associated with observing a particular outcome $x$ is:
+
+$ I(x) = -log_2 p(x) $
+
+In the discrete case, this quantity represents the number of bits required to encode $x$ using an optimal encoding, assuming that $p(x)$ is its probability of occurrence. Therefore, entropy represents the *expected information content* of a random variable.
