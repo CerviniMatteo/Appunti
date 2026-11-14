@@ -224,6 +224,8 @@ $
 
 The resulting $4 times 4$ matrix combines rotation and translation into a single homogeneous transformation, allowing points to be converted between reference frames through a single matrix multiplication. 
 
+#pagebreak()
+
 = Basic Concepts in Probability
 
 This section introduces the basic notation and probabilistic concepts used in probabilistic robotics. Sensor measurements, control inputs, and the states of both the robot and its environment are modeled as *random variables*. These variables can assume different values according to specific probability distributions.
