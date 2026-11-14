@@ -1169,7 +1169,7 @@ Notice that if we work directly with $V^T$ instead of $V$, the left epipole corr
 
 In practice, numerical computations may produce a very small singular value instead of exactly zero. We therefore select the singular vector associated with the smallest singular value.
 
-==== Algorithm: EPIPOLES_LOCATION
+==== Algorithm: Epipoles localization using SVD
 
 The input is the fundamental matrix $F$.
 
