@@ -414,4 +414,368 @@ $
   caption: [Prediction and correction steps in recursive state estimation.]
 )
 
+
 == Bayes Filters
+
+The most general algorithm for calculating beliefs is given by the Bayes filter algorithm.
+
+=== Bayes filter algorithm
+
+This algorithm calculates the belief distribution $"bel"$ from measurement and control data.
+
+We will first state the basic algorithm and then will elucidate it with a numerical example. After that, we will derive it mathematically from the assumptions made so far.
+
+The Bayes filter is a *recursive algorithm*: the belief distribution at time $t$ is computed using the belief estimated at the previous time step, together with the latest control input and sensor measurement:
+
+#figure(
+  kind: "algorithm",
+  supplement: [Algorithm],
+  caption: [The general algorithm for Bayes filtering],
+)[
+  #set text(font: "New Computer Modern", size: 9pt)
+  #block(
+    inset: 10pt,
+    stroke: 0.5pt,
+    radius: 3pt,
+  )[
+    #align(left)[
+      + *Algorithm Bayes_filter(bel($x_(t-1)$), $u_t$, $z_t$):*
+      + $quad$ for all $x_t$ do
+      + $quad quad$ $overline("bel")(x_t) = integral p(x_t | u_t, x_(t-1)) "bel"(x_(t-1)) d x_(t-1)$
+      + $quad quad$ $"bel"(x_t) = eta p(z_t | x_t) overline("bel")(x_t)$
+      + $quad$ end for
+      + return $"bel"(x_t)$
+    ]
+  ]
+]
+
+- *Prediction (control update):* in line 3, the algorithm processes the control input $u_t$ to estimate the belief over the current state $x_t$, starting from the previous belief over $x_(t-1)$.
+
+  Specifically, it computes the integral of the product between the prior belief and the motion model:
+
+  $ overline("bel")(x_t) = integral p(x_t | u_t, x_(t-1)) "bel"(x_(t-1)) d x_(t-1) $
+
+  The integral is necessary because the previous state $x_(t-1)$ is generally uncertain and can assume multiple possible values. Therefore, the robot cannot calculate the probability of reaching $x_t$ by considering only one previous state. Instead, it must account for *all possible previous states*.
+
+  The integral performs this operation by summing the contributions of every possible previous state, weighted by two factors:
+
+  - $ "bel"(x_(t-1)) $ the probability that the robot was in the previous state $x_(t-1)$.
+  - $ p(x_t | u_t, x_(t-1)) $ the probability of reaching the current state $x_t$ from $x_(t-1)$, given the control input $u_t$.
+
+  Thus, each possible previous state contributes to the predicted belief proportionally to how likely that state was and how likely the corresponding transition is.
+
+  In continuous state spaces, this accumulation is expressed through an *integral*. In discrete state spaces, the integral is replaced by a *summation* over all possible previous states:
+
+  $ sum_(x_(t-1)) p(x_t | u_t, x_(t-1)) "bel"(x_(t-1)) $
+
+  The result is the predicted belief  $overline("bel")(x_t)$, which represents the robot's estimate of its current state before incorporating the latest sensor measurement.
+
+- *Correction (measurement update):* in line 4, the algorithm incorporates the latest sensor measurement $z_t$ by multiplying the predicted belief by the observation model $p(z_t | x_t)$.
+
+  This operation is performed for every hypothetical state $x_t$. States that are more consistent with the observed measurement receive a higher probability, while states that are less consistent receive a lower probability.
+
+  However, the resulting product is generally not a valid probability distribution, since its integral may not equal one. Therefore, a normalization factor $eta$ is introduced to ensure that the final belief distribution integrates to one:
+
+  $ "bel"(x_t) = eta p(z_t | x_t) overline("bel")(x_t) $
+
+  The normalization factor is chosen as:
+
+  $ eta = 1 / (integral p(z_t | x_t) overline("bel")(x_t) d x_t) $
+
+  The resulting distribution represents the updated belief about the robot's state after incorporating the latest measurement.
+
+The two steps are applied recursively: the resulting belief $"bel"(x_t)$ becomes the input belief for the next iteration, allowing the robot to continuously estimate its state over time.
+
+=== Initial belief
+
+Since the Bayes filter is recursive, it requires an initial belief distribution $"bel"(x_0)$ at time $t=0$, which acts as a *boundary condition* for the estimation process.
+
+The initial belief depends on the available knowledge about the initial state:
+
+- *Complete knowledge:* if the initial state $x_0$ is known with certainty, the belief is initialized using a *point mass distribution*, which assigns all probability mass to the known state and zero probability everywhere else.
+
+- *Complete ignorance:* if nothing is known about the initial state, a *uniform distribution* can be used over its domain, assigning equal probability to all possible states. Alternatively, a distribution from the Dirichlet family can be employed.
+
+- *Partial knowledge:* if some information about the initial state is available, it can be represented through a non-uniform probability distribution, assigning different probabilities to different possible states.
+
+In practice, complete knowledge and complete ignorance are the two most common initialization cases.
+
+=== Limitations of the Bayes filter
+
+The general Bayes filter algorithm cannot be directly implemented for arbitrary estimation problems. Its practical implementation requires that the operations involved in the algorithm can be computed efficiently.
+
+In particular, one of the following conditions must hold:
+
+- The integral in the prediction step and the multiplication in the correction step can be computed in *closed form*.
+- The state space is *finite*, allowing the integral in the prediction step to be replaced by a finite summation.
+
+For more complex estimation problems, these conditions may not hold, requiring the use of approximate filtering techniques.
+
+=== Example: Door state estimation
+
+Consider a robot estimating the state of a door using its camera. To simplify the problem, assume that the door can be in only two possible states: *open* or *closed*. Furthermore, only the robot can change the state of the door.
+
+#figure(
+image("../images/3/robot2.png", width: 40%)
+
+)
+
+Initially, the robot does not know the state of the door. Therefore, it assigns equal prior probabilities to the two possible states:
+
+$ "bel"(X_0 = "open") = 0.5 $
+
+$ "bel"(X_0 = "closed") = 0.5 $
+
+The robot's sensors are noisy, meaning that their measurements are not always correct. Their reliability is described by the following conditional probabilities:
+
+- If the door is open:
+
+  $ p(Z_t = "sense_open" | X_t = "open") = 0.6 $
+
+  $ p(Z_t = "sense_closed" | X_t = "open") = 0.4 $
+
+- If the door is closed:
+
+  $ p(Z_t = "sense_open" | X_t = "closed") = 0.2 $
+
+  $ p(Z_t = "sense_closed" | X_t = "closed") = 0.8 $
+
+These probabilities indicate that the sensor is relatively reliable when detecting a closed door, with an error probability of $0.2$. However, when the door is open, the probability of an incorrect measurement increases to $0.4$.
+
+The robot can use its manipulator to push the door open. The resulting state depends on both the previous state and the applied control.
+
+If the robot executes the action $u_t = "push"$:
+
+- If the door is already open, it remains open with certainty.
+- If the door is closed, the robot has a probability of $0.8$ of successfully opening it.
+
+The corresponding transition probabilities are:
+
+$ p(X_t = "open" | U_t = "push", X_(t-1) = "open") = 1 $
+
+$ p(X_t = "closed" | U_t = "push", X_(t-1) = "open") = 0 $
+
+$ p(X_t = "open" | U_t = "push", X_(t-1) = "closed") = 0.8 $
+
+$ p(X_t = "closed" | U_t = "push", X_(t-1) = "closed") = 0.2 $
+
+Alternatively, the robot can choose not to use its manipulator, executing the action $u_t = "do_nothing"$. In this case, the state of the door does not change:
+
+$ p(X_t = "open" | U_t = "do_nothing", X_(t-1) = "open") = 1 $
+
+$ p(X_t = "closed" | U_t = "do_nothing", X_(t-1) = "open") = 0 $
+
+$ p(X_t = "open" | U_t = "do_nothing", X_(t-1) = "closed") = 0 $
+
+$ p(X_t = "closed" | U_t = "do_nothing", X_(t-1) = "closed") = 1 $
+
+*First iteration: $t = 1$*
+
+Suppose that at time $t=1$, the robot takes no control action and observes an open door:
+
+$ u_1 = "do_nothing" quad z_1 = "sense_open" $
+
+The Bayes filter uses the initial belief $"bel"(X_0)$, the control input $u_1$, and the measurement $z_1$ to calculate the posterior belief $"bel"(X_1)$.
+
+Since the state space is finite, the integral in the prediction step is replaced by a finite summation over all possible previous states:
+
+$ overline("bel")(x_1) = sum_(x_0) p(x_1 | u_1, x_0) "bel"(x_0) $
+
+Expanding the summation for the two possible states:
+
+$ overline("bel")(x_1) = $
+
+$ p(x_1 | U_1 = "do_nothing", X_0 = "open") "bel"(X_0 = "open") \ + p(x_1 | U_1 = "do_nothing", X_0 = "closed") "bel"(X_0 = "closed") $
+
+We can now calculate the predicted belief for each possible state of $X_1$.
+
+*Case 1: $X_1 = "open"$*
+
+$ overline("bel")(X_1 = "open") = $
+
+$ 1 dot 0.5 + 0 dot 0.5 = 0.5 $
+
+*Case 2: $X_1 = "closed"$*
+
+$ overline("bel")(X_1 = "closed") = $
+
+$ 0 dot 0.5 + 1 dot 0.5 = 0.5 $
+
+The predicted belief is therefore:
+
+$ overline("bel")(X_1 = "open") = 0.5 $
+
+$ overline("bel")(X_1 = "closed") = 0.5 $
+
+The predicted belief is identical to the initial belief because the action `do_nothing` does not change the state of the door. Furthermore, the door cannot change its state autonomously in this example.
+
+
+The prediction step does not incorporate the sensor measurement. Therefore, the robot must now update its belief using the observation $z_1 = "sense_open"$.
+
+According to the correction step of the Bayes filter:
+
+$ "bel"(x_1) = eta p(z_1 | x_1) overline("bel")(x_1) $
+
+For the two possible states, we obtain:
+
+*Case 1: $X_1 = "open"$*
+
+$ "bel"(X_1 = "open") = $
+
+$ eta p(Z_1 = "sense_open" | X_1 = "open") overline("bel")(X_1 = "open") $
+
+$ = eta dot 0.6 dot 0.5 = eta dot 0.3 $
+
+*Case 2: $X_1 = "closed"$*
+
+$ "bel"(X_1 = "closed") = $
+
+$ eta p(Z_1 = "sense_open" | X_1 = "closed") overline("bel")(X_1 = "closed") $
+
+$ = eta dot 0.2 dot 0.5 = eta dot 0.1 $
+
+The normalization factor $eta$ is calculated by requiring that the probabilities sum to one:
+
+$ eta = (0.3 + 0.1)^(-1) = 2.5 $
+
+Therefore, the final posterior belief becomes:
+
+$ "bel"(X_1 = "open") = 2.5 dot 0.3 = 0.75 $
+
+$ "bel"(X_1 = "closed") = 2.5 dot 0.1 = 0.25 $
+
+After incorporating the measurement, the robot believes that the door is open with probability $0.75$ and closed with probability $0.25$.
+
+Notice that the measurement has changed the belief even though the robot did not perform any action. This happens because the sensor provides new information about the state of the door.
+
+*Second iteration: $t = 2$*
+
+The Bayes filter can now be applied recursively using the posterior belief from the previous iteration:
+
+$ "bel"(X_1 = "open") = 0.75 $
+
+$ "bel"(X_1 = "closed") = 0.25 $
+
+Suppose that at time $t=2$, the robot pushes the door and observes an open door:
+
+$ u_2 = "push" quad z_2 = "sense_open" $
+
+*Prediction step*
+
+First, the robot calculates the predicted belief using the motion model:
+
+$ overline("bel")(x_2) = sum_(x_1) p(x_2 | u_2, x_1) "bel"(x_1) $
+
+For the two possible states:
+
+*Case 1: $X_2 = "open"$*
+
+$ overline("bel")(X_2 = "open") = $
+
+$ 1 dot 0.75 + 0.8 dot 0.25 = 0.95 $
+
+*Case 2: $X_2 = "closed"$*
+
+$ overline("bel")(X_2 = "closed") = $
+
+$ 0 dot 0.75 + 0.2 dot 0.25 = 0.05 $
+
+The predicted belief is therefore:
+
+$ overline("bel")(X_2 = "open") = 0.95 $
+
+$ overline("bel")(X_2 = "closed") = 0.05 $
+
+The probability of the door being open increases because the robot has attempted to push it open.
+
+*Measurement update*
+
+The robot now incorporates the measurement $z_2 = "sense_open"$:
+
+$ "bel"(x_2) = eta p(z_2 | x_2) overline("bel")(x_2) $
+
+For the two possible states:
+
+$ "bel"(X_2 = "open") = eta dot 0.6 dot 0.95 = eta dot 0.57 $
+
+$ "bel"(X_2 = "closed") = eta dot 0.2 dot 0.05 = eta dot 0.01 $
+
+The normalization factor is:
+
+$ eta = (0.57 + 0.01)^(-1) = 1 / 0.58 approx 1.724 $
+
+Consequently, the posterior belief becomes:
+
+$ "bel"(X_2 = "open") approx 0.983 $
+
+$ "bel"(X_2 = "closed") approx 0.017 $
+
+At this point, the robot believes that the door is open with probability approximately $0.983$.
+
+At first glance, a probability of $0.983$ may appear sufficiently high to accept the hypothesis that the door is open and act accordingly.
+
+However, simply selecting the most probable state and ignoring the remaining possibilities may lead to unnecessarily high costs.
+
+For example, if incorrectly assuming that a closed door is open causes the robot to collide with it, even a relatively unlikely hypothesis must be considered during decision making.
+
+Therefore, the robot should maintain the entire belief distribution rather than considering only the most probable state.
+
+This is particularly important in safety-critical applications. For instance, an autonomous aircraft should not ignore a $0.017$ probability of a dangerous event simply because the probability of the alternative is $0.983$.
+
+The belief distribution provides a representation of uncertainty that can be used to make decisions while accounting for the possible consequences of incorrect assumptions.
+
+
+=== The Markov Assumption
+
+The *Markov assumption*, also called the *complete state assumption*, states that the past and the future are conditionally independent given the current state $x_t$.
+
+In other words, once the current state is known, all relevant information from the past is assumed to be summarized by that state. Therefore, future states and measurements do not depend directly on previous states or observations:
+
+$ p(x_(t+1) | x_t, x_(t-1), dots) = p(x_(t+1) | x_t) $
+
+This assumption is fundamental to Bayes filters because it allows the estimation process to be recursive: the current belief is sufficient to compute the next belief, without having to retain the entire history of states and measurements.
+
+*Violations of the Markov assumption*
+
+In mobile robot localization, the state $x_t$ represents the robot's pose relative to a fixed map. However, several factors may influence sensor measurements or state transitions without being explicitly represented in the state:
+
+- *Unmodeled environmental dynamics:* elements not included in the state, such as moving people, may systematically affect sensor measurements.
+- *Inaccurate probabilistic models:* errors in the measurement model $p(z_t | x_t)$ or the state transition model $p(x_t | u_t, x_(t-1))$, for example due to inaccuracies in the map.
+- *Approximation errors:* approximating belief distributions using representations such as grids or Gaussians may introduce errors that affect subsequent estimates.
+- *Software variables:* variables in the robot control software, such as a target location, may influence multiple control commands and introduce dependencies across time.
+
+In principle, these additional variables could be included in the state representation. However, doing so increases the computational complexity of the Bayes filter. Consequently, incomplete state representations are often preferred.
+
+In practice, Bayes filters have been found to be surprisingly robust to violations of the Markov assumption. Nevertheless, when defining the state $x_t$, one should ensure that the effects of unmodeled variables are as close to random as possible, rather than introducing systematic dependencies.
+
+=== Representation and Computation
+
+Bayes filters can be implemented through several different techniques, each based on different assumptions about the measurement model, the state transition model, and the initial belief.
+
+These assumptions determine the form of the resulting posterior distributions and influence the computational characteristics of the corresponding algorithms.
+
+In general, *exact belief computation is possible only in highly specialized cases*. For most robotics problems, belief distributions must therefore be approximated. Choosing a suitable approximation is challenging because no single representation is optimal for every problem.
+
+The main criteria to consider when selecting an approximation are:
+
+1. *Computational efficiency.*
+
+   Different representations have different computational costs. For example, linear Gaussian approximations allow beliefs to be computed in time polynomial in the dimension of the state space, whereas other approaches may require exponential time.
+
+   Particle-based techniques have an *anytime* property: their computational cost can be adjusted by changing the number of particles, allowing a trade-off between computational efficiency and estimation accuracy.
+
+2. *Accuracy of the approximation.*
+
+   Some representations can approximate a wider range of probability distributions than others.
+
+   - *Linear Gaussian representations* are limited to unimodal distributions and cannot accurately represent multiple distinct hypotheses.
+   - *Histogram representations* can represent multimodal distributions, although their accuracy is limited by the discretization of the state space.
+   - *Particle representations* can approximate a wide range of distributions, but achieving a desired accuracy may require a large number of particles.
+
+3. *Ease of implementation.*
+
+   Implementation complexity depends on several factors, particularly the structure of the measurement probability $p(z_t | x_t)$ and the state transition probability $p(x_t | u_t, x_(t-1))$.
+
+   Particle representations often provide surprisingly simple implementations for complex nonlinear systems, which is one of the reasons for their popularity.
+
+The following chapters introduce concrete algorithms derived from the Bayes filter. These techniques differ significantly in their assumptions, computational efficiency, accuracy, and implementation complexity.
