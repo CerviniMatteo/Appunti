@@ -3,7 +3,13 @@ import cv2
 import numpy as np
 
 
+# ==================================================
+# POINT NORMALIZATION
+# ==================================================
+
 def normalize_points(points):
+
+    points = np.asarray(points, dtype=np.float64)
 
     centroid = np.mean(points, axis=0)
     centered = points - centroid
@@ -32,11 +38,23 @@ def normalize_points(points):
     return normalized[:, :2], T
 
 
+# ==================================================
+# NORMALIZED 8-POINT ALGORITHM
+# ==================================================
+
 def estimate_fundamental_matrix(points1, points2):
 
+    assert len(points1) == len(points2), \
+        "Point arrays must have the same length"
+
+    assert len(points1) >= 8, \
+        "At least 8 correspondences are required"
+
+    # Normalize points
     points1_norm, T1 = normalize_points(points1)
     points2_norm, T2 = normalize_points(points2)
 
+    # Construct matrix A
     A = np.zeros((len(points1), 9))
 
     for i in range(len(points1)):
@@ -56,9 +74,13 @@ def estimate_fundamental_matrix(points1, points2):
             1
         ]
 
-    U, S, Vh = np.linalg.svd(A)
+    # SVD of A
+    _, _, Vh = np.linalg.svd(A)
 
-    F_norm = Vh[-1].reshape(3, 3)
+    # Extract solution
+    f = Vh[-1, :]
+
+    F_norm = f.reshape(3, 3)
 
     # Enforce rank-2 constraint
     U, S, Vh = np.linalg.svd(F_norm)
@@ -70,42 +92,72 @@ def estimate_fundamental_matrix(points1, points2):
     # Denormalize
     F = T2.T @ F_norm @ T1
 
-    return F / np.linalg.norm(F)
+    # Normalize F
+    norm = np.linalg.norm(F)
 
+    assert norm > 0, "Invalid fundamental matrix"
+
+    F = F / norm
+
+    return F
+
+
+# ==================================================
+# STEREO PIPELINE
+# ==================================================
 
 def stereo_pipeline(left, right):
+
+    # ==================================================
+    # 1. IMAGE PREPROCESSING
+    # ==================================================
 
     assert left is not None and right is not None, \
         "Invalid input images"
 
-    # Resize right proportionally to match left height
-    scale = left.shape[0] / right.shape[0]
-
-    right = cv2.resize(
-        right,
-        None,
-        fx=scale,
-        fy=scale
+    gray1 = cv2.cvtColor(
+        left,
+        cv2.COLOR_RGB2GRAY
     )
 
-    # Convert BGR to RGB
-    left = cv2.cvtColor(left, cv2.COLOR_BGR2RGB)
-    right = cv2.cvtColor(right, cv2.COLOR_BGR2RGB)
+    gray2 = cv2.cvtColor(
+        right,
+        cv2.COLOR_RGB2GRAY
+    )
 
-    # SIFT feature extraction
+    # ==================================================
+    # 2. SIFT FEATURE EXTRACTION
+    # ==================================================
+
     sift = cv2.SIFT_create()
 
-    kp1, des1 = sift.detectAndCompute(left, None)
-    kp2, des2 = sift.detectAndCompute(right, None)
+    kp1, des1 = sift.detectAndCompute(gray1, None)
+    kp2, des2 = sift.detectAndCompute(gray2, None)
+
+    print("\n========== SIFT ==========")
+
+    print("Left keypoints:", len(kp1))
+    print("Right keypoints:", len(kp2))
 
     assert des1 is not None and des2 is not None, \
         "No descriptors found"
 
-    # Feature matching
-    bf = cv2.BFMatcher()
+    # ==================================================
+    # 3. FEATURE MATCHING
+    # ==================================================
 
-    matches = bf.knnMatch(des1, des2, k=2)
+    bf = cv2.BFMatcher(
+        cv2.NORM_L2,
+        crossCheck=False
+    )
 
+    matches = bf.knnMatch(
+        des1,
+        des2,
+        k=2
+    )
+
+    # Lowe's ratio test
     good = []
 
     for pair in matches:
@@ -118,12 +170,17 @@ def stereo_pipeline(left, right):
         if m.distance < 0.75 * n.distance:
             good.append(m)
 
+    print("\n========== MATCHING ==========")
+
     print("Good matches:", len(good))
 
     assert len(good) >= 8, \
         "At least 8 matches are required"
 
-    # Extract matched points
+    # ==================================================
+    # 4. EXTRACT MATCHED POINTS
+    # ==================================================
+
     pts1 = np.float64([
         kp1[m.queryIdx].pt for m in good
     ])
@@ -132,16 +189,23 @@ def stereo_pipeline(left, right):
         kp2[m.trainIdx].pt for m in good
     ])
 
-    # Normalized 8-Point Algorithm
+    # ==================================================
+    # 5. MANUAL NORMALIZED 8-POINT ALGORITHM
+    # ==================================================
+
     F_manual = estimate_fundamental_matrix(
         pts1,
         pts2
     )
 
-    print("\nManual Fundamental Matrix:")
+    print("\n========== MANUAL 8-POINT ==========")
+
     print(F_manual)
 
-    # RANSAC outlier rejection
+    # ==================================================
+    # 6. RANSAC
+    # ==================================================
+
     F_ransac, mask = cv2.findFundamentalMat(
         pts1.astype(np.float32),
         pts2.astype(np.float32),
@@ -153,35 +217,73 @@ def stereo_pipeline(left, right):
     assert F_ransac is not None and mask is not None, \
         "RANSAC estimation failed"
 
-    pts1_inliers = pts1[mask.ravel() == 1]
-    pts2_inliers = pts2[mask.ravel() == 1]
+    assert F_ransac.shape == (3, 3), \
+        "Unexpected fundamental matrix dimensions"
 
-    print("\nInitial matches:", len(pts1))
-    print("RANSAC inliers:", len(pts1_inliers))
+    mask = mask.ravel().astype(bool)
+
+    pts1_inliers = pts1[mask]
+    pts2_inliers = pts2[mask]
+
+    print("\n========== RANSAC ==========")
+
+    print("Initial matches:", len(pts1))
+    print("Inliers:", len(pts1_inliers))
+    print("Outliers:", np.sum(~mask))
 
     assert len(pts1_inliers) >= 8, \
-        "Not enough inliers"
+        "Not enough RANSAC inliers"
 
-    # Fundamental matrix refinement
-    F = estimate_fundamental_matrix(
+    # ==================================================
+    # 7. RECOMPUTE F USING ONLY INLIERS
+    # ==================================================
+
+    F_refined = estimate_fundamental_matrix(
         pts1_inliers,
         pts2_inliers
     )
 
-    print("\nRefined Fundamental Matrix:")
-    print(F)
+    print("\n========== REFINED FUNDAMENTAL MATRIX ==========")
+
+    print(F_refined)
+
+    # ==================================================
+    # 8. EPIPOLAR LINE EXAMPLE
+    # ==================================================
+
+    # Example point in left image
+    x1 = np.array([
+        [500],
+        [300],
+        [1]
+    ])
+
+    # Corresponding epipolar line in right image
+    l_right = F_refined @ x1
+
+    print("\nEpipolar line in right image:")
+    print(l_right.ravel())
+
+    # ==================================================
+    # 9. RETURN RESULTS
+    # ==================================================
 
     return {
-        "left": left,
-        "right": right,
-        "keypoints_left": kp1,
-        "keypoints_right": kp2,
-        "matches": good,
-        "points_left": pts1,
-        "points_right": pts2,
-        "inliers_left": pts1_inliers,
-        "inliers_right": pts2_inliers,
+
+        "F": F_refined,
         "F_manual": F_manual,
         "F_ransac": F_ransac,
-        "F": F
+
+        "pts1": pts1,
+        "pts2": pts2,
+
+        "pts1_inliers": pts1_inliers,
+        "pts2_inliers": pts2_inliers,
+
+        "keypoints1": kp1,
+        "keypoints2": kp2,
+
+        "matches": good,
+        "inlier_mask": mask
+
     }

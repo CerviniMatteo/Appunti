@@ -1,159 +1,172 @@
 
 import cv2
 import numpy as np
+import matplotlib.pyplot as plt
+
+from pathlib import Path
+from pipeline import stereo_pipeline
 
 
-def image_stitching(left, right):
+BASE_DIR = Path(__file__).resolve().parent
 
-    assert left is not None and right is not None, \
-        "Invalid input images"
 
-    # Convert BGR to RGB
-    left = cv2.cvtColor(left, cv2.COLOR_BGR2RGB)
-    right = cv2.cvtColor(right, cv2.COLOR_BGR2RGB)
+# ==================================================
+# 1. IMPORT IMAGES
+# ==================================================
 
-    # SIFT feature extraction
-    sift = cv2.SIFT_create()
+left = cv2.imread(
+    str(BASE_DIR / "images" / "left" / "1.jpeg")
+)
 
-    kp1, des1 = sift.detectAndCompute(left, None)
-    kp2, des2 = sift.detectAndCompute(right, None)
+right = cv2.imread(
+    str(BASE_DIR / "images" / "right" / "1.jpeg")
+)
 
-    assert des1 is not None and des2 is not None, \
-        "No descriptors found"
+assert left is not None, "Cannot load left image"
+assert right is not None, "Cannot load right image"
 
-    # Feature matching
-    bf = cv2.BFMatcher()
+# Resize right proportionally to match left height
+scale = left.shape[0] / right.shape[0]
 
-    matches = bf.knnMatch(des1, des2, k=2)
+right = cv2.resize(
+    right,
+    None,
+    fx=scale,
+    fy=scale
+)
 
-    good = []
+# Convert BGR to RGB
+left_rgb = cv2.cvtColor(left, cv2.COLOR_BGR2RGB)
+right_rgb = cv2.cvtColor(right, cv2.COLOR_BGR2RGB)
 
-    for pair in matches:
 
-        if len(pair) < 2:
-            continue
+# ==================================================
+# 2. STEREO PIPELINE
+# ==================================================
 
-        m, n = pair
+results = stereo_pipeline(left_rgb, right_rgb)
 
-        if m.distance < 0.75 * n.distance:
-            good.append(m)
+F = results["F"]
 
-    assert len(good) >= 4, \
-        "Not enough matches for stitching"
+pts1_inliers = results["pts1_inliers"]
+pts2_inliers = results["pts2_inliers"]
 
-    print("Good matches:", len(good))
 
-    # Extract corresponding points
-    pts1 = np.float32([
-        kp1[m.queryIdx].pt for m in good
-    ])
+# ==================================================
+# 3. UNCALI​​BRATED STEREO RECTIFICATION
+# ==================================================
 
-    pts2 = np.float32([
-        kp2[m.trainIdx].pt for m in good
-    ])
+image_size = (left.shape[1], left.shape[0])
 
-    # Estimate homography from right to left
-    H, mask = cv2.findHomography(
-        pts2,
-        pts1,
-        cv2.RANSAC,
-        5.0
+retval, H1, H2 = cv2.stereoRectifyUncalibrated(
+    points1=pts1_inliers.astype(np.float32),
+    points2=pts2_inliers.astype(np.float32),
+    F=F,
+    imgSize=image_size,
+    threshold=5.0
+)
+
+assert retval, "Stereo rectification failed"
+
+print("\nLeft homography H1:")
+print(H1)
+
+print("\nRight homography H2:")
+print(H2)
+
+
+# ==================================================
+# 4. APPLY RECTIFICATION HOMOGRAPHIES
+# ==================================================
+
+left_rect = cv2.warpPerspective(
+    left_rgb,
+    H1,
+    image_size,
+    flags=cv2.INTER_LINEAR
+)
+
+right_rect = cv2.warpPerspective(
+    right_rgb,
+    H2,
+    image_size,
+    flags=cv2.INTER_LINEAR
+)
+
+
+# ==================================================
+# 5. DISPLAY RECTIFIED IMAGES
+# ==================================================
+
+fig, ax = plt.subplots(1, 2, figsize=(16, 7))
+
+ax[0].imshow(left_rect)
+ax[0].set_title("Rectified Left")
+ax[0].axis("off")
+
+ax[1].imshow(right_rect)
+ax[1].set_title("Rectified Right")
+ax[1].axis("off")
+
+plt.tight_layout()
+plt.show()
+
+
+# ==================================================
+# 6. DISPLAY RECTIFIED IMAGES WITH EPIPOLAR LINES
+# ==================================================
+
+rectified_pair = np.hstack([
+    left_rect,
+    right_rect
+])
+
+fig, ax = plt.subplots(figsize=(18, 9))
+
+ax.imshow(rectified_pair)
+
+for y in range(0, image_size[1], 50):
+
+    ax.axhline(
+        y,
+        color="yellow",
+        linestyle="--",
+        linewidth=0.8
     )
 
-    assert H is not None, \
-        "Homography estimation failed"
+ax.axvline(
+    image_size[0],
+    color="red",
+    linewidth=1
+)
 
-    print("\nStitching Homography:")
-    print(H)
+ax.set_title("Uncalibrated Stereo Rectification")
+ax.axis("off")
 
-    # Compute output canvas
-    h1, w1 = left.shape[:2]
-    h2, w2 = right.shape[:2]
+plt.tight_layout()
+plt.show()
 
-    corners_left = np.float32([
-        [0, 0],
-        [w1, 0],
-        [w1, h1],
-        [0, h1]
-    ]).reshape(-1, 1, 2)
 
-    corners_right = np.float32([
-        [0, 0],
-        [w2, 0],
-        [w2, h2],
-        [0, h2]
-    ]).reshape(-1, 1, 2)
+# ==================================================
+# 7. RECTIFICATION ERROR
+# ==================================================
 
-    corners_right_transformed = cv2.perspectiveTransform(
-        corners_right,
-        H
-    )
+pts1_rect = cv2.perspectiveTransform(
+    pts1_inliers.astype(np.float32).reshape(-1, 1, 2),
+    H1
+).reshape(-1, 2)
 
-    all_corners = np.concatenate(
-        (corners_left, corners_right_transformed),
-        axis=0
-    )
+pts2_rect = cv2.perspectiveTransform(
+    pts2_inliers.astype(np.float32).reshape(-1, 1, 2),
+    H2
+).reshape(-1, 2)
 
-    x_min, y_min = np.int32(
-        all_corners.min(axis=0).ravel() - 0.5
-    )
+vertical_error = np.abs(
+    pts1_rect[:, 1] - pts2_rect[:, 1]
+)
 
-    x_max, y_max = np.int32(
-        all_corners.max(axis=0).ravel() + 0.5
-    )
+print("\n========== RECTIFICATION ERROR ==========")
 
-    translation = np.array([
-        [1, 0, -x_min],
-        [0, 1, -y_min],
-        [0, 0, 1]
-    ], dtype=np.float64)
-
-    output_size = (
-        x_max - x_min,
-        y_max - y_min
-    )
-
-    # Warp images
-    warped_right = cv2.warpPerspective(
-        right,
-        translation @ H,
-        output_size
-    )
-
-    warped_left = cv2.warpPerspective(
-        left,
-        translation,
-        output_size
-    )
-
-    # Create masks
-    mask_left = cv2.warpPerspective(
-        np.ones((h1, w1), dtype=np.uint8),
-        translation,
-        output_size
-    ).astype(bool)
-
-    mask_right = cv2.warpPerspective(
-        np.ones((h2, w2), dtype=np.uint8),
-        translation @ H,
-        output_size
-    ).astype(bool)
-
-    only_left = mask_left & ~mask_right
-    only_right = mask_right & ~mask_left
-    overlap = mask_left & mask_right
-
-    # Blend images
-    stitched = np.zeros_like(warped_left)
-
-    stitched[only_left] = warped_left[only_left]
-    stitched[only_right] = warped_right[only_right]
-
-    stitched[overlap] = (
-        (
-            warped_left[overlap].astype(np.float32) +
-            warped_right[overlap].astype(np.float32)
-        ) / 2
-    ).astype(np.uint8)
-
-    return stitched
+print("Mean:", np.mean(vertical_error))
+print("Median:", np.median(vertical_error))
+print("Maximum:", np.max(vertical_error))
