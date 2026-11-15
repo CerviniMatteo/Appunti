@@ -913,11 +913,11 @@ the Markov assumptions of the Bayes filter:
     )[
       #align(left)[
         + *Algorithm Kalman_filter*($mu_(t-1), Sigma_(t-1), u_t, z_t$)
-        + $overline(mu)_t = A_t mu_(t-1) + B_t u_t$
-        + $overline(Sigma)_t = A_t Sigma_(t-1) A_t^T + R_t$
-        + $K_t = overline(Sigma)_t C_t^T (C_t overline(Sigma)_t C_t^T + Q_t)^(-1)$
-        + $mu_t = overline(mu)_t + K_t (z_t - C_t overline(mu)_t)$
-        + $Sigma_t = (I - K_t C_t) overline(Sigma)_t$
+        + $quad overline(mu)_t = A_t mu_(t-1) + B_t u_t$
+        + $quad  overline(Sigma)_t = A_t Sigma_(t-1) A_t^T + R_t$
+        + $quad  K_t = overline(Sigma)_t C_t^T (C_t overline(Sigma)_t C_t^T + Q_t)^(-1)$
+        + $quad  mu_t = overline(mu)_t + K_t (z_t - C_t overline(mu)_t)$
+        + $quad Sigma_t = (I - K_t C_t) overline(Sigma)_t$
         + *Return:* $mu_t, Sigma_t$
       ]
     ]
@@ -1309,11 +1309,11 @@ Once the state transition and measurement functions have been linearized, the EK
   )[
   #align(left)[
   + *Algorithm Extended_Kalman_filter*($mu_(t-1), Sigma_(t-1), u_t, z_t$):
-  + $overline(mu)_t = g(u_t, mu_(t-1))$
-  + $overline(Sigma)_t = G_t Sigma_(t-1) G_t^T + R_t$
-  + $K_t = overline(Sigma)_t H_t^T (H_t overline(Sigma)_t H_t^T + Q_t)^(-1)$
-  + $mu_t = overline(mu)_t + K_t(z_t - h(overline(mu)_t))$
-  + $Sigma_t = (I - K_t H_t) overline(Sigma)_t$
+  + $quad overline(mu)_t = g(u_t, mu_(t-1))$
+  + $quad overline(Sigma)_t = G_t Sigma_(t-1) G_t^T + R_t$
+  + $quad K_t = overline(Sigma)_t H_t^T (H_t overline(Sigma)_t H_t^T + Q_t)^(-1)$
+  + $quad mu_t = overline(mu)_t + K_t(z_t - h(overline(mu)_t))$
+  + $quad Sigma_t = (I - K_t H_t) overline(Sigma)_t$
   + *return* $mu_t, Sigma_t$]
   ]
 ]
@@ -1352,8 +1352,8 @@ The following table summarizes the differences between the two algorithms:
   [$A_t mu_(t-1) + B_t u_t$],
   [$g(u_t, mu_(t-1))$],
   [Measurement prediction (line 5)],
-  [$C_t bar(mu)_t$],
-  [$h(bar(mu)_t)$],
+  [$C_t overline(mu)_t$],
+  [$h(overline(mu)_t)$],
   table.hline()
 )
 ]
@@ -1491,3 +1491,193 @@ The EKF represents the robot's belief using a single Gaussian distribution. Its 
 ]
 
 == The Unscented Kalman Filter
+
+The Extended Kalman Filter (EKF) uses a first-order Taylor series expansion to linearize nonlinear transformations. However, alternative approaches can provide more accurate approximations:
+
+- *Moment Matching:* Preserves the true mean and covariance of the transformed distribution. The resulting filter is called the *Assumed Density Filter (ADF)*.
+- *Unscented Kalman Filter (UKF):* Performs stochastic linearization using weighted statistical linear regression and a set of carefully selected sample points called *sigma points*.
+
+The UKF often provides more accurate results than the EKF for nonlinear transformations. We discuss its algorithm without mathematical derivation.
+
+=== Linearization via the Unscented Transform
+
+The Figure:
+
+#figure(
+  image("../images/3/3.7.png", width: 70%),
+  caption: [ Illustration of linearization applied by the UKF. The filter first extracts 2n +1 weighted sigma points from the n-dimensional Gaussian (n =1 in this example).]
+)
+
+illustrates the linearization applied by the UKF, called the unscented transform.
+
+The *Unscented Transform (UT)* is the linearization method used by the Unscented Kalman Filter (UKF). Unlike the EKF, which approximates nonlinear functions using a Taylor series expansion, the UKF propagates a set of carefully selected sample points, called *sigma points*, through the nonlinear function.
+
+==== Sigma points
+
+For an $n$-dimensional Gaussian distribution with mean $mu$ and covariance $Sigma$, the UKF deterministically extracts $2n+1$ sigma points:
+
+$ X^[0] = mu $
+
+$ X^[i] = mu + sqrt(n + lambda (sqrt(Sigma)))_i quad "for " i=1,...,n $
+
+$ X^[i] = mu - sqrt(n + lambda (sqrt(Sigma)))_(i-n) quad "for " i=n+1,...,2n $ 
+
+The sigma points are distributed symmetrically around the mean, along the principal directions of the covariance.
+
+The scaling parameter is:
+
+$ lambda = alpha^2 (n + kappa) - n $
+
+where $alpha$ and $kappa$ control the spread of the sigma points.
+
+Each sigma point has two associated weights: one for computing the mean and another for computing the covariance.
+
+$ w_m^[0] = lambda / (n + lambda) $
+
+$ w_c^[0] = lambda / (n + lambda) + (1 - alpha^2 + beta) $
+
+$ w_m^[i] = w_c^[i] = 1 / (2(n + lambda)) quad "for" i=1,...,2n $
+
+The parameter $beta$ incorporates prior knowledge about the underlying distribution. For a Gaussian distribution, the optimal choice is $beta=2$.
+
+==== Propagating sigma points
+
+The sigma points are passed through the nonlinear function $g$:
+
+$ Y^[i] = g(X^[i]) $
+
+The transformed Gaussian is then approximated by computing the weighted mean and covariance:
+
+$ mu' = sum_(i=0)^(2n) w_m^[i] Y^[i] $
+
+$ Sigma' = sum_(i=0)^(2n) w_c^[i] (Y^[i] - mu')(Y^[i] - mu')^T $
+
+This process captures how the nonlinear function changes the shape of the original Gaussian.
+
+Figure:
+
+
+#figure(
+  image("../images/3/3.8.png", width: 70%),
+  caption: [Linearization results for the UKF depending on the uncertainty of the
+original Gaussian.]
+)
+
+illustrates the dependency of the unscented transform on the
+uncertainty of the original Gaussian. For comparison, the results using the
+EKF Taylor series expansion are plotted alongside the UKF results.
+
+Figure:
+#figure(
+  image("../images/3/3.9.png", width: 70%),
+  caption: [Linearization results for the UKF depending on the mean of the original Gaussian.]
+)
+shows an additional comparison between UKF and EKF approximation, here in dependency of the local nonlinearity of the function g. As
+can be seen, the unscented transform is more accurate than the first order
+Taylor series expansion applied by the EKF. In fact, it can be shown that the
+unscented transform is accurate in the first two terms of the Taylor expansion, while the EKF captures only the first order term. (It should be noted,
+however, that both the EKF and the UKF can be modified to capture higher
+order terms.)
+
+Unlike the EKF, which uses a first-order Taylor approximation, the unscented transform captures the first two terms of the Taylor expansion and generally provides more accurate estimates.
+
+#note[It should be noted, however, that both the EKF and the UKF can be modified to capture higher order terms.]
+
+=== The UKF Algorithm
+
+The UKF follows the same prediction and correction structure as the EKF, but replaces Jacobian-based linearization with the unscented transform.
+
+#figure(
+  kind: "algorithm",
+  supplement: [Algorithm],
+  caption: [The Unscented Kalman Filter],
+)[
+  #set text(font: "New Computer Modern", size: 9pt)
+  #block(
+    inset: 10pt,
+    stroke: 0.5pt,
+    radius: 3pt,
+  )[
+    #align(left)[   
+    + *Algorithm: Unscented_Kalman_filter*($mu_(t-1), Sigma_(t-1), u_t, z_t$):
+    + $quad X_(t-1) = (mu_(t-1), mu_(t-1) + gamma sqrt(Sigma_(t-1)), mu_(t-1) - gamma sqrt(Sigma_(t-1))) $
+    + $quad overline(X)_t^[i] = g(u_t, X_(t-1)^[i]) $
+    + $quad overline(mu)_t = sum_(i=0)^(2n) w_m^[i] overline(X)_t^[i] $
+    + $quad overline(Sigma)_t = sum_(i=0)^(2n) w_c^[i] (overline(X)_t^[i] - overline(mu)_t)(overline(X)_t^[i] - overline(mu)_t)^T + R_t $
+    + $quad (overline(mu)_t, overline(Sigma)_t)$.
+      $quad overline(Z)_t^[i] = h(overline(X)_t^[i]) $
+      $quad hat(z)_t = sum_(i=0)^(2n) w_m^[i] overline(Z)_t^[i] $
+    + $quad S_t = sum_(i=0)^(2n) w_c^[i] (overline(Z)_t^[i] - hat(z)_t)(overline(Z)_t^[i] - hat(z)_t)^T + Q_t $
+    + $quad Sigma_(x,z)_t = sum_(i=0)^(2n) w_c^[i] (overline(X)_t^[i] - overline(mu)_t)(overline(Z)_t^[i] - hat(z)_t)^T $
+    + $quad K_t = Sigma_(x,z)_t S_t^(-1) $
+    + $quad mu_t = overline(mu)_t + K_t(z_t - hat(z)_t) $
+    + $quad Sigma_t = overline(Sigma)_t - K_t S_t K_t^T $
+    + *Return* $(mu_t, Sigma_t)$.]
+  ]
+]
+
+==== Prediction step
+
+1. *Generate sigma points* from the previous belief $(mu_(t-1), Sigma_(t-1))$:
+
+   $ X_(t-1) = (mu_(t-1), mu_(t-1) + gamma sqrt(Sigma_(t-1)), mu_(t-1) - gamma sqrt(Sigma_(t-1))) $
+
+   where $gamma = sqrt(n + lambda)$.
+
+2. *Propagate sigma points* through the motion model:
+
+   $ overline(X)_t^[i] = g(u_t, X_(t-1)^[i]) $
+
+3. *Compute predicted mean and covariance:*
+
+   $ overline(mu)_t = sum_(i=0)^(2n) w_m^[i] overline(X)_t^[i] $
+
+   $ overline(Sigma)_t = sum_(i=0)^(2n) w_c^[i] (overline(X)_t^[i] - overline(mu)_t)(overline(X)_t^[i] - overline(mu)_t)^T + R_t $
+
+   where $R_t$ represents additive prediction noise.
+
+==== Measurement update
+
+4. *Generate a new set of sigma points* from the predicted Gaussian $(overline(mu)_t, overline(Sigma)_t)$.
+
+5. *Predict observations* by propagating the sigma points through the measurement model:
+
+   $ overline(Z)_t^[i] = h(overline(X)_t^[i]) $
+
+6. *Compute predicted observation and covariance:*
+
+   $ hat(z)_t = sum_(i=0)^(2n) w_m^[i] overline(Z)_t^[i] $
+
+   $ S_t = sum_(i=0)^(2n) w_c^[i] (overline(Z)_t^[i] - hat(z)_t)(overline(Z)_t^[i] - hat(z)_t)^T + Q_t $
+
+   where $Q_t$ is the measurement noise covariance.
+
+7. *Compute state-observation cross-covariance:*
+
+   $ Sigma_(x,z)_t = sum_(i=0)^(2n) w_c^[i] (overline(X)_t^[i] - overline(mu)_t)(overline(Z)_t^[i] - hat(z)_t)^T $
+
+8. *Compute Kalman gain:*
+
+   $ K_t = Sigma_(x,z)_t S_t^(-1) $
+
+9. *Update state estimate and covariance:*
+
+   $ mu_t = overline(mu)_t + K_t(z_t - hat(z)_t) $
+
+   $ Sigma_t = overline(Sigma)_t - K_t S_t K_t^T $
+
+The algorithm returns the updated belief $(mu_t, Sigma_t)$.
+
+=== Practical Considerations
+
+- *Computational complexity:* The UKF has the same asymptotic complexity as the EKF, although it is generally slightly slower due to sigma point propagation.
+- *Linear systems:* For purely linear systems, the UKF produces the same estimates as the standard Kalman filter.
+- *Nonlinear systems:* The UKF generally provides equal or better results than the EKF, depending on the degree of nonlinearity and prior uncertainty.
+- *Derivative-free:* Unlike the EKF, the UKF does not require Jacobian computation, making it useful when derivatives are difficult to obtain.
+- *Gaussian assumption:* The UKF works efficiently when the belief is approximately Gaussian, but can perform poorly for highly non-Gaussian distributions.
+
+#note[
+The UKF uses deterministic sigma points, whereas particle filters use randomly sampled particles. The UKF is more efficient for approximately Gaussian beliefs, while particle filters are more flexible when representing complex, non-Gaussian distributions.
+]
+
+== The Information Filter
