@@ -1056,3 +1056,438 @@ The Kalman filter alternates between two operations:
 #note[
 The *prediction step increases uncertainty*, while the *measurement update decreases uncertainty*. This alternation is the fundamental principle behind the Kalman filter.
 ]
+
+== The Extended Kalman Filter
+The extended Kalman filter (EKF) is a variant of the Kalman filter that can handle nonlinear systems. It linearizes the nonlinear functions around the current estimate to apply the Kalman filter equations.
+
+=== Why do we need to linearize?
+The assumptions that observations are linear functions of the state and that the next state is a linear function of the previous state are crucial for the correctness of the Kalman filter.
+
+An important property used in the derivation of the Kalman filter is that *any linear transformation of a Gaussian random variable results in another Gaussian random variable*. The efficiency of the Kalman filter is due to the fact that the parameters of the resulting Gaussian can be computed in closed form.
+
+==== Linear transformation of a Gaussian
+
+Consider a one-dimensional Gaussian random variable:
+
+$ X tilde cal(N)(mu, sigma^2) $
+
+Suppose that $X$ is passed through the linear function:
+
+$ y = a_x + b $
+
+The resulting random variable $Y$ is also Gaussian, with mean and variance given by:
+
+$ Y tilde cal(N)(a mu + b, a^2 sigma^2) $
+
+The resulting Gaussian has:
+
+- *Mean:* $mu_Y = a mu + b$
+- *Variance:* $sigma_Y^2 = a^2 sigma^2$
+
+This transformation is illustrated in the Figure below: 
+#figure(
+  image("../images/3/3a.png", width: 70%),
+  caption: [ Linear transformation of a Gaussian random variable]
+)
+The graph on the lower right shows the density of the original random variable $X$, while the upper right graph represents the linear function $y = a_x + b$. The gray area in the upper left graph illustrates the resulting Gaussian distribution of $Y$.
+
+This example is closely related to the state transition of the Kalman filter, where $X = x_(t-1)$ and $Y = x_t$, but without an additive noise variable. 
+
+==== Limitations of linear models
+
+Unfortunately, state transitions and measurements are rarely linear in practical robotics applications.
+
+For example, a robot moving with constant translational and rotational velocity typically follows a *circular trajectory*. Such motion cannot be described by linear state transitions.
+
+This limitation, together with the assumption of unimodal beliefs, makes standard Kalman filters applicable only to the most trivial robotics problems.
+
+==== Extended Kalman Filter (EKF)
+
+The *Extended Kalman Filter (EKF)* relaxes one of the main assumptions of the standard Kalman filter: the linearity assumption.
+
+Instead of assuming linear state transition and measurement models, the EKF allows them to be governed by nonlinear functions $g$ and $h$, respectively.
+
+The nonlinear state transition model is:
+
+$ x_t = g(u_t, x_(t-1)) + epsilon_t $
+
+The nonlinear measurement model is:
+
+$ z_t = h(x_t) + delta_t $
+
+where:
+
+- $g$ is the nonlinear state transition function.
+- $h$ is the nonlinear measurement function.
+- $epsilon_t$ represents the state transition noise.
+- $delta_t$ represents the measurement noise.
+- $u_t$ is the control input.
+- $x_t$ is the current state.
+- $z_t$ is the sensor measurement.
+
+The EKF therefore extends the Kalman filter to systems whose state transitions and measurements are described by nonlinear functions.
+
+==== Nonlinear Transformations and Gaussian Approximation
+
+The nonlinear model of the Extended Kalman Filter (EKF) strictly generalizes the linear Gaussian model underlying standard Kalman filters.
+
+The function $g$ replaces the matrices $A_t$ and $B_t$ in the state transition mode, while $h$ replaces the matrix $C_t$ in the measurement model.
+
+However, with arbitrary nonlinear functions $g$ and $h$, the resulting belief is no longer necessarily Gaussian. In fact, performing the belief update exactly is usually impossible for nonlinear functions, and the Bayes filter does not possess a closed-form solution.
+
+==== Effect of a Nonlinear Transformation
+
+The Figure:
+#figure(
+  image("../images/3/3b.png", width: 70%),
+  caption: [Non-linear transformation of a Gaussian random variable]
+)
+ illustrates the impact of applying a nonlinear transformation to a Gaussian random variable.
+
+Consider a Gaussian random variable $X$ and a nonlinear function $g$. The resulting random variable is:
+
+$ Y = g(X) $
+
+The density of $Y$ is illustrated by the gray area in the upper-left graph of Figure.
+
+Since this density cannot be computed in closed form, it is estimated using a sampling approach:
+
+- Draw 500,000 samples according to the original probability distribution $p(x)$.
+- Pass each sample through the nonlinear function $g$.
+- Build a histogram over the range of possible values of $g$ to estimate the resulting probability density.
+
+As illustrated in Figure, the resulting distribution of $Y$ is no longer Gaussian. The nonlinearities in $g$ distort the original density of $X$, potentially destroying its Gaussian shape.
+
+==== Gaussian Approximation in the EKF
+
+The *Extended Kalman Filter (EKF)* calculates a Gaussian approximation to the true belief.
+
+In the non-linear case, as illustrated in the Figure, the dashed curve in the upper-left graph represents the Gaussian approximation to the actual density of the transformed random variable $Y$.
+
+Accordingly, EKFs represent the belief $"bel"(x_t)$ at time $t$ using two parameters:
+
+- *Mean* $mu_t$
+- *Covariance* $Sigma_t$
+
+Therefore, the EKF inherits the basic belief representation of the standard Kalman filter, but with an important difference: the Gaussian belief is now only an *approximation*, rather than an exact representation of the true posterior.
+
+The goal of the EKF is consequently different from that of the standard Kalman filter:
+
+- The standard Kalman filter computes the exact posterior belief through closed-form equations.
+- The EKF aims to efficiently estimate the mean and covariance of the true posterior, approximating it with a Gaussian distribution.
+
+However, since these statistics cannot be computed in closed form for arbitrary nonlinear functions, the EKF must introduce an additional approximation.
+
+=== Linearization Via Taylor Expansion
+
+The key idea underlying the EKF approximation is called *linearization*. It consists of approximating a nonlinear function with a linear function, allowing the EKF to preserve a Gaussian representation of the belief.
+
+==== Linearization principle
+
+The Figure:
+#figure(
+  image("../images/3/3.4.png", width: 70%),
+  caption: [Illustration of linearization applied by the EKF]
+)
+ illustrates the basic concept. Instead of passing a Gaussian distribution directly through a nonlinear function $g$, the EKF approximates $g$ with a linear function that is *tangent to $g$ at the mean* of the original Gaussian.
+
+Projecting the Gaussian through this linear approximation produces another Gaussian distribution, as illustrated by the dashed curve in the upper-left graph in Figure.
+
+The solid curve represents the Gaussian approximation obtained through a highly accurate Monte Carlo estimation. The mismatch between the two distributions indicates the approximation error introduced by linearizing $g$.
+
+The Monte Carlo estimate is obtained by:
+- Drawing 500,000 samples from the original Gaussian distribution.
+- Passing these samples through the nonlinear function $g$.
+- Computing the mean and covariance of the resulting samples.
+
+The EKF, on the other hand, only requires determining the linear approximation and computing the parameters of the resulting Gaussian in closed form.
+
+This is the main advantage of linearization: *computational efficiency*.
+
+Once the nonlinear function has been linearized, the belief propagation mechanics of the EKF become equivalent to those of the standard Kalman filter.
+
+The same technique is applied to the measurement function $h$. The EKF approximates $h$ with a linear function tangent to it at the predicted mean, thereby retaining the Gaussian nature of the posterior belief.
+
+==== First-order Taylor expansion
+
+There are several techniques for linearizing nonlinear functions. The EKF uses a method called *first-order Taylor expansion*.
+
+Taylor expansion constructs a linear approximation of a function using its value and slope at a selected point.
+
+For the nonlinear state transition function $g$, the slope is given by the partial derivative:
+
+$ g'(u_t, x_(t-1)) := frac(partial g(u_t, x_(t-1)), partial x_(t-1)) $
+
+Both the value of $g$ and its slope depend on the argument at which the function is evaluated.
+
+A logical choice is the state considered most likely at the time of linearization. For a Gaussian distribution, the most likely state corresponds to its mean, $mu_(t-1)$.
+
+Therefore, the function $g$ is approximated around $mu_(t-1)$, using the control input $u_t$:
+
+$ g(u_t, x_(t-1)) approx g(u_t, mu_(t-1)) + underbrace(g'(u_t, mu_(t-1)), :=G_t)(x_(t-1) - mu_(t-1)) $
+
+Defining the Jacobian matrix:
+
+$ G_t := g'(u_t, mu_(t-1)) $
+
+the linearized state transition function becomes:
+
+$ g(u_t, x_(t-1)) approx g(u_t, mu_(t-1)) + G_t (x_(t-1) - mu_(t-1)) $
+
+The first term represents the function evaluated at the mean, while the second term accounts for deviations from that mean using the local slope.
+
+#definition[Jacobian matrix][The *Jacobian matrix* of a vector-valued function is a matrix of all first-order partial derivatives, representing the best linear approximation of the function near a given point.]
+
+==== Linearized state transition probability
+
+Using this linear approximation, the state transition probability can be represented as a Gaussian:
+
+$
+p(x_t | u_t, x_(t-1)) approx 
+frac(1, sqrt(det(2 pi R_t))) \ exp(
+-1/2
+[ x_t - g(u_t, mu_(t-1)) - G_t(x_(t-1) - mu_(t-1)) ]^T
+R_t^(-1)
+[ x_t - g(u_t, mu_(t-1)) - G_t(x_(t-1) - mu_(t-1)) ]
+)
+$
+
+The matrix $G_t$ is of size $n times n$, where $n$ is the dimension of the state space.
+
+This matrix is called the *Jacobian* of the state transition function. Its value depends on the control input $u_t$ and the previous mean $mu_(t-1)$, meaning that it generally changes at each time step.
+
+==== Linearization of the measurement function
+
+The EKF applies the same linearization technique to the nonlinear measurement function $h$.
+
+In this case, the Taylor expansion is developed around $overline(mu)_t$, the predicted mean, which represents the state considered most likely by the robot when linearizing the measurement function.
+
+The linear approximation is:
+
+$ h(x_t) approx h(overline(mu)_t) + h'(overline(mu)_t)(x_t - overline(mu)_t) $
+
+where the derivative is:
+
+$ h'(x_t) = frac(partial h(x_t), partial x_t) $
+
+Defining the measurement Jacobian:
+
+$ H_t := h'(overline(mu)_t) $
+
+the linearized measurement function becomes:
+
+$ h(x_t) approx h(overline(mu)_t) + H_t(x_t - overline(mu)_t) $
+
+The corresponding measurement probability can therefore be represented as a Gaussian:
+
+$
+p(z_t | x_t) approx
+frac(1, sqrt(det(2 pi Q_t))) exp(
+-1/2
+[ z_t - h(overline(mu)_t) - H_t(x_t - overline(mu)_t) ]^T
+Q_t^(-1)
+[ z_t - h(overline(mu)_t) - H_t(x_t - overline(mu)_t) ]
+)
+$
+
+Here, $H_t$ is the Jacobian of the measurement function, evaluated at the predicted mean $overline(mu)_t$.
+
+==== Extended Kalman Filter algorithm
+
+Once the state transition and measurement functions have been linearized, the EKF follows the same structure as the standard Kalman filter.
+
+#figure(
+  kind: "algorithm",
+  supplement: [Algorithm],
+  caption: [The extended Kalman filter algorithm],
+)[
+  #set text(font: "New Computer Modern", size: 9pt)
+  #block(
+    inset: 10pt,
+    stroke: 0.5pt,
+    radius: 3pt,
+  )[
+  #align(left)[
+  + *Algorithm Extended_Kalman_filter*($mu_(t-1), Sigma_(t-1), u_t, z_t$):
+  + $overline(mu)_t = g(u_t, mu_(t-1))$
+  + $overline(Sigma)_t = G_t Sigma_(t-1) G_t^T + R_t$
+  + $K_t = overline(Sigma)_t H_t^T (H_t overline(Sigma)_t H_t^T + Q_t)^(-1)$
+  + $mu_t = overline(mu)_t + K_t(z_t - h(overline(mu)_t))$
+  + $Sigma_t = (I - K_t H_t) overline(Sigma)_t$
+  + *return* $mu_t, Sigma_t$]
+  ]
+]
+
+The algorithm alternates between two steps:
+
+- *Prediction:* the nonlinear state transition function $g$ is used to predict the mean, while its Jacobian $G_t$ is used to propagate the covariance.
+- *Measurement update:* the measurement Jacobian $H_t$ is used to calculate the Kalman gain and update the mean and covariance using the nonlinear measurement function $h$.
+
+#note[
+The EKF makes nonlinear state transitions and measurements manageable by locally approximating them with linear functions using first-order Taylor expansion. The resulting Gaussian belief is an approximation of the true belief, and its accuracy depends on how well the local linearization represents the original nonlinear functions.
+]
+
+==== The EKF Algorithm
+
+In many ways the EKF is similar to the standard Kalman filter algorithm.
+
+The most important differences concern the state prediction and measurement prediction steps.
+
+The following table summarizes the differences between the two algorithms:
+
+#text(size: 9pt)[
+#table(
+  columns: (1fr, 1fr, 1fr),
+  align: (left, center, center),
+  stroke: none,
+  inset: 4pt,
+  table.hline(),
+  table.header(
+    [*Operation*],
+    [*Kalman filter*],
+    [*EKF*],
+  ),
+  table.hline(),
+  [State prediction (line 2)],
+  [$A_t mu_(t-1) + B_t u_t$],
+  [$g(u_t, mu_(t-1))$],
+  [Measurement prediction (line 5)],
+  [$C_t bar(mu)_t$],
+  [$h(bar(mu)_t)$],
+  table.hline()
+)
+]
+
+The main difference is that the linear predictions used by the standard Kalman filter are replaced by their nonlinear generalizations in the EKF.
+
+Moreover, the EKF uses the Jacobian matrices $G_t$ and $H_t$ instead of the corresponding linear system matrices $A_t$, $B_t$, and $C_t$:
+
+- The Jacobian $G_t$ corresponds to the state transition matrices $A_t$ and $B_t$.
+- The Jacobian $H_t$ corresponds to the measurement matrix $C_t$.
+
+Therefore, the EKF preserves the general structure of the Kalman filter while extending it to nonlinear state transition and measurement models through local linearization.
+
+=== Practical Considerations
+
+The Extended Kalman Filter (EKF) is one of the most widely used tools for state estimation in robotics, primarily because of its simplicity and computational efficiency. However, its practical performance depends on the quality of the linear approximations used to model nonlinear state transitions and measurements.
+
+==== Computational efficiency
+
+As with the standard Kalman filter, each EKF update requires approximately:
+
+$ O(k^(2.4) + n^2) $
+
+where:
+- $k$ is the dimension of the measurement vector $z_t$.
+- $n$ is the dimension of the state vector $x_t$.
+Other estimation algorithms, such as the particle filter discussed later, may require computational time that grows exponentially with the state dimension $n$.
+
+The computational efficiency of the EKF comes largely from representing the robot's belief using a multivariate Gaussian distribution. Since a Gaussian is unimodal, it describes a single state estimate together with its uncertainty, typically represented by a covariance ellipse.
+
+In many practical problems, Gaussian distributions provide robust state estimators. Kalman filters have even been successfully applied to state spaces with 1,000 dimensions or more. Similarly, EKFs have been used successfully in several state estimation problems, including applications that violate some of their underlying assumptions.
+
+==== Factors affecting linearization accuracy
+
+A fundamental limitation of the EKF is that it approximates nonlinear state transitions and measurement functions using first-order Taylor expansions.
+
+As discussed previously, this linearization is performed around the current estimated mean. However, a nonlinear function does not generally preserve Gaussian distributions. Consequently, the Gaussian obtained by applying the EKF approximation may differ from the actual probability distribution.
+
+The accuracy of this approximation depends mainly on two factors:
+- State uncertainty: how spread out the Gaussian belief is around its mean.
+- Local nonlinearity: how strongly the function deviates from a linear function in the region covered by the Gaussian.
+These two factors determine how well a first-order Taylor expansion can approximate the behavior of the original nonlinear function.
+
+=====  Effect of uncertainty
+The Figure:
+#figure(
+  image("../images/3/3.5.png", width: 70%),
+  caption: [Dependency of approximation quality on uncertainty. Both Gaussians (lower right) have the same mean and are passed through the same nonlinear function (upper right).]
+)
+ illustrates how the uncertainty of the input Gaussian affects the quality of the EKF approximation.
+
+Consider two Gaussian random variables passed through the same nonlinear function $g$. Both Gaussians have the same mean, but different variances:
+- In the upper example, the Gaussian has higher uncertainty and is therefore more spread out.
+- In the lower example, the Gaussian has lower uncertainty and is more concentrated around its mean.
+Since the Taylor expansion is computed around the mean, both Gaussians are approximated using the same linearization of $g$.
+
+The gray areas in the upper-left graphs represent the resulting probability densities, computed using Monte Carlo estimation. The solid curves show the Gaussian distributions extracted from these densities, while the dashed curves represent the Gaussian approximations generated by the EKF linearization.
+
+The comparison shows that the wider Gaussian produces a significantly more distorted probability density than the narrower one. This happens because a Gaussian with higher variance covers a larger region of the nonlinear function, where the linear approximation may no longer be sufficiently accurate.
+
+Consequently, the EKF approximation becomes less accurate as uncertainty increases. In particular, higher uncertainty typically leads to larger errors in the estimated mean and covariance of the resulting random variable.
+
+This explains why EKF-based estimation generally performs better when the robot's state estimate is sufficiently precise.
+
+===== 2. Effect of local nonlinearity
+
+The second factor affecting the quality of the linear Gaussian approximation is the local nonlinearity of the function $g$, as illustrated in Figure:
+
+#figure(
+  image("../images/3/3.6.png", width: 70%),
+  caption: [Dependence of approximation quality on local nonlinearity. Both Gaussians (lower right in each panel) have the same covariance and are passed through the same function (upper right).]
+)
+
+Consider two Gaussian random variables with the same variance, passed through the same nonlinear function. Unlike the previous example, the uncertainty is identical in both cases, but the means are located in different regions of the function:
+- In Figure 3.6a, the mean of the Gaussian lies in a region where the function $g$ is highly nonlinear.
+- In Figure 3.6b, the mean lies in a region where the function is approximately linear.
+Since the EKF linearizes the function around the mean, the quality of the approximation depends on the behavior of the function in the region surrounding that point.
+
+The mismatch between the accurate Monte Carlo estimate (solid curve) and the Gaussian generated by the EKF linearization (dashed curve) shows that stronger local nonlinearities produce larger approximation errors.
+
+In particular, when the function is strongly nonlinear around the estimated mean, the EKF Gaussian may significantly underestimate the spread of the resulting probability density.
+
+Therefore, even when the state uncertainty is relatively small, the EKF can produce inaccurate estimates if the function is sufficiently nonlinear in the region of interest.
+
+==== Multimodal beliefs and mixtures of Gaussians
+
+Another important limitation of the EKF arises when the robot must maintain multiple distinct hypotheses about its state.
+
+For example, a robot may have two possible hypotheses about its location. In this situation, representing both hypotheses with a single Gaussian can be problematic: the arithmetic mean of the two locations might not correspond to any plausible robot position.
+
+This is particularly relevant in localization problems, where the available sensor measurements may be compatible with multiple different locations.
+
+Such situations require multimodal representations of the posterior belief, capable of describing several distinct hypotheses simultaneously.
+
+However, a standard EKF is incapable of representing multimodal beliefs because it approximates the posterior using a single Gaussian distribution. A single Gaussian can describe only one mode, regardless of how many distinct hypotheses are present in the actual belief.
+
+A common extension is to represent the posterior using a mixture of Gaussians, also called a sum of Gaussians.
+
+A Gaussian mixture is obtained by combining multiple Gaussian components, each representing a different hypothesis about the robot's state. It can be expressed as:
+
+$ 
+"bel"(x_t) = 1/(sum_l psi_(t,l))
+sum_l psi_(t,l)
+frac(1, sqrt(det(2 pi Sigma_(t,l))))
+exp(
+-1/2
+(x_t - mu_(t,l))^T
+Sigma_(t,l)^(-1)
+(x_t - mu_(t,l))
+)
+$
+
+where:
+- $psi_(t,l)$ is the mixture weight associated with the $l$-th Gaussian component.
+- $psi_(t,l) >= 0$, and the weights describe the relative contribution of each component to the overall belief.
+- $mu_(t,l)$ is the mean of the $l$-th Gaussian component.
+- $Sigma_(t,l)$ is its covariance matrix.
+The mixture weights are estimated from the likelihoods of the observations conditioned on the corresponding Gaussian components. Thus, hypotheses that better explain the observations can receive higher weights.
+
+EKFs that use such mixture representations are called Multi-Hypothesis Extended Kalman Filters (MHEKF). Unlike a standard EKF, they can maintain several possible state estimates simultaneously, with each Gaussian component representing a different hypothesis.
+
+==== Summary
+
+The EKF approximates the posterior belief using a Gaussian distribution whose mean and covariance are updated through linearizations of the nonlinear state transition and measurement functions.
+
+Its accuracy mainly depends on two factors:
+- State uncertainty: the wider the Gaussian belief, the larger the region of the nonlinear function that must be approximated by a single linearization. This generally increases the approximation error.
+- Local nonlinearity: the more nonlinear the function is around the estimated mean, the less accurate the first-order Taylor approximation becomes.
+Therefore, EKFs are most reliable when the state uncertainty is relatively small and the nonlinear functions behave approximately linearly around the estimated mean.
+
+A further limitation is that a single Gaussian cannot represent multiple distinct hypotheses. When the posterior belief is multimodal, a mixture of Gaussians can be used instead, as in Multi-Hypothesis Extended Kalman Filters.
+
+#note[
+The EKF represents the robot's belief using a single Gaussian distribution. Its approximation is most reliable when the state uncertainty is small and the nonlinear functions are approximately linear around the estimated mean. When multiple distinct hypotheses must be maintained, a mixture of Gaussians provides a more suitable representation.
+]
+
+== The Unscented Kalman Filter
