@@ -779,3 +779,280 @@ The main criteria to consider when selecting an approximation are:
    Particle representations often provide surprisingly simple implementations for complex nonlinear systems, which is one of the reasons for their popularity.
 
 The following chapters introduce concrete algorithms derived from the Bayes filter. These techniques differ significantly in their assumptions, computational efficiency, accuracy, and implementation complexity.
+
+== Gaussian Filters
+Gaussian filters are a class of Bayes filters which, historically, constitute the earliest tractable implementations of the Bayes filter for continuous spaces. 
+#definition[Gaussian filter][A *Gaussian filter*  is a type of Bayes filter that assumes the belief distribution can be approximated by a Gaussian distribution, allowing for efficient computation of the prediction and correction steps using linear algebra operations.]
+
+Gaussian techniques all share the basic idea that beliefs are represented by multivariate normal distributions:
+$ p(x) = 1/(det(2 pi Sigma)) exp(-1/2 (x - mu)^T Sigma^-1 (x - mu)) $
+This density over the variable x is characterized by two sets of parameters:
+The mean $mu$ and the covariance matrix $Sigma$. The mean $mu$ is a vector that possesses the
+same dimensionality as the state x. The covariance is a quadratic matrix that
+is symmetric and positive-semidefinite. Its dimension is the dimensionality
+of the state x squared. Thus, the number of elements in the covariance matrix
+depends quadratically on the number of elements in the state vector.
+
+Gaussian distributions are unimodal, meaning that they have only one maximum (mode). This makes them well suited for tracking problems in robotics, where the estimated state is usually concentrated around the true state, with only a small degree of uncertainty.
+
+However, Gaussians are less suitable for global estimation problems, where multiple possible states may exist. In these cases, the posterior distribution can have several distinct modes, each representing a different hypothesis about the robot's state.
+
+The representation of a Gaussian distribution using its mean and covariance is called the *moments parameterization*. 
+
+#definition[Moments parameterization][The *moments parameterization* of a Gaussian distribution is a representation that uses the mean vector and covariance matrix to describe the distribution's characteristics.]
+
+This name comes from the fact that the mean and covariance correspond to the *first* and *second moments* of a probability distribution, respectively. For a Gaussian distribution, all higher-order central moments beyond the second are zero.
+
+An alternative representation is the *canonical parameterization*, also known as the *natural parameterization*.
+
+#definition[Canonical parametrization][The *canonical distribution* of a Gaussian distribution is a representation that uses the precision matrix (the inverse of the covariance matrix) and the precision-weighted mean to describe the distribution's characteristics.]
+
+#definition[Precision matrix][The *precision matrix* of a Gaussian distribution is the inverse of the covariance matrix, representing the distribution's concentration and providing information about the relationships between variables.]
+
+#definition[Precision-weighted mean][The *precision-weighted mean* of a Gaussian distribution is the product of the precision matrix and the mean vector, providing a representation that emphasizes the influence of more certain variables.]
+
+#definition[Canonical parameterization][The *canonical parameterization* of a Gaussian distribution is a representation that uses the precision matrix and the precision-weighted mean to describe the distribution's characteristics.]
+
+#definition[Natural parameterization][The *natural parameterization* of a Gaussian distribution is an alternative representation that uses the precision matrix and the precision-weighted mean to describe the distribution's characteristics.]
+
+These two parameterizations are mathematically equivalent because there is a one-to-one (bijective) mapping between them, allowing us to convert from one representation to the other.
+
+However, they have different computational advantages. They can be viewed as duals of each other: operations that are simple and efficient in the moments parameterization may become more complex in the canonical parameterization, and vice versa.
+
+== Kalman Filters
+Kalman filters are a specific type of Gaussian filter that assume linear dynamics and Gaussian noise. They provide an efficient recursive solution to the linear quadratic estimation problem.
+
+=== Linear Gaussian Systems
+Probably the best studied technique for implementing Bayes filters is the
+Kalman filter, or (KF). The Kalman filter was invented by Swerling (1958) and
+Kalman (1960) as a technique for filtering and prediction in linear Gaussian
+systems, which will be defined in a moment. 
+
+#definition[Linear Gaussian system][A *linear Gaussian system* is a dynamical system in which the state transition and observation models are linear functions of the state and control inputs, and the process and observation noise are Gaussian distributed.]
+
+The Kalman filter implements belief computation for continuous states. It is not applicable to discrete or hybrid state spaces.
+
+The Kalman filter represents beliefs by the moments parameterization: at time t, the belief is represented by the the mean $mu_t$ and the covariance $Sigma_t$.
+
+#definition[Gaussian posterior][A *Gaussian posterior* is a probability distribution that results from applying Bayes' theorem to a prior Gaussian distribution and a likelihood function, yielding a posterior distribution that is also Gaussian.]
+
+Posteriors are Gaussian if the following three properties hold, in addition to
+the Markov assumptions of the Bayes filter: 
+
++ The *state transition probability* describes how the robot's state changes from time $t-1$ to time $t$, given the previous state and the control input:
+
+  $ p(x_t | u_t, x_(t-1)) $
+
+  In a Kalman filter, the state transition is assumed to be a *linear function* of the previous state and the control input, with additional Gaussian noise. This is expressed by:
+
+  $ x_t = A_t x_(t-1) + B_t u_t + epsilon_t $
+
+  where:
+  - $x_t$ is the state vector at time $t$.
+  - $x_(t-1)$ is the state vector at the previous time step.
+  - $u_t$ is the control vector applied at time $t$.
+  - $A_t$ is the state transition matrix, describing how the previous state influences the new state.
+  - $B_t$ is the control matrix, describing how the control input affects the new state.
+  - $epsilon_t$ is a Gaussian random vector representing the uncertainty introduced during the state transition.
+
+  #definition[Linear Gaussian model][
+  This model is called a *linear Gaussian model* because the state transition is linear in the state and control variables, with additive Gaussian noise.]
+
+  A constant additive term could also be included in the equation, but it is omitted here because it does not affect the concepts discussed.
+
+  Both the state and control variables are represented as column vectors:
+
+  $ x_t = mat(x_(1,t); x_(2,t); dots.v; x_(n,t)) quad "and" quad u_t = mat(u_(1,t); u_(2,t); dots.v; u_(m,t)) $
+
+  The matrices $A_t$ and $B_t$ have the following dimensions:
+
+  - $A_t$ is an $n times n$ square matrix, where $n$ is the dimension of the state vector.
+  - $B_t$ is an $n times m$ matrix, where $m$ is the dimension of the control vector.
+
+  Multiplying the state and control vectors by these matrices allows the model to express their linear contributions to the new state.
+
+  Therefore, *Kalman filters assume linear system dynamics*, meaning that the new state is obtained through a linear combination of the previous state and the control input.
+
+  The random variable $epsilon_t$ represents the uncertainty associated with the state transition. It is a Gaussian random vector with:
+
+  - Zero mean: $E[epsilon_t] = 0$.
+  - Covariance matrix: $R_t$.
+
+  Since the noise affects the state vector, it has the same dimension $n$ as the state itself.
+
+  We can therefore express the noise distribution as:
+
+  $ epsilon_t ~ cal(N)(0, R_t) $
+
+  The state transition equation also defines the probability distribution $p(x_t | u_t, x_(t-1))$.
+
+  Since the noise is Gaussian, the resulting state transition probability is also a *multivariate Gaussian distribution*.
+
+  Its parameters are:
+  - *Mean:* $A_t x_(t-1) + B_t u_t$.
+  - *Covariance:* $R_t$.
+
+  Thus, the probability distribution can be written as:
+
+  $ p(x_t | u_t, x_(t-1)) = 1 / sqrt((2 pi)^n det(R_t)) exp(-1/2 (x_t - A_t x_(t-1) - B_t u_t)^T R_t^(-1) (x_t - A_t x_(t-1) - B_t u_t)) $
+
+  This expression describes the probability of reaching a particular state $x_t$, given the previous state and the applied control input.
+
+  The covariance matrix $R_t$ determines how uncertain the state transition is: larger covariance values indicate greater uncertainty, while smaller values indicate a more predictable transition.
+
+  #figure(
+    kind: "algorithm",
+    supplement: [Algorithm],
+    caption: [The Kalman filter algorithm],
+  )[
+    #set text(font: "New Computer Modern", size: 9pt)
+    #block(
+      inset: 10pt,
+      stroke: 0.5pt,
+      radius: 3pt,
+    )[
+      #align(left)[
+        + *Algorithm Kalman_filter*($mu_(t-1), Sigma_(t-1), u_t, z_t$)
+        + $overline(mu)_t = A_t mu_(t-1) + B_t u_t$
+        + $overline(Sigma)_t = A_t Sigma_(t-1) A_t^T + R_t$
+        + $K_t = overline(Sigma)_t C_t^T (C_t overline(Sigma)_t C_t^T + Q_t)^(-1)$
+        + $mu_t = overline(mu)_t + K_t (z_t - C_t overline(mu)_t)$
+        + $Sigma_t = (I - K_t C_t) overline(Sigma)_t$
+        + *Return:* $mu_t, Sigma_t$
+      ]
+    ]
+  ]
+
++ The measurement probability $p(z_t | x_t)$ must also be linear in its arguments, with added Gaussian noise:
+  $ z_t = C_t x_t + δ_t $
+  Here:
+  -  $C_t$ is a matrix of size $k times n$, where $k$ is the dimension of the measurement vector $z_t$. 
+  - The vector $delta_t$ describes the measurement noise. The distribution of $delta_t$ is a multivariate Gaussian with zero mean and covariance $Q_t$.
+
+  The measurement probability is thus given by the following multivariate
+  normal distribution:
+    $ p(z_t | x_t) = 1 / sqrt(det(2 pi Q_t)) exp(-1/2 (z_t - C_t x_t)^T Q_t^(-1) (z_t - C_t x_t)) $
+
++ Finally, the initial belief bel($x_0$) must be normally distributed. ù
+
+We will denote the mean of this belief by $mu_0$ and the covariance by $Sigma_0$:
+$ "bel"(x_0) = p(x_0) = 1/sqrt(2 pi Sigma_0) exp(-1/2 (x_0 - mu_0)^T Sigma_0^(-1) (x_0 - mu_0)) $
+
+These three assumptions are sufficient to ensure that the posterior bel($x_t$) is always a Gaussian, for any point in time t. 
+
+=== The Kalman Filter Algorithm
+The Kalman filter represents the belief $"bel"(x_t)$ at time $t$ using two parameters:
+
+- *Mean* $mu_t$, representing the estimated state.
+- *Covariance* $Sigma_t$, representing the uncertainty associated with the estimate.
+
+The input of the Kalman filter is the belief at time $t-1$, represented by $mu_(t-1)$ and $Sigma_(t-1)$. To update these parameters, the filter requires the control $u_t$ and the measurement $z_t$.
+
+The output is the updated belief at time $t$, represented by $mu_t$ and $Sigma_t$.
+
+==== Prediction step
+
+In lines 2 and 3 of the algorithm, the *predicted belief* $overline("bel")(x_t)$ is calculated. It represents the belief about the state one time step later, before incorporating the new measurement $z_t$.
+
+This prediction is obtained by incorporating the control $u_t$ into the previous belief.
+
+The predicted mean is updated using the deterministic version of the state transition function, with the previous mean $mu_(t-1)$ substituted for the state $x_(t-1)$:
+
+$ overline(mu)_t = A_t mu_(t-1) + B_t u_t $
+
+The covariance update takes into account the fact that the current state depends on the previous state through the linear matrix $A_t$:
+
+$ overline(Sigma)_t = A_t Sigma_(t-1) A_t^T + R_t $
+
+The matrix $A_t$ is multiplied twice into the covariance because covariance is a quadratic quantity. The matrix $R_t$ accounts for the uncertainty introduced by the motion model.
+
+==== Measurement update step
+
+The predicted belief is subsequently transformed into the *posterior belief* by incorporating the measurement $z_t$, as described in lines 4 through 6.
+
+First, the *Kalman gain* $K_t$ is computed. It specifies the degree to which the new measurement should influence the updated state estimate.
+
+The Kalman gain is calculated as:
+
+$ K_t = overline(Sigma)_t C_t^T (C_t overline(Sigma)_t C_t^T + Q_t)^(-1) $
+
+where $Q_t$ represents the measurement noise covariance.
+
+Next, the mean is updated by adjusting the predicted mean according to the Kalman gain and the difference between the actual measurement $z_t$ and the predicted measurement $C_t overline(mu)_t$:
+
+$ mu_t = overline(mu)_t + K_t (z_t - C_t overline(mu)_t) $
+
+The difference between the actual measurement and the expected measurement is called the *innovation*:
+
+$ "innovation" = z_t - C_t overline(mu)_t $
+
+The innovation represents the discrepancy between what the sensor actually measures and what the measurement model predicts.
+
+Finally, the covariance of the posterior belief is updated to account for the information gained from the measurement:
+
+$ Sigma_t = (I - K_t C_t) overline(Sigma)_t $
+
+This update reduces the uncertainty of the state estimate, since incorporating a measurement provides additional information about the system.
+
+==== Computational complexity
+
+The Kalman filter is computationally efficient.
+
+For current state-of-the-art algorithms, the computational complexity of matrix inversion is approximately $O(d^(2.4))$, where $d$ is the dimension of a $d times d$ matrix.
+
+Each iteration of the Kalman filter algorithm has a lower-bound complexity of approximately $O(k^(2.4))$, where $k$ is the dimension of the measurement vector $z_t$. This complexity comes from the matrix inversion required when computing the Kalman gain in line 4.
+
+Even when considering certain sparse updates, the computational complexity is at least $O(n^2)$, where $n$ is the dimension of the state space. This is due to the matrix multiplication in line 6, although the matrix $K_t C_t$ may be sparse.
+
+In many applications, such as the robot mapping problems, the measurement space has a much lower dimensionality than the state space. Consequently, the update is dominated by the $O(n^2)$ operations.
+
+#figure(
+  image("../images/3/kalman_belief.png", width: 100%),
+  caption: [Illustration of Kalman filters: (a) initial belief, (b) a measurement (in bold)
+with the associated uncertainty, (c) belief after integrating the measurement into the
+belief using the Kalman filter algorithm, (d) belief after motion to the right (which
+introduces uncertainty), (e) a new measurement with associated uncertainty, and (f)
+the resulting belief.]
+)
+
+=== Illustration
+
+The Kalman filter can be illustrated through a one-dimensional robot localization example, where the robot moves along a horizontal axis.
+
+==== Measurement update
+
+Initially, the robot has a *prior belief* about its position, represented by a Gaussian distribution.
+
+The robot obtains a sensor measurement (e.g., from GPS), also represented by a Gaussian distribution:
+
+- The *mean* corresponds to the position estimated by the sensor.
+- The *variance* represents the uncertainty of the measurement.
+
+Combining the prior belief with the measurement produces a *posterior belief*:
+
+- Its mean lies between the means of the prior and the measurement.
+- Its uncertainty is smaller than that of either contributing Gaussian.
+
+This illustrates how integrating information from independent sources reduces uncertainty.
+
+==== Prediction step
+
+When the robot moves to the right, its uncertainty increases due to the stochastic nature of the state transition.
+
+The prediction step:
+
+- Shifts the Gaussian distribution according to the robot's movement.
+- Increases its variance to account for motion uncertainty.
+
+The robot then receives another sensor measurement, which is incorporated through another measurement update, producing a new posterior belief with reduced uncertainty.
+
+==== Key observation
+
+The Kalman filter alternates between two operations:
+
+- *Prediction (control update):* incorporates the robot's action into the belief, shifting its mean and increasing uncertainty.
+- *Measurement update:* incorporates sensor information, correcting the estimated state and decreasing uncertainty.
+
+#note[
+The *prediction step increases uncertainty*, while the *measurement update decreases uncertainty*. This alternation is the fundamental principle behind the Kalman filter.
+]
