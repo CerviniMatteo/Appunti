@@ -3,7 +3,6 @@
 = Bayesian Filtering
 Robotics is the science of perceiving and manipulating the physical world through computer-controlled devices. Robots interact with their environment using sensors and actuators, but their operation is affected by several sources of uncertainty. These include unpredictable environments, sensor limitations and noise, inaccurate actuation, approximations in internal models, and computational constraints that require the use of approximate algorithms. While uncertainty can be minimized in structured environments, it becomes a major challenge in dynamic and unpredictable scenarios, such as autonomous driving or domestic robotics. Therefore, managing uncertainty is essential for developing robust and reliable robotic systems capable of operating in the real world.
 
-== Probabilistics Robotics 
 Probabilistic robotics is a relatively new approach to robotics that pays tribute to
 the uncertainty in robot perception and action. 
 
@@ -512,19 +511,31 @@ In particular, one of the following conditions must hold:
 For more complex estimation problems, these conditions may not hold, requiring the use of approximate filtering techniques.
 
 === Example: Door state estimation
-
+#example[Door state estimation][
 Consider a robot estimating the state of a door using its camera. To simplify the problem, assume that the door can be in only two possible states: *open* or *closed*. Furthermore, only the robot can change the state of the door.
 
 #figure(
 image("../images/3/robot2.png", width: 40%)
 
 )
+]
+
+
+#block(
+  breakable: true,
+  fill: palettes.light.eg.transparentize(84%),
+  stroke: (left: 2.5pt + palettes.light.eg),
+  inset: 12pt,
+)[
+
+#set text(size: 0.8em)
 
 Initially, the robot does not know the state of the door. Therefore, it assigns equal prior probabilities to the two possible states:
 
 $ "bel"(X_0 = "open") = 0.5 $
 
 $ "bel"(X_0 = "closed") = 0.5 $
+
 
 The robot's sensors are noisy, meaning that their measurements are not always correct. Their reliability is described by the following conditional probabilities:
 
@@ -722,8 +733,7 @@ Therefore, the robot should maintain the entire belief distribution rather than 
 
 This is particularly important in safety-critical applications. For instance, an autonomous aircraft should not ignore a $0.017$ probability of a dangerous event simply because the probability of the alternative is $0.983$.
 
-The belief distribution provides a representation of uncertainty that can be used to make decisions while accounting for the possible consequences of incorrect assumptions.
-
+The belief distribution provides a representation of uncertainty that can be used to make decisions while accounting for the possible consequences of incorrect assumptions.]
 
 === The Markov Assumption
 
@@ -1002,12 +1012,15 @@ For current state-of-the-art algorithms, the computational complexity of matrix 
 
 Each iteration of the Kalman filter algorithm has a lower-bound complexity of approximately $O(k^(2.4))$, where $k$ is the dimension of the measurement vector $z_t$. This complexity comes from the matrix inversion required when computing the Kalman gain in line 4.
 
+
 Even when considering certain sparse updates, the computational complexity is at least $O(n^2)$, where $n$ is the dimension of the state space. This is due to the matrix multiplication in line 6, although the matrix $K_t C_t$ may be sparse.
 
 In many applications, such as the robot mapping problems, the measurement space has a much lower dimensionality than the state space. Consequently, the update is dominated by the $O(n^2)$ operations.
 
+
+
 #figure(
-  image("../images/3/kalman_belief.png", width: 100%),
+  image("../images/3/kalman_belief.png", width: 95%),
   caption: [Illustration of Kalman filters: (a) initial belief, (b) a measurement (in bold)
 with the associated uncertainty, (c) belief after integrating the measurement into the
 belief using the Kalman filter algorithm, (d) belief after motion to the right (which
@@ -1084,14 +1097,17 @@ The resulting Gaussian has:
 - *Mean:* $mu_Y = a mu + b$
 - *Variance:* $sigma_Y^2 = a^2 sigma^2$
 
-This transformation is illustrated in the Figure below: 
-#figure(
-  image("../images/3/3a.png", width: 70%),
-  caption: [ Linear transformation of a Gaussian random variable]
-)
+This transformation is illustrated in @3a.
+
 The graph on the lower right shows the density of the original random variable $X$, while the upper right graph represents the linear function $y = a_x + b$. The gray area in the upper left graph illustrates the resulting Gaussian distribution of $Y$.
 
 This example is closely related to the state transition of the Kalman filter, where $X = x_(t-1)$ and $Y = x_t$, but without an additive noise variable. 
+
+#figure(
+  image("../images/3/3a.png", width: 60%),
+  caption: [ Linear transformation of a Gaussian random variable],
+) <3a>
+
 
 ==== Limitations of linear models
 
@@ -1137,12 +1153,7 @@ However, with arbitrary nonlinear functions $g$ and $h$, the resulting belief is
 
 ==== Effect of a Nonlinear Transformation
 
-The Figure:
-#figure(
-  image("../images/3/3b.png", width: 70%),
-  caption: [Non-linear transformation of a Gaussian random variable]
-)
- illustrates the impact of applying a nonlinear transformation to a Gaussian random variable.
+@3b illustrates the impact of applying a nonlinear transformation to a Gaussian random variable.
 
 Consider a Gaussian random variable $X$ and a nonlinear function $g$. The resulting random variable is:
 
@@ -1156,7 +1167,14 @@ Since this density cannot be computed in closed form, it is estimated using a sa
 - Pass each sample through the nonlinear function $g$.
 - Build a histogram over the range of possible values of $g$ to estimate the resulting probability density.
 
-As illustrated in Figure, the resulting distribution of $Y$ is no longer Gaussian. The nonlinearities in $g$ distort the original density of $X$, potentially destroying its Gaussian shape.
+
+As illustrated in @3b, the resulting distribution of $Y$ is no longer Gaussian. The nonlinearities in $g$ distort the original density of $X$, potentially destroying its Gaussian shape.
+
+
+#figure(
+  image("../images/3/3b.png", width: 60%),
+  caption: [Non-linear transformation of a Gaussian random variable]
+) <3b>
 
 ==== Gaussian Approximation in the EKF
 
@@ -1184,12 +1202,15 @@ The key idea underlying the EKF approximation is called *linearization*. It cons
 
 ==== Linearization principle
 
-The Figure:
+@3.4  illustrates the basic concept. 
+
 #figure(
-  image("../images/3/3.4.png", width: 70%),
+  image("../images/3/3.4.png", width: 60%),
   caption: [Illustration of linearization applied by the EKF]
-)
- illustrates the basic concept. Instead of passing a Gaussian distribution directly through a nonlinear function $g$, the EKF approximates $g$ with a linear function that is *tangent to $g$ at the mean* of the original Gaussian.
+) <3.4>
+
+
+Instead of passing a Gaussian distribution directly through a nonlinear function $g$, the EKF approximates $g$ with a linear function that is *tangent to $g$ at the mean* of the original Gaussian.
 
 Projecting the Gaussian through this linear approximation produces another Gaussian distribution, as illustrated by the dashed curve in the upper-left graph in Figure.
 
@@ -1296,6 +1317,11 @@ Here, $H_t$ is the Jacobian of the measurement function, evaluated at the predic
 
 Once the state transition and measurement functions have been linearized, the EKF follows the same structure as the standard Kalman filter.
 
+The algorithm alternates between two steps:
+
+- *Prediction:* the nonlinear state transition function $g$ is used to predict the mean, while its Jacobian $G_t$ is used to propagate the covariance.
+- *Measurement update:* the measurement Jacobian $H_t$ is used to calculate the Kalman gain and update the mean and covariance using the nonlinear measurement function $h$.
+
 #figure(
   kind: "algorithm",
   supplement: [Algorithm],
@@ -1318,10 +1344,6 @@ Once the state transition and measurement functions have been linearized, the EK
   ]
 ]
 
-The algorithm alternates between two steps:
-
-- *Prediction:* the nonlinear state transition function $g$ is used to predict the mean, while its Jacobian $G_t$ is used to propagate the covariance.
-- *Measurement update:* the measurement Jacobian $H_t$ is used to calculate the Kalman gain and update the mean and covariance using the nonlinear measurement function $h$.
 
 #note[
 The EKF makes nonlinear state transitions and measurements manageable by locally approximating them with linear functions using first-order Taylor expansion. The resulting Gaussian belief is an approximation of the true belief, and its accuracy depends on how well the local linearization represents the original nonlinear functions.
@@ -1398,17 +1420,17 @@ The accuracy of this approximation depends mainly on two factors:
 These two factors determine how well a first-order Taylor expansion can approximate the behavior of the original nonlinear function.
 
 =====  Effect of uncertainty
-The Figure:
-#figure(
-  image("../images/3/3.5.png", width: 70%),
-  caption: [Dependency of approximation quality on uncertainty. Both Gaussians (lower right) have the same mean and are passed through the same nonlinear function (upper right).]
-)
- illustrates how the uncertainty of the input Gaussian affects the quality of the EKF approximation.
+@3.5 illustrates how the uncertainty of the input Gaussian affects the quality of the EKF approximation.
 
 Consider two Gaussian random variables passed through the same nonlinear function $g$. Both Gaussians have the same mean, but different variances:
-- In the upper example, the Gaussian has higher uncertainty and is therefore more spread out.
-- In the lower example, the Gaussian has lower uncertainty and is more concentrated around its mean.
+- In @3.5 (a), the Gaussian has higher uncertainty and is therefore more spread out.
+- In @3.5 (b), the Gaussian has lower uncertainty and is more concentrated around its mean.
 Since the Taylor expansion is computed around the mean, both Gaussians are approximated using the same linearization of $g$.
+
+#figure(
+  image("../images/3/3.5.png", width: 50%),
+  caption: [Dependency of approximation quality on uncertainty. Both Gaussians (lower right) have the same mean and are passed through the same nonlinear function (upper right).]
+) <3.5>
 
 The gray areas in the upper-left graphs represent the resulting probability densities, computed using Monte Carlo estimation. The solid curves show the Gaussian distributions extracted from these densities, while the dashed curves represent the Gaussian approximations generated by the EKF linearization.
 
@@ -1420,16 +1442,16 @@ This explains why EKF-based estimation generally performs better when the robot'
 
 ===== 2. Effect of local nonlinearity
 
-The second factor affecting the quality of the linear Gaussian approximation is the local nonlinearity of the function $g$, as illustrated in Figure:
+The second factor affecting the quality of the linear Gaussian approximation is the local nonlinearity of the function $g$, as illustrated in @3.6:
 
 #figure(
-  image("../images/3/3.6.png", width: 70%),
+  image("../images/3/3.6.png", width: 55%),
   caption: [Dependence of approximation quality on local nonlinearity. Both Gaussians (lower right in each panel) have the same covariance and are passed through the same function (upper right).]
-)
+) <3.6>
 
 Consider two Gaussian random variables with the same variance, passed through the same nonlinear function. Unlike the previous example, the uncertainty is identical in both cases, but the means are located in different regions of the function:
-- In Figure 3.6a, the mean of the Gaussian lies in a region where the function $g$ is highly nonlinear.
-- In Figure 3.6b, the mean lies in a region where the function is approximately linear.
+- In @3.6 (a), the mean of the Gaussian lies in a region where the function $g$ is highly nonlinear.
+- In @3.6 (b) the mean lies in a region where the function is approximately linear.
 Since the EKF linearizes the function around the mean, the quality of the approximation depends on the behavior of the function in the region surrounding that point.
 
 The mismatch between the accurate Monte Carlo estimate (solid curve) and the Gaussian generated by the EKF linearization (dashed curve) shows that stronger local nonlinearities produce larger approximation errors.
@@ -1499,14 +1521,14 @@ The Extended Kalman Filter (EKF) uses a first-order Taylor series expansion to l
 
 The UKF often provides more accurate results than the EKF for nonlinear transformations. We discuss its algorithm without mathematical derivation.
 
-=== Linearization via the Unscented Transform
+=== Linearization via the Unscented Transfor
 
-The Figure:
+ @3.7:
 
 #figure(
-  image("../images/3/3.7.png", width: 70%),
+  image("../images/3/3.7.png", width: 60%),
   caption: [ Illustration of linearization applied by the UKF. The filter first extracts 2n +1 weighted sigma points from the n-dimensional Gaussian (n =1 in this example).]
-)
+) <3.7>
 
 illustrates the linearization applied by the UKF, called the unscented transform.
 
@@ -1554,26 +1576,25 @@ $ Sigma' = sum_(i=0)^(2n) w_c^[i] (Y^[i] - mu')(Y^[i] - mu')^T $
 
 This process captures how the nonlinear function changes the shape of the original Gaussian.
 
-Figure:
-
-
-#figure(
-  image("../images/3/3.8.png", width: 70%),
-  caption: [Linearization results for the UKF depending on the uncertainty of the
-original Gaussian.]
-)
-
-illustrates the dependency of the unscented transform on the
+@3.8 illustrates the dependency of the unscented transform on the
 uncertainty of the original Gaussian. For comparison, the results using the
 EKF Taylor series expansion are plotted alongside the UKF results.
 
-Figure:
+
 #figure(
-  image("../images/3/3.9.png", width: 70%),
+  image("../images/3/3.8.png", width: 60%),
+  caption: [Linearization results for the UKF depending on the uncertainty of the
+original Gaussian.]
+) <3.8>
+
+@3.9 shows an additional comparison between UKF and EKF approximation, here in dependency of the local nonlinearity of the function g. 
+
+#figure(
+  image("../images/3/3.9.png", width: 60%),
   caption: [Linearization results for the UKF depending on the mean of the original Gaussian.]
-)
-shows an additional comparison between UKF and EKF approximation, here in dependency of the local nonlinearity of the function g. As
-can be seen, the unscented transform is more accurate than the first order
+) <3.9>
+
+As can be seen, the unscented transform is more accurate than the first order
 Taylor series expansion applied by the EKF. In fact, it can be shown that the
 unscented transform is accurate in the first two terms of the Taylor expansion, while the EKF captures only the first order term. (It should be noted,
 however, that both the EKF and the UKF can be modified to capture higher
