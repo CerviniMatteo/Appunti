@@ -1771,7 +1771,7 @@ $
 The canonical form can be derived by expanding the exponent of the multivariate Gaussian distribution. Recall that:
 
 $
-p(x) = det(2 pi Sigma)^(-1/2)
+p(x) = 1/sqrt(det(2 pi Sigma))
 exp(-1/2 (x-mu)^T Sigma^(-1) (x-mu))
 $
 
@@ -1789,7 +1789,7 @@ $
 Substituting this expansion into the Gaussian density:
 
 $
-p(x) = det(2 pi Sigma)^(-1/2)
+p(x) = 1/sqrt(det(2 pi Sigma))
 exp(
 -1/2 x^T Sigma^(-1) x
 + x^T Sigma^(-1) mu
@@ -1801,7 +1801,7 @@ We can separate the terms that depend on $x$ from those that do not:
 
 $
 p(x) =
-det(2 pi Sigma)^(-1/2)
+1/sqrt(det(2 pi Sigma))
 exp(-1/2 mu^T Sigma^(-1) mu)
 $
 $
