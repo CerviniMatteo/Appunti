@@ -1596,9 +1596,7 @@ original Gaussian.]
 
 As can be seen, the unscented transform is more accurate than the first order
 Taylor series expansion applied by the EKF. In fact, it can be shown that the
-unscented transform is accurate in the first two terms of the Taylor expansion, while the EKF captures only the first order term. (It should be noted,
-however, that both the EKF and the UKF can be modified to capture higher
-order terms.)
+unscented transform is accurate in the first two terms of the Taylor expansion, while the EKF captures only the first order term. 
 
 Unlike the EKF, which uses a first-order Taylor approximation, the unscented transform captures the first two terms of the Taylor expansion and generally provides more accurate estimates.
 
