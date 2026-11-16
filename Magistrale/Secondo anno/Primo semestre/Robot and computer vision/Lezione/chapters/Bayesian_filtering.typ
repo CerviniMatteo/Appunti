@@ -1700,7 +1700,7 @@ The UKF uses deterministic sigma points, whereas particle filters use randomly s
 ]
 
 
-=== The Information Filter
+== The Information Filter
 
 The *Information Filter (IF)* is the dual of the Kalman Filter (KF). Like the KF and its nonlinear extensions, the Extended Kalman Filter (EKF) and the Unscented Kalman Filter (UKF), the standard Information Filter represents the robot's belief by a Gaussian distribution.
 
@@ -1875,8 +1875,6 @@ Unlike ordinary Euclidean distance, the Mahalanobis distance accounts for the va
 
 The Information Filter uses the same linear Gaussian state-transition and measurement models as the standard Kalman Filter.
 
-==== Linear Gaussian Models
-
 The state transition is described by:
 
 $
@@ -2040,7 +2038,7 @@ As in the EKF, nonlinear functions are handled through local linearization using
 
 The EIF prediction and measurement update equations are largely analogous to those of the standard Information Filter. However, the linear model matrices $A_t$, $B_t$, and $C_t$ are replaced by nonlinear functions and their corresponding Jacobians.
 
-==== Nonlinear Models
+=== Nonlinear Models
 
 The EIF assumes the following nonlinear state-transition and measurement models:
 
@@ -2188,6 +2186,9 @@ is the corrected measurement term resulting from the linearization of the nonlin
 
 
 === Practical Considerations of the Extended Information Filter
+The Extended Information Filter (EIF) is a nonlinear extension of the Information Filter, similar to how the Extended Kalman Filter (EKF) extends the Kalman Filter.
+
+Limitations of the EIF include the need to recover a state estimate during the update process, which requires matrix inversions. This can make the EIF less computationally efficient than the EKF, especially in high-dimensional state spaces.
 
 ==== Computational Limitations
 
