@@ -1699,4 +1699,593 @@ The algorithm returns the updated belief $(mu_t, Sigma_t)$.
 The UKF uses deterministic sigma points, whereas particle filters use randomly sampled particles. The UKF is more efficient for approximately Gaussian beliefs, while particle filters are more flexible when representing complex, non-Gaussian distributions.
 ]
 
-== The Information Filter
+
+=== The Information Filter
+
+The *Information Filter (IF)* is the dual of the Kalman Filter (KF). Like the KF and its nonlinear extensions, the Extended Kalman Filter (EKF) and the Unscented Kalman Filter (UKF), the standard Information Filter represents the robot's belief by a Gaussian distribution.
+
+Consequently, the standard Information Filter relies on the same assumptions as the Kalman Filter. The main difference between the two algorithms is how the Gaussian belief is represented.
+
+- *Kalman Filter:* represents a Gaussian using its *moments*: the mean $mu$ and covariance matrix $Sigma$.
+- *Information Filter:* represents a Gaussian using its *canonical parameters*: the information vector $xi$ and information matrix $Omega$.
+
+The two parameterizations are related by:
+
+$
+Omega = Sigma^(-1)
+$
+
+$
+xi = Sigma^(-1) mu
+$
+
+Conversely, the moments can be recovered from the canonical parameters:
+
+$
+Sigma = Omega^(-1)
+$
+
+$
+mu = Omega^(-1) xi
+$
+
+This difference in parameterization leads to different update equations. Operations that are computationally expensive in one parameterization can be simpler in the other, and vice versa. In particular, the Information Filter has an additive measurement update, whereas its prediction step involves matrix inversions.
+
+The moment and canonical parameterizations are therefore dual representations of a Gaussian, just as the Kalman Filter and Information Filter are dual filtering algorithms.
+
+#note[
+The main distinction is the representation of uncertainty:
+
+- The KF represents the belief using an estimate and its uncertainty, $mu$ and $Sigma$.
+- The IF represents the belief using information and precision, $xi$ and $Omega$.
+]
+
+=== Canonical Parameterization
+
+The *canonical parameterization* of a multivariate Gaussian is defined by an information matrix $Omega$ and an information vector $xi$.
+
+The information matrix is the inverse of the covariance matrix:
+
+$
+Omega = Sigma^(-1)
+$
+
+It is also called the *precision matrix*. The information vector is defined as:
+
+$
+xi = Sigma^(-1) mu
+$
+
+Together, $Omega$ and $xi$ completely determine a non-degenerate Gaussian distribution. The original mean and covariance can be recovered as:
+
+$
+Sigma = Omega^(-1)
+$
+
+$
+mu = Omega^(-1) xi
+$
+
+==== Derivation of the Canonical Parameterization
+
+The canonical form can be derived by expanding the exponent of the multivariate Gaussian distribution. Recall that:
+
+$
+p(x) = det(2 pi Sigma)^(-1/2)
+exp(-1/2 (x-mu)^T Sigma^(-1) (x-mu))
+$
+
+Expanding the quadratic term gives:
+
+$
+(x-mu)^T Sigma^(-1) (x-mu)
+$
+$
+= x^T Sigma^(-1) x
+- 2 x^T Sigma^(-1) mu
++ mu^T Sigma^(-1) mu
+$
+
+Substituting this expansion into the Gaussian density:
+
+$
+p(x) = det(2 pi Sigma)^(-1/2)
+exp(
+-1/2 x^T Sigma^(-1) x
++ x^T Sigma^(-1) mu
+- 1/2 mu^T Sigma^(-1) mu
+)
+$
+
+We can separate the terms that depend on $x$ from those that do not:
+
+$
+p(x) =
+det(2 pi Sigma)^(-1/2)
+exp(-1/2 mu^T Sigma^(-1) mu)
+$
+$
+times exp(
+-1/2 x^T Sigma^(-1) x
++ x^T Sigma^(-1) mu
+)
+$
+
+The first factor is independent of $x$, so it can be absorbed into the normalization constant $eta$. Therefore:
+
+$
+p(x) = eta exp(
+-1/2 x^T Sigma^(-1) x
++ x^T Sigma^(-1) mu
+)
+$
+
+Using the canonical parameters $Omega = Sigma^(-1)$ and $xi = Sigma^(-1) mu$, we obtain:
+
+$
+p(x) = eta exp(-1/2 x^T Omega x + x^T xi)
+$
+
+==== Negative Logarithm and Mahalanobis Distance
+
+The canonical parameterization is useful because the negative logarithm of a Gaussian is a quadratic function of $x$.
+
+Taking the negative logarithm of the canonical form gives:
+
+$
+-log p(x) = "const". + 1/2 x^T Omega x - x^T xi
+$
+
+Here, `const.` is independent of $x$. The expression contains:
+
+- A quadratic term, $1/2 x^T Omega x$, determined by the information matrix $Omega$.
+- A linear term, $-x^T xi$, determined by the information vector $xi$.
+
+For a non-degenerate Gaussian, the covariance matrix is positive definite, and therefore its inverse $Omega$ is also positive definite. The negative log-density is consequently a strictly convex quadratic function.
+
+Its minimum occurs at the mean of the Gaussian. Differentiating with respect to $x$ and setting the result to zero:
+
+$
+(partial [-log p(x)])/(partial x) = 0
+$
+
+$
+Omega x - xi = 0
+$
+
+Solving for $x$:
+
+$
+x = Omega^(-1) xi = mu
+$
+
+Thus, the minimum of the negative log-density is located at the Gaussian mean.
+
+The matrix $Omega$ determines how quickly the quadratic function increases along different directions of the state space. A quadratic distance weighted by a positive-definite matrix is called the *Mahalanobis distance*.
+
+The squared Mahalanobis distance from the mean is:
+
+$
+d_M^2(x, mu) = (x-mu)^T Omega (x-mu)
+$
+
+Unlike ordinary Euclidean distance, the Mahalanobis distance accounts for the variances of the individual dimensions and their correlations.
+
+=== Information Filter Models
+
+The Information Filter uses the same linear Gaussian state-transition and measurement models as the standard Kalman Filter.
+
+==== Linear Gaussian Models
+
+The state transition is described by:
+
+$
+x_t = A_t x_(t-1) + B_t u_t + epsilon_t
+$
+
+The measurement model is:
+
+$
+z_t = C_t x_t + delta_t
+$
+
+where:
+
+- $A_t$ is the state-transition matrix.
+- $B_t$ is the control-input matrix.
+- $u_t$ is the control vector.
+- $C_t$ is the measurement matrix.
+- $epsilon_t$ is the process noise.
+- $delta_t$ is the measurement noise.
+
+The noise variables are assumed to be zero-mean Gaussian variables:
+
+$
+epsilon_t ~ cal(N)(0, R_t)
+$
+
+$
+delta_t ~ cal(N)(0, Q_t)
+$
+
+Here, $R_t$ is the process-noise covariance matrix, while $Q_t$ is the measurement-noise covariance matrix.
+
+=== Information Filter Algorithm
+
+The Information Filter takes as input the belief at time $t-1$, represented by its canonical parameters $xi_(t-1)$ and $Omega_(t-1)$. It also receives the control input $u_t$ and the new measurement $z_t$.
+
+The algorithm returns the updated information vector $xi_t$ and information matrix $Omega_t$, which describe the belief at time $t$.
+
+#figure(
+  kind: "algorithm",
+  supplement: [Algorithm],
+  caption: [The Information Filter],
+)[
+  #set text(size: 9pt)
+  #block(
+    inset: 10pt,
+    stroke: 0.5pt,
+    radius: 4pt,
+  )[
+    #align(left)[
+      + *Algorithm Information_filter*($xi_(t-1), Omega_(t-1), u_t, z_t$):
+      + $quad overline(Omega)_t =
+        (A_t Omega_(t-1)^(-1) A_t^T + R_t)^(-1)
+        $
+      + $quad  overline(xi)_t =
+        overline(Omega)_t
+        (A_t Omega_(t-1)^(-1) xi_(t-1) + B_t u_t)
+        $
+      + $quad  Omega_t =
+        overline(Omega)_t + C_t^T Q_t^(-1) C_t
+        $
+      + $quad  xi_t =
+        overline(xi)_t + C_t^T Q_t^(-1) z_t
+        $
+      + $bold("return") \; xi_t, Omega_t
+        $
+    ]
+]
+]
+
+As in the Kalman Filter, the update consists of two phases: a *prediction step* and a *measurement update step*.
+
+==== Prediction Step
+
+The prediction step incorporates the control input $u_t$ and propagates the previous belief through the state-transition model. It accounts for process noise and produces the predicted canonical parameters, denoted by $overline(xi)_t$ and $overline(Omega)_t$.
+
+The predicted information matrix is:
+
+$
+overline(Omega)_t =
+(A_t Omega_(t-1)^(-1) A_t^T + R_t)^(-1)
+$
+
+The predicted information vector is:
+
+$
+overline(xi)_t =
+overline(Omega)_t
+(A_t Omega_(t-1)^(-1) xi_(t-1) + B_t u_t)
+$
+
+The predicted parameters describe the Gaussian belief over $x_t$ after incorporating the control input, but *before incorporating the new measurement* $z_t$.
+
+==== Measurement Update
+
+The measurement update incorporates the new sensor observation $z_t$ into the predicted belief.
+
+The measurement contributes the information matrix $C_t^T Q_t^(-1) C_t$. Since information matrices combine additively, the updated information matrix is:
+
+$
+Omega_t =
+overline(Omega)_t + C_t^T Q_t^(-1) C_t
+$
+
+The corresponding contribution to the information vector is $C_t^T Q_t^(-1) z_t$, giving:
+
+$
+xi_t =
+overline(xi)_t + C_t^T Q_t^(-1) z_t
+$
+
+The updated parameters $xi_t$ and $Omega_t$ therefore describe the belief after incorporating both the control input and the new measurement.
+
+
+=== Computational Complexity
+
+The prediction and measurement update steps can have very different computational costs, especially when the state space has many dimensions.
+
+==== Information Filter
+
+The prediction step involves matrix inversions of size $n times n$, where $n$ is the dimension of the state space. In the complexity estimate used in the source text, these inversions require approximately:
+
+$
+O(n^(2.4))
+$
+
+In contrast, the measurement update is additive and requires at most:
+
+$
+O(n^2)
+$
+
+The measurement update can be even more efficient when measurements provide information about only a subset of the state variables.
+
+==== Comparison with the Kalman Filter
+
+The computational roles of the two filters are reversed:
+
+- *Kalman Filter:* the prediction step is additive and computationally efficient, whereas the measurement update requires matrix inversion.
+- *Information Filter:* the prediction step involves matrix inversions, whereas the measurement update is additive and computationally efficient.
+
+According to the complexity estimates in the source text, the Kalman Filter measurement update has a worst-case complexity of approximately $O(n^(2.4))$, while the Information Filter measurement update requires at most $O(n^2)$.
+
+#note[
+The computational advantage depends on the structure of the problem.
+
+For example, if measurements affect only a subset of the state variables, the Information Filter can perform efficient measurement updates because the information contributed by the measurements is added directly to the existing information parameters.
+
+Conversely, when the prediction step is simpler than the measurement update, the standard Kalman Filter may be more advantageous.
+]
+
+This illustrates the *dual nature* of the Kalman Filter and the Information Filter: operations that are computationally expensive in one parameterization can become computationally efficient in the other.
+
+
+== The Extended Information Filter
+
+The *Extended Information Filter (EIF)* extends the Information Filter to nonlinear state-transition and measurement models.
+
+As in the EKF, nonlinear functions are handled through local linearization using Jacobian matrices.
+
+The EIF prediction and measurement update equations are largely analogous to those of the standard Information Filter. However, the linear model matrices $A_t$, $B_t$, and $C_t$ are replaced by nonlinear functions and their corresponding Jacobians.
+
+==== Nonlinear Models
+
+The EIF assumes the following nonlinear state-transition and measurement models:
+
+*State transition model:*
+
+$
+x_t = g(u_t, x_(t-1)) + epsilon_t
+$
+
+*Measurement model:*
+
+$
+z_t = h(x_t) + delta_t
+$
+
+where:
+
+- $g$ is the nonlinear state-transition function.
+- $h$ is the nonlinear measurement function.
+- $u_t$ is the control input.
+- $epsilon_t$ is the zero-mean process noise, with covariance $R_t$.
+- $delta_t$ is the zero-mean measurement noise, with covariance $Q_t$.
+
+The nonlinear functions are linearized using their Jacobian matrices:
+
+- $G_t$: Jacobian of the state-transition function $g$.
+- $H_t$: Jacobian of the measurement function $h$.
+
+=== Extended information Filter Algorithm
+The extended information filter takes as input the previous belief represented by its canonical parameters $xi_(t-1)$ and $Omega_(t-1)$, the control input $u_t$, and the new measurement $z_t$.
+The algorithm returns the updated canonical parameters $xi_t$ and $Omega_t$, which describe the belief at time $t$.
+
+
+#figure(
+  kind: "algorithm",
+  supplement: [Algorithm],
+  caption: [The Extended Information Filter],
+)[
+  #set text(size: 9pt)
+  #block(
+    inset: 10pt,
+    stroke: 0.5pt,
+    radius: 4pt,
+  )[
+    #align(left)[
+    + *Algorithm* Extended_information_filter($xi_(t-1), Omega_(t-1), u_t, z_t$)
+    + $ quad mu_(t-1) = Omega_(t-1)^(-1) xi_(t-1)$
+    + $ quad overline(Omega)_t =
+      (G_t Omega_(t-1)^(-1) G_t^T + R_t)^(-1)$
+    + $ quad overline(xi)_t =
+      overline(Omega)_t g(u_t, mu_(t-1))$
+    + $ quad overline(mu)_t = g(u_t, mu_(t-1))$
+    + $ quad Omega_t =
+      overline(Omega)_t + H_t^T Q_t^(-1) H_t$
+    + $ quad xi_t =
+      overline(xi)_t +
+      H_t^T Q_t^(-1)
+      (z_t - h(overline(mu)_t) + H_t overline(mu)_t)$
+    + $
+      bold("return") \; xi_t, Omega_t$]
+  ]
+]
+
+==== State Estimate Recovery
+
+Unlike the standard linear Information Filter, the EIF requires an explicit state estimate to evaluate its nonlinear functions and their Jacobians.
+
+This is necessary because both $g$ and $h$ require a state estimate as input.
+
+The state estimate is recovered from the previous canonical parameters:
+
+$
+mu_(t-1) = Omega_(t-1)^(-1) xi_(t-1)
+$
+
+This operation converts the information representation back into the moments representation, allowing the nonlinear functions to be evaluated.
+
+The predicted state estimate is then obtained by applying the nonlinear motion model:
+
+$
+overline(mu)_t = g(u_t, mu_(t-1))
+$
+
+The Jacobians are evaluated around the corresponding state estimates:
+
+$
+G_t = (partial g(u_t,x))/(partial x)
+|_(x=mu_(t-1))
+$
+
+$
+H_t = (partial h(x))/(partial x)
+|_(x=overline(mu)_t)
+$
+
+The need to recover the state estimate may seem contrary to the objective of representing the belief using canonical parameters. This issue becomes particularly relevant when applying the EIF to robotic mapping.
+
+==== Prediction Step
+
+The prediction step propagates the previous belief through the nonlinear motion model.
+
+First, the predicted information matrix is computed:
+
+$
+overline(Omega)_t =
+(G_t Omega_(t-1)^(-1) G_t^T + R_t)^(-1)
+$
+
+The predicted information vector is:
+
+$
+overline(xi)_t =
+overline(Omega)_t g(u_t, mu_(t-1))
+$
+
+These parameters describe the predicted Gaussian belief before incorporating the new measurement.
+
+==== Measurement Update
+
+The measurement update incorporates the new observation $z_t$ using the linearized measurement model.
+
+The updated information matrix is:
+
+$
+Omega_t =
+overline(Omega)_t + H_t^T Q_t^(-1) H_t
+$
+
+The updated information vector is:
+
+$
+xi_t =
+overline(xi)_t +
+H_t^T Q_t^(-1)
+(z_t - h(overline(mu)_t) + H_t overline(mu)_t)
+$
+
+The expression:
+
+$
+z_t - h(overline(mu)_t) + H_t overline(mu)_t
+$
+
+is the corrected measurement term resulting from the linearization of the nonlinear measurement function around the predicted state estimate.
+
+
+=== Practical Considerations of the Extended Information Filter
+
+==== Computational Limitations
+
+A primary disadvantage of the Extended Information Filter is the need to recover a state estimate during the update process.
+
+As explained previously, the EIF must compute:
+
+$
+mu_(t-1) = Omega_(t-1)^(-1) xi_(t-1)
+$
+
+This operation requires the inversion of the information matrix.
+
+Additional matrix inversions are also required during the prediction step.
+
+In contrast, the EKF generally does not require matrix inversions of comparable size in its prediction and measurement update equations.
+
+Consequently, for high-dimensional state spaces, the EIF is generally considered computationally less efficient than the EKF.
+
+This is one of the main reasons why the EKF has been considerably more popular than the EIF in robotics applications.
+
+==== Sparse Information Matrices
+
+The computational limitations of the EIF do not necessarily apply when the information matrix has a particular structure.
+
+In many robotics problems, interactions between state variables are local. As a consequence, the information matrix may be *sparse*, meaning that most of its elements are zero.
+
+Importantly, this sparsity does not generally translate into sparsity of the covariance matrix.
+
+This property can make the Information Filter particularly advantageous for large-scale estimation problems.
+
+==== Gaussian Markov Random Fields
+
+An Information Filter can be interpreted as a graph in which state variables are represented by nodes.
+
+Two state variables are connected whenever the corresponding off-diagonal element of the information matrix is non-zero.
+
+Therefore:
+
+- Sparse information matrices correspond to sparse graphs.
+- Non-zero off-diagonal elements represent dependencies between state variables.
+- Zero off-diagonal elements indicate conditional independence between the corresponding variables, given the remaining variables.
+
+These graphs are known as *Gaussian Markov Random Fields (GMRFs)*.
+
+Several algorithms have been developed to efficiently perform estimation and information updates on such structures. One example is *loopy belief propagation*.
+
+In later robotics applications, particularly mapping, the information matrix can be approximately sparse. By exploiting this structure, it is possible to develop Extended Information Filters that are significantly more efficient than both standard Kalman Filters and non-sparse Information Filters.
+
+#note[
+The main advantage of the EIF in large-scale robotics problems is not necessarily its basic filtering algorithm, but its ability to exploit the sparsity of the information matrix.
+
+This allows information to be integrated locally without requiring every update to affect the entire state space.
+]
+
+
+=== Comparison Between Gaussian Filters
+
+The following table highlights the main differences between the Kalman Filter family and the Information Filter family:
+
+#block[
+  #set text(size: 9pt)
+  #table(
+  columns: (1.1fr, 1fr, 1fr),
+  align: left,
+  stroke: none,
+  inset: 4pt,
+  table.hline(),
+  table.header(
+    [*Property*],
+    [*Kalman Filter family*],
+    [*Information Filter family*],
+    table.hline(),
+  ),
+  [Standard algorithm],
+  [KF],
+  [IF],
+  [Nonlinear extension],
+  [EKF],
+  [EIF],
+  [Gaussian representation],
+  [Mean and covariance $mu, Sigma$],
+  [Information vector and matrix $xi, Omega$],
+  [Prediction step],
+  [Additive in the moment representation],
+  [Requires matrix inversion],
+  [Measurement update],
+  [Requires matrix inversion],
+  [Additive in the information representation],
+  [Nonlinear models],
+  [Linearized using Jacobians in the EKF],
+  [Linearized using Jacobians in the EIF],
+  [State estimate recovery],
+  [Directly available as $mu$],
+  [Requires $mu = Omega^(-1) xi$],
+  [Main structural advantage],
+  [Efficient moment-based updates],
+  [Efficient information integration and sparse representations],
+    table.hline()
+  )
+]
