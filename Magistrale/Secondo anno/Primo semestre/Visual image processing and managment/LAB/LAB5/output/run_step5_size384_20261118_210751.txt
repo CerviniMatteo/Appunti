@@ -1,15 +1,14 @@
 
 ========================================
 RUN CONFIGURATION
-Feature step: 10
-Image size: 256
-Started: 18-Nov-2026 12:06:37
+Feature step: 5
+Image size: 384
+Started: 18-Nov-2026 21:07:51
 ========================================
 
 Creating feature grid
 Checking features
 Features loaded from cache
-Splitting training and validation
 
 ========================================
 TESTING K = 10
@@ -46,19 +45,18 @@ K=10 | Epoch 28/30
 K=10 | Epoch 29/30
 K=10 | Epoch 30/30
 Building training BOW
-Building validation BOW
 Automatic classifier selection
-Classifying validation set
+Reading CV loss from fitcauto results
 
 RESULTS FOR K = 10
-Accuracy: 54.00%
-Macro F1: 0.5162
-K-means time: 10.45 s
-Classifier time: 40.72 s
-Selected classifier: ClassificationKNN
+CV accuracy: 61.29%
+K-means time: 106.50 s
+Classifier time: 16.94 s
+Selected classifier: CompactClassificationEnsemble
+Model details: CompactClassificationEnsemble
 New best configuration found
 
-BEST SO FAR: K=10 | Macro F1=0.5162 | Classifier: ClassificationKNN
+BEST SO FAR: K=10 | CV accuracy=61.29% | Classifier: CompactClassificationEnsemble
 
 ========================================
 TESTING K = 50
@@ -95,19 +93,18 @@ K=50 | Epoch 28/30
 K=50 | Epoch 29/30
 K=50 | Epoch 30/30
 Building training BOW
-Building validation BOW
 Automatic classifier selection
-Classifying validation set
+Reading CV loss from fitcauto results
 
 RESULTS FOR K = 50
-Accuracy: 58.00%
-Macro F1: 0.5417
-K-means time: 12.82 s
-Classifier time: 28.26 s
-Selected classifier: classreg.learning.classif.CompactClassificationNaiveBayes
+CV accuracy: 74.57%
+K-means time: 142.57 s
+Classifier time: 28.03 s
+Selected classifier: CompactClassificationECOC
+Model details: CompactClassificationECOC
 New best configuration found
 
-BEST SO FAR: K=50 | Macro F1=0.5417 | Classifier: classreg.learning.classif.CompactClassificationNaiveBayes
+BEST SO FAR: K=50 | CV accuracy=74.57% | Classifier: CompactClassificationECOC
 
 ========================================
 TESTING K = 75
@@ -144,18 +141,17 @@ K=75 | Epoch 28/30
 K=75 | Epoch 29/30
 K=75 | Epoch 30/30
 Building training BOW
-Building validation BOW
 Automatic classifier selection
-Classifying validation set
+Reading CV loss from fitcauto results
 
 RESULTS FOR K = 75
-Accuracy: 58.00%
-Macro F1: 0.5262
-K-means time: 14.06 s
-Classifier time: 37.04 s
-Selected classifier: ClassificationKNN
+CV accuracy: 71.29%
+K-means time: 154.41 s
+Classifier time: 12.51 s
+Selected classifier: CompactClassificationEnsemble
+Model details: CompactClassificationEnsemble
 
-BEST SO FAR: K=50 | Macro F1=0.5417 | Classifier: classreg.learning.classif.CompactClassificationNaiveBayes
+BEST SO FAR: K=50 | CV accuracy=74.57% | Classifier: CompactClassificationECOC
 
 ========================================
 TESTING K = 100
@@ -192,19 +188,18 @@ K=100 | Epoch 28/30
 K=100 | Epoch 29/30
 K=100 | Epoch 30/30
 Building training BOW
-Building validation BOW
 Automatic classifier selection
-Classifying validation set
+Reading CV loss from fitcauto results
 
 RESULTS FOR K = 100
-Accuracy: 59.33%
-Macro F1: 0.5534
-K-means time: 15.54 s
-Classifier time: 30.01 s
+CV accuracy: 79.29%
+K-means time: 177.77 s
+Classifier time: 35.89 s
 Selected classifier: ClassificationKNN
+Model details: ClassificationKNN, NumNeighbors=9, distance=euclidean
 New best configuration found
 
-BEST SO FAR: K=100 | Macro F1=0.5534 | Classifier: ClassificationKNN
+BEST SO FAR: K=100 | CV accuracy=79.29% | Classifier: ClassificationKNN
 
 ========================================
 TESTING K = 150
@@ -241,18 +236,17 @@ K=150 | Epoch 28/30
 K=150 | Epoch 29/30
 K=150 | Epoch 30/30
 Building training BOW
-Building validation BOW
 Automatic classifier selection
-Classifying validation set
+Reading CV loss from fitcauto results
 
 RESULTS FOR K = 150
-Accuracy: 58.00%
-Macro F1: 0.5362
-K-means time: 21.20 s
-Classifier time: 23.51 s
-Selected classifier: classreg.learning.classif.CompactClassificationNaiveBayes
+CV accuracy: 72.71%
+K-means time: 225.93 s
+Classifier time: 23.89 s
+Selected classifier: ClassificationKNN
+Model details: ClassificationKNN, NumNeighbors=33, distance=cosine
 
-BEST SO FAR: K=100 | Macro F1=0.5534 | Classifier: ClassificationKNN
+BEST SO FAR: K=100 | CV accuracy=79.29% | Classifier: ClassificationKNN
 
 ========================================
 TESTING K = 200
@@ -289,18 +283,18 @@ K=200 | Epoch 28/30
 K=200 | Epoch 29/30
 K=200 | Epoch 30/30
 Building training BOW
-Building validation BOW
 Automatic classifier selection
-Classifying validation set
+Reading CV loss from fitcauto results
 
 RESULTS FOR K = 200
-Accuracy: 57.33%
-Macro F1: 0.5030
-K-means time: 25.90 s
-Classifier time: 20.78 s
-Selected classifier: ClassificationKNN
+CV accuracy: 81.71%
+K-means time: 260.50 s
+Classifier time: 14.53 s
+Selected classifier: CompactClassificationEnsemble
+Model details: CompactClassificationEnsemble
+New best configuration found
 
-BEST SO FAR: K=100 | Macro F1=0.5534 | Classifier: ClassificationKNN
+BEST SO FAR: K=200 | CV accuracy=81.71% | Classifier: CompactClassificationEnsemble
 
 ========================================
 TESTING K = 250
@@ -337,19 +331,17 @@ K=250 | Epoch 28/30
 K=250 | Epoch 29/30
 K=250 | Epoch 30/30
 Building training BOW
-Building validation BOW
 Automatic classifier selection
-Classifying validation set
+Reading CV loss from fitcauto results
 
 RESULTS FOR K = 250
-Accuracy: 70.00%
-Macro F1: 0.6841
-K-means time: 28.59 s
-Classifier time: 19.06 s
-Selected classifier: classreg.learning.classif.CompactClassificationEnsemble
-New best configuration found
+CV accuracy: 74.57%
+K-means time: 312.87 s
+Classifier time: 34.40 s
+Selected classifier: CompactClassificationEnsemble
+Model details: CompactClassificationEnsemble
 
-BEST SO FAR: K=250 | Macro F1=0.6841 | Classifier: classreg.learning.classif.CompactClassificationEnsemble
+BEST SO FAR: K=200 | CV accuracy=81.71% | Classifier: CompactClassificationEnsemble
 
 ========================================
 TESTING K = 300
@@ -386,18 +378,17 @@ K=300 | Epoch 28/30
 K=300 | Epoch 29/30
 K=300 | Epoch 30/30
 Building training BOW
-Building validation BOW
 Automatic classifier selection
-Classifying validation set
+Reading CV loss from fitcauto results
 
 RESULTS FOR K = 300
-Accuracy: 61.33%
-Macro F1: 0.5982
-K-means time: 31.49 s
-Classifier time: 18.49 s
-Selected classifier: ClassificationKNN
+CV accuracy: 74.14%
+K-means time: 343.05 s
+Classifier time: 34.32 s
+Selected classifier: CompactClassificationEnsemble
+Model details: CompactClassificationEnsemble
 
-BEST SO FAR: K=250 | Macro F1=0.6841 | Classifier: classreg.learning.classif.CompactClassificationEnsemble
+BEST SO FAR: K=200 | CV accuracy=81.71% | Classifier: CompactClassificationEnsemble
 
 ========================================
 TESTING K = 350
@@ -434,18 +425,17 @@ K=350 | Epoch 28/30
 K=350 | Epoch 29/30
 K=350 | Epoch 30/30
 Building training BOW
-Building validation BOW
 Automatic classifier selection
-Classifying validation set
+Reading CV loss from fitcauto results
 
 RESULTS FOR K = 350
-Accuracy: 65.33%
-Macro F1: 0.6374
-K-means time: 35.02 s
-Classifier time: 33.32 s
-Selected classifier: classreg.learning.classif.CompactClassificationEnsemble
+CV accuracy: 74.71%
+K-means time: 380.61 s
+Classifier time: 42.90 s
+Selected classifier: ClassificationKNN
+Model details: ClassificationKNN, NumNeighbors=1, distance=cosine
 
-BEST SO FAR: K=250 | Macro F1=0.6841 | Classifier: classreg.learning.classif.CompactClassificationEnsemble
+BEST SO FAR: K=200 | CV accuracy=81.71% | Classifier: CompactClassificationEnsemble
 
 ========================================
 TESTING K = 400
@@ -482,18 +472,18 @@ K=400 | Epoch 28/30
 K=400 | Epoch 29/30
 K=400 | Epoch 30/30
 Building training BOW
-Building validation BOW
 Automatic classifier selection
-Classifying validation set
+Reading CV loss from fitcauto results
 
 RESULTS FOR K = 400
-Accuracy: 59.33%
-Macro F1: 0.5474
-K-means time: 37.51 s
-Classifier time: 29.15 s
-Selected classifier: classreg.learning.classif.CompactClassificationECOC
+CV accuracy: 84.00%
+K-means time: 412.15 s
+Classifier time: 39.38 s
+Selected classifier: CompactClassificationEnsemble
+Model details: CompactClassificationEnsemble
+New best configuration found
 
-BEST SO FAR: K=250 | Macro F1=0.6841 | Classifier: classreg.learning.classif.CompactClassificationEnsemble
+BEST SO FAR: K=400 | CV accuracy=84.00% | Classifier: CompactClassificationEnsemble
 
 ========================================
 TESTING K = 500
@@ -530,18 +520,17 @@ K=500 | Epoch 28/30
 K=500 | Epoch 29/30
 K=500 | Epoch 30/30
 Building training BOW
-Building validation BOW
 Automatic classifier selection
-Classifying validation set
+Reading CV loss from fitcauto results
 
 RESULTS FOR K = 500
-Accuracy: 66.67%
-Macro F1: 0.6420
-K-means time: 45.42 s
-Classifier time: 81.58 s
-Selected classifier: classreg.learning.classif.CompactClassificationEnsemble
+CV accuracy: 81.00%
+K-means time: 474.59 s
+Classifier time: 54.28 s
+Selected classifier: CompactClassificationEnsemble
+Model details: CompactClassificationEnsemble
 
-BEST SO FAR: K=250 | Macro F1=0.6841 | Classifier: classreg.learning.classif.CompactClassificationEnsemble
+BEST SO FAR: K=400 | CV accuracy=84.00% | Classifier: CompactClassificationEnsemble
 
 ========================================
 TESTING K = 600
@@ -578,18 +567,17 @@ K=600 | Epoch 28/30
 K=600 | Epoch 29/30
 K=600 | Epoch 30/30
 Building training BOW
-Building validation BOW
 Automatic classifier selection
-Classifying validation set
+Reading CV loss from fitcauto results
 
 RESULTS FOR K = 600
-Accuracy: 64.67%
-Macro F1: 0.6196
-K-means time: 48.22 s
-Classifier time: 26.95 s
-Selected classifier: classreg.learning.classif.CompactClassificationECOC
+CV accuracy: 71.14%
+K-means time: 523.74 s
+Classifier time: 51.41 s
+Selected classifier: ClassificationKNN
+Model details: ClassificationKNN, NumNeighbors=99, distance=cosine
 
-BEST SO FAR: K=250 | Macro F1=0.6841 | Classifier: classreg.learning.classif.CompactClassificationEnsemble
+BEST SO FAR: K=400 | CV accuracy=84.00% | Classifier: CompactClassificationEnsemble
 
 ========================================
 TESTING K = 700
@@ -626,18 +614,17 @@ K=700 | Epoch 28/30
 K=700 | Epoch 29/30
 K=700 | Epoch 30/30
 Building training BOW
-Building validation BOW
 Automatic classifier selection
-Classifying validation set
+Reading CV loss from fitcauto results
 
 RESULTS FOR K = 700
-Accuracy: 62.00%
-Macro F1: 0.5977
-K-means time: 55.02 s
-Classifier time: 10.09 s
-Selected classifier: classreg.learning.classif.CompactClassificationECOC
+CV accuracy: 81.29%
+K-means time: 577.50 s
+Classifier time: 13.80 s
+Selected classifier: CompactClassificationECOC
+Model details: CompactClassificationECOC
 
-BEST SO FAR: K=250 | Macro F1=0.6841 | Classifier: classreg.learning.classif.CompactClassificationEnsemble
+BEST SO FAR: K=400 | CV accuracy=84.00% | Classifier: CompactClassificationEnsemble
 
 ========================================
 TESTING K = 800
@@ -674,18 +661,17 @@ K=800 | Epoch 28/30
 K=800 | Epoch 29/30
 K=800 | Epoch 30/30
 Building training BOW
-Building validation BOW
 Automatic classifier selection
-Classifying validation set
+Reading CV loss from fitcauto results
 
 RESULTS FOR K = 800
-Accuracy: 56.67%
-Macro F1: 0.5557
-K-means time: 61.01 s
-Classifier time: 3.60 s
-Selected classifier: ClassificationKNN
+CV accuracy: 79.29%
+K-means time: 633.60 s
+Classifier time: 10.47 s
+Selected classifier: CompactClassificationECOC
+Model details: CompactClassificationECOC
 
-BEST SO FAR: K=250 | Macro F1=0.6841 | Classifier: classreg.learning.classif.CompactClassificationEnsemble
+BEST SO FAR: K=400 | CV accuracy=84.00% | Classifier: CompactClassificationEnsemble
 
 ========================================
 TESTING K = 900
@@ -722,18 +708,17 @@ K=900 | Epoch 28/30
 K=900 | Epoch 29/30
 K=900 | Epoch 30/30
 Building training BOW
-Building validation BOW
 Automatic classifier selection
-Classifying validation set
+Reading CV loss from fitcauto results
 
 RESULTS FOR K = 900
-Accuracy: 64.00%
-Macro F1: 0.6260
-K-means time: 68.19 s
-Classifier time: 4.14 s
+CV accuracy: 67.14%
+K-means time: 675.14 s
+Classifier time: 3.86 s
 Selected classifier: ClassificationKNN
+Model details: ClassificationKNN, NumNeighbors=48, distance=cosine
 
-BEST SO FAR: K=250 | Macro F1=0.6841 | Classifier: classreg.learning.classif.CompactClassificationEnsemble
+BEST SO FAR: K=400 | CV accuracy=84.00% | Classifier: CompactClassificationEnsemble
 
 ========================================
 TESTING K = 1000
@@ -770,48 +755,47 @@ K=1000 | Epoch 28/30
 K=1000 | Epoch 29/30
 K=1000 | Epoch 30/30
 Building training BOW
-Building validation BOW
 Automatic classifier selection
-Classifying validation set
+Reading CV loss from fitcauto results
 
 RESULTS FOR K = 1000
-Accuracy: 54.00%
-Macro F1: 0.5174
-K-means time: 73.07 s
-Classifier time: 6.78 s
+CV accuracy: 82.29%
+K-means time: 725.79 s
+Classifier time: 4.87 s
 Selected classifier: ClassificationKNN
+Model details: ClassificationKNN, NumNeighbors=4, distance=cosine
 
-BEST SO FAR: K=250 | Macro F1=0.6841 | Classifier: classreg.learning.classif.CompactClassificationEnsemble
+BEST SO FAR: K=400 | CV accuracy=84.00% | Classifier: CompactClassificationEnsemble
  
 ========================================
 GRID SEARCH RESULTS
 ========================================
-     <strong>K</strong>      <strong>Accuracy</strong>    <strong>MacroF1</strong>    <strong>KmeansTime</strong>    <strong>ClassifierTime</strong>                            <strong>Classifier</strong>                         
-    <strong>____</strong>    <strong>________</strong>    <strong>_______</strong>    <strong>__________</strong>    <strong>______________</strong>    <strong>___________________________________________________________</strong>
+     <strong>K</strong>      <strong>CVAccuracy</strong>    <strong>KmeansTime</strong>    <strong>ClassifierTime</strong>              <strong>Classifier</strong>                                  <strong>ClassifierDetails</strong>                   
+    <strong>____</strong>    <strong>__________</strong>    <strong>__________</strong>    <strong>______________</strong>    <strong>_______________________________</strong>    <strong>_______________________________________________________</strong>
 
-      10       0.54     0.51619      10.447          40.718        "ClassificationKNN"                                        
-      50       0.58     0.54172      12.822          28.259        "classreg.learning.classif.CompactClassificationNaiveBayes"
-      75       0.58     0.52625      14.063          37.042        "ClassificationKNN"                                        
-     100    0.59333     0.55338      15.537          30.007        "ClassificationKNN"                                        
-     150       0.58      0.5362      21.204          23.511        "classreg.learning.classif.CompactClassificationNaiveBayes"
-     200    0.57333     0.50295        25.9          20.779        "ClassificationKNN"                                        
-     250        0.7     0.68412      28.593          19.062        "classreg.learning.classif.CompactClassificationEnsemble"  
-     300    0.61333     0.59815      31.486          18.494        "ClassificationKNN"                                        
-     350    0.65333     0.63738       35.02          33.322        "classreg.learning.classif.CompactClassificationEnsemble"  
-     400    0.59333     0.54737      37.513           29.15        "classreg.learning.classif.CompactClassificationECOC"      
-     500    0.66667     0.64198      45.421          81.584        "classreg.learning.classif.CompactClassificationEnsemble"  
-     600    0.64667     0.61955      48.223          26.951        "classreg.learning.classif.CompactClassificationECOC"      
-     700       0.62     0.59767       55.02          10.086        "classreg.learning.classif.CompactClassificationECOC"      
-     800    0.56667     0.55573      61.009          3.5973        "ClassificationKNN"                                        
-     900       0.64     0.62596      68.186          4.1373        "ClassificationKNN"                                        
-    1000       0.54     0.51738      73.067          6.7802        "ClassificationKNN"                                        
+      10     0.61286         106.5          16.942        "CompactClassificationEnsemble"    "CompactClassificationEnsemble"                        
+      50     0.74571        142.57          28.028        "CompactClassificationECOC"        "CompactClassificationECOC"                            
+      75     0.71286        154.41          12.514        "CompactClassificationEnsemble"    "CompactClassificationEnsemble"                        
+     100     0.79286        177.77          35.893        "ClassificationKNN"                "ClassificationKNN, NumNeighbors=9, distance=euclidean"
+     150     0.72714        225.93          23.889        "ClassificationKNN"                "ClassificationKNN, NumNeighbors=33, distance=cosine"  
+     200     0.81714         260.5          14.532        "CompactClassificationEnsemble"    "CompactClassificationEnsemble"                        
+     250     0.74571        312.87          34.403        "CompactClassificationEnsemble"    "CompactClassificationEnsemble"                        
+     300     0.74143        343.05          34.324        "CompactClassificationEnsemble"    "CompactClassificationEnsemble"                        
+     350     0.74714        380.61          42.904        "ClassificationKNN"                "ClassificationKNN, NumNeighbors=1, distance=cosine"   
+     400        0.84        412.15          39.382        "CompactClassificationEnsemble"    "CompactClassificationEnsemble"                        
+     500        0.81        474.59          54.276        "CompactClassificationEnsemble"    "CompactClassificationEnsemble"                        
+     600     0.71143        523.74          51.412        "ClassificationKNN"                "ClassificationKNN, NumNeighbors=99, distance=cosine"  
+     700     0.81286         577.5            13.8        "CompactClassificationECOC"        "CompactClassificationECOC"                            
+     800     0.79286         633.6          10.474        "CompactClassificationECOC"        "CompactClassificationECOC"                            
+     900     0.67143        675.14          3.8622        "ClassificationKNN"                "ClassificationKNN, NumNeighbors=48, distance=cosine"  
+    1000     0.82286        725.79          4.8749        "ClassificationKNN"                "ClassificationKNN, NumNeighbors=4, distance=cosine"   
 
 
 BEST CONFIGURATION
-K: 250
-Classifier: classreg.learning.classif.CompactClassificationEnsemble
-Validation Accuracy: 70.00%
-Validation Macro F1: 0.6841
+K: 400
+Classifier: CompactClassificationEnsemble
+Model details: CompactClassificationEnsemble
+CV Accuracy: 84.00%
  
 ========================================
 FINAL TEST
@@ -820,26 +804,26 @@ Extracting test BOW
 Classifying test set
 
 FINAL TEST RESULTS
-Best K: 250
-Classifier: classreg.learning.classif.CompactClassificationEnsemble
-Accuracy: 58.67%
-Macro F1: 0.5744
+Best K: 400
+Classifier: CompactClassificationEnsemble
+Model details: CompactClassificationEnsemble
+Accuracy: 63.00%
+Macro F1: 0.6053
 Global configuration results updated
-    <strong>FeatStep</strong>    <strong>ImageSize</strong>    <strong>BestK</strong>                           <strong>Classifier</strong>                            <strong>ValidationAccuracy</strong>    <strong>ValidationMacroF1</strong>    <strong>TestAccuracy</strong>    <strong>TestMacroF1</strong>
-    <strong>________</strong>    <strong>_________</strong>    <strong>_____</strong>    <strong>_________________________________________________________</strong>    <strong>__________________</strong>    <strong>_________________</strong>    <strong>____________</strong>    <strong>___________</strong>
+    <strong>FeatStep</strong>    <strong>ImageSize</strong>    <strong>BestK</strong>              <strong>Classifier</strong>               <strong>CVAccuracy</strong>    <strong>TestAccuracy</strong>    <strong>TestMacroF1</strong>
+    <strong>________</strong>    <strong>_________</strong>    <strong>_____</strong>    <strong>_______________________________</strong>    <strong>__________</strong>    <strong>____________</strong>    <strong>___________</strong>
 
-        5          256        800     "classreg.learning.classif.CompactClassificationECOC"             0.77333               0.77336           0.72667         0.73045  
-        5          384        700     "classreg.learning.classif.CompactClassificationECOC"             0.81333               0.81026           0.77333         0.77176  
-       10          256        250     "classreg.learning.classif.CompactClassificationEnsemble"             0.7               0.68412           0.58667         0.57444  
+       5           256        800     "CompactClassificationECOC"         0.82857          0.75          0.75032  
+       5           384        400     "CompactClassificationEnsemble"        0.84          0.63          0.60529  
 
  
 Pipeline completed successfully
 
 ========================================
 RUN COMPLETED SUCCESSFULLY
-Grid search results: C:\Users\matte\Documents\Appunti\Magistrale\Secondo anno\Primo semestre\Visual image processing and managment\LAB\LAB5\output\grid_search_step10_size256.mat
-Final test results: C:\Users\matte\Documents\Appunti\Magistrale\Secondo anno\Primo semestre\Visual image processing and managment\LAB\LAB5\output\final_test_results_step10_size256.mat
+Grid search results: C:\Users\matte\Documents\Appunti\Magistrale\Secondo anno\Primo semestre\Visual image processing and managment\LAB\LAB5\output\grid_search_step5_size384.mat
+Final test results: C:\Users\matte\Documents\Appunti\Magistrale\Secondo anno\Primo semestre\Visual image processing and managment\LAB\LAB5\output\final_test_results_step5_size384.mat
 Global summary: C:\Users\matte\Documents\Appunti\Magistrale\Secondo anno\Primo semestre\Visual image processing and managment\LAB\LAB5\output\all_configurations_results.mat
-Terminal log: C:\Users\matte\Documents\Appunti\Magistrale\Secondo anno\Primo semestre\Visual image processing and managment\LAB\LAB5\output\run_step10_size256_20261118_120637.txt
-Finished: 18-Nov-2026 12:23:51
+Terminal log: C:\Users\matte\Documents\Appunti\Magistrale\Secondo anno\Primo semestre\Visual image processing and managment\LAB\LAB5\output\run_step5_size384_20261118_210751.txt
+Finished: 18-Nov-2026 22:59:17
 ========================================

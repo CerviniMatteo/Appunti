@@ -5,17 +5,16 @@ close all;
 
 % Grid search sulle dimensioni della griglia di feature e dell'immagine.
 % Modifica questi vettori per provare altre configurazioni.
-featSteps = [10 15];
+featSteps = [5 10];
 imSizes = [256 384];
 
 % Split per classe (immagini numerate 0-99)
-%   train      : 0-69   (70 immagini)
-%   validation : 70-84  (15 immagini)
-%   test       : 85-99  (15 immagini)
-Ntrain = 70;
-Nval = 15;
-Nim4training = Ntrain + Nval;
-
+%   train (con CV interna) : 0-69  (70 immagini)
+%   test                   : 70-99 (30 immagini, usate una sola volta)
+% Nessuna validation fissa: la scelta di K e del classificatore si basa
+% sulla cross-validation di fitcauto sulle 70 immagini di training.
+Nim4training = 70;
+Ntest = 30;
 classes = 0:9;
 imgFolder = 'simplicityDB/image.orig/';
 
@@ -61,7 +60,7 @@ for iStep = 1:numel(featSteps)
 
         try
             runConfiguration( ...
-                featStep,imsize,Ntrain,Nval,Nim4training, ...
+                featStep,imsize,Nim4training, ...
                 classes,imgFolder,K_values,batchSize,kmeansEpochs, ...
                 maxEvaluations,cvFolds,outputFolder);
         catch ME
@@ -81,7 +80,7 @@ fprintf('========================================\n');
 %% CONFIGURATION RUNNER
 
 function runConfiguration( ...
-    featStep,imsize,Ntrain,Nval,Nim4training, ...
+    featStep,imsize,Nim4training, ...
     classes,imgFolder,K_values,batchSize,kmeansEpochs, ...
     maxEvaluations,cvFolds,outputFolder)
 
@@ -198,36 +197,25 @@ if isempty(features)
 
 end
 
-%% TRAIN / VALIDATION SPLIT
+%% TRAINING SET (tutte le 70 immagini per classe, nessuna validation fissa)
 
-disp('Splitting training and validation')
-
-idxTrain = labels(:,2) < Ntrain;
-
-idxVal = labels(:,2) >= Ntrain & ...
-         labels(:,2) < Ntrain+Nval;
-
-featuresTrain = features(idxTrain,:);
-labelsTrainDesc = labels(idxTrain,:);
-
-featuresVal = features(idxVal,:);
-labelsValDesc = labels(idxVal,:);
+featuresTrain = features;
+labelsTrainDesc = labels;
 
 %% GRID SEARCH INITIALIZATION
 
-bestF1 = -inf;
+bestCVAccuracy = -inf;
 bestK = NaN;
 bestC = [];
 bestModel = [];
 bestOptimizationResults = [];
 
-bestValidationCM = [];
-bestValidationF1 = [];
-bestValidationAccuracy = NaN;
-
-gridResults = zeros(numel(K_values),5);
+% Colonne: K, CVAccuracy, KmeansTime, ClassifierTime
+gridResults = zeros(numel(K_values),4);
 modelNames = strings(numel(K_values),1);
+modelDetailsAll = strings(numel(K_values),1);
 bestModelName = "";
+bestModelDetails = "";
 
 %% K-MEANS GRID SEARCH
 
@@ -298,19 +286,13 @@ for iK = 1:numel(K_values)
 
     kmeansTime = toc;
 
-    %% BUILD TRAINING / VALIDATION BOW
+    %% BUILD TRAINING BOW
 
     disp('Building training BOW')
 
     [BOW_tr,labels_tr] = buildBOW( ...
         featuresTrain,labelsTrainDesc, ...
-        classes,0:Ntrain-1,C,K);
-
-    disp('Building validation BOW')
-
-    [BOW_val,labels_val] = buildBOW( ...
-        featuresVal,labelsValDesc, ...
-        classes,Ntrain:Ntrain+Nval-1,C,K);
+        classes,0:Nim4training-1,C,K);
 
     %% AUTOMATIC CLASSIFIER SELECTION
 
@@ -333,51 +315,51 @@ for iK = 1:numel(K_values)
 
     classifierTime = toc;
 
-    modelName = getLearnerName(model);
+    % Nome del modello + dettagli del modello effettivo (se wrapper)
+    [modelName,modelDetails] = getLearnerName(model);
 
-    %% VALIDATION PERFORMANCE
+    %% CROSS-VALIDATION ACCURACY (criterio per scegliere K)
 
-    disp('Classifying validation set')
+    disp('Reading CV loss from fitcauto results')
 
-    predicted_val = predict(model,BOW_val);
-
-    [CM,F1,accuracy,F1_global] = computeMetrics( ...
-        labels_val,predicted_val,classes);
+    % Il modello restituito da fitcauto e' gia' addestrato su tutte le 70
+    % immagini e non supporta crossval(). La loss di CV (errore di
+    % classificazione a cvFolds fold) e' quella calcolata da fitcauto
+    % durante l'ottimizzazione: il minimo osservato.
+    cvAccuracy = 1 - getCVLoss(optimizationResults);
 
     fprintf('\nRESULTS FOR K = %d\n',K);
-    fprintf('Accuracy: %.2f%%\n',accuracy*100);
-    fprintf('Macro F1: %.4f\n',F1_global);
+    fprintf('CV accuracy: %.2f%%\n',cvAccuracy*100);
     fprintf('K-means time: %.2f s\n',kmeansTime);
     fprintf('Classifier time: %.2f s\n',classifierTime);
     fprintf('Selected classifier: %s\n',modelName);
+    fprintf('Model details: %s\n',modelDetails);
 
     %% SAVE GRID SEARCH RESULTS
 
-    gridResults(iK,:) = [K,accuracy,F1_global,kmeansTime,classifierTime];
+    gridResults(iK,:) = [K,cvAccuracy,kmeansTime,classifierTime];
     modelNames(iK) = modelName;
+    modelDetailsAll(iK) = modelDetails;
 
     %% UPDATE BEST CONFIGURATION
 
-    if F1_global > bestF1
+    if cvAccuracy > bestCVAccuracy
 
-        bestF1 = F1_global;
+        bestCVAccuracy = cvAccuracy;
         bestK = K;
 
         bestC = C;
         bestModel = model;
         bestModelName = modelName;
+        bestModelDetails = modelDetails;
         bestOptimizationResults = optimizationResults;
-
-        bestValidationCM = CM;
-        bestValidationF1 = F1;
-        bestValidationAccuracy = accuracy;
 
         disp('New best configuration found')
 
     end
 
-    fprintf('\nBEST SO FAR: K=%d | Macro F1=%.4f | Classifier: %s\n', ...
-        bestK,bestF1,bestModelName);
+    fprintf('\nBEST SO FAR: K=%d | CV accuracy=%.2f%% | Classifier: %s\n', ...
+        bestK,bestCVAccuracy*100,bestModelName);
 
 end
 
@@ -385,8 +367,9 @@ end
 
 gridResultsTable = array2table(gridResults, ...
     'VariableNames',{ ...
-    'K','Accuracy','MacroF1','KmeansTime','ClassifierTime'});
+    'K','CVAccuracy','KmeansTime','ClassifierTime'});
 gridResultsTable.Classifier = modelNames;
+gridResultsTable.ClassifierDetails = modelDetailsAll;
 
 disp(' ')
 disp('========================================')
@@ -398,25 +381,22 @@ disp(gridResultsTable)
 fprintf('\nBEST CONFIGURATION\n');
 fprintf('K: %d\n',bestK);
 fprintf('Classifier: %s\n',bestModelName);
-fprintf('Validation Accuracy: %.2f%%\n', ...
-    bestValidationAccuracy*100);
-fprintf('Validation Macro F1: %.4f\n',bestF1);
+fprintf('Model details: %s\n',bestModelDetails);
+fprintf('CV Accuracy: %.2f%%\n',bestCVAccuracy*100);
 
 gridFile = fullfile(outputFolder,sprintf('grid_search_step%d_size%d.mat', ...
     featStep,imsize));
 
 save(gridFile, ...
     'gridResultsTable', ...
-    'bestK','bestC','bestModel','bestModelName', ...
-    'bestOptimizationResults','bestF1', ...
+    'bestK','bestC','bestModel','bestModelName','bestModelDetails', ...
+    'bestOptimizationResults','bestCVAccuracy', ...
     'featStep','imsize');
 
 %% GRID SEARCH PLOT
 
 figure('Name','K-means Grid Search', ...
-    'Color','w','Position',[100 100 1100 450]);
-
-subplot(1,2,1)
+    'Color','w','Position',[100 100 700 450]);
 
 plot(K_values,gridResults(:,2)*100, ...
     '-o','LineWidth',2,'MarkerSize',7);
@@ -424,41 +404,14 @@ hold on;
 xline(bestK,'--r',sprintf('Best K = %d',bestK));
 
 xlabel('Vocabulary size (K)');
-ylabel('Accuracy (%)');
-title('Validation Accuracy');
+ylabel('CV Accuracy (%)');
+title(sprintf('CV Accuracy | step=%d | size=%d',featStep,imsize));
 grid on;
 
-subplot(1,2,2)
-
-plot(K_values,gridResults(:,3), ...
-    '-o','LineWidth',2,'MarkerSize',7);
-hold on;
-xline(bestK,'--r',sprintf('Best K = %d',bestK));
-
-xlabel('Vocabulary size (K)');
-ylabel('Macro F1');
-title('Validation Macro F1');
-ylim([0 1]);
-grid on;
-
-sgtitle(sprintf('K-means Grid Search | step=%d | size=%d', ...
-    featStep,imsize));
 exportgraphics(gcf,fullfile(outputFolder,sprintf( ...
     'kmeans_grid_step%d_size%d.png',featStep,imsize)),'Resolution',300);
 savefig(gcf,fullfile(outputFolder,sprintf( ...
     'kmeans_grid_step%d_size%d.fig',featStep,imsize)));
-
-%% BEST VALIDATION PERFORMANCE (confusion matrix + F1)
-
-figVal = plotPerformance(bestValidationCM,bestValidationF1,bestF1,classes, ...
-    'Best Validation Performance', ...
-    sprintf('Validation - step=%d - size=%d - K=%d - Accuracy: %.2f%%', ...
-    featStep,imsize,bestK,bestValidationAccuracy*100));
-exportgraphics(figVal,fullfile(outputFolder,sprintf( ...
-    'validation_performance_step%d_size%d.png',featStep,imsize)), ...
-    'Resolution',300);
-savefig(figVal,fullfile(outputFolder,sprintf( ...
-    'validation_performance_step%d_size%d.fig',featStep,imsize)));
 
 %% FINAL TEST
 
@@ -469,8 +422,8 @@ disp('========================================')
 
 disp('Extracting test BOW')
 
-% Test: immagini Nim4training..99 (86-99)
-% Solo vocabolario e classificatore migliori
+% Test: immagini Nim4training..99 (70-99)
+% Solo vocabolario e classificatore migliori (gia' addestrati su 70 img)
 K = bestK;
 C = bestC;
 
@@ -528,6 +481,7 @@ recall_test = TP ./ max(TP+FN,eps);
 fprintf('\nFINAL TEST RESULTS\n');
 fprintf('Best K: %d\n',bestK);
 fprintf('Classifier: %s\n',bestModelName);
+fprintf('Model details: %s\n',bestModelDetails);
 fprintf('Accuracy: %.2f%%\n',accuracy_test*100);
 fprintf('Macro F1: %.4f\n',F1_global_test);
 
@@ -537,6 +491,7 @@ final_results.featStep = featStep;
 final_results.imsize = imsize;
 final_results.K = bestK;
 final_results.classifier = bestModelName;
+final_results.classifierDetails = bestModelDetails;
 final_results.C = bestC;
 final_results.CM = CM_test;
 final_results.accuracy = accuracy_test;
@@ -546,8 +501,7 @@ final_results.precision = precision_test;
 final_results.recall = recall_test;
 final_results.predicted = predicted_test;
 final_results.labels = labels_te;
-final_results.validationMacroF1 = bestF1;
-final_results.validationAccuracy = bestValidationAccuracy;
+final_results.cvAccuracy = bestCVAccuracy;
 final_results.gridResults = gridResultsTable;
 
 finalFile = fullfile(outputFolder,sprintf('final_test_results_step%d_size%d.mat', ...
@@ -564,8 +518,7 @@ newRow = table( ...
     imsize, ...
     bestK, ...
     string(bestModelName), ...
-    bestValidationAccuracy, ...
-    bestF1, ...
+    bestCVAccuracy, ...
     accuracy_test, ...
     F1_global_test, ...
     'VariableNames',{ ...
@@ -573,8 +526,7 @@ newRow = table( ...
         'ImageSize', ...
         'BestK', ...
         'Classifier', ...
-        'ValidationAccuracy', ...
-        'ValidationMacroF1', ...
+        'CVAccuracy', ...
         'TestAccuracy', ...
         'TestMacroF1'});
 
@@ -588,6 +540,8 @@ if isfile(summaryFile)
         allResults = newRow;
     end
 
+    % Se lo schema del vecchio file e' diverso (es. colonne di validation)
+    % il riepilogo riparte da zero.
     if height(allResults) > 0 && ...
             all(ismember(newRow.Properties.VariableNames, ...
             allResults.Properties.VariableNames))
@@ -703,17 +657,116 @@ function [BOW,imageLabels] = buildBOW( ...
     end
 end
 
-function name = getLearnerName(model)
+function [name,details] = getLearnerName(model)
+% name    : classe del modello restituito da fitcauto (con learner interno
+%           se e' un wrapper)
+% details : descrizione del modello effettivo (iperparametri principali)
 
-    name = class(model);
+    type = stripPkg(class(model));
+    name = type;
+    details = '';
 
-    % Per problemi multiclasse fitcauto puo' restituire un ECOC:
-    % in quel caso mostro anche il learner binario usato
-    if isa(model,'ClassificationECOC') && ~isempty(model.BinaryLearners)
-        binaryName = regexprep(class(model.BinaryLearners{1}),'^.*\.','');
-        name = sprintf('%s (%s)',name,binaryName);
+    if isa(model,'ClassificationECOC') || isa(model,'CompactClassificationECOC')
+
+        % Wrapper ECOC: il vero modello sono i learner binari
+        bl = model.BinaryLearners;
+        types = unique(cellfun(@(m) stripPkg(class(m)),bl, ...
+            'UniformOutput',false));
+
+        name = sprintf('%s (%s)',type,strjoin(types,', '));
+        details = sprintf('coding=%s | %d binary learners | base: %s', ...
+            model.CodingName,numel(bl),describeBase(bl{1}));
+
+    elseif isa(model,'ClassificationEnsemble') || ...
+            isa(model,'CompactClassificationEnsemble')
+
+        % Wrapper ensemble: il vero modello sono i weak learner
+        weakType = stripPkg(class(model.Trained{1}));
+
+        name = sprintf('%s (%s, %s)',type,model.Method,weakType);
+        details = sprintf('method=%s | %d learners | weak: %s', ...
+            model.Method,model.NumTrained,describeBase(model.Trained{1}));
+
+    else
+
+        details = describeBase(model);
+
     end
 
+end
+
+function loss = getCVLoss(results)
+% Minimo errore di CV osservato da fitcauto
+
+    if isa(results,'BayesianOptimization')
+
+        loss = results.MinObjective;
+
+    elseif istable(results)
+
+        names = results.Properties.VariableNames;
+        idx = find(contains(lower(names),'objective'),1);
+
+        if isempty(idx)
+            error('getCVLoss:unknownFormat', ...
+                'Colonna dell''objective non trovata. Colonne: %s', ...
+                strjoin(names,', '));
+        end
+
+        loss = min(results.(names{idx}));
+
+    else
+
+        error('getCVLoss:unknownFormat', ...
+            'Formato dei risultati non gestito: %s',class(results));
+
+    end
+
+end
+
+function s = describeBase(m)
+% Iperparametri principali di un singolo modello, se presenti
+
+    parts = {stripPkg(class(m))};
+
+    if isprop(m,'KernelParameters') && ~isempty(m.KernelParameters)
+        parts{end+1} = sprintf('kernel=%s',m.KernelParameters.Function);
+    end
+
+    if isprop(m,'Learner') && (ischar(m.Learner) || isstring(m.Learner))
+        parts{end+1} = sprintf('learner=%s',char(m.Learner));
+    end
+
+    if isprop(m,'NumNeighbors')
+        parts{end+1} = sprintf('NumNeighbors=%d',m.NumNeighbors);
+    end
+
+    if isprop(m,'Distance')
+        d = m.Distance;
+        if isa(d,'function_handle'), d = func2str(d); end
+        parts{end+1} = sprintf('distance=%s',char(d));
+    end
+
+    if isprop(m,'DiscrimType')
+        parts{end+1} = sprintf('discrimType=%s',m.DiscrimType);
+    end
+
+    if isprop(m,'DistributionNames')
+        dn = m.DistributionNames;
+        if iscell(dn), dn = unique(dn); dn = strjoin(string(dn),'/'); end
+        parts{end+1} = sprintf('distributions=%s',char(string(dn)));
+    end
+
+    if isprop(m,'LayerSizes')
+        parts{end+1} = sprintf('layers=%s',mat2str(m.LayerSizes));
+    end
+
+    s = strjoin(parts,', ');
+
+end
+
+function s = stripPkg(s)
+    s = regexprep(s,'^.*\.','');
 end
 
 function [CM,F1,accuracy,F1_global] = computeMetrics(trueLabels,predicted,classes)
