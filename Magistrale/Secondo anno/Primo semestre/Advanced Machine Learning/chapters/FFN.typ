@@ -247,65 +247,329 @@ Loss functions measure the discrepancy between the predicted output and the true
 )
 
 == The XOR Problem: A Two-Line Impossibility Proof
-#v(0.4em)
+#v(0.5em)
 
 #grid(
-  columns: (38%, 62%),
-  gutter: 1em,
+  columns: (36%, 1fr),
+  gutter: 1.4em,
+  align: (center + horizon, left + horizon),
+  
+  // --- COLONNA SINISTRA: Grafico e Tabella della verità ---
   [
-    #align(center)[
-      #table(
-        columns: (auto, 1fr, 1fr),
-        stroke: 0.6pt + palettes.light.def,
-        inset: 8pt,
-        [$x_2 backslash x_1$], [$0$], [$1$],
-        [$0$], [#text(fill: accent-gold)[$y = 0$]], [#text(fill: primary-green)[$y = 1$]],
-        [$1$], [#text(fill: primary-green)[$y = 1$]], [#text(fill: accent-gold)[$y = 0$]],
-      )
-
-      #v(0.3em)
-      #set text(size: 8.5pt)
-      XOR: $y = 1$ when exactly one input is $1$. \
-      Here $f^* = "XOR"$.
+    #figure(
+      image("../images/2/XOR.png", width:100%),
+    )
+    #v(0.2em)
+    #text(size: 8.5pt, fill: luma(80))[
+      *XOR ($f^*$):* $y = 1$ iff $x_1 != x_2$.
     ]
+    #v(0.4em)
+    #set text(size: 12pt)
+    #table(
+      columns: (auto, auto, auto),
+      inset: (x: 0.6em, y: 0.3em),
+      stroke: 0.5pt + luma(200),
+      align: center,
+      [*$x_1$*], [*$x_2$*], [*$y$*],
+      [0], [0], [0],
+      [0], [1], [*1*],
+      [1], [0], [*1*],
+      [1], [1], [0],
+    )
   ],
-  [
-    Suppose a linear classifier $hat(y) = 1 <==> bold(w)^top bold(x) + b >= 0$ existed:
 
+  // --- COLONNA DESTRA: Dimostrazione e Callout ---
+  [
+    Suppose a linear classifier $hat(y) = 1 <==> bold(w)^top bold(x) + b >= 0$ existed. Evaluating it at the four corners yields:
+
+    #v(0.2em)
     #align(center)[
-      $
-        (0, 0): & quad b < 0, & quad (0, 1): & quad w_2 + b >= 0, \
-        (1, 0): & quad w_1 + b >= 0, & quad (1, 1): & quad w_1 + w_2 + b < 0.
-      $
+      #box(
+        inset: (x: 0.8em, y: 0.5em),
+        radius: 4pt,
+        stroke: 0.5pt + luma(210),
+        [
+          $
+            (0, 0): & quad b < 0, & #h(1.5em) (0, 1): & quad w_2 + b >= 0, \
+            (1, 0): & quad w_1 + b >= 0, & #h(1.5em) (1, 1): & quad w_1 + w_2 + b < 0.
+          $
+        ]
+      )
     ]
 
-    Adding the two middle inequalities: $w_1 + w_2 + 2b >= 0$, so
-    $w_1 + w_2 + b >= -b > 0,$
-    contradicting the last one. *No such $bold(w), b$ exists.*
+    *Contradiction:* Summing the two middle inequalities gives $w_1 + w_2 + 2b >= 0$. Since $b < 0$ (so $-b > 0$), we get:
+    $ w_1 + w_2 + b >= -b > 0, $
+    which directly contradicts $(1,1)$. *No linear separator $(bold(w), b)$ exists.*
+    )
+  ]
+)
+  #note[
+  #text(size: 10pt, weight: "bold", fill: palettes.light.def)[What about Least Squares regression?]
+  #v(0.2em)
+  #set text(size: 9.5pt)
+  Fitting $f(bold(x)) = bold(w)^top bold(x) + b$ by minimizing the MSE
+  $J = 1/4 sum_bold(x) (f^*(bold(x)) - f(bold(x)))^2$ yields $bold(w) = bold(0)$ and $b = 1/2$:
+  the model outputs a constant $0.5$ everywhere (due to symmetry).
+  ]
 
-    #v(0.5em)
+== Ways to Choose the Representation $Phi(bold(x))$
 
+#definition[Representation][
+  A representation (feature map) $Phi: bb(R)^d arrow bb(R)^D$ turns the $d$ raw inputs into $D$ new features. The model is then linear in those features:
+  $ f(bold(x); bold(theta), bold(w), b) = Phi(bold(x); bold(theta))^top bold(w) + b $
+]
+
+#v(0.3em)
+
+#let feature-card(num, title, body, caveat: none) = {
+  block(
+    width: 100%,
+    height: 9.6em,
+    radius: 5pt,
+    clip: true,
+    stroke: 0.75pt + palettes.light.def,
+    fill: palettes.light.bg,
+    [
+      // Header uniforme con palettes.light.def
+      #block(
+        width: 100%,
+        fill: palettes.light.def,
+        inset: (x: 0.75em, y: 0.4em),
+        text(size: 10pt, weight: "bold", fill: white)[
+          #num #h(0.25em) $dot.c$ #h(0.25em) #title
+        ]
+      )
+      // Corpo della card
+      #block(
+        width: 100%,
+        inset: (x: 0.75em, y: 0.5em),
+        [
+          #set text(size: 8.8pt)
+          #body
+          #if caveat != none [
+            #v(0.25em)
+            #text(style: "italic", fill: palettes.light.def, weight: "semibold")[#caveat]
+          ]
+        ]
+      )
+    ]
+  )
+}
+
+#grid(
+  columns: (1fr, 1fr, 1fr),
+  gutter: 0.85em,
+
+  // --- CARD 1 ---
+  feature-card(
+    "1",
+    [Generic $Phi$],
+    [A fixed, very rich map, as in kernel methods (e.g., an SVM with Gaussian kernel).
+    ],
+    caveat: [Fits the training set; generalizes poorly on hard problems.],
+  ),
+
+  // --- CARD 2 ---
+  feature-card(
+    "2",
+    [Hand-designed $Phi$],
+    [
+      Experts craft task features: 
+      - Edge/gradient descriptors for images
+      - Spectral features for audio
+      - Word counts for text.
+    ],
+    caveat: [Expensive and demanding],
+  ),
+
+  // --- CARD 3 ---
+  feature-card(
+    "3",
+    [Learned $Phi(bold(x); bold(theta))$],
+    [
+      $Phi$ has its own parameters $bold(theta)$, learned jointly with $bold(w)$ by gradient descent.
+    ],
+    caveat: [The hidden layers are $Phi$.],
+  )
+)
+
+#v(0.45em)
+
+#note[
+  #text(fill: palettes.light.def)[*Example of Option 1 (Polynomial Expansion):*] All products of inputs up to degree $k$ (e.g., $x_1^2, x_1 x_2$) yield $binom(d + k, k)$ features.
+  #v(0.2em)
+  #grid(
+    columns: (auto, 1fr),
+    gutter: 0.6em,
+    [$bullet$ *$d = 2, k = 2$:*],
+    [$binom(4, 2) = 6$ features ($1, x_1, x_2, x_1^2, x_2^2, x_1 x_2$) — sufficient to solve XOR linearly using $x_1 x_2$.],
+    [$bullet$ *$d = 100, k = 3$:*],
+    [$binom(103, 3) = 176\,851$ features — combinatorial explosion makes generic maps impractical.]
+  )
+]
+
+== A Feedforward Network Is a Composition of Functions
+
+// --- 1. FORMALISMO MATEMATICO ---
+#block(
+  width: 100%,
+  radius: 4pt,
+  fill: palettes.light.bg,
+  inset: (x: 0.8em, y: 0.45em),
+  [
+    #set text(size: 8.8pt)
+    *Function Composition & Recurrence ($l = 1, dots, L$):* Given input $bold(h)^((0)) = bold(x) in bb(R)^(d_0)$, the network computes $f(bold(x); bold(theta)) = (f^((L)) compose dots.c compose f^((1)))(bold(x))$ via:
+    #v(-0.2em)
+    #align(center)[
+      $
+        bold(z)^((l)) = bold(W)^((l)top) bold(h)^((l-1)) + bold(b)^((l)), #h(1.6em)
+        bold(h)^((l)) = g^((l))(bold(z)^((l))) in bb(R)^(d_l), #h(1.6em)
+        bold(W)^((l)) in bb(R)^(d_(l-1) times d_l), quad bold(b)^((l)) in bb(R)^(d_l)
+      $
+    ]
+    #v(-0.2em)
+    #align(center)[
+      #text(size: 8pt, fill: luma(85))[
+        where $g^((l))$ is applied element-wise for hidden layers ($l < L$), and $g^((L)) = o$ is the task-specific output map.
+      ]
+    ]
+  ]
+)
+
+#v(0.15em)
+
+// --- 2. SCREENSHOT DELLA RETE ---
+#align(center)[
+  #image("../images/2/7.png", width: 76%)
+]
+
+#v(0.15em)
+
+// --- 3. QUATTRO CONCETTI CHIAVE ---
+#let term-box(title, body) = {
+  block(
+    width: 100%,
+    height: 7.4em,
+    radius: 4pt,
+    fill: palettes.light.bg,
+    stroke: (top: 2.5pt + palettes.light.def),
+    inset: (x: 0.6em, y: 0.5em),
+    [
+      #text(size: 9pt, weight: "bold", fill: palettes.light.def)[#upper(title)]
+      #v(0.2em)
+      #set text(size: 8pt)
+      #body
+    ]
+  )
+}
+
+#grid(
+  columns: (1fr, 1fr, 1fr, 1fr),
+  gutter: 0.6em,
+
+  term-box("Depth")[
+    Length $L$ of the longest path of parameterized affine + non-linear maps (here $L = 3$; $bold(x)$ excluded).
+  ],
+
+  term-box("Width")[
+    Dimensionality $d_l$ of the latent representation space $bb(R)^(d_l)$ at layer $l$.
+  ],
+
+  term-box("Hidden")[
+    Intermediate activations $bold(h)^((l))$ ($l < L$) have no direct supervision; learning infers latent features.
+  ],
+
+  term-box("Feedforward")[
+    Computation forms a *Directed Acyclic Graph (DAG)* ($bold(x) -> hat(bold(y))$); cycles yield _recurrent_ nets.
+  ]
+)
+
+#v(0.25em)
+
+// --- 4. OBIETTIVO DI TRAINING ---
+#note[
+  #set text(size: 8.5pt)
+  #text(fill: palettes.light.def, weight: "bold")[Learning & Generalization:]
+  Optimize the parameter tuple $bold(theta) = ((bold(W)^((l)), bold(b)^((l))))_(l=1)^L$ to minimize expected risk $bb(E)_((bold(x), bold(y)) tilde p_"data") [cal(L)(f(bold(x); bold(theta)), bold(y))]$, approximating $f^*(bold(x))$ beyond the empirical training set.
+]
+
+== Anatomy of a Unit and of a Layer
+#v(0.3em)
+
+#grid(
+  columns: (38%, 1fr),
+  gutter: 1.2em,
+  align: (center + top, left + top),
+
+  // --- COLONNA SINISTRA: Diagramma Unità e Definizione ---
+  [
+    #figure(
+      image("../images/2/8.png", width: 88%)
+    )
+    #v(0.3em)
+    #definition[Pre-activation and Activation][
+      #set text(size: 8.5pt)
+      $z = bold(w)^top bold(x) + b$ is the *pre-activation*: a weighted sum plus bias. \
+      $h = g(z)$ is the *activation*; $g$ is a fixed non-linear function, e.g., the ReLU $g(z) = max{0, z}$.
+    ]
+    #v(0.2em)
+  ],
+
+  // --- COLONNA DESTRA: Layer di m unità, Esempio e Batch ---
+  [
+    #set text(size: 9pt)
+    *One layer of $m$ units* (all read the same $bold(x)$):
+    #align(center)[
+      $ bold(h) = g(bold(W)^top bold(x) + bold(b)), #h(1.2em) bold(x) in bb(R)^d, quad bold(W) in bb(R)^(d times m), quad bold(b) in bb(R)^m $
+    ]
+    #v(-0.2em)
+    Column $j$ of $bold(W)$ holds the weights of unit $j$; $g$ is applied element-wise.
+
+    #v(0.4em)
+
+    // --- BOX ESEMPIO SVOLTO ---
     #block(
       width: 100%,
       radius: 4pt,
       clip: true,
-      fill: box-bg,
+      fill: palettes.light.bg,
+      stroke: 0.75pt + palettes.light.def,
       [
         #block(
           width: 100%,
-          fill: box-header-bg,
-          inset: (x: 0.7em, y: 0.45em),
-          text(size: 11pt, fill: primary-green)[And with least squares?]
+          fill: palettes.light.def,
+          inset: (x: 0.75em, y: 0.4em),
+          text(size: 9.5pt, weight: "bold", fill: white)[
+            Worked example: $d = 3$ inputs, $m = 2$ ReLU units
+          ]
         )
         #block(
           width: 100%,
-          inset: (x: 0.7em, y: 0.55em),
+          inset: (x: 0.75em, y: 0.55em),
           [
-            Fitting $f(bold(x)) = bold(w)^top bold(x) + b$ to the four points by minimizing
-            $J = 1/4 sum_bold(x) (f^*(bold(x)) - f(bold(x)))^2$ gives $bold(w) = bold(0)$, $b = 1/2$: output $0.5$ everywhere.
+            #set text(size: 8.6pt)
+            $
+              bold(x) = (1, 0, 2), #h(1.2em)
+              bold(W) = mat(1, -1; 0, 2; 1, 1), #h(1.2em)
+              bold(b) = (0, -1)
+            $
+            #v(0.15em)
+            $
+              bold(z) &= bold(W)^top bold(x) + bold(b) = (1 + 0 + 2, -1 + 0 + 2) + (0, -1) = (3, 0) \
+              bold(h) &= max{0, bold(z)} = (3, 0)
+            $
           ]
         )
       ]
     )
+
+    #v(0.45em)
+
+    // --- FORMULAZIONE BATCH ---
+    #note[
+      #set text(size: 8.6pt)
+      #text(fill: palettes.light.def, weight: "bold")[Batch processing ($n$ examples at once):] \
+      $bold(H) = g(bold(X) bold(W) + bold(1) bold(b)^top)$, where $bold(X) in bb(R)^(n times d)$ and row $i$ of $bold(H) in bb(R)^(n times m)$ is the layer output for example $i$.
+    ]
   ]
 )
