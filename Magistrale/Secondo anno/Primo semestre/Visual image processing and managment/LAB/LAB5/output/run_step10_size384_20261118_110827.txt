@@ -1,0 +1,621 @@
+
+========================================
+RUN CONFIGURATION
+Feature step: 10
+Image size: 384
+Started: 18-Nov-2026 11:08:27
+========================================
+
+Creating feature grid
+Checking features
+Extracting SURF features
+Elapsed time is 10.782682 seconds.
+Splitting training and validation
+
+========================================
+TESTING K = 10
+========================================
+Mini-batch K-means
+K=10 | Epoch 1/30
+K=10 | Epoch 2/30
+K=10 | Epoch 3/30
+K=10 | Epoch 4/30
+K=10 | Epoch 5/30
+K=10 | Epoch 6/30
+K=10 | Epoch 7/30
+K=10 | Epoch 8/30
+K=10 | Epoch 9/30
+K=10 | Epoch 10/30
+K=10 | Epoch 11/30
+K=10 | Epoch 12/30
+K=10 | Epoch 13/30
+K=10 | Epoch 14/30
+K=10 | Epoch 15/30
+K=10 | Epoch 16/30
+K=10 | Epoch 17/30
+K=10 | Epoch 18/30
+K=10 | Epoch 19/30
+K=10 | Epoch 20/30
+K=10 | Epoch 21/30
+K=10 | Epoch 22/30
+K=10 | Epoch 23/30
+K=10 | Epoch 24/30
+K=10 | Epoch 25/30
+K=10 | Epoch 26/30
+K=10 | Epoch 27/30
+K=10 | Epoch 28/30
+K=10 | Epoch 29/30
+K=10 | Epoch 30/30
+Building training BOW
+Building validation BOW
+Automatic classifier selection
+Classifying validation set
+
+RESULTS FOR K = 10
+Accuracy: 56.67%
+Macro F1: 0.5435
+K-means time: 22.76 s
+Classifier time: 19.04 s
+Selected classifier: ClassificationKNN
+New best configuration found
+
+BEST SO FAR: K=10 | Macro F1=0.5435 | Classifier: ClassificationKNN
+
+========================================
+TESTING K = 50
+========================================
+Mini-batch K-means
+K=50 | Epoch 1/30
+K=50 | Epoch 2/30
+K=50 | Epoch 3/30
+K=50 | Epoch 4/30
+K=50 | Epoch 5/30
+K=50 | Epoch 6/30
+K=50 | Epoch 7/30
+K=50 | Epoch 8/30
+K=50 | Epoch 9/30
+K=50 | Epoch 10/30
+K=50 | Epoch 11/30
+K=50 | Epoch 12/30
+K=50 | Epoch 13/30
+K=50 | Epoch 14/30
+K=50 | Epoch 15/30
+K=50 | Epoch 16/30
+K=50 | Epoch 17/30
+K=50 | Epoch 18/30
+K=50 | Epoch 19/30
+K=50 | Epoch 20/30
+K=50 | Epoch 21/30
+K=50 | Epoch 22/30
+K=50 | Epoch 23/30
+K=50 | Epoch 24/30
+K=50 | Epoch 25/30
+K=50 | Epoch 26/30
+K=50 | Epoch 27/30
+K=50 | Epoch 28/30
+K=50 | Epoch 29/30
+K=50 | Epoch 30/30
+Building training BOW
+Building validation BOW
+Automatic classifier selection
+Classifying validation set
+
+RESULTS FOR K = 50
+Accuracy: 64.00%
+Macro F1: 0.6223
+K-means time: 29.97 s
+Classifier time: 8.28 s
+Selected classifier: ClassificationKNN
+New best configuration found
+
+BEST SO FAR: K=50 | Macro F1=0.6223 | Classifier: ClassificationKNN
+
+========================================
+TESTING K = 75
+========================================
+Mini-batch K-means
+K=75 | Epoch 1/30
+K=75 | Epoch 2/30
+K=75 | Epoch 3/30
+K=75 | Epoch 4/30
+K=75 | Epoch 5/30
+K=75 | Epoch 6/30
+K=75 | Epoch 7/30
+K=75 | Epoch 8/30
+K=75 | Epoch 9/30
+K=75 | Epoch 10/30
+K=75 | Epoch 11/30
+K=75 | Epoch 12/30
+K=75 | Epoch 13/30
+K=75 | Epoch 14/30
+K=75 | Epoch 15/30
+K=75 | Epoch 16/30
+K=75 | Epoch 17/30
+K=75 | Epoch 18/30
+K=75 | Epoch 19/30
+K=75 | Epoch 20/30
+K=75 | Epoch 21/30
+K=75 | Epoch 22/30
+K=75 | Epoch 23/30
+K=75 | Epoch 24/30
+K=75 | Epoch 25/30
+K=75 | Epoch 26/30
+K=75 | Epoch 27/30
+K=75 | Epoch 28/30
+K=75 | Epoch 29/30
+K=75 | Epoch 30/30
+Building training BOW
+Building validation BOW
+Automatic classifier selection
+Classifying validation set
+
+RESULTS FOR K = 75
+Accuracy: 69.33%
+Macro F1: 0.6793
+K-means time: 33.68 s
+Classifier time: 16.19 s
+Selected classifier: classreg.learning.classif.CompactClassificationEnsemble
+New best configuration found
+
+BEST SO FAR: K=75 | Macro F1=0.6793 | Classifier: classreg.learning.classif.CompactClassificationEnsemble
+
+========================================
+TESTING K = 100
+========================================
+Mini-batch K-means
+K=100 | Epoch 1/30
+K=100 | Epoch 2/30
+K=100 | Epoch 3/30
+K=100 | Epoch 4/30
+K=100 | Epoch 5/30
+K=100 | Epoch 6/30
+K=100 | Epoch 7/30
+K=100 | Epoch 8/30
+K=100 | Epoch 9/30
+K=100 | Epoch 10/30
+K=100 | Epoch 11/30
+K=100 | Epoch 12/30
+K=100 | Epoch 13/30
+K=100 | Epoch 14/30
+K=100 | Epoch 15/30
+K=100 | Epoch 16/30
+K=100 | Epoch 17/30
+K=100 | Epoch 18/30
+K=100 | Epoch 19/30
+K=100 | Epoch 20/30
+K=100 | Epoch 21/30
+K=100 | Epoch 22/30
+K=100 | Epoch 23/30
+K=100 | Epoch 24/30
+K=100 | Epoch 25/30
+K=100 | Epoch 26/30
+K=100 | Epoch 27/30
+K=100 | Epoch 28/30
+K=100 | Epoch 29/30
+K=100 | Epoch 30/30
+Building training BOW
+Building validation BOW
+Automatic classifier selection
+Classifying validation set
+
+RESULTS FOR K = 100
+Accuracy: 66.00%
+Macro F1: 0.6444
+K-means time: 39.47 s
+Classifier time: 16.59 s
+Selected classifier: ClassificationKNN
+
+BEST SO FAR: K=75 | Macro F1=0.6793 | Classifier: classreg.learning.classif.CompactClassificationEnsemble
+
+========================================
+TESTING K = 150
+========================================
+Mini-batch K-means
+K=150 | Epoch 1/30
+K=150 | Epoch 2/30
+K=150 | Epoch 3/30
+K=150 | Epoch 4/30
+K=150 | Epoch 5/30
+K=150 | Epoch 6/30
+K=150 | Epoch 7/30
+K=150 | Epoch 8/30
+K=150 | Epoch 9/30
+K=150 | Epoch 10/30
+K=150 | Epoch 11/30
+K=150 | Epoch 12/30
+K=150 | Epoch 13/30
+K=150 | Epoch 14/30
+K=150 | Epoch 15/30
+K=150 | Epoch 16/30
+K=150 | Epoch 17/30
+K=150 | Epoch 18/30
+K=150 | Epoch 19/30
+K=150 | Epoch 20/30
+K=150 | Epoch 21/30
+K=150 | Epoch 22/30
+K=150 | Epoch 23/30
+K=150 | Epoch 24/30
+K=150 | Epoch 25/30
+K=150 | Epoch 26/30
+K=150 | Epoch 27/30
+K=150 | Epoch 28/30
+K=150 | Epoch 29/30
+K=150 | Epoch 30/30
+Building training BOW
+Building validation BOW
+Automatic classifier selection
+Classifying validation set
+
+RESULTS FOR K = 150
+Accuracy: 76.67%
+Macro F1: 0.7685
+K-means time: 53.11 s
+Classifier time: 13.73 s
+Selected classifier: classreg.learning.classif.CompactClassificationECOC
+New best configuration found
+
+BEST SO FAR: K=150 | Macro F1=0.7685 | Classifier: classreg.learning.classif.CompactClassificationECOC
+
+========================================
+TESTING K = 200
+========================================
+Mini-batch K-means
+K=200 | Epoch 1/30
+K=200 | Epoch 2/30
+K=200 | Epoch 3/30
+K=200 | Epoch 4/30
+K=200 | Epoch 5/30
+K=200 | Epoch 6/30
+K=200 | Epoch 7/30
+K=200 | Epoch 8/30
+K=200 | Epoch 9/30
+K=200 | Epoch 10/30
+K=200 | Epoch 11/30
+K=200 | Epoch 12/30
+K=200 | Epoch 13/30
+K=200 | Epoch 14/30
+K=200 | Epoch 15/30
+K=200 | Epoch 16/30
+K=200 | Epoch 17/30
+K=200 | Epoch 18/30
+K=200 | Epoch 19/30
+K=200 | Epoch 20/30
+K=200 | Epoch 21/30
+K=200 | Epoch 22/30
+K=200 | Epoch 23/30
+K=200 | Epoch 24/30
+K=200 | Epoch 25/30
+K=200 | Epoch 26/30
+K=200 | Epoch 27/30
+K=200 | Epoch 28/30
+K=200 | Epoch 29/30
+K=200 | Epoch 30/30
+Building training BOW
+Building validation BOW
+Automatic classifier selection
+Classifying validation set
+
+RESULTS FOR K = 200
+Accuracy: 54.00%
+Macro F1: 0.5352
+K-means time: 63.06 s
+Classifier time: 23.30 s
+Selected classifier: classreg.learning.classif.CompactClassificationTree
+
+BEST SO FAR: K=150 | Macro F1=0.7685 | Classifier: classreg.learning.classif.CompactClassificationECOC
+
+========================================
+TESTING K = 250
+========================================
+Mini-batch K-means
+K=250 | Epoch 1/30
+K=250 | Epoch 2/30
+K=250 | Epoch 3/30
+K=250 | Epoch 4/30
+K=250 | Epoch 5/30
+K=250 | Epoch 6/30
+K=250 | Epoch 7/30
+K=250 | Epoch 8/30
+K=250 | Epoch 9/30
+K=250 | Epoch 10/30
+K=250 | Epoch 11/30
+K=250 | Epoch 12/30
+K=250 | Epoch 13/30
+K=250 | Epoch 14/30
+K=250 | Epoch 15/30
+K=250 | Epoch 16/30
+K=250 | Epoch 17/30
+K=250 | Epoch 18/30
+K=250 | Epoch 19/30
+K=250 | Epoch 20/30
+K=250 | Epoch 21/30
+K=250 | Epoch 22/30
+K=250 | Epoch 23/30
+K=250 | Epoch 24/30
+K=250 | Epoch 25/30
+K=250 | Epoch 26/30
+K=250 | Epoch 27/30
+K=250 | Epoch 28/30
+K=250 | Epoch 29/30
+K=250 | Epoch 30/30
+Building training BOW
+Building validation BOW
+Automatic classifier selection
+Classifying validation set
+
+RESULTS FOR K = 250
+Accuracy: 70.67%
+Macro F1: 0.6919
+K-means time: 71.84 s
+Classifier time: 26.89 s
+Selected classifier: classreg.learning.classif.CompactClassificationEnsemble
+
+BEST SO FAR: K=150 | Macro F1=0.7685 | Classifier: classreg.learning.classif.CompactClassificationECOC
+
+========================================
+TESTING K = 300
+========================================
+Mini-batch K-means
+K=300 | Epoch 1/30
+K=300 | Epoch 2/30
+K=300 | Epoch 3/30
+K=300 | Epoch 4/30
+K=300 | Epoch 5/30
+K=300 | Epoch 6/30
+K=300 | Epoch 7/30
+K=300 | Epoch 8/30
+K=300 | Epoch 9/30
+K=300 | Epoch 10/30
+K=300 | Epoch 11/30
+K=300 | Epoch 12/30
+K=300 | Epoch 13/30
+K=300 | Epoch 14/30
+K=300 | Epoch 15/30
+K=300 | Epoch 16/30
+K=300 | Epoch 17/30
+K=300 | Epoch 18/30
+K=300 | Epoch 19/30
+K=300 | Epoch 20/30
+K=300 | Epoch 21/30
+K=300 | Epoch 22/30
+K=300 | Epoch 23/30
+K=300 | Epoch 24/30
+K=300 | Epoch 25/30
+K=300 | Epoch 26/30
+K=300 | Epoch 27/30
+K=300 | Epoch 28/30
+K=300 | Epoch 29/30
+K=300 | Epoch 30/30
+Building training BOW
+Building validation BOW
+Automatic classifier selection
+Classifying validation set
+
+RESULTS FOR K = 300
+Accuracy: 80.67%
+Macro F1: 0.8036
+K-means time: 74.70 s
+Classifier time: 30.64 s
+Selected classifier: classreg.learning.classif.CompactClassificationECOC
+New best configuration found
+
+BEST SO FAR: K=300 | Macro F1=0.8036 | Classifier: classreg.learning.classif.CompactClassificationECOC
+
+========================================
+TESTING K = 350
+========================================
+Mini-batch K-means
+K=350 | Epoch 1/30
+K=350 | Epoch 2/30
+K=350 | Epoch 3/30
+K=350 | Epoch 4/30
+K=350 | Epoch 5/30
+K=350 | Epoch 6/30
+K=350 | Epoch 7/30
+K=350 | Epoch 8/30
+K=350 | Epoch 9/30
+K=350 | Epoch 10/30
+K=350 | Epoch 11/30
+K=350 | Epoch 12/30
+K=350 | Epoch 13/30
+K=350 | Epoch 14/30
+K=350 | Epoch 15/30
+K=350 | Epoch 16/30
+K=350 | Epoch 17/30
+K=350 | Epoch 18/30
+K=350 | Epoch 19/30
+K=350 | Epoch 20/30
+K=350 | Epoch 21/30
+K=350 | Epoch 22/30
+K=350 | Epoch 23/30
+K=350 | Epoch 24/30
+K=350 | Epoch 25/30
+K=350 | Epoch 26/30
+K=350 | Epoch 27/30
+K=350 | Epoch 28/30
+K=350 | Epoch 29/30
+K=350 | Epoch 30/30
+Building training BOW
+Building validation BOW
+Automatic classifier selection
+Classifying validation set
+
+RESULTS FOR K = 350
+Accuracy: 10.00%
+Macro F1: 0.0182
+K-means time: 91.40 s
+Classifier time: 23.14 s
+Selected classifier: classreg.learning.classif.CompactClassificationECOC
+
+BEST SO FAR: K=300 | Macro F1=0.8036 | Classifier: classreg.learning.classif.CompactClassificationECOC
+
+========================================
+TESTING K = 400
+========================================
+Mini-batch K-means
+K=400 | Epoch 1/30
+K=400 | Epoch 2/30
+K=400 | Epoch 3/30
+K=400 | Epoch 4/30
+K=400 | Epoch 5/30
+K=400 | Epoch 6/30
+K=400 | Epoch 7/30
+K=400 | Epoch 8/30
+K=400 | Epoch 9/30
+K=400 | Epoch 10/30
+K=400 | Epoch 11/30
+K=400 | Epoch 12/30
+K=400 | Epoch 13/30
+K=400 | Epoch 14/30
+K=400 | Epoch 15/30
+K=400 | Epoch 16/30
+K=400 | Epoch 17/30
+K=400 | Epoch 18/30
+K=400 | Epoch 19/30
+K=400 | Epoch 20/30
+K=400 | Epoch 21/30
+K=400 | Epoch 22/30
+K=400 | Epoch 23/30
+K=400 | Epoch 24/30
+K=400 | Epoch 25/30
+K=400 | Epoch 26/30
+K=400 | Epoch 27/30
+K=400 | Epoch 28/30
+K=400 | Epoch 29/30
+K=400 | Epoch 30/30
+Building training BOW
+Building validation BOW
+Automatic classifier selection
+Classifying validation set
+
+RESULTS FOR K = 400
+Accuracy: 71.33%
+Macro F1: 0.6828
+K-means time: 113.04 s
+Classifier time: 51.26 s
+Selected classifier: classreg.learning.classif.CompactClassificationEnsemble
+
+BEST SO FAR: K=300 | Macro F1=0.8036 | Classifier: classreg.learning.classif.CompactClassificationECOC
+
+========================================
+TESTING K = 500
+========================================
+Mini-batch K-means
+K=500 | Epoch 1/30
+K=500 | Epoch 2/30
+K=500 | Epoch 3/30
+K=500 | Epoch 4/30
+K=500 | Epoch 5/30
+K=500 | Epoch 6/30
+K=500 | Epoch 7/30
+K=500 | Epoch 8/30
+K=500 | Epoch 9/30
+K=500 | Epoch 10/30
+K=500 | Epoch 11/30
+K=500 | Epoch 12/30
+K=500 | Epoch 13/30
+K=500 | Epoch 14/30
+K=500 | Epoch 15/30
+K=500 | Epoch 16/30
+K=500 | Epoch 17/30
+K=500 | Epoch 18/30
+K=500 | Epoch 19/30
+K=500 | Epoch 20/30
+K=500 | Epoch 21/30
+K=500 | Epoch 22/30
+K=500 | Epoch 23/30
+K=500 | Epoch 24/30
+K=500 | Epoch 25/30
+K=500 | Epoch 26/30
+K=500 | Epoch 27/30
+K=500 | Epoch 28/30
+K=500 | Epoch 29/30
+K=500 | Epoch 30/30
+Building training BOW
+Building validation BOW
+Automatic classifier selection
+Classifying validation set
+
+RESULTS FOR K = 500
+Accuracy: 63.33%
+Macro F1: 0.6175
+K-means time: 243.60 s
+Classifier time: 221.46 s
+Selected classifier: ClassificationKNN
+
+BEST SO FAR: K=300 | Macro F1=0.8036 | Classifier: classreg.learning.classif.CompactClassificationECOC
+
+========================================
+TESTING K = 600
+========================================
+Mini-batch K-means
+K=600 | Epoch 1/30
+K=600 | Epoch 2/30
+K=600 | Epoch 3/30
+K=600 | Epoch 4/30
+K=600 | Epoch 5/30
+K=600 | Epoch 6/30
+K=600 | Epoch 7/30
+K=600 | Epoch 8/30
+K=600 | Epoch 9/30
+K=600 | Epoch 10/30
+K=600 | Epoch 11/30
+K=600 | Epoch 12/30
+K=600 | Epoch 13/30
+K=600 | Epoch 14/30
+K=600 | Epoch 15/30
+K=600 | Epoch 16/30
+K=600 | Epoch 17/30
+K=600 | Epoch 18/30
+K=600 | Epoch 19/30
+K=600 | Epoch 20/30
+K=600 | Epoch 21/30
+K=600 | Epoch 22/30
+K=600 | Epoch 23/30
+K=600 | Epoch 24/30
+K=600 | Epoch 25/30
+K=600 | Epoch 26/30
+K=600 | Epoch 27/30
+K=600 | Epoch 28/30
+K=600 | Epoch 29/30
+K=600 | Epoch 30/30
+Building training BOW
+Building validation BOW
+Automatic classifier selection
+Classifying validation set
+
+RESULTS FOR K = 600
+Accuracy: 66.67%
+Macro F1: 0.6565
+K-means time: 294.48 s
+Classifier time: 209.26 s
+Selected classifier: ClassificationKNN
+
+BEST SO FAR: K=300 | Macro F1=0.8036 | Classifier: classreg.learning.classif.CompactClassificationECOC
+
+========================================
+TESTING K = 700
+========================================
+Mini-batch K-means
+K=700 | Epoch 1/30
+K=700 | Epoch 2/30
+K=700 | Epoch 3/30
+K=700 | Epoch 4/30
+K=700 | Epoch 5/30
+K=700 | Epoch 6/30
+K=700 | Epoch 7/30
+K=700 | Epoch 8/30
+K=700 | Epoch 9/30
+K=700 | Epoch 10/30
+K=700 | Epoch 11/30
+K=700 | Epoch 12/30
+K=700 | Epoch 13/30
+K=700 | Epoch 14/30
+K=700 | Epoch 15/30
+K=700 | Epoch 16/30
+K=700 | Epoch 17/30
+K=700 | Epoch 18/30
+K=700 | Epoch 19/30
+K=700 | Epoch 20/30
+K=700 | Epoch 21/30
+K=700 | Epoch 22/30
