@@ -3,16 +3,11 @@ close all;
 
 %% PARAMETERS
 
-% Grid search sulle dimensioni della griglia di feature e dell'immagine.
-% Modifica questi vettori per provare altre configurazioni.
+% Grid search sulle dimensioni della griglia di feature e dell'immagine..
+
 featSteps = [3 4 5];
 imSizes = [256 384];
 
-% Split per classe (immagini numerate 0-99)
-%   train (con CV interna) : 0-69  (70 immagini)
-%   test                   : 70-99 (30 immagini, usate una sola volta)
-% Nessuna validation fissa: la scelta di K e del classificatore si basa
-% sulla cross-validation di fitcauto sulle 70 immagini di training.
 Nim4training = 70;
 Ntest = 30;
 classes = 0:9;
@@ -152,11 +147,8 @@ labels = vertcat(labCell{:});
 
 toc
 
-featureConfig = currentConfig;
 
-save(cacheFile,'features','labels','featureConfig');
-
-%% TRAINING SET (tutte le 70 immagini per classe, nessuna validation fissa)
+%% TRAINING SET 
 
 featuresTrain = features;
 labelsTrainDesc = labels;
@@ -257,8 +249,6 @@ for iK = 1:numel(K_values)
 
     disp('Automatic classifier selection')
 
-    % Nota: fitcauto ottimizza gli iperparametri da solo, quindi non
-    % si passa 'OptimizeHyperparameters' (non e' un suo argomento).
     hpoOptions = struct( ...
         'MaxObjectiveEvaluations',maxEvaluations, ...
         'Verbose',0, ...
@@ -274,17 +264,13 @@ for iK = 1:numel(K_values)
 
     classifierTime = toc;
 
-    % Nome del modello + dettagli del modello effettivo (se wrapper)
     [modelName,modelDetails] = getLearnerName(model);
 
     %% CROSS-VALIDATION ACCURACY (criterio per scegliere K)
 
     disp('Reading CV loss from fitcauto results')
 
-    % Il modello restituito da fitcauto e' gia' addestrato su tutte le 70
-    % immagini e non supporta crossval(). La loss di CV (errore di
-    % classificazione a cvFolds fold) e' quella calcolata da fitcauto
-    % durante l'ottimizzazione: il minimo osservato.
+    %Recovering accuracy
     cvAccuracy = 1 - getCVLoss(optimizationResults);
 
     fprintf('\nRESULTS FOR K = %d\n',K);
@@ -381,8 +367,6 @@ disp('========================================')
 
 disp('Extracting test BOW')
 
-% Test: immagini Nim4training..99 (70-99)
-% Solo vocabolario e classificatore migliori (gia' addestrati su 70 img)
 K = bestK;
 C = bestC;
 
@@ -499,8 +483,6 @@ if isfile(summaryFile)
         allResults = newRow;
     end
 
-    % Se lo schema del vecchio file e' diverso (es. colonne di validation)
-    % il riepilogo riparte da zero.
     if height(allResults) > 0 && ...
             all(ismember(newRow.Properties.VariableNames, ...
             allResults.Properties.VariableNames))
@@ -529,7 +511,7 @@ save(summaryFile,'allResults');
 disp('Global configuration results updated')
 disp(allResults)
 
-%% FINAL TEST: CONFUSION MATRIX + F1 HISTOGRAM (stessa figura)
+%% FINAL TEST: CONFUSION MATRIX + F1 HISTOGRAM
 
 figTest = plotPerformance(CM_test,F1_test,F1_global_test,classes, ...
     'Final Test Performance', ...
@@ -617,17 +599,12 @@ function [BOW,imageLabels] = buildBOW( ...
 end
 
 function [name,details] = getLearnerName(model)
-% name    : classe del modello restituito da fitcauto (con learner interno
-%           se e' un wrapper)
-% details : descrizione del modello effettivo (iperparametri principali)
-
     type = stripPkg(class(model));
     name = type;
     details = '';
 
     if isa(model,'ClassificationECOC') || isa(model,'CompactClassificationECOC')
 
-        % Wrapper ECOC: il vero modello sono i learner binari
         bl = model.BinaryLearners;
         types = unique(cellfun(@(m) stripPkg(class(m)),bl, ...
             'UniformOutput',false));
@@ -639,7 +616,6 @@ function [name,details] = getLearnerName(model)
     elseif isa(model,'ClassificationEnsemble') || ...
             isa(model,'CompactClassificationEnsemble')
 
-        % Wrapper ensemble: il vero modello sono i weak learner
         weakType = stripPkg(class(model.Trained{1}));
 
         name = sprintf('%s (%s, %s)',type,model.Method,weakType);
@@ -655,7 +631,6 @@ function [name,details] = getLearnerName(model)
 end
 
 function loss = getCVLoss(results)
-% Minimo errore di CV osservato da fitcauto
 
     if isa(results,'BayesianOptimization')
 
@@ -684,8 +659,6 @@ function loss = getCVLoss(results)
 end
 
 function s = describeBase(m)
-% Iperparametri principali di un singolo modello, se presenti
-
     parts = {stripPkg(class(m))};
 
     if isprop(m,'KernelParameters') && ~isempty(m.KernelParameters)
