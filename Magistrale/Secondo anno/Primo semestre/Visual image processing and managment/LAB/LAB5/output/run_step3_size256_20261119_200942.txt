@@ -1,0 +1,287 @@
+
+========================================
+RUN CONFIGURATION
+Feature step: 3
+Image size: 256
+Started: 19-Nov-2026 20:09:42
+========================================
+
+Creating feature grid
+Checking features
+Extracting SURF features
+Elapsed time is 32.703305 seconds.
+
+========================================
+TESTING K = 300
+========================================
+Mini-batch K-means
+K=300 | Epoch 1/20
+K=300 | Epoch 2/20
+K=300 | Epoch 3/20
+K=300 | Epoch 4/20
+K=300 | Epoch 5/20
+K=300 | Epoch 6/20
+K=300 | Epoch 7/20
+K=300 | Epoch 8/20
+K=300 | Epoch 9/20
+K=300 | Epoch 10/20
+K=300 | Epoch 11/20
+K=300 | Epoch 12/20
+K=300 | Epoch 13/20
+K=300 | Epoch 14/20
+K=300 | Epoch 15/20
+K=300 | Epoch 16/20
+K=300 | Epoch 17/20
+K=300 | Epoch 18/20
+K=300 | Epoch 19/20
+K=300 | Epoch 20/20
+Building training BOW
+Automatic classifier selection
+Reading CV loss from fitcauto results
+
+RESULTS FOR K = 300
+CV accuracy: 62.86%
+K-means time: 320.01 s
+Classifier time: 40.20 s
+Selected classifier: CompactClassificationNeuralNetwork
+Model details: CompactClassificationNeuralNetwork, layers=[9 17 34]
+New best configuration found
+
+BEST SO FAR: K=300 | CV accuracy=62.86% | Classifier: CompactClassificationNeuralNetwork
+
+========================================
+TESTING K = 400
+========================================
+Mini-batch K-means
+K=400 | Epoch 1/20
+K=400 | Epoch 2/20
+K=400 | Epoch 3/20
+K=400 | Epoch 4/20
+K=400 | Epoch 5/20
+K=400 | Epoch 6/20
+K=400 | Epoch 7/20
+K=400 | Epoch 8/20
+K=400 | Epoch 9/20
+K=400 | Epoch 10/20
+K=400 | Epoch 11/20
+K=400 | Epoch 12/20
+K=400 | Epoch 13/20
+K=400 | Epoch 14/20
+K=400 | Epoch 15/20
+K=400 | Epoch 16/20
+K=400 | Epoch 17/20
+K=400 | Epoch 18/20
+K=400 | Epoch 19/20
+K=400 | Epoch 20/20
+Building training BOW
+Automatic classifier selection
+Reading CV loss from fitcauto results
+
+RESULTS FOR K = 400
+CV accuracy: 79.43%
+K-means time: 365.41 s
+Classifier time: 33.36 s
+Selected classifier: CompactClassificationECOC
+Model details: CompactClassificationECOC
+New best configuration found
+
+BEST SO FAR: K=400 | CV accuracy=79.43% | Classifier: CompactClassificationECOC
+
+========================================
+TESTING K = 500
+========================================
+Mini-batch K-means
+K=500 | Epoch 1/20
+K=500 | Epoch 2/20
+K=500 | Epoch 3/20
+K=500 | Epoch 4/20
+K=500 | Epoch 5/20
+K=500 | Epoch 6/20
+K=500 | Epoch 7/20
+K=500 | Epoch 8/20
+K=500 | Epoch 9/20
+K=500 | Epoch 10/20
+K=500 | Epoch 11/20
+K=500 | Epoch 12/20
+K=500 | Epoch 13/20
+K=500 | Epoch 14/20
+K=500 | Epoch 15/20
+K=500 | Epoch 16/20
+K=500 | Epoch 17/20
+K=500 | Epoch 18/20
+K=500 | Epoch 19/20
+K=500 | Epoch 20/20
+Building training BOW
+Automatic classifier selection
+Reading CV loss from fitcauto results
+
+RESULTS FOR K = 500
+CV accuracy: 76.57%
+K-means time: 457.22 s
+Classifier time: 53.67 s
+Selected classifier: CompactClassificationNeuralNetwork
+Model details: CompactClassificationNeuralNetwork, layers=[6 47]
+
+BEST SO FAR: K=400 | CV accuracy=79.43% | Classifier: CompactClassificationECOC
+
+========================================
+TESTING K = 600
+========================================
+Mini-batch K-means
+K=600 | Epoch 1/20
+K=600 | Epoch 2/20
+K=600 | Epoch 3/20
+K=600 | Epoch 4/20
+K=600 | Epoch 5/20
+K=600 | Epoch 6/20
+K=600 | Epoch 7/20
+K=600 | Epoch 8/20
+K=600 | Epoch 9/20
+K=600 | Epoch 10/20
+K=600 | Epoch 11/20
+K=600 | Epoch 12/20
+K=600 | Epoch 13/20
+K=600 | Epoch 14/20
+K=600 | Epoch 15/20
+K=600 | Epoch 16/20
+K=600 | Epoch 17/20
+K=600 | Epoch 18/20
+K=600 | Epoch 19/20
+K=600 | Epoch 20/20
+Building training BOW
+Automatic classifier selection
+Reading CV loss from fitcauto results
+
+RESULTS FOR K = 600
+CV accuracy: 72.29%
+K-means time: 498.99 s
+Classifier time: 117.87 s
+Selected classifier: CompactClassificationEnsemble
+Model details: CompactClassificationEnsemble
+
+BEST SO FAR: K=400 | CV accuracy=79.43% | Classifier: CompactClassificationECOC
+
+========================================
+TESTING K = 700
+========================================
+Mini-batch K-means
+K=700 | Epoch 1/20
+K=700 | Epoch 2/20
+K=700 | Epoch 3/20
+K=700 | Epoch 4/20
+K=700 | Epoch 5/20
+K=700 | Epoch 6/20
+K=700 | Epoch 7/20
+K=700 | Epoch 8/20
+K=700 | Epoch 9/20
+K=700 | Epoch 10/20
+K=700 | Epoch 11/20
+K=700 | Epoch 12/20
+K=700 | Epoch 13/20
+K=700 | Epoch 14/20
+K=700 | Epoch 15/20
+K=700 | Epoch 16/20
+K=700 | Epoch 17/20
+K=700 | Epoch 18/20
+K=700 | Epoch 19/20
+K=700 | Epoch 20/20
+Building training BOW
+Automatic classifier selection
+Reading CV loss from fitcauto results
+
+RESULTS FOR K = 700
+CV accuracy: 83.71%
+K-means time: 497.16 s
+Classifier time: 8.74 s
+Selected classifier: CompactClassificationECOC
+Model details: CompactClassificationECOC
+New best configuration found
+
+BEST SO FAR: K=700 | CV accuracy=83.71% | Classifier: CompactClassificationECOC
+
+========================================
+TESTING K = 800
+========================================
+Mini-batch K-means
+K=800 | Epoch 1/20
+K=800 | Epoch 2/20
+K=800 | Epoch 3/20
+K=800 | Epoch 4/20
+K=800 | Epoch 5/20
+K=800 | Epoch 6/20
+K=800 | Epoch 7/20
+K=800 | Epoch 8/20
+K=800 | Epoch 9/20
+K=800 | Epoch 10/20
+K=800 | Epoch 11/20
+K=800 | Epoch 12/20
+K=800 | Epoch 13/20
+K=800 | Epoch 14/20
+K=800 | Epoch 15/20
+K=800 | Epoch 16/20
+K=800 | Epoch 17/20
+K=800 | Epoch 18/20
+K=800 | Epoch 19/20
+K=800 | Epoch 20/20
+Building training BOW
+Automatic classifier selection
+Reading CV loss from fitcauto results
+
+RESULTS FOR K = 800
+CV accuracy: 66.00%
+K-means time: 541.40 s
+Classifier time: 3.54 s
+Selected classifier: ClassificationKNN
+Model details: ClassificationKNN, NumNeighbors=149, distance=cosine
+
+BEST SO FAR: K=700 | CV accuracy=83.71% | Classifier: CompactClassificationECOC
+ 
+========================================
+GRID SEARCH RESULTS
+========================================
+     <strong>K</strong>     <strong>CVAccuracy</strong>    <strong>KmeansTime</strong>    <strong>ClassifierTime</strong>                 <strong>Classifier</strong>                                   <strong>ClassifierDetails</strong>                   
+    <strong>___</strong>    <strong>__________</strong>    <strong>__________</strong>    <strong>______________</strong>    <strong>____________________________________</strong>    <strong>______________________________________________________</strong>
+
+    300     0.62857        320.01          40.204        "CompactClassificationNeuralNetwork"    "CompactClassificationNeuralNetwork, layers=[9 17 34]"
+    400     0.79429        365.41          33.361        "CompactClassificationECOC"             "CompactClassificationECOC"                           
+    500     0.76571        457.22          53.672        "CompactClassificationNeuralNetwork"    "CompactClassificationNeuralNetwork, layers=[6 47]"   
+    600     0.72286        498.99          117.87        "CompactClassificationEnsemble"         "CompactClassificationEnsemble"                       
+    700     0.83714        497.16          8.7428        "CompactClassificationECOC"             "CompactClassificationECOC"                           
+    800        0.66         541.4           3.542        "ClassificationKNN"                     "ClassificationKNN, NumNeighbors=149, distance=cosine"
+
+
+BEST CONFIGURATION
+K: 700
+Classifier: CompactClassificationECOC
+Model details: CompactClassificationECOC
+CV Accuracy: 83.71%
+ 
+========================================
+FINAL TEST
+========================================
+Extracting test BOW
+Classifying test set
+
+FINAL TEST RESULTS
+Best K: 700
+Classifier: CompactClassificationECOC
+Model details: CompactClassificationECOC
+Accuracy: 53.33%
+Macro F1: 0.4776
+Global configuration results updated
+    <strong>FeatStep</strong>    <strong>ImageSize</strong>    <strong>BestK</strong>            <strong>Classifier</strong>             <strong>CVAccuracy</strong>    <strong>TestAccuracy</strong>    <strong>TestMacroF1</strong>
+    <strong>________</strong>    <strong>_________</strong>    <strong>_____</strong>    <strong>___________________________</strong>    <strong>__________</strong>    <strong>____________</strong>    <strong>___________</strong>
+
+       3           256        700     "CompactClassificationECOC"     0.83714        0.53333         0.47764  
+
+ 
+Pipeline completed successfully
+
+========================================
+RUN COMPLETED SUCCESSFULLY
+Grid search results: C:\Users\matte\Documents\Appunti\Magistrale\Secondo anno\Primo semestre\Visual image processing and managment\LAB\LAB5\output\grid_search_step3_size256.mat
+Final test results: C:\Users\matte\Documents\Appunti\Magistrale\Secondo anno\Primo semestre\Visual image processing and managment\LAB\LAB5\output\final_test_results_step3_size256.mat
+Global summary: C:\Users\matte\Documents\Appunti\Magistrale\Secondo anno\Primo semestre\Visual image processing and managment\LAB\LAB5\output\all_configurations_results.mat
+Terminal log: C:\Users\matte\Documents\Appunti\Magistrale\Secondo anno\Primo semestre\Visual image processing and managment\LAB\LAB5\output\run_step3_size256_20261119_200942.txt
+Finished: 19-Nov-2026 21:01:24
+========================================

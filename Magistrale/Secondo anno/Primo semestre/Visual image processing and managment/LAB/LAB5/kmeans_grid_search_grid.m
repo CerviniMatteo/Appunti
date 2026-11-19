@@ -5,7 +5,7 @@ close all;
 
 % Grid search sulle dimensioni della griglia di feature e dell'immagine.
 % Modifica questi vettori per provare altre configurazioni.
-featSteps = [5 10];
+featSteps = [3 4 5];
 imSizes = [256 384];
 
 % Split per classe (immagini numerate 0-99)
@@ -19,10 +19,10 @@ classes = 0:9;
 imgFolder = 'simplicityDB/image.orig/';
 
 % K-means grid search
-K_values = [10 50 75 100 150 200 250 300 350 400 500 600 700 800 900 1000];
+K_values = [300 400 500 600 700 800];
 
 batchSize = 2048;
-kmeansEpochs = 30;
+kmeansEpochs = 20;
 
 % Automatic classifier selection
 maxEvaluations = 10;
@@ -88,8 +88,7 @@ rng(1);
 
 %% RUN LOGGING
 
-% Crea un log distinto per ogni esecuzione, anche se la configurazione
-% featStep/imsize e' gia' stata eseguita in precedenza.
+% Crea un log distinto per ogni esecuzione
 runTimestamp = char(datetime('now','Format','yyyyMMdd_HHmmss'));
 logFile = fullfile(outputFolder,sprintf('run_step%d_size%d_%s.txt', ...
     featStep,imsize,runTimestamp));
@@ -112,7 +111,7 @@ disp('Creating feature grid')
 [x,y] = meshgrid(featStep:featStep:imsize-featStep);
 pointsPositions = [x(:), y(:)];
 
-%% FEATURE EXTRACTION / CACHE
+%% FEATURE EXTRACTION 
 
 disp('Checking features')
 
@@ -122,80 +121,40 @@ currentConfig = struct( ...
     'Nim4training',Nim4training, ...
     'method','SURF');
 
-cacheFile = fullfile(outputFolder,sprintf('features_SURF_step%d_size%d_N%d.mat', ...
-    featStep,imsize,Nim4training));
+disp('Extracting SURF features')
 
-featuresInMemory = exist('features','var') && ...
-    exist('labels','var') && ...
-    exist('featureConfig','var') && ...
-    ~isempty(features) && ...
-    isequal(featureConfig,currentConfig);
+tic
 
-if featuresInMemory
+% Celle + concatenazione finale (evita di ridimensionare le matrici
+% a ogni iterazione)
+featCell = cell(numel(classes)*Nim4training,1);
+labCell = cell(numel(classes)*Nim4training,1);
+n = 0;
 
-    disp('Features recovered from memory')
+for class = classes
 
-elseif isfile(cacheFile)
+    for nimage = 0:Nim4training-1
 
-    S = load(cacheFile);
+        imfeatures = extractImageFeatures( ...
+            imgFolder,class,nimage,imsize,pointsPositions);
 
-    if isfield(S,'featureConfig') && ...
-            isequal(S.featureConfig,currentConfig)
+        n = n+1;
+        featCell{n} = imfeatures;
+        labCell{n} = [ ...
+            repmat(class,size(imfeatures,1),1), ...
+            repmat(nimage,size(imfeatures,1),1)];
 
-        features = S.features;
-        labels = S.labels;
-        featureConfig = S.featureConfig;
-
-        disp('Features loaded from cache')
-
-    else
-        features = [];
-        labels = [];
     end
-
-else
-    features = [];
-    labels = [];
 end
 
-if isempty(features)
+features = vertcat(featCell{:});
+labels = vertcat(labCell{:});
 
-    disp('Extracting SURF features')
+toc
 
-    tic
+featureConfig = currentConfig;
 
-    % Celle + concatenazione finale (evita di ridimensionare le matrici
-    % a ogni iterazione)
-    featCell = cell(numel(classes)*Nim4training,1);
-    labCell = cell(numel(classes)*Nim4training,1);
-    n = 0;
-
-    for class = classes
-
-        for nimage = 0:Nim4training-1
-
-            imfeatures = extractImageFeatures( ...
-                imgFolder,class,nimage,imsize,pointsPositions);
-
-            n = n+1;
-            featCell{n} = imfeatures;
-            labCell{n} = [ ...
-                repmat(class,size(imfeatures,1),1), ...
-                repmat(nimage,size(imfeatures,1),1)];
-
-        end
-    end
-
-    features = vertcat(featCell{:});
-    labels = vertcat(labCell{:});
-
-    toc
-
-    featureConfig = currentConfig;
-
-    save(cacheFile,'features','labels','featureConfig');
-
-end
+save(cacheFile,'features','labels','featureConfig');
 
 %% TRAINING SET (tutte le 70 immagini per classe, nessuna validation fissa)
 
