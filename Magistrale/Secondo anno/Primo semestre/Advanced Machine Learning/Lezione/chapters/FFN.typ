@@ -1268,18 +1268,17 @@ This vector is called the *logit vector*: its components are raw, unnormalized s
   ]
 ]
 
-
-=== Without a Non-linearity, Depth Adds Nothing
+== Without a Non-linearity, Depth Adds Nothing
 
 Stacking multiple layers does not necessarily increase the representational power of a neural network. If all activation functions are linear, i.e. $g(z)=z$, the entire network is equivalent to a single affine transformation.
 
-== Matrix proof: two linear layers
+=== Composition of linear layers
 
 Consider two consecutive layers:
 
 #align(center)[
   $
-    bold(h) &= bold(W)_1^top bold(x) + bold(b)_1 \
+    bold(h) &= bold(W)_1^top bold(x) + bold(b)_1 
     bold(y) &= bold(W)_2^top bold(h) + bold(b)_2
   $
 ]
@@ -1290,178 +1289,32 @@ $
   bold(y)
   &= bold(W)_2^top (
       bold(W)_1^top bold(x) + bold(b)_1
-    ) + bold(b)_2 \
-  &= bold(W)_2^top bold(W)_1^top bold(x)
-     + bold(W)_2^top bold(b)_1 + bold(b)_2 \
+    ) + bold(b)_2 
   &= (bold(W)_1 bold(W)_2)^top bold(x)
      + bold(W)_2^top bold(b)_1 + bold(b)_2
 $
 
-Defining an equivalent weight matrix and bias vector:
+Defining the equivalent parameters:
 
 $
-  bold(W)' &= bold(W)_1 bold(W)_2 \
+  bold(W)' &= bold(W)_1 bold(W)_2 
   bold(b)' &= bold(W)_2^top bold(b)_1 + bold(b)_2
 $
 
-we obtain:
+we obtain a single affine transformation:
 
-#align(center)[
-  #block(fill: palettes.light.def, radius: 4pt, inset: 10pt)[
-    #set text(fill: white)
-    $
-      bold(y) = bold(W)'^top bold(x) + bold(b)'
-    $
-    #align(center)[
-      #text(size: 9pt, fill: white)[Equivalent single affine transformation]
-    ]
-  ]
-]
 
-Thus, the composition of two affine transformations is itself an affine transformation. The same reasoning extends to any number of layers.
+  $
+    bold(y) = bold(W)'^top bold(x) + bold(b)'
+  $
+
+
+Thus, any composition of affine transformations can be reduced to a single affine map, regardless of the number of layers.
 
 #example[
-  *Single scalar input*
+  *Scalar example*
 
-  Suppose the first layer computes:
-
-  #align(center)[$h = 3x + 1$]
-
-  and the second layer computes:
-
-  #align(center)[$y = 2h - 5$]
-
-  Substituting the first expression into the second:
-
-  #align(center)[
-    $
-      y &= 2(3x+1)-5 \
-        &= 6x-3
-    $
-  ]
-
-  #block(fill: palettes.light.eg, radius: 4pt, inset: 8pt)[
-    #set text(fill: white)
-    *Interpretation*
-
-    The result is still a straight line. A single layer with weight $6$ and bias $-3$ performs exactly the same mapping as the original two-layer network.
-  ]
-]
-
-== Why non-linearity matters
-
-#grid(
-  columns: (1fr, 1fr),
-  gutter: 10pt,
-  [
-    #block(fill: palettes.light.eg, radius: 4pt, inset: 10pt)[
-      #set text(fill: white)
-      *Without non-linearity*
-
-      Any composition of affine transformations can be reduced to a single affine map, regardless of the number of layers.
-
-      Consequently, increasing depth does not increase expressive power. Problems such as XOR, which are not linearly separable, remain unsolvable.
-    ]
-  ],
-  [
-    #block(fill: palettes.light.def, radius: 4pt, inset: 10pt)[
-      #set text(fill: white)
-      *With non-linearity*
-
-      Introducing an activation function $g$ between layers prevents their composition from collapsing into a single affine transformation.
-
-      Functions such as ReLU, GELU and Tanh allow the network to learn non-linear decision boundaries and more complex mappings.
-    ]
-  ]
-)
-
-#note[
-  *Main takeaway*
-
-  Depth alone is not sufficient to increase the expressive power of a neural network. The introduction of non-linear activation functions is what allows multiple layers to learn increasingly complex representations.
-]
-
-
-#set page(
-  paper: "a4",
-  margin: (x: 1.8cm, y: 1.8cm)
-)
-#set text(font: "New Computer Modern", size: 10.5pt, fill: rgb("#1e2421"))
-#set par(justify: true, leading: 0.65em)
-#set heading(numbering: none)
-
-#let green-card(body) = block(
-  width: 100%,
-  fill: palettes.light.def,
-  radius: 5pt,
-  inset: 10pt,
-  breakable: true,
-)[
-  #set text(fill: white)
-  #body
-]
-
-#let orange-card(body) = block(
-  width: 100%,
-  fill: palettes.light.eg,
-  radius: 5pt,
-  inset: 10pt,
-  breakable: true,
-)[
-  #set text(fill: white)
-  #body
-]
-
-#let slide-title(title) = {
-  text(size: 19pt, weight: "bold", fill: rgb("#1e2421"))[ #title ]
-  v(0.5em)
-  line(length: 100%, stroke: 1.2pt + palettes.light.def)
-  v(0.8em)
-}
-
-#let dark-green = palettes.light.def
-#let orange = palettes.light.eg
-#let gold-fill = rgb("#a67c1e")
-#let bar-blue = rgb("#b4b4ff")
-#let text-blue = rgb("#1a1aff")
-
-// =====================================================================
-// SLIDE 1: WITHOUT NON-LINEARITY
-// =====================================================================
-
-#slide-title("Without a Non-linearity, Depth Adds Nothing")
-
-Consider two consecutive layers with identity activation functions, i.e. $g(z)=z$. Their composition is:
-
-#green-card[
-  **Composition of two affine transformations**
-
-  #align(center)[
-    $
-      bold(W)_2^top (
-        bold(W)_1^top bold(x) + bold(b)_1
-      ) + bold(b)_2
-      \
-      = (bold(W)_1 bold(W)_2)^top bold(x)
-      + (
-        bold(W)_2^top bold(b)_1 + bold(b)_2
-      )
-      \
-      = bold(W)'^top bold(x) + bold(b)'
-    $
-  ]
-]
-
-The two weight matrices collapse into a single equivalent matrix, while the biases merge into a single vector. Therefore, stacking linear layers does not increase the expressive power of the network.
-
-#v(0.4em)
-
-#orange-card[
-  **Example: a single scalar input**
-
-  Suppose the first layer computes $h=3x+1$, while the second computes $y=2h-5$.
-
-  Substituting the first expression into the second:
+  Suppose two consecutive layers compute $h=3x+1$ and $y=2h-5$. Substituting:
 
   #align(center)[
     $
@@ -1469,158 +1322,97 @@ The two weight matrices collapse into a single equivalent matrix, while the bias
     $
   ]
 
-  The result is still a straight line. A single layer with weight $6$ and bias $-3$ performs exactly the same mapping.
+  The result is still a straight line: a single layer with weight $6$ and bias $-3$ performs exactly the same mapping.
 ]
 
-#v(0.7em)
+=== Why non-linearity matters
 
 #grid(
   columns: (1fr, 1fr),
-  gutter: 1em,
+  gutter: 10pt,
   [
-    #green-card[
-      **Consequence**
+    #block(fill: palettes.light.def, radius: 4pt, inset: 8pt, )[
+      #set text(fill: white)
+      *Without non-linearity*
 
-      Any stack of linear layers, regardless of its depth or width, reduces to a single affine map.
-
-      Consequently, non-linearly separable problems such as XOR remain unsolvable.
+      Any stack of linear layers collapses into a single affine transformation. Increasing depth does not increase expressive power, and non-linearly separable problems such as XOR remain unsolvable.
     ]
   ],
   [
-    #orange-card[
-      **The role of the activation function**
+    #block(fill: palettes.light.eg, radius: 4pt, inset: 8pt)[
+      #set text(fill: white)
+      *With non-linearity*
 
-      Introducing a non-linear function $g$ between layers prevents this collapse.
-
-      Functions such as ReLU, GELU and Tanh allow the network to learn more complex mappings and non-linear decision boundaries.
+      Introducing an activation function $g$ between layers prevents this collapse. Functions such as ReLU, GELU and Tanh enable non-linear decision boundaries and more complex mappings.
     ]
   ]
 )
 
-#pagebreak()
-
-// =====================================================================
-// SLIDE 2: SOLVING XOR
-// =====================================================================
-
-#slide-title("Solving XOR with One Hidden Layer")
-
-A single hidden layer with non-linear activation functions is sufficient to solve the XOR problem, which cannot be solved by a linear classifier.
+A single hidden layer with non-linear activation functions is already sufficient to solve XOR, which cannot be solved by a linear classifier.
 
 #grid(
   columns: (0.85fr, 1.15fr),
   gutter: 1.2em,
   align: horizon,
+  [
+    #align(center)[
+      #text(size: 9pt, weight: "bold", fill: palettes.light.def)[NETWORK ARCHITECTURE]
+      #v(0.5em)
 
-  // LEFT COLUMN: NEURAL NETWORK DIAGRAM
-  align(center)[
-    #text(size: 9pt, weight: "bold", fill: dark-green)[
-      NETWORK ARCHITECTURE
-    ]
+      #box(width: 155pt, height: 190pt)[
+        // Connections
+        #place(top + left, dx: 30pt, dy: 145pt,
+          line(start: (0pt, 0pt), end: (0pt, -65pt), stroke: 0.9pt + gray))
+        #place(top + left, dx: 30pt, dy: 145pt,
+          line(start: (0pt, 0pt), end: (75pt, -65pt), stroke: 0.9pt + gray))
+        #place(top + left, dx: 105pt, dy: 145pt,
+          line(start: (0pt, 0pt), end: (-75pt, -65pt), stroke: 0.9pt + gray))
+        #place(top + left, dx: 105pt, dy: 145pt,
+          line(start: (0pt, 0pt), end: (0pt, -65pt), stroke: 0.9pt + gray))
+        #place(top + left, dx: 30pt, dy: 80pt,
+          line(start: (0pt, 0pt), end: (37.5pt, -55pt), stroke: 0.9pt + gray))
+        #place(top + left, dx: 105pt, dy: 80pt,
+          line(start: (0pt, 0pt), end: (-37.5pt, -55pt), stroke: 0.9pt + gray))
 
-    #v(0.5em)
-
-    #box(width: 155pt, height: 190pt)[
-      // Connections
-      #place(top + left, dx: 30pt, dy: 145pt,
-        line(start: (0pt, 0pt), end: (0pt, -65pt), stroke: 0.9pt + gray))
-      #place(top + left, dx: 30pt, dy: 145pt,
-        line(start: (0pt, 0pt), end: (75pt, -65pt), stroke: 0.9pt + gray))
-      #place(top + left, dx: 105pt, dy: 145pt,
-        line(start: (0pt, 0pt), end: (-75pt, -65pt), stroke: 0.9pt + gray))
-      #place(top + left, dx: 105pt, dy: 145pt,
-        line(start: (0pt, 0pt), end: (0pt, -65pt), stroke: 0.9pt + gray))
-
-      #place(top + left, dx: 30pt, dy: 80pt,
-        line(start: (0pt, 0pt), end: (37.5pt, -55pt), stroke: 0.9pt + gray))
-      #place(top + left, dx: 105pt, dy: 80pt,
-        line(start: (0pt, 0pt), end: (-37.5pt, -55pt), stroke: 0.9pt + gray))
-
-      // Weight labels
-      #place(top + left, dx: 112pt, dy: 113pt,
-        text(fill: dark-green, size: 8pt)[$bold(W)^(1), bold(b)^(1)$])
-      #place(top + left, dx: 100pt, dy: 32pt,
-        text(fill: gold-fill, size: 8pt)[$bold(w)^(2), b^(2)$])
-
-      // Output node
-      #place(top + left, dx: 52.5pt, dy: 10pt,
-        circle(
-          radius: 15pt,
-          fill: gold-fill,
-          stroke: 1pt + gold-fill,
-          align(center + horizon,
-            text(fill: white, size: 9pt)[$hat(y)$]
-          )
-        )
-      )
-
-      // Hidden nodes
-      #place(top + left, dx: 15pt, dy: 65pt,
-        circle(
-          radius: 15pt,
-          fill: dark-green,
-          stroke: 1pt + dark-green,
-          align(center + horizon,
-            text(fill: white, size: 9pt)[$h_1$]
-          )
-        )
-      )
-      #place(top + left, dx: 90pt, dy: 65pt,
-        circle(
-          radius: 15pt,
-          fill: dark-green,
-          stroke: 1pt + dark-green,
-          align(center + horizon,
-            text(fill: white, size: 9pt)[$h_2$]
-          )
-        )
-      )
-
-      // Input nodes
-      #place(top + left, dx: 15pt, dy: 130pt,
-        circle(
-          radius: 15pt,
-          fill: rgb("#e6f0ea"),
-          stroke: 1pt + dark-green,
-          align(center + horizon,
-            text(fill: dark-green, size: 9pt)[$x_1$]
-          )
-        )
-      )
-      #place(top + left, dx: 90pt, dy: 130pt,
-        circle(
-          radius: 15pt,
-          fill: rgb("#e6f0ea"),
-          stroke: 1pt + dark-green,
-          align(center + horizon,
-            text(fill: dark-green, size: 9pt)[$x_2$]
-          )
-        )
-      )
-    ]
-
-    #text(size: 8.5pt, fill: gray)[
-      Input layer → Hidden layer → Output layer
+        // Output node
+        #place(top + left, dx: 52.5pt, dy: 10pt,
+          circle(radius: 15pt, fill: palettes.light.eg, stroke: 1pt + palettes.light.eg,
+            align(center + horizon,
+              text(fill: white, size: 9pt)[$hat(y)$])))
+        // Hidden nodes
+        #place(top + left, dx: 15pt, dy: 65pt,
+          circle(radius: 15pt, fill: palettes.light.def, stroke: 1pt + palettes.light.def,
+            align(center + horizon, text(fill: white, size: 9pt)[$h_1$])))
+        #place(top + left, dx: 90pt, dy: 65pt,
+          circle(radius: 15pt, fill: palettes.light.def, stroke: 1pt + palettes.light.def,
+            align(center + horizon, text(fill: white, size: 9pt)[$h_2$])))
+        // Input nodes
+        #place(top + left, dx: 15pt, dy: 130pt,
+          circle(radius: 15pt, fill: rgb("#e6f0ea"), stroke: 1pt + palettes.light.def,
+            align(center + horizon, text(fill: palettes.light.def, size: 9pt)[$x_1$])))
+        #place(top + left, dx: 90pt, dy: 130pt,
+          circle(radius: 15pt, fill: rgb("#e6f0ea"), stroke: 1pt + palettes.light.def,
+            align(center + horizon, text(fill: palettes.light.def, size: 9pt)[$x_2$])))
+      ]
+      #text(size: 8.5pt, fill: gray)[Input → Hidden → Output]
     ]
   ],
-
-  // RIGHT COLUMN: MATHEMATICAL MODEL
   [
-    **Network computation**
+    *Network computation*
 
     The hidden layer applies ReLU, while the output layer is linear:
 
-    #green-card[
+    #block(fill: palettes.light.def, radius: 4pt, inset: 8pt)[
+      #set text(fill: white)
       $
         hat(y) =
         bold(w)^(2)^top
         max(0, bold(W)^(1)^top bold(x)
-        + bold(b)^(1))
-        + b^(2)
+        + bold(b)^(1)) + b^(2)
       $
     ]
 
-    **Parameters**
+    *Parameters*
 
     $
       bold(W)^(1) &= mat(1, 1; 1, 1) \
@@ -1629,77 +1421,72 @@ A single hidden layer with non-linear activation functions is sufficient to solv
       b^(2) &= 0
     $
 
-    #v(0.4em)
+    #block(fill: palettes.light.eg, radius: 4pt, inset: 8pt)[
+      #set text(fill: white)
+      *Model capacity*
 
-    #orange-card[
-      **Model capacity**
-
-      2 inputs, 2 hidden units and 1 output.
+      2 inputs, 2 hidden units and 1 output:
 
       $
         4 + 2 + 2 + 1 = 9
       $
 
-      The network has only 9 trainable parameters.
+      Only 9 trainable parameters.
     ]
   ]
 )
 
-#pagebreak()
+#note[
+  *Main takeaway*
 
-// =====================================================================
-// SLIDE 3: XOR STEP BY STEP
-// =====================================================================
+  Depth alone does not increase expressive power when all layers are linear. Non-linear activation functions are essential because they allow networks to learn representations and decision boundaries that cannot be expressed by a single affine transformation.
+]
 
-#slide-title("XOR Step by Step: The Whole Batch in Five Matrices")
+== XOR Step by Step: The Whole Batch in Five Matrices
 
 Instead of processing each input independently, the four XOR examples can be processed simultaneously as a single batch.
 
-#green-card[
-  **The complete forward pass**
+  *The complete forward pass*
 
-  #align(center)[
     $
       underbrace(
         mat(0, 0; 0, 1; 1, 0; 1, 1),
         bold(X)
       )
-      \
+      
       arrow.r
       underbrace(
         mat(0, 0; 1, 1; 1, 1; 2, 2),
         bold(X) bold(W)^(1)
       )
-      \
+      
       arrow.r
       underbrace(
         mat(0, -1; 1, 0; 1, 0; 2, 1),
         "Add " bold(b)^(1) " to each row"
       )
-      \
+      
       arrow.r
       underbrace(
         mat(0, 0; 1, 0; 1, 0; 2, 1),
         "ReLU"
       )
-      \
+      
       arrow.r
       underbrace(
         vec(0, 1, 1, 0),
         bold(X) "OR output"
       )
-    $
-  ]
-]
-
-#v(0.6em)
+    
+  $
 
 #grid(
   columns: (1fr, 1fr),
   gutter: 1em,
   [
-    #green-card[
-      **Reading the rows**
+    #block(fill: palettes.light.def, radius: 4pt, inset: 8pt)[
+      #set text(fill: white)
+      *Reading the rows*
 
       Each row represents one input example.
 
@@ -1709,8 +1496,9 @@ Instead of processing each input independently, the four XOR examples can be pro
     ]
   ],
   [
-    #orange-card[
-      **Interpretation**
+    #block(fill: palettes.light.eg, radius: 4pt, inset: 8pt)[
+      #set text(fill: white)
+      *Interpretation*
 
       The hidden units compute:
 
@@ -1750,21 +1538,13 @@ Instead of processing each input independently, the four XOR examples can be pro
   )
 ]
 
-#pagebreak()
-
-// =====================================================================
-// SLIDE 4: LEARNED REPRESENTATION
-// =====================================================================
-
-#slide-title("The Hidden Layer Learned a Representation")
+== The Hidden Layer Learned a Representation
 
 The hidden layer transforms the input space into a new representation in which the classes become linearly separable.
 
 #grid(
-  columns: (1.2fr, 0.8fr),
+  columns: (auto, auto),
   gutter: 1em,
-  align: horizon,
-
   // LEFT COLUMN: GEOMETRIC TRANSFORMATION
   align(center)[
     #box(width: 280pt, height: 135pt)[
@@ -1776,23 +1556,23 @@ The hidden layer transforms the input space into a new representation in which t
       // (0,0): negative
       #place(top + left, dx: 11pt, dy: 76pt,
         rect(width: 8pt, height: 8pt,
-          stroke: 1.5pt + gold-fill, fill: white))
+          stroke: 1.5pt + palettes.light.eg, fill: white))
 
       // (0,1): positive
       #place(top + left, dx: 11pt, dy: 11pt,
-        circle(radius: 4pt, fill: dark-green))
+        circle(radius: 4pt, fill: palettes.light.def))
 
       // (1,0): positive
       #place(top + left, dx: 76pt, dy: 76pt,
-        circle(radius: 4pt, fill: dark-green))
+        circle(radius: 4pt, fill: palettes.light.def))
 
       // (1,1): negative
       #place(top + left, dx: 76pt, dy: 11pt,
         rect(width: 8pt, height: 8pt,
-          stroke: 1.5pt + gold-fill, fill: white))
+          stroke: 1.5pt + palettes.light.eg, fill: white))
 
       #place(top + left, dx: 8pt, dy: 95pt,
-        text(fill: dark-green, size: 8.5pt)[
+        text(fill: palettes.light.def, size: 8.5pt)[
           Input space $(x_1,x_2)$
         ])
 
@@ -1816,19 +1596,19 @@ The hidden layer transforms the input space into a new representation in which t
       // (0,0) -> (0,0)
       #place(top + left, dx: 141pt, dy: 76pt,
         rect(width: 8pt, height: 8pt,
-          stroke: 1.5pt + gold-fill, fill: white))
+          stroke: 1.5pt + palettes.light.eg, fill: white))
 
       // (0,1),(1,0) -> (1,0)
       #place(top + left, dx: 201pt, dy: 76pt,
-        circle(radius: 4pt, fill: dark-green))
+        circle(radius: 4pt, fill: palettes.light.def))
 
       #place(top + left, dx: 185pt, dy: 85pt,
-        text(fill: dark-green, size: 7.5pt)[$(0,1),(1,0)$])
+        text(fill: palettes.light.def, size: 7.5pt)[$(0,1),(1,0)$])
 
       // (1,1) -> (2,1)
       #place(top + left, dx: 261pt, dy: 11pt,
         rect(width: 8pt, height: 8pt,
-          stroke: 1.5pt + gold-fill, fill: white))
+          stroke: 1.5pt + palettes.light.eg, fill: white))
 
       // Decision boundary
       #place(top + left, dx: 175pt, dy: 15pt,
@@ -1836,7 +1616,7 @@ The hidden layer transforms the input space into a new representation in which t
           start: (0pt, 65pt),
           end: (110pt, 5pt),
           stroke: (
-            paint: dark-green,
+            paint: palettes.light.def,
             thickness: 1pt,
             dash: "dashed"
           )
@@ -1844,12 +1624,12 @@ The hidden layer transforms the input space into a new representation in which t
       )
 
       #place(top + left, dx: 278pt, dy: 35pt,
-        text(fill: dark-green, size: 7pt)[
+        text(fill: palettes.light.def, size: 7pt)[
           $h_1-2h_2=1/2$
         ])
 
       #place(top + left, dx: 162pt, dy: 105pt,
-        text(fill: dark-green, size: 8.5pt)[
+        text(fill: palettes.light.def, size: 8.5pt)[
           Hidden space $(h_1,h_2)$
         ])
     ]
@@ -1859,27 +1639,24 @@ The hidden layer transforms the input space into a new representation in which t
     #text(size: 8pt, fill: gray)[
       Circles: positive class · Squares: negative class
     ]
-  ],
-
+  ]
+)
   // RIGHT COLUMN: EXPLANATION
-  [
-    **Input space**
+  
+    *Input space*
 
     In the original $bold(x)$-space, no straight line can separate the two XOR classes.
 
-    #v(0.5em)
 
-    **Hidden representation**
+    *Hidden representation*
 
     After applying the ReLU transformation:
 
     - The two positive points coincide at $(1,0)$.
     - The negative points are mapped to $(0,0)$ and $(2,1)$.
 
-    #v(0.5em)
 
-    #green-card[
-      **Linear separation**
+      *Linear separation*
 
       The decision boundary:
 
@@ -1888,14 +1665,9 @@ The hidden layer transforms the input space into a new representation in which t
       $
 
       separates the positive and negative points.
-    ]
-  ]
-)
 
-#v(0.6em)
 
-#orange-card[
-  **Key takeaway**
+  *Key takeaway*
 
   The output layer still computes a linear score, but it operates on the learned representation $bold(h)=phi(bold(x))$ rather than directly on the original input.
 
@@ -1904,15 +1676,8 @@ The hidden layer transforms the input space into a new representation in which t
   #align(center)[
     *Learned representation + Linear score*
   ]
-]
 
-#pagebreak()
-
-// =====================================================================
-// SLIDE 5: GRADIENT DESCENT AND WIDTH
-// =====================================================================
-
-#slide-title("Learning XOR by Gradient Descent: Width Helps Optimization")
+== Learning XOR by Gradient Descent: Width Helps Optimization
 
 Theoretically, two hidden ReLU units are sufficient to represent XOR. However, finding the correct parameters through gradient descent is not always easy.
 
@@ -1923,22 +1688,22 @@ Theoretically, two hidden ReLU units are sufficient to represent XOR. However, f
 
   // LEFT COLUMN: EXPERIMENT
   [
-    #text(fill: dark-green, weight: "bold", size: 10pt)[
+    #text(fill: palettes.light.def, weight: "bold", size: 10pt)[
       THE EXPERIMENT
     ]
 
-    - **Data:** the four XOR input points.
-    - **Architecture:** 2 inputs, one hidden layer of ReLU units and a linear output.
-    - **Initialization:** small random weights.
-    - **Optimization:** minimize squared error using gradient descent.
-    - **Training:** 5000 steps with learning rate $eta=0.1$.
-    - **Success criterion:** all four outputs must be within $0.1$ of their target values.
-    - **Repetitions:** 200 independent random initializations for each hidden-layer width.
+    - *Data:* the four XOR input points.
+    - *Architecture:* 2 inputs, one hidden layer of ReLU units and a linear output.
+    - *Initialization:* small random weights.
+    - *Optimization:* minimize squared error using gradient descent.
+    - *Training:* 5000 steps with learning rate $eta=0.1$.
+    - *Success criterion:* all four outputs must be within $0.1$ of their target values.
+    - *Repetitions:* 200 independent random initializations for each hidden-layer width.
   ],
 
   // RIGHT COLUMN: BAR CHART
   align(center)[
-    #text(fill: dark-green, weight: "bold", size: 10pt)[
+    #text(fill: palettes.light.def, weight: "bold", size: 10pt)[
       SUCCESSFUL TRAINING RUNS
     ]
 
@@ -1979,9 +1744,9 @@ Theoretically, two hidden ReLU units are sufficient to represent XOR. However, f
 
       // Bar 1: 2 units -> 23%
       #place(top + left, dx: 48pt, dy: 93.15pt,
-        rect(width: 22pt, height: 21.85pt, fill: bar-blue))
+        rect(width: 22pt, height: 21.85pt, fill: palettes.light.rule))
       #place(top + left, dx: 53pt, dy: 82pt,
-        text(fill: text-blue, size: 8pt)[23])
+        text(fill: palettes.light.rule, size: 8pt)[23])
       #place(top + left, dx: 59pt, dy: 115pt,
         line(start: (0pt, 0pt), end: (0pt, 4pt),
           stroke: 0.7pt + black))
@@ -1990,9 +1755,9 @@ Theoretically, two hidden ReLU units are sufficient to represent XOR. However, f
 
       // Bar 2: 4 units -> 71%
       #place(top + left, dx: 85pt, dy: 47.55pt,
-        rect(width: 22pt, height: 67.45pt, fill: bar-blue))
+        rect(width: 22pt, height: 67.45pt, fill: palettes.light.rule))
       #place(top + left, dx: 90pt, dy: 36pt,
-        text(fill: text-blue, size: 8pt)[71])
+        text(fill: palettes.light.rule, size: 8pt)[71])
       #place(top + left, dx: 96pt, dy: 115pt,
         line(start: (0pt, 0pt), end: (0pt, 4pt),
           stroke: 0.7pt + black))
@@ -2001,9 +1766,9 @@ Theoretically, two hidden ReLU units are sufficient to represent XOR. However, f
 
       // Bar 3: 8 units -> 98%
       #place(top + left, dx: 122pt, dy: 21.9pt,
-        rect(width: 22pt, height: 93.1pt, fill: bar-blue))
+        rect(width: 22pt, height: 93.1pt, fill: palettes.light.rule))
       #place(top + left, dx: 127pt, dy: 10pt,
-        text(fill: text-blue, size: 8pt)[98])
+        text(fill: palettes.light.rule, size: 8pt)[98])
       #place(top + left, dx: 133pt, dy: 115pt,
         line(start: (0pt, 0pt), end: (0pt, 4pt),
           stroke: 0.7pt + black))
@@ -2012,9 +1777,9 @@ Theoretically, two hidden ReLU units are sufficient to represent XOR. However, f
 
       // Bar 4: 16 units -> 100%
       #place(top + left, dx: 159pt, dy: 20pt,
-        rect(width: 22pt, height: 95pt, fill: bar-blue))
+        rect(width: 22pt, height: 95pt, fill: palettes.light.rule))
       #place(top + left, dx: 162pt, dy: 9pt,
-        text(fill: text-blue, size: 8pt)[100])
+        text(fill: palettes.light.rule, size: 8pt)[100])
       #place(top + left, dx: 170pt, dy: 115pt,
         line(start: (0pt, 0pt), end: (0pt, 4pt),
           stroke: 0.7pt + black))
@@ -2028,22 +1793,15 @@ Theoretically, two hidden ReLU units are sufficient to represent XOR. However, f
   ]
 )
 
-#v(0.5em)
-
-#orange-card[
-  **Why does width help?**
+  *Why does width help?*
 
   With exactly the minimum capacity required (2 hidden units), training often gets stuck because one of the neurons can become a *dead ReLU neuron*.
 
   This happens when its pre-activation is negative for all four training examples. Since ReLU outputs zero and its gradient is also zero in this region, the neuron receives no gradient and cannot recover through ordinary gradient descent.
 
   Increasing the number of hidden units makes it easier to find a suitable configuration of weights and biases.
-]
 
-#v(0.4em)
-
-#green-card[
-  **Experimental conclusion**
+  *Experimental conclusion*
 
   The success rate increases substantially with hidden-layer width:
 
@@ -2052,4 +1810,4 @@ Theoretically, two hidden ReLU units are sufficient to represent XOR. However, f
   ]
 
   A wider network provides additional optimization flexibility, even when a narrower network is already theoretically expressive enough to represent the target function.
-]
+
