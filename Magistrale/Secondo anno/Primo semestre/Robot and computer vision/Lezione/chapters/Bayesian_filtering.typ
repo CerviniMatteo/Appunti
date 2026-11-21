@@ -3,6 +3,9 @@
 = Bayesian Filtering
 Robotics is the science of perceiving and manipulating the physical world through computer-controlled devices. Robots interact with their environment using sensors and actuators, but their operation is affected by several sources of uncertainty. These include unpredictable environments, sensor limitations and noise, inaccurate actuation, approximations in internal models, and computational constraints that require the use of approximate algorithms. While uncertainty can be minimized in structured environments, it becomes a major challenge in dynamic and unpredictable scenarios, such as autonomous driving or domestic robotics. Therefore, managing uncertainty is essential for developing robust and reliable robotic systems capable of operating in the real world.
 
+
+== Probabilistic robotics
+
 Probabilistic robotics is a relatively new approach to robotics that pays tribute to
 the uncertainty in robot perception and action. 
 
@@ -1070,7 +1073,7 @@ The Kalman filter alternates between two operations:
 The *prediction step increases uncertainty*, while the *measurement update decreases uncertainty*. This alternation is the fundamental principle behind the Kalman filter.
 ]
 
-== The Extended Kalman Filter
+== Extended Kalman Filter
 The extended Kalman filter (EKF) is a variant of the Kalman filter that can handle nonlinear systems. It linearizes the nonlinear functions around the current estimate to apply the Kalman filter equations.
 
 === Why do we need to linearize?
@@ -1512,7 +1515,7 @@ A further limitation is that a single Gaussian cannot represent multiple distinc
 The EKF represents the robot's belief using a single Gaussian distribution. Its approximation is most reliable when the state uncertainty is small and the nonlinear functions are approximately linear around the estimated mean. When multiple distinct hypotheses must be maintained, a mixture of Gaussians provides a more suitable representation.
 ]
 
-== The Unscented Kalman Filter
+== Unscented Kalman Filter
 
 The Extended Kalman Filter (EKF) uses a first-order Taylor series expansion to linearize nonlinear transformations. However, alternative approaches can provide more accurate approximations:
 
@@ -1700,7 +1703,7 @@ The UKF uses deterministic sigma points, whereas particle filters use randomly s
 ]
 
 
-== The Information Filter
+== Information Filter
 
 The *Information Filter (IF)* is the dual of the Kalman Filter (KF). Like the KF and its nonlinear extensions, the Extended Kalman Filter (EKF) and the Unscented Kalman Filter (UKF), the standard Information Filter represents the robot's belief by a Gaussian distribution.
 
@@ -2030,7 +2033,7 @@ Conversely, when the prediction step is simpler than the measurement update, the
 This illustrates the *dual nature* of the Kalman Filter and the Information Filter: operations that are computationally expensive in one parameterization can become computationally efficient in the other.
 
 
-== The Extended Information Filter
+== Extended Information Filter
 
 The *Extended Information Filter (EIF)* extends the Information Filter to nonlinear state-transition and measurement models.
 
