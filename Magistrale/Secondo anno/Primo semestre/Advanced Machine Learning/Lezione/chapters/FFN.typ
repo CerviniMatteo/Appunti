@@ -1801,6 +1801,7 @@ Theoretically, two hidden ReLU units are sufficient to represent XOR. However, f
 
   Increasing the number of hidden units makes it easier to find a suitable configuration of weights and biases.
 
+
   *Experimental conclusion*
 
   The success rate increases substantially with hidden-layer width:
