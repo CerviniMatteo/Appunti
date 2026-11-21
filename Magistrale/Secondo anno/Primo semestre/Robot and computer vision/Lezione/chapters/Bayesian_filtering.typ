@@ -2087,7 +2087,7 @@ The algorithm returns the updated canonical parameters $xi_t$ and $Omega_t$, whi
     radius: 4pt,
   )[
     #align(left)[
-    + *Algorithm* Extended_information_filter($xi_(t-1), Omega_(t-1), u_t, z_t$)
+    + *Algorithm Extended_information_filter*($xi_(t-1), Omega_(t-1), u_t, z_t$)
     + $ quad mu_(t-1) = Omega_(t-1)^(-1) xi_(t-1)$
     + $ quad overline(Omega)_t =
       (G_t Omega_(t-1)^(-1) G_t^T + R_t)^(-1)$
@@ -2293,3 +2293,627 @@ The following table highlights the main differences between the Kalman Filter fa
     table.hline()
   )
 ]
+
+
+== Nonparametric Filters
+
+Nonparametric filters approximate posterior distributions using a finite number of values, without assuming a fixed functional form such as a Gaussian. Two main approaches are:
+
+- *Histogram filters:* Divide the state space into regions and assign each region a probability, resulting in a piecewise constant approximation of the posterior density.
+- *Particle filters:* Represent the posterior using a finite set of random samples (*particles*) drawn from the distribution.
+
+Unlike Gaussian filters, nonparametric techniques can represent complex *multimodal beliefs*, making them particularly suitable for global localization and difficult data association problems. Their main drawback is increased computational complexity.
+
+The approximation accuracy depends on the number of parameters (bins or particles): more parameters generally provide better approximations, while fewer are sufficient for simpler posteriors.
+
+Algorithms that dynamically adjust the number of parameters according to posterior complexity are called *adaptive*. If they also account for available computational resources, they are called *resource-adaptive algorithms*. Particle filters commonly use this approach to balance accuracy and real-time computational constraints.
+
+== Histogram Filter
+Histogram filters decompose the state space into finitely many regions and
+represent the cumulative posterior for each region by a single probability
+value.
+
+When applied to *finite spaces*, such filters are known as *discrete Bayes
+filters*; when applied to continuous spaces, they are commonly called *histogram filters*. 
+
+=== Discrete Bayes Filter Algorithm
+*Discrete Bayes filters* apply to problems with finite state spaces, where the random variable $X_t$ can take on finitely many values.
+
+We already encountered a discrete Bayes filter when discussing the example of a robot estimating the probability that a door is open. Some of the robotic mapping problems discussed in later chapters also involve discrete random variables.
+
+#example[For example, occupancy grid mapping algorithms assume that each location in the environment is either occupied or free: *the corresponding random variable is binary*. 
+
+It can take on two different values. Thus, finite state spaces
+play an important role in robotics.]
+
+The algorithm for a discrete Bayes filter is similar to the general Bayes filter algorithm, but it operates on a finite set of states. The belief is represented as a probability distribution over these states:
+#figure(
+  kind: "algorithm",
+  supplement: [Algorithm],
+  caption: [The Discrete Bayes Filter],
+)[
+  #set text(size: 9pt)
+  #block(
+    inset: 10pt,
+    stroke: 0.5pt,
+    radius: 4pt,
+  )[
+    #align(left)[
+    + *Algorithm Discrete_Bayes_filter*({pk,t−1},ut,zt):
+    + $quad$ for all k do:
+    + $quad quad overline(p)_(k,t) = sum_i p(X_t = x_k | u_t, X_(t-1) = x_i) p_(i,t-1) $
+    + $quad quad p_(k,t) = eta p(z_t | X_t = x_k) overline(p)_(k,t)$
+    + $quad$ end for
+    + $bold("return") {p_(k,t)}$
+    ]  
+  ]
+]
+
+In fact, this algoirthm is derived from the general Bayes filter Algorithm, by replacing the integration with a finite sum. 
+
+The variables $x_i$ and $x_k$ denote individual states, of which
+there may only be finitely many. 
+
+The belief at time t is an assignment of a probability to each state $x_k$, denoted $p_(k,t)$. Thus, the input to the algorithm is
+a discrete probability distribution $p_(k,t)$, along with the most recent control $u_t$ and measurement $z_t$.
+
+Line 3 calculates the prediction, the belief for the new state based on the control alone. This prediction is then updated in line 4, so as to incorporate the measurement. 
+
+The discrete Bayes filter algorithm is popular in many areas of signal processing, where it is often referred to as the forward pass of a hidden Markov model, or HMM.
+
+===  Continuous State
+
+Of particular interest will be the use of discrete Bayes filters as an approximate inference tool for continuous state spaces. As noted above, such filters are called histogram filters. 
+
+@4.1
+#figure(
+  image("../images/3/4.1.png", width: 60%),
+  caption: [Histogram representation of a continuous random variable.]
+) <4.1>
+illustrates how a histogram filter represents a random variable and its nonlinear transform. Shown there is the projection of a histogrammed Gaussian through a nonlinear function. The original Gaussian distribution possesses 10 bins. So does the projected probability distribution, but in two of the resulting bins the probability is so close to zero that they cannot be seen in this figure. @4.1 also shows the
+correct continuous distributions for comparison.
+
+Histogram filters decompose a continuous state space into finitely many
+bins, or regions:
+$ "dom"(X_t)= x_(1,t) #sym.union x_(2,t) #sym.union ... x_(K,t) $
+
+Here:
+- $X_t$ is the familiar random variable describing the state of the robot at time t. 
+- The function dom($X_t$) denotes the state space, which is the universe of possible values that $X_t$ might assume. 
+- Each $x_(k,t)$ describes a convex region, these regions together form a partitioning of the state space:
+  
+$ "For each" i != k: "we have" x_(i,t) #sym.inter x_(k,t) = emptyset " and " x_(i,t) #sym.union.big x_(k,t) = "dom"(X_t) $
+
+A straightforward decomposition of a continuous state space is a multidimensional grid, where each $x_(k,t)$ is a grid cell. 
+
+Through the granularity of the decomposition, we can trade off accuracy and computational efficiency. Fine-grained decompositions infer smaller approximation errors than coarse ones, but at the expense of increased computational complexity.
+
+The discrete Bayes filter assigns to each region $x_(k,t)$ a probability, $p_(k,t)$. Within each region, the discrete Bayes filter carries no further information on the belief distribution. 
+Thus, the posterior becomes a piecewise constant PDF, which assigns a uniform probability to each state $x_t$ within each region $x_(k,t)$:
+$ p_(x,t) = (p_(k,t))/(|x_(k,t)|) $
+
+Here:
+- $|x_k,t|$ is the volume of the region xk,t. 
+- If the state space is truly discrete, the conditional probabilities $p(x_(k,t) | u_t, x_(i,t−1))$ and $p(z_t | x_(k,t))$ are well-defined, and the algorithm can be implemented as stated. 
+- In continuous state spaces, one is usually given the densities $p(x_t | u_t,x_(t−1))$ and $p(z_t | x_(t))$, which are defined for individual states (and not for regions in state space). - - For cases where each region $x_(k,t)$ is small and of the same size, these densities are usually approximated by substituting $x_(k,t)$ by a representative of this region. 
+  #example[For example, we might simply “probe” using the mean state in $x_(k,t):$
+  $ hat(x)_(k,t) = |x_(k,t)^(-1)| integral_(x_(k,t)) x_t d x_t $
+  
+  One then simply replaces:
+ $ p(z_t | x_(k,t)) approx p(z_t | hat(x)_(k,t)) $
+ $ p(x_(k,t) | u_t, x_(i,t−1)) ≈ η |x_(k,t)| p(hat(x)_(k,t) | u_t, hat(x)_(i,t−1)) $
+These approximations are the result of the piecewise uniform interpretation
+of the discrete Bayes filter, and a Taylor-approximation analogous to the one used by EKFs
+  ]
+=== Decomposition Techniques
+
+Continuous state spaces can be decomposed using two approaches:
+
+- *Static decomposition:* Uses a fixed partition chosen in advance, independently of the posterior distribution. It is easier to implement but may waste computational resources.
+- *Dynamic decomposition:* Adapts the partition to the shape of the posterior, allocating more resolution to regions with higher probability.
+
+A prominent example of dynamic decomposition is the family of *density trees*, which recursively partition the state space. Regions with high posterior probability receive finer subdivisions, while unlikely regions are represented more coarsely. This provides better approximation quality with fewer bins, potentially reducing computational complexity by orders of magnitude.
+
+An alternative is *selective updating*, which updates only grid cells whose posterior probability exceeds a specified threshold. This can be interpreted as a hybrid decomposition: a fine-grained grid for selected cells and a single coarse region for all remaining cells. By avoiding unnecessary updates, it significantly reduces computational costs and makes grid representations feasible even in higher-dimensional spaces.
+
+In mobile robotics, spatial decompositions are often classified into:
+
+- *Topological representations:* Describe the environment using a graph whose nodes represent significant places, such as intersections, corridors, and dead ends. They provide a coarse representation based on environmental structure.
+- *Metric representations:* Typically use regularly spaced grids to represent space independently of environmental features. They provide higher spatial resolution (e.g., grid cells of 10 cm or less), but require greater computational resources.
+
+#note[
+  *Key trade-off:* Topological representations prioritize compactness, while metric representations provide greater spatial accuracy at a higher computational cost.
+]
+
+
+=== Binary Bayes Filter in Log-Odds Form
+
+Consider a binary state variable $x$, which does not change over time, and a sequence of observations $z_t$. Instead of directly maintaining the probability of the state, the filter represents the belief using *log-odds*:
+
+#align(center)[
+  $ l_t = log(frac(p(x), 1 - p(x))) $
+]
+
+where $p(x)$ is the probability that the binary state is true.
+
+The update uses the inverse measurement model $p(x | z_t)$, which estimates the probability of the state given the current observation.
+
+The resulting recursive update is:
+
+#align(center)[
+  $ l_t = l_(t-1) +
+    log(frac(p(x | z_t), 1 - p(x | z_t))) -
+    log(frac(p(x), 1 - p(x))) $
+]
+
+The three terms represent:
+- $l_(t-1)$: Previous belief in log-odds form.
+- The second term: Log-odds of the state estimated from the current observation.
+- The third term: Log-odds of the prior probability, which is subtracted to avoid counting the prior twice.
+
+#note[
+  *Why use log-odds?* Probability updates involving Bayes' rule require products and divisions. In log-odds form, these operations become additions and subtractions, simplifying recursive belief updates.
+]
+
+The algorithm is therefore:
+#figure(
+  kind: "algorithm",
+  supplement: [Algorithm],
+  caption: [Binary Bayes Filter],
+)[
+  #set text(size: 9pt)
+  #block(
+    inset: 10pt,
+    stroke: 0.5pt,
+    radius: 4pt,
+  )[
+    #align(left)[
+    + *Algorithm binary_Bayes_filter*($l_(t-1),z_t$):
+    + $quad l_t & = l_(t-1) +
+      log(frac(p(x | z_t), 1-p(x | z_t))) - log(frac(p(x), 1-p(x)))
+      $
+    + *return* $l_t$
+    ]  
+  ]
+]
+
+
+
+==  Binary Bayes Filters with Static State
+
+Certain problems in robotics are best formulated as estimation problems with
+binary state that does not change over time. 
+
+Those problems are addressed by the binary Bayes filter. 
+
+Problems of this type arise if a robot estimates a fixed binary quantity in the environment from a sequence of sensor measurements. 
+
+#example[For example, a robot might want to know if a door is open or closed, in a context where the door state does not change during sensing.]
+
+#definition[Occupancy grid maps][A type of map that represents the probability of occupancy in each cell of a grid.]
+
+#example[Another example of binary Bayes filters with static state are *occupancy grid
+maps*]
+
+When the state is static, the belief is a function only of the measurements:
+$ "belt"(x)= p(x | z_(1:t),u_(1:t)) = p(x | z_(1:t)) $
+
+where the state is chosen from two possible values, denoted by x and $not$x. 
+
+In particular, we have: $"belt"(not x)=1 − "belt"(x)$
+
+The lack of a time index for the state x reflects the fact that the state does not change.
+
+Naturally, binary estimation problems of this type can be tackled using
+the discrete Bayes filter. However, the belief is commonly implemented as a log odds ratio. 
+
+The odds of a state x is defined as the ratio of the probability of this event divided by the probability of its negate:
+$ P(x) / P(not x) = p(x) / (1 - p(x)) $
+
+The log odds is the logarithm of this expression: 
+$ l(x) colon.eq log p(x) / (1 - p(x)) $
+
+The log-odds representation has an important computational advantage: $l_t$ ranges from $-infinity$ to $+infinity$, avoiding numerical truncation problems associated with probabilities close to 0 or 1. Moreover, the update is *additive*, making belief updates computationally simple.
+
+Unlike conventional Bayes filters, the binary Bayes filter uses an *inverse measurement model* $p(x | z_t)$, rather than the forward model $p(z_t | x)$. It directly estimates the probability of the binary state given an observation.
+
+Inverse models are particularly useful when the measurement space is much more complex than the state space. 
+
+#example[For example, estimating whether a door is closed from camera images is easier by directly predicting $p(x | z_t)$ than by modelling the distribution of all possible images of a closed door.]
+
+The original posterior probability can be recovered from the log-odds representation using the inverse transformation:
+
+#align(center)[
+  $ 
+    "bel"_t(x) = p(x) = frac(1, 1 + e^(-l_t))
+  $
+]
+
+#note[
+  The log-odds to probability transformation is the *sigmoid function*, mapping values from $(- infinity,+ infinity)$ to $(0,1)$ In particular, $l_t = 0$ corresponds to a probability of $0.5$.
+]
+
+#note[
+  *Key idea:* Log-odds transform probabilities from the interval [0,1] into $( -infinity, +infinity )$, allowing Bayesian updates to be performed through simple additions and subtractions.
+]
+
+==  The Particle Filter
+The particle filter is an alternative nonparametric implementation of the Bayes filter. 
+
+Just like histogram filters, particle filters approximate the posterior by a finite number of parameters. However, they differ in the way these parameters are generated, and in which they populate the state space. 
+
+The key idea of the particle filter is to represent the posterior bel($x_t$) by a set of random state samples drawn from this posterior.
+
+@4.3
+
+#figure(
+  image("../images/3/4.3.png", width: 60%),
+  caption: [The “particle” representation used by particle filters.]
+)<4.3>
+
+illustrates this idea for a Gaussian. Instead of representing the distribution by a parametric form — _ 
+which would have been the exponential function that defines the density of a normal distribution_— particle filters represent a distribution by a set of
+samples drawn from this distribution. 
+
+Such a representation:
+- Is approximate but it is nonparametric, and therefore can represent a much wider space of distributions than, for example, Gaussians. 
+- Is able to model nonlinear transformations of
+random variables, as shown in @4.3.
+
+In particle filters, the samples of a posterior distribution are called particles and are denoted as:
+$ chi_t colon.eq x_t^([1]), x_t^([2]), dots, x_t^([M]) $
+
+Here:
+- M denotes the number of particles in the particle
+set $X_t$. 
+- In practice, the number of particles M is often a large number, e.g.,
+M =1000. 
+- In some implementations M is a function of t or other quantities related to the belief bel($x_t$).
+- Each particle $x_T^([m])$ $("with" 1 <= m <= M)$ is a concrete instantiation of the state at time t. 
+
+#note[Put differently, a particle is a hypothesis as to what the true world state may be at time t.]
+
+=== Particle Filter Algorithm
+
+#figure(
+  kind: "algorithm",
+  supplement: [Algorithm],
+  caption: [Particle filter],
+)[
+  #set text(size: 9pt)
+  #block(
+    inset: 10pt,
+    stroke: 0.5pt,
+    radius: 4pt,
+  )[
+    #align(left)[
+      + *Algorithm particle_filter*($X_(t-1), u_t, z_t$):
+      + $ quad overline(X)_t = X_t = emptyset$
+      + $quad$*for* $m = 1$ *to* $M$ *do*
+      + $quad quad$ *sample* $x_t^([m]) tilde p(x_t | u_t, x_(t-1)^([m]))$
+      + $quad quad$ $w_t^([m]) = p(z_t | x_t^([m]))$
+      + $quad quad $$bar(X)_t = bar(X)_t + chevron.l x_t^([m]), w_t^([m]) chevron.r $
+      + $quad$ *endfor*
+      + $quad$ *for* $m = 1$ *to* $M$ *do*
+      + $quad quad$ *draw* $i$ *with probability* $ prop w_t^([i])$
+      + $quad quad$ *add* $x_t^([i])$ *to* $X_t$
+      + $quad$ *endfor*
+      + *return* $X_t$
+    ]
+  ]
+]
+
+The intuition behind particle filters is to approximate the belief $"bel"(x_t)$ using a finite set of particles $X_t$. Ideally, the likelihood of a state hypothesis being included in the particle set should be proportional to its Bayes filter posterior:
+
+#align(center)[
+  $x_t^((m)) tilde p(x_t | z_(1:t), u_(1:t))$
+]
+
+Consequently, regions with a higher concentration of particles have a higher probability of containing the true state. This property holds asymptotically as $M -> infinity$. For finite $M$, the approximation is slightly different, although the difference is usually negligible when the number of particles is sufficiently large (e.g., $M >= 100$).
+
+Like other Bayes filters, particle filters construct the belief recursively, using the previous particle set $X_(t-1)$ to generate the new set $X_t$.
+
+Given the previous particles, the control $u_t$, and the measurement $z_t$, the algorithm first generates a temporary particle set $bar(X)_t$, representing the predicted belief, and then transforms it into $X_t$, which approximates the posterior.
+
+The algorithm consists of three main steps:
+
++ *Sampling:* For each particle $x_(t-1)^((m))$, generate a hypothetical state at time $t$ by sampling from the state transition distribution:
+
+  #align(center)[
+    $x_t^((m)) tilde p(x_t | u_t, x_(t-1)^((m)))$
+  ]
+
+  This requires the ability to sample from the transition model. After processing all $M$ particles, the resulting set represents the predicted belief before incorporating the measurement.
+
++ *Importance weighting:* Assign each particle an *importance factor* based on the likelihood of the current measurement:
+
+  #align(center)[
+    $w_t^((m)) = p(z_t | x_t^((m)))$
+  ]
+
+  The importance factor measures how likely the observation is under the corresponding particle. The resulting weighted particle set approximates the Bayes filter posterior.
+
++ *Resampling:* Draw $M$ particles with replacement from the temporary set, with selection probabilities proportional to their importance weights.
+
+  This transforms the particle distribution from the predicted belief into an approximation of the posterior:
+
+  #align(center)[
+    $"bel"(x_t) = eta p(z_t | x_t) overline("bel")(x_t)$
+  ]
+
+  where $eta$ is a normalization constant and $overline("bel")(x_t)$ is the predicted belief.
+
+  Since sampling occurs with replacement, the resulting set may contain duplicate particles. Particles with low importance weights are less likely to survive.
+
+=== Importance of Resampling
+
+An alternative particle filter can avoid resampling and instead maintain an importance weight for each particle, initialized to $1$ and updated multiplicatively:
+
+#align(center)[
+  $w_t^((m)) = p(z_t | x_t^((m))) w_(t-1)^((m))$
+]
+
+Although this approach still approximates the posterior, many particles may remain in regions of low posterior probability, requiring a much larger particle set.
+
+Resampling implements the Darwinian principle of *survival of the fittest*: particles with higher importance weights are more likely to survive, concentrating the particle set in regions of high posterior probability. This allows the filter to allocate computational resources where they are most useful.
+
+
+=== Importance Sampling
+
+The derivation of the particle filter relies on the idea of *importance sampling*. Consider the problem of computing an expectation with respect to a target probability density function $f$, when samples are only available from a different density $g$, as shown in @4.4
+
+#figure(
+  image("../images/3/4.4.png", width: 60%),
+  caption: [Illustration of importance factors in particle filters.]
+)<4.4>
+#set enum(numbering: "a)")
+in which:
++ We seek to approximate the target density f. 
++ Instead of sampling from f directly, we can only generate samples from a different density, g. Samples drawn from g are shown at the bottom of this diagram. 
++ A sample of f is obtained by attaching the weight
+$ f(x)/g(x) $ to each sample x. 
+
+In particle filters, f corresponds to the belief bel($x_t$) and g to the belief bel($x_{t-1}$).
+
+#set enum(numbering: "1)")
+
+#example[For example, we may want to compute the probability that a random variable $x$ belongs to a set $A$. Using the indicator function $I(x in A)$, which is equal to 1 if $x in A$ and 0 otherwise, this probability can be expressed as:
+
+#align(center)[
+  $
+    E_f [I(x in A)]
+    &= integral f(x) I(x in A) dif x \
+    &= integral frac(f(x), g(x)) g(x) I(x in A) dif x \
+    &= E_g [w(x) I(x in A)]
+  $
+]
+
+where
+
+#align(center)[
+  $w(x) = frac(f(x), g(x))$
+]
+
+is the *importance weight*, which compensates for the mismatch between the target distribution $f$ and the proposal distribution $g$.
+
+For this transformation to be valid, the proposal density must satisfy the support condition:
+
+#align(center)[
+  $f(x) > 0 => g(x) > 0$
+]
+]
+
+In other words, every state that can be generated from the target distribution must also have a non-zero probability of being generated from the proposal distribution.
+
+=== Importance Sampling Algorithm
+
+The density $f$ is called the *target distribution*: it is the distribution from which we would like to obtain samples, even though direct sampling may be impossible.
+
+Instead, we generate $M$ particles from a *proposal distribution* $g$. These particles are distributed according to $g$, rather than $f$.
+
+For any set $A$, the fraction of generated particles belonging to $A$ converges to the probability assigned to $A$ by $g$:
+
+#align(center)[
+  $
+    frac(1, M) sum_(m=1)^M I(x^((m)) in A)
+    -> integral_A g(x) dif x
+  $
+]
+
+To compensate for the difference between the two distributions, each particle is assigned an importance weight:
+
+#align(center)[
+  $w^((m)) = frac(f(x^((m))), g(x^((m))))$
+]
+
+These weights represent the *unnormalized probability mass* associated with each particle. Consequently, the weighted particle set converges to the target distribution:
+
+#align(center)[
+  $
+    (sum_(m=1)^M w^((m)))^(-1)
+    sum_(m=1)^M I(x^((m)) in A) w^((m))
+    -> integral_A f(x) dif x
+  $
+]
+
+The sum of the importance weights acts as a normalizing factor. Thus, although particles are generated according to $g$, their weighted contributions approximate the desired distribution $f$.
+
+Under mild conditions, this approximation converges to the desired expectation for arbitrary sets $A$. In most cases, the convergence rate is $O(1/sqrt(M))$, where $M$ is the number of samples. The constant factor depends on the similarity between $f$ and $g$: the closer the two distributions are, the more effective importance sampling becomes.
+
+=== Importance Sampling in Particle Filters
+
+In particle filters, the target distribution $f$ corresponds to the target belief $"bel"(x_t)$.
+
+Assuming that the particles in $X_(t-1)$ are asymptotically distributed according to $"bel"(x_(t-1))$, the proposal distribution $g$ corresponds to the product:
+
+#align(center)[
+  $
+    g(x_t) = p(x_t | u_t, x_(t-1)) "bel"(x_(t-1))
+  $
+]
+
+This is the proposal distribution used to generate the particles. It combines the previous belief with the state transition model, producing samples that represent the predicted state distribution.
+
+=== Practical Considerations and Properties of Particle Filters
+
+Particle filters represent continuous beliefs through discrete samples. 
+
+==== Density Extraction
+
+Particle filters represent continuous beliefs through discrete weighted samples. *Density estimation* reconstructs a continuous probability density from these particles, allowing estimates at any point in the state space.
+
+@4.5 illustrates four approaches:
+
+- *Gaussian approximation:* estimates the mean and covariance of the particles. It is computationally efficient but suitable only for unimodal distributions, as it cannot capture multiple modes.
+- *K-means clustering:* approximates complex or multimodal distributions using mixtures of Gaussians.
+- *Histogram:* divides the state space into bins and sums the weights of particles within each bin. It supports multimodal distributions and efficient lookups, but has exponential space complexity with the number of dimensions.
+- *Density tree:* reduces the memory requirements of histograms through a hierarchical representation, at the cost of logarithmic lookup complexity in the tree depth.
+- *Kernel density estimation (KDE):* places a kernel (e.g. a Gaussian) at each particle and combines them into a smooth continuous density. It is simple and supports multimodal distributions, but evaluating the density requires time linear in the number of particles.
+
+The choice depends on the application:
+- *Gaussian approximation:* sufficient when only the mean is needed for robot control.
+- *Histograms and Gaussian mixtures:* suitable when detailed uncertainty and multimodal distributions must be represented.
+- *Density trees and KDE:* useful when combining densities from multiple robots, particularly through density multiplication.
+
+#set enum(numbering: "a)")
+#figure(
+  image("../images/3/4.5.png", width: 59%),
+  caption: [Different ways of extracting densities from particles:
+  + Density and sample set approximation
+  + Gaussian approximation (mean and variance)
+  + histogram approximation
+  + Kernel density estimate. 
+  
+  The choice of approximation strongly depends on the specific application and the computational resources]
+)<4.5>
+#set enum(numbering: "1)")
+
+==== Sampling Variance
+
+*Sampling variance* is the variability introduced by drawing a finite number of random samples from a probability distribution. Sample statistics, such as the mean and variance, may differ from those of the original distribution.
+
+In particle filters, this causes different particle sets representing the same belief to produce slightly different approximations.
+
+@4.6 illustrates this effect by repeatedly sampling from a Gaussian and applying the same nonlinear transformation:
+
+- *25 particles (upper row):* kernel density estimates can differ significantly from the true belief, exhibiting high variability.
+- *250 particles (lower row):* estimates become more accurate and consistent, reducing sampling variance.
+
+*Increasing the number of particles reduces sampling variance*, providing a more reliable approximation of the true belief. In practice, a sufficiently large particle set keeps the estimated belief close enough to the true distribution for robot localization and control.
+
+#figure(
+  image("../images/3/4.6.png", width: 70%),
+  caption: [ Variance due to random sampling. Samples are drawn from a Gaussian and passed through a nonlinear function. Samples and kernel estimates resulting from repeated sampling of 25 (left column) and 250 (right column) samples are
+shown. Each row shows one random experiment.]
+)<4.6>
+
+==== Resampling
+
+Repeated resampling amplifies *sampling variance*, progressively reducing particle diversity.
+
+#example[Consider a robot that remains stationary, has no sensors, and does not know its location. Since its state never changes, its belief should remain identical to the initial one.]
+
+However, repeated resampling randomly eliminates particles. Since the motion model is deterministic, no new states are introduced. Eventually, all particles become identical copies of a single sample, creating a false impression of certainty.
+
+Thus, even though the variance of the particle set decreases, its accuracy as an approximation of the true belief decreases.
+
+Two main strategies reduce sampling error:
+
+- *Reducing resampling frequency:* resampling should occur only when necessary. If the state is static, it should be suspended. Multiple measurements can still be integrated by updating the importance weights:
+
+  #align(center)[
+    $
+    w_t^m = cases(
+      1 & quad quad "if resampling took place",
+      p(z_t | x_t^m) w_(t-1)^m & quad quad "otherwise"
+    )
+    $
+  ]
+
+  A common criterion for deciding when to resample is the variance of importance weights:
+  - Low variance: weights are similar, so resampling is unnecessary.
+  - High variance: weights are concentrated on a few particles, so resampling is beneficial.
+
+- *Low-variance sampling:* instead of independently drawing a random number for each particle, a single random number is used to generate a sequence of equally spaced samples. Each particle is still selected with probability proportional to its weight.
+
+  The procedure is illustrated in Figure @4.7 
+  #figure(
+    image("../images/3/4.7.png", width: 100%),
+    caption: [ Principle of the low variance resampling procedure. We choose a random number r and then select those particles that correspond to $u = r +(m - 1) · M^(−1)$ where $m =1,dots,M$.]
+  )<4.7>
+
+  and the algorithm is:
+
+  #figure(
+    kind: "algorithm",
+    supplement: [Algorithm],
+    caption: [Particle filter],
+  )[
+    #set text(size: 9pt)
+    #block(
+      inset: 10pt,
+      stroke: 0.5pt,
+      radius: 4pt,
+    )[
+      #align(left)[
+        + *Algorithm Low_variance_sampler*($chi_t, W_t$):
+        + $ quad overline(chi)_t  = emptyset$
+        + $quad r = "rand"(0, M^(−1))$
+        + $quad c = w_t^([1])$
+        + $quad i = 1$
+        + $quad$ *for* $m = 1$ *to* $M$ *do*
+        + $quad quad$ $U = r + (m - 1) M^(−1)$
+        + $quad quad$ *while* $U > c$ *do*
+        + $quad quad quad$ $i = i + 1$
+        + $quad quad quad$ $c = c + w_t^([i])$
+        + $quad quad$ *endwhile*
+        + $quad quad$ *add* $x_t^([i])$ *to* $overline(chi)_t$
+        + $quad$ *endfor*
+        + *return* $overline(chi)_t$
+      ]
+    ]
+  ]
+
+  Its main advantages are:
+  - More systematic coverage of the particle distribution.
+  - No particle loss when all importance weights are equal.
+  - Linear computational complexity, $O(M)$, compared with $O(M log M)$ for typical independent sampling implementations.
+
+- *Stratified sampling* divides particles into subsets and performs resampling in two stages:
+
+  1. Determine how many particles to draw from each subset according to its total weight.
+  2. Randomly select individual particles within each subset, possibly using low-variance sampling.
+
+  It reduces sampling variance and is particularly effective when tracking multiple distinct hypotheses.
+
+==== Sampling Bias
+
+Using a finite number of particles also introduces *sampling bias* in the posterior estimate.
+
+Consider the extreme case of only one particle ($M=1$). Resampling must always select that particle, regardless of its importance weight. Consequently, the measurement probability has no influence on the result, and the filter ignores all observations.
+
+The reason is the normalization of importance weights: with only one particle, its normalized weight is always one:
+
+$
+P("draw " x_t^m) = w_t^m / w_t^m = 1
+$
+
+More generally, normalization reduces the dimensionality of the weight space from $M$ to $M-1$, reducing the available degrees of freedom. This effect becomes less significant as the number of particles increases.
+
+==== Particle Deprivation
+
+*Particle deprivation* occurs when no particles remain near the true state, even though that region has high likelihood.
+
+It results from random sampling: an unlucky sequence of resampling operations can eliminate all particles near the correct state. Although the probability is usually exponentially small in $M$, it remains greater than zero.
+
+A simple mitigation is to introduce a small number of randomly generated particles after each resampling step. This can restore diversity, but it also introduces an error in the posterior estimate. Therefore, it should be considered a last resort.
+
+==== Choosing the Number of Particles
+
+The quality of particle-based representations generally improves with the number of samples. However, there is no universal optimal number.
+
+The required number depends mainly on:
+- *State-space dimensionality:* higher-dimensional spaces require more particles.
+- *Distribution uncertainty:* broad distributions require more samples than distributions concentrated in a small region.
+
+For example, uniform distributions generally require significantly more particles to achieve an accurate representation.
