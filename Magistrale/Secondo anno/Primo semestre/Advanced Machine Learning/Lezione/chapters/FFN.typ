@@ -1,4 +1,5 @@
 #import "@preview/scholia:0.1.0": *
+#import "@preview/cetz:0.3.2"
 
 = Feed-Forward Neural Networks
 
@@ -1812,3 +1813,402 @@ Theoretically, two hidden ReLU units are sufficient to represent XOR. However, f
 
   A wider network provides additional optimization flexibility, even when a narrower network is already theoretically expressive enough to represent the target function.
 
+
+== How a Hidden Neuron Works (Template Matching)
+
+
+In a dense (fully-connected) neural network, the pre-activation value $z$ of a single neuron is computed via the dot product between the weight vector $bold(w)$ and the input vector $bold(x)$, plus a bias term $b$:
+
+$ z = bold(w)^top bold(x) + b = ||bold(w)|| ||bold(x)|| cos(theta) + b $
+
+Where $theta$ is the angle between the two vectors $bold(w)$ and $bold(x)$:
+ - For inputs of similar length (norm), the value $z$ is *largest* when $cos(theta) = 1$ (i.e., $theta = 0^degree$), meaning when the input $bold(x)$ closely resembles the weight vector $bold(w)$.
+- The role of weights and bias:* Each hidden unit acts as a *learned template acquired during training. The bias $b$ acts as a threshold, setting how close the match must be for the neuron to activate.
+
+Suppose we have a black-and-white image of size $8 times 8$ pixels. 
+
+To feed it into a dense layer, the image is *flattened* into a single one-dimensional vector of $64$ inputs:
+#figure(
+  image("../images/2/flattender_image.jpeg", width: 100%)
+)
+
+When trained on handwritten digits, first-layer neurons become specialized detectors of basic strokes: vertical lines, horizontal lines, or small loop.
+
+
+#block(
+  fill: rgb("#f0fdf4"),
+  stroke: (left: 2.5pt + palettes.light.def),
+  inset: 12pt,
+  radius: 4pt,
+  width: 100%,
+)[
+  *The Fixed-Position Problem:* 
+  A unit of this kind is strictly tied to fixed pixel coordinates[. If the exact same dark stroke (e.g., a vertical line) appears shifted to the bottom-right instead of the top-left, this neuron *will not activate*: the network must train another separate unit from scratch to detect it in the new location.
+  
+  *The Solution (Convolutional Neural Networks - CNNs):* 
+  To avoid this redundancy, convolutional networks reuse a single detector (filter/kernel) across *every position* of the image (*weight sharing*).
+  ]
+]
+
+== Familiar Algorithm that uses dGradient Descent
+Training a neural network relies on the exact same optimization recipe used for linear models: we define a model architecture, select a cost function $J(bold(theta))$ to measure errors, and iteratively adjust the parameters in the opposite direction of the gradient:
+
+$ bold(theta) arrow.l bold(theta) - eta nabla_(bold(theta)) J $
+
+However, introducing non-linear activation functions fundamentally changes the shape of the error surface, transforming $J(bold(theta))$ into a *non-convex landscape*:
+- *Linear Models (Convex):* The loss surface resembles a smooth bowl with a single global minimum Regardless of where optimization begins, gradient descent is guaranteed to reach the optimal solution.
+- *Neural Networks (Non-Convex):* The loss surface contains multiple valleys (local minima). Gradient descent can easily get stuck in a suboptimal valley, meaning the quality of the final trained model depends heavily on the initial parameter values $bold(theta)$.
+
+#figure(
+  image("../images/2/10.png", width: 100%),
+  caption: [While convex functions guarantee convergence to a single optimal point, non-convex functions present multiple traps where gradient descent can stall.]
+)
+
+Because the starting point dictates the optimization path, initializing weights properly is critical. Two rules must be followed:
+
+#block(
+  fill: palettes.light.def.transparentize(86%),
+  stroke: (left: 2pt + palettes.light.def),
+  inset: 12pt,
+  radius: 4pt,
+  width: 100%,
+)[
+  *1. Keep initial values small:* 
+  Large initial weights push activation functions into their flat, saturated tails where gradients are near zero (halting learning). Small weights keep neurons inside their active, *non-saturated operating region*, ensuring strong gradients flow from the very first step.
+
+  *2. Assign values randomly (Symmetry Breaking):* 
+  If every neuron in a layer starts with the exact same weight (for instance, all zeros), every unit will produce identical outputs and receive identical gradient updates during backpropagation. As a result, the neurons remain permanently redundant and fail to learn distinct features. Random initialization *breaks this symmetry*, forcing each neuron to specialize.
+]
+
+== Mini-Batch Stochastic Gradient Descent (SGD)
+
+Instead of computing the exact gradient across the entire dataset—which is computationally expensive for large datasets—neural networks are typically trained using small random subsets of data called *mini-batches*. 
+
+#block(
+  fill: palettes.light.def.transparentize(86%),
+  stroke: (left: 2pt + palettes.light.def),
+  inset: 12pt,
+  radius: 4pt,
+  width: 100%,
+)[
+  #align(center)[
+    #text(weight: "bold", fill: palettes.light.def)[Algorithm 1 — Mini-Batch Stochastic Gradient Descent]
+  ]
+  #v(0.5em)
+  *Input:* training set, mini-batch size $m$, learning rate $eta$, and parameters $bold(theta)$
+
+  *Repeat until validation error stops improving:*
+    + *Sample a mini-batch:* Randomly select $m$ training examples to form a mini-batch $cal(B)$.
+
+    + *Estimate the gradient:* Compute the average gradient of the loss function:
+      $ hat(bold(g)) = 1 / m sum_(i in cal(B)) nabla_(bold(theta)) ell(f(bold(x)^((i)); bold(theta)), y^((i))) $
+
+
+    + *Update parameters:* Take a step in the opposite direction of the estimated gradient:
+    $ bold(theta) arrow.l bold(theta) - eta hat(bold(g)) $
+]
+
+Problems of minibatch:  
+- *Unbiased Estimation:* Although $hat(bold(g))$ is a noisy approximation of the true full-dataset gradient $nabla_(bold(theta)) J$, it is *unbiased*—meaning that, on average, it points in the exact right direction.
+- *Epochs and Backpropagation:* A complete pass over all $n$ training examples is called an *epoch*. In practice, the individual gradients $nabla_(bold(theta)) ell$ are efficiently computed using the *backpropagation* algorithm.
+
+Selecting the size $m$ involves a trade-off between computational efficiency and gradient accuracy. Statistically, the noise (standard deviation) of the average of $m$ independent samples decreases proportionally to $1 / sqrt(m)$:
+
+  - *Diminishing Returns:* Because of the square-root relationship, increasing the mini-batch size by $100 times$ reduces the gradient noise by only $10 times$.
+  - *Typical Values:* In practice, choosing $m$ between *$32$ and $512$* provides a good balance between fast convergence, hardware parallelization, and regularizing noise.
+
+#figure(
+  image("../images/2/11.png", width: 70%),
+  caption: [The gradient estimation noise drops rapidly at first (from $m=1$ to $m=32$), then exhibits diminishing returns for larger mini-batch sizes.]
+)
+
+== Probabilistic Interpretation of Neural Networks
+Rather than outputting a single isolated number, a neural network defines a conditional *probability distribution*:
+ $ p_"model"  (y | bold(x); bold(theta)) $
+ over all possible target outcomes $y$ given an input $bold(x)$.
+
+To train the network, we apply the *Maximum Likelihood* principle: we aim to find the parameters $bold(theta)$ that assign the highest possible probability to the true, observed targets in the training set. 
+
+#definition[*Maximum Likelihood Principle:*][Choose the parameters $bold(theta)$ that maximize the likelihood of the observed training data:
+  $ hat(bold(theta)) = max_(bold(theta)) product_(i=1)^n p_"model"  (y^((i)) | bold(x)^((i)); bold(theta)) $
+]
+
+Because multiplying probabilities is numerically unstable and turning products into sums makes differentiation easier, we equivalently minimize the *average negative log-probability* (also known as *cross-entropy*):
+
+$ J(bold(theta)) = - 1 / n sum_(i=1)^n log p_"model"  (y^((i)) | bold(x)^((i)); bold(theta)) $
+
+In expectation notation, this is written as:
+$ J(bold(theta)) = - EE_(bold(x), y tilde hat(p)_"data") log p_"model"  (y | bold(x)) $
+where $hat(p)_"data"$ represents the empirical distribution that assigns an equal probability of $1/n$ to each training pair.
+
+#example[ 
+  Suppose an image classifier evaluates three training images and assigns the following probabilities to their respective true classes: *$0.9$*, *$0.6$*, and *$0.2$*. 
+
+  Using the negative log-likelihood cost function (with natural logarithms):
+  $ J &= - 1 / 3 (log 0.9 + log 0.6 + log 0.2) \
+      &approx 1 / 3 (0.11 + 0.51 + 1.61) = 0.74 $
+
+  *Key Takeaway:* Notice how the cost behaves non-linearly. The poorly predicted image (assigned only a $0.2$ probability) contributes *$1.61$* to the sum—far more than the other two combined—forcing the optimizer to focus heavily on correcting bad predictions.
+]
+
+The probabilistic interpretation of neural networks offers several advantages:
+- *Automatic Cost Design:* You only need to choose an appropriate output probability distribution $p_"model"  (y | bold(x))$ for your task (e.g., Gaussian for regression, Categorical/Softmax for multi-class classification), and the exact cost function follows automatically.
+- *Modular Regularization:* If you need to prevent overfitting, you can seamlessly append a regularization penalty term $lambda Omega(bold(theta))$ directly to this objective function.
+
+=== Derivation: How a Gaussian Output Yields Squared Error
+To understand how standard loss functions emerge from Maximum Likelihood, consider a regression problem where we assume the true target $y$ equals the network's prediction $f(bold(x); bold(theta))$ corrupted by Gaussian noise with fixed variance $s^2$:
+
+$ p_"model" (y | bold(x)) = cal(N)(y; f(bold(x); bold(theta)), s^2) = 1 / sqrt(2 pi s^2) exp(- (y - f(bold(x); bold(theta)))^2 / (2 s^2)) $
+
+Taking the negative logarithm gives the sample loss:
+$ - log p_"model" (y | bold(x)) = 1 / (2 s^2) (y - f(bold(x); bold(theta)))^2 + 1 / 2 log(2 pi s^2) $
+
+When averaging over all $n$ training examples to form the total cost function $J(bold(theta))$, the trailing logarithmic term does not depend on the network parameters $bold(theta)$ and acts merely as an additive constant:
+
+$ J(bold(theta)) = 1 / (2 s^2) dot 1 / n sum_(i=1)^n (y^((i)) - f(bold(x)^((i)); bold(theta)))^2 + "const" $
+
+*Key Conclusion:* Maximizing likelihood under a Gaussian assumption is mathematically equivalent to minimizing the *Mean Squared Error (MSE)*. The further an observed value $y$ falls from the prediction, the lower its probability, causing the penalty to grow quadratically with the residual.
+
+#note[If the dataset contains many outliers, the Gaussian assumption breaks down; assuming a Laplace distribution instead yields the more robust Mean Absolute Error, $|y - f(bold(x))|$.]
+
+#figure(
+  image("../images/2/12.png", width: 40%),
+  caption: [Under a Gaussian model, the probability drops rapidly as the residual increases, translating into a quadratic penalty.]
+)
+
+=== How the Network Parameterizes $p_"model" (y | bold(x))$
+A neural network does not directly output a probability density curve; instead, it outputs the *parameters* $bold(omega) = f(bold(x); bold(theta))$ of a chosen probability distribution family $D(y; bold(omega))$:
+
+#figure(
+  image("../images/2/13.png", width: 100%)
+)
+
+#figure(
+  image("../images/2/14.png", width: 70%),
+  caption: [Training shifts the predicted distribution centers ($hat(y)$) toward the observed ground-truth values ($y_A, y_B$).]
+)
+
+#example[
+  Suppose house prices follow a Gaussian distribution with fixed standard deviation $s = 20$ thousand EUR. For each house, the network predicts only the mean $hat(y) = f(bold(x); bold(theta))$ of its bell curve:
+  
+  - For House A, the network predicts $hat(y) = 300$, while the actual observed price is $y_A = 310$.
+  - For House B, the network predicts $hat(y) = 420$, while the actual observed price is $y_B = 400$.
+  ]
+  
+#note[During training, gradient descent adjusts $bold(theta)$ to shift each bell curve horizontally so that its peak sits directly over the true observed price $y$, thereby maximizing the likelihood of the data.
+]
+
+===  Summary: Four Standard Distributions and Their Losses
+Depending on the nature of the target variable $y$, choosing a specific output distribution automatically dictates both the final layer's activation function and the corresponding loss function ($-log p_"model" $):
+
+#{show table.cell: set text(size: 9pt)
+  table(
+  columns: (auto, auto, auto, auto),
+  inset: 8pt,
+  align: left + horizon,
+  stroke: (x: none, y: 0.5pt + luma(180)),
+  table.header(
+    [*Problem Type*], [*Network Output*], [*Distribution \ $p_"model" (y | bold(x))$*], [*Resulting Loss ($-log p_"model" $)*]
+  ),
+  [Regression], [Mean $hat(y)$], [$1 / sqrt(2 pi s^2) exp(- (y - hat(y))^2 / (2 s^2))$], [$(y - hat(y))^2$ *(MSE, up to constants)*],
+  [Binary ($y in {0, 1}$)], [$hat(y) = sigma(z)$], [$hat(y)^y (1 - hat(y))^(1 - y)$], [$-y log hat(y) - (1 - y) log(1 - hat(y))$ *(BCE)*],
+  [Multi-class ($k$ classes)], [$hat(bold(y)) = "softmax"(bold(z))$], [$p(y = i | bold(x)) = hat(y)_i$], [$-log hat(y)_y$ *(Cross-Entropy)*],
+  [Robust Regression], [Center $hat(y)$], [$1 / (2 gamma) exp(- (|y - hat(y)|) / gamma)$], [$|y - hat(y)|$ *(MAE, up to constants)*]
+)
+}
+
+#note[Spread parameters like $s^2$ or $gamma$ are typically treated as fixed constants, though a network can also be designed to predict its own uncertainty $s^2$, or output weights for a Mixture of Gaussians in Mixture Density Networks.]
+
+
+== Optimal Predictors and Output Layer Design
+
+Assuming a neural network has unlimited capacity (i.e., it could approximate *any* arbitrary function), the choice of loss function directly dictates the statistical property of $y$ given $bold(x)$ that the network converges to:
+- *Squared Error $(y - f(bold(x)))^2$:* Minimizing the squared error trains the network to predict the conditional *mean* of $y$ given $bold(x)$.
+- *Absolute Error $|y - f(bold(x))|$:* Minimizing the absolute error trains the network to predict the conditional *median* of $y$ given $bold(x)$.
+
+#example[ *Worked Example — Delivery Times on a Single Route*
+  #figure(
+    image("../images/2/15.png", width: 70%)
+  )
+  Suppose observed delivery times (in days) for a specific route are: *$1, 1, 2, 2, 14$*:
+  - A model trained with *squared error* outputs the mean: *$4$ days*—a value skewed by the single $14$-day outlier that no customer actually experiences.
+  - A model trained with *absolute error* outputs the median: *$2$ days*, which accurately reflects a typical delivery.
+
+  *Takeaway:* Choose the loss function based on the target statistic your application actually needs.]
+  
+  #note[When using saturating output units to predict probabilities, both squared and absolute errors suffer from vanishingly small gradients; cross-entropy avoids this saturation and works much better.]
+
+Designing the output layer of a neural network follows a straightforward rule: *first decide which probability distribution best models $y | bold(x)$; the appropriate output activation unit and loss function follow automatically.*
+
+#table(
+  columns: (auto, auto, auto, auto),
+  inset: 8pt,
+  align: left + horizon,
+  stroke: (x: none, y: 0.5pt + luma(180)),
+  table.header(
+    [*Target $y$*], [*Distribution $p(y | bold(x))$*], [*Output Unit*], [*Loss Function*]
+  ),
+  [A real number], [Gaussian (bell curve) centered at $hat(y)$], [Linear: $hat(y) = z$], [Squared error],
+  [Binary (`yes` / `no`)], [Bernoulli: $P(y = 1) = hat(y)$], [Sigmoid: $hat(y) = sigma(z)$], [Binary cross-entropy],
+  [One of $k$ classes], [Categorical (one probability per class)], [Softmax], [Cross-entropy],
+  [Several of $k$ labels], [$k$ independent Bernoulli (`yes` / `no`)], [$k$ Sigmoids], [Sum of binary cross-entropies],
+  [A real number with multiple plausible values], [Mixture of Gaussians], [Softmax ($pi_i$) + Linear ($mu_i$) + $"exp"(s_i)$], [Mixture negative log-likelihood]
+)
+==  Linear Units: Modelling the Gaussian Output
+
+For continuous regression targets, a linear output unit computes an affine transformation of the hidden features $bold(h)$ without applying any non-linear squashing function:
+
+$ hat(y) = bold(w)^top bold(h) + b, quad p(y | bold(x)) = cal(N)(y; hat(y), s^2) quad arrow.r.double quad "Squared Error Loss" $
+
+*Optimization Advantage:* Because a linear unit has a constant slope of $1$ everywhere, it never saturates. This guarantees that gradients never vanish due to the output layer itself, allowing smooth learning regardless of how far the prediction is from the target.
+
+#block(
+  fill: palettes.light.def.transparentize(86%),
+  stroke: (left: 3pt + palettes.light.def),
+  inset: 12pt,
+  radius: 4pt,
+  width: 100%,
+)[
+  *Predicting Uncertainty (Heteroscedastic Regression):*
+  Instead of assuming a fixed noise level, the network can output two numbers: the predicted mean $hat(y)$ and an unconstrained spread parameter $v$. To ensure the variance $s^2$ remains strictly positive, we pass $v$ through the *softplus* function:
+  $ s^2 = zeta(v) = log(1 + e^v) > 0 $
+]
+#example[When predicting house prices, the model can express both value and confidence—such as *"300k EUR $plus.minus$ 20k"* for a standard apartment, versus *"1.2M EUR $plus.minus$ 300k"* for a unique villa.
+]
+
+#figure(
+  image("../images/2/16.png", width: 60%),
+  caption: [Unlike saturating activation functions whose slopes flatten out at extreme values, a linear unit maintains a constant derivative.]
+)
+
+== Sigmoid Units: Deriving the Bernoulli Output
+For binary classification: 
+$ y in {0, 1} $
+
+the network must output a valid probability: 
+$ P(y = 1 | bold(x)) in [0, 1] $
+Starting from a single scalar logit $z$, we assume the unnormalized log-probability is linear in $z$:
+
+$ log tilde(P)(y) = y z quad arrow.r.double quad tilde(P)(y) = e^(y z) $
+
+Evaluating for both classes gives $tilde(P)(1) = e^z$ and $tilde(P)(0) = 1$. Normalizing by their sum yields the *sigmoid* function $sigma(z)$:
+
+$ P(y = 1) = e^z / (1 + e^z) = sigma(z), quad P(y = 0) = 1 / (1 + e^z) = sigma(-z) $
+
+Both cases can be written compactly as $P(y) = sigma((2y - 1)z)$. Taking the negative logarithm gives the binary cross-entropy loss in terms of the softplus function $zeta(a) = log(1 + e^a)$:
+
+$ ell = -log sigma((2y - 1)z) = zeta((1 - 2y)z) $
+
+#figure(
+  image("../images/2/17.png", width: 60%),
+  caption: [The loss penalizes wrong predictions linearly while flattening out only when the logit strongly favors the correct class.]
+)
+
+=== Why Cross-Entropy Beats Squared Error on Sigmoids
+Pairing a sigmoid output with squared error loss $(1 - sigma(z))^2$ causes severe training bottlenecks due to saturation. Differentiating squared error with respect to the logit $z$ reveals:
+
+$ (partial) / (partial z) (1 - sigma(z))^2 = -2(1 - sigma(z)) underbrace(sigma(z)(1 - sigma(z)), "slope of " sigma arrow.r 0 " when saturated") $
+
+#example[
+Consider a confident mistake: the network predicts $hat(y) = 0.007$ ($z = -5$), even though the correct label is $y = 1$. 
+
+#figure(
+  image("../images/2/18.png", width: 80%),
+  caption: [Cross-entropy maintains a large gradient when $z$ is far on the wrong side, whereas squared error's gradient vanishes.]
+)
+
+The sigmoid is saturated in this region, so its derivative is almost zero:
+
+- *Squared error:* The gradient has magnitude only *$0.013$*, roughly $75 times$ weaker than the cross-entropy gradient. The model therefore receives very little feedback precisely when it needs the most correction.
+- *Cross-entropy:* The logarithm cancels the sigmoid's saturation, reducing the gradient to $hat(y) - y$. Here, this is $0.007 - 1 approx -0.993$, which provides a strong corrective signal. As the prediction becomes correct, the gradient smoothly approaches $0$.
+]
+
+
+== 4. Softmax Units for Multi-Class Outputs
+To generalize binary classification to $k$ mutually exclusive classes, the network outputs a vector of raw logits $bold(z) in RR^k$ and normalizes them into a categorical probability distribution via the *softmax* function:
+
+$ "softmax"(bold(z))_i = e^(z_i) / (sum_(j=1)^k e^(z_j)), quad i = 1, dots, k $
+
+For a true target class $y$, the negative log-likelihood loss simplifies to:
+
+$ ell = -log "softmax"(bold(z))_y = -z_y + log sum_j e^(z_j) $
+
+*Intuition & Gradient:* The first term ($-z_y$) directly pushes the true class logit upward, while the second term ($log sum_j e^(z_j) approx max_j z_j$) pushes all logits downward—penalizing the largest incorrect logit most heavily. The gradient takes the clean, intuitive form:
+  $ nabla_(bold(z)) ell = "softmax"(bold(z)) - bold(e)_y quad ("predicted probabilities minus one-hot target") $
+
+#example[*Worked Example ($k = 3$, True Class $y = 2$):*
+#figure(
+  image("../images/2/19.png", width: 70%),
+  caption: [Softmax exponentiates and normalizes raw logits so they form a valid probability distribution summing to $1$.]
+)  Given raw logits $bold(z) = (2, 1, 0.1)$:
+  1. Exponentiate: $e^(bold(z)) = (7.39, 2.72, 1.11)$, with a sum of $11.21$.
+  2. Normalize: $"softmax"(bold(z)) = (0.659, 0.242, 0.099)$.
+  3. Compute Loss: $ell = -log(0.242) = 1.42$.
+  4. Compute Gradient: $nabla_(bold(z)) ell = (0.659, 0.242 - 1, 0.099) = (0.659, -0.758, 0.099)$.
+]
+
+=== Softmax in Practice: Numerical Stability and Saturation
+ *Preventing Overflow via Shifting:* Adding any constant $c$ to every logit leaves the softmax output mathematically unchanged because $e^c$ cancels out in the numerator and denominator. In practice, we always subtract the maximum logit first to prevent floating-point overflow:
+  $ "softmax"(bold(z)) = "softmax"(bold(z) - max_i z_i) $
+
+  #figure(
+    image("../images/2/20.png", width: 50%),
+    caption: [As a single logit grows much larger or smaller than the rest, the softmax output saturates near $1$ or $0$.]
+  )
+  #example[*For $bold(z) = (1000, 1001, 1002)$*:
+  - Computing $e^(1000) approx 10^(434)$ directly exceeds standard 64-bit floating-point limits ($approx 10^(308)$), causing `NaN` errors. 
+  - Shifting by subtracting $1002$ yields $(-2, -1, 0)$, whose exponentials $(0.135, 0.368, 1)$ safely normalize to $(0.090, 0.245, 0.665)$.
+  ]
+
+*Handling Saturation:* When one logit dominates the others, softmax behaves like a *"winner-takes-all"* switch—pushing the winning probability toward $1$ and all others toward $0$. Just as with sigmoids, pairing softmax with *cross-entropy* allows the logarithm to undo the exponential saturation so learning continues smoothly, whereas pairing it with squared error causes gradients to vanish and training to stall.
+
+== Mixture Density Networks (MDNs) for Multimodal Targets
+Standard regression models output a single conditional mean, which fails when a single input $bold(x)$ corresponds to multiple valid target values $y$ (a multimodal distribution). 
+
+*Mixture Density Networks* solve this by modeling $p(y | bold(x))$ as a weighted sum of $K$ Gaussian bell curves:
+
+$ p(y | bold(x)) = sum_(c=1)^K pi_c (bold(x)) cal(N)(y; mu_c (bold(x)), s_c^2 (bold(x))) $
+
+To parameterize this mixture, the neural network outputs three distinct groups of parameters for each component $c = 1, dots, K$:
+- *Mixing Weights $pi_c (bold(x))$:* Computed via a *softmax* layer over $K$, ensuring all weights are positive and sum to $1$.
+- *Centers (Means) $mu_c (bold(x))$:* Computed using *linear units* to represent the peak locations of each Gaussian component.
+- *Spreads (Variances) $s_c^2 (bold(x))$:* Passed through a strictly positive activation function such as *softplus* ($zeta$) or *exponential* ($"exp"$).
+
+#figure(
+  image("../images/2/21.png", width: 50%),
+  caption: [At $x = 0.5$, the conditional distribution $p(y | x = 0.5)$ exhibits three distinct peaks, which a 3-component Gaussian mixture captures accurately.]
+)
+
+#block(
+  fill: palettes.light.def.transparentize(86%),
+  stroke: (left: 2pt + palettes.light.def),
+  inset: 12pt,
+  radius: 4pt,
+  width: 100%,
+)[
+  *Why MDNs Matter (Inverse Problems):*
+  In inverse kinematics—such as predicting a robot arm's joint angles from a desired hand position—multiple distinct angle configurations can place the hand at the exact same coordinates. 
+  
+  Training a standard network with *squared error* forces it to predict the *average* of those valid angles, producing an intermediate posture that is physically wrong. MDNs preserve all valid solutions simultaneously as distinct peaks.
+]
+
+== Designing and Training Output Layers
+The complete workflow for designing and optimizing neural network outputs follows four sequential steps:
+
++ *Choose the Distribution $p_"model" (y | bold(x))$:* Match the probabilistic model to the target domain (Gaussian, Bernoulli, Categorical, or Mixture of Gaussians).
++ *Select the Output Unit:* Use the appropriate activation to parameterize that distribution (Linear for mean $hat(y)$, Sigmoid for $P(y = 1)$, or Softmax for $k$ class probabilities).
++ *Derive the Loss Function:* Apply the negative log-likelihood $-log p_"model"(y | bold(x))$ (yielding Squared Error, Binary Cross-Entropy, Cross-Entropy, or Mixture NLL).
++ *Train with Mini-Batch SGD:* Optimize parameters iteratively using noisy but unbiased gradient estimates $hat(bold(g)) approx nabla_(bold(theta)) J$.
+
+#block(
+  fill: palettes.light.thm.transparentize(86%),
+  stroke: (left: 2pt + palettes.light.thm),
+  inset: 12pt,
+  radius: 4pt,
+  width: 100%,
+)[
+  *Three Golden Rules to Remember:*
+  - *The loss sets the statistic:* Squared error converges to the *mean*, whereas absolute error converges to the *median* (e.g., on data $1, 1, 2, 2, 14$, squared error predicts $4$ while absolute error predicts $2$).
+  - *Match unit and loss:* Always pair sigmoid or softmax units with cross-entropy so the gradient simplifies to $hat(y) - y$, staying strong when predictions are wrong. Using squared error causes gradients to vanish upon saturation.
+  - *Compute safely:* Always compute losses directly *"with logits"* rather than taking the logarithm of raw probabilities that might underflow to $0$, and shift softmax inputs by subtracting $"max"_i z_i$ to prevent numerical overflow.
+]
