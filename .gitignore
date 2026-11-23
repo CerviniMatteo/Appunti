@@ -43,6 +43,8 @@ htmlcov/
 slprj/
 codegen/
 features_SURF_step*
+# Chest X-Ray dataset
+archive/
 
 # ==============================
 # Operating systems

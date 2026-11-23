@@ -1,80 +1,80 @@
+
+%% ALEXNET
+
 net = alexnet;
-analyzeNetwork(net);
 
-%%
-sz = net.Layers(1).InputSize;
-layer = 'conv2';
+layers = {'fc6', 'fc7', 'fc8'};
 
-%%
-im = imread('peppers.png');
-figure,imshow(im);
+%% SIMPLICITYDB
 
-im = double(imresize(im,sz(1:2)));
-feat = activations(net, im,layer);
-
-figure,clf
-for ii=1:25
-    subplot(5,5,ii)
-    imagesc(feat(:,:,ii)), colormap gray, drawnow;
-end
-
-%%
-endlayer = 'fc7';
 indir = 'simplicityDB/image.orig/';
-feat_tr = [];
-labels_tr = [];
 Nim4tr = 70;
-tic
+
+files = {};
+labels = [];
+
 for class = 0:9
-    for nimage = 0:Nim4tr-1
-        disp([num2str(class) '-' num2str(nimage)])
-        im = double(imread([indir num2str(100*class+nimage) '.jpg']));
-        im = imresize(im, sz(1:2));
-        feat_tmp = activations(net, im, layer, 'OutputAs', 'rows');
-        feat_tr = [feat_tr; feat_tmp];
-        labels_tr = [labels_tr; class];
+    for nimage = 0:99
+
+        files{end+1,1} = fullfile(indir, ...
+            [num2str(100*class+nimage) '.jpg']);
+
+        labels(end+1,1) = class;
+
     end
 end
-toc
 
-    %% FEATURE EXTRACTION - TEST
+imds = imageDatastore(files);
 
-    feat_te = [];
-    labels_te = [];
+% Training / Test split
+idx_tr = false(length(files),1);
 
-    tic
-    for class = 0:9
-        for nimage = Nim4tr:99
+for class = 0:9
+    idx = find(labels == class);
+    idx_tr(idx(1:Nim4tr)) = true;
+end
 
-            disp([num2str(class) '-' num2str(nimage)])
+imds_tr = subset(imds, find(idx_tr));
+imds_te = subset(imds, find(~idx_tr));
 
-            im = double(imread([indir num2str(100*class+nimage) '.jpg']));
-            im = imresize(im, sz(1:2));
+labels_tr = labels(idx_tr);
+labels_te = labels(~idx_tr);
 
-            feat_tmp = activations(net, im, layer, 'OutputAs', 'rows');
+fprintf('\n========== SIMPLICITYDB ==========\n');
 
-            feat_te = [feat_te; feat_tmp];
-            labels_te = [labels_te; class];
+[results_sim, best_layer_sim, best_acc_sim] = model( ...
+    net, layers, imds_tr, labels_tr, imds_te, labels_te);
 
-        end
-    end
-    toc
 
-    %% L2 NORMALIZATION
+%% CHEST X-RAY
 
-    feat_tr = feat_tr ./ vecnorm(feat_tr, 2, 2);
-    feat_te = feat_te ./ vecnorm(feat_te, 2, 2);
+indir = 'archive/chest_xray/';
 
-    %% 1-NN CLASSIFICATION
+% Training dataset
+imds_tr = imageDatastore(fullfile(indir, 'train'), ...
+    'IncludeSubfolders', true, ...
+    'LabelSource', 'foldernames');
 
-    D = pdist2(feat_te, feat_tr, 'euclidean');
+% Test dataset
+imds_te = imageDatastore(fullfile(indir, 'test'), ...
+    'IncludeSubfolders', true, ...
+    'LabelSource', 'foldernames');
 
-    [~, idx_pred_te] = min(D, [], 2);
+labels_tr = imds_tr.Labels;
+labels_te = imds_te.Labels;
 
-    lab_pred_te = labels_tr(idx_pred_te);
+fprintf('\n========== CHEST X-RAY ==========\n');
 
-    %% ACCURACY
+[results_xray, best_layer_xray, best_acc_xray] = model( ...
+    net, layers, imds_tr, labels_tr, imds_te, labels_te);
 
-    accuracy = mean(lab_pred_te == labels_te);
 
-    fprintf('Test Accuracy: %.2f%%\n', accuracy * 100);
+%% FINAL COMPARISON
+
+fprintf('\n========== FINAL COMPARISON ==========\n');
+
+fprintf('SimplicityDB: %s - %.2f%%\n', ...
+    best_layer_sim, best_acc_sim*100);
+
+fprintf('Chest X-Ray: %s - %.2f%%\n', ...
+    best_layer_xray, best_acc_xray*100);

@@ -1,0 +1,125 @@
+
+========== SIMPLICITYDB ==========
+
+Extracting features from layer fc6
+{Operation terminated by user during <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('imresize', '/usr/local/MATLAB/R2026b/toolbox/matlab/images/imresize.m', 37)" style="font-weight:bold">imresize</a> (<a href="matlab: opentoline('/usr/local/MATLAB/R2026b/toolbox/matlab/images/imresize.m',37,0)">line 37</a>)
+
+
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('model>preprocessImage', '/home/teo/Documents/Appunti/Magistrale/Secondo anno/Primo semestre/Visual image processing and managment/LAB/LAB6/model.m', 123)" style="font-weight:bold">model>preprocessImage</a> (<a href="matlab: opentoline('/home/teo/Documents/Appunti/Magistrale/Secondo anno/Primo semestre/Visual image processing and managment/LAB/LAB6/model.m',123,0)">line 123</a>)
+im = imresize(im, sz(1:2));
+     ^^^^^^^^^^^^^^^^^^^^^
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('model>@(im)preprocessImage(im,sz)', '/home/teo/Documents/Appunti/Magistrale/Secondo anno/Primo semestre/Visual image processing and managment/LAB/LAB6/model.m', 16)" style="font-weight:bold">model>@(im)preprocessImage(im,sz)</a> (<a href="matlab: opentoline('/home/teo/Documents/Appunti/Magistrale/Secondo anno/Primo semestre/Visual image processing and managment/LAB/LAB6/model.m',16,0)">line 16</a>)
+preprocess = @(im) preprocessImage(im, sz);
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('matlab.io.datastore.splitreader.WholeFileCustomReadSplitReader/getNext', '/usr/local/MATLAB/R2026b/toolbox/matlab/io/datastore/legacy/+matlab/+io/+datastore/+splitreader/WholeFileCustomReadSplitReader.m', 64)" style="font-weight:bold">matlab.io.datastore.splitreader.WholeFileCustomReadSplitReader/getNext</a> (<a href="matlab: opentoline('/usr/local/MATLAB/R2026b/toolbox/matlab/io/datastore/legacy/+matlab/+io/+datastore/+splitreader/WholeFileCustomReadSplitReader.m',64,0)">line 64</a>)
+                data = reader.ReadFcn(filePathToReadFrom);
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('matlab.io.datastore.SplittableDatastore/readData', '/usr/local/MATLAB/R2026b/toolbox/matlab/io/datastore/legacy/+matlab/+io/+datastore/SplittableDatastore.m', 138)" style="font-weight:bold">matlab.io.datastore.SplittableDatastore/readData</a> (<a href="matlab: opentoline('/usr/local/MATLAB/R2026b/toolbox/matlab/io/datastore/legacy/+matlab/+io/+datastore/SplittableDatastore.m',138,0)">line 138</a>)
+            [data, info] = getNext(ds.SplitReader);
+                           ^^^^^^^^^^^^^^^^^^^^^^^
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('matlab.io.datastore.ImageDatastore/read', '/usr/local/MATLAB/R2026b/toolbox/matlab/io/datastore/image/+matlab/+io/+datastore/@ImageDatastore/read.m', 25)" style="font-weight:bold">matlab.io.datastore.ImageDatastore/read</a> (<a href="matlab: opentoline('/usr/local/MATLAB/R2026b/toolbox/matlab/io/datastore/image/+matlab/+io/+datastore/@ImageDatastore/read.m',25,0)">line 25</a>)
+                    data{ii} = imds.readData();
+                               ^^^^^^^^^^^^^^^
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('nnet.internal.cnn.datastore.ImageDatastoreMiniBatchDatastore/read', '/usr/local/MATLAB/R2026b/toolbox/nnet/cnn/+nnet/+internal/+cnn/+datastore/ImageDatastoreMiniBatchDatastore.m', 39)" style="font-weight:bold">nnet.internal.cnn.datastore.ImageDatastoreMiniBatchDatastore/read</a> (<a href="matlab: opentoline('/usr/local/MATLAB/R2026b/toolbox/nnet/cnn/+nnet/+internal/+cnn/+datastore/ImageDatastoreMiniBatchDatastore.m',39,0)">line 39</a>)
+            [data,info] = self.imds.read();
+                          ^^^^^^^^^^^^^^^^
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('nnet.internal.cnn.dispatcher.MiniBatchDatastoreDispatcher/readData', '/usr/local/MATLAB/R2026b/toolbox/nnet/cnn/+nnet/+internal/+cnn/+dispatcher/MiniBatchDatastoreDispatcher.m', 306)" style="font-weight:bold">nnet.internal.cnn.dispatcher.MiniBatchDatastoreDispatcher/readData</a> (<a href="matlab: opentoline('/usr/local/MATLAB/R2026b/toolbox/nnet/cnn/+nnet/+internal/+cnn/+dispatcher/MiniBatchDatastoreDispatcher.m',306,0)">line 306</a>)
+            [data,info] = read(this.Datastore);
+                          ^^^^^^^^^^^^^^^^^^^^
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('nnet.internal.cnn.dispatcher.MiniBatchDatastoreDispatcher/next', '/usr/local/MATLAB/R2026b/toolbox/nnet/cnn/+nnet/+internal/+cnn/+dispatcher/MiniBatchDatastoreDispatcher.m', 179)" style="font-weight:bold">nnet.internal.cnn.dispatcher.MiniBatchDatastoreDispatcher/next</a> (<a href="matlab: opentoline('/usr/local/MATLAB/R2026b/toolbox/nnet/cnn/+nnet/+internal/+cnn/+dispatcher/MiniBatchDatastoreDispatcher.m',179,0)">line 179</a>)
+                [miniBatchData, miniBatchResponse] = readData(this);
+                                                     ^^^^^^^^^^^^^^
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('DAGNetwork/calculateActivations>iDoInference', '/usr/local/MATLAB/R2026b/toolbox/nnet/cnn/@DAGNetwork/calculateActivations.m', 124)" style="font-weight:bold">DAGNetwork/calculateActivations>iDoInference</a> (<a href="matlab: opentoline('/usr/local/MATLAB/R2026b/toolbox/nnet/cnn/@DAGNetwork/calculateActivations.m',124,0)">line 124</a>)
+    [Xb, ~, info] = dispatcher.next();
+                    ^^^^^^^^^^^^^^^^^
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('DAGNetwork/calculateActivations', '/usr/local/MATLAB/R2026b/toolbox/nnet/cnn/@DAGNetwork/calculateActivations.m', 89)" style="font-weight:bold">DAGNetwork/calculateActivations</a> (<a href="matlab: opentoline('/usr/local/MATLAB/R2026b/toolbox/nnet/cnn/@DAGNetwork/calculateActivations.m',89,0)">line 89</a>)
+    Y = iDoInference(dispatcher, numObservations, predictNetwork, gpuShouldBeUsed, ...
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('DAGNetwork/activationsSeries', '/usr/local/MATLAB/R2026b/toolbox/nnet/cnn/@DAGNetwork/DAGNetwork.m', 282)" style="font-weight:bold">DAGNetwork/activationsSeries</a> (<a href="matlab: opentoline('/usr/local/MATLAB/R2026b/toolbox/nnet/cnn/@DAGNetwork/DAGNetwork.m',282,0)">line 282</a>)
+            Y = this.calculateActivations(X, layerID, 1, varargin{:});
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('SeriesNetwork/activations', '/usr/local/MATLAB/R2026b/toolbox/nnet/cnn/SeriesNetwork.m', 121)" style="font-weight:bold">SeriesNetwork/activations</a> (<a href="matlab: opentoline('/usr/local/MATLAB/R2026b/toolbox/nnet/cnn/SeriesNetwork.m',121,0)">line 121</a>)
+                Y = this.UnderlyingDAGNetwork.activationsSeries(X, layerID, varargin{:});
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('model', '/home/teo/Documents/Appunti/Magistrale/Secondo anno/Primo semestre/Visual image processing and managment/LAB/LAB6/model.m', 31)" style="font-weight:bold">model</a> (<a href="matlab: opentoline('/home/teo/Documents/Appunti/Magistrale/Secondo anno/Primo semestre/Visual image processing and managment/LAB/LAB6/model.m',31,0)">line 31</a>)
+    feat_tr = activations(net, imds_tr, layer, ...
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('script', '/home/teo/Documents/Appunti/Magistrale/Secondo anno/Primo semestre/Visual image processing and managment/LAB/LAB6/script.m', 49)" style="font-weight:bold">script</a> (<a href="matlab: opentoline('/home/teo/Documents/Appunti/Magistrale/Secondo anno/Primo semestre/Visual image processing and managment/LAB/LAB6/script.m',49,0)">line 49</a>)
+[results_sim, best_layer_sim, best_acc_sim] = model( ...
+                                              ^^^^^^^^^^
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('run', '/usr/local/MATLAB/R2026b/toolbox/matlab/lang/run.m', 100)" style="font-weight:bold">run</a> (<a href="matlab: opentoline('/usr/local/MATLAB/R2026b/toolbox/matlab/lang/run.m',100,0)">line 100</a>)
+evalin('caller', strcat(scriptStem, ';'));
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('read_terminal', '/home/teo/Documents/Appunti/Magistrale/Secondo anno/Primo semestre/Visual image processing and managment/LAB/LAB6/read_terminal.m', 10)" style="font-weight:bold">read_terminal</a> (<a href="matlab: opentoline('/home/teo/Documents/Appunti/Magistrale/Secondo anno/Primo semestre/Visual image processing and managment/LAB/LAB6/read_terminal.m',10,0)">line 10</a>)
+run('script.m');
+^^^^^^^^^^^^^^^
+} 
+read_terminal
+
+========== SIMPLICITYDB ==========
+
+Extracting features from layer fc6
+Training extraction time: 19.97 seconds
+Test extraction time: 8.47 seconds
+
+Accuracy using fc6: 0.9200 (92.00%)
+
+Extracting features from layer fc7
+Training extraction time: 20.47 seconds
+Test extraction time: 8.65 seconds
+
+Accuracy using fc7: 0.9267 (92.67%)
+
+Extracting features from layer fc8
+Training extraction time: 20.48 seconds
+Test extraction time: 8.82 seconds
+
+Accuracy using fc8: 0.9000 (90.00%)
+
+====================================
+FINAL RESULTS
+====================================
+fc6: 92.00%
+fc7: 92.67%
+fc8: 90.00%
+
+Best layer: fc7
+Best accuracy: 92.67%
+
+Total execution time: 8.85 seconds
+
+========== CHEST X-RAY ==========
+
+Extracting features from layer fc6
+Training extraction time: 248.42 seconds
+Test extraction time: 30.15 seconds
+
+Accuracy using fc6: 0.8333 (83.33%)
+
+Extracting features from layer fc7
+Training extraction time: 248.89 seconds
+Test extraction time: 29.95 seconds
+
+Accuracy using fc7: 0.8317 (83.17%)
+
+Extracting features from layer fc8
+Training extraction time: 253.97 seconds
+Test extraction time: 30.74 seconds
+
+Accuracy using fc8: 0.7965 (79.65%)
+
+====================================
+FINAL RESULTS
+====================================
+fc6: 83.33%
+fc7: 83.17%
+fc8: 79.65%
+
+Best layer: fc6
+Best accuracy: 83.33%
+
+Total execution time: 31.08 seconds
+
+========== FINAL COMPARISON ==========
+SimplicityDB: fc7 - 92.67%
+Chest X-Ray: fc6 - 83.33%
