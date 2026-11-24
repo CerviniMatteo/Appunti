@@ -13,14 +13,14 @@ di laboratorio ", subtitle: "Corso di Visual Image Processing e Management", aut
 #align(center)[
   #set text(size: 14pt, fill: palettes.light.def)
   #table(
-    columns: 3,
+    columns: 4,
     align: center,
     stroke: none,
     table.hline(),
-    [*Normalization*], [*Best layer*], [*Accuracy*],
+    [*Normalization*], [*conv2*], [*conv5*], [*fc7*],
     table.hline(),
-    [Unnormalized], [fc6], [92.33%],
-    [Normalized], [fc7], [92.67%],
+    [Unnormalized], [58.00\%], [67.67\%], [*90.67\%*],
+    [Normalized], [68.00\%], [76.00\%], [*92.67\%*],
     table.hline(),
   )
 ]
@@ -40,14 +40,14 @@ di laboratorio ", subtitle: "Corso di Visual Image Processing e Management", aut
 #align(center)[
   #set text(size: 14pt, fill: palettes.light.def)
   #table(
-    columns: 3,
+    columns: 4,
     align: center,
     stroke: none,
     table.hline(),
-    [*Normalization*], [*Best layer*], [*Accuracy*],
+    [*Normalization*], [*conv2*], [*conv5*], [*fc7*],
     table.hline(),
-    [Unnormalized], [fc6], [82.69%],
-    [Normalized], [fc6], [83.33%],
+    [Unnormalized], [81.57\%], [*83.97\%*], [81.73\%],
+    [Normalized], [83.01\%], [*84.62\%*], [83.17\%],
     table.hline(),
   )
 ]
