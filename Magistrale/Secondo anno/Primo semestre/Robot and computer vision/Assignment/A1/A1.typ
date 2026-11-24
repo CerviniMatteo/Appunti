@@ -184,9 +184,60 @@ $
 $
 
 
-The resulting transformation can be expressed as a single homogeneous transformation matrix:
+The resulting transformation can be expressed as a single homogeneous transformation matrix, here we compute the steps one by one, 
+first we multiply the first two matrices:
+$
+  mat(delim: "[", x_R_t; y_R_t; 1) =
+    cases(
+      mat(delim: "[",
+        cos(theta.alt) , -sin(theta.alt), -(d + b/2);
+        sin(theta.alt), cos(theta.alt), 0;
+        0, 0, 1
+    ) 
+      mat(delim: "[",
+      1, 0, (d + b/2);
+      0, 1, 0;
+      0, 0, 1
+    )
+    mat(delim: "[", x_R_(t-1); y_R_(t-1); 1)quad quad "if" quad theta.alt > 0
+    ,
+    mat(delim: "[",
+        cos(theta.alt) , sin(theta.alt), -(d + b/2);
+        -sin(theta.alt), cos(theta.alt), 0;
+        0, 0, 1
+    )
+    mat(delim: "[",
+      1, 0, (d + b/2);
+      0, 1, 0;
+      0, 0, 1
+    )
+    mat(delim: "[", x_R_(t-1); y_R_(t-1); 1) quad quad "if" quad theta.alt < 0
+    )
 $
 
+then we multiply the resulting matrix with the last one:
+#align(center)[
+  #rect(
+    inset: 8pt,
+    stroke: 0.8pt,
+    radius: 3pt,
 $
-
+  mat(delim: "[", x_R_t; y_R_t; 1) =
+    cases(
+      mat(delim: "[",
+        cos(theta.alt) , -sin(theta.alt), (d + b/2)(cos(theta.alt) - 1);
+        sin(theta.alt), cos(theta.alt), (d + b/2)sin(theta.alt);
+        0, 0, 1
+      )
+    mat(delim: "[", x_R_(t-1); y_R_(t-1); 1)quad quad "if" quad theta.alt > 0
+    ,
+    mat(delim: "[",
+        cos(theta.alt) , sin(theta.alt), (d + b/2)(cos(theta.alt) - 1);
+        -sin(theta.alt), cos(theta.alt), - (d + b/2)sin(theta.alt);
+        0, 0, 1
+      )
+    mat(delim: "[", x_R_(t-1); y_R_(t-1); 1) quad quad "if" quad theta.alt < 0
+    )
+$)
+]
 = Parametric Bayer Filtering
