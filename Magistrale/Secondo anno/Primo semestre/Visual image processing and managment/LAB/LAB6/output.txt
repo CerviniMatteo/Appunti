@@ -143,3 +143,156 @@ Normalized:   fc7 - 92.67%
 --- CHEST X-RAY ---
 Unnormalized: fc6 - 82.69%
 Normalized:   fc6 - 83.33%
+========== SIMPLICITYDB ==========
+
+Extracting features from layer fc6
+Training extraction time: 28.49 seconds
+Test extraction time: 13.55 seconds
+Run made with unnormalized features
+
+Accuracy using fc6: 0.9233 (92.33%)
+
+Extracting features from layer fc7
+Training extraction time: 31.53 seconds
+Test extraction time: 13.82 seconds
+Run made with unnormalized features
+
+Accuracy using fc7: 0.9067 (90.67%)
+
+Extracting features from layer fc8
+Training extraction time: 32.10 seconds
+Test extraction time: 14.04 seconds
+Run made with unnormalized features
+
+Accuracy using fc8: 0.9100 (91.00%)
+
+====================================
+FINAL RESULTS - SimplicityDB
+====================================
+fc6: 92.33%
+fc7: 90.67%
+fc8: 91.00%
+
+Best layer: fc6
+Best accuracy: 92.33%
+
+Total execution time: 14.07 seconds
+
+Figure saved: output/SimplicityDB_Unnormalized.png
+
+Extracting features from layer fc6
+Training extraction time: 33.01 seconds
+Test extraction time: 17.15 seconds
+Run made with normalized features
+
+Accuracy using fc6: 0.9200 (92.00%)
+
+Extracting features from layer fc7
+Training extraction time: 36.49 seconds
+Test extraction time: 14.32 seconds
+Run made with normalized features
+
+Accuracy using fc7: 0.9267 (92.67%)
+
+Extracting features from layer fc8
+Training extraction time: 32.61 seconds
+Test extraction time: 14.27 seconds
+Run made with normalized features
+
+Accuracy using fc8: 0.9000 (90.00%)
+
+====================================
+FINAL RESULTS - SimplicityDB
+====================================
+fc6: 92.00%
+fc7: 92.67%
+fc8: 90.00%
+
+Best layer: fc7
+Best accuracy: 92.67%
+
+Total execution time: 14.30 seconds
+
+Figure saved: output/SimplicityDB_Normalized.png
+
+========== CHEST X-RAY ==========
+
+Extracting features from layer fc6
+Training extraction time: 339.75 seconds
+Test extraction time: 46.49 seconds
+Run made with unnormalized features
+
+Accuracy using fc6: 0.8269 (82.69%)
+
+Extracting features from layer fc7
+Training extraction time: 387.10 seconds
+Test extraction time: 46.75 seconds
+Run made with unnormalized features
+
+Accuracy using fc7: 0.8173 (81.73%)
+
+Extracting features from layer fc8
+Training extraction time: 5809.69 seconds
+Test extraction time: 62.52 seconds
+Run made with unnormalized features
+
+Accuracy using fc8: 0.7933 (79.33%)
+
+====================================
+FINAL RESULTS - Chest X-Ray
+====================================
+fc6: 82.69%
+fc7: 81.73%
+fc8: 79.33%
+
+Best layer: fc6
+Best accuracy: 82.69%
+
+Total execution time: 63.06 seconds
+
+Figure saved: output/Chest_X-Ray_Unnormalized.png
+
+Extracting features from layer fc6
+Training extraction time: 474.36 seconds
+Test extraction time: 82.54 seconds
+Run made with normalized features
+
+Accuracy using fc6: 0.8333 (83.33%)
+
+Extracting features from layer fc7
+Training extraction time: 635.12 seconds
+Test extraction time: 43.95 seconds
+Run made with normalized features
+
+Accuracy using fc7: 0.8317 (83.17%)
+
+Extracting features from layer fc8
+Training extraction time: 360.05 seconds
+Test extraction time: 42.11 seconds
+Run made with normalized features
+
+Accuracy using fc8: 0.7965 (79.65%)
+
+====================================
+FINAL RESULTS - Chest X-Ray
+====================================
+fc6: 83.33%
+fc7: 83.17%
+fc8: 79.65%
+
+Best layer: fc6
+Best accuracy: 83.33%
+
+Total execution time: 42.50 seconds
+
+Figure saved: output/Chest_X-Ray_Normalized.png
+
+========== FINAL COMPARISON ==========
+
+--- SIMPLICITYDB ---
+Unnormalized: fc6 - 92.33%
+Normalized:   fc7 - 92.67%
+
+--- CHEST X-RAY ---
+Unnormalized: fc6 - 82.69%
+Normalized:   fc6 - 83.33%
