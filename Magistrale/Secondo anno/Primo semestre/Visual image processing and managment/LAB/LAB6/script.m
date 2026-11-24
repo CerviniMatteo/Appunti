@@ -1,9 +1,9 @@
-
 %% ALEXNET
 
 net = alexnet;
 
 layers = {'fc6', 'fc7', 'fc8'};
+
 
 %% SIMPLICITYDB
 
@@ -42,8 +42,13 @@ labels_te = labels(~idx_tr);
 
 fprintf('\n========== SIMPLICITYDB ==========\n');
 
+% Unnormalized features
 [results_sim, best_layer_sim, best_acc_sim] = model( ...
-    net, layers, imds_tr, labels_tr, imds_te, labels_te);
+    net, layers, imds_tr, labels_tr, imds_te, labels_te, false);
+
+% Normalized features
+[results_sim_norm, best_layer_sim_norm, best_acc_sim_norm] = model( ...
+    net, layers, imds_tr, labels_tr, imds_te, labels_te, true);
 
 
 %% CHEST X-RAY
@@ -65,16 +70,32 @@ labels_te = imds_te.Labels;
 
 fprintf('\n========== CHEST X-RAY ==========\n');
 
+% Unnormalized features
 [results_xray, best_layer_xray, best_acc_xray] = model( ...
-    net, layers, imds_tr, labels_tr, imds_te, labels_te);
+    net, layers, imds_tr, labels_tr, imds_te, labels_te, false);
+
+% Normalized features
+[results_xray_norm, best_layer_xray_norm, best_acc_xray_norm] = model( ...
+    net, layers, imds_tr, labels_tr, imds_te, labels_te, true);
 
 
 %% FINAL COMPARISON
 
 fprintf('\n========== FINAL COMPARISON ==========\n');
 
-fprintf('SimplicityDB: %s - %.2f%%\n', ...
+fprintf('\n--- SIMPLICITYDB ---\n');
+
+fprintf('Unnormalized: %s - %.2f%%\n', ...
     best_layer_sim, best_acc_sim*100);
 
-fprintf('Chest X-Ray: %s - %.2f%%\n', ...
+fprintf('Normalized:   %s - %.2f%%\n', ...
+    best_layer_sim_norm, best_acc_sim_norm*100);
+
+
+fprintf('\n--- CHEST X-RAY ---\n');
+
+fprintf('Unnormalized: %s - %.2f%%\n', ...
     best_layer_xray, best_acc_xray*100);
+
+fprintf('Normalized:   %s - %.2f%%\n', ...
+    best_layer_xray_norm, best_acc_xray_norm*100);

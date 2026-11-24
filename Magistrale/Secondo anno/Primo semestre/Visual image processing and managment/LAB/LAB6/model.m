@@ -1,6 +1,6 @@
 
 function [results, best_layer, best_acc] = model(net, layers, ...
-    imds_tr, labels_tr, imds_te, labels_te)
+    imds_tr, labels_tr, imds_te, labels_te, normalize)
 
 tic
 
@@ -43,12 +43,16 @@ for i = 1:length(layers)
     fprintf('Test extraction time: %.2f seconds\n', toc);
 
     %% L2 NORMALIZATION
-
-    norm_tr = vecnorm(feat_tr, 2, 2);
-    norm_te = vecnorm(feat_te, 2, 2);
-
-    feat_tr = feat_tr ./ max(norm_tr, eps);
-    feat_te = feat_te ./ max(norm_te, eps);
+    if normalize
+        disp("Run made with normilized feature");
+        norm_tr = vecnorm(feat_tr, 2, 2);
+        norm_te = vecnorm(feat_te, 2, 2);
+    
+        feat_tr = feat_tr ./ max(norm_tr, eps);
+        feat_te = feat_te ./ max(norm_te, eps);
+    else
+        disp("Run made with unnormilized feature");
+    end
 
     %% 1-NN CLASSIFICATION
 
