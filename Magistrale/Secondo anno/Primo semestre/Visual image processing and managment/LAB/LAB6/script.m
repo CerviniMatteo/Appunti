@@ -44,11 +44,13 @@ fprintf('\n========== SIMPLICITYDB ==========\n');
 
 % Unnormalized features
 [results_sim, best_layer_sim, best_acc_sim] = model( ...
-    net, layers, imds_tr, labels_tr, imds_te, labels_te, false);
+    net, layers, imds_tr, labels_tr, imds_te, labels_te, ...
+    false, 'SimplicityDB');
 
 % Normalized features
 [results_sim_norm, best_layer_sim_norm, best_acc_sim_norm] = model( ...
-    net, layers, imds_tr, labels_tr, imds_te, labels_te, true);
+    net, layers, imds_tr, labels_tr, imds_te, labels_te, ...
+    true, 'SimplicityDB');
 
 
 %% CHEST X-RAY
@@ -72,11 +74,13 @@ fprintf('\n========== CHEST X-RAY ==========\n');
 
 % Unnormalized features
 [results_xray, best_layer_xray, best_acc_xray] = model( ...
-    net, layers, imds_tr, labels_tr, imds_te, labels_te, false);
+    net, layers, imds_tr, labels_tr, imds_te, labels_te, ...
+    false, 'Chest X-Ray');
 
 % Normalized features
 [results_xray_norm, best_layer_xray_norm, best_acc_xray_norm] = model( ...
-    net, layers, imds_tr, labels_tr, imds_te, labels_te, true);
+    net, layers, imds_tr, labels_tr, imds_te, labels_te, ...
+    true, 'Chest X-Ray');
 
 
 %% FINAL COMPARISON

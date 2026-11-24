@@ -1,6 +1,6 @@
 
 function [results, best_layer, best_acc] = model(net, layers, ...
-    imds_tr, labels_tr, imds_te, labels_te, normalize)
+    imds_tr, labels_tr, imds_te, labels_te, normalize, dataset_name)
 
 tic
 
@@ -11,12 +11,22 @@ best_layer = '';
 
 results = zeros(length(layers), 1);
 
+%% OUTPUT DIRECTORY
+
+outdir = 'output';
+
+if ~exist(outdir, 'dir')
+    mkdir(outdir);
+end
+
 %% IMAGE PREPROCESSING
 
 preprocess = @(im) preprocessImage(im, sz);
 
 imds_tr.ReadFcn = preprocess;
 imds_te.ReadFcn = preprocess;
+
+%% FEATURE EXTRACTION AND CLASSIFICATION
 
 for i = 1:length(layers)
 
@@ -43,15 +53,21 @@ for i = 1:length(layers)
     fprintf('Test extraction time: %.2f seconds\n', toc);
 
     %% L2 NORMALIZATION
+
     if normalize
-        disp("Run made with normilized feature");
+
+        disp("Run made with normalized features");
+
         norm_tr = vecnorm(feat_tr, 2, 2);
         norm_te = vecnorm(feat_te, 2, 2);
-    
+
         feat_tr = feat_tr ./ max(norm_tr, eps);
         feat_te = feat_te ./ max(norm_te, eps);
+
     else
-        disp("Run made with unnormilized feature");
+
+        disp("Run made with unnormalized features");
+
     end
 
     %% 1-NN CLASSIFICATION
@@ -85,11 +101,13 @@ end
 %% FINAL RESULTS
 
 fprintf('\n====================================\n');
-fprintf('FINAL RESULTS\n');
+fprintf('FINAL RESULTS - %s\n', dataset_name);
 fprintf('====================================\n');
 
 for i = 1:length(layers)
+
     fprintf('%s: %.2f%%\n', layers{i}, results(i)*100);
+
 end
 
 fprintf('\nBest layer: %s\n', best_layer);
@@ -99,14 +117,38 @@ fprintf('\nTotal execution time: %.2f seconds\n', toc);
 
 %% ACCURACY COMPARISON
 
-figure;
+if normalize
+    norm_label = 'Normalized';
+else
+    norm_label = 'Unnormalized';
+end
+
+figure('Name', sprintf('%s - %s', dataset_name, norm_label), ...
+    'NumberTitle', 'off');
+
 bar(results*100);
 
-set(gca, 'XTickLabel', layers);
+set(gca, 'XTick', 1:length(layers), 'XTickLabel', layers);
+
 xlabel('AlexNet layer');
 ylabel('Accuracy (%)');
-title('1-NN Classification using AlexNet Features');
+
+title(sprintf('%s - %s Features', dataset_name, norm_label));
+
+subtitle('1-NN Classification using AlexNet');
+
 grid on;
+
+ylim([0 100]);
+
+%% SAVE FIGURE
+
+filename = sprintf('%s_%s.png', ...
+    strrep(dataset_name, ' ', '_'), norm_label);
+
+saveas(gcf, fullfile(outdir, filename));
+
+fprintf('\nFigure saved: %s\n', fullfile(outdir, filename));
 
 end
 
