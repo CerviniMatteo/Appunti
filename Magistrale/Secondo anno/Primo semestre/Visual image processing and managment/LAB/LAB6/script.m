@@ -2,7 +2,7 @@
 
 net = alexnet;
 
-layers = {'fc6', 'fc7', 'fc8'};
+layers = {'conv2', 'conv5', 'fc7'};
 
 
 %% SIMPLICITYDB

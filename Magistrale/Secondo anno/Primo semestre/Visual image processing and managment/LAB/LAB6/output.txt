@@ -296,3 +296,164 @@ Normalized:   fc7 - 92.67%
 --- CHEST X-RAY ---
 Unnormalized: fc6 - 82.69%
 Normalized:   fc6 - 83.33%
+
+========== SIMPLICITYDB ==========
+
+Extracting features from layer conv2
+Training extraction time: 20.18 seconds
+Test extraction time: 7.66 seconds
+Run made with unnormalized features
+
+Accuracy using conv2: 0.5800 (58.00%)
+
+Extracting features from layer conv5
+Training extraction time: 24.95 seconds
+Test extraction time: 10.61 seconds
+Run made with unnormalized features
+
+Accuracy using conv5: 0.6767 (67.67%)
+
+Extracting features from layer fc7
+Training extraction time: 25.50 seconds
+Test extraction time: 11.33 seconds
+Run made with unnormalized features
+
+Accuracy using fc7: 0.9067 (90.67%)
+
+====================================
+FINAL RESULTS - SimplicityDB
+====================================
+conv2: 58.00%
+conv5: 67.67%
+fc7: 90.67%
+
+Best layer: fc7
+Best accuracy: 90.67%
+
+Total execution time: 11.46 seconds
+[Warning: Graphics acceleration hardware is unavailable. Graphics quality and performance might be diminished. See <a href="https://www.mathworks.com/support/requirements/matlab-system-requirements.html">MATLAB System Requirements</a>.] 
+[> In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('print', '/usr/local/MATLAB/R2026b/toolbox/matlab/graphics/export/print.m', 6)" style="font-weight:bold">print</a> (<a href="matlab: opentoline('/usr/local/MATLAB/R2026b/toolbox/matlab/graphics/export/print.m',6,0)">line 6</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('saveas', '/usr/local/MATLAB/R2026b/toolbox/matlab/general/saveas.m', 140)" style="font-weight:bold">saveas</a> (<a href="matlab: opentoline('/usr/local/MATLAB/R2026b/toolbox/matlab/general/saveas.m',140,0)">line 140</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('model', '/home/teo/Documents/Appunti/Magistrale/Secondo anno/Primo semestre/Visual image processing and managment/LAB/LAB6/model.m', 149)" style="font-weight:bold">model</a> (<a href="matlab: opentoline('/home/teo/Documents/Appunti/Magistrale/Secondo anno/Primo semestre/Visual image processing and managment/LAB/LAB6/model.m',149,0)">line 149</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('script', '/home/teo/Documents/Appunti/Magistrale/Secondo anno/Primo semestre/Visual image processing and managment/LAB/LAB6/script.m', 47)" style="font-weight:bold">script</a> (<a href="matlab: opentoline('/home/teo/Documents/Appunti/Magistrale/Secondo anno/Primo semestre/Visual image processing and managment/LAB/LAB6/script.m',47,0)">line 47</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('run', '/usr/local/MATLAB/R2026b/toolbox/matlab/lang/run.m', 100)" style="font-weight:bold">run</a> (<a href="matlab: opentoline('/usr/local/MATLAB/R2026b/toolbox/matlab/lang/run.m',100,0)">line 100</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('read_terminal', '/home/teo/Documents/Appunti/Magistrale/Secondo anno/Primo semestre/Visual image processing and managment/LAB/LAB6/read_terminal.m', 10)" style="font-weight:bold">read_terminal</a> (<a href="matlab: opentoline('/home/teo/Documents/Appunti/Magistrale/Secondo anno/Primo semestre/Visual image processing and managment/LAB/LAB6/read_terminal.m',10,0)">line 10</a>)] 
+
+Figure saved: output/SimplicityDB_Unnormalized.png
+
+Extracting features from layer conv2
+Training extraction time: 16.14 seconds
+Test extraction time: 6.92 seconds
+Run made with normalized features
+
+Accuracy using conv2: 0.6800 (68.00%)
+
+Extracting features from layer conv5
+Training extraction time: 24.68 seconds
+Test extraction time: 10.26 seconds
+Run made with normalized features
+
+Accuracy using conv5: 0.7600 (76.00%)
+
+Extracting features from layer fc7
+Training extraction time: 25.57 seconds
+Test extraction time: 11.19 seconds
+Run made with normalized features
+
+Accuracy using fc7: 0.9267 (92.67%)
+
+====================================
+FINAL RESULTS - SimplicityDB
+====================================
+conv2: 68.00%
+conv5: 76.00%
+fc7: 92.67%
+
+Best layer: fc7
+Best accuracy: 92.67%
+
+Total execution time: 11.36 seconds
+
+Figure saved: output/SimplicityDB_Normalized.png
+
+========== CHEST X-RAY ==========
+
+Extracting features from layer conv2
+Training extraction time: 263.57 seconds
+Test extraction time: 29.66 seconds
+Run made with unnormalized features
+
+Accuracy using conv2: 0.8157 (81.57%)
+
+Extracting features from layer conv5
+Training extraction time: 336.26 seconds
+Test extraction time: 38.31 seconds
+Run made with unnormalized features
+
+Accuracy using conv5: 0.8397 (83.97%)
+
+Extracting features from layer fc7
+Training extraction time: 312.40 seconds
+Test extraction time: 37.68 seconds
+Run made with unnormalized features
+
+Accuracy using fc7: 0.8173 (81.73%)
+
+====================================
+FINAL RESULTS - Chest X-Ray
+====================================
+conv2: 81.57%
+conv5: 83.97%
+fc7: 81.73%
+
+Best layer: conv5
+Best accuracy: 83.97%
+
+Total execution time: 39.58 seconds
+
+Figure saved: output/Chest_X-Ray_Unnormalized.png
+
+Extracting features from layer conv2
+Training extraction time: 242.75 seconds
+Test extraction time: 29.30 seconds
+Run made with normalized features
+
+Accuracy using conv2: 0.8301 (83.01%)
+
+Extracting features from layer conv5
+Training extraction time: 2672.42 seconds
+Test extraction time: 39.64 seconds
+Run made with normalized features
+
+Accuracy using conv5: 0.8462 (84.62%)
+
+Extracting features from layer fc7
+Training extraction time: 338.85 seconds
+Test extraction time: 39.42 seconds
+Run made with normalized features
+
+Accuracy using fc7: 0.8317 (83.17%)
+
+====================================
+FINAL RESULTS - Chest X-Ray
+====================================
+conv2: 83.01%
+conv5: 84.62%
+fc7: 83.17%
+
+Best layer: conv5
+Best accuracy: 84.62%
+
+Total execution time: 41.36 seconds
+
+Figure saved: output/Chest_X-Ray_Normalized.png
+
+========== FINAL COMPARISON ==========
+
+--- SIMPLICITYDB ---
+Unnormalized: fc7 - 90.67%
+Normalized:   fc7 - 92.67%
+
+--- CHEST X-RAY ---
+Unnormalized: conv5 - 83.97%
+Normalized:   conv5 - 84.62%
