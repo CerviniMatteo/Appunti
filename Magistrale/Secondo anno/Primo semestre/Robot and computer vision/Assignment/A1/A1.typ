@@ -39,15 +39,15 @@ where $x_R_(t-1)$ and $y_R_(t-1)$ represent the position in the global reference
 
 ==== Translation in the Robot Reference Frame
 
-The first step is to translate the robot's position from the previous pose at time $t-1$ to an intermediate position, using a translation along the local $x$-axis.
+The first step is to translate the robot's position from the previous pose at time $t-1$ to an intermediate position, using a translation along the local $y$-axis.
 
 The translation distance is $d + b/2$. Therefore, the corresponding homogeneous transformation is:
 
 $
   T_("CIR"_(t-1))^(R_(t-1)) =
   mat(delim: "[",
-    1, quad 0, quad d + b/2;
-    0, quad 1, quad 0;
+    1, quad 0, quad 0;
+    0, quad 1, quad d + b/2;
     0, quad 0, quad 1
   )
 $
@@ -63,8 +63,8 @@ In explicit form:
 
 $ mat(delim: "[", x_"CIR"_(t-1); y_"CIR"_(t-1); 1) =
   mat(delim: "[",
-    1, 0, d + b/2;
-    0, 1, 0;
+    1, 0, 0;
+    0, 1, d + b/2;
     0, 0, 1
   ) mat(delim: "[", x_R_(t-1); y_R_(t-1); 1) 
 $
@@ -104,15 +104,15 @@ $
 
 ==== Final Translation
 
-Finally, we translate the robot back along the local $x$-axis, using the inverse of the initial translation.
+Finally, we translate the robot back along the local $y$-axis, using the inverse of the initial translation.
 
 The corresponding transformation is:
 
 $
   T_(R_t)^("CIR"_ t) =
   mat(delim: "[",
-    1, 0, -(d + b/2);
-    0, 1, 0;
+    1, 0, 0;
+    0, 1, -(d + b/2);
     0, 0, 1
   )
 $
@@ -155,28 +155,28 @@ $
   mat(delim: "[", x_R_t; y_R_t; 1) =
     cases(
       mat(delim: "[",
-        1, 0, -(d + b/2);
-        0, 1, 0;
+        1, 0, 0;
+        0, 1, -(d + b/2);
         0, 0, 1
     )
     mat(delim:"[", cos(theta.alt), -sin(theta.alt), 0; sin(theta.alt), cos(theta.alt), 0; 0, 0, 1) 
     mat(delim: "[",
-      1, 0, (d + b/2);
-      0, 1, 0;
+      1, 0, 0;
+      0, 1, (d + b/2);
       0, 0, 1
     )
     mat(delim: "[", x_R_(t-1); y_R_(t-1); 1) quad quad "if" quad theta.alt > 0
     ,
     mat(delim: "[",
-      1, 0, -(d + b/2);
-      0, 1, 0;
+      1, 0, 0;
+      0, 1, -(d + b/2);
       0, 0, 1
     )
     mat(delim:"[", cos(theta.alt), sin(theta.alt), 0; - sin(theta.alt), cos(theta.alt), 0; 0, 0, 1) 
 
     mat(delim: "[",
-      1, 0, (d + b/2);
-      0, 1, 0;
+      1, 0, 0;
+      0, 1, (d + b/2);
       0, 0, 1
     )
     mat(delim: "[", x_R_(t-1); y_R_(t-1); 1) quad quad "if" quad theta.alt < 0
@@ -190,25 +190,25 @@ $
   mat(delim: "[", x_R_t; y_R_t; 1) =
     cases(
       mat(delim: "[",
-        cos(theta.alt) , -sin(theta.alt), -(d + b/2);
-        sin(theta.alt), cos(theta.alt), 0;
+        cos(theta.alt) , -sin(theta.alt), 0;
+        sin(theta.alt), cos(theta.alt), -(d + b/2);
         0, 0, 1
     ) 
       mat(delim: "[",
-      1, 0, (d + b/2);
-      0, 1, 0;
+      1, 0, 0;
+      0, 1, (d + b/2);
       0, 0, 1
     )
     mat(delim: "[", x_R_(t-1); y_R_(t-1); 1)quad quad "if" quad theta.alt > 0
     ,
     mat(delim: "[",
-        cos(theta.alt) , sin(theta.alt), -(d + b/2);
-        -sin(theta.alt), cos(theta.alt), 0;
+        cos(theta.alt) , sin(theta.alt), 0;
+        -sin(theta.alt), cos(theta.alt), -(d + b/2);
         0, 0, 1
     )
     mat(delim: "[",
-      1, 0, (d + b/2);
-      0, 1, 0;
+      1, 0, 0;
+      0, 1, (d + b/2);
       0, 0, 1
     )
     mat(delim: "[", x_R_(t-1); y_R_(t-1); 1) quad quad "if" quad theta.alt < 0
@@ -225,15 +225,15 @@ $
   mat(delim: "[", x_R_t; y_R_t; 1) =
     cases(
       mat(delim: "[",
-        cos(theta.alt) , -sin(theta.alt), (d + b/2)(cos(theta.alt) - 1);
-        sin(theta.alt), cos(theta.alt), (d + b/2)sin(theta.alt);
+        cos(theta.alt) , -sin(theta.alt), -(d + b/2)sin(theta.alt);
+        sin(theta.alt), cos(theta.alt), (d + b/2)(cos(theta.alt) - 1);
         0, 0, 1
       )
     mat(delim: "[", x_R_(t-1); y_R_(t-1); 1)quad quad "if" quad theta.alt > 0
     ,
     mat(delim: "[",
-        cos(theta.alt) , sin(theta.alt), (d + b/2)(cos(theta.alt) - 1);
-        -sin(theta.alt), cos(theta.alt), - (d + b/2)sin(theta.alt);
+        cos(theta.alt) , sin(theta.alt), (d + b/2)sin(theta.alt);
+        -sin(theta.alt), cos(theta.alt), (d + b/2)(cos(theta.alt)-1);
         0, 0, 1
       )
     mat(delim: "[", x_R_(t-1); y_R_(t-1); 1) quad quad "if" quad theta.alt < 0
