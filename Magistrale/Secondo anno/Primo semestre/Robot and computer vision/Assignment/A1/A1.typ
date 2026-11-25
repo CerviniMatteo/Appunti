@@ -71,9 +71,16 @@ $   "CIR"_(t-1) =
     1, 0, 0;
     0, 1, d + b/2;
     0, 0, 1
-  ) 
+  )
 $
 
+Doing the matrix multiplication, we obtain the intermediate position in explicit form:
+$
+ bold("CIR")_(t-1) =
+  mat(delim: "[", cos(alpha)_(t-1), sin(alpha)_(t-1), X_(t-1) + (d + b/2) Y_(t-1); 
+                  - sin(alpha)_(t-1), cos(alpha)_(t-1), (d + b/2) cos(alpha)_(t-1) + Y_(t-1);
+                  0, 0, 1)
+$
 === Rotation
 
 Once the intermediate position has been obtained, we can compute the new orientation by applying the angular displacement $theta.alt$ through a rotation matrix.
@@ -97,8 +104,23 @@ in explicit form:
 
 $
   bold("CIR")_t =
+  mat(delim: "[", cos(alpha)_(t-1), sin(alpha)_(t-1), X_(t-1) + (d + b/2) Y_(t-1); 
+                  - sin(alpha)_(t-1), cos(alpha)_(t-1), (d + b/2) cos(alpha)_(t-1) + Y_(t-1);
+                  0, 0, 1)
     mat(delim:"[", cos(theta.alt), sin(theta.alt), 0; - sin(theta.alt), cos(theta.alt), 0; 0, 0, 1) 
 $
+
+Doing the matrix multiplication, we obtain the intermediate position in explicit form:
+
+#align(center,
+  block[
+    #set text(size: 0.7em)
+  $
+    bold("CIR")_t =
+    mat(delim: "[", cos(alpha)_(t-1) cos(theta.alt) - sin(alpha)_(t-1) sin(theta.alt), cos(alpha)_(t-1) sin(theta.alt) + sin(alpha)_(t-1) cos(theta.alt), X_(t-1) + (d + b/2) Y_(t-1);  -sin(alpha)_(t-1) cos(theta.alt) - cos(alpha)_(t-1) sin(theta.alt), -sin(alpha)_(t-1) sin(theta.alt) + cos(alpha)_(t-1) cos(theta.alt), (d + b/2) cos(alpha)_(t-1) + Y_(t-1);
+                    0, 0, 1)
+  $
+])
 
 === Final Translation
 
@@ -108,6 +130,7 @@ The corresponding transformation is:
 
 $
   bold(T)_(R_t)^("CIR"_ t) =
+  
   mat(delim: "[",
     1, 0, 0;
     0, 1, -(d + b/2);
@@ -123,15 +146,40 @@ $
 $
 
 In explicit form:
+#align(center,
+  block[
+    #set text(size: 0.7em)
+  $
+    bold(R)_t = 
+    mat(delim: "[", cos(alpha)_(t-1) cos(theta.alt) - sin(alpha)_(t-1) sin(theta.alt), cos(alpha)_(t-1) sin(theta.alt) + sin(alpha)_(t-1) cos(theta.alt), X_(t-1) + (d + b/2) Y_(t-1);  -sin(alpha)_(t-1) cos(theta.alt) - cos(alpha)_(t-1) sin(theta.alt), -sin(alpha)_(t-1) sin(theta.alt) + cos(alpha)_(t-1) cos(theta.alt), (d + b/2) cos(alpha)_(t-1) + Y_(t-1);
+                    0, 0, 1)
+    mat(delim: "[",
+      1, 0, 0;
+      0, 1, -(d + b/2);
+      0, 0, 1
+    )
+  $
+  ]
+)
 
-$
-  bold(R)_t =
-  mat(delim: "[",
-    1, 0, 0;
-    0, 1, -(d + b/2);
-    0, 0, 1
-  )
-$
+Doing the matrix multiplication, we obtain the intermediate position in explicit form:
+#align(center,
+  block[
+    #set text(size: 0.5em)
+    
+  $
+    bold(R)_t =
+    mat(delim: "[",
+      cos(alpha)_(t-1) cos(theta.alt) - sin(alpha)_(t-1) sin(theta.alt),
+      cos(alpha)_(t-1) sin(theta.alt) + sin(alpha)_(t-1) cos(theta.alt),
+      X_(t-1) + (d + b/2) Y_(t-1) - (d + b/2)(cos(alpha)_(t-1) sin(theta.alt) + sin(alpha)_(t-1) cos(theta.alt));
+      -sin(alpha)_(t-1) cos(theta.alt) - cos(alpha)_(t-1) sin(theta.alt),
+      -sin(alpha)_(t-1) sin(theta.alt) + cos(alpha)_(t-1) cos(theta.alt),
+      (d + b/2) cos(alpha)_(t-1) + Y_(t-1) - (d + b/2)(-sin(alpha)_(t-1) sin(theta.alt) + cos(alpha)_(t-1) cos(theta.alt));
+      0, 0, 1
+    ) $
+  ]
+)
 
 == Computing the Elementary Transformations
 
