@@ -194,4 +194,30 @@ $ T_(R_t)^W = cases(
     0,                 0,                1
   ) &"if" theta.alt = 0
 ) $
+
+== Extracting the Robot Pose from the Transformation Matrix
+
+Computed the transformation matrix $bold(T)^W_R_t$, we can extract the robot's pose at time $t$ by reading the translation and rotation components from the matrix:
+
+#align(center)[
+  #rect(
+    inset: 8pt,
+    stroke: 0.8pt,
+    radius: 3pt,
+$ alpha_t = alpha_(t-1) + theta.alt  \
+ 
+mat(delim: "[", X_t; Y_t) = cases(
+    
+    mat(delim: "[",
+      X_t = X_(t-1) + (d + b/2) [sin(alpha_(t-1) + theta.alt) - sin(alpha_(t-1))];
+    Y_t = Y_(t-1) - (d + b/2) [cos(alpha_(t-1) + theta.alt) - cos(alpha_(t-1))];
+  ) &"if" theta.alt != 0,
+    mat(delim: "[",
+      X_t = X_(t-1) + s cos(alpha_(t-1));
+    Y_t = Y_(t-1) + s sin(alpha_(t-1));
+  ) &"if" theta.alt = 0
+)
+$
+)]
+
 = Parametric Bayes Filtering
