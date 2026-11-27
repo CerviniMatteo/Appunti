@@ -1,6 +1,35 @@
 #import "@preview/scholia:0.1.0": *
-#import "@preview/cetz:0.3.2"
+#import "@preview/cetz:0.3.4"
+#import "@preview/cetz:0.3.4": canvas
 
+#align(center)[
+  #canvas({
+    import cetz.draw: *
+
+    // Axes
+    line((-4.5, 0), (4.5, 0), mark: (end: ">"))
+    line((0, -0.5), (0, 4.5), mark: (end: ">"))
+
+    // Axis labels
+    content((4.6, 0), [$z$], anchor: "west")
+    content((0, 4.6), [$f(z)$], anchor: "south")
+
+    // ReLU negative branch
+    line((-4, 0), (0, 0), stroke: (paint: rgb("#7A4E9D"), thickness: 2pt))
+
+    // ReLU positive branch
+    line((0, 0), (4, 4), stroke: (paint: rgb("#7A4E9D"), thickness: 2pt))
+
+    // Origin
+    content((-0.15, -0.25), [$0$])
+
+    // Labels
+    content((-2.5, 0.3), [$f(z)=0$])
+    content((2.3, 2.8), [$f(z)=z$])
+  })
+
+  $ "ReLU"(z) = max(0, z) $
+]
 = Feed-Forward Neural Networks
 
 #let flow-box(title, formula, fill-color, text-color: white) = box(
@@ -2211,4 +2240,687 @@ The complete workflow for designing and optimizing neural network outputs follow
   - *The loss sets the statistic:* Squared error converges to the *mean*, whereas absolute error converges to the *median* (e.g., on data $1, 1, 2, 2, 14$, squared error predicts $4$ while absolute error predicts $2$).
   - *Match unit and loss:* Always pair sigmoid or softmax units with cross-entropy so the gradient simplifies to $hat(y) - y$, staying strong when predictions are wrong. Using squared error causes gradients to vanish upon saturation.
   - *Compute safely:* Always compute losses directly *"with logits"* rather than taking the logarithm of raw probabilities that might underflow to $0$, and shift softmax inputs by subtracting $"max"_i z_i$ to prevent numerical overflow.
+]
+
+== Hidden Layer Design and Activation Functions
+
+These represent the two main overarching objectives of the
+lecture on neural network architecture:
+
+#grid(
+  columns: (1fr, 1fr),
+  gutter: 10pt,
+  [
+    #yourturn[
+    Which activation function should the hidden units use?"
+    #line(length: 17em, stroke: palettes.light.eg)
+    The choice of activation function depends on several factors:
+
+    - *Network depth:* deeper networks require activation functions
+      that allow gradients to propagate effectively.
+    - *Data distribution:* the input distribution influences the
+      activation values and the risk of neuron saturation.
+    - *Learning dynamics:* activation functions should provide
+      suitable gradients to ensure effective training.
+
+    For example, ReLU is often preferred over sigmoid in deep
+    networks because it does not saturate for positive inputs.
+  ]
+  ],
+  [
+    #yourturn[
+    How many layers and how many units should the network have?
+    #line(length: 17em, stroke: palettes.light.eg)
+    The choice of activation function depends on several factors:
+      The network architecture should be selected according to:
+
+      - *Problem complexity:* more complex tasks may require greater
+        representational capacity.
+      - *Training data:* the number and distribution of available
+        samples influence the appropriate network size.
+      - *Overfitting:* excessively large networks may memorize the
+        training data instead of generalizing.
+      - *Gradient propagation:* network depth and activation
+        functions must be chosen to avoid vanishing gradients.
+
+      The final architecture should provide sufficient
+      representational capacity while maintaining stable training
+      and good generalization.
+    ]
+  ],
+)
+
+These questions refer to the introductory exercise on signal
+propagation through a chain of ten sigmoid activation functions,
+highlighting the *vanishing gradient problem*.
+
+#example[Maximum Sigmoid Derivative][
+  The sigmoid activation function is defined as:
+
+  $
+    sigma(z) = 1 / (1 + e^(-z))
+  $
+
+  Its derivative is:
+
+  $
+    sigma'(z) = sigma(z)(1 - sigma(z))
+  $
+
+  Since the maximum of $x(1-x)$ over $x in [0,1]$
+  occurs at $x = 0.5$, the largest possible derivative is:
+
+  $
+    sigma'(0) = 0.5 (1 - 0.5) = 0.25
+  $
+]
+
+#theorem[Maximum Gradient Product][
+  Consider a chain of ten sigmoid activation functions.
+  Since each derivative is bounded by $0.25$, their product
+  cannot exceed:
+
+  $
+    product_(i=1)^10 sigma'(z_i)
+    <= (0.25)^10
+    approx 9.54 dot 10^(-7)
+  $
+
+  Therefore, even under the most favorable conditions,
+  the gradient is reduced to an extremely small value.
+]
+
+#definition[Vanishing Gradient Problem][
+  During backpropagation, gradients are propagated backwards
+  through the network by repeatedly applying the chain rule.
+
+  When sigmoid activation functions are stacked across
+  multiple layers, their derivatives are multiplied together,
+  causing the gradient to decrease exponentially.
+
+  Consequently, the gradient reaching the first layer
+  becomes extremely small, resulting in:
+
+  - Almost zero updates to the weights of early layers.
+  - Very slow learning in the first layers.
+  - Difficulty learning useful low-level features.
+]
+
+#note[
+  *Key intuition*
+
+  The deeper the network, the more derivatives are multiplied
+  during backpropagation. If these derivatives are consistently
+  smaller than one, the gradient can become vanishingly small
+  before reaching the earliest layers.
+
+  This is one of the main motivations for using alternative
+  activation functions, such as ReLU, in deep neural networks.
+]
+
+== Choosing the Hidden Unit
+
+Every hidden unit performs a two-step computation: an *affine pre-activation* followed by a point-wise *non-linear activation*. Since units share the same linear structure, they differ *only* in the choice of $g$:
+$ z = bold(w)^top bold(x) + b quad arrow.r.long quad h = g(z) $
+
+
+#definition[Desiderata for the Activation Function $g$][
+  For a deep network to train effectively and express complex functions, $g$ should satisfy three properties:
+  + *Non-linearity:* Without non-linearity, composing multiple layers collapses into a single affine transformation (e.g., failing on non-linearly separable tasks like XOR).
+  + *Non-zero gradient ($g'(z) != 0$):* Because gradient-based optimization updates weights via $g'(z)$, the slope must remain non-zero across the typical domain of $z$ to prevent vanishing gradients.
+  + *Computational efficiency:* Evaluated millions of times across forward and backward passes, requiring fast, low-overhead operations.
+] <def:activation-desiderata>
+
+#remark[
+  *Model Selection Rule:* Determining which $g$ works best analytically is rarely possible. In practice, test a small set of standard candidates and compare their performance on the *validation set*.
+]
+
+#example[Modern Default: Rectified Linear Unit (ReLU)][
+  The standard default activation for modern deep architectures is defined as:
+  
+    $ "ReLU"(z) = max(0, z) $
+  #align(center)[
+    #canvas({
+      import cetz.draw: *
+
+      // Axes
+      line((-4.5, 0), (4.5, 0), mark: (end: ">"))
+      line((0, -0.5), (0, 4.5), mark: (end: ">"))
+
+      // Axis labels
+      content((4.6, 0), [$z$], anchor: "west")
+      content((0, 4.6), [$f(z)$], anchor: "south")
+
+      // ReLU negative branch
+      line((-4, 0), (0, 0), stroke: (paint: palettes.light.eg, thickness: 2pt))
+
+      // ReLU positive branch
+      line((0, 0), (4, 4), stroke: (paint: palettes.light.eg, thickness: 2pt))
+
+      // Origin
+      content((-0.15, -0.25), [$0$])
+
+      // Labels
+      content((-2.5, 0.3), [$f(z)=0$])
+      content((1.8, 2.8), [$f(z)=z$])
+    })
+  ]
+]
+
+#figure(
+  image("../images/2/22.png", width: 100%),
+  caption: [Diffferent types of activation functions and their derivatives.]
+)
+
+
+#example[Numerical Comparison ($z = -0.15$)][
+  
+#grid(
+  columns: (auto, auto),
+  gutter: 1.5em,
+  align: horizon,
+  [
+    Consider a single hidden unit with:
+    - inputs: $bold(x) = (0.1, 0.4)^top$
+    - weights: $bold(w) = (0.5, -0.5)^top$
+    - bias: $b = 0$
+
+    $ z = (0.5)(0.1) + (-0.5)(0.4) = -0.15 $
+  ],
+  [ #figure(
+      image("../images/2/23.png", width: 100%)
+    )
+  ],
+  [
+   
+  ]
+)
+ #align(center)[
+      #table(
+        columns: 3,
+        stroke: none,
+        align: (left, center, center),
+        table.hline(),
+        [*Metric*], [*Sigmoid $sigma(z)$*], [*Hyperbolic Tangent $tanh(z)$*],
+        table.hline(),
+        [Output $g(z)$], [$0.463$], [$-0.149$],
+        [Slope $g'(z)$], [$0.249$], [*$0.978$*],
+        table.hline(),
+      )
+    ]
+  - *Stronger gradient flow:* Near $z = 0$, $tanh$ propagates a gradient roughly *4 times larger* than sigmoid, since $tanh'(0) = 1$ whereas $sigma'(0) = 1/4$.
+  - *Zero-centered output:* For small $z$, $tanh(z) approx 0$, whereas $sigma(z) approx 0.5$ (strictly positive).
+]
+
+#remark[
+  *Geometric Equivalence:* $tanh$ is simply a rescaled and shifted version of the logistic sigmoid:
+  $ tanh(z) = 2 sigma(2z) - 1 $
+  Stretching the codomain from $(0, 1)$ to $(-1, 1)$ increases the maximum slope by a factor of $4$ while preserving the identical S-shaped curve.
+]
+
+#note[
+  *Non-Zero Centered Outputs (Sigmoid):* Because $sigma(z) > 0$ for all $z$, every activation $h_j$ fed into the next layer is strictly positive. Since the gradient with respect to incoming weights is
+  $ frac(partial J, partial w_j) = delta dot h_j $
+  all weight updates for a given unit share the exact same sign ($"sign"(delta)$). Consequently, weights can only increase together or decrease together, forcing optimization along an inefficient *zig-zag path*.
+]
+
+#remark[
+  *Where Sigmoids Remain Useful:* Despite these drawbacks in deep hidden layers, $sigma$ and $tanh$ remain standard choices for *output layers* (e.g., modeling probabilities in binary classification) and as *gating mechanisms* in recurrent architectures (LSTM, GRU).
+]
+
+== Vanishing Gradients
+
+#theorem[Exponential Gradient Decay in Deep Sigmoid Networks][
+  Consider an $L$-layer scalar network defined by $h_l = g(z_l)$, $z_l = w_l h_(l-1) + b_l$, and $h_0 = x$. By the chain rule, since $partial h_l / partial h_(l-1) = g'(z_l) w_l$, the gradient at the first layer is:
+  $ frac(partial J, partial w_1) = frac(partial J, partial h_L) dot g'(z_L) w_L dots.c g'(z_2) w_2 dot g'(z_1) x $
+  Because $sigma'(z_l) <= 1/4$ for all $z_l$, if weights have magnitude $|w_l| approx 1$, the multiplicative factor across $L = 10$ layers is bounded by:
+  $ (1/4)^(10) approx 9.5 times 10^(-7) $
+] <thm:vanishing-gradients>
+
+#remark[
+  *Consequence & Comparison with ReLU:*
+  - *Sigmoid ($L = 10$):* The earliest layer receives a gradient signal roughly *one million times weaker* than the final layer, causing learning to stall in deep networks.
+  - *ReLU:* On active units ($z_l > 0$), $g'(z_l) = 1$, so the product factor remains $1^L = 1$ regardless of depth (generalizing from scalars to Jacobian matrices in multi-unit layers).
+]
+
+== Rectified Linear Units (ReLU)
+
+#definition[Rectified Linear Unit][
+  The ReLU activation and its derivative are defined piecewise as:
+  $ g(z) = max(0, z), quad g'(z) = cases(1 & "if" z > 0, 0 & "if" z < 0) $
+
+    #align(center)[
+    #canvas({
+      import cetz.draw: *
+
+      // Axes
+      line((-4.5, 0), (4.5, 0), mark: (end: ">"))
+      line((0, -0.5), (0, 4.5), mark: (end: ">"))
+
+      // Axis labels
+      content((4.6, 0), [$z$], anchor: "west")
+      content((0, 4.6), [$f(z)$], anchor: "south")
+
+      // ReLU negative branch
+      line((-4, 0), (0, 0), stroke: (paint: palettes.light.def, thickness: 2pt))
+
+      // ReLU positive branch
+      line((0, 0), (4, 4), stroke: (paint: palettes.light.def, thickness: 2pt))
+
+      // Origin
+      content((-0.15, -0.25), [$0$])
+
+      // Labels
+      content((-2.5, 0.3), [$f(z)=0$])
+      content((1.8, 2.8), [$f(z)=z$])
+    })
+    ]
+
+] <def:relu>
+
+#note[
+  *Key Advantages of ReLU:*
+  - *Unattenuated gradient flow ($g'(z) = 1$ for $z > 0$):* Active units pass the error signal backward without attenuation, preventing saturation on the positive half-line.
+  - *Sparsity and computational efficiency:* Negative pre-activations map to exact zeros, yielding sparse representations (roughly half of the units are inactive for typical inputs) at negligible computational cost.
+]
+
+#remark[
+  *Subgradients & Non-Differentiability at $z = 0$:* At the kink $z = 0$, the left derivative is $0$ and the right derivative is $1$. Deep learning frameworks simply return a subgradient (typically $0$). In practice, this has no adverse effect: in floating-point arithmetic $z$ is almost never identically $0$, and stochastic gradient descent does not require exact differentiability.
+]
+
+===  Dead ReLu Units
+
+#definition[Dead ReLU Unit][
+  If $z < 0$ across *every* training example in the dataset, a ReLU unit outputs $0$ identically. Because $g'(z) = 0$ for all inputs, its gradient is permanently zero and its parameters *never update again*.
+] <def:dead-unit>
+
+#note[
+  *Causes & Remedies:*
+  - *Root causes:* Initializing biases to large negative values, or using an excessively large learning rate $eta$ where a single large gradient step pushes $b << 0$.
+  - *Practical remedies:* Initialize biases to a small positive constant (e.g., $b = 0.1$), use a smaller learning rate $eta$, or adopt *leaky variants* with a non-zero slope for $z < 0$.
+]
+
+#example[Diagnostic Check: ReLU Units on XOR Inputs][
+  Consider three ReLU units evaluated on the four binary inputs of XOR:
+  #align(center)[
+    #table(
+      columns: 5,
+      stroke: none,
+      align: (left, center, center, center, center),
+      table.hline(),
+      [*Unit Parameters*], [$(0, 0)$], [$(0, 1)$], [$(1, 0)$], [$(1, 1)$],
+      table.hline(),
+      [A: $bold(w) = (1, 1), quad b = 0$], [$0$], [$1$], [$1$], [$2$],
+      [B: $bold(w) = (1, -1), quad b = 0$], [$0$], [$-1$], [$1$], [$0$],
+      [C: $bold(w) = (-1, -1), quad b = -0.5$], [$-0.5$], [$-1.5$], [$-1.5$], [$-2.5$],
+      table.hline(),
+    )
+  ]
+  *Conclusion:* *Unit C* is dead—since $z < 0$ for every input, its gradient vanishes across the entire dataset and it can never learn.
+]
+
+=== Generalizations of the Rectifier
+
+#definition[Parametric Rectifier Family][
+  Generalizing ReLU introduces a non-zero slope $alpha$ for negative pre-activations:
+  $ g(z) = max(0, z) + alpha min(0, z) $
+  All members coincide with standard ReLU for $z > 0$ and differ only on $z < 0$.
+] <def:rectifier-family>
+
+#align(center)[
+  #table(
+    columns: 3,
+    stroke: none,
+    align: (left, center, left),
+    table.hline(),
+    [*Variant*], [*Slope $alpha$*], [*Key Property*],
+    table.hline(),
+    [Absolute Value], [$-1$], [$g(z) = |z|$; symmetric response for $plus.minus z$],
+    [Leaky ReLU], [$0.01$], [Small fixed leak prevents units from dying permanently],
+    [Parametric ReLU (PReLU)], [Learned], [The network learns the optimal negative slope $alpha$ from data],
+    table.hline(),
+  )
+]
+
+#remark[
+  *Softplus ($zeta(z) = log(1 + e^z)$):* A smooth, everywhere-differentiable approximation to ReLU (outside the piecewise-linear family). Although smoothness might appear theoretically desirable, *empirically Softplus performs worse* than ReLU in deep networks.
+]
+
+
+=== Maxout: Learning the Activation Itself
+
+#definition[Maxout Unit][
+  Unlike traditional activation functions, Maxout does not
+  use a predefined activation function. Instead, it computes
+  $k$ independent affine transformations and selects the
+  maximum output:
+
+  $
+    h(bold(x)) =
+    max_(j in {1, dots, k})
+    (bold(w)_j^top bold(x) + b_j)
+  $
+
+  The network learns the parameters of these transformations
+  during training, effectively learning the activation shape.
+]
+
+#example[Recovering Standard Activations ($k = 2$)][
+  By choosing suitable affine transformations, Maxout can
+  reproduce existing activation functions:
+
+  - $max(0, x) = "ReLU"(x)$
+  - $max(x, -x) = |x|$ (Absolute Value)
+  - $max(0.01x, x)$ (Leaky ReLU)
+]
+
+#note[
+  *Key intuition:* Maxout evaluates multiple linear
+  functions and selects the largest one. Unlike ReLU or
+  sigmoid, its activation shape is learned from data.
+]
+
+#remark[
+  *Parameter Overhead:* Each unit requires $k$ weight
+  vectors and $k$ biases instead of just one. This increases
+  computational cost and may require more training data
+  or stronger regularization.
+]
+
+
+=== Activations in Modern Architectures
+
+#note[
+  Modern Transformer architectures replace standard ReLU in their two-layer position-wise feedforward blocks with smooth, gated activations:
+  #align(center)[
+    #table(
+      columns: 3,
+      stroke: none,
+      align: (left, left, left),
+      table.hline(),
+      [*Activation*], [*Mathematical Definition*], [*Notable Architectures*],
+      table.hline(),
+      [GELU], [$z dot Phi(z)$], [BERT, GPT-2 / GPT-3, ViT],
+      [SiLU (Swish)], [$z dot sigma(z)$], [EfficientNet],
+      [SwiGLU], [$(bold(W)_a^top bold(x)) dot.o "SiLU"(bold(W)_b^top bold(x))$], [LLaMA, PaLM],
+      table.hline(),
+    )
+  ]
+  where $Phi(z) = P(Z <= z)$ for $Z tilde cal(N)(0, 1)$ is the standard normal cumulative distribution function (CDF).
+]
+
+=== GELU: A ReLU with a Probabilistic Soft Gate
+
+#definition[Gaussian Error Linear Unit (GELU)][
+  Whereas ReLU applies a deterministic *hard gate* $bb(1)[z > 0] in {0, 1}$, GELU weights the input $z$ by a smooth *probabilistic gate* $Phi(z)$:
+  $ "GELU"(z) = z dot Phi(z), quad Phi(z) = P(Z <= z), quad Z tilde cal(N)(0, 1) $
+  In practice, it is often computed via the fast sigmoid approximation $"GELU"(z) approx z dot sigma(1.702 z)$.
+] <def:gelu>
+
+#example[Numerical Behavior Across Regimes][
+  #align(center)[
+    #table(
+      columns: 6,
+      stroke: none,
+      align: (left, center, center, center, center, center),
+      table.hline(),
+      [$z$], [$-2$], [$-0.75$], [$0$], [$1$], [$2$],
+      table.hline(),
+      [Gate $Phi(z)$], [$0.02$], [$0.23$], [$0.50$], [$0.84$], [$0.98$],
+      [$"GELU"(z)$], [$-0.05$], [*$-0.17$*], [$0$], [$0.84$], [$1.95$],
+      [$"ReLU"(z)$], [$0$], [$0$], [$0$], [$1$], [$2$],
+      table.hline(),
+    )
+  ]
+  - *Asymptotic equivalence:* Matches ReLU closely for large $|z|$ while remaining infinitely smooth around $z = 0$.
+  - *Non-monotonic dip:* Reaches a global minimum of $approx -0.17$ near $z approx -0.75$, providing a small non-zero gradient for negative inputs that reduces dead units.
+]
+
+=== SwiGLU: Decoupling Content and Gate
+
+#definition[Swish-Gated Linear Unit (SwiGLU)][
+  Unlike GELU and SiLU ($"SiLU"(z) = z dot sigma(z)$), where $z$ gates itself, SwiGLU uses a *separate linear projection* to compute the gate:
+  $ bold(h) = underbrace((bold(W)_a^top bold(x)), "content" bold(a)) dot.o underbrace("SiLU"(bold(W)_b^top bold(x)), "learned gate" bold(s)), quad hat(bold(y)) = bold(W)_2^top bold(h) $
+  where $dot.o$ denotes the Hadamard (element-wise) product—analogous to gating mechanisms in LSTMs embedded inside a feedforward layer.
+] <def:swiglu>
+
+#example[Selective Feature Gating][
+  Suppose the content vector is $bold(a) = (2, 2)^top$ and the gate pre-activation is $bold(W)_b^top bold(x) = (3, -3)^top$:
+  $ bold(s) = ("SiLU"(3), "SiLU"(-3))^top = (2.86, -0.14)^top $
+  $ bold(h) = bold(a) dot.o bold(s) = (5.72, -0.28)^top $
+  Despite identical content values, entry 1 is amplified while entry 2 is nearly suppressed.
+]
+
+#remark[
+  *Parameter Parity Comparison:*
+  #align(center)[
+    #table(
+      columns: 3,
+      stroke: none,
+      align: (left, center, center),
+      table.hline(),
+      [*Property*], [*Standard FFN Block*], [*SwiGLU Block*],
+      table.hline(),
+      [Output mapping], [$bold(W)_2^top "GELU"(bold(W)_1^top bold(x))$], [$bold(W)_2^top (bold(a) dot.o bold(s))$],
+      [Weight matrices], [$2$ ($bold(W)_1, bold(W)_2$)], [$3$ ($bold(W)_a, bold(W)_b, bold(W)_2$)],
+      [Gating mechanism], [Self-gated by $z$], [Learned via separate projection $bold(W)_b^top bold(x)$],
+      table.hline(),
+    )
+  ]
+  To keep the total parameter count constant when adding the third matrix, the hidden dimension is scaled by $2/3$ (e.g., LLaMA uses $frac(8, 3) d$ instead of $4d$).
+]
+
+== Weight Initialization
+
+While activation functions govern *how* signals are transformed at each unit, parameter initialization determines *whether* signals and gradients propagate cleanly across deep layers without collapsing or diverging at the start of training.
+
+=== Breaking Symmetry
+
+#definition[The Symmetry Problem][
+  If all hidden units in a layer start with identical parameters (and share identical downstream weights), they compute the exact same activation and receive the exact same gradient at every step. Consequently, all units remain identical *clones* forever, reducing a layer of $H$ units to an effective width of $1$.
+  #figure(
+    cetz.canvas(length: 0.9cm, {
+      import cetz.draw: *
+
+      // Palette colori
+      let green-fill = rgb("#e6f2eb")
+      let green-stroke = rgb("#1b5e3a")
+      let grey-fill = rgb("#f1f5f9")
+      let grey-stroke = rgb("#475569")
+      let blue-accent = rgb("#1d4ed8")
+      let orange-accent = rgb("#c2410c")
+      let red-text = rgb("#991b1b")
+
+      // Helper per disegnare una singola rete neurale (2 -> 3 -> 1)
+      let draw-network(offset-x, title, subtitle, w-in, w-out, broken: false) = {
+        group({
+          translate(x: offset-x)
+
+          // Titoli sopra la rete
+          content((3.2, 4.3), text(weight: "bold", size: 10.5pt, title))
+          content((3.2, 3.8), text(size: 9pt, fill: rgb("#334155"), subtitle))
+
+          // Posizioni dei nodi
+          let x-coords = ((0, 2.3), (0, 0.7))
+          let h-coords = ((3.2, 3.0), (3.2, 1.5), (3.2, 0.0))
+          let y-coord = (6.2, 1.5)
+
+          // Colori dei neuroni nascosti
+          let h-styles = if broken {
+            (
+              (fill: rgb("#dbeafe"), stroke: blue-accent),
+              (fill: rgb("#ffedd5"), stroke: orange-accent),
+              (fill: green-fill, stroke: green-stroke),
+            )
+          } else {
+            (
+              (fill: grey-fill, stroke: grey-stroke),
+              (fill: grey-fill, stroke: grey-stroke),
+              (fill: grey-fill, stroke: grey-stroke),
+            )
+          }
+
+          // Archi Input -> Hidden
+          for i in range(2) {
+            for j in range(3) {
+              let p1 = x-coords.at(i)
+              let p2 = h-coords.at(j)
+              let col = if broken { h-styles.at(j).stroke } else { grey-stroke }
+              line(
+                (p1.at(0) + 0.42, p1.at(1)),
+                (p2.at(0) - 0.42, p2.at(1)),
+                stroke: 1.1pt + col,
+                mark: (end: ">", fill: col, size: 0.16)
+              )
+            }
+          }
+
+          // Archi Hidden -> Output
+          for j in range(3) {
+            let p1 = h-coords.at(j)
+            let col = if broken { h-styles.at(j).stroke } else { grey-stroke }
+            line(
+              (p1.at(0) + 0.42, p1.at(1)),
+              (y-coord.at(0) - 0.42, y-coord.at(1)),
+              stroke: 1.1pt + col,
+              mark: (end: ">", fill: col, size: 0.16)
+            )
+          }
+
+          // Etichette pesi selezionati (pulite, senza sovrapposizioni)
+          content((1.3, 2.95), text(size: 7.5pt, fill: if broken { blue-accent } else { grey-stroke }, w-in.at(0)))
+          content((1.3, 1.95), text(size: 7.5pt, fill: if broken { orange-accent } else { grey-stroke }, w-in.at(1)))
+          content((1.3, 0.25), text(size: 7.5pt, fill: if broken { green-stroke } else { grey-stroke }, w-in.at(2)))
+
+          content((4.8, 2.55), text(size: 7.5pt, fill: if broken { blue-accent } else { grey-stroke }, w-out.at(0)))
+          content((4.8, 1.72), text(size: 7.5pt, fill: if broken { orange-accent } else { grey-stroke }, w-out.at(1)))
+          content((4.8, 0.50), text(size: 7.5pt, fill: if broken { green-stroke } else { grey-stroke }, w-out.at(2)))
+
+          // Nodi Input (x1, x2)
+          for (idx, pos) in x-coords.enumerate() {
+            circle(pos, radius: 0.4, fill: green-fill, stroke: 1.3pt + green-stroke)
+            content(pos, $x_#(idx + 1)$)
+          }
+
+          // Nodi Hidden (h1, h2, h3)
+          for (idx, pos) in h-coords.enumerate() {
+            let st = h-styles.at(idx)
+            circle(pos, radius: 0.4, fill: st.fill, stroke: 1.3pt + st.stroke)
+            content(pos, $h_#(idx + 1)$)
+          }
+
+          // Nodo Output (y)
+          circle(y-coord, radius: 0.4, fill: green-fill, stroke: 1.3pt + green-stroke)
+          content(y-coord, $hat(y)$)
+
+          // Didascalia inferiore
+          if broken {
+            content((3.2, -1.5), align(center, text(size: 8.5pt, fill: palettes.light.ink)[
+              *Symmetry Broken:* distinct weights yield\
+              distinct gradients $nabla_(bold(w)_1) J != nabla_(bold(w)_2) J != nabla_(bold(w)_3) J$.\
+              Each unit learns a unique feature.
+            ]))
+          } else {
+            content((3.2, -1.5), align(center, text(size: 8.5pt, fill: palettes.light.ink)[
+              *No Symmetry Breaking:* identical weights yield\
+              identical gradients $nabla_(bold(w)_1) J = nabla_(bold(w)_2) J = nabla_(bold(w)_3) J$.\
+              Effective layer width $= 1$.
+            ]))
+          }
+        })
+      }
+
+      // Disegna le due reti affiancate
+      draw-network(
+        0,
+        "Symmetric Initialization",
+        "(All weights identical: w = 0.5)",
+        ($0.5$, $0.5$, $0.5$),
+        ($0.5$, $0.5$, $0.5$),
+        broken: false
+      )
+
+      // Linea tratteggiata centrale
+      line((7.3, -1.5), (7.3, 4.5), stroke: (dash: "dashed", paint: rgb("#cbd5e1"), thickness: 1pt))
+
+      draw-network(
+        8.4,
+        "Random Initialization",
+        "(Small zero-centered random weights)",
+        ($0.24$, $-0.15$, $-0.41$),
+        ($0.12$, $0.41$, $-0.35$),
+        broken: true
+      )
+    })
+  )
+] <def:symmetry-problem>
+
+#example[Identical Updates on Two Units][
+  Consider two hidden units initialized with $bold(w)_1 = bold(w)_2 = (0.5, 0.5)^top$, $b_1 = b_2 = -0.5$, and equal output weights. Evaluated on input $bold(x) = (1, 2)^top$:
+  $ nabla_(bold(w)_1) J = vec(-0.269, -0.538) = nabla_(bold(w)_2) J $
+  Because the parameter vectors and gradients remain equal at every iteration, the two units can never specialize to learn distinct features.
+]
+
+#note[
+  *Practical Initialization Rules:*
+  - *Weights:* Sample randomly from a small, zero-centered distribution to break symmetry across units.
+  - *Biases:* Initialize to $0$ (or a small positive constant such as $0.1$ for ReLU layers to keep units active early in training). Since weights already break symmetry, setting all biases to $0$ does not prevent units from diverging.
+]
+
+=== Preserving Signal Variance Across Depth
+
+#theorem[Variance-Preserving Initialization Schemes][
+  Passing a signal through $L$ layers repeatedly multiplies it by random weight matrices: if weight variance is too small, activations *vanish* exponentially; if too large, they *explode*. To keep activation variance stable across layers with fan-in $n_"in"$ and fan-out $n_"out"$:
+  #align(center)[
+    #table(
+      columns: 3,
+      stroke: none,
+      align: (left, center, left),
+      table.hline(),
+      [*Scheme*], [*Weight Variance $"Var"(w)$*], [*Target Activations*],
+      table.hline(),
+      [Glorot (Xavier)], [$frac(2, n_"in" + n_"out")$], [$tanh$, logistic sigmoid],
+      [He (Kaiming)], [$frac(2, n_"in")$], [ReLU and variants],
+      table.hline(),
+    )
+  ]
+  Because ReLU zeroes out roughly half of its inputs (halving the output variance), *He* initialization introduces an extra factor of $2$ compared to $1 / n_"in"$.
+] <thm:init-schemes>
+
+== Choosing Activations in Practice
+
+#note[
+  *Architectural Guidelines:*
+  #align(center)[
+    #table(
+      columns: 3,
+      stroke: none,
+      align: (left, left, left),
+      table.hline(),
+      [*Context*], [*Recommended Default*], [*Rationale*],
+      table.hline(),
+      [MLPs & CNNs (hidden layers)], [ReLU (+ He init)], [Unit slope on active units, fast, well-understood],
+      [Transformer FFN blocks], [GELU or SwiGLU], [Smooth gating yields consistent empirical gains at scale],
+      [Recurrent networks], [Sigmoid (gates), $tanh$ (state)], [Gates require bounded outputs in $(0, 1)$],
+      [Output layer], [Determined by $p(y | bold(x))$], [Matches the target likelihood / loss function],
+      [High rate of dead units], [Leaky ReLU + smaller $eta$], [Preserves a small non-zero gradient for $z < 0$],
+      table.hline(),
+    )
+  ]
+]
+
+#remark[
+  *Rule of Thumb:* Start with *ReLU + He initialization* as your baseline, and switch to alternatives only when supported by validation set performance.
+]
+
+=== Summary: Keeping the Backward Signal Alive
+
+#note[
+  - *The Problem:* Gradient-based learning propagates through $g'(z)$. Saturating activations ($sigma, tanh$) yield $g'(z) approx 0$, causing gradients across $L$ layers to decay exponentially as $(1/4)^L$.
+  - *The Architectural Fix:* Piecewise-linear units (ReLU) maintain $g'(z) = 1$ when active; leaky variants prevent dead units, while modern architectures use smooth/learned gates (GELU, SwiGLU).
+  - *The Starting Point:* Random, zero-centered weights break unit symmetry, while variance-scaled distributions (Glorot, He) preserve signal magnitude across depth.
+]
+
+#remark[
+  *Looking Ahead:* Everything so far focused on keeping the *backward* gradient signal alive during optimization. Next, we examine the *forward* pass: what functions multi-layer networks can represent, and why depth matters.
 ]
