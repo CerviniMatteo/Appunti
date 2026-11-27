@@ -2,34 +2,6 @@
 #import "@preview/cetz:0.3.4"
 #import "@preview/cetz:0.3.4": canvas
 
-#align(center)[
-  #canvas({
-    import cetz.draw: *
-
-    // Axes
-    line((-4.5, 0), (4.5, 0), mark: (end: ">"))
-    line((0, -0.5), (0, 4.5), mark: (end: ">"))
-
-    // Axis labels
-    content((4.6, 0), [$z$], anchor: "west")
-    content((0, 4.6), [$f(z)$], anchor: "south")
-
-    // ReLU negative branch
-    line((-4, 0), (0, 0), stroke: (paint: rgb("#7A4E9D"), thickness: 2pt))
-
-    // ReLU positive branch
-    line((0, 0), (4, 4), stroke: (paint: rgb("#7A4E9D"), thickness: 2pt))
-
-    // Origin
-    content((-0.15, -0.25), [$0$])
-
-    // Labels
-    content((-2.5, 0.3), [$f(z)=0$])
-    content((2.3, 2.8), [$f(z)=z$])
-  })
-
-  $ "ReLU"(z) = max(0, z) $
-]
 = Feed-Forward Neural Networks
 
 #let flow-box(title, formula, fill-color, text-color: white) = box(
@@ -2923,4 +2895,402 @@ While activation functions govern *how* signals are transformed at each unit, pa
 
 #remark[
   *Looking Ahead:* Everything so far focused on keeping the *backward* gradient signal alive during optimization. Next, we examine the *forward* pass: what functions multi-layer networks can represent, and why depth matters.
+]
+
+== Network Architecture & Expressivity
+
+Having established how activation functions and weight initialization keep gradient signals flowing during optimization, we now examine the *forward pass*: what functions neural networks can represent, and how *depth* ($L$) and *width* ($d_l$) govern expressivity and approximation accuracy.
+
+
+In a feedforward network with $L$ layers, each hidden representation is computed recursively as:
+$ bold(h)^((l)) = g(bold(W)^((l)top) bold(h)^((l-1)) + bold(b)^((l))), quad l = 1, dots, L $
+with $bold(h)^((0)) = bold(x)$. Designing an architecture requires choosing the *depth* $L$ and the *width* $d_l$ of each layer.
+
+#figure(
+  image("../images/2/24.png", width: 75%),
+  caption: [Comparison between a shallow, wide network (left) and a deep, narrow network (right).]
+)
+
+#note[
+  *Core Architectural Trade-offs:*
+  - *Universal expressivity:* A single hidden layer ($L = 1$) of sufficient width can approximate *any* continuous function on a compact domain.
+  - *Efficiency & generalization:* Deep architectures often represent complex functions using *exponentially fewer total units* than shallow ones and tend to generalize better.
+  - *Optimization difficulty:* Deeper networks are harder to train due to vanishing/exploding gradients and more complex loss landscapes.
+  - *Model selection:* In practice, depth and width are selected empirically by minimizing *validation error*.
+]
+
+=== From Sigmoids to Step Functions
+
+#definition[Reparameterizing a Scalar Sigmoid Unit][
+  A single-input sigmoid unit $sigma(w x + b)$ can be written in centered form as:
+  $ sigma(w x + b) = sigma(k (x - a)), quad "where" k = w, quad a = -frac(b, w) $
+  - The *steepness parameter* $k = w$ controls the transition sharpness, with slope $k / 4$ at the midpoint $x = a$.
+  - The *threshold location* $a = -b / w$ determines where the transition occurs.
+
+
+#figure(
+  image("../images/2/25.png", width: 50%),
+  caption: [Effect of increasing $k$ on $sigma(k(x - 0.5))$ for $k in {1, 10, 100}$.]
+)
+
+] <def:steep-sigmoid>
+
+#example[Approaching a Heaviside Step Function][
+  Evaluated just $0.1$ units past the threshold ($x = a + 0.1$), the unit output is $sigma(0.1 k)$:
+  - $k = 1 arrow.r.double sigma(0.1) approx 0.52$ (gradual linear-like transition)
+  - $k = 10 arrow.r.double sigma(1.0) approx 0.73$ (moderate transition)
+  - $k = 100 arrow.r.double sigma(10) approx 0.99995$ (sharp step function)
+
+  Increasing the weight magnitude $k$ turns a smooth sigmoid into an arbitrarily sharp *step function*; combining two opposing steps yields a localized *bump*.
+]
+
+=== Building Localized Bumps from Two Sigmoids
+
+#definition[Two-Unit Bump Construction][
+  Consider a one-hidden-layer network with scalar input $x$, two hidden sigmoid units shifted to $a_1 < a_2$, and output weights $v_1 = 1, v_2 = -1$:
+  $ hat(y)(x) = sigma(w (x - a_1)) - sigma(w (x - a_2)) $
+
+
+#figure(
+  image("../images/2/26.png", width: 50%),
+  caption: [Difference of two shifted sigmoids ($a_1 = 0.3, a_2 = 0.7, w = 30$) forming a localized bump on $[0.3, 0.7]$.]
+)
+
+] <def:sigmoid-bump>
+
+#note[
+  *Geometric Control of the Bump:*
+  - Each hidden unit acts as a soft step centered at $a_1$ and $a_2$, respectively, with edge sharpness controlled by $w$.
+  - Subtracting the second step from the first isolates a rectangular *bump* supported on $[a_1, a_2]$.
+  - Adjusting $(a_1, a_2, w)$ and the output weight $v$ allows us to translate, widen, sharpen, or invert the bump—providing the elementary building blocks for function approximation.
+]
+
+=== Constructive Approximation with One Hidden Layer
+
+#theorem[Staircase Approximation via Shared Steps][
+  To approximate a target function $f: [0, 1] arrow.r RR$ using $N$ subintervals of width $1/N$:
+  + Partition $[0, 1]$ into $N$ equal intervals and evaluate the midpoint height $h_i = f(c_i)$ for $i = 1, dots, N$.
+  + Place a bump of height $h_i$ over each interval $i$ and sum them to form a piecewise-constant staircase.
+  + Because adjacent bumps share interior step boundaries ($a_i = (i - 1)/N$), telescoping the sum reduces the representation to *only $N - 1$ sigmoid units* plus a constant bias:
+  $ hat(f)(x) = h_1 + sum_(i=2)^N (h_i - h_(i-1)) sigma(k (x - a_i)) $
+  where every hidden unit has weight $k$, bias $-k a_i$, and output weight $v_i = h_i - h_(i-1)$.
+] <thm:staircase-approx>
+
+#figure(
+  image("../images/2/27.png", width: 50%),
+  caption: [Approximation of $f(x) = x^2$ on $[0, 1]$ using $N = 4$ intervals ($k = 200$, maximum error $0.23$ at $x = 1$).]
+)
+
+=== Approximation Behavior Across Function Regimes
+
+#figure(
+  image("../images/2/28.png", width: 100%),
+  caption: [Approximating $f(x) = 0.5 + 0.4 sin(2 pi x)$ across varying unit counts $N$ and steepness values $k$.]
+)
+
+#note[
+  *Effect of Width $N$ and Steepness $k$ on Smooth Targets:*
+  - *Increasing width ($N$):* Refining the partition from $N = 5$ to $N = 20$ units shrinks the staircase step width and reduces the maximum approximation error from $0.24$ to $0.06$.
+  - *Moderating steepness ($k$):* For smooth target functions, sigmoids do not need to be sharp steps; using a moderate $k$ (e.g., $k = 80$ instead of $k = 400$) allows neighboring transitions to overlap smoothly, eliminating staircase ripples.
+]
+
+#figure(
+  image("../images/2/29.png", width: 100%),
+  caption: [Approximating a narrow Gaussian peak $f(x) = e^(-(x - 0.5)^2 / 0.02)$ and a non-differentiable kink $f(x) = 1 - |2x - 1|$ with $N = 8$ and $N = 30$ units.]
+)
+
+#remark[
+  *Continuity Is Sufficient:* Whether the target exhibits sharp peaks or non-differentiable corners (kinks), a single hidden layer can approximate *any continuous function* arbitrarily well—regions of rapid variation simply require narrower intervals (higher local unit density $N$).
+]
+
+#figure(
+  image("../images/2/30.png", width: 100%),
+  caption: [Approximating a discontinuous step function with jumps at $x = 0.4$ and $x = 0.7$ for $k in {10, 50, 500}$.]
+)
+
+#remark[
+  *Discontinuous Targets (Jumps):*
+  - Increasing $k$ compresses the high-error transition zone around a jump (width $approx 4.4 / k$: $0.44$ for $k=10$, $0.09$ for $k=50$, $0.009$ for $k=500$).
+  - However, because any finite sum of sigmoids is everywhere *continuous*, the network must pass through the midpoint of the jump—achieving arbitrarily small *mean squared error (MSE)*, though pointwise error at the discontinuity never reaches zero.
+]
+
+=== Approximation Error vs. Layer Width
+
+Having observed qualitatively how increasing the number of hidden units $N$ improves the fit across smooth curves, sharp peaks, and discontinuities, we now quantify how fast the approximation error decays as layer width grows.
+
+#example[Empirical Error Scaling in 1D][
+  #align(center)[
+    #table(
+      columns: 3,
+      stroke: none,
+      align: (center, center, center),
+      table.hline(),
+      [*Units $N$*], [*Max Error ($x^2$)*], [*Max Error (Sine Wave)*],
+      table.hline(),
+      [$5$], [$0.19$], [$0.24$],
+      [$10$], [$0.10$], [$0.12$],
+      [$20$], [$0.05$], [$0.06$],
+      [$50$], [$0.02$], [$0.03$],
+      [$100$], [$0.01$], [$0.01$],
+      table.hline(),
+    )
+  ]
+  *Linear Convergence Rate ($O(1/N)$):* Doubling the number of hidden units halves the maximum approximation error. This constructive argument illustrates the *Universal Approximation Theorem*: *a single hidden layer is sufficient* to approximate any continuous function to arbitrary precision.
+]
+
+#figure(
+  image("../images/2/31.png", width: 60%),
+  caption: [Log-log decay of maximum approximation error versus number of hidden units $N$ (with $k = 20 N$ on $[0, 1]$).]
+)
+
+== The Universal Approximation Theorem
+
+#theorem[Universal Approximation (Hornik et al., 1989; Cybenko, 1989; Leshno et al., 1993)][
+  Let $K subset RR^d$ be a compact (closed and bounded) subset, $f: K arrow.r RR$ any continuous function, and $epsilon > 0$ any desired error tolerance. Then there exists a feedforward network with *one hidden layer* of $N$ units and a linear output layer:
+  $ hat(f)(bold(x)) = sum_(i=1)^N v_i g(bold(w)_i^top bold(x) + b_i) $
+  such that $sup_(bold(x) in K) |f(bold(x)) - hat(f)(bold(x))| < epsilon$, provided the activation function $g$ is continuous and *non-polynomial* (e.g., sigmoid, $tanh$, or ReLU).
+] <thm:universal-approx>
+
+#note[
+  *What @thm:universal-approx Guarantees vs. What It Does Not:*
+  - *Guaranteed (Expressivity):* A single hidden layer has the *representational capacity* to approximate any continuous function on a compact domain to arbitrary precision.
+  - *Not guaranteed (Width efficiency):* In the worst case, the required number of hidden units $N$ grows *exponentially* with the input dimension $d$ (cf. Barron, 1993).
+  - *Not guaranteed (Optimization & Generalization):* The theorem proves existence of suitable parameters, *not* that gradient-based training will find them or that the learned model will generalize to unseen test data.
+]
+
+Because modern networks rely on ReLUs rather than sigmoids, we construct piecewise-linear approximations directly using "hat" functions and broken lines.
+
+#example[Building a Hat Function and Approximating Curves in 1D][
+  Three shifted ReLUs combine to form a localized triangular *hat function* on $[0.5, 2.5]$:
+  $ "hat"(x) = max(0, x - 0.5) - 2 max(0, x - 1.5) + max(0, x - 2.5) $
+  More generally, a single ReLU hidden layer with scalar input $x$ computes a continuous piecewise-linear function with up to $N$ kinks at thresholds $t_i$:
+  $ hat(f)(x) = a + sum_(i=1)^N c_i max(0, x - t_i) $
+  where each unit introduces a slope change $c_i$ at $x = t_i$.
+]
+
+#figure(
+  grid(
+    columns: 2,
+    gutter: 1em,
+    image("../images/2/32.png", width: 100%),
+    image("../images/2/33.png", width: 100%),
+  ),
+  caption: [Left: constructing a triangular hat from three ReLUs. Right: approximating $sin(x)$ on $[0, 2 pi]$ using $4$ linear pieces (max error $0.21$) versus $12$ pieces (max error $0.033$).]
+)
+
+== Scaling to Higher Dimensions: Walls and the Curse of Dimensionality
+
+While partitioning a 1D interval into $N$ segments is inexpensive, extending the same construction to $d$ input dimensions reveals why shallow networks suffer from exponential width growth.
+
+#figure(
+  image("../images/2/34.png", width: 100%),
+  caption: [Left: a single 2D sigmoid unit $h = sigma(w_1 x_1 + w_2 x_2 + b)$ forms an infinite hyperplane step ("wall"). Right: combining multiple units creates flat regions bounded by linear steps.]
+)
+
+#note[
+  *From Walls to Towers — The Exponential Price of Shallow Grids:*
+  - *Infinite extent of a single wall:* In $RR^2$, $h = sigma(w_1 x_1 + w_2 x_2 + b)$ is constant along every line $w_1 x_1 + w_2 x_2 + b = c$, creating a step across an infinitely long line rather than a localized bump.
+  - *Enclosing a localized "tower":* Bounding a small region in $RR^d$ requires intersecting walls from multiple orientations.
+  - *Exponential grid scaling:* Partitioning each of the $d$ input axes into $10$ intervals requires $10$ cells in 1D, $10^2 = 100$ cells in 2D, and $10^d$ towers in $d$ dimensions—making shallow grid-based approximation intractable for high-dimensional inputs.
+]
+
+=== Geometric Combinations in 2D: Band, Corner, and Wedge
+
+With two hidden sigmoid units on $bold(x) = (x_1, x_2)^top$, each hidden unit defines a linear half-space cut, and the output layer combines them via linear weights:
+$ hat(y)(bold(x)) = v_A sigma(bold(w)_A^top bold(x) + b_A) + v_B sigma(bold(w)_B^top bold(x) + b_B) $
+
+#definition[How a Single 2D Sigmoid Unit Cuts the Plane][
+  A single unit $h = sigma(w_1 x_1 + w_2 x_2 + b)$ acts as a smooth half-space step across the decision line $w_1 x_1 + w_2 x_2 + b = 0$:
+  - *On the line:* $h = 0.5$ identically.
+  - *Off side ($w_1 x_1 + w_2 x_2 + b << 0$):* $h approx 0$.
+  - *On side ($w_1 x_1 + w_2 x_2 + b >> 0$):* $h approx 1$.
+
+  Larger weights produce a sharper transition (e.g., with weight magnitude $4$, $sigma(plus.minus 2) in {0.12, 0.88}$ at orthogonal distance $0.5$ from the line). To analyze any two-unit network:
+  + Draw the zero-level line of each hidden unit $A$ and $B$.
+  + Label each planar region (away from the boundaries) with $(A, B) in {0, 1}^2$.
+  + Evaluate the linear output score $hat(y) = v_A A + v_B B$ and compare it against the classification threshold.
+] <def:2d-sigmoid-cut>
+
+#figure(
+  image("../images/2/39.png", width: 60%),
+  caption: [A single 2D sigmoid unit $sigma(4x_1 - 4x_2)$ transitions smoothly across the line $x_2 = x_1$ from $0$ (top-left) to $1$ (bottom-right).]
+)
+
+#note[
+  *Network Architectures Behind the Three Shapes:*
+  #figure(
+    image("../images/2/40.png", width: 100%),
+    caption: [Exact hidden and output weights generating the band (left), curved corner (center), and wedge (right).]
+  )
+  - *Band ($x_2$ weights $= 0$):* Both units ignore $x_2$, producing two parallel vertical cuts at $x_1 = -0.5$ and $x_1 = 0.5$.
+  - *Corner vs. Wedge (identical hidden layer):* Both use the exact same crossing cuts ($x_2 = plus.minus x_1$) and differ *only* in the sign of the second output weight ($v_B = +1$ vs. $v_B = -1$).
+  - *Decision threshold:* Because $hat(y)$ is an uncalibrated score rather than a probability, the gold contour marks the classification threshold ($0.5$ for band and wedge; $1.5$ for curved corner, equivalent to setting the output bias to $-"threshold"$).
+]
+
+#example[Detailed Analysis of the Three 2D Regions][
+  #align(center)[
+    #table(
+      columns: 6,
+      stroke: none,
+      align: (left, left, center, center, center, left),
+      table.hline(),
+      [*Region*], [*Hidden Cuts*], [*Output*], [*Threshold*], [*Logic*], [*Formula*],
+      table.hline(),
+      [Band], [Parallel ($x_1 = plus.minus 0.5$)], [$A - B$], [$0.5$], [$A and not B$], [$sigma(4 x_1 + 2) - sigma(4 x_1 - 2)$],
+      [Curved corner], [Crossing ($x_2 = plus.minus x_1$)], [$A + B$], [$1.5$], [$A and B$], [$sigma(4 x_1 + 4 x_2) + sigma(4 x_1 - 4 x_2)$],
+      [Wedge], [Crossing ($x_2 = plus.minus x_1$)], [$A - B$], [$0.5$], [$A and not B$], [$sigma(4 x_1 + 4 x_2) - sigma(4 x_1 - 4 x_2)$],
+      table.hline(),
+    )
+  ]
+
+  - *1. Band (Two Parallel Cuts):* Unit $A = sigma(4x_1 + 2)$ turns on for $x_1 > -0.5$, while $B = sigma(4x_1 - 2)$ turns on for $x_1 > 0.5$. Subtracting $hat(y) = A - B$ isolates the vertical strip $-0.5 < x_1 < 0.5$ (peaking at $x_1 = 0$ with $0.88 - 0.12 = 0.76$), which is not linearly separable because it requires two parallel boundaries.
+  - *2. Curved Corner (Two Crossing Cuts, Added):* The lines $x_2 = -x_1$ and $x_2 = x_1$ partition $RR^2$ into four sectors where $hat(y) = A + B in {0, 1, 2}$. Setting the threshold at $1.5$ selects the right sector ($A and B$). The tip is smoothly rounded rather than sharp: at the origin $(0, 0)$, $hat(y) = 0.5 + 0.5 = 1 < 1.5$, so the contour crosses the $x_1$-axis where $2 sigma(4 x_1) = 1.5$, i.e., $x_1 = frac(1, 4) ln 3 approx 0.27$.
+  - *3. Wedge (Same Cuts, Subtracted):* Flipping $v_B$ from $+1$ to $-1$ gives $hat(y) = A - B in {-1, 0, +1}$. The right sector ($A approx 1, B approx 1$) cancels out to $1 - 1 = 0$, while the top sector ($A approx 1, B approx 0$) reaches $+1$, carving an upward-opening V-shaped region ($A and not B$) whose rounded vertex sits at $x_2 = frac(1, 4) ln 3 approx 0.27$.
+]
+
+#figure(
+  image("../images/2/35.png", width: 100%),
+  caption: [Output contours of two hidden sigmoid units forming a band (left), a curved corner (center), and a wedge (right), with decision boundaries highlighted in gold.]
+)
+
+=== Why Depth Matters: Exponential Region Folding
+
+Rather than tiling the input space with exponentially many units in a single layer, *deep networks* compose functions across layers, multiplying linear regions exponentially with depth $L$.
+
+#figure(
+  image("../images/2/36.png", width: 100%),
+  caption: [Iterated composition of a two-ReLU tent function $t(x)$ produces $2$ linear pieces at $L = 1$, $4$ pieces at $L = 2$, and $16$ pieces at $L = 4$.]
+)
+
+#theorem[Exponential Linear Regions in Deep ReLU Networks (Montúfar et al., 2014)][
+  In 1D, composing the two-ReLU "tent" map $t(x) = 2 max(0, x) - 4 max(0, x - 1/2)$ with itself $L$ times uses only $2 L$ units to generate $2^L$ linear pieces—whereas a shallow network requires $Omega(2^L)$ units to represent the identical sawtooth function.
+
+  More generally, a ReLU network with $d$ inputs and $L$ hidden layers of width $q >= d$ can partition the input space into up to:
+  $ O lr( (q / d)^(d(L - 1)) q^d ) $
+  distinct linear regions—growing *exponentially with depth $L$*.
+] <thm:montufar-regions>
+
+#figure(
+  image("../images/2/37.png", width: 80%),
+  caption: [Recursive folding of the 2D input space across layers, creating $2, 4, 8, dots$ symmetric copies (adapted from Goodfellow et al., Fig. 6.5).]
+)
+
+#remark[
+  *Geometric Intuition & Inductive Bias:* An absolute-value unit $g(z) = |z|$ maps a point and its reflection across $z = 0$ to the same output, *folding* the input space like a sheet of paper. Subsequent layers operate simultaneously on all folded copies, yielding $2^L$ symmetric regions after $L$ folds. Deep architectures thus encode a structural *prior* that the target function is a composition of simpler functions or exhibits hierarchical symmetry.
+]
+
+== Chain Connectivity
+
+
+#example[Depth Improves Generalization Beyond Parameter Count (SVHN)][
+  On the Street View House Numbers (SVHN) benchmark (Goodfellow et al., 2014), test accuracy increases steadily as depth grows from $3$ to $11$ hidden layers. Crucially, this gain is *not* merely due to higher parameter capacity: shallow $3$-layer networks begin to overfit beyond $approx 20"M"$ parameters, whereas $11$-layer architectures continue improving past $60"M"$ parameters—demonstrating that depth provides a superior inductive bias for visual recognition.
+]
+
+Depth alone is only one architectural axis; how units are connected across layers encodes domain-specific *inductive biases* into the hypothesis space:
+
+#align(center)[
+  #table(
+    columns: 4,
+    stroke: none,
+    align: (left, left, left, left),
+    table.hline(),
+    [*Property*], [*MLP*], [*CNN*], [*RNN*],
+    table.hline(),
+    [Typical data], [Tabular, fixed-size vectors], [Images, spatial grids], [Sequences, time series],
+    [Connectivity], [Dense (all-to-all)], [Sparse, local receptive fields], [Recurrent across time steps],
+    [Parameter sharing], [None], [Across spatial positions], [Across time steps],
+    [Built-in prior], [None beyond composition depth], [Translation equivariance], [Sequential order matters],
+    table.hline(),
+  )
+]
+
+#figure(
+  image("../images/2/38.png", width: 60%),
+  caption: [Test accuracy on SVHN house-number recognition as a function of network depth (Goodfellow et al., Fig. 6.6).]
+)
+
+#note[
+  *Skip Connections (Residual Networks; He et al., 2016):* Instead of forcing a layer to learn an unreferenced mapping, a residual block adds a learned correction to its input:
+  $ bold(h)^((l+1)) = bold(h)^((l)) + F(bold(h)^((l))) $
+  By providing an unimpeded identity pathway for gradients to *skip* intermediate layers, residual connections alleviate vanishing gradients and enable the reliable training of networks exceeding $100$ layers.
+]
+
+== Exercise: Building Functions with ReLUs
+
+#yourturn[*Constructing Piecewise-Linear Functions & Counting Parameters*
+  #set enum(numbering: "a)")
+  + Express $f(x) = |x|$ as a one-hidden-layer network with *two ReLU hidden units* and a linear output unit.
+
+  + Construct a triangular *hat function* supported on $[0, 2]$ with peak height $1$ at $x = 1$ using *three ReLU units*.
+
+  + Consider composing the tent map $t(x)$ ten times, $t^((10))(x) = t(t(dots.c t(x)))$.
+    - How many linear pieces does the resulting function have?
+    - How many ReLU units does the deep network require?
+    - At least how many ReLU units would a *single* hidden layer need to represent the exact same function?
+
+  + Given input dimension $d = 100$ and a single scalar output ($1$ unit), count the total number of trainable parameters (weights and biases) for:
+    + One hidden layer of $1000$ units;
+    + Three hidden layers of $100$ units each.
+
+  *Bonus:* Why can a network composed exclusively of *linear* units—regardless of its depth or width—never represent the function in *(a)*?
+  #set enum(numbering: "1)")
+  #line(length: 400pt, stroke: (paint: palettes.light.eg, thickness: 1pt))
+  *(a) Absolute Value with Two ReLUs:*
+  $ |x| = max(0, x) + max(0, -x) $
+  Here $h_1 = "ReLU"(x)$ (weight $w_1 = 1$, bias $b_1 = 0$), $h_2 = "ReLU"(-x)$ (weight $w_2 = -1$, bias $b_2 = 0$), and the linear output computes $hat(y) = h_1 + h_2$.
+
+  *(b) Triangular Hat on $[0, 2]$ with Three ReLUs:*
+  $ "hat"(x) = max(0, x) - 2 max(0, x - 1) + max(0, x - 2) $
+  - For $x <= 0$: $0 - 0 + 0 = 0$.
+  - For $0 < x <= 1$: slope $+1$, rising from $0$ to $1$.
+  - For $1 < x <= 2$: slope $1 - 2 = -1$, descending from $1$ back to $0$.
+  - For $x > 2$: slope $1 - 2 + 1 = 0$, remaining identically $0$.
+
+  *(c) Ten-Fold Tent Composition ($L = 10$):*
+  - *Linear pieces:* Each application doubles the number of linear segments, yielding $2^(10) = 1024$ pieces.
+  - *Deep network units:* Each tent layer requires $2$ ReLUs, so $10$ layers require $2 times 10 = 20$ ReLU units in total.
+  - *Shallow network units:* A single hidden layer can introduce at most $1$ kink per ReLU; representing $1024$ linear pieces ($1023$ interior kinks) requires *at least $1023$ ReLU units* (or $1024$ if boundary endpoints are included).
+
+  *(d) Parameter Counts ($d = 100$, output $= 1$):*
+  - *(i) Shallow wide ($100 -> 1000 -> 1$):*
+    $ (100 times 1000 + 1000) + (1000 times 1 + 1) = 101,000 + 1,001 = 102,001 "parameters" $
+  - *(ii) Deep narrow ($100 -> 100 -> 100 -> 100 -> 1$):*
+    $ underbrace((100 times 100 + 100), "layer 1") + underbrace((100 times 100 + 100), "layer 2") + underbrace((100 times 100 + 100), "layer 3") + underbrace((100 times 1 + 1), "output")  \ = 3(10,100) + 101 = 30,401 "parameters" $
+
+  *Bonus (Why Linear Networks Fail on $|x|$):*
+  Any composition of affine transformations $bold(x) mapsto bold(W)^((L)) dots.c (bold(W)^((1)) bold(x) + bold(b)^((1))) + dots.c + bold(b)^((L))$ collapses algebraically into a single affine map $bold(W)_"eff" bold(x) + bold(b)_"eff"$. Since $f(x) = |x|$ is non-linear (its slope changes from $-1$ to $+1$ at $x = 0$), no linear network of any depth can represent it.
+]
+
+// --- SLIDES 36–37: Synthesis & Looking Ahead to Back-Propagation ---
+== Synthesis & The Computational Bottleneck of Training
+=== Key Takeaways on Expressivity & Depth
+#note[
+  - *Wide is sufficient:* Adding localized bumps or triangular hats in a single hidden layer can approximate any continuous function on a compact domain (*Universal Approximation Theorem*).
+  - *Deep is efficient:* Function composition across layers multiplies linear regions exponentially ($2 L$ units can yield $2^L$ linear pieces), achieving superior parameter efficiency and generalization on structured real-world data.
+  - *The caveat:* Representation theorems make no guarantees about *optimization*—and deeper networks create longer paths for gradient propagation.
+]
+
+#remark[
+  *Transition to Back-Propagation:* We now possess an expressive *forward* architecture. To train it via Stochastic Gradient Descent (SGD), however, we must compute the gradient $nabla_(bold(theta)) J$ with respect to *every* parameter—potentially millions or billions of weights—at every update step.
+]
+
+=== Why Numerical Differentiation Is Intractable
+
+Consider a modest feedforward network with architecture $784 - 512 - 512 - 10$, which contains $P = 669,706$ trainable parameters. One naive approach to computing $nabla_(bold(theta)) J$ is *finite-difference approximation*, perturbing one parameter $theta_j$ at a time along the $j$-th standard basis vector $bold(e)_j$:
+$ frac(partial J, partial theta_j) approx frac(J(bold(theta) + epsilon bold(e)_j) - J(bold(theta)), epsilon) $
+
+#yourturn[*Cost of Numerical Gradients*
+  Assuming a network with $P = 669,706$ parameters and a forward pass taking $1" ms"$ per minibatch:
+  + How many forward passes are required to estimate *one* full gradient vector $nabla_(bold(theta)) J$?
+  + How long does *one* SGD parameter update step take?
+  + If full training requires $10^5$ SGD steps, how long would training take in total?
+ #line(length: 400pt, stroke: (paint: palettes.light.eg, thickness: 1pt))
+
+  + *Forward passes per gradient:* We need $1$ baseline evaluation $J(bold(theta))$ plus $1$ perturbed evaluation $J(bold(theta) + epsilon bold(e)_j)$ for each parameter, totaling:
+    $ P + 1 = 669,707 "forward passes" $
+  + *Time per SGD step:* At $1" ms"$ per forward pass, one step requires:
+    $ 669,707" ms" approx 669.7" seconds" approx 11.16" minutes" $
+  + *Total training time ($10^5$ steps):*
+    $ 10^5 times 669.7" s" approx 6.7 times 10^7" seconds" approx 775" days" approx 2.12" years" $
+  This prohibitive $O(P)$ forward-pass scaling motivates the *back-propagation algorithm*, which computes the exact gradient with respect to all $P$ parameters in a single forward and backward pass ($O(1)$ passes).
 ]
