@@ -17,4 +17,6 @@
 #pagebreak()
 #include "chapters/Bayesian_filtering.typ"
 #pagebreak()
+#include "chapters/Analysis_of_sequences.typ"
+#pagebreak()
 #include "chapters/Appendix.typ"
