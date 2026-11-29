@@ -2958,10 +2958,15 @@ For inputs with comparable magnitudes, $z$ is largest when $cos(theta)=1$, meani
 
 *Rule of Thumb:* Start with ReLU in hidden layers. If training suffers from dead neurons or poor gradient propagation, consider Leaky ReLU, PReLU or smoother alternatives such as GELU. Select output activations according to the mathematical structure of the target.
 
-
 == Output Layer Design
 
-Unlike hidden layers, whose purpose is to learn useful representations, the output layer must produce predictions with the appropriate mathematical structure for the target variable.
+Unlike hidden layers, whose purpose is to learn useful representations, the output layer must produce predictions with the appropriate mathematical structure for the target variable. The choice of output unit is therefore tightly coupled with the assumed probability distribution and the corresponding cost function.
+
+Common output units include:
+- *Linear units* for Gaussian output distributions.
+- *Sigmoid units* for Bernoulli output distributions.
+- *Softmax units* for Multinoulli (categorical) output distributions.
+- *Gaussian Mixtures* for multimodal regression.
 
 === Regression: Linear and Gaussian Outputs
 
@@ -2973,7 +2978,7 @@ Assuming Gaussian observation noise, the conditional distribution is:
 
 $ p(y | bold(x)) = cal(N)(y; hat(y), s^2) $
 
-Maximizing its likelihood is equivalent to minimizing the *squared error loss* when the variance is fixed.
+For fixed variance, maximizing the likelihood is equivalent to minimizing the *Mean Squared Error (MSE)*.
 
 #note[
   *Optimization Advantage:* A linear output unit has a constant derivative of $1$. It never saturates, so the output activation itself does not attenuate gradients.
@@ -2983,6 +2988,8 @@ Maximizing its likelihood is equivalent to minimizing the *squared error loss* w
   image("../images/2/16.png", width: 60%),
   caption: [Unlike saturating activation functions, a linear unit maintains a constant derivative.]
 )
+
+*Learning the Covariance:* If the network must also predict the covariance of the Gaussian, the output parameterization must guarantee that it remains positive definite. A standard unconstrained linear transformation cannot guarantee this property, so constrained parameterizations are required.
 
 #definition[Heteroscedastic Regression][
   Instead of assuming a fixed noise level, the network can predict both the mean and the variance of the output distribution.
@@ -3008,21 +3015,23 @@ The network must output a valid probability:
 
 $ P(y=1 | bold(x)) in [0,1] $
 
-Starting from a scalar logit $z$, we define the unnormalized probability using:
+A simple linear output cannot directly guarantee a valid probability. One possibility would be to clip its output:
 
-$ log tilde(P)(y) = y z quad arrow.r.double quad tilde(P)(y) = e^(y z) $
+$ P(y=1 | bold(x)) = max(0, min(1, bold(w)^top bold(h) + b)) $
 
-Evaluating both classes gives:
+However, this function has zero gradient outside $[0,1]$, making gradient-based optimization ineffective.
 
-$ tilde(P)(1) = e^z, quad tilde(P)(0) = 1 $
+A better choice is the *sigmoid function*, which transforms an unconstrained scalar logit $z$ into a valid probability:
 
-Normalizing by their sum yields the sigmoid function:
+$ z = bold(w)^top bold(h) + b $
 
-$ P(y=1) = e^z/(1+e^z) = sigma(z) $
+$ P(y=1 | bold(x)) = sigma(z) = 1/(1+e^(-z)) $
 
-$ P(y=0) = 1/(1+e^z) = sigma(-z) $
+The probability of the other class is:
 
-Both cases can be expressed compactly as:
+$ P(y=0 | bold(x)) = 1-sigma(z) = sigma(-z) $
+
+The two probabilities can be expressed compactly using the Bernoulli distribution:
 
 $ P(y) = sigma((2y-1)z) $
 
@@ -3073,13 +3082,23 @@ For classification involving $k$ mutually exclusive classes, the network produce
 
 $ bold(z) in RR^k $
 
-The *softmax* function converts these logits into a categorical probability distribution:
+Each logit represents an unnormalized log-probability:
+
+$ z_i = log tilde(P)(y=i | bold(x)) $
+
+The *softmax* function exponentiates and normalizes these logits into a categorical probability distribution:
 
 $ "softmax"(bold(z))_i = e^(z_i)/(sum_(j=1)^k e^(z_j)) $
+
+Taking the logarithm gives:
+
+$ log "softmax"(bold(z))_i = z_i - log sum_j e^(z_j) $
 
 For a true target class $y$, the negative log-likelihood simplifies to:
 
 $ ell = -log "softmax"(bold(z))_y = -z_y + log sum_j e^(z_j) $
+
+The first term pushes the correct class logit upward, while the second term penalizes large logits, particularly the largest incorrect one.
 
 The gradient takes a particularly intuitive form:
 
@@ -3130,6 +3149,40 @@ where $bold(e)_y$ is the one-hot vector corresponding to the correct class.
   image("../images/2/20.png", width: 60%),
   caption: [As one logit dominates the others, softmax approaches a winner-takes-all distribution.]
 )
+
+#note[
+  *Cross-Entropy and Saturation:* When one logit dominates, softmax probabilities approach zero or one. Pairing softmax with cross-entropy produces the gradient *predicted probabilities minus the one-hot target*, preserving a useful corrective signal for incorrect predictions.
+]
+
+=== Out-of-Distribution Overconfidence
+
+Since softmax forces the probabilities of all known classes to sum to $1$, a classifier must assign its probability mass to one of the classes it knows, even when the input does not belong to any of them.
+
+For example, a classifier trained to distinguish cats, dogs and humans might assign nearly $100%$ confidence to one class when presented with a horse. Similarly, a handwritten digit classifier might confidently misclassify a digit rotated by $90 degree$.
+
+#remark[
+  *Handling Unknown Inputs:* When out-of-distribution samples are expected, possible strategies include introducing an explicit *unknown* class, using uncertainty estimation or applying out-of-distribution detection methods. Simply adding an unknown class does not guarantee reliable detection unless it is trained with representative unknown examples.
+]
+
+=== Multimodal Regression: Gaussian Mixture Outputs
+
+A single Gaussian distribution is insufficient when the conditional distribution $p(y | bold(x))$ contains multiple peaks (*modes*) for the same input.
+
+For example, given the same input, a model might predict several plausible outcomes rather than a single average value. Using a single Gaussian would potentially average these modes into an unrealistic prediction.
+
+A solution is to use a *Gaussian Mixture Model*, implemented through a *Mixture Density Network (MDN)*:
+
+$ p(y | bold(x)) = sum_(i=1)^K pi_i(bold(x)) cal(N)(y; mu^(i)(bold(x)), Sigma^(i)(bold(x))) $
+
+where $K$ is the number of mixture components and each component represents a Gaussian distribution.
+
+To parameterize this distribution, the neural network must predict three sets of parameters:
+
+1. *Mixture weights (priors):* $pi_i(bold(x)) = P(c=i | bold(x))$, typically produced through a softmax layer so that all weights are positive and sum to $1$.
+2. *Means:* $mu^(i)(bold(x))$, typically produced using linear output units.
+3. *Covariances:* $Sigma^(i)(bold(x))$, parameterized to guarantee positive definiteness, for example through exponential transformations for diagonal variances.
+
+The resulting mixture can represent multiple plausible outcomes and model complex, multimodal conditional distributions. When one component dominates the others, softmax approaches a winner-takes-all distribution.)
 
 #note[
   *Cross-Entropy and Saturation:* When one logit dominates, softmax probabilities approach zero or one. Pairing softmax with cross-entropy produces the gradient *predicted probabilities minus the one-hot target*, preserving a useful corrective signal for incorrect predictions.
@@ -3606,7 +3659,8 @@ The complete workflow for designing and optimizing neural network outputs follow
 ]
 
 
-== Weight Initialization
+
+== Weight Initialization & Training Stability
 
 While activation functions govern *how* signals are transformed at each unit, parameter initialization determines *whether* signals and gradients propagate cleanly across deep layers without collapsing or diverging at the start of training.
 
@@ -3618,30 +3672,24 @@ While activation functions govern *how* signals are transformed at each unit, pa
     cetz.canvas(length: 0.9cm, {
       import cetz.draw: *
 
-      // Palette colori
       let green-fill = rgb("#e6f2eb")
       let green-stroke = rgb("#1b5e3a")
       let grey-fill = rgb("#f1f5f9")
       let grey-stroke = rgb("#475569")
       let blue-accent = rgb("#1d4ed8")
       let orange-accent = rgb("#c2410c")
-      let red-text = rgb("#991b1b")
 
-      // Helper per disegnare una singola rete neurale (2 -> 3 -> 1)
       let draw-network(offset-x, title, subtitle, w-in, w-out, broken: false) = {
         group({
           translate(x: offset-x)
 
-          // Titoli sopra la rete
           content((3.2, 4.3), text(weight: "bold", size: 10.5pt, title))
           content((3.2, 3.8), text(size: 9pt, fill: rgb("#334155"), subtitle))
 
-          // Posizioni dei nodi
           let x-coords = ((0, 2.3), (0, 0.7))
           let h-coords = ((3.2, 3.0), (3.2, 1.5), (3.2, 0.0))
           let y-coord = (6.2, 1.5)
 
-          // Colori dei neuroni nascosti
           let h-styles = if broken {
             (
               (fill: rgb("#dbeafe"), stroke: blue-accent),
@@ -3656,7 +3704,6 @@ While activation functions govern *how* signals are transformed at each unit, pa
             )
           }
 
-          // Archi Input -> Hidden
           for i in range(2) {
             for j in range(3) {
               let p1 = x-coords.at(i)
@@ -3671,7 +3718,6 @@ While activation functions govern *how* signals are transformed at each unit, pa
             }
           }
 
-          // Archi Hidden -> Output
           for j in range(3) {
             let p1 = h-coords.at(j)
             let col = if broken { h-styles.at(j).stroke } else { grey-stroke }
@@ -3683,7 +3729,6 @@ While activation functions govern *how* signals are transformed at each unit, pa
             )
           }
 
-          // Etichette pesi selezionati (pulite, senza sovrapposizioni)
           content((1.3, 2.95), text(size: 7.5pt, fill: if broken { blue-accent } else { grey-stroke }, w-in.at(0)))
           content((1.3, 1.95), text(size: 7.5pt, fill: if broken { orange-accent } else { grey-stroke }, w-in.at(1)))
           content((1.3, 0.25), text(size: 7.5pt, fill: if broken { green-stroke } else { grey-stroke }, w-in.at(2)))
@@ -3692,24 +3737,20 @@ While activation functions govern *how* signals are transformed at each unit, pa
           content((4.8, 1.72), text(size: 7.5pt, fill: if broken { orange-accent } else { grey-stroke }, w-out.at(1)))
           content((4.8, 0.50), text(size: 7.5pt, fill: if broken { green-stroke } else { grey-stroke }, w-out.at(2)))
 
-          // Nodi Input (x1, x2)
           for (idx, pos) in x-coords.enumerate() {
             circle(pos, radius: 0.4, fill: green-fill, stroke: 1.3pt + green-stroke)
             content(pos, $x_#(idx + 1)$)
           }
 
-          // Nodi Hidden (h1, h2, h3)
           for (idx, pos) in h-coords.enumerate() {
             let st = h-styles.at(idx)
             circle(pos, radius: 0.4, fill: st.fill, stroke: 1.3pt + st.stroke)
             content(pos, $h_#(idx + 1)$)
           }
 
-          // Nodo Output (y)
           circle(y-coord, radius: 0.4, fill: green-fill, stroke: 1.3pt + green-stroke)
           content(y-coord, $hat(y)$)
 
-          // Didascalia inferiore
           if broken {
             content((3.2, -1.5), align(center, text(size: 8.5pt, fill: palettes.light.ink)[
               *Symmetry Broken:* distinct weights yield\
@@ -3726,7 +3767,6 @@ While activation functions govern *how* signals are transformed at each unit, pa
         })
       }
 
-      // Disegna le due reti affiancate
       draw-network(
         0,
         "Symmetric Initialization",
@@ -3736,7 +3776,6 @@ While activation functions govern *how* signals are transformed at each unit, pa
         broken: false
       )
 
-      // Linea tratteggiata centrale
       line((7.3, -1.5), (7.3, 4.5), stroke: (dash: "dashed", paint: rgb("#cbd5e1"), thickness: 1pt))
 
       draw-network(
@@ -3783,7 +3822,7 @@ While activation functions govern *how* signals are transformed at each unit, pa
   Because ReLU zeroes out roughly half of its inputs (halving the output variance), *He* initialization introduces an extra factor of $2$ compared to $1 / n_"in"$.
 ] <thm:init-schemes>
 
-== Choosing Activations in Practice
+=== Choosing Activations in Practice
 
 #note[
   *Architectural Guidelines:*
@@ -3825,7 +3864,6 @@ While activation functions govern *how* signals are transformed at each unit, pa
 
 Having established how activation functions and weight initialization keep gradient signals flowing during optimization, we now examine the *forward pass*: what functions neural networks can represent, and how *depth* ($L$) and *width* ($d_l$) govern expressivity and approximation accuracy.
 
-
 In a feedforward network with $L$ layers, each hidden representation is computed recursively as:
 $ bold(h)^((l)) = g(bold(W)^((l)top) bold(h)^((l-1)) + bold(b)^((l))), quad l = 1, dots, L $
 with $bold(h)^((0)) = bold(x)$. Designing an architecture requires choosing the *depth* $L$ and the *width* $d_l$ of each layer.
@@ -3843,7 +3881,9 @@ with $bold(h)^((0)) = bold(x)$. Designing an architecture requires choosing the 
   - *Model selection:* In practice, depth and width are selected empirically by minimizing *validation error*.
 ]
 
-=== From Sigmoids to Step Functions
+=== Depth, Width & Universal Approximation
+
+==== From Sigmoids to Step Functions
 
 #definition[Reparameterizing a Scalar Sigmoid Unit][
   A single-input sigmoid unit $sigma(w x + b)$ can be written in centered form as:
@@ -3851,12 +3891,10 @@ with $bold(h)^((0)) = bold(x)$. Designing an architecture requires choosing the 
   - The *steepness parameter* $k = w$ controls the transition sharpness, with slope $k / 4$ at the midpoint $x = a$.
   - The *threshold location* $a = -b / w$ determines where the transition occurs.
 
-
-#figure(
-  image("../images/2/25.png", width: 50%),
-  caption: [Effect of increasing $k$ on $sigma(k(x - 0.5))$ for $k in {1, 10, 100}$.]
-)
-
+  #figure(
+    image("../images/2/25.png", width: 50%),
+    caption: [Effect of increasing $k$ on $sigma(k(x - 0.5))$ for $k in {1, 10, 100}$.]
+  )
 ] <def:steep-sigmoid>
 
 #example[Approaching a Heaviside Step Function][
@@ -3868,18 +3906,16 @@ with $bold(h)^((0)) = bold(x)$. Designing an architecture requires choosing the 
   Increasing the weight magnitude $k$ turns a smooth sigmoid into an arbitrarily sharp *step function*; combining two opposing steps yields a localized *bump*.
 ]
 
-=== Building Localized Bumps from Two Sigmoids
+==== Constructive Approximation with One Hidden Layer
 
 #definition[Two-Unit Bump Construction][
   Consider a one-hidden-layer network with scalar input $x$, two hidden sigmoid units shifted to $a_1 < a_2$, and output weights $v_1 = 1, v_2 = -1$:
   $ hat(y)(x) = sigma(w (x - a_1)) - sigma(w (x - a_2)) $
 
-
-#figure(
-  image("../images/2/26.png", width: 50%),
-  caption: [Difference of two shifted sigmoids ($a_1 = 0.3, a_2 = 0.7, w = 30$) forming a localized bump on $[0.3, 0.7]$.]
-)
-
+  #figure(
+    image("../images/2/26.png", width: 50%),
+    caption: [Difference of two shifted sigmoids ($a_1 = 0.3, a_2 = 0.7, w = 30$) forming a localized bump on $[0.3, 0.7]$.]
+  )
 ] <def:sigmoid-bump>
 
 #note[
@@ -3888,8 +3924,6 @@ with $bold(h)^((0)) = bold(x)$. Designing an architecture requires choosing the 
   - Subtracting the second step from the first isolates a rectangular *bump* supported on $[a_1, a_2]$.
   - Adjusting $(a_1, a_2, w)$ and the output weight $v$ allows us to translate, widen, sharpen, or invert the bump—providing the elementary building blocks for function approximation.
 ]
-
-=== Constructive Approximation with One Hidden Layer
 
 #theorem[Staircase Approximation via Shared Steps][
   To approximate a target function $f: [0, 1] arrow.r RR$ using $N$ subintervals of width $1/N$:
@@ -3905,7 +3939,7 @@ with $bold(h)^((0)) = bold(x)$. Designing an architecture requires choosing the 
   caption: [Approximation of $f(x) = x^2$ on $[0, 1]$ using $N = 4$ intervals ($k = 200$, maximum error $0.23$ at $x = 1$).]
 )
 
-=== Approximation Behavior Across Function Regimes
+==== Approximation Behavior Across Function Regimes
 
 #figure(
   image("../images/2/28.png", width: 100%),
@@ -3938,7 +3972,7 @@ with $bold(h)^((0)) = bold(x)$. Designing an architecture requires choosing the 
   - However, because any finite sum of sigmoids is everywhere *continuous*, the network must pass through the midpoint of the jump—achieving arbitrarily small *mean squared error (MSE)*, though pointwise error at the discontinuity never reaches zero.
 ]
 
-=== Approximation Error vs. Layer Width
+==== Approximation Error vs. Layer Width
 
 Having observed qualitatively how increasing the number of hidden units $N$ improves the fit across smooth curves, sharp peaks, and discontinuities, we now quantify how fast the approximation error decays as layer width grows.
 
@@ -3966,8 +4000,6 @@ Having observed qualitatively how increasing the number of hidden units $N$ impr
   image("../images/2/31.png", width: 60%),
   caption: [Log-log decay of maximum approximation error versus number of hidden units $N$ (with $k = 20 N$ on $[0, 1]$).]
 )
-
-== The Universal Approximation Theorem
 
 #theorem[Universal Approximation (Hornik et al., 1989; Cybenko, 1989; Leshno et al., 1993)][
   Let $K subset RR^d$ be a compact (closed and bounded) subset, $f: K arrow.r RR$ any continuous function, and $epsilon > 0$ any desired error tolerance. Then there exists a feedforward network with *one hidden layer* of $N$ units and a linear output layer:
@@ -4002,7 +4034,7 @@ Because modern networks rely on ReLUs rather than sigmoids, we construct piecewi
   caption: [Left: constructing a triangular hat from three ReLUs. Right: approximating $sin(x)$ on $[0, 2 pi]$ using $4$ linear pieces (max error $0.21$) versus $12$ pieces (max error $0.033$).]
 )
 
-== Scaling to Higher Dimensions: Walls and the Curse of Dimensionality
+=== Scaling to Higher Dimensions: The Curse of Dimensionality
 
 While partitioning a 1D interval into $N$ segments is inexpensive, extending the same construction to $d$ input dimensions reveals why shallow networks suffer from exponential width growth.
 
@@ -4018,7 +4050,7 @@ While partitioning a 1D interval into $N$ segments is inexpensive, extending the
   - *Exponential grid scaling:* Partitioning each of the $d$ input axes into $10$ intervals requires $10$ cells in 1D, $10^2 = 100$ cells in 2D, and $10^d$ towers in $d$ dimensions—making shallow grid-based approximation intractable for high-dimensional inputs.
 ]
 
-=== Geometric Combinations in 2D: Band, Corner, and Wedge
+==== Geometric Combinations in 2D: Band, Corner, and Wedge
 
 With two hidden sigmoid units on $bold(x) = (x_1, x_2)^top$, each hidden unit defines a linear half-space cut, and the output layer combines them via linear weights:
 $ hat(y)(bold(x)) = v_A sigma(bold(w)_A^top bold(x) + b_A) + v_B sigma(bold(w)_B^top bold(x) + b_B) $
@@ -4103,8 +4135,7 @@ Rather than tiling the input space with exponentially many units in a single lay
   *Geometric Intuition & Inductive Bias:* An absolute-value unit $g(z) = |z|$ maps a point and its reflection across $z = 0$ to the same output, *folding* the input space like a sheet of paper. Subsequent layers operate simultaneously on all folded copies, yielding $2^L$ symmetric regions after $L$ folds. Deep architectures thus encode a structural *prior* that the target function is a composition of simpler functions or exhibits hierarchical symmetry.
 ]
 
-== Chain Connectivity
-
+=== Architectural Connectivity: MLPs, CNNs & RNNs
 
 #example[Depth Improves Generalization Beyond Parameter Count (SVHN)][
   On the Street View House Numbers (SVHN) benchmark (Goodfellow et al., 2014), test accuracy increases steadily as depth grows from $3$ to $11$ hidden layers. Crucially, this gain is *not* merely due to higher parameter capacity: shallow $3$-layer networks begin to overfit beyond $approx 20"M"$ parameters, whereas $11$-layer architectures continue improving past $60"M"$ parameters—demonstrating that depth provides a superior inductive bias for visual recognition.
@@ -4139,7 +4170,7 @@ Depth alone is only one architectural axis; how units are connected across layer
   By providing an unimpeded identity pathway for gradients to *skip* intermediate layers, residual connections alleviate vanishing gradients and enable the reliable training of networks exceeding $100$ layers.
 ]
 
-== Exercise: Building Functions with ReLUs
+=== Exercise: Building Functions with ReLUs
 
 #yourturn[*Constructing Piecewise-Linear Functions & Counting Parameters*
   #set enum(numbering: "a)")
@@ -4185,9 +4216,10 @@ Depth alone is only one architectural axis; how units are connected across layer
   Any composition of affine transformations $bold(x) mapsto bold(W)^((L)) dots.c (bold(W)^((1)) bold(x) + bold(b)^((1))) + dots.c + bold(b)^((L))$ collapses algebraically into a single affine map $bold(W)_"eff" bold(x) + bold(b)_"eff"$. Since $f(x) = |x|$ is non-linear (its slope changes from $-1$ to $+1$ at $x = 0$), no linear network of any depth can represent it.
 ]
 
-// --- SLIDES 36–37: Synthesis & Looking Ahead to Back-Propagation ---
-== Synthesis & The Computational Bottleneck of Training
+== Training Neural Networks: From Expressivity to Optimization
+
 === Key Takeaways on Expressivity & Depth
+
 #note[
   - *Wide is sufficient:* Adding localized bumps or triangular hats in a single hidden layer can approximate any continuous function on a compact domain (*Universal Approximation Theorem*).
   - *Deep is efficient:* Function composition across layers multiplies linear regions exponentially ($2 L$ units can yield $2^L$ linear pieces), achieving superior parameter efficiency and generalization on structured real-world data.
@@ -4198,7 +4230,7 @@ Depth alone is only one architectural axis; how units are connected across layer
   *Transition to Back-Propagation:* We now possess an expressive *forward* architecture. To train it via Stochastic Gradient Descent (SGD), however, we must compute the gradient $nabla_(bold(theta)) J$ with respect to *every* parameter—potentially millions or billions of weights—at every update step.
 ]
 
-=== Why Numerical Differentiation Is Intractable
+=== The Computational Bottleneck of Training
 
 Consider a modest feedforward network with architecture $784 - 512 - 512 - 10$, which contains $P = 669,706$ trainable parameters. One naive approach to computing $nabla_(bold(theta)) J$ is *finite-difference approximation*, perturbing one parameter $theta_j$ at a time along the $j$-th standard basis vector $bold(e)_j$:
 $ frac(partial J, partial theta_j) approx frac(J(bold(theta) + epsilon bold(e)_j) - J(bold(theta)), epsilon) $
@@ -4208,13 +4240,17 @@ $ frac(partial J, partial theta_j) approx frac(J(bold(theta) + epsilon bold(e)_j
   + How many forward passes are required to estimate *one* full gradient vector $nabla_(bold(theta)) J$?
   + How long does *one* SGD parameter update step take?
   + If full training requires $10^5$ SGD steps, how long would training take in total?
- #line(length: 400pt, stroke: (paint: palettes.light.eg, thickness: 1pt))
+
+  #line(length: 400pt, stroke: (paint: palettes.light.eg, thickness: 1pt))
 
   + *Forward passes per gradient:* We need $1$ baseline evaluation $J(bold(theta))$ plus $1$ perturbed evaluation $J(bold(theta) + epsilon bold(e)_j)$ for each parameter, totaling:
     $ P + 1 = 669,707 "forward passes" $
+
   + *Time per SGD step:* At $1" ms"$ per forward pass, one step requires:
     $ 669,707" ms" approx 669.7" seconds" approx 11.16" minutes" $
+
   + *Total training time ($10^5$ steps):*
     $ 10^5 times 669.7" s" approx 6.7 times 10^7" seconds" approx 775" days" approx 2.12" years" $
+
   This prohibitive $O(P)$ forward-pass scaling motivates the *back-propagation algorithm*, which computes the exact gradient with respect to all $P$ parameters in a single forward and backward pass ($O(1)$ passes).
 ]
