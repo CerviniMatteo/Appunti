@@ -73,8 +73,7 @@ The diagram summarizes one training iteration. The first two operations compute 
 == Notation
 
 #let notation-table(title, ..rows) = {
-  block(breakable: false)[
-    #set text(size: 0.85em)
+  block(breakable: true)[
     #table(
       columns: (auto, 1fr, 1.3fr),
       stroke: (x, y) => (
@@ -82,12 +81,12 @@ The diagram summarizes one training iteration. The first two operations compute 
         bottom: 0pt + palettes.light.def,
       ),
       fill: (x, y) => if y <= 1 { palettes.light.def.transparentize(84%) } else { none },
-      inset: 4.5pt,
       table.cell(colspan: 3, align: center)[#text(fill: palettes.light.def)[*#title*]],
       [#text(fill: palettes.light.def)[*Symbol*]],
       [#text(fill: palettes.light.def)[*Definition*]],
       [#text(fill: palettes.light.def)[*Explanation*]],
-      ..rows
+      ..rows,
+      table.hline(stroke: 1pt + palettes.light.def)
     )
   ]
 }
@@ -143,350 +142,959 @@ The diagram summarizes one training iteration. The first two operations compute 
 
 == Forward pass: computing the prediction
 
-The input is propagated from the first layer to the last. Each layer performs an *affine transformation* followed by a non-linear activation.
+The *forward pass* is the process through which a neural network transforms an input into a prediction. Information flows sequentially, from the input layer to the output layer.
 
-// Parametri geometrici per allineamento preciso
-#let node-d = 1.25cm
-#let node-gap = 12pt
-#let conn-w = 2.2cm
+At each layer, the network computes a weighted combination of the previous activations, adds a bias, and applies an activation function.
 
-#let neuron(label, color) = box(
-  width: node-d,
-  height: node-d,
-  radius: 50%,
-  fill: color.lighten(88%),
-  stroke: 1.2pt + color,
-  align(center + horizon)[$ #label $],
-)
+=== General formulation
 
-#let layer(title, neurons, color, subtitle) = block(width: 2.2cm)[
-  #align(center)[
-    #text(weight: "bold", size: 10pt)[#title]
-    #v(10pt)
-    #stack(
-      dir: ttb,
-      spacing: node-gap,
-      ..neurons.map(n => neuron(n, color)),
-    )
-    #v(10pt)
-    #box(height: 1.2em, align(center + top)[
-      #text(size: 8.5pt, fill: luma(60))[#subtitle]
-    ])
-  ]
+Let $h^((l-1))$ denote the output of the previous layer. The computation performed by layer $l$ consists of two steps:
+
+#align(center)[
+  #set text(size: 1.15em)
+  $
+    z^((l)) = (W^((l)))^top h^((l-1)) + b^((l))
+  $
+  #v(5pt)
+  $
+    h^((l)) = g^((l))(z^((l)))
+  $
 ]
 
-// Disegna le 9 connessioni vettoriali tra i 3 neuroni di sinistra e i 3 di destra
-#let connections(number, is-last: false) = {
-  let total-h = 3 * node-d + 2 * node-gap
-  let y-centers = (
-    node-d / 2,
-    node-d * 1.5 + node-gap,
-    node-d * 2.5 + 2 * node-gap,
-  )
+where:
 
-  block(width: conn-w)[
-    #align(center)[
-      // Spazio corrispondente al titolo del layer per allineare i nodi
-      #text(weight: "bold", size: 10pt)[#hide[Title]]
-      #v(10pt)
-      #box(width: conn-w, height: total-h)[
-        #for y1 in y-centers {
-          for y2 in y-centers {
-            let stroke-color = if is-last { palettes.light.eg.lighten(35%) } else { palettes.light.def.lighten(35%) }
-            place(top + left, line(
-              start: (2pt, y1),
-              end: (conn-w - 2pt, y2),
-              stroke: 0.75pt + stroke-color,
-            ))
-          }
-        }
-        // Piccola freccia centrale indicativa della direzione
-        #place(center + horizon, rect(
-          fill: white,
-          inset: 2pt,
-          radius: 3pt,
-          text(size: 8pt, fill: if is-last { palettes.light.eg } else { palettes.light.def })[▶]
-        ))
-      ]
-      #v(10pt)
-      #box(height: 1.2em, align(center + top)[
-        #text(size: 8.5pt)[$W^((#number)), b^((#number))$]
-      ])
-    ]
-  ]
-}
+- $W^((l))$ is the weight matrix connecting the previous layer to the current one.
+- $b^((l))$ is the bias vector.
+- $z^((l))$ contains the *pre-activations*, namely the values obtained before applying the activation function.
+- $g^((l))$ is the activation function, applied element-wise.
+- $h^((l))$ is the output, or *activation*, of the current layer.
 
-// Intestazione
+The initial activation is simply the network input:
+
+$
+  h^((0)) = x
+$
+
+These operations are repeated for each layer, from $l=1$ to $l=L$.
+
+=== From input to prediction
+
+The forward pass can be understood as a sequence of transformations:
+
 #align(center)[
-  #text(size: 16pt, weight: "bold")[Feed-Forward Neural Network]
-  #v(2pt)
-  #text(size: 9.5pt, fill: luma(100))[Four-layer architecture — forward and backward propagation]
-]
-
-#v(18pt)
-
-// Diagramma principale
-#align(center)[
+  #set text(size: 10pt)
   #grid(
-    columns: (auto, auto, auto, auto, auto, auto, auto),
-    column-gutter: 2pt,
-    align: top + center,
-
-    layer(
-      "Input",
-      ($x_1$, $x_2$, $x_3$),
-      palettes.light.def,
-      [$h^((0)) = x$],
-    ),
-
-    connections(1),
-
-    layer(
-      "Hidden 1",
-      ($h_1^((1))$, $h_2^((1))$, $h_3^((1))$),
-      palettes.light.def,
-      [$h^((1)) = g(z^((1)))$],
-    ),
-
-    connections(2),
-
-    layer(
-      "Hidden 2",
-      ($h_1^((2))$, $h_2^((2))$, $h_3^((2))$),
-      palettes.light.def,
-      [$h^((2)) = g(z^((2)))$],
-    ),
-
-    connections(3, is-last: true),
-
-    layer(
-      "Output",
-      ($hat(y)_1$, $hat(y)_2$, $hat(y)_3$),
-      palettes.light.eg,
-      [$hat(y) = sigma(z^((3)))$],
-    ),
+    columns: (1fr, auto, 1.4fr, auto, 1fr),
+    column-gutter: 8pt,
+    align: center + horizon,
+    [
+      #box(
+        width: 100%,
+        fill: palettes.light.thm.lighten(93%),
+        stroke: 0.8pt + palettes.light.def.lighten(55%),
+        radius: 5pt,
+        inset: 10pt,
+      )[
+        *Input*
+        #v(3pt)
+        $h^((0)) = x$
+      ]
+    ],
+    text(fill: palettes.light.def, size: 15pt)[$arrow.r$],
+    [
+      #box(
+        width: 100%,
+        fill: palettes.light.def.lighten(93%),
+        stroke: 0.8pt + palettes.light.def.lighten(55%),
+        radius: 5pt,
+        inset: 10pt,
+      )[
+        *Hidden layers*
+        #v(3pt)
+        $z^((l)) = (W^((l)))^top h^((l-1)) + b^((l))$
+        #v(2pt)
+        $h^((l)) = g^((l))(z^((l)))$
+      ]
+    ],
+    text(fill: palettes.light.def, size: 15pt)[$arrow.r$],
+    [
+      #box(
+        width: 100%,
+        fill: palettes.light.eg.lighten(93%),
+        stroke: 0.8pt + palettes.light.eg.lighten(55%),
+        radius: 5pt,
+        inset: 10pt,
+      )[
+        *Output layer*
+        #v(3pt)
+        $hat(y) = o(z^((L)))$
+      ]
+    ],
   )
 ]
 
-#v(20pt)
+Each layer receives the activations produced by the previous one and generates new activations for the next layer. Consequently, the original input is progressively transformed into a representation suitable for the final prediction.
 
-// Box riassuntivi Forward e Backward Pass
-#grid(
-  columns: (1fr, 1fr),
-  gutter: 12pt,
-  
-  box(
-    width: 100%,
-    fill: palettes.light.def.lighten(92%),
-    stroke: 0.7pt + palettes.light.def.lighten(40%),
-    radius: 6pt,
-    inset: 10pt,
-  )[
-    #text(size: 9pt, weight: "bold", fill: palettes.light.def)[FORWARD PASS $arrow.r$]
-    #v(4pt)
-    #text(size: 8.5pt)[
-      Input $x$ $arrow.r$ weighted sum $z^((l)) = W^((l))h^((l-1)) + b^((l))$ $arrow.r$ activation $h^((l))$ $arrow.r$ prediction $hat(y)$
-    ]
-  ],
+=== Output and activation functions
 
-  box(
-    width: 100%,
-    fill: palettes.light.eg.lighten(92%),
-    stroke: 0.7pt + palettes.light.eg.lighten(40%),
-    radius: 6pt,
-    inset: 10pt,
-  )[
-    #text(size: 9pt, weight: "bold", fill: palettes.light.eg)[$arrow.l$ BACK-PROPAGATION]
-    #v(4pt)
-    #text(size: 8.5pt)[
-      Error gradient flows backward: $delta^((3)) = hat(y) - y quad arrow.l quad delta^((2)) quad arrow.l quad delta^((1))$
-    ]
-  ]
+The activation function determines how each neuron responds to its input. Without non-linear activations, stacking multiple layers would be equivalent to a single affine transformation, limiting the expressive power of the network.
+
+A common choice for hidden layers is the *Rectified Linear Unit (ReLU)*:
+
+$
+  g(z) = max(0, z)
+$
+
+It preserves positive values and sets negative values to zero.
+
+At the output layer, the activation function depends on the task:
+
+#table(
+  columns: (auto, auto, auto),
+  inset: 7pt,
+  stroke: none,
+  table.hline(stroke: 0.05em + palettes.light.def),
+  fill: (x, y) => if y == 0 { palettes.light.def.lighten(92%) } else { none },
+  [*Task*], [*Activation*], [*Purpose*],
+  table.hline(stroke: 0.05em + palettes.light.def),
+  [Regression], [Linear], [Predict continuous values],
+  [Binary classification], [Sigmoid], [Predict a probability],
+  [Multi-class classification], [Softmax], [Predict class probabilities],
+  table.hline(stroke: 0.05em + palettes.light.def),
 )
-#pagebreak()
 
-#note[*Layer computations*
+For a $k$-class classification problem, softmax is defined as:
 
-  For each layer $l$, the forward pass computes:
+$
+  hat(y)_j =
+  frac(e^(z_j^((L))), sum_(r=1)^k e^(z_r^((L))))
+$
 
-  $z^((l)) = (W^((l)))^top h^((l-1)) + b^((l))$
+It converts the output logits into a probability distribution, where each probability lies between zero and one and:
 
-  $h^((l)) = g(z^((l)))$
+$
+  sum_(j=1)^k hat(y)_j = 1
+$
 
-  During back-propagation, the error signal is propagated backwards:
+The predicted class is the one associated with the highest probability.
 
-  $delta^((l)) =
-    (W^((l+1)) delta^((l+1)))
-    dot.c g'^((l))(z^((l)))$
 
-  The gradients are then computed as:
+#example[Computing a single neuron][
+  Consider a neuron receiving two inputs:
 
-  $frac(partial ell, partial W^((l))) =
-    h^((l-1)) (delta^((l)))^top$
+  $
+    x = mat(delim: "[", 2, -1), quad
+    w = mat(delim: "[", 0.5, 1), quad b = 0.5
+  $
 
-  $frac(partial ell, partial b^((l))) = delta^((l))$
+  Its pre-activation is:
+
+  $
+    z = 0.5 dot 2 + 1 dot (-1) + 0.5 = 0.5
+  $
+
+  Applying ReLU:
+
+  $
+    h = max(0, 0.5) = 0.5
+  $
+
+  The neuron therefore outputs $0.5$.
 ]
 
- For layer $l$, the computation is:
+#example[Forward pass through a small network][
+  Consider a network with two inputs, one hidden layer containing two neurons, and one output neuron.
 
-$
-z^((l)) = (W^((l)))^top h^((l-1)) + b^((l))
-$
+  Let:
 
-$
-h^((l)) = g^((l))(z^((l))), \qquad h^((0)) = x
-$
+  $
+    x = mat(delim: "[", 1, 2)
+  $
 
-Here, $W^((l))$ contains the weights connecting the previous layer to the current one, $b^((l))$ contains the biases, and $z^((l))$ is the vector of *pre-activations*. The activation function $g^((l))$, applied element-wise, produces $h^((l))$. Hidden layers commonly use ReLU, $g(z)=max(0,z)$, although other functions are possible.
+  The hidden layer parameters are:
 
-At the output layer, the network converts the final pre-activation into a prediction:
+  $
+    W^((1)) = mat(delim: "[", 1, 0; 0, 1),
+    quad b^((1)) = mat(delim: "[", 0, -1)
+  $
 
-$
-hat(y) = o(z^((L)))
-$
+  The first layer computes:
 
-For a $k$-class classification problem, a common choice is softmax:
+  $
+    z^((1))
+    = (W^((1)))^top x + b^((1))
+    = mat(delim: "[", 1, 0; 0, 1)^top mat(delim: "[", 1, 2)^top
+      + mat(delim: "[", 0, -1)^top
+  $
 
-$
-hat(y)_j = frac(e^(z_j^((L))), sum_(r=1)^k e^(z_r^((L))) )
-$
+  Performing the matrix multiplication for each neuron gives:
 
-The output is a probability vector: each component is between zero and one, and all components sum to one. The predicted class is the one with the largest probability.
+  $
+    z_1^((1)) = 1 dot 1 + 0 dot 2 + 0 = 1,
+    quad
+    z_2^((1)) = 0 dot 1 + 1 dot 2 - 1 = 1
+  $
+
+  Therefore:
+
+  $
+    z^((1)) = mat(delim: "[", 1, 1)
+  $
+
+  Applying ReLU component-wise,
+  $h_j^((1)) = max(0, z_j^((1)))$:
+
+  $
+    h^((1))
+    = mat(delim: "[", max(0, 1), max(0, 1))
+    = mat(delim: "[", 1, 1)
+  $
+
+  Now consider the output layer:
+
+  $
+    W^((2)) = mat(delim: "[", 2, -1),
+    quad b^((2)) = 0
+  $
+
+  Its pre-activation is the weighted sum of the two hidden activations:
+
+  $
+    z^((2))
+    = (W^((2))) h^((1))^top + b^((2))
+    = mat(delim: "[", 2, -1) mat(delim: "[", 1, 1)^top + 0
+    = 2 dot 1 + (-1) dot 1
+    = 1
+  $
+
+  Using a sigmoid output activation:
+
+  $
+    sigma(z) = frac(1, 1 + e^(-z))
+  $
+
+  $
+    hat(y)
+    = sigma(1)
+    = frac(1, 1 + e^(-1))
+    approx 0.731
+  $
+
+  The network therefore predicts a probability of approximately $73.1%$ for the positive class.
+]
+
+=== Important observations
 
 #note[
-  *What is computed in this phase?* The network evaluates the layers in order, from $l=1$ to $l=L$. The intermediate values $z^((l))$ and $h^((l))$ are retained because they will be needed later to calculate the gradients during back-propagation.
+  *Intermediate activations are important.*
+
+  During the forward pass, the network computes and retains the intermediate values $z^((l))$ and $h^((l))$. These values are subsequently used during back-propagation to calculate the gradients needed to update the weights and biases.
 ]
+
+#note[
+  *Forward pass does not mean learning.*
+
+  The forward pass only computes the prediction using the current parameters. Learning occurs during training, when the prediction is compared with the target through a loss function and the parameters are subsequently updated using optimization algorithms.
+]
+
+=== Check your understanding
+
+#yourturn[*Question:*
+  Why are non-linear activation functions necessary between neural network layers?
+  #line(length: 400pt)
+  *Answer:*
+  Because, without them, composing multiple affine transformations would still produce a single affine transformation. Non-linear activations allow the network to learn more complex functions.
+]
+
+#yourturn[*Question:*
+  What is the difference between pre-activation and activation?
+  #line(length: 400pt)
+  *Answer:*
+  The pre-activation $z^((l))$ is the weighted sum plus bias, while the activation $h^((l))$ is the result after applying the activation function.
+]
+
+#yourturn[*Question:*
+  What information is passed from one layer to the next?
+  #line(length: 400pt)
+  *Answer:*
+  The activation vector $h^((l))$, which becomes the input of the following layer.
+]
+
 
 == Loss evaluation: measuring the prediction error
 
-The prediction is compared with the ground-truth target through a *loss function*. For multi-class classification, the usual choice is categorical cross-entropy:
+Once the forward pass produces a prediction, the network needs a way to evaluate how close that prediction is to the desired target.
+
+This is the purpose of a *loss function*: it measures the discrepancy between the predicted output and the ground-truth target.
+
+The loss provides a numerical signal that indicates how well the network is performing and guides the learning process.
+
+=== Loss function vs. cost function
+
+Although often used interchangeably, *loss* and *cost* refer to two different quantities:
+
+- *Loss function:* measures the prediction error for a single training example.
+- *Cost function:* aggregates the losses over a dataset, producing a single scalar value that summarizes the network performance.
+
+For a dataset containing $n$ examples, the average cost is:
+
+#align(center)[
+  $
+    J(theta) = frac(1,n) sum_(i=1)^n
+    ell(hat(y)^((i)), y^((i)))
+  $
+]
+
+where:
+
+- $theta$ represents all trainable parameters of the network, including weights and biases;
+- $y^((i))$ is the ground-truth target for example $i$;
+- $hat(y)^((i))$ is the prediction produced by the network for that example;
+- $ell(hat(y)^((i)), y^((i)))$ is the individual loss measuring their discrepancy;
+- the sum computes the total loss over all $n$ examples;
+- the factor $frac(1,n)$ converts the total into an average, making the cost independent of the dataset size.
+
+The cost is therefore a function of $theta$: changing the network parameters changes the predictions $hat(y)^((i))$, and consequently changes the average loss. Training aims to find the value of $theta$ that minimizes $J(theta)$.
+
+In practice, computing the cost over the entire dataset at every iteration can be expensive. Therefore, training commonly uses *mini-batches*, computing the average loss over a smaller subset of $m$ examples:
 
 $
-ell(hat(y),y) = -sum_(j=1)^k y_j log(hat(y)_j)
+  J_"batch"(theta) =
+  frac(1,m) sum_(i=1)^m
+  ell(hat(y)^((i)), y^((i)))
 $
 
-When the target is encoded as a one-hot vector, only the component corresponding to the correct class $c$ is equal to one. The expression therefore simplifies to:
+The objective of training is to find the parameters $theta$ that minimize this cost.
+
+#note[
+  *What should we remember?*
+
+  - The cost function summarizes network performance using a single scalar.
+  - Generally, lower cost indicates better performance.
+  - A cost of zero corresponds to perfect predictions on the evaluated dataset when the loss is non-negative.
+  - The cost function must reflect the actual purpose of the network.
+
+  Minimizing the cost is the objective behind optimization algorithms such as gradient descent.
+]
+
+=== Choosing a loss function
+
+The appropriate loss function depends on the task performed by the network.
+
+Two main categories are commonly considered:
+
+#table(
+  columns: (auto, auto, auto),
+  inset: 8pt,
+  stroke: none,
+  fill: (x, y) => if y == 0 { palettes.light.def.lighten(92%) } else { none },
+  table.hline(stroke: 0.05em + palettes.light.def),
+  [*Task*], [*Loss functions*], [*Objective*],
+  table.hline(stroke: 0.05em + palettes.light.def),
+  [Classification], [Cross-Entropy, Negative Log-Likelihood], [Predict class probabilities],
+  [Regression], [MSE, MAE, Huber Loss], [Predict continuous values],
+  table.hline(stroke: 0.05em + palettes.light.def)
+)
+
+==== Classification losses
+
+In classification, the network usually produces a probability distribution over the possible classes.
+
+Let $y$ represent the true target distribution and $hat(y)$ the predicted distribution, where:
 
 $
-ell(hat(y),y) = -log(hat(y)_c)
+  hat(y)_j = P(y=j | x, theta)
 $
 
-For example, assigning probability $0.9$ to the correct class gives a small loss, $-log(0.9)$, whereas assigning probability $0.1$ gives a much larger loss, $-log(0.1)$. Thus, the loss penalizes confident but incorrect predictions.
+The most common approach is based on *maximum likelihood estimation*: the network should assign high probability to the correct class.
 
-For a training set containing $n$ examples, the objective is the average loss:
+Equivalently, we minimize the *negative log-likelihood (NLL)*:
 
 $
-J(theta) = frac(1,n) sum_(i=1)^n
-ell(hat(y)^((i)),y^((i)))
+  ell(hat(y), y) = -log P(y | x, theta)
 $
 
-Training aims to find the parameters $theta$, that is, all weights and biases, that minimize $J(theta)$. In practice, the average is often computed over a *mini-batch* of $m$ examples rather than over the entire dataset.
+For a categorical distribution with $k$ classes, this becomes the *categorical cross-entropy*:
+
+$
+  ell(hat(y), y) =
+  -sum_(j=1)^k y_j log(hat(y)_j)
+$
+
+When the target is represented as a one-hot vector, only the component corresponding to the correct class $c$ is equal to one. Therefore:
+
+$
+  ell(hat(y), y) = -log(hat(y)_c)
+$
+
+The loss depends only on the probability assigned to the correct class: higher probability produces lower loss, while lower probability produces higher loss.
+
+#example[
+  *Categorical cross-entropy*
+
+  Consider a three-class classification problem where the correct class is class 2:
+
+  $
+    y = (0, 1, 0)
+  $
+
+  Suppose the network predicts:
+
+  $
+    hat(y) = (0.2, 0.7, 0.1)
+  $
+
+  The loss is:
+
+  $
+    ell = -log(0.7) approx 0.357
+  $
+
+  If the network instead assigns only $0.1$ probability to the correct class:
+
+  $
+    hat(y) = (0.6, 0.1, 0.3)
+  $
+
+  $
+    ell = -log(0.1) approx 2.303
+  $
+
+  The second prediction receives a much larger penalty because the network is less confident about the correct class.
+]
+
+==== Binary Cross-Entropy
+
+For binary classification, the output represents the probability of belonging to the positive class.
+
+The *Binary Cross-Entropy (BCE)* loss is:
+
+$
+  ell(y, hat(y)) =
+  -[y log(hat(y)) +
+  (1-y) log(1-hat(y))]
+$
+
+where $y in {0,1}$ and $hat(y) in [0,1]$.
+
+The expression handles both possible targets:
+
+- If $y=1$, the loss penalizes low predicted probabilities.
+- If $y=0$, the loss penalizes high predicted probabilities.
+
+Binary cross-entropy can also be applied independently to multiple binary labels, as in *multi-label classification*.
+
+==== Cross-Entropy: Binary, Categorical and Sparse Categorical
+The main cross-entropy variants address different classification settings:
+
+#align(center)[
+  #table(
+    columns: (auto, auto, auto, auto),
+    inset: 9pt,
+    align: (left, left, left, left),
+    stroke: none,
+    fill: (x, y) => if y == 0 { palettes.light.def.lighten(88%) }
+      else if calc.even(y) { palettes.light.def.lighten(97%) }
+      else { none },
+
+    table.hline(stroke: 0.8pt + palettes.light.def),
+    [*Loss function*], [*Task*], [*Target*], [*Output*],
+    table.hline(stroke: 0.6pt + palettes.light.def),
+
+    [*Binary Cross-Entropy (BCE)*],
+    [Binary classification],
+    [Single binary label (0 or 1)],
+    [One sigmoid output],
+
+    [*Categorical Cross-Entropy (CCE)*],
+    [Multi-class classification],
+    [One-hot encoded vector],
+    [Softmax probability distribution],
+
+    [*Sparse Categorical Cross-Entropy*],
+    [Multi-class classification],
+    [Integer class index],
+    [Softmax probability distribution],
+
+    [*Binary Cross-Entropy per label*],
+    [Multi-label classification],
+    [Multiple independent binary labels],
+    [One sigmoid output per label],
+
+    table.hline(stroke: 0.8pt + palettes.light.def),
+  )
+]
+
+#note[
+  *A useful distinction*
+
+  *Binary cross-entropy* treats each output as a separate binary prediction. Multiple labels can therefore be positive simultaneously.
+
+  *Categorical cross-entropy* and *sparse categorical cross-entropy* represent the same multi-class objective. The former expects a one-hot target, while the latter expects the integer index of the target class.
+]
+
+==== Regression losses
+
+In regression, the network predicts continuous values rather than class probabilities.
+
+The loss measures the numerical difference between the prediction $f(x; theta)$ and the target $y$.
+
+Three common choices are Mean Squared Error, Mean Absolute Error and Huber Loss.
+
+#definition[Mean Squared Error (MSE)][
+  Also known as *L2 loss*, it computes the squared difference between prediction and target:
+
+  $
+    ell(y, hat(y)) = (y-hat(y))^2
+  $
+
+  For a dataset of $n$ examples:
+
+  $
+    J(theta) = frac(1,n) sum_(i=1)^n
+    (y^((i))-f(x^((i));theta))^2
+  $
+
+  Squaring the error penalizes large deviations more heavily than small ones.
+
+  Under a Gaussian observation model with fixed variance, minimizing the negative log-likelihood is equivalent to minimizing the squared error (up to a positive constant and additive terms).
+]
+
+#definition[Mean Absolute Error (MAE)][
+  Also known as *L1 loss*, it computes the absolute difference between prediction and target:
+
+  $
+    ell(y, hat(y)) = |y-hat(y)|
+  $
+
+  Unlike MSE, the error grows linearly rather than quadratically. Therefore, large errors have less influence compared with MSE.
+
+  MSE is associated with predicting the conditional mean, whereas MAE is associated with predicting the conditional median.
+]
+
+#definition[Huber Loss][
+  Huber Loss combines the properties of MSE and MAE.
+
+  It behaves quadratically for small errors and linearly for large errors:
+
+  $
+    ell_delta(e) = cases(
+      1/2 e^2 quad quad quad quad & |e| <= delta,
+      delta(|e|-1/2 delta) & "otherwise",
+    )
+  $
+
+  where $e=y-hat(y)$ and $delta>0$ determines the transition between the two regions.
+
+  This makes Huber Loss less sensitive to large errors (outliers) than MSE, while retaining a smooth quadratic region around zero.
+]
+
+#example[
+  *Comparing regression losses*
+
+  Consider a prediction error of $e=2$.
+
+  The three losses, using $delta=1$ for Huber, are:
+
+  $
+    "MSE" = 2^2 = 4
+  $
+
+  $
+    "MAE" = |2| = 2
+  $
+
+  $
+    "Huber" = 1(2-1/2) = 1.5
+  $
+
+  For this relatively large error, Huber grows linearly, avoiding the quadratic penalty of MSE.
+]
+
+=== Why does the choice of loss matter?
+
+The loss function does more than measure prediction accuracy: its derivative determines the error signal used to update the network parameters.
+
+During training, the gradient of the cost function should provide a sufficiently strong and useful direction for the optimization algorithm.
+
+A problem occurs when the loss and output activation produce *very small gradients*, a phenomenon associated with saturation.
+
+For example, when an output unit saturates, combining it with MSE can produce very small gradients, slowing down learning.
+
+Negative log-likelihood helps avoid this problem in many models. In particular, the logarithm can counteract the saturation caused by exponential output functions, providing more useful gradients.
+
+This is one reason why cross-entropy is widely preferred for classification tasks.
+
+#note[
+  *Why not always use MSE?*
+
+  MSE is perfectly suitable for many regression problems. However, for classification with probabilistic outputs, cross-entropy generally provides a more suitable learning signal.
+
+  The choice of loss should therefore depend on both the prediction task and the behavior of the output layer.
+]
+
+=== Additional observations
+
+#note[
+  *The loss is not the same as accuracy.*
+
+  Accuracy measures the fraction of correctly classified examples, while cross-entropy also considers the confidence of the predictions.
+
+  A network can classify every example correctly but still have a relatively high loss if its predicted probabilities are poorly calibrated.
+]
+
+#note[
+  *A loss function can represent different statistical objectives.*
+
+  In regression, minimizing MSE estimates the conditional mean, whereas minimizing MAE estimates the conditional median.
+
+  The choice of loss therefore influences not only the optimization process but also the quantity the network is learning to predict.
+]
+
+=== Check your understanding
+
+#example[
+  *Questions to consider*
+
+  - What is the difference between a loss function and a cost function?
+
+  - Why does categorical cross-entropy penalize confident but incorrect predictions?
+
+  - When should Binary Cross-Entropy be preferred over Categorical Cross-Entropy?
+
+  - Why is MSE particularly sensitive to outliers?
+
+  - What advantage does Huber Loss provide compared with MSE?
+
+  - Why can a loss function producing very small gradients slow down learning?
+]
 
 == Back-propagation: computing the gradients
 
-Back-propagation computes how much the loss would change if each weight or bias changed slightly. In mathematical terms, it calculates the partial derivatives of the cost with respect to all network parameters:
+The *Back-propagation* algorithm computes how the loss changes with respect to every weight and bias in a neural network. It allows the information from the cost function to flow backward through the network, applying the *chain rule* to efficiently calculate the gradients.
+
+Although analytical expressions for these derivatives can be derived directly, evaluating them independently for every parameter would be computationally expensive.
+
+Back-propagation avoids this by reusing intermediate derivatives throughout the network.
+
+It is important to distinguish *back-propagation* from the complete learning algorithm: back-propagation computes the gradients, while an optimization algorithm such as *Gradient Descent* uses them to update the network parameters.
+
+=== Computational graph and the chain rule
+
+A neural network can be represented as a *computational graph*, where each node performs a mathematical operation and passes its result to the next node.
+
+During the forward pass, each node computes its output and stores the intermediate values required for differentiation. During the backward pass, gradients flow in the opposite direction, from the final loss towards the inputs.
+
+For a generic computational node:
+
+$
+z = f(x,y)
+$
+
+the local derivatives are:
+
+$
+frac(partial z, partial x) quad
+frac(partial z, partial y)
+$
+
+If the node receives an upstream gradient from the loss $J$, the chain rule gives:
+
+$
+frac(partial J, partial x) =
+frac(partial J, partial z)
+frac(partial z, partial x)
+$
+
+$
+frac(partial J, partial y) =
+frac(partial J, partial z)
+frac(partial z, partial y)
+$
+
+Thus, each node combines the gradient received from the next operation with its own local derivatives.
+
+When inputs and outputs are vectors or tensors, these derivatives generalize to *Jacobian matrices*.
+
+#example[*Aplying the chain rule:*
+
+Consider the function:
+
+$
+f(x,y,z) = (x+y)z
+$
+
+evaluated at $x=-2$, $y=5$ and $z=-4$.
+
+We decompose it into two intermediate operations:
+
+$
+q=x+y
+quad f=q z
+$
+
+*1. Forward pass.*
+
+$
+q=-2+5=3
+$
+
+$
+f=3 dot (-4)=-12
+$
+
+*2. Local gradients.*
+
+$
+frac(partial q, partial x)=1
+quad
+frac(partial q, partial y)=1
+$
+
+$
+frac(partial f, partial q)=z=-4
+quad
+frac(partial f, partial z)=q=3
+$
+
+*3. Backward pass.*
+
+Starting from the output, the gradient is:
+
+$
+frac(partial f, partial f)=1
+$
+
+Applying the chain rule:
+
+$
+frac(partial f, partial z)=3
+$
+
+$
+frac(partial f, partial x)=
+frac(partial f, partial q)
+frac(partial q, partial x)
+=-4 dot 1=-4
+$
+
+$
+frac(partial f, partial y)=
+frac(partial f, partial q)
+frac(partial q, partial y)
+=-4 dot 1=-4
+$
+
+This example illustrates the central principle of back-propagation: gradients are computed by traversing the computational graph in reverse order and multiplying the local derivatives along each path.
+]
+
+=== Back-propagation in a neural network
+
+Consider a network composed of an input layer, one or more hidden layers and an output layer. Each neuron performs two operations:
+
+1. *Linear transformation:* computes a weighted sum of its inputs, possibly including a bias.
+2. *Activation function:* applies a nonlinear transformation to the resulting pre-activation.
+
+For a neuron with inputs $x_1,x_2$, weights $w_1,w_2$ and activation function $g$, the computation is:
+
+$
+z=w_1x_1+w_2x_2+b
+$
+
+$
+y=g(z)
+$
+
+The same operations are repeated across the network. For a generic layer $l$:
+
+$
+z^((l))=(W^((l)))^top h^((l-1))+b^((l))
+$
+
+$
+h^((l))=g^((l))(z^((l)))
+$
+
+where $h^((0))=x$ is the network input.
+
+Back-propagation calculates the derivatives of the loss with respect to all network parameters:
 
 $
 nabla_theta J =
-frac(partial J, partial W^((1))),
-frac(partial J, partial b^((1))),
+(
+frac(partial J,partial W^((1))),
+frac(partial J,partial b^((1))),
 dots,
-frac(partial J, partial W^((L))),
-frac(partial J, partial b^((L)))
+frac(partial J,partial W^((L))),
+frac(partial J,partial b^((L)))
+)
 $
 
-The key idea is to apply the *chain rule* in reverse order. The forward pass computes the intermediate quantities from the input towards the output; back-propagation starts from the output error and propagates gradient information towards the first layer.
+The key idea is to start from the output error and propagate gradient information towards the first hidden layer.
 
 === Start at the output layer
 
-For softmax combined with categorical cross-entropy, the derivative of the loss with respect to the output pre-activations has a particularly simple form:
+The first step is to calculate the gradient of the loss with respect to the output layer's pre-activation.
+
+For *softmax combined with categorical cross-entropy*, the derivative has a particularly simple form:
 
 $
-delta^((L)) = frac(partial ell, partial z^((L))) = hat(y)-y
+delta^((L)) =
+frac(partial ell,partial z^((L)))
+= hat(y)-y
 $
 
-The vector $delta^((L))$ is called the *error signal* (or output delta). It measures the difference between the predicted probability vector and the target vector. For the correct class, the corresponding component is negative when its predicted probability is below one; for incorrect classes, the components are positive.
+where:
+- $hat(y)$ is the predicted probability vector.
+- $y$ is the target vector, usually represented using one-hot encoding.
+- $delta^((L))$ is the output *error signal* (or output delta).
 
-This simplification is one reason why softmax and cross-entropy are commonly used together.
+The error signal measures the difference between the predicted probabilities and the target values. For the correct class, its component is negative when the predicted probability is below one; for incorrect classes, the components are positive.
 
-===. Propagate the error to the hidden layers
+A similar simplification occurs when combining a *sigmoid* output with *binary cross-entropy*:
 
-A hidden unit does not have a target label of its own. Its error signal is therefore computed from the error signals of the layer immediately after it.
+$
+delta^((L))=hat(y)-y
+$
 
-For each hidden layer $l=L-1,dots,1$, the chain rule gives:
+These simplifications are one reason why sigmoid and binary cross-entropy, or softmax and categorical cross-entropy, are commonly used together.
+
+#note[
+  The expression $hat(y)-y$ is the gradient with respect to the output *pre-activation*, not simply the difference between the target and prediction used in every possible network configuration. It depends on the chosen output activation and loss function.
+]
+
+=== Propagate the error to the hidden layers
+
+Hidden neurons do not have target labels of their own. Their error signals are calculated from the error signals of the next layer using the chain rule.
+
+For each hidden layer $l=L-1,dots,1$:
 
 $
 delta^((l)) =
 (W^((l+1)) delta^((l+1)))
- dot.c g'^((l))(z^((l)))
+dot.c g'^((l))(z^((l)))
 $
 
 The expression consists of two operations:
 
 - $W^((l+1)) delta^((l+1))$ propagates the downstream error through the weights connecting layer $l$ to layer $l+1$.
-- $g'^((l))(z^((l)))$ accounts for the derivative of the activation function. It determines how sensitive each unit's output is to a change in its pre-activation.
+- $g'^((l))(z^((l)))$ accounts for the derivative of the activation function, determining how sensitive each neuron's output is to a change in its pre-activation.
 
-For ReLU, the derivative is:
+For the ReLU activation function:
 
 $
-g'(z) = cases(1 & "if " z>0, 0 & "if " z<0)
+g(z)=max(0,z)
 $
 
-Therefore, a ReLU unit with a positive pre-activation passes the gradient backwards, while a unit with a negative pre-activation blocks it. The derivative at exactly zero is conventionally assigned a chosen subgradient, commonly zero.
+its derivative is:
 
-The same calculation is repeated layer by layer until the error signal of the first hidden layer has been obtained.
+$
+g'(z)=cases(
+  1 & "if " z>0,
+  0 & "if " z<0
+)
+$
+
+Therefore, a ReLU neuron with a positive pre-activation passes the gradient backwards, while a neuron with a negative pre-activation blocks it. At exactly zero, a subgradient must be chosen; zero is a common convention.
+
+The same calculation is repeated layer by layer until the error signals of the first hidden layer have been obtained.
+
+#example[*Error propagation in a small network*
+
+Consider a network with three neurons in its first layer, two neurons in its hidden layer and one output neuron.
+
+The output error signal is denoted by $delta$. The error signals of the two hidden neurons are obtained by propagating it through their connecting weights:
+
+$
+delta_4 = w_(46) delta
+quad
+delta_5 = w_(56) delta
+$
+
+The error signals of the first three neurons are then:
+
+$
+delta_1 = w_(14)delta_4+w_(15)delta_5
+$
+
+$
+delta_2 = w_(24)delta_4+w_(25)delta_5
+$
+
+$
+delta_3 = w_(34)delta_4+w_(35)delta_5
+$
+
+These expressions show how each neuron receives contributions from all the neurons in the following layer to which it is connected.
+
+For a complete calculation, each propagated error must also be multiplied by the derivative of the corresponding neuron's activation function, as in the general layer equation above.
+]
 
 === Compute the gradients of weights and biases
 
 Once the error signal $delta^((l))$ of a layer is known, the derivatives with respect to its parameters follow directly from the affine transformation:
 
 $
-z^((l)) = (W^((l)))^top h^((l-1)) + b^((l))
+z^((l))=(W^((l)))^top h^((l-1))+b^((l))
 $
 
 For an individual training example:
 
 $
-frac(partial ell, partial W^((l))) =
-h^((l-1)) (delta^((l)))^top
+frac(partial ell,partial W^((l))) =
+h^((l-1))(delta^((l)))^top
 $
 
 $
-frac(partial ell, partial b^((l))) = delta^((l))
+frac(partial ell,partial b^((l))) =
+delta^((l))
 $
 
-The weight gradient is an outer product between the activation entering the layer and its error signal. Consequently, each weight receives a gradient proportional to the input it receives and to the error attributed to the unit it feeds. The bias gradient is simply the error signal because the derivative of a pre-activation with respect to its bias is one.
+The weight gradient is an *outer product* between the activation entering the layer and its error signal. Each weight therefore receives a gradient proportional to the input it receives and to the error attributed to the neuron it connects to.
 
-For a mini-batch of $m$ examples, the gradients are averaged:
+The bias gradient is simply the error signal because the derivative of a pre-activation with respect to its bias is one.
+
+For an individual connection between neuron $m$ and neuron $n$, the weight update gradient can also be expressed as:
 
 $
-frac(partial J, partial W^((l))) =
+frac(partial ell,partial w_(m n)) =
+h_m delta_n
+$
+
+This is the scalar form of the matrix expression above.
+
+=== Mini-batch gradients
+
+When training with a mini-batch of $m$ examples, the gradients are averaged across the examples:
+
+$
+frac(partial J,partial W^((l))) =
 frac(1,m) sum_(i=1)^m
-h^((l-1),(i)) (delta^((l),(i)))^top
+h^((l-1),(i))(delta^((l),(i)))^top
 $
 
 $
-frac(partial J, partial b^((l))) =
+frac(partial J,partial b^((l))) =
 frac(1,m) sum_(i=1)^m delta^((l),(i))
 $
 
+Averaging the gradients produces an update based on the collective behavior of the examples in the mini-batch rather than on a single training sample.
+
 Thus, back-propagation does not update the parameters immediately: it first calculates all the gradients, one layer at a time, from the output towards the input.
 
-#note[
-  *Why is back-propagation efficient?* A direct approach would compute the effect of changing each parameter separately. Back-propagation instead reuses intermediate derivatives through the chain rule. Each layer's error signal is computed once and then used to obtain the gradients of all weights and biases in that layer.
-]
+#example[
+Consider a network with one input, one ReLU hidden unit and one sigmoid output unit.
 
-=== A numerical example
-
-Consider a network with one input, one ReLU hidden unit and one sigmoid output unit. Let the input be $x=2$, the target be $y=1$, and the initial parameters be:
+Let the input be $x=2$, the target be $y=1$ and the initial parameters be:
 
 $
-w_1=0.5, quad b_1=0, quad w_2=1, quad b_2=0
+w_1=0.5, quad b_1=0, quad
+w_2=1, quad b_2=0
 $
 
-*Forward pass.*
+*1. Forward pass.*
 
-The hidden unit computes:
+The hidden neuron computes:
 
 $
 z_1=w_1x+b_1=0.5 dot 2+0=1
@@ -496,31 +1104,34 @@ $
 h=g(z_1)=max(0,1)=1
 $
 
-The output unit computes:
+The output neuron computes:
 
 $
 z_2=w_2h+b_2=1 dot 1+0=1
 $
 
 $
-hat(y)=sigma(z_2)=frac(1,1+e^(-1)) approx 0.7311
+hat(y)=sigma(z_2)=
+frac(1,1+e^(-1)) approx 0.7311
 $
 
-*Loss.*
+*2. Loss evaluation.*
 
-For binary cross-entropy and target $y=1$:
+For binary cross-entropy:
 
 $
 ell=-y log(hat(y))-(1-y)log(1-hat(y))
 $
 
+Substituting the values:
+
 $
 ell=-log(0.7311) approx 0.3133
 $
 
-*Back-propagation.*
+*3. Output error signal.*
 
-At the sigmoid output combined with binary cross-entropy, the output error signal is:
+For sigmoid combined with binary cross-entropy:
 
 $
 delta_2=hat(y)-y=0.7311-1=-0.2689
@@ -536,32 +1147,45 @@ $
 frac(partial ell,partial b_2)=delta_2=-0.2689
 $
 
-The hidden-layer error is propagated through $w_2$ and the ReLU derivative. Since $z_1=1>0$, $g'(z_1)=1$:
+*4. Hidden error signal.*
 
-$
-delta_1=w_2 delta_2 g'(z_1)
-=1 dot (-0.2689) dot 1=-0.2689
-$
+The error is propagated through the output weight and the derivative of ReLU. Since $z_1=1>0$, its derivative is one:
+]
+#block[
+  #rect(
+    stroke: (left: 2.5pt + palettes.light.eg),
+      fill: palettes.light.eg.transparentize(84%),
+      
+  )[
+      $
+      delta_1=w_2 delta_2 g'(z_1)
+      $
 
-Therefore:
+      $
+      delta_1=1 dot (-0.2689) dot 1=-0.2689
+      $
 
-$
-frac(partial ell,partial w_1)=x delta_1
-=2 dot (-0.2689)=-0.5378
-$
+      The hidden-layer gradients are therefore:
 
-$
-frac(partial ell,partial b_1)=delta_1=-0.2689
-$
+      $
+      frac(partial ell,partial w_1)=x delta_1
+      =2 dot (-0.2689)=-0.5378
+      $
 
-*Interpretation.* The negative gradients indicate that increasing these parameters locally decreases the loss. The first weight has a gradient with twice the magnitude of the hidden bias because its gradient is also multiplied by the input $x=2$.
+      $
+      frac(partial ell,partial b_1)=delta_1=-0.2689
+      $
 
+*Interpretation.*
+
+The negative gradients indicate that increasing these parameters locally decreases the loss. The first weight has a gradient with twice the magnitude of the hidden bias because its gradient is also multiplied by the input $x=2$.
+]]
 === Parameter update: gradient descent
 
-After all gradients have been computed, the parameters are updated simultaneously in the direction opposite to the gradient:
+After all gradients have been computed, the parameters are updated in the direction opposite to the gradient:
 
 $
-theta_("new")=theta_("old")-eta nabla_theta J
+theta_"new"=theta_"old"-eta nabla_theta J
 $
 
 For each layer, this means:
@@ -574,9 +1198,11 @@ $
 b^((l)) <- b^((l))-eta frac(partial J,partial b^((l)))
 $
 
-The learning rate $eta$ controls the step size. A value that is too large can make optimization unstable; a value that is too small can make convergence very slow.
+The *learning rate* $eta$ controls the step size:
+- If it is too large, optimization can become unstable or fail to converge.
+- If it is too small, convergence can become very slow.
 
-In the numerical example, using $eta=0.1$:
+#example[*Using $eta=0.1$*:
 
 $
 w_1=0.5-0.1(-0.5378)=0.55378
@@ -593,31 +1219,46 @@ $
 $
 b_2=0-0.1(-0.2689)=0.02689
 $
+]
 
 The new parameters define a slightly different network. The next training iteration performs another forward pass, evaluates the new loss, computes new gradients and updates the parameters again.
 
 #note[
-  *One complete training iteration:* (1) compute and store all layer activations; (2) evaluate the loss; (3) compute the output error; (4) propagate error signals backwards and calculate weight and bias gradients; (5) update all parameters. Repeating these steps over mini-batches and epochs gradually minimizes the training objective.
+  *Why is back-propagation efficient?* A direct approach would compute the effect of changing each parameter separately. Back-propagation instead reuses intermediate derivatives through the chain rule. Each layer's error signal is computed once and then used to obtain the gradients of all its weights and biases.
+]
+
+#block[#rect([*Algorithm: one complete training iteration:*
+  1. Compute and store the activations of each layer during the forward pass.
+  2. Evaluate the loss.
+  3. Calculate the output error signal.
+  4. Propagate the error signals backwards through the hidden layers.
+  5. Compute the gradients of all weights and biases.
+  6. Update the network parameters using an optimization algorithm.
+  ])
 ]
 
 
+#yourturn[
++ Why does back-propagation traverse the network in reverse order?
++ Why must the activation values computed during the forward pass be stored?
++ What is the difference between an error signal $delta^((l))$ and a parameter gradient?
++ Why does a ReLU neuron with a negative pre-activation block the gradient?
+ Why are the gradients averaged when using mini-batches?
++ Does back-propagation update the weights directly, or does it only calculate the gradients?
+]
+
+*Remember:* The forward pass computes the prediction, the loss function measures its error, back-propagation computes the gradients, and gradient descent uses those gradients to update the parameters.
+
 == Warm-up: Three Questions from Machine Learning
 
-#example[
+#yourturn()[
   *Questions:*
   + *A logistic regression on two features: what shape is its decision boundary?*
 
   + *Write $partial ell \/ partial bold(w)$ for $ell = -y log sigma(bold(w)^top bold(x) + b) - (1 - y) log(1 - sigma(bold(w)^top bold(x) + b))$.*
 
   + *Can any choice of $bold(w), b$ separate the XOR points? Argue in two lines.*
-]
-
-#block(
-  breakable: true,
-  fill: palettes.light.eg.transparentize(84%),
-  stroke: (left: 2.5pt + palettes.light.eg),
-  inset: 12pt,
-)[
+  #line(length: 400pt, stroke: (paint: palettes.light.eg, thickness: 1pt))
   *_Solutions:_*
 
   + *_A straight line (linear decision boundary)._*
