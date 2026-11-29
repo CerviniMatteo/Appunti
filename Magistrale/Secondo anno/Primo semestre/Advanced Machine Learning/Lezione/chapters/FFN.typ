@@ -108,6 +108,54 @@
 
 The diagram summarizes one training iteration. The first two operations compute the prediction and measure its error; the last two compute how each parameter contributed to that error and use this information to improve the network.
 
+== Three Questions from a basis Machine Learning Course
+
+#yourturn()[
+  *Questions:*
+  + *A logistic regression on two features: what shape is its decision boundary?*
+
+  + *Write $partial ell \/ partial bold(w)$ for $ell = -y log sigma(bold(w)^top bold(x) + b) - (1 - y) log(1 - sigma(bold(w)^top bold(x) + b))$.*
+
+  + *Can any choice of $bold(w), b$ separate the XOR points? Argue in two lines.*
+  #line(length: 400pt, stroke: (paint: palettes.light.eg, thickness: 1pt))
+  *_Solutions:_*
+
+  + *_A straight line (linear decision boundary)._*
+    Logistic regression computes a linear combination of the input features. The decision boundary is obtained when the predicted probability equals $0.5$:
+    $
+    hat(y) = sigma(bold(w)^top bold(x) + b) = 0.5
+    $
+    Since $sigma(0) = 0.5$, this is equivalent to:
+    $
+    bold(w)^top bold(x) + b = 0
+    $
+    In two dimensions, this equation represents a straight line.
+
+  + *_Gradient with respect to the weights._*
+    Let $z = bold(w)^top bold(x) + b$ and $hat(y) = sigma(z)$.
+    Applying the chain rule, we obtain:
+    $
+    frac(partial ell, partial bold(w))
+    = frac(partial ell, partial z)
+    frac(partial z, partial bold(w))
+    $
+    Using the derivative of the sigmoid function,
+    $sigma'(z) = sigma(z)(1-sigma(z))$,
+    the derivative of the loss with respect to $z$ simplifies to:
+    $
+    frac(partial ell, partial z) = sigma(z) - y
+    $
+    Since $frac(partial z, partial bold(w)) = bold(x)$, the final gradient is:
+    $
+    frac(partial ell, partial bold(w)) = (hat(y)-y) bold(x)
+    $
+
+  + *_No, XOR is not linearly separable._*
+    Logistic regression produces a linear decision boundary, which divides the feature space into two half-planes. In the XOR problem, positive and negative samples occupy opposite diagonals of the unit square. Therefore, no single straight line can separate the two classes correctly, regardless of the choice of $bold(w)$ and $b$.
+]
+
+
+
 == Notation
 
 #let notation-table(title, ..rows) = {
@@ -1431,14 +1479,20 @@ The new parameters define a slightly different network. The next training iterat
   *Why is back-propagation efficient?* A direct approach would compute the effect of changing each parameter separately. Back-propagation instead reuses intermediate derivatives through the chain rule. Each layer's error signal is computed once and then used to obtain the gradients of all its weights and biases.
 ]
 
-#block[#rect([*Algorithm: one complete training iteration:*
-  1. Compute and store the activations of each layer during the forward pass.
-  2. Evaluate the loss.
-  3. Calculate the output error signal.
-  4. Propagate the error signals backwards through the hidden layers.
-  5. Compute the gradients of all weights and biases.
-  6. Update the network parameters using an optimization algorithm.
-  ])
+#algorithm(
+  title: [One complete training iteration],
+  require: (
+    [A neural network with initial weights and biases $bold(W)^((l)), bold(b)^((l))$],
+    [A mini-batch of inputs $bold(x)$ and targets $bold(y)$],
+    [A differentiable loss $J(bold(theta))$ and a learning rate $eta$],
+  ),
+)[
+  #step[1][Compute and store the activations of each layer during the forward pass.] \
+  #step[2][Evaluate the loss.] \
+  #step[3][Calculate the output error signal.] \
+  #step[4][Propagate the error signals backwards through the hidden layers.] \
+  #step[5][Compute the gradients of all weights and biases.] \
+  #step[6][Update the network parameters using an optimization algorithm.] 
 ]
 
 
@@ -1453,52 +1507,102 @@ The new parameters define a slightly different network. The next training iterat
 
 *Remember:* The forward pass computes the prediction, the loss function measures its error, back-propagation computes the gradients, and gradient descent uses those gradients to update the parameters.
 
-== Three Questions from a basis Machine Learning Course
+== Probabilistic Interpretation of Neural Networks
+Rather than outputting a single isolated number, a neural network defines a conditional *probability distribution*:
+ $ p_"model"  (y | bold(x); bold(theta)) $
+ over all possible target outcomes $y$ given an input $bold(x)$.
 
-#yourturn()[
-  *Questions:*
-  + *A logistic regression on two features: what shape is its decision boundary?*
+To train the network, we apply the *Maximum Likelihood* principle: we aim to find the parameters $bold(theta)$ that assign the highest possible probability to the true, observed targets in the training set. 
 
-  + *Write $partial ell \/ partial bold(w)$ for $ell = -y log sigma(bold(w)^top bold(x) + b) - (1 - y) log(1 - sigma(bold(w)^top bold(x) + b))$.*
-
-  + *Can any choice of $bold(w), b$ separate the XOR points? Argue in two lines.*
-  #line(length: 400pt, stroke: (paint: palettes.light.eg, thickness: 1pt))
-  *_Solutions:_*
-
-  + *_A straight line (linear decision boundary)._*
-    Logistic regression computes a linear combination of the input features. The decision boundary is obtained when the predicted probability equals $0.5$:
-    $
-    hat(y) = sigma(bold(w)^top bold(x) + b) = 0.5
-    $
-    Since $sigma(0) = 0.5$, this is equivalent to:
-    $
-    bold(w)^top bold(x) + b = 0
-    $
-    In two dimensions, this equation represents a straight line.
-
-  + *_Gradient with respect to the weights._*
-    Let $z = bold(w)^top bold(x) + b$ and $hat(y) = sigma(z)$.
-    Applying the chain rule, we obtain:
-    $
-    frac(partial ell, partial bold(w))
-    = frac(partial ell, partial z)
-    frac(partial z, partial bold(w))
-    $
-    Using the derivative of the sigmoid function,
-    $sigma'(z) = sigma(z)(1-sigma(z))$,
-    the derivative of the loss with respect to $z$ simplifies to:
-    $
-    frac(partial ell, partial z) = sigma(z) - y
-    $
-    Since $frac(partial z, partial bold(w)) = bold(x)$, the final gradient is:
-    $
-    frac(partial ell, partial bold(w)) = (hat(y)-y) bold(x)
-    $
-
-  + *_No, XOR is not linearly separable._*
-    Logistic regression produces a linear decision boundary, which divides the feature space into two half-planes. In the XOR problem, positive and negative samples occupy opposite diagonals of the unit square. Therefore, no single straight line can separate the two classes correctly, regardless of the choice of $bold(w)$ and $b$.
+#definition[*Maximum Likelihood Principle:*][Choose the parameters $bold(theta)$ that maximize the likelihood of the observed training data:
+  $ hat(bold(theta)) = max_(bold(theta)) product_(i=1)^n p_"model"  (y^((i)) | bold(x)^((i)); bold(theta)) $
 ]
 
+Because multiplying probabilities is numerically unstable and turning products into sums makes differentiation easier, we equivalently minimize the *average negative log-probability* (also known as *cross-entropy*):
+
+$ J(bold(theta)) = - 1 / n sum_(i=1)^n log p_"model"  (y^((i)) | bold(x)^((i)); bold(theta)) $
+
+In expectation notation, this is written as:
+$ J(bold(theta)) = - EE_(bold(x), y tilde hat(p)_"data") log p_"model"  (y | bold(x)) $
+where $hat(p)_"data"$ represents the empirical distribution that assigns an equal probability of $1/n$ to each training pair.
+
+#example[ 
+  Suppose an image classifier evaluates three training images and assigns the following probabilities to their respective true classes: *$0.9$*, *$0.6$*, and *$0.2$*. 
+
+  Using the negative log-likelihood cost function (with natural logarithms):
+  $ J &= - 1 / 3 (log 0.9 + log 0.6 + log 0.2) \
+      &approx 1 / 3 (0.11 + 0.51 + 1.61) = 0.74 $
+
+  *Key Takeaway:* Notice how the cost behaves non-linearly. The poorly predicted image (assigned only a $0.2$ probability) contributes *$1.61$* to the sum—far more than the other two combined—forcing the optimizer to focus heavily on correcting bad predictions.
+]
+
+The probabilistic interpretation of neural networks offers several advantages:
+- *Automatic Cost Design:* You only need to choose an appropriate output probability distribution $p_"model"  (y | bold(x))$ for your task (e.g., Gaussian for regression, Categorical/Softmax for multi-class classification), and the exact cost function follows automatically.
+- *Modular Regularization:* If you need to prevent overfitting, you can seamlessly append a regularization penalty term $lambda Omega(bold(theta))$ directly to this objective function.
+
+=== Derivation: How a Gaussian Output Yields Squared Error
+To understand how standard loss functions emerge from Maximum Likelihood, consider a regression problem where we assume the true target $y$ equals the network's prediction $f(bold(x); bold(theta))$ corrupted by Gaussian noise with fixed variance $s^2$:
+
+$ p_"model" (y | bold(x)) = cal(N)(y; f(bold(x); bold(theta)), s^2) = 1 / sqrt(2 pi s^2) exp(- (y - f(bold(x); bold(theta)))^2 / (2 s^2)) $
+
+Taking the negative logarithm gives the sample loss:
+$ - log p_"model" (y | bold(x)) = 1 / (2 s^2) (y - f(bold(x); bold(theta)))^2 + 1 / 2 log(2 pi s^2) $
+
+When averaging over all $n$ training examples to form the total cost function $J(bold(theta))$, the trailing logarithmic term does not depend on the network parameters $bold(theta)$ and acts merely as an additive constant:
+
+$ J(bold(theta)) = 1 / (2 s^2) dot 1 / n sum_(i=1)^n (y^((i)) - f(bold(x)^((i)); bold(theta)))^2 + "const" $
+
+*Key Conclusion:* Maximizing likelihood under a Gaussian assumption is mathematically equivalent to minimizing the *Mean Squared Error (MSE)*. The further an observed value $y$ falls from the prediction, the lower its probability, causing the penalty to grow quadratically with the residual.
+
+#note[If the dataset contains many outliers, the Gaussian assumption breaks down; assuming a Laplace distribution instead yields the more robust Mean Absolute Error, $|y - f(bold(x))|$.]
+
+#figure(
+  image("../images/2/12.png", width: 60%),
+  caption: [Under a Gaussian model, the probability drops rapidly as the residual increases, translating into a quadratic penalty.]
+)
+
+=== How the Network Parameterizes $p_"model" (y | bold(x))$
+A neural network does not directly output a probability density curve; instead, it outputs the *parameters* $bold(omega) = f(bold(x); bold(theta))$ of a chosen probability distribution family $D(y; bold(omega))$:
+
+#figure(
+  image("../images/2/13.png", width: 100%)
+)
+
+#figure(
+  image("../images/2/14.png", width: 70%),
+  caption: [Training shifts the predicted distribution centers ($hat(y)$) toward the observed ground-truth values ($y_A, y_B$).]
+)
+
+#example[
+  Suppose house prices follow a Gaussian distribution with fixed standard deviation $s = 20$ thousand EUR. For each house, the network predicts only the mean $hat(y) = f(bold(x); bold(theta))$ of its bell curve:
+  
+  - For House A, the network predicts $hat(y) = 300$, while the actual observed price is $y_A = 310$.
+  - For House B, the network predicts $hat(y) = 420$, while the actual observed price is $y_B = 400$.
+  ]
+  
+#note[During training, gradient descent adjusts $bold(theta)$ to shift each bell curve horizontally so that its peak sits directly over the true observed price $y$, thereby maximizing the likelihood of the data.
+]
+
+===  Summary: Four Standard Distributions and Their Losses
+Depending on the nature of the target variable $y$, choosing a specific output distribution automatically dictates both the final layer's activation function and the corresponding loss function ($-log p_"model" $):
+
+#{show table.cell: set text(size: 9pt)
+  table(
+  columns: (auto, auto, auto, auto),
+  inset: 8pt,
+  align: left + horizon,
+  stroke: (x: none, y: 0.5pt + luma(180)),
+  table.header(
+    [*Problem Type*], [*Network Output*], [*Distribution \ $p_"model" (y | bold(x))$*], [*Resulting Loss ($-log p_"model" $)*]
+  ),
+  [Regression], [Mean $hat(y)$], [$1 / sqrt(2 pi s^2) exp(- (y - hat(y))^2 / (2 s^2))$], [$(y - hat(y))^2$ *(MSE, up to constants)*],
+  [Binary ($y in {0, 1}$)], [$hat(y) = sigma(z)$], [$hat(y)^y (1 - hat(y))^(1 - y)$], [$-y log hat(y) - (1 - y) log(1 - hat(y))$ *(BCE)*],
+  [Multi-class ($k$ classes)], [$hat(bold(y)) = "softmax"(bold(z))$], [$p(y = i | bold(x)) = hat(y)_i$], [$-log hat(y)_y$ *(Cross-Entropy)*],
+  [Robust Regression], [Center $hat(y)$], [$1 / (2 gamma) exp(- (|y - hat(y)|) / gamma)$], [$|y - hat(y)|$ *(MAE, up to constants)*]
+)
+}
+
+#note[Spread parameters like $s^2$ or $gamma$ are typically treated as fixed constants, though a network can also be designed to predict its own uncertainty $s^2$, or output weights for a Mixture of Gaussians in Mixture Density Networks.]
 
 == Models with a Linear Score
 #align(center)[
@@ -1664,824 +1768,6 @@ $ "softmax"(bold(z))_i = (e^(z_i)) / (sum_j e^(z_j)) $, turns $k$ scores into $k
 
   *No linear separator $(bold(w), b)$ exists.*
 ]
-
-== Ways to Choose the Representation $Phi(bold(x))$
-
-#definition[Representation][
-  A representation (feature map) $Phi: bb(R)^d arrow bb(R)^D$ turns the $d$ raw inputs into $D$ new features. The model is then linear in those features:
-
-  $
-    f(bold(x); bold(theta), bold(w), b) =
-    Phi(bold(x); bold(theta))^top bold(w) + b
-  $
-]
-
-*1. Generic feature maps*
-
-A fixed, very rich map, as in kernel methods (e.g., an SVM with Gaussian kernel).
-
-*2. Hand-designed features*
-
-Experts craft task-specific features:
-- Edge/gradient descriptors for images
-- Spectral features for audio
-- Word counts for text.
-
-*3. Learned representations*
-
-$Phi(bold(x); bold(theta))$ has its own parameters $bold(theta)$, learned jointly with $bold(w)$ by gradient descent.
-
-The hidden layers of a neural network implement this learned representation.
-
-#note[
-  #text(fill: palettes.light.def)[*Example of Option 1 (Polynomial Expansion):*]
-
-  All products of inputs up to degree $k$ (e.g., $x_1^2, x_1 x_2$) yield $ binom(d + k, k) $ features.
-
-  -  *$d = 2, k = 2$:*;
-    $ binom(4, 2) = 6 $ features ($1, x_1, x_2, x_1^2, x_2^2, x_1 x_2$) — sufficient to solve XOR linearly using $x_1 x_2$.,
-  - *$d = 100, k = 3$:*
-    $ binom(103, 3) = 176\,851 $ features — combinatorial explosion makes generic maps impractical.
-  
-]
-
-== A Feedforward Network Is a Composition of Functions
-
-A feedforward neural network transforms an input through a sequence of layers. Each layer combines the representations produced by the previous one, progressively building more useful features for the final task.
-
-Given an input $bold(h)^((0)) = bold(x) in RR^(d_0)$, each layer computes:
-
-#align(center)[
-  $
-    bold(z)^((l)) = bold(W)^((l)top) bold(h)^((l-1)) + bold(b)^((l))
-    \
-    bold(h)^((l)) = g^((l))(bold(z)^((l)))
-  $
-]
-
-Here, $bold(W)^((l))$ and $bold(b)^((l))$ are the trainable weights and biases, while $g^((l))$ is an activation function applied element-wise. The output of one layer becomes the input of the next.
-
-The complete network is therefore a composition of functions:
-
-#align(center)[
-  $
-    f(bold(x); bold(theta)) =
-    (f^((L)) compose dots compose f^((2)) compose f^((1)))(bold(x))
-  $
-]
-
-#align(center)[
-  #image("../images/2/7.png", width: 85%)
-]
-
-The intermediate representations $bold(h)^((1)), dots, bold(h)^((L-1))$ are called *hidden representations*: they are not directly specified by the training targets, but are learned automatically to extract useful information from the input.
-
-The number of layers determines the *depth* of the network, while the dimensionality $d_l$ of each representation determines its *width*. Since information flows only from one layer to the next, without forming cycles, the network is called *feedforward*.
-
-#note[
-  A neural network does not simply learn a direct mapping from input to output. It learns a sequence of transformations, where each layer builds a representation that the following layers can use to solve the task.
-]
-
-== The Multilayer Network in Matrix Form
-
-To efficiently compute a neural network on modern hardware, especially GPUs, neurons are grouped into vectors and their connections into matrices. This allows the forward pass to be expressed through matrix operations.
-
-#note[
-  *Forward propagation in matrix form*
-
-  Given an input vector $bold(h)^(0) = bold(x)$, each layer computes an affine transformation followed by an activation function:
-
-  #align(center)[
-    $
-      bold(z)^(l) &= bold(W)^(l)^top bold(h)^(l-1) + bold(b)^(l) \
-      bold(h)^(l) &= g(bold(z)^(l)), quad l = 1, dots, L-1 \
-      hat(bold(y)) &= o(bold(z)^(L))
-    $
-  ]
-]
-
-=== Understanding the computation
-
-The network computation consists of three stages:
-
-- *Input layer ($l=0$):* the initial feature vector $bold(x)$ represents the input to the network.
-- *Hidden layers ($1$ to $L-1$):* each layer multiplies the previous activation by its weight matrix, adds a bias vector and applies a non-linear activation function $g(dot)$.
-- *Output layer ($l=L$):* the final affine transformation is followed by an output function $o(dot)$, producing the prediction $hat(bold(y))$.
-
-The last pre-activation is defined as:
-
-#align(center)[
-  $
-    bold(z)^(L) =
-    bold(W)^(L)^top bold(h)^(L-1) + bold(b)^(L)
-  $
-]
-
-This vector is called the *logit vector*: its components are raw, unnormalized scores. The output function transforms these scores according to the task:
-
-#table(
-  columns: (auto, 1fr, 1fr),
-  inset: 8pt,
-  stroke: (x, y) => (
-    y: if y == 0 { 0.8pt + palettes.light.def } else { none },
-  ),
-  [*Output function*], [*Formula*], [*Task*],
-  [Identity], [$o(z) = z$], [Regression],
-  [Sigmoid], [$o(z) = 1/(1+e^(-z))$], [Binary classification],
-  [Softmax], [$o(z)_i = e^(z_i)/sum_j e^(z_j)$], [Multi-class classification],
-)
-
-=== Number of parameters
-
-#note[
-  A layer connecting $d_(l-1)$ input units to $d_l$ output units requires:
-
-  - $d_(l-1) dot d_l$ weights;
-  - $d_l$ bias parameters.
-
-  Therefore, the total number of trainable parameters is:
-
-  #align(center)[
-    $
-      |bold(theta)| =
-      sum_(l=1)^L (d_(l-1)+1)d_l
-    $
-  ]
-]
-
-#example[
-  *MNIST digit classification*
-
-  Consider a fully connected neural network with architecture:
-
-  #align(center)[
-    $784 quad -> quad 256 quad -> quad 128 quad -> quad 10$
-  ]
-
-  The input consists of $28 times 28 = 784$ flattened pixel values, while the output contains $10$ classes corresponding to the digits from $0$ to $9$.
-
-  #figure(
-    table(
-      columns: (auto, 1fr, auto, auto),
-      align: (left, center, right, right),
-      stroke: none,
-      table.hline(stroke: 0.8pt),
-      [*Layer*], [*Weight matrix*], [*Biases*], [*Parameters*],
-      table.hline(stroke: 0.5pt),
-      [1], [$784 times 256$], [256], [200,960],
-      [2], [$256 times 128$], [128], [32,896],
-      [3 (output)], [$128 times 10$], [10], [1,290],
-      table.hline(stroke: 0.8pt),
-      [*Total*], [], [], [*235,146*],
-      table.hline(stroke: 0.8pt),
-    ),
-    caption: [Trainable parameters in the MNIST network.]
-  )
-
-  *Key observation.* Approximately $85.5%$ of all parameters belong to the first layer. This is because every input pixel is densely connected to all $256$ neurons in the first hidden layer.
-]
-
-== Without a Non-linearity, Depth Adds Nothing
-
-Stacking multiple layers does not necessarily increase the representational power of a neural network. If all activation functions are linear, i.e. $g(z)=z$, the entire network is equivalent to a single affine transformation.
-
-=== Composition of linear layers
-
-Consider two consecutive layers:
-
-#align(center)[
-  $
-    bold(h) &= bold(W)_1^top bold(x) + bold(b)_1 \
-    bold(y) &= bold(W)_2^top bold(h) + bold(b)_2
-  $
-]
-
-Substituting the first equation into the second:
-
-$
-  bold(y)
-  &= bold(W)_2^top (
-      bold(W)_1^top bold(x) + bold(b)_1
-    ) + bold(b)_2 \
-  &= (bold(W)_1 bold(W)_2)^top bold(x)
-     + bold(W)_2^top bold(b)_1 + bold(b)_2
-$
-
-Defining the equivalent parameters:
-
-#align(center)[
-  $
-    bold(W)' &= bold(W)_1 bold(W)_2 \
-    bold(b)' &= bold(W)_2^top bold(b)_1 + bold(b)_2
-  $
-]
-
-we obtain a single affine transformation:
-
-#align(center)[
-  $
-    bold(y) = bold(W)'^top bold(x) + bold(b)'
-  $
-]
-
-Thus, any composition of affine transformations can be reduced to a single affine map, regardless of the number of layers.
-
-#example[
-  *Scalar example*
-
-  Suppose two consecutive layers compute $h=3x+1$ and $y=2h-5$. Substituting:
-
-  #align(center)[
-    $
-      y = 2(3x+1)-5 = 6x-3
-    $
-  ]
-
-  The result is still a straight line: a single layer with weight $6$ and bias $-3$ performs exactly the same mapping.
-]
-
-=== Why non-linearity matters
-
-The key difference is whether an activation function is applied between consecutive layers:
-
-- *Without non-linearity:* any stack of linear layers collapses into a single affine transformation. Increasing depth does not increase expressive power, and non-linearly separable problems such as XOR remain unsolvable.
-- *With non-linearity:* introducing an activation function $g$ between layers prevents this collapse. Functions such as ReLU, GELU and Tanh enable non-linear decision boundaries and more complex mappings.
-
-A single hidden layer with non-linear activation functions is already sufficient to solve XOR, which cannot be solved by a linear classifier.
-
-=== Example: Solving XOR with a ReLU network
-
-Consider a network with two input units, two hidden ReLU units and one linear output unit. Its architecture is shown below.
-
-#align(center)[
-  #text(weight: "bold", fill: palettes.light.def)[NETWORK COMPUTATION]
-]
-
-
-    The hidden layer applies ReLU, while the output layer is linear. 
-    
-    The network computes:
-
-    $
-      hat(y) =
-      bold(w)^(2)^top
-      max(0, bold(W)^(1)^top bold(x)
-      + bold(b)^(1)) + b^(2)
-    $
-
-#align(center)[
-  #text(weight: "bold", fill: palettes.light.def)[NETWORK ARCHITECTURE]
-
-  #box(width: 155pt, height: 190pt)[
-    // Connections
-    #place(top + left, dx: 30pt, dy: 145pt,
-      line(start: (0pt, 0pt), end: (0pt, -65pt), stroke: 0.9pt + gray))
-    #place(top + left, dx: 30pt, dy: 145pt,
-      line(start: (0pt, 0pt), end: (75pt, -65pt), stroke: 0.9pt + gray))
-    #place(top + left, dx: 105pt, dy: 145pt,
-      line(start: (0pt, 0pt), end: (-75pt, -65pt), stroke: 0.9pt + gray))
-    #place(top + left, dx: 105pt, dy: 145pt,
-      line(start: (0pt, 0pt), end: (0pt, -65pt), stroke: 0.9pt + gray))
-    #place(top + left, dx: 30pt, dy: 80pt,
-      line(start: (0pt, 0pt), end: (37.5pt, -55pt), stroke: 0.9pt + gray))
-    #place(top + left, dx: 105pt, dy: 80pt,
-      line(start: (0pt, 0pt), end: (-37.5pt, -55pt), stroke: 0.9pt + gray))
-
-    // Output node
-    #place(top + left, dx: 52.5pt, dy: 10pt,
-      circle(radius: 15pt, fill: palettes.light.eg, stroke: 1pt + palettes.light.eg,
-        align(center + horizon,
-          text(fill: white, size: 9pt)[$hat(y)$])))
-
-    // Hidden nodes
-    #place(top + left, dx: 15pt, dy: 65pt,
-      circle(radius: 15pt, fill: palettes.light.def, stroke: 1pt + palettes.light.def,
-        align(center + horizon, text(fill: white, size: 9pt)[$h_1$])))
-    #place(top + left, dx: 90pt, dy: 65pt,
-      circle(radius: 15pt, fill: palettes.light.def, stroke: 1pt + palettes.light.def,
-        align(center + horizon, text(fill: white, size: 9pt)[$h_2$])))
-
-    // Input nodes
-    #place(top + left, dx: 15pt, dy: 130pt,
-      circle(radius: 15pt, fill: rgb("#e6f0ea"), stroke: 1pt + palettes.light.def,
-        align(center + horizon, text(fill: palettes.light.def, size: 9pt)[$x_1$])))
-    #place(top + left, dx: 90pt, dy: 130pt,
-      circle(radius: 15pt, fill: rgb("#e6f0ea"), stroke: 1pt + palettes.light.def,
-        align(center + horizon, text(fill: palettes.light.def, size: 9pt)[$x_2$])))
-  ]
-
-  #text(size: 8.5pt, fill: gray)[Input → Hidden → Output]
-]
-#align(center)[
-  #text(weight: "bold", fill: palettes.light.def)[THE NERWORK USES THE FOLLOWING PARAMETERS]
-]
-
-#align(center)[
-  $
-    bold(W)^(1) &= mat(1, 1; 1, 1) quad quad quad
-    bold(b)^(1) &= vec(0, -1) quad quad quad
-    bold(w)^(2) &= vec(1, -2) quad quad quad
-    b^(2) &= 0
-  $
-]
-
-The architecture has 2 inputs, 2 hidden units and 1 output.
-
-Therefore, the number of trainable parameters is:
-
-#align(center)[
-  $
-    |theta| &= 2 dot 2 + 2 + 2 dot 1 + 1 \
-            &= 4 + 2 + 2 + 1 = 9
-  $
-]
-
-Only 9 trainable parameters are needed to represent this non-linear function.
-
-#note[*Main takeaway:*
-
-Depth alone does not increase expressive power when all layers are linear. Non-linear activation functions are essential because they allow networks to learn representations and decision boundaries that cannot be expressed by a single affine transformation.
-]
-
-=== XOR Step by Step: The Whole Batch in Five Steps
-
-Instead of processing each input independently, the four XOR examples can be processed simultaneously as a single batch.
-
-==== The complete forward pass
-
-Each row of the input matrix represents one example. The forward pass applies the same operations to all four examples simultaneously.
-
-#align(center)[
-  $
-    underbrace(
-      mat(0, 0; 0, 1; 1, 0; 1, 1),
-      bold(X)
-    )
-    arrow.r
-    underbrace(
-      mat(0, 0; 1, 1; 1, 1; 2, 2),
-      bold(X) bold(W)^(1)
-    )
-    arrow.r
-    underbrace(
-      mat(0, -1; 1, 0; 1, 0; 2, 1),
-      "Add " bold(b)^(1) " to each row"
-    )
-    arrow.r
-    underbrace(
-      mat(0, 0; 1, 0; 1, 0; 2, 1),
-      "ReLU"
-    )
-    arrow.r
-    underbrace(
-      vec(0, 1, 1, 0),
-      "XOR output"
-    )
-  $
-]
-
-The five steps can be summarized as follows:
-
-1. *Input batch:* the four possible combinations of $(x_1,x_2)$.
-2. *Linear transformation:* multiply the input matrix by $bold(W)^(1)$.
-3. *Bias addition:* add $bold(b)^(1)$ to every row.
-4. *Activation:* apply ReLU element-wise to obtain the hidden representation.
-5. *Output layer:* combine the hidden activations using the output weights.
-
-==== Reading the results
-
-Each row corresponds to one input example. In particular, the inputs $(0,1)$ and $(1,0)$ are mapped to the same hidden representation $(1,0)$.
-
-ReLU sets the negative activation $-1$ to zero, introducing the non-linearity needed to separate the classes.
-
-The hidden units compute:
-
-#align(center)[
-  $
-    h_1 &= x_1+x_2 \
-    h_2 &= max(0, x_1+x_2-1)
-  $
-]
-
-The first unit counts the active inputs, while the second detects the AND condition.
-
-The output layer computes:
-
-#align(center)[
-  $
-    hat(y) = h_1 - 2h_2
-  $
-]
-
-The resulting predictions match the XOR truth table:
-
-#align(center)[
-  #table(
-    columns: (1fr, 1fr, 1fr),
-    align: center,
-    stroke: none,
-    table.hline(stroke: 0.8pt),
-    [*$x_1$*], [*$x_2$*], [*$hat(y)$*],
-    table.hline(stroke: 0.5pt),
-    [0], [0], [0],
-    [0], [1], [1],
-    [1], [0], [1],
-    [1], [1], [0],
-    table.hline(stroke: 0.8pt),
-  )
-]
-
-=== The Hidden Layer Learns a New Representation
-
-The hidden layer transforms the original input space into a new representation in which the two XOR classes become linearly separable.
-
-==== Geometric interpretation
-    *Input space*
-
-    In the original $bold(x)$-space, no straight line can separate the two XOR classes.
-
-    #align(center)[
-      #box(width: 280pt, height: 135pt)[
-        // INPUT SPACE
-        #place(top + left, dx: 15pt, dy: 15pt,
-          rect(width: 65pt, height: 65pt, stroke: 0.8pt + gray))
-
-        // (0,0): negative
-        #place(top + left, dx: 11pt, dy: 76pt,
-          rect(width: 8pt, height: 8pt,
-            stroke: 1.5pt + palettes.light.eg, fill: white))
-
-        // (0,1): positive
-        #place(top + left, dx: 11pt, dy: 11pt,
-          circle(radius: 4pt, fill: palettes.light.def))
-
-        // (1,0): positive
-        #place(top + left, dx: 76pt, dy: 76pt,
-          circle(radius: 4pt, fill: palettes.light.def))
-
-        // (1,1): negative
-        #place(top + left, dx: 76pt, dy: 11pt,
-          rect(width: 8pt, height: 8pt,
-            stroke: 1.5pt + palettes.light.eg, fill: white))
-
-        #place(top + left, dx: 8pt, dy: 95pt,
-          text(fill: palettes.light.def, size: 8.5pt)[
-            Input space $(x_1,x_2)$
-          ])
-
-        // TRANSFORMATION ARROW
-        #place(top + left, dx: 95pt, dy: 34pt,
-          text(size: 7.5pt)[ReLU layer])
-
-        #place(top + left, dx: 95pt, dy: 46pt,
-          line(start: (0pt, 0pt), end: (35pt, 0pt),
-            stroke: 1pt + gray))
-
-        #place(top + left, dx: 126pt, dy: 43pt,
-          polygon(fill: gray,
-            (0pt, 0pt), (5pt, 3pt), (0pt, 6pt)))
-
-        // HIDDEN SPACE
-        #place(top + left, dx: 145pt, dy: 15pt,
-          rect(width: 120pt, height: 65pt,
-            stroke: 0.8pt + gray))
-
-        // (0,0) -> (0,0)
-        #place(top + left, dx: 141pt, dy: 76pt,
-          rect(width: 8pt, height: 8pt,
-            stroke: 1.5pt + palettes.light.eg, fill: white))
-
-        // (0,1),(1,0) -> (1,0)
-        #place(top + left, dx: 201pt, dy: 76pt,
-          circle(radius: 4pt, fill: palettes.light.def))
-
-        #place(top + left, dx: 185pt, dy: 85pt,
-          text(fill: palettes.light.def, size: 7.5pt)[$(0,1),(1,0)$])
-
-        // (1,1) -> (2,1)
-        #place(top + left, dx: 261pt, dy: 11pt,
-          rect(width: 8pt, height: 8pt,
-            stroke: 1.5pt + palettes.light.eg, fill: white))
-
-        // Decision boundary
-        #place(top + left, dx: 175pt, dy: 15pt,
-          line(
-            start: (0pt, 65pt),
-            end: (110pt, 5pt),
-            stroke: (
-              paint: palettes.light.def,
-              thickness: 1pt,
-              dash: "dashed"
-            )
-          )
-        )
-
-        #place(top + left, dx: 278pt, dy: 35pt,
-          text(fill: palettes.light.def, size: 7pt)[
-            $h_1-2h_2=1/2$
-          ])
-
-        #place(top + left, dx: 162pt, dy: 105pt,
-          text(fill: palettes.light.def, size: 8.5pt)[
-            Hidden space $(h_1,h_2)$
-          ])
-      ]
-
-      #text(size: 12pt, fill: gray)[
-        Circles: positive class · Squares: negative class
-      ]
-    ]
-
-
-    *Hidden representation*
-
-    After applying the ReLU transformation:
-
-    - The two positive points coincide at $(1,0)$.
-    - The negative points are mapped to $(0,0)$ and $(2,1)$.
-
-    *Linear separation*
-
-    The decision boundary is:
-
-    $
-      h_1 - 2h_2 = 1/2
-    $
-
-    It separates the positive and negative points.
-)
-
-The output layer still computes a linear score, but it operates on the transformed representation $bold(h)=phi(bold(x))$ rather than directly on the original input.
-
-A feedforward network can therefore be understood as the combination of:
-
-#align(center)[
-  *Learned representation + Linear score*
-]
-
-=== Learning XOR by Gradient Descent: Width Helps Optimization
-
-Theoretically, two hidden ReLU units are sufficient to represent XOR. However, finding the correct parameters through gradient descent is not always easy.
-
-==== Experimental setup
-
-#grid(
-  gutter: 1.2em,
-  columns: (1.05fr, 0.95fr),
-  align: top,
-  [
-    *The experiment*
-
-    - *Data:* the four XOR input points.
-    - *Architecture:* 2 inputs, one hidden layer of ReLU units and a linear output.
-    - *Initialization:* small random weights.
-    - *Optimization:* minimize squared error using gradient descent.
-    - *Training:* 5000 steps with learning rate $eta=0.1$.
-    - *Success criterion:* all four outputs must be within $0.1$ of their target values.
-    - *Repetitions:* 200 independent random initializations for each hidden-layer width.
-  ],
-  [
-    #align(center)[
-      *Successful training runs*
-
-      #v(0.3em)
-
-      #box(width: 210pt, height: 155pt)[
-        // Y-axis label
-        #place(top + left, dx: -15pt, dy: 55pt,
-          rotate(-90deg,
-            text(size: 8pt)[Successful runs (%)])
-        )
-
-        // Axes
-        #place(top + left, dx: 35pt, dy: 10pt,
-          line(start: (0pt, 0pt), end: (0pt, 105pt),
-            stroke: 0.8pt + black))
-
-        #place(top + left, dx: 35pt, dy: 115pt,
-          line(start: (0pt, 0pt), end: (165pt, 0pt),
-            stroke: 0.8pt + black))
-
-        // Y-axis ticks
-        #place(top + left, dx: 35pt, dy: 20pt,
-          line(start: (0pt, 0pt), end: (4pt, 0pt),
-            stroke: 0.7pt + black))
-        #place(top + left, dx: 12pt, dy: 16pt,
-          text(size: 8pt)[100])
-
-        #place(top + left, dx: 35pt, dy: 67.5pt,
-          line(start: (0pt, 0pt), end: (4pt, 0pt),
-            stroke: 0.7pt + black))
-        #place(top + left, dx: 17pt, dy: 63.5pt,
-          text(size: 8pt)[50])
-
-        #place(top + left, dx: 25pt, dy: 111pt,
-          text(size: 8pt)[0])
-
-        // Bar 1: 2 units -> 23%
-        #place(top + left, dx: 48pt, dy: 93.15pt,
-          rect(width: 22pt, height: 21.85pt, fill: palettes.light.rule))
-        #place(top + left, dx: 53pt, dy: 82pt,
-          text(size: 8pt)[23])
-        #place(top + left, dx: 59pt, dy: 115pt,
-          line(start: (0pt, 0pt), end: (0pt, 4pt),
-            stroke: 0.7pt + black))
-        #place(top + left, dx: 56pt, dy: 121pt,
-          text(size: 8pt)[2])
-
-        // Bar 2: 4 units -> 71%
-        #place(top + left, dx: 85pt, dy: 47.55pt,
-          rect(width: 22pt, height: 67.45pt, fill: palettes.light.rule))
-        #place(top + left, dx: 90pt, dy: 36pt,
-          text(size: 8pt)[71])
-        #place(top + left, dx: 96pt, dy: 115pt,
-          line(start: (0pt, 0pt), end: (0pt, 4pt),
-            stroke: 0.7pt + black))
-        #place(top + left, dx: 93pt, dy: 121pt,
-          text(size: 8pt)[4])
-
-        // Bar 3: 8 units -> 98%
-        #place(top + left, dx: 122pt, dy: 21.9pt,
-          rect(width: 22pt, height: 93.1pt, fill: palettes.light.rule))
-        #place(top + left, dx: 127pt, dy: 10pt,
-          text(size: 8pt)[98])
-        #place(top + left, dx: 133pt, dy: 115pt,
-          line(start: (0pt, 0pt), end: (0pt, 4pt),
-            stroke: 0.7pt + black))
-        #place(top + left, dx: 130pt, dy: 121pt,
-          text(size: 8pt)[8])
-
-        // Bar 4: 16 units -> 100%
-        #place(top + left, dx: 159pt, dy: 20pt,
-          rect(width: 22pt, height: 95pt, fill: palettes.light.rule))
-        #place(top + left, dx: 162pt, dy: 9pt,
-          text(size: 8pt)[100])
-        #place(top + left, dx: 170pt, dy: 115pt,
-          line(start: (0pt, 0pt), end: (0pt, 4pt),
-            stroke: 0.7pt + black))
-        #place(top + left, dx: 165pt, dy: 121pt,
-          text(size: 8pt)[16])
-
-        // X-axis label
-        #place(top + left, dx: 92pt, dy: 137pt,
-          text(size: 8pt)[Hidden units])
-      ]
-    ]
-  ]
-)
-
-==== Why does width help?
-
-With exactly the minimum capacity required (2 hidden units), training often gets stuck because one of the neurons can become a *dead ReLU neuron*.
-
-This happens when its pre-activation is negative for all four training examples. Since ReLU outputs zero and its gradient is also zero in this region, the neuron receives no gradient and cannot recover through ordinary gradient descent.
-
-Increasing the number of hidden units makes it easier to find a suitable configuration of weights and biases.
-
-==== Experimental conclusion
-
-The success rate increases substantially with hidden-layer width:
-
-#align(center)[
-  $
-    23% quad -> quad 71% quad -> quad 98% quad -> quad 100%
-  $
-]
-
-A wider network provides additional optimization flexibility, even when a narrower network is already theoretically expressive enough to represent the target function.
-
-== Probabilistic Interpretation of Neural Networks
-Rather than outputting a single isolated number, a neural network defines a conditional *probability distribution*:
- $ p_"model"  (y | bold(x); bold(theta)) $
- over all possible target outcomes $y$ given an input $bold(x)$.
-
-To train the network, we apply the *Maximum Likelihood* principle: we aim to find the parameters $bold(theta)$ that assign the highest possible probability to the true, observed targets in the training set. 
-
-#definition[*Maximum Likelihood Principle:*][Choose the parameters $bold(theta)$ that maximize the likelihood of the observed training data:
-  $ hat(bold(theta)) = max_(bold(theta)) product_(i=1)^n p_"model"  (y^((i)) | bold(x)^((i)); bold(theta)) $
-]
-
-Because multiplying probabilities is numerically unstable and turning products into sums makes differentiation easier, we equivalently minimize the *average negative log-probability* (also known as *cross-entropy*):
-
-$ J(bold(theta)) = - 1 / n sum_(i=1)^n log p_"model"  (y^((i)) | bold(x)^((i)); bold(theta)) $
-
-In expectation notation, this is written as:
-$ J(bold(theta)) = - EE_(bold(x), y tilde hat(p)_"data") log p_"model"  (y | bold(x)) $
-where $hat(p)_"data"$ represents the empirical distribution that assigns an equal probability of $1/n$ to each training pair.
-
-#example[ 
-  Suppose an image classifier evaluates three training images and assigns the following probabilities to their respective true classes: *$0.9$*, *$0.6$*, and *$0.2$*. 
-
-  Using the negative log-likelihood cost function (with natural logarithms):
-  $ J &= - 1 / 3 (log 0.9 + log 0.6 + log 0.2) \
-      &approx 1 / 3 (0.11 + 0.51 + 1.61) = 0.74 $
-
-  *Key Takeaway:* Notice how the cost behaves non-linearly. The poorly predicted image (assigned only a $0.2$ probability) contributes *$1.61$* to the sum—far more than the other two combined—forcing the optimizer to focus heavily on correcting bad predictions.
-]
-
-The probabilistic interpretation of neural networks offers several advantages:
-- *Automatic Cost Design:* You only need to choose an appropriate output probability distribution $p_"model"  (y | bold(x))$ for your task (e.g., Gaussian for regression, Categorical/Softmax for multi-class classification), and the exact cost function follows automatically.
-- *Modular Regularization:* If you need to prevent overfitting, you can seamlessly append a regularization penalty term $lambda Omega(bold(theta))$ directly to this objective function.
-
-=== Derivation: How a Gaussian Output Yields Squared Error
-To understand how standard loss functions emerge from Maximum Likelihood, consider a regression problem where we assume the true target $y$ equals the network's prediction $f(bold(x); bold(theta))$ corrupted by Gaussian noise with fixed variance $s^2$:
-
-$ p_"model" (y | bold(x)) = cal(N)(y; f(bold(x); bold(theta)), s^2) = 1 / sqrt(2 pi s^2) exp(- (y - f(bold(x); bold(theta)))^2 / (2 s^2)) $
-
-Taking the negative logarithm gives the sample loss:
-$ - log p_"model" (y | bold(x)) = 1 / (2 s^2) (y - f(bold(x); bold(theta)))^2 + 1 / 2 log(2 pi s^2) $
-
-When averaging over all $n$ training examples to form the total cost function $J(bold(theta))$, the trailing logarithmic term does not depend on the network parameters $bold(theta)$ and acts merely as an additive constant:
-
-$ J(bold(theta)) = 1 / (2 s^2) dot 1 / n sum_(i=1)^n (y^((i)) - f(bold(x)^((i)); bold(theta)))^2 + "const" $
-
-*Key Conclusion:* Maximizing likelihood under a Gaussian assumption is mathematically equivalent to minimizing the *Mean Squared Error (MSE)*. The further an observed value $y$ falls from the prediction, the lower its probability, causing the penalty to grow quadratically with the residual.
-
-#note[If the dataset contains many outliers, the Gaussian assumption breaks down; assuming a Laplace distribution instead yields the more robust Mean Absolute Error, $|y - f(bold(x))|$.]
-
-#figure(
-  image("../images/2/12.png", width: 60%),
-  caption: [Under a Gaussian model, the probability drops rapidly as the residual increases, translating into a quadratic penalty.]
-)
-
-=== How the Network Parameterizes $p_"model" (y | bold(x))$
-A neural network does not directly output a probability density curve; instead, it outputs the *parameters* $bold(omega) = f(bold(x); bold(theta))$ of a chosen probability distribution family $D(y; bold(omega))$:
-
-#figure(
-  image("../images/2/13.png", width: 100%)
-)
-
-#figure(
-  image("../images/2/14.png", width: 70%),
-  caption: [Training shifts the predicted distribution centers ($hat(y)$) toward the observed ground-truth values ($y_A, y_B$).]
-)
-
-#example[
-  Suppose house prices follow a Gaussian distribution with fixed standard deviation $s = 20$ thousand EUR. For each house, the network predicts only the mean $hat(y) = f(bold(x); bold(theta))$ of its bell curve:
-  
-  - For House A, the network predicts $hat(y) = 300$, while the actual observed price is $y_A = 310$.
-  - For House B, the network predicts $hat(y) = 420$, while the actual observed price is $y_B = 400$.
-  ]
-  
-#note[During training, gradient descent adjusts $bold(theta)$ to shift each bell curve horizontally so that its peak sits directly over the true observed price $y$, thereby maximizing the likelihood of the data.
-]
-
-===  Summary: Four Standard Distributions and Their Losses
-Depending on the nature of the target variable $y$, choosing a specific output distribution automatically dictates both the final layer's activation function and the corresponding loss function ($-log p_"model" $):
-
-#{show table.cell: set text(size: 9pt)
-  table(
-  columns: (auto, auto, auto, auto),
-  inset: 8pt,
-  align: left + horizon,
-  stroke: (x: none, y: 0.5pt + luma(180)),
-  table.header(
-    [*Problem Type*], [*Network Output*], [*Distribution \ $p_"model" (y | bold(x))$*], [*Resulting Loss ($-log p_"model" $)*]
-  ),
-  [Regression], [Mean $hat(y)$], [$1 / sqrt(2 pi s^2) exp(- (y - hat(y))^2 / (2 s^2))$], [$(y - hat(y))^2$ *(MSE, up to constants)*],
-  [Binary ($y in {0, 1}$)], [$hat(y) = sigma(z)$], [$hat(y)^y (1 - hat(y))^(1 - y)$], [$-y log hat(y) - (1 - y) log(1 - hat(y))$ *(BCE)*],
-  [Multi-class ($k$ classes)], [$hat(bold(y)) = "softmax"(bold(z))$], [$p(y = i | bold(x)) = hat(y)_i$], [$-log hat(y)_y$ *(Cross-Entropy)*],
-  [Robust Regression], [Center $hat(y)$], [$1 / (2 gamma) exp(- (|y - hat(y)|) / gamma)$], [$|y - hat(y)|$ *(MAE, up to constants)*]
-)
-}
-
-#note[Spread parameters like $s^2$ or $gamma$ are typically treated as fixed constants, though a network can also be designed to predict its own uncertainty $s^2$, or output weights for a Mixture of Gaussians in Mixture Density Networks.]
-
-
-== Optimal Predictors and Output Layer Design
-
-Assuming a neural network has unlimited capacity (i.e., it could approximate *any* arbitrary function), the choice of loss function directly dictates the statistical property of $y$ given $bold(x)$ that the network converges to:
-- *Squared Error $(y - f(bold(x)))^2$:* Minimizing the squared error trains the network to predict the conditional *mean* of $y$ given $bold(x)$.
-- *Absolute Error $|y - f(bold(x))|$:* Minimizing the absolute error trains the network to predict the conditional *median* of $y$ given $bold(x)$.
-
-#example[ *Worked Example — Delivery Times on a Single Route*
-  #figure(
-    image("../images/2/15.png", width: 80%)
-  )
-  Suppose observed delivery times (in days) for a specific route are: *$1, 1, 2, 2, 14$*:
-  - A model trained with *squared error* outputs the mean: *$4$ days*—a value skewed by the single $14$-day outlier that no customer actually experiences.
-  - A model trained with *absolute error* outputs the median: *$2$ days*, which accurately reflects a typical delivery.
-
-  *Takeaway:* Choose the loss function based on the target statistic your application actually needs.]
-  
-  #note[When using saturating output units to predict probabilities, both squared and absolute errors suffer from vanishingly small gradients; cross-entropy avoids this saturation and works much better.]
-
-Designing the output layer of a neural network follows a straightforward rule: *first decide which probability distribution best models $y | bold(x)$; the appropriate output activation unit and loss function follow automatically.*
-
-#table(
-  columns: (auto, auto, auto, auto),
-  inset: 8pt,
-  align: left + horizon,
-  stroke: (x: none, y: 0.5pt + luma(180)),
-  table.header(
-    [*Target $y$*], [*Distribution $p(y | bold(x))$*], [*Output Unit*], [*Loss Function*]
-  ),
-  [A real number], [Gaussian (bell curve) centered at $hat(y)$], [Linear: $hat(y) = z$], [Squared error],
-  [Binary (`yes` / `no`)], [Bernoulli: $P(y = 1) = hat(y)$], [Sigmoid: $hat(y) = sigma(z)$], [Binary cross-entropy],
-  [One of $k$ classes], [Categorical (one probability per class)], [Softmax], [Cross-entropy],
-  [Several of $k$ labels], [$k$ independent Bernoulli (`yes` / `no`)], [$k$ Sigmoids], [Sum of binary cross-entropies],
-  [A real number with multiple plausible values], [Mixture of Gaussians], [Softmax ($pi_i$) + Linear ($mu_i$) + $"exp"(s_i)$], [Mixture negative log-likelihood]
-)
 
 == Hidden Layer Design and Activation Functions
 
@@ -3188,6 +2474,264 @@ The resulting mixture can represent multiple plausible outcomes and model comple
   *Cross-Entropy and Saturation:* When one logit dominates, softmax probabilities approach zero or one. Pairing softmax with cross-entropy produces the gradient *predicted probabilities minus the one-hot target*, preserving a useful corrective signal for incorrect predictions.
 ]
 
+===Designing and Training Output Layers
+The complete workflow for designing and optimizing neural network outputs follows four sequential steps:
+
++ *Choose the Distribution $p_"model" (y | bold(x))$:* Match the probabilistic model to the target domain (Gaussian, Bernoulli, Categorical, or Mixture of Gaussians).
++ *Select the Output Unit:* Use the appropriate activation to parameterize that distribution (Linear for mean $hat(y)$, Sigmoid for $P(y = 1)$, or Softmax for $k$ class probabilities).
++ *Derive the Loss Function:* Apply the negative log-likelihood $-log p_"model"(y | bold(x))$ (yielding Squared Error, Binary Cross-Entropy, Cross-Entropy, or Mixture NLL).
++ *Train with Mini-Batch SGD:* Optimize parameters iteratively using noisy but unbiased gradient estimates $hat(bold(g)) approx nabla_(bold(theta)) J$.
+
+#block(
+  fill: palettes.light.thm.transparentize(86%),
+  stroke: (left: 2pt + palettes.light.thm),
+  inset: 12pt,
+  radius: 4pt,
+  width: 100%,
+)[
+  *Three Golden Rules to Remember:*
+  - *The loss sets the statistic:* Squared error converges to the *mean*, whereas absolute error converges to the *median* (e.g., on data $1, 1, 2, 2, 14$, squared error predicts $4$ while absolute error predicts $2$).
+  - *Match unit and loss:* Always pair sigmoid or softmax units with cross-entropy so the gradient simplifies to $hat(y) - y$, staying strong when predictions are wrong. Using squared error causes gradients to vanish upon saturation.
+  - *Compute safely:* Always compute losses directly *"with logits"* rather than taking the logarithm of raw probabilities that might underflow to $0$, and shift softmax inputs by subtracting $"max"_i z_i$ to prevent numerical overflow.
+]
+
+
+=== Optimal Predictors and Output Layer Design
+
+Assuming a neural network has unlimited capacity (i.e., it could approximate *any* arbitrary function), the choice of loss function directly dictates the statistical property of $y$ given $bold(x)$ that the network converges to:
+- *Squared Error $(y - f(bold(x)))^2$:* Minimizing the squared error trains the network to predict the conditional *mean* of $y$ given $bold(x)$.
+- *Absolute Error $|y - f(bold(x))|$:* Minimizing the absolute error trains the network to predict the conditional *median* of $y$ given $bold(x)$.
+
+#example[ *Worked Example — Delivery Times on a Single Route*
+  #figure(
+    image("../images/2/15.png", width: 80%)
+  )
+  Suppose observed delivery times (in days) for a specific route are: *$1, 1, 2, 2, 14$*:
+  - A model trained with *squared error* outputs the mean: *$4$ days*—a value skewed by the single $14$-day outlier that no customer actually experiences.
+  - A model trained with *absolute error* outputs the median: *$2$ days*, which accurately reflects a typical delivery.
+
+  *Takeaway:* Choose the loss function based on the target statistic your application actually needs.]
+  
+  #note[When using saturating output units to predict probabilities, both squared and absolute errors suffer from vanishingly small gradients; cross-entropy avoids this saturation and works much better.]
+
+Designing the output layer of a neural network follows a straightforward rule: *first decide which probability distribution best models $y | bold(x)$; the appropriate output activation unit and loss function follow automatically.*
+
+#table(
+  columns: (auto, auto, auto, auto),
+  inset: 8pt,
+  align: left + horizon,
+  stroke: (x: none, y: 0.5pt + luma(180)),
+  table.header(
+    [*Target $y$*], [*Distribution $p(y | bold(x))$*], [*Output Unit*], [*Loss Function*]
+  ),
+  [A real number], [Gaussian (bell curve) centered at $hat(y)$], [Linear: $hat(y) = z$], [Squared error],
+  [Binary (`yes` / `no`)], [Bernoulli: $P(y = 1) = hat(y)$], [Sigmoid: $hat(y) = sigma(z)$], [Binary cross-entropy],
+  [One of $k$ classes], [Categorical (one probability per class)], [Softmax], [Cross-entropy],
+  [Several of $k$ labels], [$k$ independent Bernoulli (`yes` / `no`)], [$k$ Sigmoids], [Sum of binary cross-entropies],
+  [A real number with multiple plausible values], [Mixture of Gaussians], [Softmax ($pi_i$) + Linear ($mu_i$) + $"exp"(s_i)$], [Mixture negative log-likelihood]
+)
+
+== Weight Initialization & Training Stability
+
+While activation functions govern *how* signals are transformed at each unit, parameter initialization determines *whether* signals and gradients propagate cleanly across deep layers without collapsing or diverging at the start of training.
+
+=== Breaking Symmetry
+
+#definition[The Symmetry Problem][
+  If all hidden units in a layer start with identical parameters (and share identical downstream weights), they compute the exact same activation and receive the exact same gradient at every step. Consequently, all units remain identical *clones* forever, reducing a layer of $H$ units to an effective width of $1$.
+  #figure(
+    cetz.canvas(length: 0.9cm, {
+      import cetz.draw: *
+
+      let green-fill = rgb("#e6f2eb")
+      let green-stroke = rgb("#1b5e3a")
+      let grey-fill = rgb("#f1f5f9")
+      let grey-stroke = rgb("#475569")
+      let blue-accent = rgb("#1d4ed8")
+      let orange-accent = rgb("#c2410c")
+
+      let draw-network(offset-x, title, subtitle, w-in, w-out, broken: false) = {
+        group({
+          translate(x: offset-x)
+
+          content((3.2, 4.3), text(weight: "bold", size: 10.5pt, title))
+          content((3.2, 3.8), text(size: 9pt, fill: rgb("#334155"), subtitle))
+
+          let x-coords = ((0, 2.3), (0, 0.7))
+          let h-coords = ((3.2, 3.0), (3.2, 1.5), (3.2, 0.0))
+          let y-coord = (6.2, 1.5)
+
+          let h-styles = if broken {
+            (
+              (fill: rgb("#dbeafe"), stroke: blue-accent),
+              (fill: rgb("#ffedd5"), stroke: orange-accent),
+              (fill: green-fill, stroke: green-stroke),
+            )
+          } else {
+            (
+              (fill: grey-fill, stroke: grey-stroke),
+              (fill: grey-fill, stroke: grey-stroke),
+              (fill: grey-fill, stroke: grey-stroke),
+            )
+          }
+
+          for i in range(2) {
+            for j in range(3) {
+              let p1 = x-coords.at(i)
+              let p2 = h-coords.at(j)
+              let col = if broken { h-styles.at(j).stroke } else { grey-stroke }
+              line(
+                (p1.at(0) + 0.42, p1.at(1)),
+                (p2.at(0) - 0.42, p2.at(1)),
+                stroke: 1.1pt + col,
+                mark: (end: ">", fill: col, size: 0.16)
+              )
+            }
+          }
+
+          for j in range(3) {
+            let p1 = h-coords.at(j)
+            let col = if broken { h-styles.at(j).stroke } else { grey-stroke }
+            line(
+              (p1.at(0) + 0.42, p1.at(1)),
+              (y-coord.at(0) - 0.42, y-coord.at(1)),
+              stroke: 1.1pt + col,
+              mark: (end: ">", fill: col, size: 0.16)
+            )
+          }
+
+          content((1.3, 2.95), text(size: 7.5pt, fill: if broken { blue-accent } else { grey-stroke }, w-in.at(0)))
+          content((1.3, 1.95), text(size: 7.5pt, fill: if broken { orange-accent } else { grey-stroke }, w-in.at(1)))
+          content((1.3, 0.25), text(size: 7.5pt, fill: if broken { green-stroke } else { grey-stroke }, w-in.at(2)))
+
+          content((4.8, 2.55), text(size: 7.5pt, fill: if broken { blue-accent } else { grey-stroke }, w-out.at(0)))
+          content((4.8, 1.72), text(size: 7.5pt, fill: if broken { orange-accent } else { grey-stroke }, w-out.at(1)))
+          content((4.8, 0.50), text(size: 7.5pt, fill: if broken { green-stroke } else { grey-stroke }, w-out.at(2)))
+
+          for (idx, pos) in x-coords.enumerate() {
+            circle(pos, radius: 0.4, fill: green-fill, stroke: 1.3pt + green-stroke)
+            content(pos, $x_#(idx + 1)$)
+          }
+
+          for (idx, pos) in h-coords.enumerate() {
+            let st = h-styles.at(idx)
+            circle(pos, radius: 0.4, fill: st.fill, stroke: 1.3pt + st.stroke)
+            content(pos, $h_#(idx + 1)$)
+          }
+
+          circle(y-coord, radius: 0.4, fill: green-fill, stroke: 1.3pt + green-stroke)
+          content(y-coord, $hat(y)$)
+
+          if broken {
+            content((3.2, -1.5), align(center, text(size: 8.5pt, fill: palettes.light.ink)[
+              *Symmetry Broken:* distinct weights yield\
+              distinct gradients $nabla_(bold(w)_1) J != nabla_(bold(w)_2) J != nabla_(bold(w)_3) J$.\
+              Each unit learns a unique feature.
+            ]))
+          } else {
+            content((3.2, -1.5), align(center, text(size: 8.5pt, fill: palettes.light.ink)[
+              *No Symmetry Breaking:* identical weights yield\
+              identical gradients $nabla_(bold(w)_1) J = nabla_(bold(w)_2) J = nabla_(bold(w)_3) J$.\
+              Effective layer width $= 1$.
+            ]))
+          }
+        })
+      }
+
+      draw-network(
+        0,
+        "Symmetric Initialization",
+        "(All weights identical: w = 0.5)",
+        ($0.5$, $0.5$, $0.5$),
+        ($0.5$, $0.5$, $0.5$),
+        broken: false
+      )
+
+      line((7.3, -1.5), (7.3, 4.5), stroke: (dash: "dashed", paint: rgb("#cbd5e1"), thickness: 1pt))
+
+      draw-network(
+        8.4,
+        "Random Initialization",
+        "(Small zero-centered random weights)",
+        ($0.24$, $-0.15$, $-0.41$),
+        ($0.12$, $0.41$, $-0.35$),
+        broken: true
+      )
+    })
+  )
+] <def:symmetry-problem>
+
+#example[Identical Updates on Two Units][
+  Consider two hidden units initialized with $bold(w)_1 = bold(w)_2 = (0.5, 0.5)^top$, $b_1 = b_2 = -0.5$, and equal output weights. Evaluated on input $bold(x) = (1, 2)^top$:
+  $ nabla_(bold(w)_1) J = vec(-0.269, -0.538) = nabla_(bold(w)_2) J $
+  Because the parameter vectors and gradients remain equal at every iteration, the two units can never specialize to learn distinct features.
+]
+
+#note[
+  *Practical Initialization Rules:*
+  - *Weights:* Sample randomly from a small, zero-centered distribution to break symmetry across units.
+  - *Biases:* Initialize to $0$ (or a small positive constant such as $0.1$ for ReLU layers to keep units active early in training). Since weights already break symmetry, setting all biases to $0$ does not prevent units from diverging.
+]
+
+=== Preserving Signal Variance Across Depth
+
+#theorem[Variance-Preserving Initialization Schemes][
+  Passing a signal through $L$ layers repeatedly multiplies it by random weight matrices: if weight variance is too small, activations *vanish* exponentially; if too large, they *explode*. To keep activation variance stable across layers with fan-in $n_"in"$ and fan-out $n_"out"$:
+  #align(center)[
+    #table(
+      columns: 3,
+      stroke: none,
+      align: (left, center, left),
+      table.hline(),
+      [*Scheme*], [*Weight Variance $"Var"(w)$*], [*Target Activations*],
+      table.hline(),
+      [Glorot (Xavier)], [$frac(2, n_"in" + n_"out")$], [$tanh$, logistic sigmoid],
+      [He (Kaiming)], [$frac(2, n_"in")$], [ReLU and variants],
+      table.hline(),
+    )
+  ]
+  Because ReLU zeroes out roughly half of its inputs (halving the output variance), *He* initialization introduces an extra factor of $2$ compared to $1 / n_"in"$.
+] <thm:init-schemes>
+
+=== Choosing Activations in Practice
+
+#note[
+  *Architectural Guidelines:*
+  #align(center)[
+    #table(
+      columns: 3,
+      stroke: none,
+      align: (left, left, left),
+      table.hline(),
+      [*Context*], [*Recommended Default*], [*Rationale*],
+      table.hline(),
+      [MLPs & CNNs (hidden layers)], [ReLU (+ He init)], [Unit slope on active units, fast, well-understood],
+      [Transformer FFN blocks], [GELU or SwiGLU], [Smooth gating yields consistent empirical gains at scale],
+      [Recurrent networks], [Sigmoid (gates), $tanh$ (state)], [Gates require bounded outputs in $(0, 1)$],
+      [Output layer], [Determined by $p(y | bold(x))$], [Matches the target likelihood / loss function],
+      [High rate of dead units], [Leaky ReLU + smaller $eta$], [Preserves a small non-zero gradient for $z < 0$],
+      table.hline(),
+    )
+  ]
+]
+
+#remark[
+  *Rule of Thumb:* Start with *ReLU + He initialization* as your baseline, and switch to alternatives only when supported by validation set performance.
+]
+
+=== Summary: Keeping the Backward Signal Alive
+
+#note[
+  - *The Problem:* Gradient-based learning propagates through $g'(z)$. Saturating activations ($sigma, tanh$) yield $g'(z) approx 0$, causing gradients across $L$ layers to decay exponentially as $(1/4)^L$.
+  - *The Architectural Fix:* Piecewise-linear units (ReLU) maintain $g'(z) = 1$ when active; leaky variants prevent dead units, while modern architectures use smooth/learned gates (GELU, SwiGLU).
+  - *The Starting Point:* Random, zero-centered weights break unit symmetry, while variance-scaled distributions (Glorot, He) preserve signal magnitude across depth.
+]
+
+#remark[
+  *Looking Ahead:* Everything so far focused on keeping the *backward* gradient signal alive during optimization. Next, we examine the *forward* pass: what functions multi-layer networks can represent, and why depth matters.
+]
+
+
 == Gradient-Based Learning and Optimization
 
 Gradient-based learning is a family of optimization algorithms that iteratively adjust model parameters to minimize a loss function.
@@ -3607,6 +3151,691 @@ Mini-batch SGD therefore provides a practical balance between computational cost
 ]
 
 
+== Ways to Choose the Representation $Phi(bold(x))$
+
+#definition[Representation][
+  A representation (feature map) $Phi: bb(R)^d arrow bb(R)^D$ turns the $d$ raw inputs into $D$ new features. The model is then linear in those features:
+
+  $
+    f(bold(x); bold(theta), bold(w), b) =
+    Phi(bold(x); bold(theta))^top bold(w) + b
+  $
+]
+
+*1. Generic feature maps*
+
+A fixed, very rich map, as in kernel methods (e.g., an SVM with Gaussian kernel).
+
+*2. Hand-designed features*
+
+Experts craft task-specific features:
+- Edge/gradient descriptors for images
+- Spectral features for audio
+- Word counts for text.
+
+*3. Learned representations*
+
+$Phi(bold(x); bold(theta))$ has its own parameters $bold(theta)$, learned jointly with $bold(w)$ by gradient descent.
+
+The hidden layers of a neural network implement this learned representation.
+
+#note[
+  #text(fill: palettes.light.def)[*Example of Option 1 (Polynomial Expansion):*]
+
+  All products of inputs up to degree $k$ (e.g., $x_1^2, x_1 x_2$) yield $ binom(d + k, k) $ features.
+
+  -  *$d = 2, k = 2$:*;
+    $ binom(4, 2) = 6 $ features ($1, x_1, x_2, x_1^2, x_2^2, x_1 x_2$) — sufficient to solve XOR linearly using $x_1 x_2$.,
+  - *$d = 100, k = 3$:*
+    $ binom(103, 3) = 176\,851 $ features — combinatorial explosion makes generic maps impractical.
+  
+]
+
+== A Feedforward Network Is a Composition of Functions
+
+A feedforward neural network transforms an input through a sequence of layers. Each layer combines the representations produced by the previous one, progressively building more useful features for the final task.
+
+Given an input $bold(h)^((0)) = bold(x) in RR^(d_0)$, each layer computes:
+
+#align(center)[
+  $
+    bold(z)^((l)) = bold(W)^((l)top) bold(h)^((l-1)) + bold(b)^((l))
+    \
+    bold(h)^((l)) = g^((l))(bold(z)^((l)))
+  $
+]
+
+Here, $bold(W)^((l))$ and $bold(b)^((l))$ are the trainable weights and biases, while $g^((l))$ is an activation function applied element-wise. The output of one layer becomes the input of the next.
+
+The complete network is therefore a composition of functions:
+
+#align(center)[
+  $
+    f(bold(x); bold(theta)) =
+    (f^((L)) compose dots compose f^((2)) compose f^((1)))(bold(x))
+  $
+]
+
+#align(center)[
+  #image("../images/2/7.png", width: 85%)
+]
+
+The intermediate representations $bold(h)^((1)), dots, bold(h)^((L-1))$ are called *hidden representations*: they are not directly specified by the training targets, but are learned automatically to extract useful information from the input.
+
+The number of layers determines the *depth* of the network, while the dimensionality $d_l$ of each representation determines its *width*. Since information flows only from one layer to the next, without forming cycles, the network is called *feedforward*.
+
+#note[
+  A neural network does not simply learn a direct mapping from input to output. It learns a sequence of transformations, where each layer builds a representation that the following layers can use to solve the task.
+]
+
+== The Multilayer Network in Matrix Form
+
+To efficiently compute a neural network on modern hardware, especially GPUs, neurons are grouped into vectors and their connections into matrices. This allows the forward pass to be expressed through matrix operations.
+
+#note[
+  *Forward propagation in matrix form*
+
+  Given an input vector $bold(h)^(0) = bold(x)$, each layer computes an affine transformation followed by an activation function:
+
+  #align(center)[
+    $
+      bold(z)^(l) &= bold(W)^(l)^top bold(h)^(l-1) + bold(b)^(l) \
+      bold(h)^(l) &= g(bold(z)^(l)), quad l = 1, dots, L-1 \
+      hat(bold(y)) &= o(bold(z)^(L))
+    $
+  ]
+]
+
+=== Understanding the computation
+
+The network computation consists of three stages:
+
+- *Input layer ($l=0$):* the initial feature vector $bold(x)$ represents the input to the network.
+- *Hidden layers ($1$ to $L-1$):* each layer multiplies the previous activation by its weight matrix, adds a bias vector and applies a non-linear activation function $g(dot)$.
+- *Output layer ($l=L$):* the final affine transformation is followed by an output function $o(dot)$, producing the prediction $hat(bold(y))$.
+
+The last pre-activation is defined as:
+
+#align(center)[
+  $
+    bold(z)^(L) =
+    bold(W)^(L)^top bold(h)^(L-1) + bold(b)^(L)
+  $
+]
+
+This vector is called the *logit vector*: its components are raw, unnormalized scores. The output function transforms these scores according to the task:
+
+#table(
+  columns: (auto, 1fr, 1fr),
+  inset: 8pt,
+  stroke: (x, y) => (
+    y: if y == 0 { 0.8pt + palettes.light.def } else { none },
+  ),
+  [*Output function*], [*Formula*], [*Task*],
+  [Identity], [$o(z) = z$], [Regression],
+  [Sigmoid], [$o(z) = 1/(1+e^(-z))$], [Binary classification],
+  [Softmax], [$o(z)_i = e^(z_i)/sum_j e^(z_j)$], [Multi-class classification],
+)
+
+=== Number of parameters
+
+#note[
+  A layer connecting $d_(l-1)$ input units to $d_l$ output units requires:
+
+  - $d_(l-1) dot d_l$ weights;
+  - $d_l$ bias parameters.
+
+  Therefore, the total number of trainable parameters is:
+
+  #align(center)[
+    $
+      |bold(theta)| =
+      sum_(l=1)^L (d_(l-1)+1)d_l
+    $
+  ]
+]
+
+#example[
+  *MNIST digit classification*
+
+  Consider a fully connected neural network with architecture:
+
+  #align(center)[
+    $784 quad -> quad 256 quad -> quad 128 quad -> quad 10$
+  ]
+
+  The input consists of $28 times 28 = 784$ flattened pixel values, while the output contains $10$ classes corresponding to the digits from $0$ to $9$.
+
+  #figure(
+    table(
+      columns: (auto, 1fr, auto, auto),
+      align: (left, center, right, right),
+      stroke: none,
+      table.hline(stroke: 0.8pt),
+      [*Layer*], [*Weight matrix*], [*Biases*], [*Parameters*],
+      table.hline(stroke: 0.5pt),
+      [1], [$784 times 256$], [256], [200,960],
+      [2], [$256 times 128$], [128], [32,896],
+      [3 (output)], [$128 times 10$], [10], [1,290],
+      table.hline(stroke: 0.8pt),
+      [*Total*], [], [], [*235,146*],
+      table.hline(stroke: 0.8pt),
+    ),
+    caption: [Trainable parameters in the MNIST network.]
+  )
+
+  *Key observation.* Approximately $85.5%$ of all parameters belong to the first layer. This is because every input pixel is densely connected to all $256$ neurons in the first hidden layer.
+]
+
+== Without a Non-linearity, Depth Adds Nothing
+
+Stacking multiple layers does not necessarily increase the representational power of a neural network. If all activation functions are linear, i.e. $g(z)=z$, the entire network is equivalent to a single affine transformation.
+
+=== Composition of linear layers
+
+Consider two consecutive layers:
+
+#align(center)[
+  $
+    bold(h) &= bold(W)_1^top bold(x) + bold(b)_1 \
+    bold(y) &= bold(W)_2^top bold(h) + bold(b)_2
+  $
+]
+
+Substituting the first equation into the second:
+
+$
+  bold(y)
+  &= bold(W)_2^top (
+      bold(W)_1^top bold(x) + bold(b)_1
+    ) + bold(b)_2 \
+  &= (bold(W)_1 bold(W)_2)^top bold(x)
+     + bold(W)_2^top bold(b)_1 + bold(b)_2
+$
+
+Defining the equivalent parameters:
+
+#align(center)[
+  $
+    bold(W)' &= bold(W)_1 bold(W)_2 \
+    bold(b)' &= bold(W)_2^top bold(b)_1 + bold(b)_2
+  $
+]
+
+we obtain a single affine transformation:
+
+#align(center)[
+  $
+    bold(y) = bold(W)'^top bold(x) + bold(b)'
+  $
+]
+
+Thus, any composition of affine transformations can be reduced to a single affine map, regardless of the number of layers.
+
+#example[
+  *Scalar example*
+
+  Suppose two consecutive layers compute $h=3x+1$ and $y=2h-5$. Substituting:
+
+  #align(center)[
+    $
+      y = 2(3x+1)-5 = 6x-3
+    $
+  ]
+
+  The result is still a straight line: a single layer with weight $6$ and bias $-3$ performs exactly the same mapping.
+]
+
+=== Why non-linearity matters
+
+The key difference is whether an activation function is applied between consecutive layers:
+
+- *Without non-linearity:* any stack of linear layers collapses into a single affine transformation. Increasing depth does not increase expressive power, and non-linearly separable problems such as XOR remain unsolvable.
+- *With non-linearity:* introducing an activation function $g$ between layers prevents this collapse. Functions such as ReLU, GELU and Tanh enable non-linear decision boundaries and more complex mappings.
+
+A single hidden layer with non-linear activation functions is already sufficient to solve XOR, which cannot be solved by a linear classifier.
+
+=== Example: Solving XOR with a ReLU network
+
+Consider a network with two input units, two hidden ReLU units and one linear output unit. Its architecture is shown below.
+
+#align(center)[
+  #text(weight: "bold", fill: palettes.light.def)[NETWORK COMPUTATION]
+]
+
+
+    The hidden layer applies ReLU, while the output layer is linear. 
+    
+    The network computes:
+
+    $
+      hat(y) =
+      bold(w)^(2)^top
+      max(0, bold(W)^(1)^top bold(x)
+      + bold(b)^(1)) + b^(2)
+    $
+
+#align(center)[
+  #text(weight: "bold", fill: palettes.light.def)[NETWORK ARCHITECTURE]
+
+  #box(width: 155pt, height: 190pt)[
+    // Connections
+    #place(top + left, dx: 30pt, dy: 145pt,
+      line(start: (0pt, 0pt), end: (0pt, -65pt), stroke: 0.9pt + gray))
+    #place(top + left, dx: 30pt, dy: 145pt,
+      line(start: (0pt, 0pt), end: (75pt, -65pt), stroke: 0.9pt + gray))
+    #place(top + left, dx: 105pt, dy: 145pt,
+      line(start: (0pt, 0pt), end: (-75pt, -65pt), stroke: 0.9pt + gray))
+    #place(top + left, dx: 105pt, dy: 145pt,
+      line(start: (0pt, 0pt), end: (0pt, -65pt), stroke: 0.9pt + gray))
+    #place(top + left, dx: 30pt, dy: 80pt,
+      line(start: (0pt, 0pt), end: (37.5pt, -55pt), stroke: 0.9pt + gray))
+    #place(top + left, dx: 105pt, dy: 80pt,
+      line(start: (0pt, 0pt), end: (-37.5pt, -55pt), stroke: 0.9pt + gray))
+
+    // Output node
+    #place(top + left, dx: 52.5pt, dy: 10pt,
+      circle(radius: 15pt, fill: palettes.light.eg, stroke: 1pt + palettes.light.eg,
+        align(center + horizon,
+          text(fill: white, size: 9pt)[$hat(y)$])))
+
+    // Hidden nodes
+    #place(top + left, dx: 15pt, dy: 65pt,
+      circle(radius: 15pt, fill: palettes.light.def, stroke: 1pt + palettes.light.def,
+        align(center + horizon, text(fill: white, size: 9pt)[$h_1$])))
+    #place(top + left, dx: 90pt, dy: 65pt,
+      circle(radius: 15pt, fill: palettes.light.def, stroke: 1pt + palettes.light.def,
+        align(center + horizon, text(fill: white, size: 9pt)[$h_2$])))
+
+    // Input nodes
+    #place(top + left, dx: 15pt, dy: 130pt,
+      circle(radius: 15pt, fill: rgb("#e6f0ea"), stroke: 1pt + palettes.light.def,
+        align(center + horizon, text(fill: palettes.light.def, size: 9pt)[$x_1$])))
+    #place(top + left, dx: 90pt, dy: 130pt,
+      circle(radius: 15pt, fill: rgb("#e6f0ea"), stroke: 1pt + palettes.light.def,
+        align(center + horizon, text(fill: palettes.light.def, size: 9pt)[$x_2$])))
+  ]
+
+  #text(size: 8.5pt, fill: gray)[Input → Hidden → Output]
+]
+#align(center)[
+  #text(weight: "bold", fill: palettes.light.def)[THE NERWORK USES THE FOLLOWING PARAMETERS]
+]
+
+#align(center)[
+  $
+    bold(W)^(1) &= mat(1, 1; 1, 1) quad quad quad
+    bold(b)^(1) &= vec(0, -1) quad quad quad
+    bold(w)^(2) &= vec(1, -2) quad quad quad
+    b^(2) &= 0
+  $
+]
+
+The architecture has 2 inputs, 2 hidden units and 1 output.
+
+Therefore, the number of trainable parameters is:
+
+#align(center)[
+  $
+    |theta| &= 2 dot 2 + 2 + 2 dot 1 + 1 \
+            &= 4 + 2 + 2 + 1 = 9
+  $
+]
+
+Only 9 trainable parameters are needed to represent this non-linear function.
+
+#note[*Main takeaway:*
+
+Depth alone does not increase expressive power when all layers are linear. Non-linear activation functions are essential because they allow networks to learn representations and decision boundaries that cannot be expressed by a single affine transformation.
+]
+
+=== XOR Step by Step: The Whole Batch in Five Steps
+
+Instead of processing each input independently, the four XOR examples can be processed simultaneously as a single batch.
+
+==== The complete forward pass
+
+Each row of the input matrix represents one example. The forward pass applies the same operations to all four examples simultaneously.
+
+#align(center)[
+  $
+    underbrace(
+      mat(0, 0; 0, 1; 1, 0; 1, 1),
+      bold(X)
+    )
+    arrow.r
+    underbrace(
+      mat(0, 0; 1, 1; 1, 1; 2, 2),
+      bold(X) bold(W)^(1)
+    )
+    arrow.r
+    underbrace(
+      mat(0, -1; 1, 0; 1, 0; 2, 1),
+      "Add " bold(b)^(1) " to each row"
+    )
+    arrow.r
+    underbrace(
+      mat(0, 0; 1, 0; 1, 0; 2, 1),
+      "ReLU"
+    )
+    arrow.r
+    underbrace(
+      vec(0, 1, 1, 0),
+      "XOR output"
+    )
+  $
+]
+
+The five steps can be summarized as follows:
+
+1. *Input batch:* the four possible combinations of $(x_1,x_2)$.
+2. *Linear transformation:* multiply the input matrix by $bold(W)^(1)$.
+3. *Bias addition:* add $bold(b)^(1)$ to every row.
+4. *Activation:* apply ReLU element-wise to obtain the hidden representation.
+5. *Output layer:* combine the hidden activations using the output weights.
+
+==== Reading the results
+
+Each row corresponds to one input example. In particular, the inputs $(0,1)$ and $(1,0)$ are mapped to the same hidden representation $(1,0)$.
+
+ReLU sets the negative activation $-1$ to zero, introducing the non-linearity needed to separate the classes.
+
+The hidden units compute:
+
+#align(center)[
+  $
+    h_1 &= x_1+x_2 \
+    h_2 &= max(0, x_1+x_2-1)
+  $
+]
+
+The first unit counts the active inputs, while the second detects the AND condition.
+
+The output layer computes:
+
+#align(center)[
+  $
+    hat(y) = h_1 - 2h_2
+  $
+]
+
+The resulting predictions match the XOR truth table:
+
+#align(center)[
+  #table(
+    columns: (1fr, 1fr, 1fr),
+    align: center,
+    stroke: none,
+    table.hline(stroke: 0.8pt),
+    [*$x_1$*], [*$x_2$*], [*$hat(y)$*],
+    table.hline(stroke: 0.5pt),
+    [0], [0], [0],
+    [0], [1], [1],
+    [1], [0], [1],
+    [1], [1], [0],
+    table.hline(stroke: 0.8pt),
+  )
+]
+
+=== The Hidden Layer Learns a New Representation
+
+The hidden layer transforms the original input space into a new representation in which the two XOR classes become linearly separable.
+
+==== Geometric interpretation
+    *Input space*
+
+    In the original $bold(x)$-space, no straight line can separate the two XOR classes.
+
+    #align(center)[
+      #box(width: 280pt, height: 135pt)[
+        // INPUT SPACE
+        #place(top + left, dx: 15pt, dy: 15pt,
+          rect(width: 65pt, height: 65pt, stroke: 0.8pt + gray))
+
+        // (0,0): negative
+        #place(top + left, dx: 11pt, dy: 76pt,
+          rect(width: 8pt, height: 8pt,
+            stroke: 1.5pt + palettes.light.eg, fill: white))
+
+        // (0,1): positive
+        #place(top + left, dx: 11pt, dy: 11pt,
+          circle(radius: 4pt, fill: palettes.light.def))
+
+        // (1,0): positive
+        #place(top + left, dx: 76pt, dy: 76pt,
+          circle(radius: 4pt, fill: palettes.light.def))
+
+        // (1,1): negative
+        #place(top + left, dx: 76pt, dy: 11pt,
+          rect(width: 8pt, height: 8pt,
+            stroke: 1.5pt + palettes.light.eg, fill: white))
+
+        #place(top + left, dx: 8pt, dy: 95pt,
+          text(fill: palettes.light.def, size: 8.5pt)[
+            Input space $(x_1,x_2)$
+          ])
+
+        // TRANSFORMATION ARROW
+        #place(top + left, dx: 95pt, dy: 34pt,
+          text(size: 7.5pt)[ReLU layer])
+
+        #place(top + left, dx: 95pt, dy: 46pt,
+          line(start: (0pt, 0pt), end: (35pt, 0pt),
+            stroke: 1pt + gray))
+
+        #place(top + left, dx: 126pt, dy: 43pt,
+          polygon(fill: gray,
+            (0pt, 0pt), (5pt, 3pt), (0pt, 6pt)))
+
+        // HIDDEN SPACE
+        #place(top + left, dx: 145pt, dy: 15pt,
+          rect(width: 120pt, height: 65pt,
+            stroke: 0.8pt + gray))
+
+        // (0,0) -> (0,0)
+        #place(top + left, dx: 141pt, dy: 76pt,
+          rect(width: 8pt, height: 8pt,
+            stroke: 1.5pt + palettes.light.eg, fill: white))
+
+        // (0,1),(1,0) -> (1,0)
+        #place(top + left, dx: 201pt, dy: 76pt,
+          circle(radius: 4pt, fill: palettes.light.def))
+
+        #place(top + left, dx: 185pt, dy: 85pt,
+          text(fill: palettes.light.def, size: 7.5pt)[$(0,1),(1,0)$])
+
+        // (1,1) -> (2,1)
+        #place(top + left, dx: 261pt, dy: 11pt,
+          rect(width: 8pt, height: 8pt,
+            stroke: 1.5pt + palettes.light.eg, fill: white))
+
+        // Decision boundary
+        #place(top + left, dx: 175pt, dy: 15pt,
+          line(
+            start: (0pt, 65pt),
+            end: (110pt, 5pt),
+            stroke: (
+              paint: palettes.light.def,
+              thickness: 1pt,
+              dash: "dashed"
+            )
+          )
+        )
+
+        #place(top + left, dx: 278pt, dy: 35pt,
+          text(fill: palettes.light.def, size: 7pt)[
+            $h_1-2h_2=1/2$
+          ])
+
+        #place(top + left, dx: 162pt, dy: 105pt,
+          text(fill: palettes.light.def, size: 8.5pt)[
+            Hidden space $(h_1,h_2)$
+          ])
+      ]
+
+      #text(size: 12pt, fill: gray)[
+        Circles: positive class · Squares: negative class
+      ]
+    ]
+
+
+    *Hidden representation*
+
+    After applying the ReLU transformation:
+
+    - The two positive points coincide at $(1,0)$.
+    - The negative points are mapped to $(0,0)$ and $(2,1)$.
+
+    *Linear separation*
+
+    The decision boundary is:
+
+    $
+      h_1 - 2h_2 = 1/2
+    $
+
+    It separates the positive and negative points.
+)
+
+The output layer still computes a linear score, but it operates on the transformed representation $bold(h)=phi(bold(x))$ rather than directly on the original input.
+
+A feedforward network can therefore be understood as the combination of:
+
+#align(center)[
+  *Learned representation + Linear score*
+]
+
+=== Learning XOR by Gradient Descent: Width Helps Optimization
+
+Theoretically, two hidden ReLU units are sufficient to represent XOR. However, finding the correct parameters through gradient descent is not always easy.
+
+==== Experimental setup
+
+#grid(
+  gutter: 1.2em,
+  columns: (1.05fr, 0.95fr),
+  align: top,
+  [
+    *The experiment*
+
+    - *Data:* the four XOR input points.
+    - *Architecture:* 2 inputs, one hidden layer of ReLU units and a linear output.
+    - *Initialization:* small random weights.
+    - *Optimization:* minimize squared error using gradient descent.
+    - *Training:* 5000 steps with learning rate $eta=0.1$.
+    - *Success criterion:* all four outputs must be within $0.1$ of their target values.
+    - *Repetitions:* 200 independent random initializations for each hidden-layer width.
+  ],
+  [
+    #align(center)[
+      *Successful training runs*
+
+      #v(0.3em)
+
+      #box(width: 210pt, height: 155pt)[
+        // Y-axis label
+        #place(top + left, dx: -15pt, dy: 55pt,
+          rotate(-90deg,
+            text(size: 8pt)[Successful runs (%)])
+        )
+
+        // Axes
+        #place(top + left, dx: 35pt, dy: 10pt,
+          line(start: (0pt, 0pt), end: (0pt, 105pt),
+            stroke: 0.8pt + black))
+
+        #place(top + left, dx: 35pt, dy: 115pt,
+          line(start: (0pt, 0pt), end: (165pt, 0pt),
+            stroke: 0.8pt + black))
+
+        // Y-axis ticks
+        #place(top + left, dx: 35pt, dy: 20pt,
+          line(start: (0pt, 0pt), end: (4pt, 0pt),
+            stroke: 0.7pt + black))
+        #place(top + left, dx: 12pt, dy: 16pt,
+          text(size: 8pt)[100])
+
+        #place(top + left, dx: 35pt, dy: 67.5pt,
+          line(start: (0pt, 0pt), end: (4pt, 0pt),
+            stroke: 0.7pt + black))
+        #place(top + left, dx: 17pt, dy: 63.5pt,
+          text(size: 8pt)[50])
+
+        #place(top + left, dx: 25pt, dy: 111pt,
+          text(size: 8pt)[0])
+
+        // Bar 1: 2 units -> 23%
+        #place(top + left, dx: 48pt, dy: 93.15pt,
+          rect(width: 22pt, height: 21.85pt, fill: palettes.light.rule))
+        #place(top + left, dx: 53pt, dy: 82pt,
+          text(size: 8pt)[23])
+        #place(top + left, dx: 59pt, dy: 115pt,
+          line(start: (0pt, 0pt), end: (0pt, 4pt),
+            stroke: 0.7pt + black))
+        #place(top + left, dx: 56pt, dy: 121pt,
+          text(size: 8pt)[2])
+
+        // Bar 2: 4 units -> 71%
+        #place(top + left, dx: 85pt, dy: 47.55pt,
+          rect(width: 22pt, height: 67.45pt, fill: palettes.light.rule))
+        #place(top + left, dx: 90pt, dy: 36pt,
+          text(size: 8pt)[71])
+        #place(top + left, dx: 96pt, dy: 115pt,
+          line(start: (0pt, 0pt), end: (0pt, 4pt),
+            stroke: 0.7pt + black))
+        #place(top + left, dx: 93pt, dy: 121pt,
+          text(size: 8pt)[4])
+
+        // Bar 3: 8 units -> 98%
+        #place(top + left, dx: 122pt, dy: 21.9pt,
+          rect(width: 22pt, height: 93.1pt, fill: palettes.light.rule))
+        #place(top + left, dx: 127pt, dy: 10pt,
+          text(size: 8pt)[98])
+        #place(top + left, dx: 133pt, dy: 115pt,
+          line(start: (0pt, 0pt), end: (0pt, 4pt),
+            stroke: 0.7pt + black))
+        #place(top + left, dx: 130pt, dy: 121pt,
+          text(size: 8pt)[8])
+
+        // Bar 4: 16 units -> 100%
+        #place(top + left, dx: 159pt, dy: 20pt,
+          rect(width: 22pt, height: 95pt, fill: palettes.light.rule))
+        #place(top + left, dx: 162pt, dy: 9pt,
+          text(size: 8pt)[100])
+        #place(top + left, dx: 170pt, dy: 115pt,
+          line(start: (0pt, 0pt), end: (0pt, 4pt),
+            stroke: 0.7pt + black))
+        #place(top + left, dx: 165pt, dy: 121pt,
+          text(size: 8pt)[16])
+
+        // X-axis label
+        #place(top + left, dx: 92pt, dy: 137pt,
+          text(size: 8pt)[Hidden units])
+      ]
+    ]
+  ]
+)
+
+==== Why does width help?
+
+With exactly the minimum capacity required (2 hidden units), training often gets stuck because one of the neurons can become a *dead ReLU neuron*.
+
+This happens when its pre-activation is negative for all four training examples. Since ReLU outputs zero and its gradient is also zero in this region, the neuron receives no gradient and cannot recover through ordinary gradient descent.
+
+Increasing the number of hidden units makes it easier to find a suitable configuration of weights and biases.
+
+==== Experimental conclusion
+
+The success rate increases substantially with hidden-layer width:
+
+#align(center)[
+  $
+    23% quad -> quad 71% quad -> quad 98% quad -> quad 100%
+  $
+]
+
+A wider network provides additional optimization flexibility, even when a narrower network is already theoretically expressive enough to represent the target function.
+
 == Mixture Density Networks (MDNs) for Multimodal Targets
 Standard regression models output a single conditional mean, which fails when a single input $bold(x)$ corresponds to multiple valid target values $y$ (a multimodal distribution). 
 
@@ -3637,228 +3866,6 @@ To parameterize this mixture, the neural network outputs three distinct groups o
   Training a standard network with *squared error* forces it to predict the *average* of those valid angles, producing an intermediate posture that is physically wrong. MDNs preserve all valid solutions simultaneously as distinct peaks.
 ]
 
-== Designing and Training Output Layers
-The complete workflow for designing and optimizing neural network outputs follows four sequential steps:
-
-+ *Choose the Distribution $p_"model" (y | bold(x))$:* Match the probabilistic model to the target domain (Gaussian, Bernoulli, Categorical, or Mixture of Gaussians).
-+ *Select the Output Unit:* Use the appropriate activation to parameterize that distribution (Linear for mean $hat(y)$, Sigmoid for $P(y = 1)$, or Softmax for $k$ class probabilities).
-+ *Derive the Loss Function:* Apply the negative log-likelihood $-log p_"model"(y | bold(x))$ (yielding Squared Error, Binary Cross-Entropy, Cross-Entropy, or Mixture NLL).
-+ *Train with Mini-Batch SGD:* Optimize parameters iteratively using noisy but unbiased gradient estimates $hat(bold(g)) approx nabla_(bold(theta)) J$.
-
-#block(
-  fill: palettes.light.thm.transparentize(86%),
-  stroke: (left: 2pt + palettes.light.thm),
-  inset: 12pt,
-  radius: 4pt,
-  width: 100%,
-)[
-  *Three Golden Rules to Remember:*
-  - *The loss sets the statistic:* Squared error converges to the *mean*, whereas absolute error converges to the *median* (e.g., on data $1, 1, 2, 2, 14$, squared error predicts $4$ while absolute error predicts $2$).
-  - *Match unit and loss:* Always pair sigmoid or softmax units with cross-entropy so the gradient simplifies to $hat(y) - y$, staying strong when predictions are wrong. Using squared error causes gradients to vanish upon saturation.
-  - *Compute safely:* Always compute losses directly *"with logits"* rather than taking the logarithm of raw probabilities that might underflow to $0$, and shift softmax inputs by subtracting $"max"_i z_i$ to prevent numerical overflow.
-]
-
-
-
-== Weight Initialization & Training Stability
-
-While activation functions govern *how* signals are transformed at each unit, parameter initialization determines *whether* signals and gradients propagate cleanly across deep layers without collapsing or diverging at the start of training.
-
-=== Breaking Symmetry
-
-#definition[The Symmetry Problem][
-  If all hidden units in a layer start with identical parameters (and share identical downstream weights), they compute the exact same activation and receive the exact same gradient at every step. Consequently, all units remain identical *clones* forever, reducing a layer of $H$ units to an effective width of $1$.
-  #figure(
-    cetz.canvas(length: 0.9cm, {
-      import cetz.draw: *
-
-      let green-fill = rgb("#e6f2eb")
-      let green-stroke = rgb("#1b5e3a")
-      let grey-fill = rgb("#f1f5f9")
-      let grey-stroke = rgb("#475569")
-      let blue-accent = rgb("#1d4ed8")
-      let orange-accent = rgb("#c2410c")
-
-      let draw-network(offset-x, title, subtitle, w-in, w-out, broken: false) = {
-        group({
-          translate(x: offset-x)
-
-          content((3.2, 4.3), text(weight: "bold", size: 10.5pt, title))
-          content((3.2, 3.8), text(size: 9pt, fill: rgb("#334155"), subtitle))
-
-          let x-coords = ((0, 2.3), (0, 0.7))
-          let h-coords = ((3.2, 3.0), (3.2, 1.5), (3.2, 0.0))
-          let y-coord = (6.2, 1.5)
-
-          let h-styles = if broken {
-            (
-              (fill: rgb("#dbeafe"), stroke: blue-accent),
-              (fill: rgb("#ffedd5"), stroke: orange-accent),
-              (fill: green-fill, stroke: green-stroke),
-            )
-          } else {
-            (
-              (fill: grey-fill, stroke: grey-stroke),
-              (fill: grey-fill, stroke: grey-stroke),
-              (fill: grey-fill, stroke: grey-stroke),
-            )
-          }
-
-          for i in range(2) {
-            for j in range(3) {
-              let p1 = x-coords.at(i)
-              let p2 = h-coords.at(j)
-              let col = if broken { h-styles.at(j).stroke } else { grey-stroke }
-              line(
-                (p1.at(0) + 0.42, p1.at(1)),
-                (p2.at(0) - 0.42, p2.at(1)),
-                stroke: 1.1pt + col,
-                mark: (end: ">", fill: col, size: 0.16)
-              )
-            }
-          }
-
-          for j in range(3) {
-            let p1 = h-coords.at(j)
-            let col = if broken { h-styles.at(j).stroke } else { grey-stroke }
-            line(
-              (p1.at(0) + 0.42, p1.at(1)),
-              (y-coord.at(0) - 0.42, y-coord.at(1)),
-              stroke: 1.1pt + col,
-              mark: (end: ">", fill: col, size: 0.16)
-            )
-          }
-
-          content((1.3, 2.95), text(size: 7.5pt, fill: if broken { blue-accent } else { grey-stroke }, w-in.at(0)))
-          content((1.3, 1.95), text(size: 7.5pt, fill: if broken { orange-accent } else { grey-stroke }, w-in.at(1)))
-          content((1.3, 0.25), text(size: 7.5pt, fill: if broken { green-stroke } else { grey-stroke }, w-in.at(2)))
-
-          content((4.8, 2.55), text(size: 7.5pt, fill: if broken { blue-accent } else { grey-stroke }, w-out.at(0)))
-          content((4.8, 1.72), text(size: 7.5pt, fill: if broken { orange-accent } else { grey-stroke }, w-out.at(1)))
-          content((4.8, 0.50), text(size: 7.5pt, fill: if broken { green-stroke } else { grey-stroke }, w-out.at(2)))
-
-          for (idx, pos) in x-coords.enumerate() {
-            circle(pos, radius: 0.4, fill: green-fill, stroke: 1.3pt + green-stroke)
-            content(pos, $x_#(idx + 1)$)
-          }
-
-          for (idx, pos) in h-coords.enumerate() {
-            let st = h-styles.at(idx)
-            circle(pos, radius: 0.4, fill: st.fill, stroke: 1.3pt + st.stroke)
-            content(pos, $h_#(idx + 1)$)
-          }
-
-          circle(y-coord, radius: 0.4, fill: green-fill, stroke: 1.3pt + green-stroke)
-          content(y-coord, $hat(y)$)
-
-          if broken {
-            content((3.2, -1.5), align(center, text(size: 8.5pt, fill: palettes.light.ink)[
-              *Symmetry Broken:* distinct weights yield\
-              distinct gradients $nabla_(bold(w)_1) J != nabla_(bold(w)_2) J != nabla_(bold(w)_3) J$.\
-              Each unit learns a unique feature.
-            ]))
-          } else {
-            content((3.2, -1.5), align(center, text(size: 8.5pt, fill: palettes.light.ink)[
-              *No Symmetry Breaking:* identical weights yield\
-              identical gradients $nabla_(bold(w)_1) J = nabla_(bold(w)_2) J = nabla_(bold(w)_3) J$.\
-              Effective layer width $= 1$.
-            ]))
-          }
-        })
-      }
-
-      draw-network(
-        0,
-        "Symmetric Initialization",
-        "(All weights identical: w = 0.5)",
-        ($0.5$, $0.5$, $0.5$),
-        ($0.5$, $0.5$, $0.5$),
-        broken: false
-      )
-
-      line((7.3, -1.5), (7.3, 4.5), stroke: (dash: "dashed", paint: rgb("#cbd5e1"), thickness: 1pt))
-
-      draw-network(
-        8.4,
-        "Random Initialization",
-        "(Small zero-centered random weights)",
-        ($0.24$, $-0.15$, $-0.41$),
-        ($0.12$, $0.41$, $-0.35$),
-        broken: true
-      )
-    })
-  )
-] <def:symmetry-problem>
-
-#example[Identical Updates on Two Units][
-  Consider two hidden units initialized with $bold(w)_1 = bold(w)_2 = (0.5, 0.5)^top$, $b_1 = b_2 = -0.5$, and equal output weights. Evaluated on input $bold(x) = (1, 2)^top$:
-  $ nabla_(bold(w)_1) J = vec(-0.269, -0.538) = nabla_(bold(w)_2) J $
-  Because the parameter vectors and gradients remain equal at every iteration, the two units can never specialize to learn distinct features.
-]
-
-#note[
-  *Practical Initialization Rules:*
-  - *Weights:* Sample randomly from a small, zero-centered distribution to break symmetry across units.
-  - *Biases:* Initialize to $0$ (or a small positive constant such as $0.1$ for ReLU layers to keep units active early in training). Since weights already break symmetry, setting all biases to $0$ does not prevent units from diverging.
-]
-
-=== Preserving Signal Variance Across Depth
-
-#theorem[Variance-Preserving Initialization Schemes][
-  Passing a signal through $L$ layers repeatedly multiplies it by random weight matrices: if weight variance is too small, activations *vanish* exponentially; if too large, they *explode*. To keep activation variance stable across layers with fan-in $n_"in"$ and fan-out $n_"out"$:
-  #align(center)[
-    #table(
-      columns: 3,
-      stroke: none,
-      align: (left, center, left),
-      table.hline(),
-      [*Scheme*], [*Weight Variance $"Var"(w)$*], [*Target Activations*],
-      table.hline(),
-      [Glorot (Xavier)], [$frac(2, n_"in" + n_"out")$], [$tanh$, logistic sigmoid],
-      [He (Kaiming)], [$frac(2, n_"in")$], [ReLU and variants],
-      table.hline(),
-    )
-  ]
-  Because ReLU zeroes out roughly half of its inputs (halving the output variance), *He* initialization introduces an extra factor of $2$ compared to $1 / n_"in"$.
-] <thm:init-schemes>
-
-=== Choosing Activations in Practice
-
-#note[
-  *Architectural Guidelines:*
-  #align(center)[
-    #table(
-      columns: 3,
-      stroke: none,
-      align: (left, left, left),
-      table.hline(),
-      [*Context*], [*Recommended Default*], [*Rationale*],
-      table.hline(),
-      [MLPs & CNNs (hidden layers)], [ReLU (+ He init)], [Unit slope on active units, fast, well-understood],
-      [Transformer FFN blocks], [GELU or SwiGLU], [Smooth gating yields consistent empirical gains at scale],
-      [Recurrent networks], [Sigmoid (gates), $tanh$ (state)], [Gates require bounded outputs in $(0, 1)$],
-      [Output layer], [Determined by $p(y | bold(x))$], [Matches the target likelihood / loss function],
-      [High rate of dead units], [Leaky ReLU + smaller $eta$], [Preserves a small non-zero gradient for $z < 0$],
-      table.hline(),
-    )
-  ]
-]
-
-#remark[
-  *Rule of Thumb:* Start with *ReLU + He initialization* as your baseline, and switch to alternatives only when supported by validation set performance.
-]
-
-=== Summary: Keeping the Backward Signal Alive
-
-#note[
-  - *The Problem:* Gradient-based learning propagates through $g'(z)$. Saturating activations ($sigma, tanh$) yield $g'(z) approx 0$, causing gradients across $L$ layers to decay exponentially as $(1/4)^L$.
-  - *The Architectural Fix:* Piecewise-linear units (ReLU) maintain $g'(z) = 1$ when active; leaky variants prevent dead units, while modern architectures use smooth/learned gates (GELU, SwiGLU).
-  - *The Starting Point:* Random, zero-centered weights break unit symmetry, while variance-scaled distributions (Glorot, He) preserve signal magnitude across depth.
-]
-
-#remark[
-  *Looking Ahead:* Everything so far focused on keeping the *backward* gradient signal alive during optimization. Next, we examine the *forward* pass: what functions multi-layer networks can represent, and why depth matters.
-]
 
 == Network Architecture & Expressivity
 
