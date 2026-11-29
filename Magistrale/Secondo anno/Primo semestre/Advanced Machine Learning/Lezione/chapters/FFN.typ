@@ -2731,193 +2731,236 @@ While activation functions govern *how* signals are transformed at each unit, pa
   *Looking Ahead:* Everything so far focused on keeping the *backward* gradient signal alive during optimization. Next, we examine the *forward* pass: what functions multi-layer networks can represent, and why depth matters.
 ]
 
-
 == Gradient-Based Learning and Optimization
 
 Gradient-based learning is a family of optimization algorithms that iteratively adjust model parameters to minimize a loss function.
 
-The central idea is to use the gradient of the objective function to determine how the parameters should be updated. Different algorithms implement this idea in different ways, varying how gradients are computed and how parameter updates are performed.
+The central idea is to use the gradient of the objective function to determine how the parameters should be updated. This allows a neural network to improve its predictions by progressively reducing the discrepancy between its outputs and the desired targets.
 
-The following sections introduce the mathematical foundations of gradient-based optimization, its application to machine learning, and the main algorithms used to train neural networks.
+The training process combines four fundamental components:
+1. Dataset: the examples used to train the model.
+2. Model: a parameterized function mapping inputs to predictions.
+3. Cost function: measures the discrepancy between predictions and targets.
+4. Optimization procedure: adjusts the model parameters to minimize the cost.
+Changing these components independently gives rise to different machine learning algorithms.
+
 === Gradient-Based Optimization
 
-Most deep learning algorithms rely on optimization. Optimization refers to the task of minimizing or maximizing a function by adjusting its input variables.
+Optimization refers to the task of minimizing or maximizing a function by adjusting its input variables.
 
-The function we want to minimize is called the *objective function*, also referred to as the *cost function*, *loss function* or *error function*.
+The function we want to minimize is called the objective function, also referred to as the cost function, loss function or error function.
 
 The optimal solution is denoted by:
-
 $
-  x^* = arg min_x f(x)
+bold(x)^* = arg min_(bold(x)) f(bold(x))
 $
 
 ==== Gradients and Directional Derivatives
 
-For functions with multiple inputs, we use partial derivatives. The partial derivative with respect to a variable $x_i$ measures how the function changes when only that variable increases:
-
+For functions with multiple inputs, we use partial derivatives. The partial derivative with respect to a variable $x_i$ measures how the function changes when only that variable changes:
 $
-  frac(partial, partial x_i) f(bold(x))
+(partial f(bold(x))) / (partial x_i)
 $
 
-The *gradient* generalizes the notion of a derivative to vector-valued inputs. 
-
-It is a vector containing all partial derivatives:
-
+The gradient generalizes the notion of a derivative to vector-valued inputs. It is a vector containing all partial derivatives:
 $
-  nabla_x f(bold(x)) =
-  vec(
-    frac(partial f, partial x_1),
-    frac(partial f, partial x_2),
-    dots,
-    frac(partial f, partial x_d)
+
+nabla_(bold(x)) f(bold(x)) =
+  mat(
+    (partial f) / (partial x_1);
+    (partial f) / (partial x_2);
+    dots.v;
+    (partial f) / (partial x_d)
   )
 $
 
-A point where every component of the gradient is zero is called a *critical point* or *stationary point*.
+A point where every component of the gradient is zero is called a critical point or stationary point.
 
-The *directional derivative* measures the rate of change of a function along a given unit direction $bold(u)$. 
-
-It is defined as:
-
+The directional derivative measures the rate of change of a function along a given unit direction $bold(u)$:
 $
-  frac(d, d alpha) f(bold(x) + alpha bold(u))
-  bar_(alpha=0)
-  = bold(u)^top nabla_x f(bold(x))
+(d / (d alpha) f(bold(x) + alpha bold(u)))_(alpha=0)
+  =
+  bold(u)^top nabla_(bold(x))f(bold(x))
 $
 
-==== Method of Steepest Descent
+The gradient therefore identifies the direction of greatest increase, while its negative identifies the direction of greatest decrease.
 
-The positive gradient points in the direction of greatest increase of a function, whereas the negative gradient points in the direction of greatest decrease.
+==== Gradient Descent
 
-Therefore, to minimize a function, we iteratively move in the direction opposite to its gradient. This method is called *steepest descent* or *gradient descent*.
+The gradient descent method, also called steepest descent, minimizes a differentiable function by iteratively moving in the direction opposite to its gradient.
 
 Starting from an initial point $bold(x)$, the update rule is:
+$
+bold(x)
+  arrow.l
+  bold(x)
+  - eta nabla_(bold(x))f(bold(x))
+$
 
-#align(center)[
-  $
-    bold(x) arrow.l
-    bold(x) - eta nabla_x f(bold(x))
-  $
-]
+where $eta>0$ is the learning rate, a scalar controlling the step size.
 
-where $eta$ is the *learning rate*, a positive scalar controlling the step size.
-
-A large learning rate may cause the optimization to overshoot the minimum, while a very small learning rate can make convergence slow.
-
-=== Building a Machine Learning Algorithm
-
-Nearly all machine learning algorithms can be described through four main components:
-
-1. *Dataset:* the examples used to train the model.
-2. *Model:* a parameterized function that maps inputs to predictions.
-3. *Cost function:* measures how well the model performs.
-4. *Optimization procedure:* adjusts the model parameters to minimize the cost.
-
-Changing these components independently gives rise to different machine learning algorithms.
-
-- *Linear models:* often admit convex objective functions and, in some cases, closed-form solutions.
-- *Non-linear models:* generally produce non-convex objective functions, requiring iterative optimization procedures such as gradient descent.
-- *Intractable cost functions:* when the objective or its exact gradient is too expensive to evaluate, approximate gradients can be used.
+The learning rate determines how far the optimization algorithm moves at each iteration:
+- Large learning rate: may cause the algorithm to overshoot the minimum, oscillate or diverge.
+- Small learning rate: produces more conservative updates but can make convergence extremely slow.
+The choice of learning rate is therefore fundamental to successful optimization.
 
 === Training as Optimization
 
-The goal of training is to find a function that accurately maps input vectors to their corresponding targets:
+In machine learning, the objective is to find a function that accurately maps input vectors to their corresponding targets.
 
+A parameterized model produces predictions according to:
 $
-  hat(y) = f(bold(x); bold(theta))
+hat(y)=f(bold(x);bold(theta))
 $
 
-To measure prediction accuracy, we introduce a *loss function* $L(hat(y),y)$, which assigns a numerical value to the prediction error.
+where $bold(theta)$ represents all trainable parameters, including weights and biases.
+
+To measure prediction accuracy, we introduce a loss function:
+$
+L(hat(y),y)
+$
+
+which assigns a numerical value to the discrepancy between the predicted output and the desired target.
 
 Given a labeled training set:
-
 $
-  (bold(x)^(i), y^(i))_(i=1)^n
-$
-
-and a parameterized model $f(bold(x);bold(theta))$, the empirical risk is defined as the average loss over the training examples:
-
-$
-  J(bold(theta)) =
-  1/n sum_(i=1)^n
-  L(f(bold(x)^(i);bold(theta)), y^(i))
+cal(D)=
+  { (bold(x)^((i)),y^((i))) }_(i=1)^(n)
 $
 
-The objective of training is to find the parameters minimizing this quantity:
+the objective is to find parameters that minimize the average loss over the training examples.
 
+==== Risk and Empirical Risk
+
+Ideally, we would like to minimize the expected risk, defined as the expected loss over the true data distribution:
 $
-  hat(bold(theta)) =
-  arg min_(bold(theta)) J(bold(theta))
+J^*(bold(theta)) =
+  bb(E)_((bold(x),y)~p_("data"))
+  [
+    L(f(bold(x);bold(theta)),y)
+  ]
 $
+
+However, the true distribution $p_("data")$ is unknown. We only have access to a finite training dataset containing $n$ examples.
+
+We therefore approximate the true distribution using the empirical distribution, which assigns equal probability to each training example.
+
+The resulting empirical risk is:
+$
+J(bold(theta)) =
+  1/n
+  sum_(i=1)^(n)
+  L(f(bold(x)^((i));bold(theta)),y^((i)))
+$
+
+The objective of empirical risk minimization is:
+$
+hat(bold(theta)) =
+  arg min_(bold(theta))J(bold(theta))
+$
+
+#definition[Empirical Risk Minimization][
+Empirical Risk Minimization (ERM) consists of minimizing the average loss over the available training examples, using it as an approximation of the expected risk over the true data distribution.
+]
+
+The distinction between the two quantities is important:
+- Expected risk: measures performance over the true data distribution and determines generalization.
+- Empirical risk: measures performance over the available training examples and provides the objective used during training.
+Minimizing empirical risk does not necessarily guarantee good performance on unseen data.
 
 ==== Overfitting and Regularization
 
-Minimizing training loss alone may lead to *overfitting*: the model fits the training examples very well but generalizes poorly to unseen data.
+Minimizing training loss alone may lead to overfitting: the model learns the training examples too closely and generalizes poorly to unseen data.
 
-To reduce this problem, we introduce a regularization term that penalizes overly complex solutions:
-
+To reduce this problem, we can introduce a regularization term that penalizes overly complex solutions:
 $
-  hat(bold(theta)) =
-  arg min_(bold(theta)) (
-    underbrace(
-      1/n sum_(i=1)^n
-      L(f(bold(x)^(i);bold(theta)), y^(i)),
-      "Training loss"
-    )
+hat(bold(theta)) =
+  arg min_(bold(theta))
+  [
+    1/n
+    sum_(i=1)^(n)
+    L(f(bold(x)^((i));bold(theta)),y^((i)))
     +
-    underbrace(
-      lambda R(bold(theta)),
-      "Regularization"
-    )
-  )
+    lambda R(bold(theta))
+  ]
 $
 
 where:
+- $R(bold(theta))$ measures model complexity.
+- $lambda$ controls the strength of regularization.
+The value of $lambda$ determines the trade-off between fitting the training data and controlling model complexity:
+- High $lambda$: stronger regularization, potentially causing underfitting.
+- $lambda=0$: no regularization, potentially increasing overfitting.
+- Optimal $lambda$: selected using validation or cross-validation performance.
+==== Surrogate Losses and Early Stopping
 
-- $R(bold(theta))$ is a scalar measure of model complexity.
-- $lambda$ controls the strength of the regularization.
+Machine learning does not always optimize the quantity that ultimately matters.
 
-The value of $lambda$ determines the trade-off between bias and variance:
+For example, classification accuracy is an important performance measure, but it is not generally differentiable with respect to the model parameters. Instead, training uses a differentiable surrogate loss, such as cross-entropy, which provides useful gradient information.
 
-- *High $lambda$:* stronger regularization, potentially causing underfitting.
-- *$lambda=0$:* no regularization, potentially increasing overfitting.
-- *Optimal $lambda$:* selected using validation or cross-validation performance.
+Consequently, the optimization objective and the actual evaluation metric are not necessarily identical.
 
+Another important distinction concerns when training should stop.
+
+Pure optimization would continue until reaching a stationary point or a sufficiently small gradient:
+$
+||nabla_(bold(theta))J|| approx 0
+$
+
+However, machine learning training often uses early stopping.
+
+Training stops when the validation error no longer improves for a specified number of epochs, even if the training loss continues to decrease.
+
+This prevents the model from excessively adapting to the training examples and provides an additional form of regularization.
 
 === Gradient Descent in Neural Networks
 
-Training a neural network relies on the same optimization principle used for linear models: define a model, choose a cost function and iteratively update the parameters in the opposite direction of the gradient.
-
+Training a neural network relies on the same optimization principle used for simpler models: define a parameterized function, choose a cost function and iteratively update the parameters in the opposite direction of the gradient.
 $
-  bold(theta) arrow.l
-  bold(theta) - eta nabla_(bold(theta)) J(bold(theta))
+bold(theta)
+  arrow.l
+  bold(theta)
+  -
+  eta nabla_(bold(theta))J(bold(theta))
 $
 
-However, introducing non-linear activation functions fundamentally changes the shape of the error surface, generally producing a *non-convex optimization landscape*.
+The gradient is computed efficiently using backpropagation, which applies the chain rule to propagate derivatives from the output layer towards the input layer.
 
-==== Convex vs. Non-Convex Optimization
+However, introducing nonlinear activation functions fundamentally changes the optimization landscape.
 
-- *Linear models (often convex):* the loss surface can resemble a smooth bowl with a global minimum. For differentiable convex objectives, every local minimum is also a global minimum.
-- *Neural networks (non-convex):* the loss surface can contain multiple local minima, saddle points and flat regions. Gradient descent may converge to a stationary point that is not globally optimal.
+==== Convex and Non-Convex Optimization
+
+An objective function is convex if the line segment connecting any two points on its graph lies above or on the graph itself.
+
+For differentiable convex objectives, every local minimum is also a global minimum. This makes optimization comparatively straightforward.
+
+Linear regression, logistic regression and support vector machines with suitable formulations are examples of classical machine learning problems that can be convex.
+
+Neural networks, on the other hand, generally produce non-convex objective functions because of their nonlinear activation functions and interactions between trainable parameters.
+
+Their optimization landscapes may contain:
+- Multiple local minima.
+- Saddle points.
+- Flat regions and plateaus.
+- Steep regions with rapidly changing gradients.
+Consequently, the optimization trajectory depends on the initial parameter values, making weight initialization particularly important.
 
 #figure(
-  image("../images/2/10.png", width: 70%),
-  caption: [Convex and non-convex optimization landscapes. Non-convex objectives can contain local minima and saddle points that influence the optimization path.]
+image("../images/2/10.png", width: 70%),
+caption: [Convex and non-convex optimization landscapes. Non-convex objectives can contain local minima and saddle points that influence the optimization path.]
 )
-
-Because the optimization path depends on the initial parameter values, *weight initialization* is particularly important.
 
 ==== Weight Initialization
 
 Two important principles should be followed when initializing neural network parameters.
 
-*1. Keep initial values appropriately small.*
+1. Keep initial values appropriately scaled.
 
-Large initial weights can push activation functions such as *Sigmoid* and *Tanh* into saturated regions, where their derivatives are close to zero. This can cause vanishing gradients and slow down or prevent learning.
+Large initial weights can push activation functions such as Sigmoid and Tanh into saturated regions, where their derivatives are close to zero.
 
-Small initial values help keep activations within their non-saturated operating regions.
+This can cause vanishing gradients and prevent effective learning, particularly in deep networks.
 
-*2. Initialize weights randomly (symmetry breaking).*
+2. Initialize weights randomly to break symmetry.
 
 If all neurons in a layer start with identical weights, they produce identical outputs and receive identical gradient updates during backpropagation.
 
@@ -2927,41 +2970,56 @@ Random initialization breaks this symmetry, allowing neurons to specialize in di
 
 === Stochastic Gradient Descent
 
-*Stochastic Gradient Descent (SGD)* estimates the gradient using a randomly selected subset of the training data, rather than evaluating it over the entire dataset at every update. For a mini-batch $B_t$, the estimate and parameter update are:
+Computing the exact gradient of the empirical risk requires processing the entire training dataset at every optimization step.
 
+For large datasets, this can be computationally expensive.
+
+Many cost functions decompose into a sum of individual losses:
 $
-  hat(bold(g))_t = frac(1, |B_t|) sum_(i in B_t)
-  nabla_(bold(theta)) ell(f(bold(x)^(i);bold(theta)), y^(i))
+J(bold(theta)) =
+  1/n
+  sum_(i=1)^(n)
+  ell(f(bold(x)^((i));bold(theta)),y^((i)))
 $
 
+Therefore, their exact gradient is:
 $
-  bold(theta) arrow.l bold(theta) - eta_t hat(bold(g))_t
+ nabla_(bold(theta))J(bold(theta)) =
+  1/n
+  sum_(i=1)^(n)
+  nabla_(bold(theta))
+  ell(f(bold(x)^((i));bold(theta)),y^((i)))
 $
 
-Using a single example gives *online SGD*, while using a larger subset gives *mini-batch SGD*.
+Computing this gradient requires evaluating all $n$ examples.
 
-=== Online Stochastic Gradient Descent
+Stochastic Gradient Descent (SGD) addresses this problem by estimating the gradient using a randomly selected subset of the training data.
 
-In *Online SGD*, each update uses a single randomly sampled training example $(bold(x)^(i),y^(i))$.
+Depending on the number of examples used for each update, we distinguish between online SGD and mini-batch SGD.
+
+==== Online Stochastic Gradient Descent
+
+In Online SGD, each update uses a single training example $(bold(x)^((i)),y^((i)))$.
 
 The estimated gradient is:
-
 $
-  hat(bold(g)) =
+hat(bold(g))_t =
   nabla_(bold(theta))
-  ell(f(bold(x)^(i);bold(theta)), y^(i))
+  ell(f(bold(x)^((i));bold(theta)),y^((i)))
 $
 
 The parameters are updated according to:
-
 $
-  bold(theta) arrow.l
-  bold(theta) - eta_t hat(bold(g))
+bold(theta)
+  arrow.l
+  bold(theta)
+  -
+  eta_t hat(bold(g))_t
 $
-
-The learning rate $eta_t$ can remain fixed or decrease over time.
 
 Because each update is based on only one example, the gradient estimate has high variance and can fluctuate considerably around the true gradient.
+
+Online SGD is particularly suitable for situations where examples arrive continuously in a data stream and are processed individually.
 
 #algorithm(
   number: 4,
@@ -2992,60 +3050,41 @@ Because each update is based on only one example, the gradient estimate has high
   #step(7)[*return* $Theta$]
 ]
 
-=== Mini-Batch Stochastic Gradient Descent (SGD)
+==== Mini-Batch Stochastic Gradient Descent
 
-For large datasets, computing the exact gradient over all training examples at every optimization step can be computationally expensive.
-
-Many cost functions decompose into a sum of per-example losses:
-
-$
-  J(bold(theta)) =
-  1/n sum_(i=1)^n
-  ell(f(bold(x)^(i);bold(theta)), y^(i))
-$
-
-The exact gradient is therefore:
-
-$
-  nabla_(bold(theta)) J(bold(theta)) =
-  1/n sum_(i=1)^n
-  nabla_(bold(theta))
-  ell(f(bold(x)^(i);bold(theta)), y^(i))
-$
-
-Computing this gradient requires processing the entire dataset, with a computational cost proportional to $n$.
-
-*Stochastic Gradient Descent (SGD)* addresses this problem by estimating the gradient using a smaller subset of training examples. Depending on the number of examples used for each update, we distinguish between *online SGD* and *mini-batch SGD*.
-
-A compromise between full-batch gradient descent and online SGD is to use a *mini-batch*: a randomly selected subset of $m$ training examples.
+A practical compromise between full-batch gradient descent and online SGD is to use a mini-batch: a randomly selected subset of $m$ training examples.
 
 Let:
-
 $
-  cal(B) = {
-    (bold(x)^(1),y^(1)),
-    dots,
-    (bold(x)^(m),y^(m))
-  }
+cal(B)_t =
+  { (bold(x)^((i)),y^((i))) }_(i in B_t)
 $
 
-The estimated gradient is the average of the individual gradients:
+where $B_t$ identifies the indices of the selected examples.
 
+The estimated gradient is the average of their individual gradients:
 $
-  hat(bold(g)) =
-  1/m sum_(i in cal(B))
+hat(bold(g))_t =
+  1/m
+  sum_(i in B_t)
   nabla_(bold(theta))
-  ell(f(bold(x)^(i);bold(theta)), y^(i))
+  ell(f(bold(x)^((i));bold(theta)),y^((i)))
 $
 
 The parameters are then updated using:
-
 $
-  bold(theta) arrow.l
-  bold(theta) - eta_t hat(bold(g))
+bold(theta)
+  arrow.l
+  bold(theta)
+  -
+  eta_t hat(bold(g))_t
 $
 
 Unlike online SGD, mini-batch SGD uses multiple examples to estimate the gradient, reducing its variance while retaining the computational advantages of stochastic updates.
+
+#definition[Mini-Batch SGD][
+Mini-batch SGD estimates the gradient of the empirical risk using a randomly selected subset of training examples and updates the model parameters using this approximation.
+]
 
 The training process consists of repeatedly sampling mini-batches, estimating their gradients and updating the model parameters.
 
@@ -3087,69 +3126,64 @@ The training process consists of repeatedly sampling mini-batches, estimating th
   #step(9)[*return* $Theta$]\
 ]
 
-In practice, the individual gradients are efficiently computed using *backpropagation*.
+==== Epochs and Mini-Batch Size
 
-=== Epochs, Gradient Estimation and Mini-Batch Size
-
-An *epoch* is a complete pass over all $n$ training examples.
+An epoch is a complete pass over all training examples.
 
 If the dataset contains $n$ examples and the mini-batch size is $m$, one epoch consists of approximately:
-
 $
-  "Updates per epoch" = ceil(n/m)
-$
-
-assuming the final mini-batch can contain fewer than $m$ examples.
-
-The mini-batch gradient is a noisy approximation of the full-dataset gradient. When examples are sampled uniformly, it is an *unbiased estimator*:
-
-$
-  EE[hat(bold(g))] =
-  nabla_(bold(theta)) J(bold(theta))
+"Updates per epoch" =
+  ceil(n/m)
 $
 
-This means that, over repeated random samples, the estimated gradient equals the true gradient on average.
+assuming that the final mini-batch can contain fewer than $m$ examples.
+
+The mini-batch gradient is a noisy approximation of the full-dataset gradient. When examples are sampled uniformly, it is an unbiased estimator of the empirical risk gradient:
+$
+bb(E)[hat(bold(g))_t]
+  =
+  nabla_(bold(theta))J(bold(theta))
+$
+
+This means that, over repeated random samples, the estimated gradient equals the exact gradient on average.
 
 The mini-batch size $m$ involves a trade-off between computational efficiency and gradient accuracy:
-
-- *Small mini-batches:* produce noisier gradient estimates but allow more frequent parameter updates.
-- *Large mini-batches:* provide more accurate gradient estimates but require more computation per update.
-- *Hardware efficiency:* GPUs can process multiple examples in parallel, making mini-batches more efficient than processing examples individually.
-
+- Small mini-batches: produce noisier gradient estimates but allow more frequent parameter updates.
+- Large mini-batches: provide more accurate gradient estimates but require more computation and memory per update.
+- Hardware efficiency: GPUs can process multiple examples in parallel, making mini-batches more efficient than processing examples individually.
 For independent samples, the standard deviation of the average gradient estimate decreases approximately as:
-
 $
-  sigma_(hat(g)) prop 1/sqrt(m)
+sigma_(hat(bold(g)))
+  prop
+  1/sqrt(m)
 $
 
-This produces *diminishing returns*: increasing the mini-batch size by a factor of 100 reduces the standard deviation by only a factor of 10.
+This produces diminishing returns: increasing the mini-batch size by a factor of 100 reduces the standard deviation by only a factor of 10.
+
+#figure(
+image("../images/2/11.png", width: 60%),
+caption: [The gradient estimation noise decreases as the mini-batch size increases, with diminishing returns for larger mini-batches.]
+)
 
 Typical mini-batch sizes range from $32$ to $512$, although the appropriate value depends on the dataset, model and available hardware.
 
-#figure(
-  image("../images/2/11.png", width: 60%),
-  caption: [The gradient estimation noise decreases as the mini-batch size increases, with diminishing returns for larger mini-batches.]
-)
+The cost of a single mini-batch update depends primarily on $m$, rather than the total dataset size $n$. However, processing the entire dataset still requires approximately $ceil(n/m)$ updates per epoch.
 
-The cost of a single mini-batch update depends primarily on the batch size $m$, rather than the total dataset size $n$. However, processing the entire dataset still requires approximately $ceil(n/m)$ updates per epoch.
+==== Randomization and Data Shuffling
 
-Mini-batch SGD therefore provides a practical balance between computational cost, parallelization and the accuracy of gradient estimates.
+Mini-batches should be randomly sampled to avoid introducing unwanted correlations between consecutive updates.
 
-=== Vanishing Gradients
+For example, consider a dataset containing consecutive video frames or medical records sorted by patient. If the dataset is processed in its original order, consecutive mini-batches may contain highly correlated examples.
 
-#theorem[Exponential Gradient Decay in Deep Sigmoid Networks][
-  Consider an $L$-layer scalar network defined by $h_l = g(z_l)$, $z_l = w_l h_(l-1) + b_l$, and $h_0 = x$. By the chain rule, since $partial h_l / partial h_(l-1) = g'(z_l) w_l$, the gradient at the first layer is:
-  $ frac(partial J, partial w_1) = frac(partial J, partial h_L) dot g'(z_L) w_L dots.c g'(z_2) w_2 dot g'(z_1) x $
-  Because $sigma'(z_l) <= 1/4$ for all $z_l$, if weights have magnitude $|w_l| approx 1$, the multiplicative factor across $L = 10$ layers is bounded by:
-  $ (1/4)^(10) approx 9.5 times 10^(-7) $
-] <thm:vanishing-gradients>
+The resulting gradient estimates may be biased towards the current portion of the dataset, causing the optimization trajectory to oscillate between different data distributions.
 
-#remark[
-  *Consequence & Comparison with ReLU:*
-  - *Sigmoid ($L = 10$):* The earliest layer receives a gradient signal roughly *one million times weaker* than the final layer, causing learning to stall in deep networks.
-  - *ReLU:* On active units ($z_l > 0$), $g'(z_l) = 1$, so the product factor remains $1^L = 1$ regardless of depth (generalizing from scalars to Jacobian matrices in multi-unit layers).
+In practice, the training examples are shuffled before forming mini-batches, typically at the beginning of each epoch.
+
+#note[
+Random shuffling improves the representativeness of mini-batches and reduces unwanted correlations between consecutive gradient estimates. It is particularly important when the original dataset has an inherent ordering.
 ]
 
+Mini-batch SGD therefore provides a practical balance between computational cost, parallelization and the accuracy of gradient estimates.
 
 == Ways to Choose the Representation $Phi(bold(x))$
 
@@ -3182,13 +3216,12 @@ The hidden layers of a neural network implement this learned representation.
 #note[
   #text(fill: palettes.light.def)[*Example of Option 1 (Polynomial Expansion):*]
 
-  All products of inputs up to degree $k$ (e.g., $x_1^2, x_1 x_2$) yield $ binom(d + k, k) $ features.
+  All products of inputs up to degree $k$ (e.g., $x_1^2, x_1 x_2$) yield $binom(d + k, k)$ features.
 
-  -  *$d = 2, k = 2$:*;
-    $ binom(4, 2) = 6 $ features ($1, x_1, x_2, x_1^2, x_2^2, x_1 x_2$) — sufficient to solve XOR linearly using $x_1 x_2$.,
+  - *$d = 2, k = 2$:*;
+    $binom(4, 2) = 6$ features ($1, x_1, x_2, x_1^2, x_2^2, x_1 x_2$) — sufficient to solve XOR linearly using $x_1 x_2$.,
   - *$d = 100, k = 3$:*
-    $ binom(103, 3) = 176\,851 $ features — combinatorial explosion makes generic maps impractical.
-  
+    $binom(103, 3) = 176\,851$ features — combinatorial explosion makes generic maps impractical.
 ]
 
 == A Feedforward Network Is a Composition of Functions
@@ -3199,8 +3232,7 @@ Given an input $bold(h)^((0)) = bold(x) in RR^(d_0)$, each layer computes:
 
 #align(center)[
   $
-    bold(z)^((l)) = bold(W)^((l)top) bold(h)^((l-1)) + bold(b)^((l))
-    \
+    bold(z)^((l)) = bold(W)^((l)top) bold(h)^((l-1)) + bold(b)^((l)) \
     bold(h)^((l)) = g^((l))(bold(z)^((l)))
   $
 ]

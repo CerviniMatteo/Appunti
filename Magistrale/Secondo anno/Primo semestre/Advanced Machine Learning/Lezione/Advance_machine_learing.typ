@@ -11,6 +11,22 @@
 
 
 #pagebreak()
-#include "chapters/introduction.typ"
+#include "chapters/Introduction.typ"
 #pagebreak()
 #include "chapters/FFN.typ"
+#pagebreak()
+#include "chapters/Optimization.typ"
+#pagebreak()
+#include "chapters/CNN.typ"
+#pagebreak()
+#include "chapters/Model_compression.typ"
+#pagebreak()
+#include "chapters/RNN.typ"
+#pagebreak()
+#include "chapters/Encoders_Decoders.typ"
+#pagebreak()
+#include "chapters/Transformers.typ"
+#pagebreak()
+#include "chapters/Autoencoders.typ"
+#pagebreak()
+#include "chapters/Federeted_learning.typ"
