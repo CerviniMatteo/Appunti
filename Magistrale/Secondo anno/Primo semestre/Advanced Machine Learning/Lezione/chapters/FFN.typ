@@ -2,6 +2,44 @@
 #import "@preview/cetz:0.3.4"
 #import "@preview/cetz:0.3.4": canvas
 
+#let step(number, indent: 0, ..parts) = {
+  let content-parts = parts.pos()
+  block(
+    width: 100%,
+    above: 0.25em,
+    below: 0.25em,
+  )[
+    #h(indent * 1.5em)
+    #box(width: 2em, align(right)[#number.])
+    #h(0.45em)
+    #box(width: 1fr)[
+      #if content-parts.len() >= 1 { content-parts.at(0) }
+      #if content-parts.len() >= 2 { v(0.15em); text(size: 0.9em, fill: luma(100))[#content-parts.at(1)] }
+    ]
+  ]
+}
+
+#let algorithm(number: none, title: none, require: (), ensure: none, body) = {
+  block(
+    width: 100%,
+    breakable: true,
+    inset: 12pt,
+    radius: 4pt,
+    stroke: 0.8pt + palettes.light.def,
+    fill: palettes.light.def.transparentize(96%),
+  )[
+    #align(center)[#text(weight: "bold", fill: palettes.light.def)[Algorithm #number: #title]]
+    #v(0.35em)
+    *Require:*
+    #for item in require { block(breakable: false)[#h(1em)• #item] }
+    #if ensure != none { block[*Ensure: #ensure*] }
+    #v(0.25em)
+    #line(length: 100%, stroke: 0.5pt + palettes.light.def)
+    #v(0.25em)
+    #body
+  ]
+}
+
 = Feed-Forward Neural Networks
 
 #let flow-box(title, formula, fill-color, text-color: white) = box(
@@ -1638,8 +1676,6 @@ $ "softmax"(bold(z))_i = (e^(z_i)) / (sum_j e^(z_j)) $, turns $k$ scores into $k
   $
 ]
 
-=== Choosing the feature representation
-
 *1. Generic feature maps*
 
 A fixed, very rich map, as in kernel methods (e.g., an SVM with Gaussian kernel).
@@ -1660,18 +1696,13 @@ The hidden layers of a neural network implement this learned representation.
 #note[
   #text(fill: palettes.light.def)[*Example of Option 1 (Polynomial Expansion):*]
 
-  All products of inputs up to degree $k$ (e.g., $x_1^2, x_1 x_2$) yield $binom(d + k, k)$ features.
+  All products of inputs up to degree $k$ (e.g., $x_1^2, x_1 x_2$) yield $ binom(d + k, k) $ features.
 
-  #v(0.3em)
-
-  #grid(
-    columns: (auto, 1fr),
-    gutter: 0.6em,
-    [$bullet$ *$d = 2, k = 2$:*],
-    [$binom(4, 2) = 6$ features ($1, x_1, x_2, x_1^2, x_2^2, x_1 x_2$) — sufficient to solve XOR linearly using $x_1 x_2$.],
-    [$bullet$ *$d = 100, k = 3$:*],
-    [$binom(103, 3) = 176\,851$ features — combinatorial explosion makes generic maps impractical.]
-  )
+  -  *$d = 2, k = 2$:*;
+    $ binom(4, 2) = 6 $ features ($1, x_1, x_2, x_1^2, x_2^2, x_1 x_2$) — sufficient to solve XOR linearly using $x_1 x_2$.,
+  - *$d = 100, k = 3$:*
+    $ binom(103, 3) = 176\,851 $ features — combinatorial explosion makes generic maps impractical.
+  
 ]
 
 == A Feedforward Network Is a Composition of Functions
@@ -2319,114 +2350,6 @@ The success rate increases substantially with hidden-layer width:
 
 A wider network provides additional optimization flexibility, even when a narrower network is already theoretically expressive enough to represent the target function.
 
-== How a Hidden Neuron Works (Template Matching)
-
-
-In a dense (fully-connected) neural network, the pre-activation value $z$ of a single neuron is computed via the dot product between the weight vector $bold(w)$ and the input vector $bold(x)$, plus a bias term $b$:
-
-$ z = bold(w)^top bold(x) + b = ||bold(w)|| ||bold(x)|| cos(theta) + b $
-
-Where $theta$ is the angle between the two vectors $bold(w)$ and $bold(x)$:
- - For inputs of similar length (norm), the value $z$ is *largest* when $cos(theta) = 1$ (i.e., $theta = 0^degree$), meaning when the input $bold(x)$ closely resembles the weight vector $bold(w)$.
-- The role of weights and bias:* Each hidden unit acts as a *learned template acquired during training. The bias $b$ acts as a threshold, setting how close the match must be for the neuron to activate.
-
-Suppose we have a black-and-white image of size $8 times 8$ pixels. 
-
-To feed it into a dense layer, the image is *flattened* into a single one-dimensional vector of $64$ inputs:
-#figure(
-  image("../images/2/flattender_image.jpeg", width: 100%)
-)
-
-When trained on handwritten digits, first-layer neurons become specialized detectors of basic strokes: vertical lines, horizontal lines, or small loop.
-
-
-#block(
-  fill: rgb("#f0fdf4"),
-  stroke: (left: 2.5pt + palettes.light.def),
-  inset: 12pt,
-  radius: 4pt,
-  width: 100%,
-)[
-  *The Fixed-Position Problem:* 
-  A unit of this kind is strictly tied to fixed pixel coordinates[. If the exact same dark stroke (e.g., a vertical line) appears shifted to the bottom-right instead of the top-left, this neuron *will not activate*: the network must train another separate unit from scratch to detect it in the new location.
-  
-  *The Solution (Convolutional Neural Networks - CNNs):* 
-  To avoid this redundancy, convolutional networks reuse a single detector (filter/kernel) across *every position* of the image (*weight sharing*).
-  ]
-]
-
-== Familiar Algorithm that uses Gradient Descent
-Training a neural network relies on the exact same optimization recipe used for linear models: we define a model architecture, select a cost function $J(bold(theta))$ to measure errors, and iteratively adjust the parameters in the opposite direction of the gradient:
-
-$ bold(theta) arrow.l bold(theta) - eta nabla_(bold(theta)) J $
-
-However, introducing non-linear activation functions fundamentally changes the shape of the error surface, transforming $J(bold(theta))$ into a *non-convex landscape*:
-- *Linear Models (Convex):* The loss surface resembles a smooth bowl with a single global minimum Regardless of where optimization begins, gradient descent is guaranteed to reach the optimal solution.
-- *Neural Networks (Non-Convex):* The loss surface contains multiple valleys (local minima). Gradient descent can easily get stuck in a suboptimal valley, meaning the quality of the final trained model depends heavily on the initial parameter values $bold(theta)$.
-
-#figure(
-  image("../images/2/10.png", width: 70%),
-  caption: [While convex functions guarantee convergence to a single optimal point, non-convex functions present multiple traps where gradient descent can stall.]
-)
-
-Because the starting point dictates the optimization path, initializing weights properly is critical. Two rules must be followed:
-
-#block(
-  fill: palettes.light.def.transparentize(86%),
-  stroke: (left: 2pt + palettes.light.def),
-  inset: 12pt,
-  radius: 4pt,
-  width: 100%,
-)[
-  *1. Keep initial values small:* 
-  Large initial weights push activation functions into their flat, saturated tails where gradients are near zero (halting learning). Small weights keep neurons inside their active, *non-saturated operating region*, ensuring strong gradients flow from the very first step.
-
-  *2. Assign values randomly (Symmetry Breaking):* 
-  If every neuron in a layer starts with the exact same weight (for instance, all zeros), every unit will produce identical outputs and receive identical gradient updates during backpropagation. As a result, the neurons remain permanently redundant and fail to learn distinct features. Random initialization *breaks this symmetry*, forcing each neuron to specialize.
-]
-
-== Mini-Batch Stochastic Gradient Descent (SGD)
-
-Instead of computing the exact gradient across the entire dataset—which is computationally expensive for large datasets—neural networks are typically trained using small random subsets of data called *mini-batches*. 
-
-#block(
-  fill: palettes.light.def.transparentize(86%),
-  stroke: (left: 2pt + palettes.light.def),
-  inset: 12pt,
-  radius: 4pt,
-  width: 100%,
-)[
-  #align(center)[
-    #text(weight: "bold", fill: palettes.light.def)[Algorithm 1 — Mini-Batch Stochastic Gradient Descent]
-  ]
-  #v(0.5em)
-  *Input:* training set, mini-batch size $m$, learning rate $eta$, and parameters $bold(theta)$
-
-  *Repeat until validation error stops improving:*
-    + *Sample a mini-batch:* Randomly select $m$ training examples to form a mini-batch $cal(B)$.
-
-    + *Estimate the gradient:* Compute the average gradient of the loss function:
-      $ hat(bold(g)) = 1 / m sum_(i in cal(B)) nabla_(bold(theta)) ell(f(bold(x)^((i)); bold(theta)), y^((i))) $
-
-
-    + *Update parameters:* Take a step in the opposite direction of the estimated gradient:
-    $ bold(theta) arrow.l bold(theta) - eta hat(bold(g)) $
-]
-
-Problems of minibatch:  
-- *Unbiased Estimation:* Although $hat(bold(g))$ is a noisy approximation of the true full-dataset gradient $nabla_(bold(theta)) J$, it is *unbiased*—meaning that, on average, it points in the exact right direction.
-- *Epochs and Backpropagation:* A complete pass over all $n$ training examples is called an *epoch*. In practice, the individual gradients $nabla_(bold(theta)) ell$ are efficiently computed using the *backpropagation* algorithm.
-
-Selecting the size $m$ involves a trade-off between computational efficiency and gradient accuracy. Statistically, the noise (standard deviation) of the average of $m$ independent samples decreases proportionally to $1 / sqrt(m)$:
-
-  - *Diminishing Returns:* Because of the square-root relationship, increasing the mini-batch size by $100 times$ reduces the gradient noise by only $10 times$.
-  - *Typical Values:* In practice, choosing $m$ between *$32$ and $512$* provides a good balance between fast convergence, hardware parallelization, and regularizing noise.
-
-#figure(
-  image("../images/2/11.png", width: 60%),
-  caption: [The gradient estimation noise drops rapidly at first (from $m=1$ to $m=32$), then exhibits diminishing returns for larger mini-batch sizes.]
-)
-
 == Probabilistic Interpretation of Neural Networks
 Rather than outputting a single isolated number, a neural network defines a conditional *probability distribution*:
  $ p_"model"  (y | bold(x); bold(theta)) $
@@ -2477,7 +2400,7 @@ $ J(bold(theta)) = 1 / (2 s^2) dot 1 / n sum_(i=1)^n (y^((i)) - f(bold(x)^((i));
 #note[If the dataset contains many outliers, the Gaussian assumption breaks down; assuming a Laplace distribution instead yields the more robust Mean Absolute Error, $|y - f(bold(x))|$.]
 
 #figure(
-  image("../images/2/12.png", width: 40%),
+  image("../images/2/12.png", width: 60%),
   caption: [Under a Gaussian model, the probability drops rapidly as the residual increases, translating into a quadratic penalty.]
 )
 
@@ -2533,7 +2456,7 @@ Assuming a neural network has unlimited capacity (i.e., it could approximate *an
 
 #example[ *Worked Example — Delivery Times on a Single Route*
   #figure(
-    image("../images/2/15.png", width: 70%)
+    image("../images/2/15.png", width: 80%)
   )
   Suppose observed delivery times (in days) for a specific route are: *$1, 1, 2, 2, 14$*:
   - A model trained with *squared error* outputs the mean: *$4$ days*—a value skewed by the single $14$-day outlier that no customer actually experiences.
@@ -2559,113 +2482,1077 @@ Designing the output layer of a neural network follows a straightforward rule: *
   [Several of $k$ labels], [$k$ independent Bernoulli (`yes` / `no`)], [$k$ Sigmoids], [Sum of binary cross-entropies],
   [A real number with multiple plausible values], [Mixture of Gaussians], [Softmax ($pi_i$) + Linear ($mu_i$) + $"exp"(s_i)$], [Mixture negative log-likelihood]
 )
-==  Linear Units: Modelling the Gaussian Output
 
-For continuous regression targets, a linear output unit computes an affine transformation of the hidden features $bold(h)$ without applying any non-linear squashing function:
+== Hidden Layer Design and Activation Functions
 
-$ hat(y) = bold(w)^top bold(h) + b, quad p(y | bold(x)) = cal(N)(y; hat(y), s^2) quad arrow.r.double quad "Squared Error Loss" $
+Designing a neural network requires answering two fundamental questions:
 
-*Optimization Advantage:* Because a linear unit has a constant slope of $1$ everywhere, it never saturates. This guarantees that gradients never vanish due to the output layer itself, allowing smooth learning regardless of how far the prediction is from the target.
+- *Which activation functions should hidden units use?*
+- *How many layers and units should the network have?*
 
-#block(
-  fill: palettes.light.def.transparentize(86%),
-  stroke: (left: 3pt + palettes.light.def),
-  inset: 12pt,
-  radius: 4pt,
-  width: 100%,
-)[
-  *Predicting Uncertainty (Heteroscedastic Regression):*
-  Instead of assuming a fixed noise level, the network can output two numbers: the predicted mean $hat(y)$ and an unconstrained spread parameter $v$. To ensure the variance $s^2$ remains strictly positive, we pass $v$ through the *softplus* function:
-  $ s^2 = zeta(v) = log(1 + e^v) > 0 $
+The activation function determines how information and gradients propagate through the network, while the architecture determines its representational capacity.
+
+#grid(
+  columns: (1fr, 1fr),
+  gutter: 10pt,
+  [
+    #yourturn[
+
+      *Question:* Which activation function should hidden units use?
+      #line(length: 185pt, stroke: 1pt + palettes.light.eg)
+      *Answer:* The choice depends on network depth, input distribution and gradient propagation. For example, ReLU is generally preferred over sigmoid in deep networks because it does not saturate for positive inputs.
+    ]
+  ],
+  [
+    #yourturn[
+      
+      *Question:* How many layers and units should the network have?
+      #line(length: 185pt, stroke: 1pt + palettes.light.eg)
+      *Answer:* The architecture should account for problem complexity, available training data, overfitting risk and gradient propagation. It must provide sufficient representational capacity while maintaining good generalization.
+    ]
+  ],
+)
+
+=== Hidden Units and Activation Functions
+
+Every hidden unit performs two consecutive operations: an *affine transformation* followed by a *point-wise non-linear activation*:
+
+$ z = bold(w)^top bold(x) + b quad arrow.r.long quad h = g(z) $
+
+The weights and bias determine the affine transformation, while the activation function $g$ determines how the resulting signal is transformed.
+
+#definition[Desiderata for the Activation Function $g$][
+  For a deep network to train effectively and express complex functions, $g$ should satisfy three properties:
+
+  + *Non-linearity:* Without non-linearity, composing multiple layers collapses into a single affine transformation, making it impossible to represent functions requiring non-linear decision boundaries, such as XOR.
+  + *Non-zero gradient:* The derivative should provide sufficient gradient information across the typical domain of $z$. If derivatives repeatedly approach zero, gradients vanish during backpropagation.
+  + *Computational efficiency:* Activation functions are evaluated millions of times during forward and backward passes, so inexpensive operations are preferable.
 ]
-#example[When predicting house prices, the model can express both value and confidence—such as *"300k EUR $plus.minus$ 20k"* for a standard apartment, versus *"1.2M EUR $plus.minus$ 300k"* for a unique villa.
+
+#remark[
+  *Model Selection Rule:* Determining analytically which activation function works best is rarely possible. In practice, test a small set of standard candidates and compare their performance on the validation set.
+]
+
+=== The Vanishing Gradient Problem
+
+During backpropagation, gradients are propagated backwards through the network by repeatedly applying the chain rule. If activation derivatives are consistently smaller than one, their product can decrease exponentially with network depth.
+
+#example[Maximum Sigmoid Derivative][
+  The sigmoid activation function is defined as:
+
+  $ sigma(z) = 1 / (1 + e^(-z)) $
+
+  Its derivative is:
+
+  $ sigma'(z) = sigma(z)(1 - sigma(z)) $
+
+  Since the maximum of $x(1-x)$ over $x in [0,1]$ occurs at $x = 0.5$, the largest possible derivative is:
+
+  $ sigma'(0) = 0.5(1 - 0.5) = 0.25 $
+]
+
+#theorem[Maximum Gradient Product][
+  Consider a chain of ten sigmoid activation functions. Since each derivative is bounded by $0.25$, their product cannot exceed:
+
+  $ product_(i=1)^10 sigma'(z_i) <= (0.25)^10 approx 9.54 dot 10^(-7) $
+
+  Therefore, even under the most favorable conditions, the gradient is reduced to an extremely small value.
+]
+
+#definition[Vanishing Gradient Problem][
+  When gradients become extremely small as they propagate towards earlier layers, the network experiences the *vanishing gradient problem*:
+
+  - Almost zero updates to the weights of early layers.
+  - Very slow learning in the first layers.
+  - Difficulty learning useful low-level features.
+
+  This is one of the main motivations for using alternative activation functions, such as ReLU, in deep neural networks.
+]
+
+=== Rectified Linear Units (ReLU)
+
+#definition[Rectified Linear Unit][
+  ReLU is the standard default activation function for hidden layers in modern neural networks:
+
+  $ g(z) = max(0, z) = cases(z & "if" z >= 0, 0 & "if" z < 0) $
+
+  Its derivative is:
+
+  $ g'(z) = cases(1 & "if" z > 0, 0 & "if" z < 0) $
+
+  #align(center)[
+    #canvas({
+      import cetz.draw: *
+      line((-4.5, 0), (4.5, 0), mark: (end: ">"))
+      line((0, -0.5), (0, 4.5), mark: (end: ">"))
+      content((4.6, 0), [$z$], anchor: "west")
+      content((0, 4.6), [$f(z)$], anchor: "south")
+      line((-4, 0), (0, 0), stroke: (paint: palettes.light.def, thickness: 2pt))
+      line((0, 0), (4, 4), stroke: (paint: palettes.light.def, thickness: 2pt))
+      content((-0.15, -0.25), [$0$])
+      content((-2.5, 0.3), [$f(z)=0$])
+      content((1.8, 2.8), [$f(z)=z$])
+    })
+  ]
+]
+
+#note[
+  *Key Advantages of ReLU:*
+  - *Unattenuated gradient flow:* For active units ($z > 0$), the derivative is exactly $1$, allowing gradients to propagate without attenuation through the activation.
+  - *Sparsity:* Negative pre-activations map to exact zeros, producing sparse representations in which many neurons are inactive.
+  - *Computational efficiency:* ReLU requires only a maximum operation, making it inexpensive to evaluate.
+]
+
+#remark[
+  *Non-Differentiability at $z = 0$:* At the origin, the left derivative is $0$ and the right derivative is $1$. Deep learning frameworks conventionally assign a subgradient (typically $0$), allowing gradient-based optimization to proceed without practical difficulties.
+]
+
+#figure(
+  image("../images/2/22.png", width: 100%),
+  caption: [Different types of activation functions and their derivatives.]
+)
+
+==== Dead ReLU Units
+
+#definition[Dead ReLU Unit][
+  If $z < 0$ across every training example, a ReLU unit always outputs zero. Since $g'(z) = 0$ for all inputs, its gradient is permanently zero and its parameters can no longer update.
+]
+
+#note[
+  *Causes and Remedies:*
+  - *Causes:* Large negative initial biases or excessively large learning rates that push the neuron into an inactive region.
+  - *Remedies:* Use appropriate initialization, smaller learning rates or leaky variants with a non-zero negative slope.
+]
+
+#example[Diagnostic Check: ReLU Units on XOR Inputs][
+  Consider three ReLU units evaluated on the four binary inputs of XOR:
+
+  #align(center)[
+    #table(
+      columns: 5,
+      stroke: none,
+      align: (left, center, center, center, center),
+      table.hline(),
+      [*Unit Parameters*], [$(0,0)$], [$(0,1)$], [$(1,0)$], [$(1,1)$],
+      table.hline(),
+      [A: $bold(w)=(1,1), b=0$], [$0$], [$1$], [$1$], [$2$],
+      [B: $bold(w)=(1,-1), b=0$], [$0$], [$0$], [$1$], [$0$],
+      [C: $bold(w)=(-1,-1), b=-0.5$], [$0$], [$0$], [$0$], [$0$],
+      table.hline(),
+    )
+  ]
+
+  *Conclusion:* Unit C is dead because its pre-activation is negative for every input. Its output and gradient are always zero.
+]
+
+==== Generalizations of ReLU
+
+A family of piecewise-linear activation functions generalizes ReLU by introducing a negative slope parameter $alpha$:
+
+$ g(z, alpha) = max(0,z) + alpha min(0,z) $
+
+#align(center)[
+  #table(
+    columns: 3,
+    stroke: none,
+    align: (left, center, left),
+    table.hline(),
+    [*Variant*], [*Slope $alpha$*], [*Key Property*],
+    table.hline(),
+    [Absolute Value], [$-1$], [$g(z)=|z|$; symmetric response to positive and negative inputs.],
+    [Leaky ReLU], [$0.01$], [Small fixed slope prevents permanently inactive units.],
+    [Parametric ReLU (PReLU)], [Learned], [The negative slope is optimized through backpropagation.],
+    table.hline(),
+  )
+]
+
+#remark[
+  *Softplus:* A smooth, everywhere-differentiable approximation to ReLU:
+
+  $ zeta(z) = log(1 + e^z) $
+
+  Although it avoids the non-differentiable point at zero, empirical results show that it generally does not outperform standard ReLU in deep networks.
+]
+
+==== Maxout: Learning the Activation Itself
+
+#definition[Maxout Unit][
+  Maxout does not use a predefined activation function. Instead, it computes $k$ independent affine transformations and selects the maximum output:
+
+  $ h(bold(x)) = max_(j in {1,dots,k}) (bold(w)_j^top bold(x) + b_j) $
+
+  The network learns the parameters of these transformations during training, effectively learning the activation shape.
+]
+
+#example[Recovering Standard Activations ($k=2$)][
+  By choosing suitable affine transformations, Maxout can reproduce existing activation functions:
+
+  - $max(0,x) = "ReLU"(x)$
+  - $max(x,-x) = |x|$
+  - $max(0.01x,x)$ (Leaky ReLU)
+]
+
+#note[
+  *Expressiveness and Trade-off:* Maxout learns a convex piecewise-linear function with up to $k$ linear pieces. However, each unit requires $k$ weight vectors and biases, increasing the parameter count and potentially requiring more training data or stronger regularization.
+]
+
+=== Sigmoid and Hyperbolic Tangent
+
+The logistic sigmoid and hyperbolic tangent are smooth, differentiable and monotonic activation functions:
+
+$ sigma(z) = 1 / (1 + e^(-z)) $
+
+$ tanh(z) = (e^z - e^(-z)) / (e^z + e^(-z)) $
+
+Although both saturate for extreme input values, $tanh$ is generally preferred over sigmoid in hidden layers because its output is zero-centered.
+
+#example[Numerical Comparison ($z=-0.15$)][
+  Consider a hidden unit with:
+
+  - Inputs: $bold(x) = (0.1,0.4)^top$
+  - Weights: $bold(w) = (0.5,-0.5)^top$
+  - Bias: $b=0$
+
+  $ z = (0.5)(0.1) + (-0.5)(0.4) = -0.15 $
+
+  #align(center)[
+    #table(
+      columns: 3,
+      stroke: none,
+      align: (left, center, center),
+      table.hline(),
+      [*Metric*], [*Sigmoid*], [*Tanh*],
+      table.hline(),
+      [Output $g(z)$], [$0.463$], [$-0.149$],
+      [Slope $g'(z)$], [$0.249$], [$0.978$],
+      table.hline(),
+    )
+  ]
+
+  - *Stronger gradient flow:* Near zero, $tanh$ propagates a gradient roughly four times larger than sigmoid, since $tanh'(0)=1$ whereas $sigma'(0)=0.25$.
+  - *Zero-centered output:* $tanh(z)$ produces values around zero, while sigmoid always produces strictly positive values.
+]
+
+#remark[
+  *Geometric Equivalence:* Tanh is a rescaled and shifted version of the logistic sigmoid:
+
+  $ tanh(z) = 2 sigma(2z) - 1 $
+
+  This transformation stretches the output range from $(0,1)$ to $(-1,1)$ and increases the maximum slope by a factor of four.
+]
+
+#note[
+  *Why Sigmoid Can Slow Optimization:* Since $sigma(z)>0$ for all $z$, all activations entering the next layer are strictly positive. For a given neuron, the weight gradient has the form:
+
+  $ partial J / partial bold(w) = delta bold(x) $
+
+  When the inputs are all positive, the components of the weight gradient tend to share the same sign (for a fixed scalar $delta$). This can force optimization along inefficient zig-zag paths.
+
+  Both sigmoid and $tanh$ also suffer from saturation at extreme inputs, where their derivatives approach zero.
+]
+
+#remark[
+  *Where They Remain Useful:* Despite their limitations in deep hidden layers:
+  - Sigmoid is widely used in binary classification output layers to model probabilities.
+  - Tanh remains useful in recurrent neural networks.
+  - Both sigmoid and tanh are used as gating mechanisms in architectures such as LSTMs and GRUs.
+]
+
+=== Smooth Self-Gated Activations: Swish and GELU
+
+Two modern alternatives to ReLU are Swish and GELU, which provide smooth activation functions and partially preserve gradient information for negative inputs.
+
+#definition[Swish (SiLU)][
+  Swish, also called SiLU, is defined as:
+
+  $ "SiLU"(z) = z dot sigma(z) $
+
+  It is smooth, non-monotonic and self-gated: the input controls how strongly it is passed through the activation.
+]
+
+#definition[Gaussian Error Linear Unit (GELU)][
+  GELU weights its input by the cumulative distribution function of a standard normal random variable:
+
+  $ "GELU"(z) = z dot Phi(z) $
+
+  where:
+
+  $ Phi(z) = P(Z <= z), quad Z tilde cal(N)(0,1) $
+
+  Equivalently:
+
+  $ "GELU"(z) = z dot 1/2 [1 + "erf"(z/sqrt(2))] $
+
+  where the Gauss error function is:
+
+  $ "erf"(x) = 2/sqrt(pi) integral_0^x e^(-t^2) d t $
+]
+
+#example[Numerical Behavior Across Regimes][
+  #align(center)[
+    #table(
+      columns: 6,
+      stroke: none,
+      align: (left, center, center, center, center, center),
+      table.hline(),
+      [$z$], [$-2$], [$-0.75$], [$0$], [$1$], [$2$],
+      table.hline(),
+      [Gate $Phi(z)$], [$0.02$], [$0.23$], [$0.50$], [$0.84$], [$0.98$],
+      [$"GELU"(z)$], [$-0.05$], [$-0.17$], [$0$], [$0.84$], [$1.95$],
+      [$"ReLU"(z)$], [$0$], [$0$], [$0$], [$1$], [$2$],
+      table.hline(),
+    )
+  ]
+
+  - *Asymptotic equivalence:* GELU behaves similarly to ReLU for large positive and negative inputs.
+  - *Non-monotonic behavior:* GELU reaches a small negative minimum near $z approx -0.75$, retaining a non-zero gradient for some negative inputs.
+]
+
+#remark[
+  *Fast Approximation:* In practice, GELU can be approximated using:
+
+  $ "GELU"(z) approx 0.5z[1 + tanh(sqrt(2/pi)(z + 0.044715z^3))] $
+
+  Another common approximation is:
+
+  $ "GELU"(z) approx z sigma(1.702z) $
+
+  GELU is widely used in Transformer architectures, including BERT and Vision Transformers.
+]
+
+=== SwiGLU: Decoupling Content and Gate
+
+#definition[Swish-Gated Linear Unit (SwiGLU)][
+  Unlike GELU and SiLU, where the input gates itself, SwiGLU uses two independent projections: one computes the content and the other computes the gate.
+
+  $ bold(a) = bold(W)_a^top bold(x) $
+
+  $ bold(s) = "SiLU"(bold(W)_b^top bold(x)) $
+
+  $ bold(h) = bold(a) dot.o bold(s), quad hat(bold(y)) = bold(W)_2^top bold(h) $
+
+  Here, $dot.o$ denotes the Hadamard (element-wise) product.
+]
+
+#example[Selective Feature Gating][
+  Suppose the content vector and gate pre-activation are:
+
+  $ bold(a) = (2,2)^top, quad bold(W)_b^top bold(x) = (3,-3)^top $
+
+  The gate becomes:
+
+  $ bold(s) = (2.86,-0.14)^top $
+
+  Therefore:
+
+  $ bold(h) = bold(a) dot.o bold(s) = (5.72,-0.28)^top $
+
+  Despite identical content values, the first entry is amplified while the second is nearly suppressed.
+]
+
+#remark[
+  *SwiGLU in Transformer Feedforward Networks:*
+
+  #align(center)[
+    #table(
+      columns: 3,
+      stroke: none,
+      align: (left, center, center),
+      table.hline(),
+      [*Property*], [*Standard FFN*], [*SwiGLU*],
+      table.hline(),
+      [Output mapping], [$bold(W)_2^top "GELU"(bold(W)_1^top bold(x))$], [$bold(W)_2^top (bold(a) dot.o bold(s))$],
+      [Weight matrices], [$2$], [$3$],
+      [Gating], [Self-gated], [Separate learned gate],
+      table.hline(),
+    )
+  ]
+
+  To maintain a comparable parameter count, the hidden dimension is typically reduced when introducing the third matrix. For example, LLaMA uses approximately $8d/3$ instead of $4d$.
+]
+
+#note[
+  *Modern Architecture Choices:*
+
+  #align(center)[
+    #table(
+      columns: 3,
+      stroke: none,
+      align: (left, left, left),
+      table.hline(),
+      [*Activation*], [*Definition*], [*Notable Architectures*],
+      table.hline(),
+      [GELU], [$z dot Phi(z)$], [BERT, GPT-2/GPT-3, ViT],
+      [SiLU (Swish)], [$z dot sigma(z)$], [EfficientNet],
+      [SwiGLU], [$bold(a) dot.o bold(s)$], [LLaMA, PaLM],
+      table.hline(),
+    )
+  ]
+]
+
+=== Parameter Initialization Hints
+
+Appropriate initialization is essential to ensure stable signal and gradient propagation through deep networks.
+
+- *Biases ($b$):* Usually initialize biases to zero. A small positive bias can sometimes help prevent initially inactive ReLU units.
+- *Weights ($W$):* Never initialize all weights to the same constant, since this prevents *symmetry breaking*: neurons would compute identical outputs and receive identical gradients.
+- *Random initialization:* Sample weights around zero with a variance appropriate for the network architecture.
+- *Variance scaling:* Use initialization strategies such as Xavier/Glorot or He initialization to maintain approximately stable activation and gradient variance across layers.
+
+=== How Hidden Neurons Learn: Template Matching
+
+In a dense (fully-connected) neural network, the pre-activation value of a neuron is computed as the dot product between its weight vector and the input vector, plus a bias:
+
+$ z = bold(w)^top bold(x) + b = ||bold(w)|| ||bold(x)|| cos(theta) + b $
+
+where $theta$ is the angle between the two vectors.
+
+For inputs with comparable magnitudes, $z$ is largest when $cos(theta)=1$, meaning that the input vector points in the same direction as the weight vector.
+
+- *Weights:* Each hidden unit acts as a learned template acquired during training.
+- *Bias:* The bias acts as a threshold, determining how large the match must be for the neuron to activate.
+
+#example[Learning Visual Features][
+  Suppose we have a black-and-white image of size $8 times 8$ pixels.
+
+  #figure(
+    image("../images/2/flattender_image.jpeg", width: 100%)
+  )
+
+  To feed it into a dense layer, the image is flattened into a one-dimensional vector containing $64$ inputs.
+
+  When trained on handwritten digits, first-layer neurons can become specialized detectors of basic strokes, such as vertical lines, horizontal lines or small loops.
+]
+
+#note[
+  *The Fixed-Position Problem:*
+
+  A neuron in a dense layer is tied to specific input coordinates. If the same dark stroke appears in a different position, the neuron may no longer activate. The network must therefore learn separate detectors for different positions.
+
+  *Solution: Convolutional Neural Networks (CNNs)*
+
+  CNNs reuse the same detector (filter/kernel) across different image positions through *weight sharing*. This allows the network to recognize the same feature regardless of its location.
+]
+
+
+=== Practical Guidelines and Activation Selection
+
+#table(
+  columns: (auto, auto, auto),
+  inset: 7pt,
+  align: left,
+  stroke: none,
+  fill: (x, y) => if y == 0 { palettes.light.def.transparentize(84%) } else { none },
+  table.hline(stroke: 0.5pt + palettes.light.def),
+  [*Layer / Task*], [*Recommended \ Activation*], [*Notes*],
+  table.hline(stroke: 0.5pt + palettes.light.def),
+  [Hidden Layers (Default)], [ReLU], [Computationally simple, sparse representations and efficient gradient flow.],
+  [Hidden Layers (Dead Neurons)], [Leaky ReLU, PReLU], [Preserve a non-zero gradient for negative inputs.],
+  [Hidden Layers (Transformers)], [GELU / SwiGLU], [Smooth or gated activations in modern architectures.],
+  [Output: Regression], [Linear], [Suitable for unbounded continuous targets.],
+  [Output: Bounded Regression], [Tanh], [Suitable for targets in $(-1,1)$.],
+  [Output: Binary Classification], [Sigmoid], [Produces $P(y=1|x)$ in $(0,1)$.],
+  [Output: Multi-Class], [Softmax], [Produces a normalized probability distribution over $K$ classes.],
+  table.hline(stroke: 0.5pt + palettes.light.def),
+)
+
+*Rule of Thumb:* Start with ReLU in hidden layers. If training suffers from dead neurons or poor gradient propagation, consider Leaky ReLU, PReLU or smoother alternatives such as GELU. Select output activations according to the mathematical structure of the target.
+
+
+== Output Layer Design
+
+Unlike hidden layers, whose purpose is to learn useful representations, the output layer must produce predictions with the appropriate mathematical structure for the target variable.
+
+=== Regression: Linear and Gaussian Outputs
+
+For continuous regression targets, a linear output unit computes an affine transformation of the hidden features without applying a non-linear activation:
+
+$ hat(y) = bold(w)^top bold(h) + b $
+
+Assuming Gaussian observation noise, the conditional distribution is:
+
+$ p(y | bold(x)) = cal(N)(y; hat(y), s^2) $
+
+Maximizing its likelihood is equivalent to minimizing the *squared error loss* when the variance is fixed.
+
+#note[
+  *Optimization Advantage:* A linear output unit has a constant derivative of $1$. It never saturates, so the output activation itself does not attenuate gradients.
 ]
 
 #figure(
   image("../images/2/16.png", width: 60%),
-  caption: [Unlike saturating activation functions whose slopes flatten out at extreme values, a linear unit maintains a constant derivative.]
+  caption: [Unlike saturating activation functions, a linear unit maintains a constant derivative.]
 )
 
-== Sigmoid Units: Deriving the Bernoulli Output
-For binary classification: 
-$ y in {0, 1} $
+#definition[Heteroscedastic Regression][
+  Instead of assuming a fixed noise level, the network can predict both the mean and the variance of the output distribution.
 
-the network must output a valid probability: 
-$ P(y = 1 | bold(x)) in [0, 1] $
-Starting from a single scalar logit $z$, we assume the unnormalized log-probability is linear in $z$:
+  It produces two values: the predicted mean $hat(y)$ and an unconstrained parameter $v$. To ensure that the variance is strictly positive, apply the softplus function:
+
+  $ s^2 = zeta(v) = log(1 + e^v) > 0 $
+
+  This allows the model to express input-dependent uncertainty.
+]
+
+#example[
+  When predicting house prices, the model can express both value and confidence, such as *300k EUR ± 20k* for a standard apartment versus *1.2M EUR ± 300k* for a unique villa.
+]
+
+=== Binary Classification: Bernoulli and Sigmoid
+
+For binary classification, the target variable is:
+
+$ y in {0,1} $
+
+The network must output a valid probability:
+
+$ P(y=1 | bold(x)) in [0,1] $
+
+Starting from a scalar logit $z$, we define the unnormalized probability using:
 
 $ log tilde(P)(y) = y z quad arrow.r.double quad tilde(P)(y) = e^(y z) $
 
-Evaluating for both classes gives $tilde(P)(1) = e^z$ and $tilde(P)(0) = 1$. Normalizing by their sum yields the *sigmoid* function $sigma(z)$:
+Evaluating both classes gives:
 
-$ P(y = 1) = e^z / (1 + e^z) = sigma(z), quad P(y = 0) = 1 / (1 + e^z) = sigma(-z) $
+$ tilde(P)(1) = e^z, quad tilde(P)(0) = 1 $
 
-Both cases can be written compactly as $P(y) = sigma((2y - 1)z)$. Taking the negative logarithm gives the binary cross-entropy loss in terms of the softplus function $zeta(a) = log(1 + e^a)$:
+Normalizing by their sum yields the sigmoid function:
 
-$ ell = -log sigma((2y - 1)z) = zeta((1 - 2y)z) $
+$ P(y=1) = e^z/(1+e^z) = sigma(z) $
+
+$ P(y=0) = 1/(1+e^z) = sigma(-z) $
+
+Both cases can be expressed compactly as:
+
+$ P(y) = sigma((2y-1)z) $
+
+The negative log-likelihood produces the *binary cross-entropy loss*:
+
+$ ell = -log sigma((2y-1)z) = zeta((1-2y)z) $
+
+where $zeta(a)=log(1+e^a)$ is the softplus function.
 
 #figure(
-  image("../images/2/17.png", width: 60%),
-  caption: [The loss penalizes wrong predictions linearly while flattening out only when the logit strongly favors the correct class.]
+  image("../images/2/17.png", width: 45%),
+  caption: [The loss penalizes wrong predictions strongly while flattening when the logit favors the correct class.]
 )
 
 === Why Cross-Entropy Beats Squared Error on Sigmoids
-Pairing a sigmoid output with squared error loss $(1 - sigma(z))^2$ causes severe training bottlenecks due to saturation. Differentiating squared error with respect to the logit $z$ reveals:
 
-$ (partial) / (partial z) (1 - sigma(z))^2 = -2(1 - sigma(z)) underbrace(sigma(z)(1 - sigma(z)), "slope of " sigma arrow.r 0 " when saturated") $
+Pairing a sigmoid output with squared error can cause severe training bottlenecks due to saturation.
 
-#example[
-Consider a confident mistake: the network predicts $hat(y) = 0.007$ ($z = -5$), even though the correct label is $y = 1$. 
+For a positive target $y=1$, the squared error is:
 
-#figure(
-  image("../images/2/18.png", width: 80%),
-  caption: [Cross-entropy maintains a large gradient when $z$ is far on the wrong side, whereas squared error's gradient vanishes.]
-)
+$ ell = (1-sigma(z))^2 $
 
-The sigmoid is saturated in this region, so its derivative is almost zero:
+Differentiating with respect to the logit gives:
 
-- *Squared error:* The gradient has magnitude only *$0.013$*, roughly $75 times$ weaker than the cross-entropy gradient. The model therefore receives very little feedback precisely when it needs the most correction.
-- *Cross-entropy:* The logarithm cancels the sigmoid's saturation, reducing the gradient to $hat(y) - y$. Here, this is $0.007 - 1 approx -0.993$, which provides a strong corrective signal. As the prediction becomes correct, the gradient smoothly approaches $0$.
+$ partial ell / partial z = -2(1-sigma(z)) sigma(z)(1-sigma(z)) $
+
+The sigmoid derivative approaches zero when the output saturates, causing the gradient to vanish even when the prediction is incorrect.
+
+#example[Confident but Incorrect Prediction][
+  Consider a network predicting $hat(y)=0.007$ ($z approx -5$), even though the correct label is $y=1$.
+
+  #figure(
+    image("../images/2/18.png", width: 80%),
+    caption: [Cross-entropy maintains a large gradient when the logit strongly favors the wrong class.]
+  )
+
+  - *Squared error:* The gradient magnitude is approximately $0.013$, providing very little feedback.
+  - *Cross-entropy:* Its gradient simplifies to $hat(y)-y$:
+
+  $ 0.007-1 approx -0.993 $
+
+  The logarithm cancels the sigmoid saturation, providing a strong corrective signal even for confident mistakes.
 ]
 
+=== Multi-Class Classification: Softmax
 
-== 4. Softmax Units for Multi-Class Outputs
-To generalize binary classification to $k$ mutually exclusive classes, the network outputs a vector of raw logits $bold(z) in RR^k$ and normalizes them into a categorical probability distribution via the *softmax* function:
+For classification involving $k$ mutually exclusive classes, the network produces a vector of raw logits:
 
-$ "softmax"(bold(z))_i = e^(z_i) / (sum_(j=1)^k e^(z_j)), quad i = 1, dots, k $
+$ bold(z) in RR^k $
 
-For a true target class $y$, the negative log-likelihood loss simplifies to:
+The *softmax* function converts these logits into a categorical probability distribution:
+
+$ "softmax"(bold(z))_i = e^(z_i)/(sum_(j=1)^k e^(z_j)) $
+
+For a true target class $y$, the negative log-likelihood simplifies to:
 
 $ ell = -log "softmax"(bold(z))_y = -z_y + log sum_j e^(z_j) $
 
-*Intuition & Gradient:* The first term ($-z_y$) directly pushes the true class logit upward, while the second term ($log sum_j e^(z_j) approx max_j z_j$) pushes all logits downward—penalizing the largest incorrect logit most heavily. The gradient takes the clean, intuitive form:
-  $ nabla_(bold(z)) ell = "softmax"(bold(z)) - bold(e)_y quad ("predicted probabilities minus one-hot target") $
+The gradient takes a particularly intuitive form:
 
-#example[*Worked Example ($k = 3$, True Class $y = 2$):*
-#figure(
-  image("../images/2/19.png", width: 70%),
-  caption: [Softmax exponentiates and normalizes raw logits so they form a valid probability distribution summing to $1$.]
-)  Given raw logits $bold(z) = (2, 1, 0.1)$:
-  1. Exponentiate: $e^(bold(z)) = (7.39, 2.72, 1.11)$, with a sum of $11.21$.
-  2. Normalize: $"softmax"(bold(z)) = (0.659, 0.242, 0.099)$.
-  3. Compute Loss: $ell = -log(0.242) = 1.42$.
-  4. Compute Gradient: $nabla_(bold(z)) ell = (0.659, 0.242 - 1, 0.099) = (0.659, -0.758, 0.099)$.
+$ nabla_(bold(z)) ell = "softmax"(bold(z)) - bold(e)_y $
+
+where $bold(e)_y$ is the one-hot vector corresponding to the correct class.
+
+#example[Worked Example ($k=3$, True Class $y=2$)][
+  #figure(
+    image("../images/2/19.png", width: 70%),
+    caption: [Softmax exponentiates and normalizes raw logits into a probability distribution.]
+  )
+
+  Given logits:
+
+  $ bold(z) = (2,1,0.1) $
+
+  1. *Exponentiate:*
+
+     $ e^(bold(z)) = (7.39,2.72,1.11) $
+
+     Their sum is approximately $11.21$.
+
+  2. *Normalize:*
+
+     $ "softmax"(bold(z)) = (0.659,0.242,0.099) $
+
+  3. *Compute loss:*
+
+     $ ell = -log(0.242) approx 1.42 $
+
+  4. *Compute gradient:*
+
+     $ nabla_(bold(z)) ell = (0.659,-0.758,0.099) $
 ]
 
-=== Softmax in Practice: Numerical Stability and Saturation
- *Preventing Overflow via Shifting:* Adding any constant $c$ to every logit leaves the softmax output mathematically unchanged because $e^c$ cancels out in the numerator and denominator. In practice, we always subtract the maximum logit first to prevent floating-point overflow:
-  $ "softmax"(bold(z)) = "softmax"(bold(z) - max_i z_i) $
+#remark[
+  *Preventing Numerical Overflow:* Adding the same constant $c$ to every logit does not change the softmax output because the common exponential factor cancels out:
 
-  #figure(
-    image("../images/2/20.png", width: 50%),
-    caption: [As a single logit grows much larger or smaller than the rest, the softmax output saturates near $1$ or $0$.]
+  $ "softmax"(bold(z)) = "softmax"(bold(z)-max_i z_i) $
+
+  In practice, subtracting the maximum logit prevents floating-point overflow.
+
+  For example, logits $(1000,1001,1002)$ become $(-2,-1,0)$, whose exponentials are numerically safe.
+]
+
+#figure(
+  image("../images/2/20.png", width: 60%),
+  caption: [As one logit dominates the others, softmax approaches a winner-takes-all distribution.]
+)
+
+#note[
+  *Cross-Entropy and Saturation:* When one logit dominates, softmax probabilities approach zero or one. Pairing softmax with cross-entropy produces the gradient *predicted probabilities minus the one-hot target*, preserving a useful corrective signal for incorrect predictions.
+]
+
+== Gradient-Based Learning and Optimization
+
+Gradient-based learning is a family of optimization algorithms that iteratively adjust model parameters to minimize a loss function.
+
+The central idea is to use the gradient of the objective function to determine how the parameters should be updated. Different algorithms implement this idea in different ways, varying how gradients are computed and how parameter updates are performed.
+
+The following sections introduce the mathematical foundations of gradient-based optimization, its application to machine learning, and the main algorithms used to train neural networks.
+=== Gradient-Based Optimization
+
+Most deep learning algorithms rely on optimization. Optimization refers to the task of minimizing or maximizing a function by adjusting its input variables.
+
+The function we want to minimize is called the *objective function*, also referred to as the *cost function*, *loss function* or *error function*.
+
+The optimal solution is denoted by:
+
+$
+  x^* = arg min_x f(x)
+$
+
+==== Gradients and Directional Derivatives
+
+For functions with multiple inputs, we use partial derivatives. The partial derivative with respect to a variable $x_i$ measures how the function changes when only that variable increases:
+
+$
+  frac(partial, partial x_i) f(bold(x))
+$
+
+The *gradient* generalizes the notion of a derivative to vector-valued inputs. 
+
+It is a vector containing all partial derivatives:
+
+$
+  nabla_x f(bold(x)) =
+  vec(
+    frac(partial f, partial x_1),
+    frac(partial f, partial x_2),
+    dots,
+    frac(partial f, partial x_d)
   )
-  #example[*For $bold(z) = (1000, 1001, 1002)$*:
-  - Computing $e^(1000) approx 10^(434)$ directly exceeds standard 64-bit floating-point limits ($approx 10^(308)$), causing `NaN` errors. 
-  - Shifting by subtracting $1002$ yields $(-2, -1, 0)$, whose exponentials $(0.135, 0.368, 1)$ safely normalize to $(0.090, 0.245, 0.665)$.
+$
+
+A point where every component of the gradient is zero is called a *critical point* or *stationary point*.
+
+The *directional derivative* measures the rate of change of a function along a given unit direction $bold(u)$. 
+
+It is defined as:
+
+$
+  frac(d, d alpha) f(bold(x) + alpha bold(u))
+  bar_(alpha=0)
+  = bold(u)^top nabla_x f(bold(x))
+$
+
+==== Method of Steepest Descent
+
+The positive gradient points in the direction of greatest increase of a function, whereas the negative gradient points in the direction of greatest decrease.
+
+Therefore, to minimize a function, we iteratively move in the direction opposite to its gradient. This method is called *steepest descent* or *gradient descent*.
+
+Starting from an initial point $bold(x)$, the update rule is:
+
+#align(center)[
+  $
+    bold(x) arrow.l
+    bold(x) - eta nabla_x f(bold(x))
+  $
+]
+
+where $eta$ is the *learning rate*, a positive scalar controlling the step size.
+
+A large learning rate may cause the optimization to overshoot the minimum, while a very small learning rate can make convergence slow.
+
+=== Building a Machine Learning Algorithm
+
+Nearly all machine learning algorithms can be described through four main components:
+
+1. *Dataset:* the examples used to train the model.
+2. *Model:* a parameterized function that maps inputs to predictions.
+3. *Cost function:* measures how well the model performs.
+4. *Optimization procedure:* adjusts the model parameters to minimize the cost.
+
+Changing these components independently gives rise to different machine learning algorithms.
+
+- *Linear models:* often admit convex objective functions and, in some cases, closed-form solutions.
+- *Non-linear models:* generally produce non-convex objective functions, requiring iterative optimization procedures such as gradient descent.
+- *Intractable cost functions:* when the objective or its exact gradient is too expensive to evaluate, approximate gradients can be used.
+
+=== Training as Optimization
+
+The goal of training is to find a function that accurately maps input vectors to their corresponding targets:
+
+$
+  hat(y) = f(bold(x); bold(theta))
+$
+
+To measure prediction accuracy, we introduce a *loss function* $L(hat(y),y)$, which assigns a numerical value to the prediction error.
+
+Given a labeled training set:
+
+$
+  (bold(x)^(i), y^(i))_(i=1)^n
+$
+
+and a parameterized model $f(bold(x);bold(theta))$, the empirical risk is defined as the average loss over the training examples:
+
+$
+  J(bold(theta)) =
+  1/n sum_(i=1)^n
+  L(f(bold(x)^(i);bold(theta)), y^(i))
+$
+
+The objective of training is to find the parameters minimizing this quantity:
+
+$
+  hat(bold(theta)) =
+  arg min_(bold(theta)) J(bold(theta))
+$
+
+==== Overfitting and Regularization
+
+Minimizing training loss alone may lead to *overfitting*: the model fits the training examples very well but generalizes poorly to unseen data.
+
+To reduce this problem, we introduce a regularization term that penalizes overly complex solutions:
+
+$
+  hat(bold(theta)) =
+  arg min_(bold(theta)) (
+    underbrace(
+      1/n sum_(i=1)^n
+      L(f(bold(x)^(i);bold(theta)), y^(i)),
+      "Training loss"
+    )
+    +
+    underbrace(
+      lambda R(bold(theta)),
+      "Regularization"
+    )
+  )
+$
+
+where:
+
+- $R(bold(theta))$ is a scalar measure of model complexity.
+- $lambda$ controls the strength of the regularization.
+
+The value of $lambda$ determines the trade-off between bias and variance:
+
+- *High $lambda$:* stronger regularization, potentially causing underfitting.
+- *$lambda=0$:* no regularization, potentially increasing overfitting.
+- *Optimal $lambda$:* selected using validation or cross-validation performance.
+
+
+=== Gradient Descent in Neural Networks
+
+Training a neural network relies on the same optimization principle used for linear models: define a model, choose a cost function and iteratively update the parameters in the opposite direction of the gradient.
+
+$
+  bold(theta) arrow.l
+  bold(theta) - eta nabla_(bold(theta)) J(bold(theta))
+$
+
+However, introducing non-linear activation functions fundamentally changes the shape of the error surface, generally producing a *non-convex optimization landscape*.
+
+==== Convex vs. Non-Convex Optimization
+
+- *Linear models (often convex):* the loss surface can resemble a smooth bowl with a global minimum. For differentiable convex objectives, every local minimum is also a global minimum.
+- *Neural networks (non-convex):* the loss surface can contain multiple local minima, saddle points and flat regions. Gradient descent may converge to a stationary point that is not globally optimal.
+
+#figure(
+  image("../images/2/10.png", width: 70%),
+  caption: [Convex and non-convex optimization landscapes. Non-convex objectives can contain local minima and saddle points that influence the optimization path.]
+)
+
+Because the optimization path depends on the initial parameter values, *weight initialization* is particularly important.
+
+==== Weight Initialization
+
+Two important principles should be followed when initializing neural network parameters.
+
+*1. Keep initial values appropriately small.*
+
+Large initial weights can push activation functions such as *Sigmoid* and *Tanh* into saturated regions, where their derivatives are close to zero. This can cause vanishing gradients and slow down or prevent learning.
+
+Small initial values help keep activations within their non-saturated operating regions.
+
+*2. Initialize weights randomly (symmetry breaking).*
+
+If all neurons in a layer start with identical weights, they produce identical outputs and receive identical gradient updates during backpropagation.
+
+Consequently, they remain redundant and cannot learn different features.
+
+Random initialization breaks this symmetry, allowing neurons to specialize in different representations.
+
+=== Stochastic Gradient Descent
+
+*Stochastic Gradient Descent (SGD)* estimates the gradient using a randomly selected subset of the training data, rather than evaluating it over the entire dataset at every update. For a mini-batch $B_t$, the estimate and parameter update are:
+
+$
+  hat(bold(g))_t = frac(1, |B_t|) sum_(i in B_t)
+  nabla_(bold(theta)) ell(f(bold(x)^(i);bold(theta)), y^(i))
+$
+
+$
+  bold(theta) arrow.l bold(theta) - eta_t hat(bold(g))_t
+$
+
+Using a single example gives *online SGD*, while using a larger subset gives *mini-batch SGD*.
+
+=== Online Stochastic Gradient Descent
+
+In *Online SGD*, each update uses a single randomly sampled training example $(bold(x)^(i),y^(i))$.
+
+The estimated gradient is:
+
+$
+  hat(bold(g)) =
+  nabla_(bold(theta))
+  ell(f(bold(x)^(i);bold(theta)), y^(i))
+$
+
+The parameters are updated according to:
+
+$
+  bold(theta) arrow.l
+  bold(theta) - eta_t hat(bold(g))
+$
+
+The learning rate $eta_t$ can remain fixed or decrease over time.
+
+Because each update is based on only one example, the gradient estimate has high variance and can fluctuate considerably around the true gradient.
+
+#algorithm(
+  number: 4,
+  title: [Online Stochastic Gradient Descent Training],
+  require: (
+    [Function $f(x; Theta)$ parameterized by $Theta$;],
+    [Training set $(x_1,dots,x_n)$ and corresponding labels $(y_1,dots,y_n)$;],
+    [Loss function $cal(L)$;],
+    [Learning rate $eta_t$.],
+  ),
+  ensure: [Optimized parameters $Theta$.],
+)[
+  #step(1)[*while* stopping criterion is not satisfied *do*]
+  #step(2, indent: 1)[*Sample* an example $(x_i,y_i)$][
+    Randomly select a single training example.
+  ]
+  #step(3, indent: 1)[Compute $L = cal(L)(f(x_i;Theta),y_i)$][
+    Evaluate the loss on the selected example.
+  ]
+  #step(4, indent: 1)[$hat(g) <- nabla_Theta cal(L)(f(x_i;Theta),y_i)$][
+    Compute the gradient with respect to $Theta$.
+  ]
+  #step(5, indent: 1)[$Theta <- Theta - eta_t hat(g)$][
+    Update the parameters in the opposite direction of the estimated gradient.
+  ]\
+  #step(6)[*end while*]\
+
+  #step(7)[*return* $Theta$]
+]
+
+=== Mini-Batch Stochastic Gradient Descent (SGD)
+
+For large datasets, computing the exact gradient over all training examples at every optimization step can be computationally expensive.
+
+Many cost functions decompose into a sum of per-example losses:
+
+$
+  J(bold(theta)) =
+  1/n sum_(i=1)^n
+  ell(f(bold(x)^(i);bold(theta)), y^(i))
+$
+
+The exact gradient is therefore:
+
+$
+  nabla_(bold(theta)) J(bold(theta)) =
+  1/n sum_(i=1)^n
+  nabla_(bold(theta))
+  ell(f(bold(x)^(i);bold(theta)), y^(i))
+$
+
+Computing this gradient requires processing the entire dataset, with a computational cost proportional to $n$.
+
+*Stochastic Gradient Descent (SGD)* addresses this problem by estimating the gradient using a smaller subset of training examples. Depending on the number of examples used for each update, we distinguish between *online SGD* and *mini-batch SGD*.
+
+A compromise between full-batch gradient descent and online SGD is to use a *mini-batch*: a randomly selected subset of $m$ training examples.
+
+Let:
+
+$
+  cal(B) = {
+    (bold(x)^(1),y^(1)),
+    dots,
+    (bold(x)^(m),y^(m))
+  }
+$
+
+The estimated gradient is the average of the individual gradients:
+
+$
+  hat(bold(g)) =
+  1/m sum_(i in cal(B))
+  nabla_(bold(theta))
+  ell(f(bold(x)^(i);bold(theta)), y^(i))
+$
+
+The parameters are then updated using:
+
+$
+  bold(theta) arrow.l
+  bold(theta) - eta_t hat(bold(g))
+$
+
+Unlike online SGD, mini-batch SGD uses multiple examples to estimate the gradient, reducing its variance while retaining the computational advantages of stochastic updates.
+
+The training process consists of repeatedly sampling mini-batches, estimating their gradients and updating the model parameters.
+
+#algorithm(
+  number: 5,
+  title: [Mini-Batch Stochastic Gradient Descent],
+  require: (
+    [Function $f(x;Theta)$ parameterized by $Theta$;],
+    [Training dataset $cal(D) = {(x_i,y_i)}_(i=1)^N$;],
+    [Loss function $cal(L)$;],
+    [Mini-batch size $m$;],
+    [Learning rate $eta_t$.],
+  ),
+  ensure: [Optimized parameters $Theta$.],
+)[
+  #step(1)[*while* stopping criterion is not satisfied *do*]\
+  #step(2, indent: 1)[Shuffle and divide $cal(D)$ into mini-batches $B_1,dots,B_K$]\
+  #step(3, indent: 1)[*for* each mini-batch $B_k = {(x_j,y_j)}_(j=1)^m$ *do*]\
+  #step(4, indent: 2)[Compute the average loss:]\
+
+  #align(center)[
+    $ L_(B_k) = 1/m sum_(j=1)^m cal(L)(f(x_j;Theta),y_j) $
+  ]\
+
+  #step(5, indent: 2)[Compute the average gradient:]\
+
+  #align(center)[
+    $ hat(g)_(B_k) = 1/m sum_(j=1)^m nabla_Theta cal(L)(f(x_j;Theta),y_j) $
+  ]\
+
+  #step(6, indent: 2)[Update the parameters:]
+
+  #align(center)[
+    $ Theta <- Theta \- eta_t hat(g)_(B_k) $
   ]
 
-*Handling Saturation:* When one logit dominates the others, softmax behaves like a *"winner-takes-all"* switch—pushing the winning probability toward $1$ and all others toward $0$. Just as with sigmoids, pairing softmax with *cross-entropy* allows the logarithm to undo the exponential saturation so learning continues smoothly, whereas pairing it with squared error causes gradients to vanish and training to stall.
+  #step(7, indent: 1)[*end for*]\
+  #step(8)[*end while*]\
+  #step(9)[*return* $Theta$]\
+]
+
+In practice, the individual gradients are efficiently computed using *backpropagation*.
+
+=== Epochs, Gradient Estimation and Mini-Batch Size
+
+An *epoch* is a complete pass over all $n$ training examples.
+
+If the dataset contains $n$ examples and the mini-batch size is $m$, one epoch consists of approximately:
+
+$
+  "Updates per epoch" = ceil(n/m)
+$
+
+assuming the final mini-batch can contain fewer than $m$ examples.
+
+The mini-batch gradient is a noisy approximation of the full-dataset gradient. When examples are sampled uniformly, it is an *unbiased estimator*:
+
+$
+  EE[hat(bold(g))] =
+  nabla_(bold(theta)) J(bold(theta))
+$
+
+This means that, over repeated random samples, the estimated gradient equals the true gradient on average.
+
+The mini-batch size $m$ involves a trade-off between computational efficiency and gradient accuracy:
+
+- *Small mini-batches:* produce noisier gradient estimates but allow more frequent parameter updates.
+- *Large mini-batches:* provide more accurate gradient estimates but require more computation per update.
+- *Hardware efficiency:* GPUs can process multiple examples in parallel, making mini-batches more efficient than processing examples individually.
+
+For independent samples, the standard deviation of the average gradient estimate decreases approximately as:
+
+$
+  sigma_(hat(g)) prop 1/sqrt(m)
+$
+
+This produces *diminishing returns*: increasing the mini-batch size by a factor of 100 reduces the standard deviation by only a factor of 10.
+
+Typical mini-batch sizes range from $32$ to $512$, although the appropriate value depends on the dataset, model and available hardware.
+
+#figure(
+  image("../images/2/11.png", width: 60%),
+  caption: [The gradient estimation noise decreases as the mini-batch size increases, with diminishing returns for larger mini-batches.]
+)
+
+The cost of a single mini-batch update depends primarily on the batch size $m$, rather than the total dataset size $n$. However, processing the entire dataset still requires approximately $ceil(n/m)$ updates per epoch.
+
+Mini-batch SGD therefore provides a practical balance between computational cost, parallelization and the accuracy of gradient estimates.
+
+=== Vanishing Gradients
+
+#theorem[Exponential Gradient Decay in Deep Sigmoid Networks][
+  Consider an $L$-layer scalar network defined by $h_l = g(z_l)$, $z_l = w_l h_(l-1) + b_l$, and $h_0 = x$. By the chain rule, since $partial h_l / partial h_(l-1) = g'(z_l) w_l$, the gradient at the first layer is:
+  $ frac(partial J, partial w_1) = frac(partial J, partial h_L) dot g'(z_L) w_L dots.c g'(z_2) w_2 dot g'(z_1) x $
+  Because $sigma'(z_l) <= 1/4$ for all $z_l$, if weights have magnitude $|w_l| approx 1$, the multiplicative factor across $L = 10$ layers is bounded by:
+  $ (1/4)^(10) approx 9.5 times 10^(-7) $
+] <thm:vanishing-gradients>
+
+#remark[
+  *Consequence & Comparison with ReLU:*
+  - *Sigmoid ($L = 10$):* The earliest layer receives a gradient signal roughly *one million times weaker* than the final layer, causing learning to stall in deep networks.
+  - *ReLU:* On active units ($z_l > 0$), $g'(z_l) = 1$, so the product factor remains $1^L = 1$ regardless of depth (generalizing from scalars to Jacobian matrices in multi-unit layers).
+]
+
 
 == Mixture Density Networks (MDNs) for Multimodal Targets
 Standard regression models output a single conditional mean, which fails when a single input $bold(x)$ corresponds to multiple valid target values $y$ (a multimodal distribution). 
@@ -2680,7 +3567,7 @@ To parameterize this mixture, the neural network outputs three distinct groups o
 - *Spreads (Variances) $s_c^2 (bold(x))$:* Passed through a strictly positive activation function such as *softplus* ($zeta$) or *exponential* ($"exp"$).
 
 #figure(
-  image("../images/2/21.png", width: 50%),
+  image("../images/2/21.png", width: 39%),
   caption: [At $x = 0.5$, the conditional distribution $p(y | x = 0.5)$ exhibits three distinct peaks, which a 3-component Gaussian mixture captures accurately.]
 )
 
@@ -2718,473 +3605,6 @@ The complete workflow for designing and optimizing neural network outputs follow
   - *Compute safely:* Always compute losses directly *"with logits"* rather than taking the logarithm of raw probabilities that might underflow to $0$, and shift softmax inputs by subtracting $"max"_i z_i$ to prevent numerical overflow.
 ]
 
-== Hidden Layer Design and Activation Functions
-
-These represent the two main overarching objectives of the
-lecture on neural network architecture:
-
-#grid(
-  columns: (1fr, 1fr),
-  gutter: 10pt,
-  [
-    #yourturn[
-    Which activation function should the hidden units use?"
-    #line(length: 17em, stroke: palettes.light.eg)
-    The choice of activation function depends on several factors:
-
-    - *Network depth:* deeper networks require activation functions
-      that allow gradients to propagate effectively.
-    - *Data distribution:* the input distribution influences the
-      activation values and the risk of neuron saturation.
-    - *Learning dynamics:* activation functions should provide
-      suitable gradients to ensure effective training.
-
-    For example, ReLU is often preferred over sigmoid in deep
-    networks because it does not saturate for positive inputs.
-  ]
-  ],
-  [
-    #yourturn[
-    How many layers and how many units should the network have?
-    #line(length: 17em, stroke: palettes.light.eg)
-    The choice of activation function depends on several factors:
-      The network architecture should be selected according to:
-
-      - *Problem complexity:* more complex tasks may require greater
-        representational capacity.
-      - *Training data:* the number and distribution of available
-        samples influence the appropriate network size.
-      - *Overfitting:* excessively large networks may memorize the
-        training data instead of generalizing.
-      - *Gradient propagation:* network depth and activation
-        functions must be chosen to avoid vanishing gradients.
-
-      The final architecture should provide sufficient
-      representational capacity while maintaining stable training
-      and good generalization.
-    ]
-  ],
-)
-
-These questions refer to the introductory exercise on signal
-propagation through a chain of ten sigmoid activation functions,
-highlighting the *vanishing gradient problem*.
-
-#example[Maximum Sigmoid Derivative][
-  The sigmoid activation function is defined as:
-
-  $
-    sigma(z) = 1 / (1 + e^(-z))
-  $
-
-  Its derivative is:
-
-  $
-    sigma'(z) = sigma(z)(1 - sigma(z))
-  $
-
-  Since the maximum of $x(1-x)$ over $x in [0,1]$
-  occurs at $x = 0.5$, the largest possible derivative is:
-
-  $
-    sigma'(0) = 0.5 (1 - 0.5) = 0.25
-  $
-]
-
-#theorem[Maximum Gradient Product][
-  Consider a chain of ten sigmoid activation functions.
-  Since each derivative is bounded by $0.25$, their product
-  cannot exceed:
-
-  $
-    product_(i=1)^10 sigma'(z_i)
-    <= (0.25)^10
-    approx 9.54 dot 10^(-7)
-  $
-
-  Therefore, even under the most favorable conditions,
-  the gradient is reduced to an extremely small value.
-]
-
-#definition[Vanishing Gradient Problem][
-  During backpropagation, gradients are propagated backwards
-  through the network by repeatedly applying the chain rule.
-
-  When sigmoid activation functions are stacked across
-  multiple layers, their derivatives are multiplied together,
-  causing the gradient to decrease exponentially.
-
-  Consequently, the gradient reaching the first layer
-  becomes extremely small, resulting in:
-
-  - Almost zero updates to the weights of early layers.
-  - Very slow learning in the first layers.
-  - Difficulty learning useful low-level features.
-]
-
-#note[
-  *Key intuition*
-
-  The deeper the network, the more derivatives are multiplied
-  during backpropagation. If these derivatives are consistently
-  smaller than one, the gradient can become vanishingly small
-  before reaching the earliest layers.
-
-  This is one of the main motivations for using alternative
-  activation functions, such as ReLU, in deep neural networks.
-]
-
-== Choosing the Hidden Unit
-
-Every hidden unit performs a two-step computation: an *affine pre-activation* followed by a point-wise *non-linear activation*. Since units share the same linear structure, they differ *only* in the choice of $g$:
-$ z = bold(w)^top bold(x) + b quad arrow.r.long quad h = g(z) $
-
-
-#definition[Desiderata for the Activation Function $g$][
-  For a deep network to train effectively and express complex functions, $g$ should satisfy three properties:
-  + *Non-linearity:* Without non-linearity, composing multiple layers collapses into a single affine transformation (e.g., failing on non-linearly separable tasks like XOR).
-  + *Non-zero gradient ($g'(z) != 0$):* Because gradient-based optimization updates weights via $g'(z)$, the slope must remain non-zero across the typical domain of $z$ to prevent vanishing gradients.
-  + *Computational efficiency:* Evaluated millions of times across forward and backward passes, requiring fast, low-overhead operations.
-] <def:activation-desiderata>
-
-#remark[
-  *Model Selection Rule:* Determining which $g$ works best analytically is rarely possible. In practice, test a small set of standard candidates and compare their performance on the *validation set*.
-]
-
-#example[Modern Default: Rectified Linear Unit (ReLU)][
-  The standard default activation for modern deep architectures is defined as:
-  
-    $ "ReLU"(z) = max(0, z) $
-  #align(center)[
-    #canvas({
-      import cetz.draw: *
-
-      // Axes
-      line((-4.5, 0), (4.5, 0), mark: (end: ">"))
-      line((0, -0.5), (0, 4.5), mark: (end: ">"))
-
-      // Axis labels
-      content((4.6, 0), [$z$], anchor: "west")
-      content((0, 4.6), [$f(z)$], anchor: "south")
-
-      // ReLU negative branch
-      line((-4, 0), (0, 0), stroke: (paint: palettes.light.eg, thickness: 2pt))
-
-      // ReLU positive branch
-      line((0, 0), (4, 4), stroke: (paint: palettes.light.eg, thickness: 2pt))
-
-      // Origin
-      content((-0.15, -0.25), [$0$])
-
-      // Labels
-      content((-2.5, 0.3), [$f(z)=0$])
-      content((1.8, 2.8), [$f(z)=z$])
-    })
-  ]
-]
-
-#figure(
-  image("../images/2/22.png", width: 100%),
-  caption: [Diffferent types of activation functions and their derivatives.]
-)
-
-
-#example[Numerical Comparison ($z = -0.15$)][
-  
-#grid(
-  columns: (auto, auto),
-  gutter: 1.5em,
-  align: horizon,
-  [
-    Consider a single hidden unit with:
-    - inputs: $bold(x) = (0.1, 0.4)^top$
-    - weights: $bold(w) = (0.5, -0.5)^top$
-    - bias: $b = 0$
-
-    $ z = (0.5)(0.1) + (-0.5)(0.4) = -0.15 $
-  ],
-  [ #figure(
-      image("../images/2/23.png", width: 100%)
-    )
-  ],
-  [
-   
-  ]
-)
- #align(center)[
-      #table(
-        columns: 3,
-        stroke: none,
-        align: (left, center, center),
-        table.hline(),
-        [*Metric*], [*Sigmoid $sigma(z)$*], [*Hyperbolic Tangent $tanh(z)$*],
-        table.hline(),
-        [Output $g(z)$], [$0.463$], [$-0.149$],
-        [Slope $g'(z)$], [$0.249$], [*$0.978$*],
-        table.hline(),
-      )
-    ]
-  - *Stronger gradient flow:* Near $z = 0$, $tanh$ propagates a gradient roughly *4 times larger* than sigmoid, since $tanh'(0) = 1$ whereas $sigma'(0) = 1/4$.
-  - *Zero-centered output:* For small $z$, $tanh(z) approx 0$, whereas $sigma(z) approx 0.5$ (strictly positive).
-]
-
-#remark[
-  *Geometric Equivalence:* $tanh$ is simply a rescaled and shifted version of the logistic sigmoid:
-  $ tanh(z) = 2 sigma(2z) - 1 $
-  Stretching the codomain from $(0, 1)$ to $(-1, 1)$ increases the maximum slope by a factor of $4$ while preserving the identical S-shaped curve.
-]
-
-#note[
-  *Non-Zero Centered Outputs (Sigmoid):* Because $sigma(z) > 0$ for all $z$, every activation $h_j$ fed into the next layer is strictly positive. Since the gradient with respect to incoming weights is
-  $ frac(partial J, partial w_j) = delta dot h_j $
-  all weight updates for a given unit share the exact same sign ($"sign"(delta)$). Consequently, weights can only increase together or decrease together, forcing optimization along an inefficient *zig-zag path*.
-]
-
-#remark[
-  *Where Sigmoids Remain Useful:* Despite these drawbacks in deep hidden layers, $sigma$ and $tanh$ remain standard choices for *output layers* (e.g., modeling probabilities in binary classification) and as *gating mechanisms* in recurrent architectures (LSTM, GRU).
-]
-
-== Vanishing Gradients
-
-#theorem[Exponential Gradient Decay in Deep Sigmoid Networks][
-  Consider an $L$-layer scalar network defined by $h_l = g(z_l)$, $z_l = w_l h_(l-1) + b_l$, and $h_0 = x$. By the chain rule, since $partial h_l / partial h_(l-1) = g'(z_l) w_l$, the gradient at the first layer is:
-  $ frac(partial J, partial w_1) = frac(partial J, partial h_L) dot g'(z_L) w_L dots.c g'(z_2) w_2 dot g'(z_1) x $
-  Because $sigma'(z_l) <= 1/4$ for all $z_l$, if weights have magnitude $|w_l| approx 1$, the multiplicative factor across $L = 10$ layers is bounded by:
-  $ (1/4)^(10) approx 9.5 times 10^(-7) $
-] <thm:vanishing-gradients>
-
-#remark[
-  *Consequence & Comparison with ReLU:*
-  - *Sigmoid ($L = 10$):* The earliest layer receives a gradient signal roughly *one million times weaker* than the final layer, causing learning to stall in deep networks.
-  - *ReLU:* On active units ($z_l > 0$), $g'(z_l) = 1$, so the product factor remains $1^L = 1$ regardless of depth (generalizing from scalars to Jacobian matrices in multi-unit layers).
-]
-
-== Rectified Linear Units (ReLU)
-
-#definition[Rectified Linear Unit][
-  The ReLU activation and its derivative are defined piecewise as:
-  $ g(z) = max(0, z), quad g'(z) = cases(1 & "if" z > 0, 0 & "if" z < 0) $
-
-    #align(center)[
-    #canvas({
-      import cetz.draw: *
-
-      // Axes
-      line((-4.5, 0), (4.5, 0), mark: (end: ">"))
-      line((0, -0.5), (0, 4.5), mark: (end: ">"))
-
-      // Axis labels
-      content((4.6, 0), [$z$], anchor: "west")
-      content((0, 4.6), [$f(z)$], anchor: "south")
-
-      // ReLU negative branch
-      line((-4, 0), (0, 0), stroke: (paint: palettes.light.def, thickness: 2pt))
-
-      // ReLU positive branch
-      line((0, 0), (4, 4), stroke: (paint: palettes.light.def, thickness: 2pt))
-
-      // Origin
-      content((-0.15, -0.25), [$0$])
-
-      // Labels
-      content((-2.5, 0.3), [$f(z)=0$])
-      content((1.8, 2.8), [$f(z)=z$])
-    })
-    ]
-
-] <def:relu>
-
-#note[
-  *Key Advantages of ReLU:*
-  - *Unattenuated gradient flow ($g'(z) = 1$ for $z > 0$):* Active units pass the error signal backward without attenuation, preventing saturation on the positive half-line.
-  - *Sparsity and computational efficiency:* Negative pre-activations map to exact zeros, yielding sparse representations (roughly half of the units are inactive for typical inputs) at negligible computational cost.
-]
-
-#remark[
-  *Subgradients & Non-Differentiability at $z = 0$:* At the kink $z = 0$, the left derivative is $0$ and the right derivative is $1$. Deep learning frameworks simply return a subgradient (typically $0$). In practice, this has no adverse effect: in floating-point arithmetic $z$ is almost never identically $0$, and stochastic gradient descent does not require exact differentiability.
-]
-
-===  Dead ReLu Units
-
-#definition[Dead ReLU Unit][
-  If $z < 0$ across *every* training example in the dataset, a ReLU unit outputs $0$ identically. Because $g'(z) = 0$ for all inputs, its gradient is permanently zero and its parameters *never update again*.
-] <def:dead-unit>
-
-#note[
-  *Causes & Remedies:*
-  - *Root causes:* Initializing biases to large negative values, or using an excessively large learning rate $eta$ where a single large gradient step pushes $b << 0$.
-  - *Practical remedies:* Initialize biases to a small positive constant (e.g., $b = 0.1$), use a smaller learning rate $eta$, or adopt *leaky variants* with a non-zero slope for $z < 0$.
-]
-
-#example[Diagnostic Check: ReLU Units on XOR Inputs][
-  Consider three ReLU units evaluated on the four binary inputs of XOR:
-  #align(center)[
-    #table(
-      columns: 5,
-      stroke: none,
-      align: (left, center, center, center, center),
-      table.hline(),
-      [*Unit Parameters*], [$(0, 0)$], [$(0, 1)$], [$(1, 0)$], [$(1, 1)$],
-      table.hline(),
-      [A: $bold(w) = (1, 1), quad b = 0$], [$0$], [$1$], [$1$], [$2$],
-      [B: $bold(w) = (1, -1), quad b = 0$], [$0$], [$-1$], [$1$], [$0$],
-      [C: $bold(w) = (-1, -1), quad b = -0.5$], [$-0.5$], [$-1.5$], [$-1.5$], [$-2.5$],
-      table.hline(),
-    )
-  ]
-  *Conclusion:* *Unit C* is dead—since $z < 0$ for every input, its gradient vanishes across the entire dataset and it can never learn.
-]
-
-=== Generalizations of the Rectifier
-
-#definition[Parametric Rectifier Family][
-  Generalizing ReLU introduces a non-zero slope $alpha$ for negative pre-activations:
-  $ g(z) = max(0, z) + alpha min(0, z) $
-  All members coincide with standard ReLU for $z > 0$ and differ only on $z < 0$.
-] <def:rectifier-family>
-
-#align(center)[
-  #table(
-    columns: 3,
-    stroke: none,
-    align: (left, center, left),
-    table.hline(),
-    [*Variant*], [*Slope $alpha$*], [*Key Property*],
-    table.hline(),
-    [Absolute Value], [$-1$], [$g(z) = |z|$; symmetric response for $plus.minus z$],
-    [Leaky ReLU], [$0.01$], [Small fixed leak prevents units from dying permanently],
-    [Parametric ReLU (PReLU)], [Learned], [The network learns the optimal negative slope $alpha$ from data],
-    table.hline(),
-  )
-]
-
-#remark[
-  *Softplus ($zeta(z) = log(1 + e^z)$):* A smooth, everywhere-differentiable approximation to ReLU (outside the piecewise-linear family). Although smoothness might appear theoretically desirable, *empirically Softplus performs worse* than ReLU in deep networks.
-]
-
-
-=== Maxout: Learning the Activation Itself
-
-#definition[Maxout Unit][
-  Unlike traditional activation functions, Maxout does not
-  use a predefined activation function. Instead, it computes
-  $k$ independent affine transformations and selects the
-  maximum output:
-
-  $
-    h(bold(x)) =
-    max_(j in {1, dots, k})
-    (bold(w)_j^top bold(x) + b_j)
-  $
-
-  The network learns the parameters of these transformations
-  during training, effectively learning the activation shape.
-]
-
-#example[Recovering Standard Activations ($k = 2$)][
-  By choosing suitable affine transformations, Maxout can
-  reproduce existing activation functions:
-
-  - $max(0, x) = "ReLU"(x)$
-  - $max(x, -x) = |x|$ (Absolute Value)
-  - $max(0.01x, x)$ (Leaky ReLU)
-]
-
-#note[
-  *Key intuition:* Maxout evaluates multiple linear
-  functions and selects the largest one. Unlike ReLU or
-  sigmoid, its activation shape is learned from data.
-]
-
-#remark[
-  *Parameter Overhead:* Each unit requires $k$ weight
-  vectors and $k$ biases instead of just one. This increases
-  computational cost and may require more training data
-  or stronger regularization.
-]
-
-
-=== Activations in Modern Architectures
-
-#note[
-  Modern Transformer architectures replace standard ReLU in their two-layer position-wise feedforward blocks with smooth, gated activations:
-  #align(center)[
-    #table(
-      columns: 3,
-      stroke: none,
-      align: (left, left, left),
-      table.hline(),
-      [*Activation*], [*Mathematical Definition*], [*Notable Architectures*],
-      table.hline(),
-      [GELU], [$z dot Phi(z)$], [BERT, GPT-2 / GPT-3, ViT],
-      [SiLU (Swish)], [$z dot sigma(z)$], [EfficientNet],
-      [SwiGLU], [$(bold(W)_a^top bold(x)) dot.o "SiLU"(bold(W)_b^top bold(x))$], [LLaMA, PaLM],
-      table.hline(),
-    )
-  ]
-  where $Phi(z) = P(Z <= z)$ for $Z tilde cal(N)(0, 1)$ is the standard normal cumulative distribution function (CDF).
-]
-
-=== GELU: A ReLU with a Probabilistic Soft Gate
-
-#definition[Gaussian Error Linear Unit (GELU)][
-  Whereas ReLU applies a deterministic *hard gate* $bb(1)[z > 0] in {0, 1}$, GELU weights the input $z$ by a smooth *probabilistic gate* $Phi(z)$:
-  $ "GELU"(z) = z dot Phi(z), quad Phi(z) = P(Z <= z), quad Z tilde cal(N)(0, 1) $
-  In practice, it is often computed via the fast sigmoid approximation $"GELU"(z) approx z dot sigma(1.702 z)$.
-] <def:gelu>
-
-#example[Numerical Behavior Across Regimes][
-  #align(center)[
-    #table(
-      columns: 6,
-      stroke: none,
-      align: (left, center, center, center, center, center),
-      table.hline(),
-      [$z$], [$-2$], [$-0.75$], [$0$], [$1$], [$2$],
-      table.hline(),
-      [Gate $Phi(z)$], [$0.02$], [$0.23$], [$0.50$], [$0.84$], [$0.98$],
-      [$"GELU"(z)$], [$-0.05$], [*$-0.17$*], [$0$], [$0.84$], [$1.95$],
-      [$"ReLU"(z)$], [$0$], [$0$], [$0$], [$1$], [$2$],
-      table.hline(),
-    )
-  ]
-  - *Asymptotic equivalence:* Matches ReLU closely for large $|z|$ while remaining infinitely smooth around $z = 0$.
-  - *Non-monotonic dip:* Reaches a global minimum of $approx -0.17$ near $z approx -0.75$, providing a small non-zero gradient for negative inputs that reduces dead units.
-]
-
-=== SwiGLU: Decoupling Content and Gate
-
-#definition[Swish-Gated Linear Unit (SwiGLU)][
-  Unlike GELU and SiLU ($"SiLU"(z) = z dot sigma(z)$), where $z$ gates itself, SwiGLU uses a *separate linear projection* to compute the gate:
-  $ bold(h) = underbrace((bold(W)_a^top bold(x)), "content" bold(a)) dot.o underbrace("SiLU"(bold(W)_b^top bold(x)), "learned gate" bold(s)), quad hat(bold(y)) = bold(W)_2^top bold(h) $
-  where $dot.o$ denotes the Hadamard (element-wise) product—analogous to gating mechanisms in LSTMs embedded inside a feedforward layer.
-] <def:swiglu>
-
-#example[Selective Feature Gating][
-  Suppose the content vector is $bold(a) = (2, 2)^top$ and the gate pre-activation is $bold(W)_b^top bold(x) = (3, -3)^top$:
-  $ bold(s) = ("SiLU"(3), "SiLU"(-3))^top = (2.86, -0.14)^top $
-  $ bold(h) = bold(a) dot.o bold(s) = (5.72, -0.28)^top $
-  Despite identical content values, entry 1 is amplified while entry 2 is nearly suppressed.
-]
-
-#remark[
-  *Parameter Parity Comparison:*
-  #align(center)[
-    #table(
-      columns: 3,
-      stroke: none,
-      align: (left, center, center),
-      table.hline(),
-      [*Property*], [*Standard FFN Block*], [*SwiGLU Block*],
-      table.hline(),
-      [Output mapping], [$bold(W)_2^top "GELU"(bold(W)_1^top bold(x))$], [$bold(W)_2^top (bold(a) dot.o bold(s))$],
-      [Weight matrices], [$2$ ($bold(W)_1, bold(W)_2$)], [$3$ ($bold(W)_a, bold(W)_b, bold(W)_2$)],
-      [Gating mechanism], [Self-gated by $z$], [Learned via separate projection $bold(W)_b^top bold(x)$],
-      table.hline(),
-    )
-  ]
-  To keep the total parameter count constant when adding the third matrix, the hidden dimension is scaled by $2/3$ (e.g., LLaMA uses $frac(8, 3) d$ instead of $4d$).
-]
 
 == Weight Initialization
 
