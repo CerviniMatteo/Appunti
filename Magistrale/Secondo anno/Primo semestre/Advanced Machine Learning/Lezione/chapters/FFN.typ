@@ -140,6 +140,151 @@ The diagram summarizes one training iteration. The first two operations compute 
 )
 
 
+== Anatomy of a Unit and of a Layer
+
+#grid(
+  columns: (auto, auto),
+  align: (center + top, left + top),
+  [
+    #figure(
+      image("../images/2/8.png", width: 90%)
+    )
+  ],
+  [
+    *One layer of $m$ units* (all read the same $bold(x)$):
+  $ bold(h) = g(bold(W)^top bold(x) + bold(b)) $
+  where:
+  $ bold(x) in bb(R)^d, quad bold(W) in bb(R)^(d times m), quad bold(b) in bb(R)^m $
+  Column $j$ of $bold(W)$ holds the weights of unit $j$; $g$ is applied element-wise.
+  ]
+)
+
+#definition[Pre-activation and Activation][
+- The $z$ function:
+  $ z = bold(W)^top bold(x) + b $
+  is the *pre-activation*: a weighted sum plus bias.
+- $h = g(z)$ is the *activation*; $g$ is a fixed non-linear function, e.g.:
+  - The ReLU $g(z) = max{0, z}$
+  - The PReLU $g(z) = max{alpha z, z}$
+  - The Sigmoid $g(z) = 1/(1 + e^(-z))$
+]
+
+#note[
+  #text(fill: palettes.light.def, weight: "bold")[Batch processing ($n$ examples at once)]
+
+  Instead of processing one example at a time, the layer can process an entire batch using matrix operations:
+
+  $
+    bold(H) = g(bold(X) bold(W) + bold(1) bold(b)^top)
+  $
+
+  where:
+  - $bold(X) in bb(R)^(n times d)$ contains the $n$ input examples, each with $d$ features.
+  - $bold(W) in bb(R)^(d times m)$ contains the layer weights.
+  - $bold(b) in bb(R)^m$ is the bias vector.
+  - $bold(1) in bb(R)^n$ is a column vector of ones, used to broadcast the bias across all examples.
+  - $bold(H) in bb(R)^(n times m)$ contains the resulting activations.
+
+  Each row of $bold(H)$ corresponds to the output of the layer for one example in the batch.
+]
+
+#example[*$d = 3$ inputs, $m = 2$ ReLU units:*
+
+    $ bold(x) = (1, 0, 2), #h(1.2em)
+    bold(W) = mat(1, -1; 0, 2; 1, 1), #h(1.2em)
+    bold(b) = (0, -1)
+     $
+    $ bold(W)^top bold(x) = (1 + 0 + 2, -1 + 0 + 2) = (3, 1) $ \
+    $ bold(z) = bold(W)^top bold(x) + bold(b) = (3,1) + (0,  -1) = (3, 0) $ \
+    $ bold(h) &= max{0, bold(z)} = (3, 0) $
+]
+
+#example[*The Forward Pass of One Unit (Sigmoid $g = sigma$)*
+  + *Active regime:* 
+    $ bold(x) = (1, 0.5), #h(1em) bold(w) = (0.25, -1.5), #h(1em) b = 0, #h(1em) g = sigma$
+    $
+      z &= 1 dot 0.25 + 0.5 dot (-1.5) = -0.5 \
+      sigma(-0.5) &= 1 / (1 + e^(0.5)) = 0.3775
+    $
+  +  *Saturated regime:*
+    $bold(x) = (-0.06, -2.5, 1.4), #h(1em) bold(w) = (2.7, -8.6, 0.002)$
+    $
+      z &= -0.162 + 21.5 + 0.0028 = 21.34 \
+      sigma(21.34) &= 1 - 5.4 times 10^(-10) approx 1
+    $
+#figure(
+  image("../images/2/9.png", width: 60%)
+)
+]
+
+
+
+#definition[Saturation][
+  A unit is *saturated* when its pre-activation $z$ is so large
+  (positive or negative) that the activation function becomes
+  nearly flat: its derivative $g'(z)$ approaches zero.
+
+  As a result, even significant changes in the weights produce
+  almost no variation in the unit's output. During
+  backpropagation, this also causes the gradient to become
+  extremely small, leading to negligible weight updates.
+]
+#block(
+  fill: palettes.light.def.transparentize(84%),
+  stroke: (left: 2.5pt + palettes.light.def),
+  inset: 1em
+)[
+  In *Example 2* above, $sigma'(21.34) approx 5.4 times 10^(-10)$,
+  indicating strong positive saturation. The unit therefore
+  learns very slowly because gradient descent can barely
+  update its weights.
+
+  *To reduce saturation:* standardize input features and use
+  suitable weight initialization (e.g. Xavier), keeping
+  pre-activation values away from the flat regions of the
+  activation function.
+]
+
+#remark[ReLU, Dead Neurons and Leaky ReLU][
+  The ReLU activation function is defined as:
+  $ f(z) = max(0, z) $
+
+  Unlike sigmoid and tanh, ReLU does not saturate for large
+  positive inputs, since its derivative remains constant:
+  $ f'(z) = cases(
+    0 & "if" z < 0,
+    1 & "if" z > 0
+  ) $
+
+  However, for negative inputs, the output is always zero
+  and the derivative is also zero. Consequently, a neuron
+  that consistently receives negative pre-activation values
+  cannot propagate gradients through its activation and may
+  become a *dead ReLU neuron*. Its weights may stop receiving
+  updates, preventing the neuron from recovering.
+
+  *Leaky ReLU* addresses this limitation by introducing a
+  small non-zero slope for negative inputs:
+  $ f(z) = cases(
+    z & "if" z >= 0,
+    alpha z & "if" z < 0
+  ) $
+  where $alpha$ is a small positive constant (e.g. $0.01$).
+
+  This allows gradients to flow even when the input is
+  negative, reducing the risk of dead neurons.
+
+  *Parametric ReLU (PReLU)* extends this idea by making
+  $alpha$ a learnable parameter, optimized during training
+  rather than fixed in advance.
+
+  *Key distinction:* ReLU avoids positive-side saturation
+  but has zero gradients for negative inputs. Leaky ReLU
+  and PReLU preserve a non-zero gradient in that region,
+  helping neurons continue learning.
+]
+
+
 == Forward pass: computing the prediction
 
 The *forward pass* is the process through which a neural network transforms an input into a prediction. Information flows sequentially, from the input layer to the output layer.
@@ -249,19 +394,21 @@ It preserves positive values and sets negative values to zero.
 
 At the output layer, the activation function depends on the task:
 
-#table(
-  columns: (auto, auto, auto),
-  inset: 7pt,
-  stroke: none,
-  table.hline(stroke: 0.05em + palettes.light.def),
-  fill: (x, y) => if y == 0 { palettes.light.def.lighten(92%) } else { none },
-  [*Task*], [*Activation*], [*Purpose*],
-  table.hline(stroke: 0.05em + palettes.light.def),
-  [Regression], [Linear], [Predict continuous values],
-  [Binary classification], [Sigmoid], [Predict a probability],
-  [Multi-class classification], [Softmax], [Predict class probabilities],
-  table.hline(stroke: 0.05em + palettes.light.def),
-)
+#align(center)[
+  #table(
+    columns: (auto, auto, auto),
+    inset: 7pt,
+    stroke: none,
+    table.hline(stroke: 0.05em + palettes.light.def),
+    fill: (x, y) => if y == 0 { palettes.light.def.lighten(92%) } else { none },
+    [*Task*], [*Activation*], [*Purpose*],
+    table.hline(stroke: 0.05em + palettes.light.def),
+    [Regression], [Linear], [Predict continuous values],
+    [Binary classification], [Sigmoid], [Predict a probability],
+    [Multi-class classification], [Softmax], [Predict class probabilities],
+    table.hline(stroke: 0.05em + palettes.light.def),
+  )
+]
 
 For a $k$-class classification problem, softmax is defined as:
 
@@ -496,6 +643,24 @@ Two main categories are commonly considered:
   table.hline(stroke: 0.05em + palettes.light.def)
 )
 
+
+#figure(
+  image("../images/2/3.png", width: 97%)
+)
+
+#figure(
+  image("../images/2/4.png", width: 100%)
+)
+
+#figure(
+  image("../images/2/5.png", width: 100%)
+)
+
+#figure(
+  image("../images/2/6.png", width: 100%)
+)
+
+
 ==== Classification losses
 
 In classification, the network usually produces a probability distribution over the possible classes.
@@ -710,6 +875,7 @@ Three common choices are Mean Squared Error, Mean Absolute Error and Huber Loss.
 
   For this relatively large error, Huber grows linearly, avoiding the quadratic penalty of MSE.
 ]
+
 
 === Why does the choice of loss matter?
 
@@ -1249,7 +1415,7 @@ The new parameters define a slightly different network. The next training iterat
 
 *Remember:* The forward pass computes the prediction, the loss function measures its error, back-propagation computes the gradients, and gradient descent uses those gradients to update the parameters.
 
-== Warm-up: Three Questions from Machine Learning
+== Three Questions from a basis Machine Learning Course
 
 #yourturn()[
   *Questions:*
@@ -1297,13 +1463,12 @@ The new parameters define a slightly different network. The next training iterat
 
 
 == Models with a Linear Score
-
+#align(center)[
 #block(breakable: true)[
-  #set text(size: 0.85em)
-  
-  // Tabella principale
+  #set text(size: 0.8em)
+
   #table(
-    columns: (auto, auto, auto, auto, 1fr),
+    columns: (auto, auto, auto, auto, auto),
     stroke: (x, y) => (
       top: if y == 0 { 1pt + palettes.light.def } else if y == 1 { 0.75pt + palettes.light.def } else { none },
       bottom: if y == 4 { 1pt + palettes.light.def } else { none },
@@ -1340,231 +1505,165 @@ The new parameters define a slightly different network. The next training iterat
     [probability vectors],
     [$-log hat(y)_y$],
   )
-
-  // Nota esplicativa sotto la tabella
-  #v(-4pt)
-  #text(size: 0.92em)[
-    Only regression has a linear output in $bold(x)$. The others apply a fixed non-linear output function to a *linear score* (generalized linear models), so their decision boundary is still a hyperplane: ${z = 0}$, or ${z_i = z_j}$ for softmax. Softmax, $"softmax"(bold(z))_i = e^(z_i) \/ sum_j e^(z_j)$, turns $k$ scores into $k$ positive numbers that sum to $1$.
-  ]
-
-  #v(6pt)
-
-  // Riquadri Pros / Cons / The fix
-  #let card(title, body, light-header: false) = box(
-    width: 100%,
-    radius: 4pt,
-    stroke: 0.75pt + palettes.light.def.transparentize(60%),
-    clip: true,
-    [
-      #block(
-        width: 100%,
-        fill: if light-header { palettes.light.def.transparentize(84%) } else { palettes.light.def },
-        inset: (x: 8pt, y: 5pt),
-        text(
-          fill: if light-header { palettes.light.def } else { white },
-          weight: "bold",
-          title
-        )
-      )
-      #block(
-        width: 100%,
-        inset: 8pt,
-        body
-      )
-    ]
-  )
-
-  #grid(
-    columns: (1fr, 1fr, 1fr),
-    gutter: 8pt,
-    card("Pros")[
-      Convex losses: fitted efficiently and reliably.
-    ],
-    card("Cons")[
-      The score is linear in $bold(x)$: no interactions between inputs, only hyperplane boundaries.
-    ],
-    card("The fix", light-header: true)[
-      Compute the score on new features $phi(bold(x))$ instead of $bold(x)$. \
-      Today: *learn* $phi$.
-    ]
-  )
 ]
+]
+
+Only regression has a linear output in $bold(x)$. The others apply a fixed non-linear output function to a *linear score* (generalized linear models), so their decision boundary is still a hyperplane: ${z = 0}$, or ${z_i = z_j}$ for softmax.
+
+Softmax:
+$ "softmax"(bold(z))_i = (e^(z_i)) / (sum_j e^(z_j)) $, turns $k$ scores into $k$ positive numbers that sum to $1$.
+
+#v(0.5em)
+
+#table(
+  columns: (1fr, 1fr, 1fr),
+  inset: 8pt,
+  stroke: (x, y) => (
+    y: if y == 0 { 0.8pt + palettes.light.def } else { none },
+  ),
+  fill: (x, y) => if y == 0 { palettes.light.def.transparentize(84%) } else { none },
+  table.hline(stroke: 0.8pt + palettes.light.def),
+  [*Advantages*],
+  [*Limitations*],
+  [*Solution*],
+  table.hline(stroke: 0.8pt + palettes.light.def),
+  [Convex losses can be fitted efficiently and reliably.],
+  [The score is linear in $bold(x)$: no interactions between inputs, only hyperplane boundaries.],
+  [Compute the score on new features $phi(bold(x))$ instead of $bold(x)$. Modern networks learn this representation.],
+    table.hline(stroke: 0.8pt + palettes.light.def)
+)
 
 #figure(
   image("../images/2/2.png", width: 100%)
 )
 
-== Loss functions
-Loss functions measure the discrepancy between the predicted output and the true target. They guide the optimization process during training by providing a scalar value that reflects how well the model is performing.
+#note[
+  #text(weight: "bold", fill: palettes.light.def)[What about Least Squares regression?]
 
-#figure(
-  image("../images/2/3.png", width: 100%)
-)
+  Fitting:
+  $ f(bold(x)) = bold(w)^top bold(x) + b $
 
-#figure(
-  image("../images/2/4.png", width: 100%)
-)
+  by minimizing the MSE:
 
-#figure(
-  image("../images/2/5.png", width: 100%)
-)
+  $ J = 1/4 sum_bold(x) (f^*(bold(x)) - f(bold(x)))^2 $
 
-#figure(
-  image("../images/2/6.png", width: 100%)
-)
+  yields:
 
-== The XOR Problem: A Two-Line Impossibility Proof
-#v(0.5em)
+  $ bold(w) = bold(0) quad "and" quad b = 1/2 $
 
-#grid(
-  columns: (36%, 1fr),
-  gutter: 1.4em,
-  align: (center + horizon, left + horizon),
-  
-  // --- COLONNA SINISTRA: Grafico e Tabella della verità ---
-  [
-    #figure(
-      image("../images/2/XOR.png", width:100%),
-    )
-    #v(0.2em)
-    #text(size: 8.5pt, fill: luma(80))[
-      *XOR ($f^*$):* $y = 1$ iff $x_1 != x_2$.
-    ]
-    #v(0.4em)
-    #set text(size: 12pt)
+  The model outputs a constant $0.5$ everywhere (due to symmetry).
+]
+
+#example[*The XOR Problem: A Two-Line Impossibility Proof*][
+  Suppose a linear classifier
+
+  $
+    hat(y) = 1 arrow.l.r.double.long
+    bold(w)^top bold(x) + b >= 0
+  $
+
+  existed.
+
+  #figure(
+    image("../images/2/XOR.png", width: 48%),
+    caption: [*XOR ($f^*$):* $y = 1$ iff $x_1 != x_2$.]
+  )
+
+  Given the XOR truth table:
+
+  #align(center)[
     #table(
       columns: (auto, auto, auto),
-      inset: (x: 0.6em, y: 0.3em),
-      stroke: 0.5pt + luma(200),
-      align: center,
+      stroke: none,
+      inset: 5pt,
+      gutter: 0.3em,
+      table.hline(stroke: 0.05em + palettes.light.def),
       [*$x_1$*], [*$x_2$*], [*$y$*],
+      table.hline(stroke: 0.05em + palettes.light.def),
       [0], [0], [0],
       [0], [1], [*1*],
       [1], [0], [*1*],
       [1], [1], [0],
+      table.hline(stroke: 0.05em + palettes.light.def)
     )
-  ],
+  ]
 
-  // --- COLONNA DESTRA: Dimostrazione e Callout ---
-  [
-    Suppose a linear classifier $hat(y) = 1 <==> bold(w)^top bold(x) + b >= 0$ existed. Evaluating it at the four corners yields:
+  Evaluating the classifier at the four corners yields:
 
-    #v(0.2em)
-    #align(center)[
-      #box(
-        inset: (x: 0.8em, y: 0.5em),
-        radius: 4pt,
-        stroke: 0.5pt + luma(210),
-        [
-          $
-            (0, 0): & quad b < 0, & #h(1.5em) (0, 1): & quad w_2 + b >= 0, \
-            (1, 0): & quad w_1 + b >= 0, & #h(1.5em) (1, 1): & quad w_1 + w_2 + b < 0.
-          $
-        ]
-      )
+  #align(center)[
+    #block(
+      breakable: true,
+      inset: (x: 0.8em, y: 0.5em),
+      radius: 4pt,
+      stroke: 0.5pt + luma(210),
+    )[
+      $
+        (0, 0): & quad b < 0, &
+        #h(1.5em) (0, 1): & quad w_2 + b >= 0, \
+        (1, 0): & quad w_1 + b >= 0, &
+        #h(1.5em) (1, 1): & quad w_1 + w_2 + b < 0.
+      $
     ]
+  ]
 
-    *Contradiction:* Summing the two middle inequalities gives $w_1 + w_2 + 2b >= 0$. Since $b < 0$ (so $-b > 0$), we get:
-    $ w_1 + w_2 + b >= -b > 0, $
-    which directly contradicts $(1,1)$. *No linear separator $(bold(w), b)$ exists.*
-    )
-  ]
-)
-  #note[
-  #text(size: 10pt, weight: "bold", fill: palettes.light.def)[What about Least Squares regression?]
-  #v(0.2em)
-  #set text(size: 9.5pt)
-  Fitting $f(bold(x)) = bold(w)^top bold(x) + b$ by minimizing the MSE
-  $J = 1/4 sum_bold(x) (f^*(bold(x)) - f(bold(x)))^2$ yields $bold(w) = bold(0)$ and $b = 1/2$:
-  the model outputs a constant $0.5$ everywhere (due to symmetry).
-  ]
+  *Contradiction:* Summing the two middle inequalities gives:
+
+  $
+    w_1 + w_2 + 2b >= 0.
+  $
+
+  Since $b < 0$, we have $-b > 0$, and therefore:
+
+  $
+    w_1 + w_2 + b >= -b > 0.
+  $
+
+  This directly contradicts the condition for $(1,1)$:
+
+  $
+    w_1 + w_2 + b < 0.
+  $
+
+  *No linear separator $(bold(w), b)$ exists.*
+]
 
 == Ways to Choose the Representation $Phi(bold(x))$
 
 #definition[Representation][
   A representation (feature map) $Phi: bb(R)^d arrow bb(R)^D$ turns the $d$ raw inputs into $D$ new features. The model is then linear in those features:
-  $ f(bold(x); bold(theta), bold(w), b) = Phi(bold(x); bold(theta))^top bold(w) + b $
+
+  $
+    f(bold(x); bold(theta), bold(w), b) =
+    Phi(bold(x); bold(theta))^top bold(w) + b
+  $
 ]
 
-#v(0.3em)
+=== Choosing the feature representation
 
-#let feature-card(num, title, body, caveat: none) = {
-  block(
-    width: 100%,
-    height: 9.6em,
-    radius: 5pt,
-    clip: true,
-    stroke: 0.75pt + palettes.light.def,
-    fill: palettes.light.bg,
-    [
-      // Header uniforme con palettes.light.def
-      #block(
-        width: 100%,
-        fill: palettes.light.def,
-        inset: (x: 0.75em, y: 0.4em),
-        text(size: 10pt, weight: "bold", fill: white)[
-          #num #h(0.25em) $dot.c$ #h(0.25em) #title
-        ]
-      )
-      // Corpo della card
-      #block(
-        width: 100%,
-        inset: (x: 0.75em, y: 0.5em),
-        [
-          #set text(size: 8.8pt)
-          #body
-          #if caveat != none [
-            #v(0.25em)
-            #text(style: "italic", fill: palettes.light.def, weight: "semibold")[#caveat]
-          ]
-        ]
-      )
-    ]
-  )
-}
+*1. Generic feature maps*
 
-#grid(
-  columns: (1fr, 1fr, 1fr),
-  gutter: 0.85em,
+A fixed, very rich map, as in kernel methods (e.g., an SVM with Gaussian kernel).
 
-  // --- CARD 1 ---
-  feature-card(
-    "1",
-    [Generic $Phi$],
-    [A fixed, very rich map, as in kernel methods (e.g., an SVM with Gaussian kernel).
-    ],
-    caveat: [Fits the training set; generalizes poorly on hard problems.],
-  ),
+*2. Hand-designed features*
 
-  // --- CARD 2 ---
-  feature-card(
-    "2",
-    [Hand-designed $Phi$],
-    [
-      Experts craft task features: 
-      - Edge/gradient descriptors for images
-      - Spectral features for audio
-      - Word counts for text.
-    ],
-    caveat: [Expensive and demanding],
-  ),
+Experts craft task-specific features:
+- Edge/gradient descriptors for images
+- Spectral features for audio
+- Word counts for text.
 
-  // --- CARD 3 ---
-  feature-card(
-    "3",
-    [Learned $Phi(bold(x); bold(theta))$],
-    [
-      $Phi$ has its own parameters $bold(theta)$, learned jointly with $bold(w)$ by gradient descent.
-    ],
-    caveat: [The hidden layers are $Phi$.],
-  )
-)
+*3. Learned representations*
 
-#v(0.45em)
+$Phi(bold(x); bold(theta))$ has its own parameters $bold(theta)$, learned jointly with $bold(w)$ by gradient descent.
+
+The hidden layers of a neural network implement this learned representation.
 
 #note[
-  #text(fill: palettes.light.def)[*Example of Option 1 (Polynomial Expansion):*] All products of inputs up to degree $k$ (e.g., $x_1^2, x_1 x_2$) yield $binom(d + k, k)$ features.
-  #v(0.2em)
+  #text(fill: palettes.light.def)[*Example of Option 1 (Polynomial Expansion):*]
+
+  All products of inputs up to degree $k$ (e.g., $x_1^2, x_1 x_2$) yield $binom(d + k, k)$ features.
+
+  #v(0.3em)
+
   #grid(
     columns: (auto, 1fr),
     gutter: 0.6em,
@@ -1611,178 +1710,6 @@ The number of layers determines the *depth* of the network, while the dimensiona
 #note[
   A neural network does not simply learn a direct mapping from input to output. It learns a sequence of transformations, where each layer builds a representation that the following layers can use to solve the task.
 ]
-== Anatomy of a Unit and of a Layer
-
-#grid(
-  columns: (auto, auto),
-  align: (center + top, left + top),
-  [
-    #figure(
-      image("../images/2/8.png", width: 90%)
-    )
-  ],
-  [
-    *One layer of $m$ units* (all read the same $bold(x)$):
-  $ bold(h) = g(bold(W)^top bold(x) + bold(b)) $
-  where:
-  $ bold(x) in bb(R)^d, quad bold(W) in bb(R)^(d times m), quad bold(b) in bb(R)^m $
-  Column $j$ of $bold(W)$ holds the weights of unit $j$; $g$ is applied element-wise.
-  ]
-)
-
-#definition[Pre-activation and Activation][
-- The $z$ function:
-  $ z = bold(W)^top bold(x) + b $
-  is the *pre-activation*: a weighted sum plus bias.
-- $h = g(z)$ is the *activation*; $g$ is a fixed non-linear function, e.g.:
-  - The ReLU $g(z) = max{0, z}$
-  - The PReLU $g(z) = max{alpha z, z}$
-  - The Sigmoid $g(z) = 1/(1 + e^(-z))$
-]
-
-#note[
-  #text(fill: palettes.light.def, weight: "bold")[Batch processing ($n$ examples at once):] \
-  $bold(H) = g(bold(X) bold(W) + bold(1) bold(b)^top)$, where $bold(X) in bb(R)^(n times d)$ and row $i$ of $bold(H) in bb(R)^(n times m)$ is the layer output for example $i$.
-]
-
-#pagebreak()
-
-#block(
-      width: 100%,
-      radius: 4pt,
-      clip: true,
-      fill: palettes.light.bg,
-      stroke: 0.75pt + palettes.light.def,
-      [
-        #block(
-          width: 100%,
-          fill: palettes.light.def,
-          inset: (x: 0.75em, y: 0.55em),
-          text(size: 9.5pt, weight: "bold", fill: white)[
-            Worked example: $d = 3$ inputs, $m = 2$ ReLU units
-          ]
-        )
-        #block(
-          width: 100%,
-          inset: (x: 0.75em, y: 0.55em),
-          [
-            $
-              bold(x) = (1, 0, 2), #h(1.2em)
-              bold(W) = mat(1, -1; 0, 2; 1, 1), #h(1.2em)
-              bold(b) = (0, -1)
-            $
-            #align(left)[
-              $ bold(W)^top bold(x) = (1 + 0 + 2, -1 + 0 + 2) = (3, 1) $ \
-              $ bold(z) = bold(W)^top bold(x) + bold(b) = (3,1) + (0, -1) = (3, 0) $ \
-              $ bold(h) &= max{0, bold(z)} = (3, 0) $
-            ]
-          ]
-        )
-      ]
-    )
-
-#block(
-  width: 100%,
-  radius: 4pt,
-  clip: true,
-  fill: palettes.light.bg,
-  stroke: 0.75pt + palettes.light.def,
-  [
-    #block(
-      width: 100%,
-      fill: palettes.light.def,
-      inset: (x: 0.75em, y: 0.55em),
-      text(size: 9.5pt, weight: "bold", fill: white)[
-        Worked example: The Forward Pass of One Unit (Sigmoid $g = sigma$)
-      ]
-    )
-    #block(
-      width: 100%,
-      inset: (x: 0.75em, y: 0.65em),
-      [
-        #set text(size: 10pt)
-        *Example 1 (Active regime):* \
-        $bold(x) = (1, 0.5), #h(1em) bold(w) = (0.25, -1.5), #h(1em) b = 0, #h(1em) g = sigma$
-        $
-          z &= 1 dot 0.25 + 0.5 dot (-1.5) = -0.5 \
-          sigma(-0.5) &= 1 / (1 + e^(0.5)) = 0.3775
-        $
-
-        #v(0.4em)
-        *Example 2 (Saturated regime):* \
-        $bold(x) = (-0.06, -2.5, 1.4), #h(1em) bold(w) = (2.7, -8.6, 0.002)$
-        $
-          z &= -0.162 + 21.5 + 0.0028 = 21.34 \
-          sigma(21.34) &= 1 - 5.4 times 10^(-10) approx 1
-        $
-      ]
-    )
-    #figure(
-      image("../images/2/9.png", width: 50%)
-    )
-  ]
-)
-
-#definition[Saturation][
-  A unit is *saturated* when its pre-activation $z$ is so large
-  (positive or negative) that the activation function becomes
-  nearly flat: its derivative $g'(z)$ approaches zero.
-
-  As a result, even significant changes in the weights produce
-  almost no variation in the unit's output. During
-  backpropagation, this also causes the gradient to become
-  extremely small, leading to negligible weight updates.
-
-  In *Example 2* above, $sigma'(21.34) approx 5.4 times 10^(-10)$,
-  indicating strong positive saturation. The unit therefore
-  learns very slowly because gradient descent can barely
-  update its weights.
-
-  *To reduce saturation:* standardize input features and use
-  suitable weight initialization (e.g. Xavier), keeping
-  pre-activation values away from the flat regions of the
-  activation function.
-]
-
-#remark[ReLU, Dead Neurons and Leaky ReLU][
-  The ReLU activation function is defined as:
-  $ f(z) = max(0, z) $
-
-  Unlike sigmoid and tanh, ReLU does not saturate for large
-  positive inputs, since its derivative remains constant:
-  $ f'(z) = cases(
-    0 & "if" z < 0,
-    1 & "if" z > 0
-  ) $
-
-  However, for negative inputs, the output is always zero
-  and the derivative is also zero. Consequently, a neuron
-  that consistently receives negative pre-activation values
-  cannot propagate gradients through its activation and may
-  become a *dead ReLU neuron*. Its weights may stop receiving
-  updates, preventing the neuron from recovering.
-
-  *Leaky ReLU* addresses this limitation by introducing a
-  small non-zero slope for negative inputs:
-  $ f(z) = cases(
-    z & "if" z >= 0,
-    alpha z & "if" z < 0
-  ) $
-  where $alpha$ is a small positive constant (e.g. $0.01$).
-
-  This allows gradients to flow even when the input is
-  negative, reducing the risk of dead neurons.
-
-  *Parametric ReLU (PReLU)* extends this idea by making
-  $alpha$ a learnable parameter, optimized during training
-  rather than fixed in advance.
-
-  *Key distinction:* ReLU avoids positive-side saturation
-  but has zero gradients for negative inputs. Leaky ReLU
-  and PReLU preserve a non-zero gradient in that region,
-  helping neurons continue learning.
-]
-
 
 == The Multilayer Network in Matrix Form
 
@@ -1821,39 +1748,16 @@ The last pre-activation is defined as:
 
 This vector is called the *logit vector*: its components are raw, unnormalized scores. The output function transforms these scores according to the task:
 
-#grid(
-  columns: (1fr, 1fr, 1fr),
-  gutter: 8pt,
-  [
-    #block(fill: palettes.light.def, radius: 4pt, inset: 8pt)[
-      #set text(fill: white)
-      *Identity*
-
-      #align(center)[$o(z)=z$]
-
-      #text(size: 9pt)[Regression: continuous predictions.]
-    ]
-  ],
-  [
-    #block(fill: palettes.light.eg, radius: 4pt, inset: 8pt)[
-      #set text(fill: white)
-      *Sigmoid*
-
-      #align(center)[$o(z)=1/(1+e^(-z))$]
-
-      #text(size: 9pt)[Binary classification: probability in $[0,1]$.]
-    ]
-  ],
-  [
-    #block(fill: palettes.light.def, radius: 4pt, inset: 8pt)[
-      #set text(fill: white)
-      *Softmax*
-
-      #align(center)[$o(z)_i=e^(z_i)/sum_j e^(z_j)$]
-
-      #text(size: 9pt)[Multi-class classification: probabilities summing to $1$.]
-    ]
-  ]
+#table(
+  columns: (auto, 1fr, 1fr),
+  inset: 8pt,
+  stroke: (x, y) => (
+    y: if y == 0 { 0.8pt + palettes.light.def } else { none },
+  ),
+  [*Output function*], [*Formula*], [*Task*],
+  [Identity], [$o(z) = z$], [Regression],
+  [Sigmoid], [$o(z) = 1/(1+e^(-z))$], [Binary classification],
+  [Softmax], [$o(z)_i = e^(z_i)/sum_j e^(z_j)$], [Multi-class classification],
 )
 
 === Number of parameters
@@ -1903,12 +1807,7 @@ This vector is called the *logit vector*: its components are raw, unnormalized s
     caption: [Trainable parameters in the MNIST network.]
   )
 
-  #block(fill: palettes.light.eg, radius: 4pt, inset: 8pt)[
-    #set text(fill: white)
-    *Key observation*
-
-    Approximately $85.5%$ of all parameters belong to the first layer. This is because every input pixel is densely connected to all $256$ neurons in the first hidden layer.
-  ]
+  *Key observation.* Approximately $85.5%$ of all parameters belong to the first layer. This is because every input pixel is densely connected to all $256$ neurons in the first hidden layer.
 ]
 
 == Without a Non-linearity, Depth Adds Nothing
@@ -1921,7 +1820,7 @@ Consider two consecutive layers:
 
 #align(center)[
   $
-    bold(h) &= bold(W)_1^top bold(x) + bold(b)_1 
+    bold(h) &= bold(W)_1^top bold(x) + bold(b)_1 \
     bold(y) &= bold(W)_2^top bold(h) + bold(b)_2
   $
 ]
@@ -1932,25 +1831,27 @@ $
   bold(y)
   &= bold(W)_2^top (
       bold(W)_1^top bold(x) + bold(b)_1
-    ) + bold(b)_2 
+    ) + bold(b)_2 \
   &= (bold(W)_1 bold(W)_2)^top bold(x)
      + bold(W)_2^top bold(b)_1 + bold(b)_2
 $
 
 Defining the equivalent parameters:
 
-$
-  bold(W)' &= bold(W)_1 bold(W)_2 
-  bold(b)' &= bold(W)_2^top bold(b)_1 + bold(b)_2
-$
+#align(center)[
+  $
+    bold(W)' &= bold(W)_1 bold(W)_2 \
+    bold(b)' &= bold(W)_2^top bold(b)_1 + bold(b)_2
+  $
+]
 
 we obtain a single affine transformation:
 
-
+#align(center)[
   $
     bold(y) = bold(W)'^top bold(x) + bold(b)'
   $
-
+]
 
 Thus, any composition of affine transformations can be reduced to a single affine map, regardless of the number of layers.
 
@@ -1970,200 +1871,178 @@ Thus, any composition of affine transformations can be reduced to a single affin
 
 === Why non-linearity matters
 
-#grid(
-  columns: (1fr, 1fr),
-  gutter: 10pt,
-  [
-    #block(fill: palettes.light.def, radius: 4pt, inset: 8pt, )[
-      #set text(fill: white)
-      *Without non-linearity*
+The key difference is whether an activation function is applied between consecutive layers:
 
-      Any stack of linear layers collapses into a single affine transformation. Increasing depth does not increase expressive power, and non-linearly separable problems such as XOR remain unsolvable.
-    ]
-  ],
-  [
-    #block(fill: palettes.light.eg, radius: 4pt, inset: 8pt)[
-      #set text(fill: white)
-      *With non-linearity*
-
-      Introducing an activation function $g$ between layers prevents this collapse. Functions such as ReLU, GELU and Tanh enable non-linear decision boundaries and more complex mappings.
-    ]
-  ]
-)
+- *Without non-linearity:* any stack of linear layers collapses into a single affine transformation. Increasing depth does not increase expressive power, and non-linearly separable problems such as XOR remain unsolvable.
+- *With non-linearity:* introducing an activation function $g$ between layers prevents this collapse. Functions such as ReLU, GELU and Tanh enable non-linear decision boundaries and more complex mappings.
 
 A single hidden layer with non-linear activation functions is already sufficient to solve XOR, which cannot be solved by a linear classifier.
 
-#grid(
-  columns: (0.85fr, 1.15fr),
-  gutter: 1.2em,
-  align: horizon,
-  [
-    #align(center)[
-      #text(size: 9pt, weight: "bold", fill: palettes.light.def)[NETWORK ARCHITECTURE]
-      #v(0.5em)
+=== Example: Solving XOR with a ReLU network
 
-      #box(width: 155pt, height: 190pt)[
-        // Connections
-        #place(top + left, dx: 30pt, dy: 145pt,
-          line(start: (0pt, 0pt), end: (0pt, -65pt), stroke: 0.9pt + gray))
-        #place(top + left, dx: 30pt, dy: 145pt,
-          line(start: (0pt, 0pt), end: (75pt, -65pt), stroke: 0.9pt + gray))
-        #place(top + left, dx: 105pt, dy: 145pt,
-          line(start: (0pt, 0pt), end: (-75pt, -65pt), stroke: 0.9pt + gray))
-        #place(top + left, dx: 105pt, dy: 145pt,
-          line(start: (0pt, 0pt), end: (0pt, -65pt), stroke: 0.9pt + gray))
-        #place(top + left, dx: 30pt, dy: 80pt,
-          line(start: (0pt, 0pt), end: (37.5pt, -55pt), stroke: 0.9pt + gray))
-        #place(top + left, dx: 105pt, dy: 80pt,
-          line(start: (0pt, 0pt), end: (-37.5pt, -55pt), stroke: 0.9pt + gray))
+Consider a network with two input units, two hidden ReLU units and one linear output unit. Its architecture is shown below.
 
-        // Output node
-        #place(top + left, dx: 52.5pt, dy: 10pt,
-          circle(radius: 15pt, fill: palettes.light.eg, stroke: 1pt + palettes.light.eg,
-            align(center + horizon,
-              text(fill: white, size: 9pt)[$hat(y)$])))
-        // Hidden nodes
-        #place(top + left, dx: 15pt, dy: 65pt,
-          circle(radius: 15pt, fill: palettes.light.def, stroke: 1pt + palettes.light.def,
-            align(center + horizon, text(fill: white, size: 9pt)[$h_1$])))
-        #place(top + left, dx: 90pt, dy: 65pt,
-          circle(radius: 15pt, fill: palettes.light.def, stroke: 1pt + palettes.light.def,
-            align(center + horizon, text(fill: white, size: 9pt)[$h_2$])))
-        // Input nodes
-        #place(top + left, dx: 15pt, dy: 130pt,
-          circle(radius: 15pt, fill: rgb("#e6f0ea"), stroke: 1pt + palettes.light.def,
-            align(center + horizon, text(fill: palettes.light.def, size: 9pt)[$x_1$])))
-        #place(top + left, dx: 90pt, dy: 130pt,
-          circle(radius: 15pt, fill: rgb("#e6f0ea"), stroke: 1pt + palettes.light.def,
-            align(center + horizon, text(fill: palettes.light.def, size: 9pt)[$x_2$])))
-      ]
-      #text(size: 8.5pt, fill: gray)[Input → Hidden → Output]
-    ]
-  ],
-  [
-    *Network computation*
-
-    The hidden layer applies ReLU, while the output layer is linear:
-
-    #block(fill: palettes.light.def, radius: 4pt, inset: 8pt)[
-      #set text(fill: white)
-      $
-        hat(y) =
-        bold(w)^(2)^top
-        max(0, bold(W)^(1)^top bold(x)
-        + bold(b)^(1)) + b^(2)
-      $
-    ]
-
-    *Parameters*
-
-    $
-      bold(W)^(1) &= mat(1, 1; 1, 1) \
-      bold(b)^(1) &= vec(0, -1) \
-      bold(w)^(2) &= vec(1, -2) \
-      b^(2) &= 0
-    $
-
-    #block(fill: palettes.light.eg, radius: 4pt, inset: 8pt)[
-      #set text(fill: white)
-      *Model capacity*
-
-      2 inputs, 2 hidden units and 1 output:
-
-      $
-        4 + 2 + 2 + 1 = 9
-      $
-
-      Only 9 trainable parameters.
-    ]
-  ]
-)
-
-#note[
-  *Main takeaway*
-
-  Depth alone does not increase expressive power when all layers are linear. Non-linear activation functions are essential because they allow networks to learn representations and decision boundaries that cannot be expressed by a single affine transformation.
+#align(center)[
+  #text(weight: "bold", fill: palettes.light.def)[NETWORK COMPUTATION]
 ]
 
-== XOR Step by Step: The Whole Batch in Five Matrices
+
+    The hidden layer applies ReLU, while the output layer is linear. 
+    
+    The network computes:
+
+    $
+      hat(y) =
+      bold(w)^(2)^top
+      max(0, bold(W)^(1)^top bold(x)
+      + bold(b)^(1)) + b^(2)
+    $
+
+#align(center)[
+  #text(weight: "bold", fill: palettes.light.def)[NETWORK ARCHITECTURE]
+
+  #box(width: 155pt, height: 190pt)[
+    // Connections
+    #place(top + left, dx: 30pt, dy: 145pt,
+      line(start: (0pt, 0pt), end: (0pt, -65pt), stroke: 0.9pt + gray))
+    #place(top + left, dx: 30pt, dy: 145pt,
+      line(start: (0pt, 0pt), end: (75pt, -65pt), stroke: 0.9pt + gray))
+    #place(top + left, dx: 105pt, dy: 145pt,
+      line(start: (0pt, 0pt), end: (-75pt, -65pt), stroke: 0.9pt + gray))
+    #place(top + left, dx: 105pt, dy: 145pt,
+      line(start: (0pt, 0pt), end: (0pt, -65pt), stroke: 0.9pt + gray))
+    #place(top + left, dx: 30pt, dy: 80pt,
+      line(start: (0pt, 0pt), end: (37.5pt, -55pt), stroke: 0.9pt + gray))
+    #place(top + left, dx: 105pt, dy: 80pt,
+      line(start: (0pt, 0pt), end: (-37.5pt, -55pt), stroke: 0.9pt + gray))
+
+    // Output node
+    #place(top + left, dx: 52.5pt, dy: 10pt,
+      circle(radius: 15pt, fill: palettes.light.eg, stroke: 1pt + palettes.light.eg,
+        align(center + horizon,
+          text(fill: white, size: 9pt)[$hat(y)$])))
+
+    // Hidden nodes
+    #place(top + left, dx: 15pt, dy: 65pt,
+      circle(radius: 15pt, fill: palettes.light.def, stroke: 1pt + palettes.light.def,
+        align(center + horizon, text(fill: white, size: 9pt)[$h_1$])))
+    #place(top + left, dx: 90pt, dy: 65pt,
+      circle(radius: 15pt, fill: palettes.light.def, stroke: 1pt + palettes.light.def,
+        align(center + horizon, text(fill: white, size: 9pt)[$h_2$])))
+
+    // Input nodes
+    #place(top + left, dx: 15pt, dy: 130pt,
+      circle(radius: 15pt, fill: rgb("#e6f0ea"), stroke: 1pt + palettes.light.def,
+        align(center + horizon, text(fill: palettes.light.def, size: 9pt)[$x_1$])))
+    #place(top + left, dx: 90pt, dy: 130pt,
+      circle(radius: 15pt, fill: rgb("#e6f0ea"), stroke: 1pt + palettes.light.def,
+        align(center + horizon, text(fill: palettes.light.def, size: 9pt)[$x_2$])))
+  ]
+
+  #text(size: 8.5pt, fill: gray)[Input → Hidden → Output]
+]
+#align(center)[
+  #text(weight: "bold", fill: palettes.light.def)[THE NERWORK USES THE FOLLOWING PARAMETERS]
+]
+
+#align(center)[
+  $
+    bold(W)^(1) &= mat(1, 1; 1, 1) quad quad quad
+    bold(b)^(1) &= vec(0, -1) quad quad quad
+    bold(w)^(2) &= vec(1, -2) quad quad quad
+    b^(2) &= 0
+  $
+]
+
+The architecture has 2 inputs, 2 hidden units and 1 output.
+
+Therefore, the number of trainable parameters is:
+
+#align(center)[
+  $
+    |theta| &= 2 dot 2 + 2 + 2 dot 1 + 1 \
+            &= 4 + 2 + 2 + 1 = 9
+  $
+]
+
+Only 9 trainable parameters are needed to represent this non-linear function.
+
+#note[*Main takeaway:*
+
+Depth alone does not increase expressive power when all layers are linear. Non-linear activation functions are essential because they allow networks to learn representations and decision boundaries that cannot be expressed by a single affine transformation.
+]
+
+=== XOR Step by Step: The Whole Batch in Five Steps
 
 Instead of processing each input independently, the four XOR examples can be processed simultaneously as a single batch.
 
-  *The complete forward pass*
+==== The complete forward pass
 
-    $
-      underbrace(
-        mat(0, 0; 0, 1; 1, 0; 1, 1),
-        bold(X)
-      )
-      
-      arrow.r
-      underbrace(
-        mat(0, 0; 1, 1; 1, 1; 2, 2),
-        bold(X) bold(W)^(1)
-      )
-      
-      arrow.r
-      underbrace(
-        mat(0, -1; 1, 0; 1, 0; 2, 1),
-        "Add " bold(b)^(1) " to each row"
-      )
-      
-      arrow.r
-      underbrace(
-        mat(0, 0; 1, 0; 1, 0; 2, 1),
-        "ReLU"
-      )
-      
-      arrow.r
-      underbrace(
-        vec(0, 1, 1, 0),
-        bold(X) "OR output"
-      )
-    
+Each row of the input matrix represents one example. The forward pass applies the same operations to all four examples simultaneously.
+
+#align(center)[
   $
+    underbrace(
+      mat(0, 0; 0, 1; 1, 0; 1, 1),
+      bold(X)
+    )
+    arrow.r
+    underbrace(
+      mat(0, 0; 1, 1; 1, 1; 2, 2),
+      bold(X) bold(W)^(1)
+    )
+    arrow.r
+    underbrace(
+      mat(0, -1; 1, 0; 1, 0; 2, 1),
+      "Add " bold(b)^(1) " to each row"
+    )
+    arrow.r
+    underbrace(
+      mat(0, 0; 1, 0; 1, 0; 2, 1),
+      "ReLU"
+    )
+    arrow.r
+    underbrace(
+      vec(0, 1, 1, 0),
+      "XOR output"
+    )
+  $
+]
 
-#grid(
-  columns: (1fr, 1fr),
-  gutter: 1em,
-  [
-    #block(fill: palettes.light.def, radius: 4pt, inset: 8pt)[
-      #set text(fill: white)
-      *Reading the rows*
+The five steps can be summarized as follows:
 
-      Each row represents one input example.
+1. *Input batch:* the four possible combinations of $(x_1,x_2)$.
+2. *Linear transformation:* multiply the input matrix by $bold(W)^(1)$.
+3. *Bias addition:* add $bold(b)^(1)$ to every row.
+4. *Activation:* apply ReLU element-wise to obtain the hidden representation.
+5. *Output layer:* combine the hidden activations using the output weights.
 
-      The inputs $(0,1)$ and $(1,0)$ are mapped to the same hidden representation $(1,0)$.
+==== Reading the results
 
-      ReLU sets the negative activation $-1$ to zero, introducing the non-linearity needed to separate the classes.
-    ]
-  ],
-  [
-    #block(fill: palettes.light.eg, radius: 4pt, inset: 8pt)[
-      #set text(fill: white)
-      *Interpretation*
+Each row corresponds to one input example. In particular, the inputs $(0,1)$ and $(1,0)$ are mapped to the same hidden representation $(1,0)$.
 
-      The hidden units compute:
+ReLU sets the negative activation $-1$ to zero, introducing the non-linearity needed to separate the classes.
 
-      $
-        h_1 &= x_1+x_2 \
-        h_2 &= max(0, x_1+x_2-1)
-      $
+The hidden units compute:
 
-      The first unit counts active inputs; the second detects the AND condition.
+#align(center)[
+  $
+    h_1 &= x_1+x_2 \
+    h_2 &= max(0, x_1+x_2-1)
+  $
+]
 
-      The output is:
+The first unit counts the active inputs, while the second detects the AND condition.
 
-      $
-        hat(y) = h_1 - 2h_2
-      $
+The output layer computes:
 
-      This produces exactly the XOR truth table.
-    ]
-  ]
-)
+#align(center)[
+  $
+    hat(y) = h_1 - 2h_2
+  $
+]
 
-#v(0.5em)
+The resulting predictions match the XOR truth table:
 
 #align(center)[
   #table(
@@ -2181,114 +2060,106 @@ Instead of processing each input independently, the four XOR examples can be pro
   )
 ]
 
-== The Hidden Layer Learned a Representation
+=== The Hidden Layer Learns a New Representation
 
-The hidden layer transforms the input space into a new representation in which the classes become linearly separable.
+The hidden layer transforms the original input space into a new representation in which the two XOR classes become linearly separable.
 
-#grid(
-  columns: (auto, auto),
-  gutter: 1em,
-  // LEFT COLUMN: GEOMETRIC TRANSFORMATION
-  align(center)[
-    #box(width: 280pt, height: 135pt)[
-
-      // INPUT SPACE
-      #place(top + left, dx: 15pt, dy: 15pt,
-        rect(width: 65pt, height: 65pt, stroke: 0.8pt + gray))
-
-      // (0,0): negative
-      #place(top + left, dx: 11pt, dy: 76pt,
-        rect(width: 8pt, height: 8pt,
-          stroke: 1.5pt + palettes.light.eg, fill: white))
-
-      // (0,1): positive
-      #place(top + left, dx: 11pt, dy: 11pt,
-        circle(radius: 4pt, fill: palettes.light.def))
-
-      // (1,0): positive
-      #place(top + left, dx: 76pt, dy: 76pt,
-        circle(radius: 4pt, fill: palettes.light.def))
-
-      // (1,1): negative
-      #place(top + left, dx: 76pt, dy: 11pt,
-        rect(width: 8pt, height: 8pt,
-          stroke: 1.5pt + palettes.light.eg, fill: white))
-
-      #place(top + left, dx: 8pt, dy: 95pt,
-        text(fill: palettes.light.def, size: 8.5pt)[
-          Input space $(x_1,x_2)$
-        ])
-
-      // TRANSFORMATION ARROW
-      #place(top + left, dx: 95pt, dy: 34pt,
-        text(size: 7.5pt)[ReLU layer])
-
-      #place(top + left, dx: 95pt, dy: 46pt,
-        line(start: (0pt, 0pt), end: (35pt, 0pt),
-          stroke: 1pt + gray))
-
-      #place(top + left, dx: 126pt, dy: 43pt,
-        polygon(fill: gray,
-          (0pt, 0pt), (5pt, 3pt), (0pt, 6pt)))
-
-      // HIDDEN SPACE
-      #place(top + left, dx: 145pt, dy: 15pt,
-        rect(width: 120pt, height: 65pt,
-          stroke: 0.8pt + gray))
-
-      // (0,0) -> (0,0)
-      #place(top + left, dx: 141pt, dy: 76pt,
-        rect(width: 8pt, height: 8pt,
-          stroke: 1.5pt + palettes.light.eg, fill: white))
-
-      // (0,1),(1,0) -> (1,0)
-      #place(top + left, dx: 201pt, dy: 76pt,
-        circle(radius: 4pt, fill: palettes.light.def))
-
-      #place(top + left, dx: 185pt, dy: 85pt,
-        text(fill: palettes.light.def, size: 7.5pt)[$(0,1),(1,0)$])
-
-      // (1,1) -> (2,1)
-      #place(top + left, dx: 261pt, dy: 11pt,
-        rect(width: 8pt, height: 8pt,
-          stroke: 1.5pt + palettes.light.eg, fill: white))
-
-      // Decision boundary
-      #place(top + left, dx: 175pt, dy: 15pt,
-        line(
-          start: (0pt, 65pt),
-          end: (110pt, 5pt),
-          stroke: (
-            paint: palettes.light.def,
-            thickness: 1pt,
-            dash: "dashed"
-          )
-        )
-      )
-
-      #place(top + left, dx: 278pt, dy: 35pt,
-        text(fill: palettes.light.def, size: 7pt)[
-          $h_1-2h_2=1/2$
-        ])
-
-      #place(top + left, dx: 162pt, dy: 105pt,
-        text(fill: palettes.light.def, size: 8.5pt)[
-          Hidden space $(h_1,h_2)$
-        ])
-    ]
-
-    #v(0.4em)
-
-    #text(size: 8pt, fill: gray)[
-      Circles: positive class · Squares: negative class
-    ]
-  ]
-)
-  // RIGHT COLUMN: EXPLANATION
-  
+==== Geometric interpretation
     *Input space*
 
     In the original $bold(x)$-space, no straight line can separate the two XOR classes.
+
+    #align(center)[
+      #box(width: 280pt, height: 135pt)[
+        // INPUT SPACE
+        #place(top + left, dx: 15pt, dy: 15pt,
+          rect(width: 65pt, height: 65pt, stroke: 0.8pt + gray))
+
+        // (0,0): negative
+        #place(top + left, dx: 11pt, dy: 76pt,
+          rect(width: 8pt, height: 8pt,
+            stroke: 1.5pt + palettes.light.eg, fill: white))
+
+        // (0,1): positive
+        #place(top + left, dx: 11pt, dy: 11pt,
+          circle(radius: 4pt, fill: palettes.light.def))
+
+        // (1,0): positive
+        #place(top + left, dx: 76pt, dy: 76pt,
+          circle(radius: 4pt, fill: palettes.light.def))
+
+        // (1,1): negative
+        #place(top + left, dx: 76pt, dy: 11pt,
+          rect(width: 8pt, height: 8pt,
+            stroke: 1.5pt + palettes.light.eg, fill: white))
+
+        #place(top + left, dx: 8pt, dy: 95pt,
+          text(fill: palettes.light.def, size: 8.5pt)[
+            Input space $(x_1,x_2)$
+          ])
+
+        // TRANSFORMATION ARROW
+        #place(top + left, dx: 95pt, dy: 34pt,
+          text(size: 7.5pt)[ReLU layer])
+
+        #place(top + left, dx: 95pt, dy: 46pt,
+          line(start: (0pt, 0pt), end: (35pt, 0pt),
+            stroke: 1pt + gray))
+
+        #place(top + left, dx: 126pt, dy: 43pt,
+          polygon(fill: gray,
+            (0pt, 0pt), (5pt, 3pt), (0pt, 6pt)))
+
+        // HIDDEN SPACE
+        #place(top + left, dx: 145pt, dy: 15pt,
+          rect(width: 120pt, height: 65pt,
+            stroke: 0.8pt + gray))
+
+        // (0,0) -> (0,0)
+        #place(top + left, dx: 141pt, dy: 76pt,
+          rect(width: 8pt, height: 8pt,
+            stroke: 1.5pt + palettes.light.eg, fill: white))
+
+        // (0,1),(1,0) -> (1,0)
+        #place(top + left, dx: 201pt, dy: 76pt,
+          circle(radius: 4pt, fill: palettes.light.def))
+
+        #place(top + left, dx: 185pt, dy: 85pt,
+          text(fill: palettes.light.def, size: 7.5pt)[$(0,1),(1,0)$])
+
+        // (1,1) -> (2,1)
+        #place(top + left, dx: 261pt, dy: 11pt,
+          rect(width: 8pt, height: 8pt,
+            stroke: 1.5pt + palettes.light.eg, fill: white))
+
+        // Decision boundary
+        #place(top + left, dx: 175pt, dy: 15pt,
+          line(
+            start: (0pt, 65pt),
+            end: (110pt, 5pt),
+            stroke: (
+              paint: palettes.light.def,
+              thickness: 1pt,
+              dash: "dashed"
+            )
+          )
+        )
+
+        #place(top + left, dx: 278pt, dy: 35pt,
+          text(fill: palettes.light.def, size: 7pt)[
+            $h_1-2h_2=1/2$
+          ])
+
+        #place(top + left, dx: 162pt, dy: 105pt,
+          text(fill: palettes.light.def, size: 8.5pt)[
+            Hidden space $(h_1,h_2)$
+          ])
+      ]
+
+      #text(size: 12pt, fill: gray)[
+        Circles: positive class · Squares: negative class
+      ]
+    ]
 
 
     *Hidden representation*
@@ -2298,42 +2169,37 @@ The hidden layer transforms the input space into a new representation in which t
     - The two positive points coincide at $(1,0)$.
     - The negative points are mapped to $(0,0)$ and $(2,1)$.
 
+    *Linear separation*
 
-      *Linear separation*
+    The decision boundary is:
 
-      The decision boundary:
+    $
+      h_1 - 2h_2 = 1/2
+    $
 
-      $
-        h_1 - 2h_2 = 1/2
-      $
+    It separates the positive and negative points.
+)
 
-      separates the positive and negative points.
+The output layer still computes a linear score, but it operates on the transformed representation $bold(h)=phi(bold(x))$ rather than directly on the original input.
 
+A feedforward network can therefore be understood as the combination of:
 
-  *Key takeaway*
+#align(center)[
+  *Learned representation + Linear score*
+]
 
-  The output layer still computes a linear score, but it operates on the learned representation $bold(h)=phi(bold(x))$ rather than directly on the original input.
-
-  A feedforward network can therefore be understood as:
-
-  #align(center)[
-    *Learned representation + Linear score*
-  ]
-
-== Learning XOR by Gradient Descent: Width Helps Optimization
+=== Learning XOR by Gradient Descent: Width Helps Optimization
 
 Theoretically, two hidden ReLU units are sufficient to represent XOR. However, finding the correct parameters through gradient descent is not always easy.
 
-#grid(
-  columns: (1.05fr, 0.95fr),
-  gutter: 1em,
-  align: top,
+==== Experimental setup
 
-  // LEFT COLUMN: EXPERIMENT
+#grid(
+  gutter: 1.2em,
+  columns: (1.05fr, 0.95fr),
+  align: top,
   [
-    #text(fill: palettes.light.def, weight: "bold", size: 10pt)[
-      THE EXPERIMENT
-    ]
+    *The experiment*
 
     - *Data:* the four XOR input points.
     - *Architecture:* 2 inputs, one hidden layer of ReLU units and a linear output.
@@ -2343,118 +2209,115 @@ Theoretically, two hidden ReLU units are sufficient to represent XOR. However, f
     - *Success criterion:* all four outputs must be within $0.1$ of their target values.
     - *Repetitions:* 200 independent random initializations for each hidden-layer width.
   ],
+  [
+    #align(center)[
+      *Successful training runs*
 
-  // RIGHT COLUMN: BAR CHART
-  align(center)[
-    #text(fill: palettes.light.def, weight: "bold", size: 10pt)[
-      SUCCESSFUL TRAINING RUNS
-    ]
+      #v(0.3em)
 
-    #v(0.3em)
+      #box(width: 210pt, height: 155pt)[
+        // Y-axis label
+        #place(top + left, dx: -15pt, dy: 55pt,
+          rotate(-90deg,
+            text(size: 8pt)[Successful runs (%)])
+        )
 
-    #box(width: 210pt, height: 155pt)[
+        // Axes
+        #place(top + left, dx: 35pt, dy: 10pt,
+          line(start: (0pt, 0pt), end: (0pt, 105pt),
+            stroke: 0.8pt + black))
 
-      // Y-axis label
-      #place(top + left, dx: -15pt, dy: 55pt,
-        rotate(-90deg,
-          text(size: 8pt)[Successful runs (%)])
-      )
+        #place(top + left, dx: 35pt, dy: 115pt,
+          line(start: (0pt, 0pt), end: (165pt, 0pt),
+            stroke: 0.8pt + black))
 
-      // Axes
-      #place(top + left, dx: 35pt, dy: 10pt,
-        line(start: (0pt, 0pt), end: (0pt, 105pt),
-          stroke: 0.8pt + black))
+        // Y-axis ticks
+        #place(top + left, dx: 35pt, dy: 20pt,
+          line(start: (0pt, 0pt), end: (4pt, 0pt),
+            stroke: 0.7pt + black))
+        #place(top + left, dx: 12pt, dy: 16pt,
+          text(size: 8pt)[100])
 
-      #place(top + left, dx: 35pt, dy: 115pt,
-        line(start: (0pt, 0pt), end: (165pt, 0pt),
-          stroke: 0.8pt + black))
+        #place(top + left, dx: 35pt, dy: 67.5pt,
+          line(start: (0pt, 0pt), end: (4pt, 0pt),
+            stroke: 0.7pt + black))
+        #place(top + left, dx: 17pt, dy: 63.5pt,
+          text(size: 8pt)[50])
 
-      // Y-axis ticks
-      #place(top + left, dx: 35pt, dy: 20pt,
-        line(start: (0pt, 0pt), end: (4pt, 0pt),
-          stroke: 0.7pt + black))
-      #place(top + left, dx: 12pt, dy: 16pt,
-        text(size: 8pt)[100])
+        #place(top + left, dx: 25pt, dy: 111pt,
+          text(size: 8pt)[0])
 
-      #place(top + left, dx: 35pt, dy: 67.5pt,
-        line(start: (0pt, 0pt), end: (4pt, 0pt),
-          stroke: 0.7pt + black))
-      #place(top + left, dx: 17pt, dy: 63.5pt,
-        text(size: 8pt)[50])
+        // Bar 1: 2 units -> 23%
+        #place(top + left, dx: 48pt, dy: 93.15pt,
+          rect(width: 22pt, height: 21.85pt, fill: palettes.light.rule))
+        #place(top + left, dx: 53pt, dy: 82pt,
+          text(size: 8pt)[23])
+        #place(top + left, dx: 59pt, dy: 115pt,
+          line(start: (0pt, 0pt), end: (0pt, 4pt),
+            stroke: 0.7pt + black))
+        #place(top + left, dx: 56pt, dy: 121pt,
+          text(size: 8pt)[2])
 
-      #place(top + left, dx: 25pt, dy: 111pt,
-        text(size: 8pt)[0])
+        // Bar 2: 4 units -> 71%
+        #place(top + left, dx: 85pt, dy: 47.55pt,
+          rect(width: 22pt, height: 67.45pt, fill: palettes.light.rule))
+        #place(top + left, dx: 90pt, dy: 36pt,
+          text(size: 8pt)[71])
+        #place(top + left, dx: 96pt, dy: 115pt,
+          line(start: (0pt, 0pt), end: (0pt, 4pt),
+            stroke: 0.7pt + black))
+        #place(top + left, dx: 93pt, dy: 121pt,
+          text(size: 8pt)[4])
 
-      // Bar 1: 2 units -> 23%
-      #place(top + left, dx: 48pt, dy: 93.15pt,
-        rect(width: 22pt, height: 21.85pt, fill: palettes.light.rule))
-      #place(top + left, dx: 53pt, dy: 82pt,
-        text(fill: palettes.light.rule, size: 8pt)[23])
-      #place(top + left, dx: 59pt, dy: 115pt,
-        line(start: (0pt, 0pt), end: (0pt, 4pt),
-          stroke: 0.7pt + black))
-      #place(top + left, dx: 56pt, dy: 121pt,
-        text(size: 8pt)[2])
+        // Bar 3: 8 units -> 98%
+        #place(top + left, dx: 122pt, dy: 21.9pt,
+          rect(width: 22pt, height: 93.1pt, fill: palettes.light.rule))
+        #place(top + left, dx: 127pt, dy: 10pt,
+          text(size: 8pt)[98])
+        #place(top + left, dx: 133pt, dy: 115pt,
+          line(start: (0pt, 0pt), end: (0pt, 4pt),
+            stroke: 0.7pt + black))
+        #place(top + left, dx: 130pt, dy: 121pt,
+          text(size: 8pt)[8])
 
-      // Bar 2: 4 units -> 71%
-      #place(top + left, dx: 85pt, dy: 47.55pt,
-        rect(width: 22pt, height: 67.45pt, fill: palettes.light.rule))
-      #place(top + left, dx: 90pt, dy: 36pt,
-        text(fill: palettes.light.rule, size: 8pt)[71])
-      #place(top + left, dx: 96pt, dy: 115pt,
-        line(start: (0pt, 0pt), end: (0pt, 4pt),
-          stroke: 0.7pt + black))
-      #place(top + left, dx: 93pt, dy: 121pt,
-        text(size: 8pt)[4])
+        // Bar 4: 16 units -> 100%
+        #place(top + left, dx: 159pt, dy: 20pt,
+          rect(width: 22pt, height: 95pt, fill: palettes.light.rule))
+        #place(top + left, dx: 162pt, dy: 9pt,
+          text(size: 8pt)[100])
+        #place(top + left, dx: 170pt, dy: 115pt,
+          line(start: (0pt, 0pt), end: (0pt, 4pt),
+            stroke: 0.7pt + black))
+        #place(top + left, dx: 165pt, dy: 121pt,
+          text(size: 8pt)[16])
 
-      // Bar 3: 8 units -> 98%
-      #place(top + left, dx: 122pt, dy: 21.9pt,
-        rect(width: 22pt, height: 93.1pt, fill: palettes.light.rule))
-      #place(top + left, dx: 127pt, dy: 10pt,
-        text(fill: palettes.light.rule, size: 8pt)[98])
-      #place(top + left, dx: 133pt, dy: 115pt,
-        line(start: (0pt, 0pt), end: (0pt, 4pt),
-          stroke: 0.7pt + black))
-      #place(top + left, dx: 130pt, dy: 121pt,
-        text(size: 8pt)[8])
-
-      // Bar 4: 16 units -> 100%
-      #place(top + left, dx: 159pt, dy: 20pt,
-        rect(width: 22pt, height: 95pt, fill: palettes.light.rule))
-      #place(top + left, dx: 162pt, dy: 9pt,
-        text(fill: palettes.light.rule, size: 8pt)[100])
-      #place(top + left, dx: 170pt, dy: 115pt,
-        line(start: (0pt, 0pt), end: (0pt, 4pt),
-          stroke: 0.7pt + black))
-      #place(top + left, dx: 165pt, dy: 121pt,
-        text(size: 8pt)[16])
-
-      // X-axis label
-      #place(top + left, dx: 92pt, dy: 137pt,
-        text(size: 8pt)[Hidden units])
+        // X-axis label
+        #place(top + left, dx: 92pt, dy: 137pt,
+          text(size: 8pt)[Hidden units])
+      ]
     ]
   ]
 )
 
-  *Why does width help?*
+==== Why does width help?
 
-  With exactly the minimum capacity required (2 hidden units), training often gets stuck because one of the neurons can become a *dead ReLU neuron*.
+With exactly the minimum capacity required (2 hidden units), training often gets stuck because one of the neurons can become a *dead ReLU neuron*.
 
-  This happens when its pre-activation is negative for all four training examples. Since ReLU outputs zero and its gradient is also zero in this region, the neuron receives no gradient and cannot recover through ordinary gradient descent.
+This happens when its pre-activation is negative for all four training examples. Since ReLU outputs zero and its gradient is also zero in this region, the neuron receives no gradient and cannot recover through ordinary gradient descent.
 
-  Increasing the number of hidden units makes it easier to find a suitable configuration of weights and biases.
+Increasing the number of hidden units makes it easier to find a suitable configuration of weights and biases.
 
+==== Experimental conclusion
 
-  *Experimental conclusion*
+The success rate increases substantially with hidden-layer width:
 
-  The success rate increases substantially with hidden-layer width:
+#align(center)[
+  $
+    23% quad -> quad 71% quad -> quad 98% quad -> quad 100%
+  $
+]
 
-  #align(center)[
-    $23% quad -> quad 71% quad -> quad 98% quad -> quad 100%$
-  ]
-
-  A wider network provides additional optimization flexibility, even when a narrower network is already theoretically expressive enough to represent the target function.
-
+A wider network provides additional optimization flexibility, even when a narrower network is already theoretically expressive enough to represent the target function.
 
 == How a Hidden Neuron Works (Template Matching)
 
@@ -2492,7 +2355,7 @@ When trained on handwritten digits, first-layer neurons become specialized detec
   ]
 ]
 
-== Familiar Algorithm that uses dGradient Descent
+== Familiar Algorithm that uses Gradient Descent
 Training a neural network relies on the exact same optimization recipe used for linear models: we define a model architecture, select a cost function $J(bold(theta))$ to measure errors, and iteratively adjust the parameters in the opposite direction of the gradient:
 
 $ bold(theta) arrow.l bold(theta) - eta nabla_(bold(theta)) J $
@@ -2502,7 +2365,7 @@ However, introducing non-linear activation functions fundamentally changes the s
 - *Neural Networks (Non-Convex):* The loss surface contains multiple valleys (local minima). Gradient descent can easily get stuck in a suboptimal valley, meaning the quality of the final trained model depends heavily on the initial parameter values $bold(theta)$.
 
 #figure(
-  image("../images/2/10.png", width: 100%),
+  image("../images/2/10.png", width: 70%),
   caption: [While convex functions guarantee convergence to a single optimal point, non-convex functions present multiple traps where gradient descent can stall.]
 )
 
@@ -2560,7 +2423,7 @@ Selecting the size $m$ involves a trade-off between computational efficiency and
   - *Typical Values:* In practice, choosing $m$ between *$32$ and $512$* provides a good balance between fast convergence, hardware parallelization, and regularizing noise.
 
 #figure(
-  image("../images/2/11.png", width: 70%),
+  image("../images/2/11.png", width: 60%),
   caption: [The gradient estimation noise drops rapidly at first (from $m=1$ to $m=32$), then exhibits diminishing returns for larger mini-batch sizes.]
 )
 
