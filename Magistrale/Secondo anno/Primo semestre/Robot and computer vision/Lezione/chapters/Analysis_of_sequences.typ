@@ -98,18 +98,18 @@ It is now time to state the main problems of motion analysis. The analogies with
 suggest to begin by dividing the motion problem into two subproblems.
 
 #note[*Two Subproblems of Motion:*
-*Correspondence:* Which elements of a frame correspond to which elements of the next frame of the sequence?
-*Reconstruction:* Given a number of corresponding elements, and possibly knowledge of the camera’s intrinsic parameters, what can we say about the 3-D motion and structure of the observed world?
+
+- *Correspondence:* Which elements of a frame correspond to which elements of the next frame of the sequence?
+- *Reconstruction:* Given a number of corresponding elements, and possibly knowledge of the camera’s intrinsic parameters, what can we say about the 3-D motion and structure of the observed world?
 ]
 #note[*Main Differences between Motion and Stereo:*
-*Correspondence:* As image sequences are sampled temporally at usually high rates, the spatial differences (disparities) between consecutive frames are, on average, much smaller than those of typical stereo pairs.
-*Reconstruction:* Unlike stereo, in motion the relative 3-D displacement between the viewing camera and the scene is not necessarily caused by a single 3-D rigid transformation.
+- *Correspondence:* As image sequences are sampled temporally at usually high rates, the spatial differences (disparities) between consecutive frames are, on average, much smaller than those of typical stereo pairs.
+- *Reconstruction:* Unlike stereo, in motion the relative 3-D displacement between the viewing camera and the scene is not necessarily caused by a single 3-D rigid transformation.
 ]
 
 Regarding correspondence, the fact that motion sequences make many, closely
 sampled frames available for analysis is an advantage over the stereo case for at least two reasons:
-+ *Feature-based* approaches can be made more effective by tracking techniques, which exploit the past history of the features’ motion to predict disparities
-in the next frame.
++ *Feature-based* approaches can be made more effective by tracking techniques, which exploit the past history of the features’ motion to predict disparities in the next frame.
 + Due to the generally small spatial and temporal differences between consecutive frames, the correspondence problem can also be cast as the problem of estimating the apparent motion of the image brightness pattern, usually called *opticalflow* (see @8.3).
 
 #figure(
@@ -153,3 +153,198 @@ the matching problem and then determine the regions corresponding to the differe
 moving objects, or find the regions first, and then look for correspondences?
 
 == The motion field of Rigid objects
+#definition[Motion field][
+The motion field is the 2-D vector field of velocities of the image points, induced by the relative motion between the viewing camera and the observed scene. 
+]
+The motion field can be thought of as the projection of the 3-D velocity field 
+on the image plane (to visualize this vector field, imagine to project the 3-D velocity 
+vectors on the image). 
+
+We shall work in the camera reference frame, ignoring the image reference frame and the pixelization.
+
+#definition[Pixelization][
+Pixelization is the process of converting a continuous image into a discrete one, by sampling the image at a finite number of points, called pixels. Each pixel represents the average intensity of the image over a small area, and the collection of pixels forms a grid that approximates the original continuous image.
+]
+=== Basics
+
+We let $ bold(P)[X,Y,Z]^T $ be a 3-D point in the camera reference frame, and let $ bold(p)[x,y]^T $ be its projection on the image plane.
+
+The relative motion between $bold(P)$ and the camera can be then described as:
+$ bold(V) = -bold(T) - bold(omega) times bold(P) $
+
+where $bold(T)$ is the translational component of the mototion, and $bold(omega)$ is the angular velocity.
+
+As the motion is rigid, bold(T) and bold(omega) are constant for all points in the scene.
+
+In components, we have:
+$ V_x = -T_x - omega_y Z + omega_z Y $
+$ V_y = -T_y + omega_x Z - omega_z X $
+$ V_z = -T_z - omega_x Y + omega_y X $
+
+#definition[The basic equations of the Motion Field][
+
+Consider a 3D point $bold(P) = (X,Y,Z)^T$, whose projection onto the image plane is $bold(p) = (x,y)^T$.
+The projection center is in the origin and the optical axis is the Z-axis. 
+ Under the pinhole camera model, the perspective projection equations are:
+
+$ x = f X / Z, quad y = f Y / Z $
+To obtain the motion field, we differentiate the perspective projection equations with respect to time
+
+
+$
+  bold(v) = f (Z bold(V) - V_z bold(P) ) / Z^2
+  $
+]
+
+The 3D velocity of the point is defined as:
+
+$ bold(V) = (d bold(P)) / (d t) = (V_x, V_y, V_z)^T $
+
+ Since both the numerator and denominator depend on time, we apply the *quotient rule*:
+
+$ d/(d t) (X/Z) = (Z dot(X) - X dot(Z)) / Z^2 $
+
+For the horizontal image coordinate:
+
+$ 
+  v_x &= (d x) / (d t)= f d/(d t) (X/Z) = f (Z V_x - X V_z) / Z^2 = f ( Z V_x - X V_z) / Z^2
+$
+
+Similarly, for the vertical image coordinate:
+
+$
+  v_y &= (d y) / (d t) = f d/(d t) (Y/Z) = f (Z V_y - Y V_z) / Z^2 = f (Z V_y - Y V_z) / Z^2
+$
+
+Therefore, the two translational components of the motion field are:
+
+$
+  v_x = f (Z V_x - X V_z) / Z^2 \
+  v_y = f (Z V_y - Y V_z) / Z^2 
+  $
+
+and the two rotational components are:
+$
+  v_x^omega = (T_z x - T_x f) / Z - omega_y f + omega_z y + (omega_x x y ) / f - (omega_y x^2 ) / f \
+  v_y^omega =  (T_z y - T_y f) / Z - omega_x f + omega_z y + (omega_y x y ) / f - (omega_y y^2 ) / f \
+  $
+
+The equation shows that the image velocity depends on both the lateral motion of the 3D point and its motion along the optical axis. The term involving $V_z$ accounts for the change in apparent image position caused by variations in depth (perspective effect).
+
+Since the component of the motion field along the optical axis is always equal to 0, we 
+shall write: $ bold(v) = [u_x, v_y]^T $ instead of $ bold(v) = [v_x, v_y, 0] $
+
+#note[In the last two pairs of equations, the terms depending on the angular velocity, co, and depth, Z, are decoupled. 
+
+This discloses an important property of the motion field: the part of the motion field that 
+depends on angular velocity does not carry information on depth.]
+
+As we said before, stereo and motion pose similar computation problems, and one of these is correspondence. 
+
+Point displacements are represented by disparity maps in stereo, and by motion 
+fields in motion. 
+
+*Question:* An obvious question is, how similar are disparity maps and motion fields?
+
+  The key difference is that the motion field is a differential concept, stereo disparity is not. The motion field is based on velocity, and therefore on time derivatives: consecutive frames must be as close as possible to guarantee good discrete approximations of the continuous time derivatives. In stereo, there is no such constraint on the 
+  two images, and the disparities can take, in principle, any value. 
+
+#note[*Stereo Disparity Map and Motion Field*
+
+- The spatial displacements of corresponding points between the images of a stereo pair (forming 
+the stereo disparity map) are finite, and, in principle, unconstrained. 
+
+- The spatial displacements of corresponding points between consecutive frames of a motion 
+sequence (forming the motion field) are discrete approximations of time-varying derivatives, and 
+must therefore be suitably small. 
+
+The motion field coincides with the stereo disparity map only if spatial and temporal differences between frames are sufficiently small. ]
+
+=== Special Case: Pure Translation
+We now analyze the case in which the relative motion between the viewing camera and 
+the scene has no rotational component. The resulting motion field has a peculiar spatial 
+structure, and its analysis leads to concepts very useful in general.
+
+Since $omega = 0$:
+
+$
+  v_x = f (Z V_x - X V_z) / Z^2 \
+  v_y = f (Z V_y - Y V_z) / Z^2 
+$
+
+We first consider the general case in which $ T_z != 0 $
+Introducing a point 
+$ bold(p)_0 = [x_0, y_0]^T $
+such that:
+$ x_0 = f T_x/T_z \ $
+$ y_0 = f T_y/T_z $
+
+become: 
+$
+  v_x =(x-x_0) T_z/Z \
+  v_y = (y-y_0) T_z/Z 
+$
+thus the motion field of a pure translation is radial: It consists of 
+vectors radiating from a common origin, the point $bold(p_0)$, which is therefore the vanishing 
+point of the translation direction.
+
+In particular, the sign of the translational velocity along the optical axis, $T_z$, determines the direction of the motion field vectors:
+
+- If $T_z < 0$, the vectors point *away from* $bold(p)_0$. This point is called the *Focus of Expansion (FOE)*, since the image points appear to move outwards from it @8.4(a).
+- If $T_z > 0$, the vectors point *towards* $bold(p)_0$. This point is called the *Focus of Contraction (FOC)*, since the image points appear to converge towards it @8.4(b).
+
+#figure(
+  image("../images/4/8.4.png", width: 80%),
+  caption: "The three types of motion field generated by translational motion. The filled square 
+marks the instantaneous epipole."
+)<8.4>
+
+Furthermore, the magnitude of the motion field vector $bold(v)=bold(v)(bold(p))$ depends on the distance from the focus of expansion or contraction and on the depth of the corresponding 3D point:
+
+$
+|bold(v)(bold(p))| prop (|bold(p)-bold(p)_0|)/Z
+$
+
+Therefore:
+
+- The farther the image point $bold(p)$ is from $bold(p)_0$, the larger its apparent image velocity.
+- The greater the depth $Z$ of the corresponding 3D point, the smaller its apparent image velocity.
+
+This means that nearby points exhibit larger image displacements than distant points, even when they have the same 3D translational velocity.
+
+The point $bold(p)_0$ retains its significance even when the 3D motion includes a rotational component. Although rotation modifies the motion field, the focus associated with translation still provides important geometric information.
+
+
+If the translational velocity along the optical axis vanishes, i.e. $T_z = 0$, the equations of the motion field simplify to:
+
+$
+v_x = -f T_x / Z, quad
+v_y = -f T_y / Z
+$
+
+In this special case, all motion field vectors are *parallel* @8.4 (c), since their direction depends only on the translational velocity components $T_x$ and $T_y$, and not on the image position. Their magnitudes are still inversely proportional to the depth $Z$ of the corresponding 3D points.
+
+==== Geometric interpretation in homogeneous coordinates
+
+Using homogeneous coordinates, there is no need to distinguish between the cases $T_z != 0$ and $T_z = 0$. For any translation vector $bold(T)$, including the case $T_z = 0$, the point $bold(p)_0$ represents the *vanishing point* of the direction of translation.
+
+The 3D line passing through the camera's center of projection and the vanishing point $bold(p)_0$ is parallel to the translation vector $bold(T)$. When $T_z = 0$, the vanishing point lies at infinity in the direction of translation, which explains why all motion field vectors are parallel.
+
+==== Pure Translation: Properties of the Motion Field
+
+The main properties of the motion field generated by a purely translational 3D motion can be summarized as follows:
+
++ *Radial or parallel motion field:*
+  - If $T_z != 0$, the motion field is radial: all vectors point towards or away from a single point $bold(p)_0$, determined by the translation direction.
+  - If $T_z = 0$, the motion field is parallel.
+
++ *Magnitude of motion vectors:*
+  The length of each motion field vector is inversely proportional to the depth $Z$ of the corresponding 3D point. When $T_z != 0$, it is also inversely proportional to the distance between the image point $bold(p)$ and $bold(p)_0$.
+
++ *Vanishing point:*
+  The point $bold(p)_0$ is the vanishing point of the 3D translation direction.
+
++ *Geometric interpretation:*
+  The point $bold(p)_0$ is the intersection of the image plane with the ray passing through the camera center and parallel to the translation vector. If the translation direction is parallel to the image plane, this intersection is a point at infinity.
+
+=== The notion of Optical Flow
