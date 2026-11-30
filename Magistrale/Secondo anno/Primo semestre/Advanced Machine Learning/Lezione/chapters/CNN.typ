@@ -126,7 +126,393 @@ Regardless of the architecture, neural networks generally rely on *Backpropagati
   image("../images/4/8.png", width: 80%),
 )
 
-==  Image filtering and Convolution
+
+== Image Filtering and Convolution
+
+Image filtering is a fundamental operation in image processing. It modifies an image by combining information from neighboring pixels. Depending on the filter, this operation can reduce noise, smooth variations, preserve edges or extract relevant visual structures.
+
+Convolution applies a small matrix, called a *kernel* or *filter*, to local image regions. The kernel slides across the image, multiplying each coefficient by the corresponding pixel value and summing the products to obtain the output pixel.
+
+$
+I_"out"(x,y) =
+sum_(i=-a)^a sum_(j=-b)^b
+K(i,j) I(x-i,y-j)
+$
+
+=== How Convolution Works
+
+The following example illustrates a 3 × 3 kernel applied to an image region.
+
+#let pixel(v) = box(
+  width: 18pt,
+  height: 18pt,
+  fill: rgb(v,v,v),
+  stroke: 0.5pt + white
+)
+
+#let matrix(values) = table(
+  columns: 3,
+  align: center,
+  inset: 7pt,
+  stroke: 0.5pt + gray,
+  ..values.map(v => [#v])
+)
+
+#let image-pixels = (
+  35, 50, 80, 110, 150,
+  45, 70, 120, 160, 190,
+  60, 90, 140, 180, 210,
+  75, 110, 160, 200, 230,
+  90, 130, 180, 220, 245
+)
+
+#figure(
+  grid(
+    columns: 5,
+    gutter: 2pt,
+    ..image-pixels.map(v => pixel(v))
+  ),
+  caption: [A grayscale image represented as a grid of pixels.]
+)
+
+The kernel is applied to a local 3 × 3 neighborhood:
+
+#align(center)[
+  #grid(
+    columns: (1fr, auto, 1fr),
+    gutter: 18pt,
+    align: center,
+    [
+      *Image region*
+      #matrix((50, 80, 110, 70, 120, 160, 90, 140, 180))
+    ],
+    $times$,
+    [
+      *Kernel*
+      #matrix((1, 0, -1, 1, 0, -1, 1, 0, -1))
+    ]
+  )
+]
+
+Each pair of corresponding values is multiplied. The products are then summed to produce one output value:
+
+$
+  (50 dot 1) + (80 dot 0) + (110 dot -1) +
+  (70 dot 1) + (120 dot 0) + (160 dot -1) +
+  (90 dot 1) + (140 dot 0) + (180 dot -1)
+  = -240
+$
+
+The kernel moves to the next position and the process is repeated until the entire image has been processed.
+
+=== Smoothing Filters
+
+Smoothing filters reduce rapid variations in intensity, which are often caused by noise. They are commonly used as a preprocessing step before feature extraction, segmentation and edge detection.
+
+==== Mean Filter
+
+The mean filter replaces each pixel with the arithmetic average of the values in its local neighborhood.
+
+$
+K_"mean" = 1/9 mat(
+  1, 1, 1;
+  1, 1, 1;
+  1, 1, 1
+)
+$
+
+All pixels contribute equally to the result. This reduces random noise but also blurs edges and fine details.
+
+==== Median Filter
+
+The median filter is a nonlinear operation that replaces the central pixel with the median of the neighboring intensity values.
+
+For example, consider the following neighborhood:
+
+$
+mat(
+  10, 12, 11;
+  13, 255, 14;
+  12, 15, 11
+)
+$
+
+After sorting the values, the median is 12. Therefore, the central value 255 is replaced by 12.
+
+This makes the median filter particularly effective against *salt-and-pepper noise*, while generally preserving edges better than the mean filter.
+
+==== Gaussian Filter
+
+The Gaussian filter computes a weighted average in which pixels closer to the center have greater influence.
+
+A common 3 × 3 approximation is:
+
+$
+K_"Gaussian" = 1/16 mat(
+  1, 2, 1;
+  2, 4, 2;
+  1, 2, 1
+)
+$
+
+The Gaussian distribution produces a smooth blur and reduces high-frequency noise. It is also frequently applied before edge detection to avoid detecting noise as edges.
+
+==== Bilateral Filter
+
+The bilateral filter is a nonlinear smoothing technique that considers both spatial distance and intensity similarity.
+
+Unlike the Gaussian filter, it does not simply average all nearby pixels. Pixels that are spatially close and have similar intensities receive higher weights.
+
+$
+w(i,j) =
+exp(-((i^2+j^2)/(2 sigma_s^2)))
+exp(-((I(i,j)-I(0,0))^2)/(2 sigma_r^2))
+$
+
+The spatial parameter controls neighborhood influence, while the range parameter controls sensitivity to intensity differences.
+
+This allows the bilateral filter to reduce noise while preserving important edges, although it is computationally more expensive.
+
+=== Edge Detection: Prewitt and Sobel
+
+Edge detection identifies locations where image intensity changes significantly. These changes often correspond to object boundaries, contours and structural details.
+
+The image gradient can be estimated using horizontal and vertical derivative filters:
+
+$
+G = sqrt(G_x^2 + G_y^2)
+$
+
+==== Prewitt Filter
+
+The Prewitt operator estimates intensity derivatives using two directional kernels.
+
+$
+K_x = mat(
+  -1, 0, 1;
+  -1, 0, 1;
+  -1, 0, 1
+)
+quad
+K_y = mat(
+  1, 1, 1;
+  0, 0, 0;
+  -1, -1, -1
+)
+$
+
+The horizontal and vertical responses highlight edges in different orientations. Combining them produces an edge magnitude image.
+
+==== Sobel Filter
+
+The Sobel operator also estimates image gradients, but assigns greater weight to the central row or column.
+
+$
+K_x = mat(
+  -1, 0, 1;
+  -2, 0, 2;
+  -1, 0, 1
+)
+quad
+K_y = mat(
+  1, 2, 1;
+  0, 0, 0;
+  -1, -2, -1
+)
+$
+
+This weighting introduces a small amount of smoothing and makes Sobel more robust to noise than the basic Prewitt operator in many situations.
+
+=== Gabor Filters
+
+Gabor filters are used to detect oriented structures and textures. They combine a sinusoidal wave with a Gaussian envelope.
+
+$
+G(x,y) =
+exp(-((x'^2 + gamma^2 y'^2)/(2 sigma^2)))
+cos(2 pi x'/lambda + phi)
+$
+
+where the rotated coordinates are:
+
+$
+x' = x cos(theta) + y sin(theta)
+$
+$
+y' = -x sin(theta) + y cos(theta)
+$
+
+The parameters control the orientation, wavelength, phase and spatial extent of the filter.
+
+Unlike Prewitt and Sobel, Gabor filters are selective for both orientation and spatial frequency. They are useful for texture analysis, pattern recognition and visual feature extraction.
+
+=== Comparison of Filtering Operations
+
+#table(
+  columns: (1fr, 2fr, 2fr),
+  align: left,
+  inset: 6pt,
+  stroke: none,
+  table.hline(stroke: 0.5pt + palettes.light.def),
+  table.header(
+    [*Filter*],
+    [*Main purpose*],
+    [*Typical result*]
+  ),
+  table.hline(stroke: 0.5pt + palettes.light.def),
+  [Mean], [Noise reduction], [Smoothing with edge blurring],
+  [Median], [Impulse noise removal], [Cleaner image with preserved edges],
+  [Gaussian], [Noise reduction], [Smooth and blurred image],
+  [Bilateral], [Edge-preserving smoothing], [Noise reduction with sharp boundaries],
+  [Prewitt], [Gradient estimation], [Directional edge maps],
+  [Sobel], [Gradient estimation], [Stronger directional edge responses],
+  [Gabor], [Texture analysis], [Orientation-selective responses],
+  table.hline(stroke: 0.5pt + palettes.light.def)
+)
+
+
+=== Step-by-Step Convolution
+
+Consider a 5 × 5 grayscale image and a 3 × 3 Sobel kernel. The kernel moves across the image from left to right and from top to bottom.
+
+At each position, the corresponding image values are multiplied by the kernel coefficients and summed to produce one output pixel.
+
+#let pixels = (
+  10, 20, 40, 80, 100,
+  20, 50, 80, 90, 130,
+  30, 60, 100, 140, 180,
+  50, 70, 110, 170, 220,
+  60, 90, 150, 200, 255,
+)
+
+#let results = (
+  160, 170, 190,
+  210, 250, 265,
+  220, 290, 295,
+)
+
+#let kernel = (
+  -1, 0, 1,
+  -1, 0, 1,
+  -1, 0, 1,
+)
+
+#let image-grid(r, c) = grid(
+  columns: 5,
+  gutter: 1pt,
+  ..range(25).map(i => {
+    let y = calc.floor(i / 5)
+    let x = i - y * 5
+    let v = pixels.at(i)
+    let highlighted = y >= r and y < r + 3 and x >= c and x < c + 3
+    box(
+      width: 17pt,
+      height: 17pt,
+      fill: if highlighted { rgb(255, 190, 160) } else { rgb(v, v, v) },
+      stroke: 0.6pt + if highlighted { red } else { gray },
+      text(size: 6pt, fill: if v > 150 { white } else { black })[ #v ]
+    )
+  })
+)
+
+#let kernel-grid = grid(
+  columns: 3,
+  gutter: 1pt,
+  ..kernel.map(v => box(
+    width: 17pt,
+    height: 17pt,
+    fill: rgb(235, 225, 250),
+    stroke: 0.5pt + purple,
+    text(size: 8pt)[#v]
+  ))
+)
+
+#let output-grid(n) = grid(
+  columns: 3,
+  gutter: 1pt,
+  ..range(9).map(i => {
+    box(
+      width: 17pt,
+      height: 17pt,
+      fill: if i < n { rgb(190, 220, 255) } else { rgb(245, 245, 245) },
+      stroke: 0.5pt + gray,
+      if i < n {
+        text(size: 7pt, weight: "bold")[#results.at(i)]
+      } else {
+        text(size: 7pt, fill: gray)[·]
+      }
+    )
+  })
+)
+
+#let convolution-stage(n, r, c) = block(
+  stroke: 0.7pt + rgb(190, 175, 220),
+  radius: 4pt,
+  inset: 7pt,
+  breakable: false,
+)[
+  #align(center)[
+    #text(weight: "bold", fill: rgb(90, 55, 140))[Convolution — Step #n]
+  ]
+
+  #v(5pt)
+
+  #align(center)[
+    #grid(
+      columns: 3,
+      gutter: 5pt,
+      align: center,
+      [
+        #text(size: 7pt, weight: "bold")[Image]
+        #v(3pt)
+        #image-grid(r, c)
+      ],
+      [
+        #text(size: 7pt, weight: "bold")[Kernel]
+        #v(3pt)
+        #kernel-grid
+      ],
+      [
+        #text(size: 7pt, weight: "bold")[Output]
+        #v(3pt)
+        #output-grid(n)
+      ]
+    )
+  ]
+
+  #v(5pt)
+
+  #text(size: 7pt, fill: gray)[
+    Window position: row #(r + 1), column #(c + 1).
+    #if n == 9 [
+      Final convolution output.
+    ] else [
+      #n of 9 output pixels computed.
+    ]
+  ]
+]
+
+#grid(
+  columns: 3,
+  gutter: 6pt,
+  convolution-stage(1, 0, 0),
+  convolution-stage(2, 0, 1),
+  convolution-stage(3, 0, 2),
+  convolution-stage(4, 1, 0),
+  convolution-stage(5, 1, 1),
+  convolution-stage(6, 1, 2),
+  convolution-stage(7, 2, 0),
+  convolution-stage(8, 2, 1),
+  convolution-stage(9, 2, 2),
+)
+
+#align(center)[
+  #text(size: 8pt, style: "italic", fill: gray)[
+    The highlighted 3 × 3 window moves across the input image,
+    progressively constructing the output feature map.
+  ]
+]
+
 
 
 == Convolutional Neural Networks (CNNs)
