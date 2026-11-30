@@ -175,7 +175,8 @@ The following example illustrates a 3 × 3 kernel applied to an image region.
   caption: [A grayscale image represented as a grid of pixels.]
 )
 
-The kernel is applied to a local 3 × 3 neighborhood:
+
+The kernel is applied to a local 3 × 3 neighborhood centered on the pixel (x,y) reached at the current iteration. At each position, the corresponding image values are multiplied by the kernel coefficients and summed to compute the output value for that pixel:
 
 #align(center)[
   #grid(
@@ -186,7 +187,7 @@ The kernel is applied to a local 3 × 3 neighborhood:
       *Image region*
       #matrix((50, 80, 110, 70, 120, 160, 90, 140, 180))
     ],
-    $times$,
+    $\ \ \ \ \ \ times$,
     [
       *Kernel*
       #matrix((1, 0, -1, 1, 0, -1, 1, 0, -1))
@@ -197,11 +198,13 @@ The kernel is applied to a local 3 × 3 neighborhood:
 Each pair of corresponding values is multiplied. The products are then summed to produce one output value:
 
 $
-  (50 dot 1) + (80 dot 0) + (110 dot -1) +
-  (70 dot 1) + (120 dot 0) + (160 dot -1) +
-  (90 dot 1) + (140 dot 0) + (180 dot -1)
-  = -240
+  (50 dot 1) + (80 dot 0) + (110 dot -1) + \
+  (70 dot 1) + (120 dot 0) + (160 dot -1) + \
+  (90 dot 1) + (140 dot 0) + (180 dot -1) \ 
+  = \ -240
 $
+
+The output pixel value is then assigned to the corresponding position in the output image.
 
 The kernel moves to the next position and the process is repeated until the entire image has been processed.
 
@@ -214,7 +217,7 @@ Smoothing filters reduce rapid variations in intensity, which are often caused b
 The mean filter replaces each pixel with the arithmetic average of the values in its local neighborhood.
 
 $
-K_"mean" = 1/9 mat(
+K_"mean" = 1/9 mat(delim: "[",
   1, 1, 1;
   1, 1, 1;
   1, 1, 1
@@ -223,6 +226,10 @@ $
 
 All pixels contribute equally to the result. This reduces random noise but also blurs edges and fine details.
 
+#figure(
+  image("../images/4/10.png", width: 100%)
+)
+
 ==== Median Filter
 
 The median filter is a nonlinear operation that replaces the central pixel with the median of the neighboring intensity values.
@@ -230,7 +237,7 @@ The median filter is a nonlinear operation that replaces the central pixel with 
 For example, consider the following neighborhood:
 
 $
-mat(
+mat(delim: "[",
   10, 12, 11;
   13, 255, 14;
   12, 15, 11
@@ -239,7 +246,11 @@ $
 
 After sorting the values, the median is 12. Therefore, the central value 255 is replaced by 12.
 
-This makes the median filter particularly effective against *salt-and-pepper noise*, while generally preserving edges better than the mean filter.
+This makes the median filter particularly effective against *salt-and-pepper noise*, in which white and black pixels appear randomly throughout the image, those values are sorted at the start and at the end of the median vector, and thus do not affect the median value. This allows the median filter to preserve edges better than the mean filter.
+
+#figure(
+  image("../images/4/11.png", width: 80%)
+)
 
 ==== Gaussian Filter
 
@@ -248,12 +259,16 @@ The Gaussian filter computes a weighted average in which pixels closer to the ce
 A common 3 × 3 approximation is:
 
 $
-K_"Gaussian" = 1/16 mat(
+K_"Gaussian" = 1/16 mat(delim: "[",
   1, 2, 1;
   2, 4, 2;
   1, 2, 1
 )
 $
+
+#figure(
+  image("../images/4/12.png", width: 70%)
+)
 
 The Gaussian distribution produces a smooth blur and reduces high-frequency noise. It is also frequently applied before edge detection to avoid detecting noise as edges.
 
@@ -271,6 +286,11 @@ $
 
 The spatial parameter controls neighborhood influence, while the range parameter controls sensitivity to intensity differences.
 
+#figure(
+  image("../images/4/13.png", width: 100%)
+)
+
+
 This allows the bilateral filter to reduce noise while preserving important edges, although it is computationally more expensive.
 
 === Edge Detection: Prewitt and Sobel
@@ -283,18 +303,20 @@ $
 G = sqrt(G_x^2 + G_y^2)
 $
 
+So, we are able to reppresent derivatives in form of matrices, and thus in form of filters.
+
 ==== Prewitt Filter
 
 The Prewitt operator estimates intensity derivatives using two directional kernels.
 
 $
-K_x = mat(
+K_x = mat(delim: "[",
   -1, 0, 1;
   -1, 0, 1;
   -1, 0, 1
 )
 quad
-K_y = mat(
+K_y = mat(delim: "[",
   1, 1, 1;
   0, 0, 0;
   -1, -1, -1
@@ -308,18 +330,23 @@ The horizontal and vertical responses highlight edges in different orientations.
 The Sobel operator also estimates image gradients, but assigns greater weight to the central row or column.
 
 $
-K_x = mat(
+K_x = mat(delim: "[",
   -1, 0, 1;
   -2, 0, 2;
   -1, 0, 1
 )
 quad
-K_y = mat(
+K_y = mat(delim: "[",
   1, 2, 1;
   0, 0, 0;
   -1, -2, -1
 )
 $
+
+#figure(
+  image("../images/4/14.png", width: 80%)
+)
+
 
 This weighting introduces a small amount of smoothing and makes Sobel more robust to noise than the basic Prewitt operator in many situations.
 
@@ -332,17 +359,6 @@ G(x,y) =
 exp(-((x'^2 + gamma^2 y'^2)/(2 sigma^2)))
 cos(2 pi x'/lambda + phi)
 $
-
-where the rotated coordinates are:
-
-$
-x' = x cos(theta) + y sin(theta)
-$
-$
-y' = -x sin(theta) + y cos(theta)
-$
-
-The parameters control the orientation, wavelength, phase and spatial extent of the filter.
 
 Unlike Prewitt and Sobel, Gabor filters are selective for both orientation and spatial frequency. They are useful for texture analysis, pattern recognition and visual feature extraction.
 
@@ -391,6 +407,14 @@ At each position, the corresponding image values are multiplied by the kernel co
   220, 290, 295,
 )
 
+#let pixels_new = (
+  10, 20, 40, 80, 100,
+  20, 160, 170, 190, 130,
+  30, 210, 250, 255, 180,
+  50, 220, 255, 255, 220,
+  60, 90, 150, 200, 255,
+)
+
 #let kernel = (
   -1, 0, 1,
   -1, 0, 1,
@@ -399,7 +423,8 @@ At each position, the corresponding image values are multiplied by the kernel co
 
 #let image-grid(r, c) = grid(
   columns: 5,
-  gutter: 1pt,
+  gutter: 1.15pt, 
+  align: center + horizon,
   ..range(25).map(i => {
     let y = calc.floor(i / 5)
     let x = i - y * 5
@@ -408,9 +433,9 @@ At each position, the corresponding image values are multiplied by the kernel co
     box(
       width: 17pt,
       height: 17pt,
-      fill: if highlighted { rgb(255, 190, 160) } else { rgb(v, v, v) },
-      stroke: 0.6pt + if highlighted { red } else { gray },
-      text(size: 6pt, fill: if v > 150 { white } else { black })[ #v ]
+      fill:  rgb(v, v, v) ,
+      stroke: 1pt + if highlighted { red } else { gray },
+      text(weight: "bold", size: 8pt, fill: if v < 150 { white } else { black })[#v]
     )
   })
 )
@@ -418,18 +443,20 @@ At each position, the corresponding image values are multiplied by the kernel co
 #let kernel-grid = grid(
   columns: 3,
   gutter: 1pt,
+  align: center + horizon,
   ..kernel.map(v => box(
     width: 17pt,
     height: 17pt,
     fill: rgb(235, 225, 250),
     stroke: 0.5pt + purple,
-    text(size: 8pt)[#v]
+    text(weight: "bold", size: 8pt)[#v]
   ))
 )
 
 #let output-grid(n) = grid(
   columns: 3,
   gutter: 1pt,
+  align: center + horizon,
   ..range(9).map(i => {
     box(
       width: 17pt,
@@ -493,8 +520,9 @@ At each position, the corresponding image values are multiplied by the kernel co
 ]
 
 #grid(
-  columns: 3,
+  columns: 2,
   gutter: 6pt,
+
   convolution-stage(1, 0, 0),
   convolution-stage(2, 0, 1),
   convolution-stage(3, 0, 2),
@@ -504,6 +532,78 @@ At each position, the corresponding image values are multiplied by the kernel co
   convolution-stage(7, 2, 0),
   convolution-stage(8, 2, 1),
   convolution-stage(9, 2, 2),
+
+  // Final result
+  block(
+    stroke: 0.7pt + rgb(190, 175, 220),
+    radius: 4pt,
+    inset: 7pt,
+    breakable: false,
+  )[
+    #align(center)[
+      #text(weight: "bold", fill: rgb(90, 55, 140))[
+        Final result
+      ]
+    ]
+
+    #align(center)[
+      #grid(
+        columns: 3,
+        gutter: 12pt,
+        align: center + horizon,
+        [
+          *Input image*
+          #v(4pt)
+          #grid(
+            columns: 5,
+            gutter: 1pt,
+            ..pixels.map(v => box(
+              width: 17pt,
+              height: 17pt,
+              fill: rgb(v, v, v),
+              stroke: 0.5pt + gray,
+              text(
+                weight: "bold",
+                size: 8pt,
+                fill: if v < 127 { white } else { black },
+              )[#v]
+            ))
+          )
+        ],
+
+        align(center)[
+          #text(size: 20pt, weight: "bold")[→]
+        ],
+
+        [
+          *Output image*
+          #v(4pt)
+          #grid(
+            columns: 5,
+            gutter: 1pt,
+            ..pixels_new.map(v => box(
+              width: 17pt,
+              height: 17pt,
+              fill: rgb(v, v, v),
+              stroke: 0.5pt + gray,
+              text(
+                weight: "bold",
+                size: 8pt,
+                fill: if v < 127 { white } else { black },
+              )[#v]
+            ))
+          )
+        ]
+      )
+    ]
+
+    #v(5pt)
+    #align(center)[
+      #text(size: 7pt, fill: gray, style: "italic")[
+        Original image → Convolution output
+      ]
+    ]
+  ],
 )
 
 #align(center)[
@@ -513,7 +613,21 @@ At each position, the corresponding image values are multiplied by the kernel co
   ]
 ]
 
+#note[
+  For a color image, convolution is applied independently to each color channel (R, G, and B), producing three separate output feature maps.
+]
+#note[
+  Values lower than 0 or higher than 255 are clipped to the range [0, 255] to ensure valid pixel intensities.
+]
 
+#note[
+  We only considered pixel that actually had a real 3 × 3 neighborhood. The pixels on the border of the image do not have a complete neighborhood, so they are not processed in this example. 
+  
+  In practice, various padding techniques can be used to handle border pixels:
+  - Zero padding: Add a border of zeros around the image, allowing the kernel to be applied to edge pixels.
+  - Replication padding: Extend the edge pixel values outward, replicating the border pixels.
+  - Reflection padding: Mirror the pixel values at the edges, creating a reflected border.
+]
 
 == Convolutional Neural Networks (CNNs)
 
