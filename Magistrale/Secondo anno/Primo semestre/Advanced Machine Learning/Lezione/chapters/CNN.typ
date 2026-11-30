@@ -1,5 +1,5 @@
 #import "@preview/scholia:0.1.0": *
-#import "@preview/cetz:0.5.3"
+#import "@preview/cetz:0.4.2"
 
 
 = Convolutional Neural Networks
@@ -647,8 +647,7 @@ This hierarchical feature extraction allows CNNs to recognize objects and patter
 )
 
 
-
-=== Local Connectivity and Weight Sharing
+=== Local Connectivity
 
 #let typst-rotate = rotate
 
@@ -668,9 +667,7 @@ This hierarchical feature extraction allows CNNs to recognize objects and patter
 }
 
 
-Unlike fully connected neural networks, where each neuron is connected to every input element, CNNs exploit two fundamental properties: *local connectivity* and *weight sharing*. These properties allow the network to reduce the number of trainable parameters while preserving the spatial structure of images.
-
-==== Local Connectivity
+  Unlike fully connected neural networks, where each neuron is connected to every input element, CNNs exploit two fundamental properties: *local connectivity* and *weight sharing*. These properties allow the network to reduce the number of trainable parameters while preserving the spatial structure of images.
 
 In a CNN, each neuron is connected only to a small local region of the input, called its *receptive field*. Instead of processing the entire image at once, each neuron focuses on a limited neighborhood of pixels.
 
@@ -766,7 +763,7 @@ This differs from a fully connected architecture, where every neuron in a layer 
   caption: [Comparison between dense connectivity (Before) and spatial local connectivity (Now).]
 )]
 
-==== Depth Dimension and Feature Maps
+=== Depth Dimension and Feature Maps
 
 At a given spatial position, multiple neurons can be connected to the same local input region while learning different filters. Although they receive information from the same receptive field, each neuron has its own weights and can therefore detect a different visual pattern.
 
@@ -860,7 +857,7 @@ $28 times 28 times 5$
 
 The output depth therefore corresponds to the number of filters applied to the input.
 ]
-==== Weight Sharing
+=== Weight Sharing
 
 A second fundamental property of CNNs is *weight sharing*: the same filter parameters are reused across all spatial positions of the input.
 
@@ -924,4 +921,1028 @@ It is important to distinguish *translation equivariance* from *translation inva
 
 Together, local connectivity and weight sharing allow CNNs to efficiently extract spatial features while preserving the spatial organization of visual information.
 
-== Overall CNN architecture
+== CNN Architecture
+
+A Convolutional Neural Network (CNN) is organized as a sequence of *feed-forward feature extraction stages*. Each stage transforms the feature maps produced by the previous one into a new representation, progressively extracting more complex visual information.
+
+A typical CNN consists of the following fundamental building blocks:
+
+- *Convolutional layers:* apply learnable 3D linear filters to extract local patterns and generate feature maps.
+- *Activation functions:* introduce element-wise non-linearity (gating functions), allowing the network to learn complex relationships between input features.
+- *Spatial pooling layers:* subsample and reduce the spatial dimensions of feature maps while retaining the most relevant information.
+- *Normalization layers:* regulate activation values (such as contrast normalization) to improve the stability, invariance, and behavior of the network during training.
+- *Fully connected layers:* combine the extracted features to perform the final classification (though modern architectures often replace them with global pooling).
+
+#figure(
+  cetz.canvas({
+    import cetz.draw: *
+    set-style(stroke: 0.8pt + black)
+
+    let draw-slab(x, y, w: 1.2, h: 0.2, d: 0.4, label: "") = {
+      // Top face
+      line((x, y + h), (x + d, y + h + d), (x + w + d, y + h + d), (x + w, y + h), close: true, fill: rgb("#f0f4f8"))
+      // Front face
+      rect((x, y), (x + w, y + h), fill: white)
+      // Right face
+      line((x + w, y), (x + w + d, y + d), (x + w + d, y + h + d), (x + w, y + h), close: true, fill: rgb("#dce6f1"))
+      if label != "" {
+        content((x + w/2 + d/2, y + h + d + 0.3), text(size: 9pt)[#label])
+      }
+    }
+
+    // 1. Linear Convolution
+    group(name: "conv", {
+      content((2.3, 4.3), text(weight: "bold", size: 9pt)[Linear convolution])
+      draw-slab(0, 2.8, label: $x$)
+      line((1.7, 3.2), (2.3, 3.2), mark: (end: ">"))
+      rect((2.3, 2.7), (3.5, 3.7), fill: rgb("#eef5fc"), stroke: rgb("#2b579a"))
+      content((2.9, 3.2), text(size: 8.5pt)[$(F, b)$])
+      line((3.5, 3.2), (4.1, 3.2), mark: (end: ">"))
+      content((4.9, 3.55), text(size: 8.5pt)[$y = F * x + b$])
+      draw-slab(4.2, 2.8)
+    })
+
+    // 2. Spatial Pooling
+    group(name: "pool", {
+      content((9.1, 4.3), text(weight: "bold", size: 9pt)[Spatial pooling])
+      draw-slab(7.0, 2.8, label: $x$)
+      line((8.7, 3.2), (9.3, 3.2), mark: (end: ">"))
+      rect((9.3, 2.7), (10.5, 3.7), fill: rgb("#eef5fc"), stroke: rgb("#2b579a"))
+      // Down arrow inside box
+      line((9.9, 3.45), (9.9, 2.95), stroke: (paint: rgb("#2b579a"), thickness: 2pt), mark: (end: ">"))
+      line((10.5, 3.2), (11.1, 3.2), mark: (end: ">"))
+      draw-slab(11.2, 2.85, w: 0.7, h: 0.15, d: 0.25, label: $y$)
+    })
+
+    // 3. Normalization
+    group(name: "norm", {
+      content((2.3, 1.8), text(weight: "bold", size: 9pt)[Normalization])
+      draw-slab(0, 0.3, label: $x$)
+      // Channel pillar on x
+      rect((0.6, 0.55), (0.72, 0.8), fill: rgb("#2b579a"))
+      line((1.7, 0.7), (2.3, 0.7), mark: (end: ">"))
+      rect((2.3, 0.2), (3.5, 1.2), fill: rgb("#eef5fc"), stroke: rgb("#2b579a"))
+      content((2.9, 0.7), text(size: 8.5pt)[LRN / BN])
+      line((3.5, 0.7), (4.1, 0.7), mark: (end: ">"))
+      draw-slab(4.2, 0.3, label: $y$)
+      // Channel pillar on y
+      rect((4.8, 0.55), (4.92, 0.8), fill: rgb("#2b579a"))
+      
+      // Bar charts below
+      line((0.66, 0.5), (1.3, -0.2), stroke: (paint: red, thickness: 0.6pt), mark: (end: ">"))
+      for (i, w) in (0.3, 0.7, 0.4, 0.55, 0.25).enumerate() {
+        rect((1.3, -0.15 - i*0.14), (1.3 + w, -0.23 - i*0.14), fill: rgb("#2b579a"), stroke: none)
+      }
+      for (i, w) in (0.25, 0.5, 0.32, 0.42, 0.2).enumerate() {
+        rect((3.3, -0.15 - i*0.14), (3.3 + w, -0.23 - i*0.14), fill: rgb("#2b579a"), stroke: none)
+      }
+      line((3.9, -0.4), (4.8, 0.5), stroke: (paint: red, thickness: 0.6pt), mark: (end: ">"))
+    })
+
+    // 4. Activation Functions
+    group(name: "act", {
+      content((9.5, 1.8), text(weight: "bold", size: 9pt)[Activation functions])
+      content((7.8, 0.7), text(size: 9pt)[$x$])
+      line((8.1, 0.7), (8.9, 0.7), mark: (end: ">"))
+      rect((8.9, 0.2), (10.1, 1.2), fill: rgb("#eef5fc"), stroke: rgb("#2b579a"))
+      // ReLU plot inside box
+      line((9.1, 0.55), (9.9, 0.55), stroke: (paint: rgb("#2b579a"), thickness: 0.6pt), mark: (end: ">"))
+      line((9.5, 0.35), (9.5, 1.05), stroke: (paint: rgb("#2b579a"), thickness: 0.6pt), mark: (end: ">"))
+      line((9.15, 0.55), (9.5, 0.55), (9.85, 0.95), stroke: (paint: black, thickness: 1.3pt))
+      line((10.1, 0.7), (10.9, 0.7), mark: (end: ">"))
+      content((11.1, 0.7), text(size: 9pt)[$y$])
+    })
+  }),
+  caption: [Core computational operations in a Convolutional Neural Network.]
+)
+
+The resulting architecture follows a hierarchical organization: early layers detect simple visual patterns, intermediate layers combine them into more complex structures, and deeper layers learn high-level representations useful for recognizing objects and semantic categories.
+
+=== Feed-Forward Feature Extraction
+
+CNNs follow a *feed-forward processing scheme*: information flows from the input image towards the output, passing through successive layers without recurrent connections.
+
+At each stage, the input representation is transformed into a new set of feature maps. These representations become increasingly abstract as the network gets deeper.
+
+For example, in an image classification task:
+
+- *Early convolutional layers* learn low-level features such as edges, orientations, color transitions, and simple textures.
+- *Intermediate layers* combine these elementary patterns into more complex structures, such as corners, contours, and object parts.
+- *Deeper layers* detect high-level semantic patterns, such as faces, wheels, animals, or other object-specific structures.
+
+#figure(
+  image("../images/4/15.png", width: 100%),
+  caption: [Hierarchical feature extraction in a CNN. Early layers detect low-level features, while deeper layers capture high-level semantic patterns.]
+)
+
+This process is known as *hierarchical feature extraction*. The network does not need predefined feature detectors: it learns the filters and their combinations directly from training data.
+
+==== Linear Convolution: Mathematical Formulation
+
+A linear convolutional layer processes a 3D input volume using a bank of learnable 3D filters. Its key properties are:
+
+- *Linearity:* computes a weighted sum of local input activations plus a bias term.
+- *Locality:* each output neuron only connects to a small spatial neighborhood (receptive field) across all input channels.
+- *Translation equivariance / invariance:* the same filter weights are shared across all spatial positions.
+- *Filter bank:* multiple filters are applied in parallel to form a richer multi-channel representation of the data.
+
+Given an input tensor $x in RR^(H times W times K)$ and a filter bank $F in RR^(H' times W' times K times Q)$ with bias vector $b in RR^Q$, the output feature map $y in RR^((H - H' + 1) times (W - W' + 1) times Q)$ (assuming stride 1 and no padding) is computed as
+
+$
+y_(i,j,q) = b_q + sum_(u=0)^(H'-1) sum_(v=0)^(W'-1) sum_(k=1)^(K) x_(u+i, v+j, k) F_(u,v,k,q)
+$
+
+where $q in {1, dots, Q}$ indexes the output feature channel.
+
+#figure(
+  cetz.canvas({
+    import cetz.draw: *
+    set-style(stroke: 0.8pt + black)
+
+    let img-data = (
+      (1, 1, 1, 0, 0),
+      (0, 1, 1, 1, 0),
+      (0, 0, 1, 1, 1),
+      (0, 0, 1, 1, 0),
+      (0, 1, 1, 0, 0)
+    )
+    let ker-data = (
+      (1, 0, 1),
+      (0, 1, 0),
+      (1, 0, 1)
+    )
+
+    let cell = 0.65
+    // Draw 5x5 Image
+    for r in range(5) {
+      for c in range(5) {
+        let is-win = (r < 3 and c < 3)
+        let fill-col = if is-win { rgb("#ffcc00").lighten(30%) } else { rgb("#92d050").lighten(20%) }
+        rect((c * cell, (4 - r) * cell), ((c + 1) * cell, (5 - r) * cell), fill: fill-col)
+        content(((c + 0.5) * cell, (4.5 - r) * cell), text(size: 9pt)[#img-data.at(r).at(c)])
+        if is-win {
+          content(((c + 0.78) * cell, (4.22 - r) * cell), text(size: 6pt, fill: red.darken(20%))[#($times$)#ker-data.at(r).at(c)])
+        }
+      }
+    }
+    content((2.5 * cell, -0.4), text(weight: "bold", size: 9pt)[Input Image ($5 times 5$)])
+
+    // Arrow
+    line((5.3 * cell, 2.5 * cell), (6.7 * cell, 2.5 * cell), mark: (end: ">"))
+    content((6.0 * cell, 2.9 * cell), text(size: 8pt)[$3 times 3$ filter])
+
+    // Draw 3x3 Output
+    let ox = 7.0 * cell
+    let oy = 1.0 * cell
+    for r in range(3) {
+      for c in range(3) {
+        let fill-col = if (r == 0 and c == 0) { rgb("#f4cccc") } else { white }
+        rect((ox + c * cell, oy + (2 - r) * cell), (ox + (c + 1) * cell, oy + (3 - r) * cell), fill: fill-col)
+        if (r == 0 and c == 0) {
+          content((ox + 0.5 * cell, oy + 2.5 * cell), text(weight: "bold", size: 9.5pt)[4])
+        }
+      }
+    }
+    content((ox + 1.5 * cell, -0.4), text(weight: "bold", size: 9pt)[Convolved Feature ($3 times 3$)])
+  }),
+  caption: [Discrete 2D convolution example: a $3 times 3$ kernel slides over a $5 times 5$ input image, computing the dot product $1(1)+1(0)+1(1)+0(0)+1(1)+1(0)+0(1)+0(0)+1(1) = 4$.]
+)
+
+==== Convolution and Gating as a Neural Network
+
+From a neural network perspective, a convolutional layer followed by an activation function mirrors the structure of a standard artificial neuron:
+
+- *Weighted sum ($Sigma$):* Instead of connecting to the entire input layer, each unit connects to a local 3D lattice patch across all input channels. Applying a bank of $Q$ distinct filters ($F^1, F^2, dots, F^Q$) produces $Q$ separate 2D output feature maps.
+- *Non-linear gating ($S$):* Immediately after the linear summation, a non-linear operator (such as ReLU, sigmoid, or tanh) acts as a gating function on each activation before passing the volume to the next stage.
+
+#figure(
+  cetz.canvas({
+    import cetz.draw: *
+    set-style(stroke: 0.8pt + black)
+
+    let draw-vol(x, y, w: 0.35, h: 2.6, d: 0.6, c1: white, c2: white) = {
+      // Back slice
+      line((x + w, y + h), (x + w + d, y + h + d), (x + 2*w + d, y + h + d), (x + 2*w, y + h), close: true, fill: c2)
+      rect((x + w, y), (x + 2*w, y + h), fill: c2)
+      line((x + 2*w, y), (x + 2*w + d, y + d), (x + 2*w + d, y + h + d), (x + 2*w, y + h), close: true, fill: c2)
+      // Front slice
+      line((x, y + h), (x + d, y + h + d), (x + w + d, y + h + d), (x + w, y + h), close: true, fill: c1)
+      rect((x, y), (x + w, y + h), fill: c1)
+    }
+
+    // Input Volume
+    draw-vol(0, 0)
+    content((0.5, -0.4), text(size: 8.5pt)[Input $x$])
+
+    // Filter 1 (Blue)
+    for dy in (1.7, 2.0, 2.3) {
+      for dx in (0.15, 0.35) {
+        circle((dx, dy), radius: 0.05, stroke: rgb("#2b579a"), fill: white)
+        line((dx + 0.05, dy), (1.8, 2.0), stroke: (paint: rgb("#2b579a"), thickness: 0.5pt))
+      }
+    }
+    rect((1.8, 1.65), (2.5, 2.35), radius: 0.1, fill: white, stroke: rgb("#2b579a"))
+    content((2.15, 2.0), text(fill: rgb("#2b579a"), weight: "bold")[$Sigma$])
+    line((2.5, 2.0), (3.4, 2.0), stroke: rgb("#2b579a"), mark: (end: ">"))
+
+    // Filter 2 (Red)
+    for dy in (0.4, 0.7, 1.0) {
+      for dx in (0.15, 0.35) {
+        circle((dx, dy), radius: 0.05, stroke: rgb("#c00000"), fill: white)
+        line((dx + 0.05, dy), (1.8, 0.7), stroke: (paint: rgb("#c00000"), thickness: 0.5pt))
+      }
+    }
+    rect((1.8, 0.35), (2.5, 1.05), radius: 0.1, fill: white, stroke: rgb("#c00000"))
+    content((2.15, 0.7), text(fill: rgb("#c00000"), weight: "bold")[$Sigma$])
+    line((2.5, 0.7), (3.25, 0.7), stroke: rgb("#c00000"), mark: (end: ">"))
+
+    // Intermediate Feature Maps
+    draw-vol(3.1, 0, c1: rgb("#fde9e9"), c2: rgb("#eef5fc"))
+    circle((3.6, 2.0), radius: 0.06, stroke: rgb("#2b579a"), fill: white)
+    circle((3.3, 0.7), radius: 0.06, stroke: rgb("#c00000"), fill: white)
+    content((2.15, 3.3), text(weight: "bold", size: 8.5pt)[Convolution ($F^1, F^2$)])
+
+    // Gating S
+    line((3.66, 2.0), (4.8, 2.0), stroke: rgb("#2b579a"), mark: (end: ">"))
+    rect((4.8, 1.65), (5.5, 2.35), radius: 0.1, fill: white, stroke: rgb("#2b579a"))
+    content((5.15, 2.0), text(fill: rgb("#2b579a"), weight: "bold")[$S$])
+    line((5.5, 2.0), (6.5, 2.0), stroke: rgb("#2b579a"), mark: (end: ">"))
+
+    line((3.36, 0.7), (4.8, 0.7), stroke: rgb("#c00000"), mark: (end: ">"))
+    rect((4.8, 0.35), (5.5, 1.05), radius: 0.1, fill: white, stroke: rgb("#c00000"))
+    content((5.15, 0.7), text(fill: rgb("#c00000"), weight: "bold")[$S$])
+    line((5.5, 0.7), (6.3, 0.7), stroke: rgb("#c00000"), mark: (end: ">"))
+    content((5.15, 3.3), text(weight: "bold", size: 8.5pt)[Non-linear Gating])
+
+    // Output Volume
+    draw-vol(6.1, 0)
+    circle((6.6, 2.0), radius: 0.06, stroke: rgb("#e69f00"), fill: white)
+    circle((6.35, 0.7), radius: 0.06, stroke: rgb("#e69f00"), fill: white)
+    content((6.6, -0.4), text(size: 8.5pt)[Output $y$])
+  }),
+  caption: [Neural network view of a filter bank followed by non-linear gating operators ($S$). Each filter produces one output feature channel.]
+)
+
+==== Supervised Learning of Convolutional Filters
+
+Unlike traditional image-processing filters, whose coefficients are manually specified, CNN filters are *trainable parameters*.
+
+Their values are learned through supervised training, using a collection of input images and their corresponding ground-truth labels.
+
+The learning process can be described as follows:
+
+1. *Forward propagation:* an input image passes through the network. Convolutional filters generate feature maps, which are progressively transformed until the network produces a prediction.
+2. *Loss computation:* the predicted output is compared with the ground-truth label using a loss function, such as categorical cross-entropy.
+3. *Backpropagation:* the classification error is propagated backwards through the network using the chain rule. Gradients are computed with respect to the parameters of every trainable layer, including the convolutional filters.
+4. *Parameter update:* an optimization algorithm, such as Stochastic Gradient Descent (SGD) or Adam, updates the filter weights and biases to reduce the loss.
+
+Consequently, convolutional filters are not explicitly programmed to detect specific patterns. Instead, their coefficients are progressively adjusted so that the resulting feature maps become useful for the final classification task.
+
+The same filter is shared across all spatial positions, but its parameters are optimized jointly with the rest of the network. Thus, every occurrence of a filter contributes to the gradient used to update its shared weights.
+
+==== Specialized Layers in CNNs
+
+Compared with traditional fully connected neural networks, CNNs introduce specialized layers that exploit the spatial structure of feature maps.
+
+In particular, two important mechanisms are:
+
+- *Spatial pooling*, which reduces the spatial resolution of feature maps.
+- *Local Response Normalization (LRN)*, which normalizes neuronal activations across neighboring feature channels.
+
+These operations address different aspects of feature extraction and help make CNN architectures computationally more efficient and robust.
+
+=== Spatial Pooling
+
+Spatial pooling reduces the spatial dimensions (height and width) of feature maps by summarizing information within local neighborhoods, and is applied independently *channel-by-channel*.
+
+Unlike convolutional layers, pooling layers generally have no trainable weights. 
+
+Instead, they apply a fixed aggregation operation over a local window.
+
+The two most common pooling operations are:
+
+- *Max pooling:* selects the maximum activation within each local neighborhood.
+- *Average pooling:* computes the average activation within each local neighborhood.
+
+For a feature map $X$ at channel $k$, max pooling over a local window $cal(R)(i,j)$ is defined as:
+
+$
+Y(i,j,k)_"max" = max_( (u,v) in cal(R)(i,j) ) X(u,v,k)
+$
+
+Similarly, average pooling computes:
+
+$
+Y(i,j,k)_"avg" =
+1/abs(cal(R))
+ sum_( (u,v) in cal(R)(i,j) ) X(u,v,k)
+$
+
+Max pooling preserves the strongest activation in each region, making it particularly useful when the presence of a feature is more important than its exact position. Average pooling instead preserves the average response, producing a smoother representation of the local activation distribution.
+
+#figure(
+  cetz.canvas({
+    import cetz.draw: *
+    set-style(stroke: 0.8pt + black)
+
+    let grid-vals = (
+      (12, 20, 30, 0),
+      (8, 12, 2, 0),
+      (34, 70, 37, 4),
+      (112, 100, 25, 12)
+    )
+    let quad-colors = (
+      rgb("#f4cccc"), rgb("#fff2cc"),
+      rgb("#cfe2f3"), rgb("#d9ead3")
+    )
+
+    let s = 0.65
+    // Draw 4x4 input
+    for r in range(4) {
+      for c in range(4) {
+        let q-idx = int(r / 2) * 2 + int(c / 2)
+        rect((c * s, (3 - r) * s), ((c + 1) * s, (4 - r) * s), fill: quad-colors.at(q-idx))
+        content(((c + 0.5) * s, (3.5 - r) * s), text(size: 8.5pt)[#grid-vals.at(r).at(c)])
+      }
+    }
+    // Thick quadrant dividers
+    line((2 * s, 0), (2 * s, 4 * s), stroke: 1.5pt)
+    line((0, 2 * s), (4 * s, 2 * s), stroke: 1.5pt)
+    content((2 * s, -0.4), text(size: 8.5pt)[Input feature map ($4 times 4$)])
+
+    // Arrows
+    line((4.2 * s, 2.5 * s), (6.0 * s, 3.2 * s), mark: (end: ">"))
+    line((4.2 * s, 1.5 * s), (6.0 * s, 0.8 * s), mark: (end: ">"))
+
+    // Max Pooling 2x2
+    let mx = 6.2 * s
+    let my = 2.5 * s
+    let max-vals = ((20, 30), (112, 37))
+    content((mx + s, my + 2.3 * s), text(weight: "bold", size: 8.5pt)[Max pooling])
+    for r in range(2) {
+      for c in range(2) {
+        let q-idx = r * 2 + c
+        rect((mx + c * s, my + (1 - r) * s), (mx + (c + 1) * s, my + (2 - r) * s), fill: quad-colors.at(q-idx))
+        content((mx + (c + 0.5) * s, my + (1.5 - r) * s), text(size: 8.5pt)[#max-vals.at(r).at(c)])
+      }
+    }
+
+    // Avg Pooling 2x2
+    let ay = -0.3 * s
+    let avg-vals = ((13, 8), (79, 20))
+    content((mx + s, ay + 2.3 * s), text(weight: "bold", size: 8.5pt)[Average pooling])
+    for r in range(2) {
+      for c in range(2) {
+        let q-idx = r * 2 + c
+        rect((mx + c * s, ay + (1 - r) * s), (mx + (c + 1) * s, ay + (2 - r) * s), fill: quad-colors.at(q-idx))
+        content((mx + (c + 0.5) * s, ay + (1.5 - r) * s), text(size: 8.5pt)[#avg-vals.at(r).at(c)])
+      }
+    }
+  }),
+  caption: [Comparison of $2 times 2$ Max Pooling and Average Pooling with stride 2 on a single feature channel.]
+)
+
+*Pooling parameters*
+
+A pooling operation is characterized by:
+
+- *Window size:* the dimensions of the local region used for aggregation.
+- *Stride:* the number of pixels by which the pooling window moves at each step.
+- *Padding:* optional additional values around the feature map boundaries.
+
+For example, a $2 times 2$ max pooling operation with stride 2 divides the feature map into non-overlapping regions and retains one value from each region. An input feature map of size $32 times 32$ therefore produces an output of size $16 times 16$.
+
+*Effects of spatial pooling*
+
+Spatial pooling provides several advantages:
+
+- *Dimensionality reduction (subsampling):* decreases the spatial resolution of feature maps, reducing the computational cost and memory requirements of subsequent layers.
+- *Increased robustness to small translations:* nearby spatial variations produce the same pooled activation, encoding *local translation invariance* and making the representation less sensitive to the exact spatial location of a feature.
+- *Larger effective receptive fields:* subsequent layers operate on progressively coarser representations, allowing them to capture information from larger regions of the original image.
+- *Reduced sensitivity to local variations:* small changes in the position or appearance of features are suppressed by the aggregation operation.
+
+#figure(
+  cetz.canvas({
+    import cetz.draw: *
+    set-style(stroke: 0.8pt + palettes.light.def)
+
+    // Top: Stride 1 Max Pooling (Translation Invariance)
+    content((0, 3.2), text(weight: "bold", size: 8.5pt, fill: black)[1. Aggregation (stride 1): local translation invariance], anchor: "west")
+    let bot-vals = ("0.1", "1.0", "0.2", "0.1")
+    let top-vals = ("1.0", "1.0", "1.0", "0.2")
+    
+    for i in range(4) {
+      let x = 1.0 + i * 1.3
+      circle((x, 1.6), radius: 0.3, fill: white)
+      content((x, 1.6), text(size: 8pt, fill: black)[#bot-vals.at(i)])
+      circle((x, 2.6), radius: 0.3, fill: white)
+      content((x, 2.6), text(size: 8pt, fill: black)[#top-vals.at(i)])
+      line((x, 1.9), (x, 2.3))
+      if i > 0 {
+        line((x - 1.3, 1.9), (x, 2.3))
+        line((x, 1.9), (x - 1.3, 2.3))
+      }
+    }
+    content((6.0, 2.6), text(size: 8pt, fill: black)[Layer $n+1$], anchor: "west")
+    content((6.0, 1.6), text(size: 8pt, fill: black)[Layer $n$], anchor: "west")
+
+    // Bottom: Stride 2 Subsampling
+    content((0, 0.8), text(weight: "bold", size: 8.5pt, fill: black)[2. Subsampling (stride 2): reduces spatial scale & computation], anchor: "west")
+    let sub-bot = ("0.1", "1.0", "0.2", "0.1", "0.0", "0.1")
+    let sub-top = ((1, "1.0"), (3, "0.2"), (5, "0.1"))
+
+    for i in range(6) {
+      let x = 0.5 + i * 1.1
+      circle((x, -0.8), radius: 0.3, fill: white)
+      content((x, -0.8), text(size: 8pt, fill: black)[#sub-bot.at(i)])
+    }
+    for (idx, val) in sub-top {
+      let tx = 0.5 + idx * 1.1
+      circle((tx, 0.2), radius: 0.3, fill: white)
+      content((tx, 0.2), text(size: 8pt, fill: black)[#val])
+      line((tx, -0.5), (tx, -0.1))
+      line((tx - 1.1, -0.5), (tx, -0.1))
+      if idx < 5 {
+        line((tx + 1.1, -0.5), (tx, -0.1))
+      }
+    }
+    content((6.8, 0.2), text(size: 8pt, fill: black)[Layer $n+1$], anchor: "west")
+    content((6.8, -0.8), text(size: 8pt, fill: black)[Layer $n$], anchor: "west")
+  }),
+  caption: [Mechanism of Max Pooling: overlapping windows demonstrate local translation invariance (top), while strided pooling subsamples the spatial resolution (bottom).]
+)
+
+However, pooling also introduces information loss. In particular, max pooling discards all activations except the strongest one within each window. Excessive downsampling can therefore remove important spatial details, and pooling only provides *local* translation invariance rather than complete invariance to arbitrary geometric transformations.
+
+=== Local Response Normalization (LRN)
+
+Local Response Normalization (LRN) is a *contrast normalization* operation introduced in early CNN architectures, notably AlexNet.
+
+Its purpose is to normalize the activation of a neuron by considering the responses of neighboring feature channels at the same spatial location. The underlying idea is inspired by *lateral inhibition* in biological neural systems: strongly activated neurons suppress the responses of neighboring neurons, encouraging competition between feature detectors.
+
+Unlike spatial pooling, which aggregates information across spatial positions, LRN operates across the *depth dimension* of the feature-map volume.
+
+*Mathematical formulation*
+
+Let $a^i_(x,y)$ denote the activation of the neuron at spatial position $(x,y)$ in feature channel $i$. The normalized activation is computed as:
+
+$
+b^i_(x,y) =
+(a^i_(x,y)) /
+( k + alpha sum_(j=max(0,i-n/2))^(min(N-1,i+n/2)) (a^j_(x,y))^2 )^beta
+$
+
+where:
+
+- $a^i_(x,y)$ is the original activation.
+- $b^i_(x,y)$ is the normalized activation.
+- $N$ is the total number of feature channels.
+- $n$ determines the number of neighboring channels considered.
+- $k$ is a constant added for numerical stability.
+- $alpha$ controls the strength of the normalization.
+- $beta$ controls the influence of the normalization factor.
+
+#figure(
+  cetz.canvas({
+    import cetz.draw: *
+    set-style(stroke: 0.8pt + black)
+
+    let draw-bars(x, y, heights) = {
+      for (i, h) in heights.enumerate() {
+        rect((x + i * 0.22, y), (x + i * 0.2 + 0.16, y + h), fill: palettes.light.def, stroke: none)
+      }
+      line((x - 0.05, y), (x + heights.len() * 0.22, y), stroke: 0.6pt)
+    }
+
+    // Input #1 (High contrast)
+    rect((-0.5, 1.2), (2, 2.5), fill: rgb("#d9d9d9"))
+    content((0.75, 1.85), text(weight: "bold", size: 10pt)[High Contrast])
+    content((0.75, 0.1), text(weight: "bold", size: 8.5pt)[Input \#1])
+    draw-bars(0.1, 0.4, (0.2, 0.55, 0.3, 0.7, 0.35, 0.15))
+
+    // Arrow to LRN 1
+    line((2.1, 1.85), (2.7, 1.85), mark: (end: ">"))
+    rect((2.9, 1.4), (5, 2.3), fill: palettes.light.def)
+    content((3.9, 1.85), text(fill: white, weight: "bold", size: 10pt)[LRN Layer])
+    line((5.1, 1.85), (5.7, 1.85), mark: (end: ">"))
+
+    // LRN Output
+    rect((5.8, 1.2), (8, 2.5), fill: palettes.light.def)
+    content((6.9, 1.85), text(fill:white, weight:"bold",size: 10pt)[Normalized])
+    content((6.9, 0.1), text(fill:black, weight: "bold", size: 10pt)[LRN Output])
+    draw-bars(6.3, 0.4, (0.18, 0.48, 0.28, 0.6, 0.32, 0.16))
+
+    // Arrow from LRN 2
+    line((8.1, 1.85), (8.7, 1.85), mark: (start: ">"))
+    rect((8.9, 1.4), (10.9, 2.3), fill: palettes.light.def)
+    content((9.9, 1.85), text(fill: white, weight: "bold", size: 10pt)[LRN Layer])
+    line((11.1, 1.85), (11.7, 1.85), mark: (start: ">"))
+
+    // Input #2 (Low contrast)
+    rect((12, 1.2), (14.5, 2.5), fill: rgb("#f2f2f2"))
+    content((13.2, 1.85), text(weight: "bold", size: 10pt)[Low Contrast])
+    content((13.3, 0.1), text(weight: "bold", size: 8.5pt)[Input \#2])
+    draw-bars(12.6, 0.4, (0.3, 0.5, 0.4, 0.25, 0.42, 0.15))
+
+    content((5.05, -0.4), text(fill: rgb("#c00000"), weight: "bold", size: 9pt)[Invariant response under illumination / contrast shifts])
+  }),
+  caption: [Effect of Local Response Normalization (LRN) as contrast normalization across channels.]
+)
+
+*Interpretation and effects*
+
+LRN provides a form of local competition between feature channels:
+
+- *Improves invariance:* normalizes channel responses so inputs with varying global illumination or contrast yield consistent activation profiles.
+- *Improves sparsity:* strongly activated channels suppress weaker neighboring channels, making representations more selective and less dominated by disproportionately large values.
+- *Improves optimization:* regulates activation scales across feature maps during gradient-based training.
+
+LRN should not be confused with Batch Normalization (BN). Batch normalization normalizes activations using statistics computed over a mini-batch and introduces learnable scaling and shifting parameters. LRN instead uses neighboring channel activations at the same spatial location without trainable parameters. Although LRN was used in early CNN architectures, it is rarely employed in modern networks because Batch Normalization and Layer Normalization provide stronger optimization benefits.
+
+=== Overall Benefits of Specialized CNN Layers
+
+Spatial pooling and normalization contribute to CNN architectures in different ways:
+
+- *Reduce computational burden:* pooling decreases the spatial dimensions of intermediate feature maps, reducing the number of operations and the memory required by subsequent layers.
+- *Increase robustness and invariance:* pooling makes feature representations less sensitive to small spatial displacements, while normalization regulates the relative strength of activations.
+- *Facilitate optimization:* normalization improves the distribution, sparsity, and scale of activations, while dimensionality reduction through pooling and residual skip connections make deeper processing tractable.
+
+These operations complement convolutional feature extraction.Convolutional layers learn which patterns are relevant, activation functions introduce non-linearity, pooling controls spatial resolution, and normalization regulates activations. Together, they form the basis of the hierarchical feature extraction process used by CNNs.
+
+
+=== Generic CNN architecture
+
+A Convolutional Neural Network (CNN) typically consists of two main stages: *feature extraction* and *classification*. The first stage learns hierarchical visual representations from the input image, while the second uses these representations to predict the corresponding class.
+
+A generic CNN architecture can be represented as a sequence of convolutional and pooling operations, followed by fully connected layers:
+
+#let CNN(x, y) = figure(
+  caption: [Generic CNN architecture for image classification, inspired by LeNet-5. The network contains two convolutional blocks with max pooling, followed by a fully connected hidden layer and a Softmax output layer.],
+)[
+  #align(center)[
+    #scale(x: 76%, y: 76%, reflow: true)[
+      #cetz.canvas(length: 1cm, {
+        import cetz.draw: *
+
+        // --- COLOR PALETTE ---
+        let c-conv-fill = rgb("#E0F2F1")
+        let c-conv-stroke = rgb("#00796B")
+        let c-pool-fill = rgb("#E3F2FD")
+        let c-pool-stroke = rgb("#1976D2")
+        let c-flat-fill = rgb("#FFF3E0")
+        let c-flat-stroke = rgb("#F57C00")
+        let c-fc-fill = rgb("#ECEFF1")
+        let c-fc-stroke = rgb("#455A64")
+        let c-out-fill = rgb("#FFEBEE")
+        let c-out-stroke = rgb("#D32F2F")
+        let c-kern = rgb("#FFC107")
+
+        // Draw a stack of feature maps
+        let draw-stack(x, y, w, h, count, dx, dy, fill-col, stroke-col) = {
+          for i in range(count) {
+            let idx = count - 1 - i
+            rect(
+              (x + idx * dx, y + idx * dy),
+              (x + idx * dx + w, y + idx * dy + h),
+              fill: fill-col,
+              stroke: 0.8pt + stroke-col,
+              radius: 1pt
+            )
+          }
+        }
+
+        // --- 1. INPUT ---
+        rect(
+          (-0.9, -0.9), (0.9, 0.9),
+          fill: rgb("#F5F5F5"),
+          stroke: 1pt + rgb("#000000")
+        )
+
+        content(
+          (0, 0),
+          text(size: 26pt, weight: "bold", fill: rgb("#212121"))[
+            #image("../images/4/18.png", width: 1.78cm, height: 1.77cm)
+          ]
+        )
+        grid(
+          (-0.9, -0.9), (0.9, 0.9),
+          step: 0.3,
+          stroke: 0.5pt + rgb("#000000")
+        )
+
+        // Kernel visualization
+        rect(
+          (-0.25, 0.05), (0.25, 0.55),
+          fill: c-kern.transparentize(60%),
+          stroke: 1pt + rgb("#E65100")
+        )
+        content(
+          (-0.45, -1.45),
+          text(size: 7pt, weight: "bold", fill: rgb("#E65100"))[Kernel 5×5]
+        )
+        line(
+          (-0.3, -1.28), (-0.05, 0.03),
+          stroke: 0.7pt + rgb("#E65100"),
+          mark: (end: ">", size: 0.12)
+        )
+
+        content((0, 2), align(center)[*INPUT*])
+        content(
+          (0, -2.05),
+          align(center)[#text(size: 10pt, weight: "bold")[Image $28 times 28 times 1$]]
+        )
+
+        // --- 2. CONVOLUTION 1 + ReLU ---
+        draw-stack(2.1, -0.75, 1.4, 1.4, 6, 0.11, 0.11, c-conv-fill, c-conv-stroke)
+
+        rect(
+          (2.65, 0.15), (2.85, 0.35),
+          fill: c-kern.transparentize(40%),
+          stroke: 0.8pt + rgb("#E65100")
+        )
+        line(
+          (0.25, 0.55), (2.65, 0.35),
+          stroke: (dash: "dashed", paint: rgb("#E65100"), thickness: 0.6pt)
+        )
+        line(
+          (0.25, 0.05), (2.65, 0.15),
+          stroke: (dash: "dashed", paint: rgb("#E65100"), thickness: 0.6pt)
+        )
+
+        content(
+          (3.05, 1.8),
+          align(center)[*Conv_1 +  ReLU \ * #text(size: 7pt)[(5×5, valid padding)]]
+        )
+        content(
+          (3.05, -1.5),
+          align(center)[#text(size: 10pt, weight: "bold")[Feature maps \ $24 times 24 times n_1$]]
+        )
+
+        // --- 3. MAX POOLING 1 ---
+        draw-stack(5.0, -0.55, 1.05, 1.05, 6, 0.10, 0.10, c-pool-fill, c-pool-stroke)
+
+        rect((3.1, -0.35), (3.35, -0.1), stroke: 0.7pt + c-pool-stroke)
+        line(
+          (3.35, -0.1), (5.3, -0.05),
+          stroke: (dash: "dashed", paint: c-pool-stroke, thickness: 0.6pt)
+        )
+        line(
+          (3.35, -0.35), (5.3, -0.2),
+          stroke: (dash: "dashed", paint: c-pool-stroke, thickness: 0.6pt)
+        )
+
+        content(
+          (5.75, 1.5),
+          align(center)[*Max Pooling* \ #text(size: 7pt)[(2×2, stride 2)]]
+        )
+        content(
+          (5.75, -1.5),
+          align(center)[#text(size: 9pt, weight: "bold")[Downsampled \ maps \ $12 times 12 times n_1$]]
+        )
+
+        // --- 4. CONVOLUTION 2 + ReLU ---
+        draw-stack(7.3, -0.45, 0.85, 0.85, 8, 0.09, 0.09, c-conv-fill, c-conv-stroke)
+
+        content(
+          (8.0, 1.9),
+          align(center)[*Conv_2 +  ReLU \ * #text(size: 7pt)[(5×5, valid padding)]]
+        )
+        content(
+          (8.0, -1.3),
+          align(center)[#text(size: 9pt, weight: "bold")[Feature maps \ $8 times 8 times n_2$]]
+        )
+
+        // --- 5. MAX POOLING 2 ---
+        draw-stack(9.6, -0.32, 0.6, 0.6, 8, 0.08, 0.08, c-pool-fill, c-pool-stroke)
+
+        content(
+          (10.15, 1.3),
+          align(center)[*Max Pooling* \ #text(size: 7pt)[(2×2, stride 2)]]
+        )
+        content(
+          (10.15, -1),
+          align(center)[#text(size: 9pt, weight: "bold")[Feature maps \ $4 times 4 times n_2$]]
+        )
+
+        // --- 6. FLATTEN ---
+        let flat-x = 11.7
+
+        rect(
+          (flat-x, -1.2), (flat-x + 0.35, 1.2),
+          fill: c-flat-fill,
+          stroke: 0.9pt + c-flat-stroke
+        )
+
+        for y in (-0.9, -0.6, -0.3, 0.0, 0.3, 0.6, 0.9) {
+          line((flat-x, y), (flat-x + 0.35, y), stroke: 0.6pt + c-flat-stroke)
+        }
+
+        line(
+          (10.2, 0.28), (flat-x, 1.2),
+          stroke: (dash: "dashed", paint: gray, thickness: 0.6pt)
+        )
+        line(
+          (10.2, -0.32), (flat-x, -1.2),
+          stroke: (dash: "dashed", paint: gray, thickness: 0.6pt)
+        )
+
+        content(
+          (11.88, 2.5),
+          align(center)[*Flatten* \ #text(size: 7pt)[(1D vector)]]
+        )
+        content(
+          (11.88, -1.85),
+          align(center)[#text(size: 9pt, weight: "bold")[Vector of \ $16 dot n_2$ \ elements]]
+        )
+
+        // --- 7. FULLY CONNECTED LAYER (FC3) ---
+        let fc-x = 13.6
+        let fc-ys = (1.0, 0.5, 0.0, -0.5, -1.0)
+        let flat-ys = (-1.0, -0.6, -0.2, 0.2, 0.6, 1.0)
+
+        for fy in flat-ys {
+          for y in fc-ys {
+            line(
+              (flat-x + 0.35, fy), (fc-x - 0.16, y),
+              stroke: 0.35pt + rgb("#B0BEC5")
+            )
+          }
+        }
+
+        for y in fc-ys {
+          circle(
+            (fc-x, y),
+            radius: 0.16,
+            fill: c-fc-fill,
+            stroke: 0.9pt + c-fc-stroke
+          )
+        }
+
+        content(
+          (fc-x, 1.65),
+          align(center)[*Fully Connected($"FC"_3$)* \ #text(size: 7pt)[(FC₃ + ReLU + Dropout)]]
+        )
+        content(
+          (fc-x, -1.85),
+          align(center)[#text(size: 9pt, weight: "bold")[Vector of \ $n_3$ elements]]
+        )
+
+        // --- 8. OUTPUT + SOFTMAX (FC4) ---
+        let out-x = 15.4
+
+        let classes = (
+          (1.0, "0", "0.01", false),
+          (0.5, "1", "0.02", false),
+          (0.0, "2", "0.94", true),
+          (-0.5, "...", "...", false),
+          (-1.0, "9", "0.01", false),
+        )
+
+        for y1 in fc-ys {
+          for (y2, _, _, _) in classes {
+            line(
+              (fc-x + 0.16, y1), (out-x - 0.16, y2),
+              stroke: 0.35pt + rgb("#B0BEC5")
+            )
+          }
+        }
+
+        for (y, lbl, prob, active) in classes {
+          if active {
+            circle(
+              (out-x, y),
+              radius: 0.18,
+              fill: c-out-stroke,
+              stroke: 1pt + c-out-stroke
+            )
+            content(
+              (out-x + 0.85, y),
+              text(weight: "bold", fill: c-out-stroke)[#lbl (#prob)]
+            )
+          } else {
+            circle(
+              (out-x, y),
+              radius: 0.16,
+              fill: c-out-fill,
+              stroke: 0.9pt + c-out-stroke
+            )
+            content(
+              (out-x + 0.85, y),
+              text(fill: rgb("#424242"))[#lbl (#prob)]
+            )
+          }
+        }
+
+        content(
+          (out-x + 0.6, 2.5),
+          align(center)[*Output (FC₄)* \ #text(size: 7pt)[(Softmax)]]
+        )
+        content(
+          (out-x + 0.7, -1.5),
+          align(center)[#text(size: 9pt, weight: "bold")[Class probabilities]]
+        )
+
+        // --- MACRO-STAGE BRACES ---
+        cetz.decorations.brace(
+          (-1.4, -3), (10.9, -3),
+          flip: true,
+          stroke: 1pt + c-conv-stroke,
+          name: "b1"
+        )
+        content(
+          "b1.spike",
+          anchor: "north",
+          padding: 4pt,
+          text(weight: "bold", fill: c-conv-stroke)[
+            \ 1. FEATURE EXTRACTION
+          ]
+        )
+
+        cetz.decorations.brace(
+          (11.2, -3), (14.4, -3),
+          flip: true,
+          stroke: 1pt + c-fc-stroke,
+          name: "b2"
+        )
+        content(
+          "b2.spike",
+          anchor: "north",
+          padding: 4pt,
+          text(weight: "bold", fill: c-fc-stroke)[
+            \ 2. CLASSIFICATION
+          ]
+        )
+
+        cetz.decorations.brace(
+          (14.7, -3), (17.4, -3),
+          flip: true,
+          stroke: 1pt + c-out-stroke,
+          name: "b3"
+        )
+        content(
+          "b3.spike",
+          anchor: "north",
+          padding: 4pt,
+          text(weight: "bold", fill: c-out-stroke)[
+            \ 3. OUTPUT
+          ]
+        )
+      })
+    ]
+  ]
+]
+
+#CNN(70, 70)
+
+#note[
+  The parameters $n_1$, $n_2$ and $n_3$ represent the
+  number of filters in the first and second convolutional
+  layers, and the number of neurons in the hidden fully
+  connected layer, respectively.
+
+  They are architectural hyperparameters selected before
+  training. 
+  
+  Increasing their values increases the model's
+  representational capacity, but also its computational
+  requirements and potentially its risk of overfitting.
+]
+
+==== Convolutional feature extraction
+
+The first part of the network is responsible for automatically learning visual features from the input image. It consists of alternating convolutional and pooling operations.
+
+*Convolutional layers* apply multiple learnable filters to the input feature maps. Each filter detects particular local patterns, producing a corresponding feature map. The filters are shared across spatial locations, allowing the network to detect the same pattern independently of its position in the image.
+
+The first convolutional layer generally learns low-level features, such as edges, gradients, corners and simple textures. Subsequent convolutional layers combine these elementary patterns into increasingly complex representations, such as shapes, object parts and more discriminative visual structures.
+
+After each convolution, a non-linear activation function such as ReLU is typically applied:
+
+$
+  "ReLU"(x) = max(0, x)
+$
+
+This introduces non-linearity into the network, allowing it to learn complex relationships that cannot be represented by a sequence of purely linear transformations.
+
+*Pooling layers* progressively reduce the spatial dimensions of the feature maps. Max pooling divides each feature map into local neighborhoods and retains the maximum activation within each region.
+
+For example, a $2 times 2$ max pooling operation with stride 2 reduces both spatial dimensions by a factor of two. This decreases computational requirements, reduces the number of activations passed to subsequent layers and provides a degree of tolerance to small spatial translations.
+
+Unlike convolutional layers, standard pooling operations do not have learnable weights.
+
+==== Classification
+
+Once the convolutional blocks have extracted the relevant visual features, the resulting feature maps are transformed into a one-dimensional representation through the *Flatten* operation.
+
+Flatten does not perform feature extraction or dimensionality reduction: it simply rearranges the multidimensional tensor into a vector. 
+
+#example[A tensor of dimensions $4 times 4 times n_2$ becomes a vector containing $16 dot n_2$ elements.]
+
+This vector is passed to one or more *fully connected (FC) layers*, in which each neuron receives information from all neurons in the preceding layer. These layers combine the extracted features to learn representations useful for distinguishing between the target classes.
+
+A ReLU activation can be applied to the hidden fully connected layer. 
+
+Dropout may also be introduced as a regularization technique: during training, a randomly selected subset of activations is temporarily set to zero, reducing the risk of overfitting. Dropout is disabled during inference.
+
+Finally, the output layer produces one score, or logit, for each target class. 
+
+The Softmax function converts these scores into a probability distribution:
+
+$
+  p(y = i | bold(x)) =
+  frac(exp(z_i), sum_(j=1)^K exp(z_j))
+$
+
+where $z_i$ is the logit associated with class $i$, and $K$ is the total number of classes.
+
+The predicted class is the one with the highest probability:
+
+$
+  hat(y) = arg max_i p(y = i | bold(x))
+$
+
+#remark[
+
+In CNN architectures, layer indices commonly identify the sequence of *learnable layers*, rather than every individual operation in the computational pipeline.
+
+In the illustrated architecture:
+
+- $"Conv"_1$: first convolutional layer.
+- $"Conv"_2$: second convolutional layer.
+- $"FC"_3$: third learnable layer, corresponding to the hidden fully connected layer.
+- $"FC"_4$: fourth learnable layer, corresponding to the output classifier.
+
+Pooling, Flatten and Dropout are not included in this numbering because they do not introduce learnable weights. ReLU and Softmax are activation functions associated with their respective layers, rather than independently numbered learnable layers.
+
+This convention explains why the first fully connected layer is labelled $"FC"_3$, rather than $"FC"_1$: it follows the two preceding convolutional layers.
+
+The numbering is a useful architectural convention, but it is not universal.
+
+Different CNN architectures may use different naming schemes, particularly when they include additional convolutional blocks, residual connections or multiple classification heads.
+
+]
+
+=== Invert feature extraction
+Convolutional neural networks progressively transform an input image into increasingly abstract feature representations. 
+
+Feature inversion studies this process in reverse: starting from a representation produced by a layer, it seeks an image that reproduces that representation. 
+
+This provides a way to visualize the information encoded by different layers and understand which image structures are preserved by the network.
+
+#example[
+  Take into account an *Alex-Net* model:
+  #figure(
+    image("../images/4/alex_net.png", width: 120%),
+  )  
+  then we can see, for a single image, how the feature maps evolve through the convolutional layers:
+]
+#block(
+  fill: palettes.light.eg.transparentize(84%),
+  stroke: (left: 2.5pt + palettes.light.eg),
+  inset: 10pt
+)[
+  #figure(
+    image("../images/4/17.png", width: 70%),
+    caption: [Feature maps of a single image at different convolutional layers of AlexNet. The first layer captures low-level features, while deeper layers encode more complex patterns.]
+  )
+]
+
+
+=== Training CNNs
+
+Training a Convolutional Neural Network consists of finding the optimal network parameters (weights and biases) that minimize the prediction error on the training data.
+
+The training process involves three main components: a *score function*, a *loss function* and an *optimization algorithm*. These components work together through forward propagation and backpropagation to progressively improve the network's predictions.
+
+#figure[
+  #align(center)[
+    #block(fill: rgb("#ECEFF1"), stroke: 1pt + rgb("#455A64"), inset: 10pt)[
+      #align(center)[*Input image* \ Training sample and label]
+    ]
+    #align(center)[↓]
+    #block(fill: rgb("#E0F2F1"), stroke: 1pt + rgb("#00796B"), inset: 10pt)[
+      #align(center)[*Forward propagation* \ CNN computes class scores]
+    ]
+    #align(center)[↓]
+    #block(fill: rgb("#E3F2FD"), stroke: 1pt + rgb("#1976D2"), inset: 10pt)[
+      #align(center)[*Loss computation* \ Compare prediction with ground truth]
+    ]
+  ]
+    #align(center)[↓]
+    #block(fill: rgb("#F3E5F5"), stroke: 1pt + rgb("#7B1FA2"), inset: 10pt)[
+      #align(center)[*Backpropagation* \ Compute gradients of the loss]
+    ]
+]
+#figure[
+  #align(center)[
+    #align(center)[↓]
+    #block(fill: rgb("#FFF3E0"), stroke: 1pt + rgb("#F57C00"), inset: 10pt)[
+      #align(center)[*SGD optimization* \ Update weights and biases]
+    ]
+    #block(fill: rgb("#FFFFFF"), stroke: 1pt + rgb("#000000"), inset: 10pt)[
+      #align(center)[*↻ Repeat over mini-batches and epochs*]
+    ]
+  ]
+]
+
+== Famous CNN Architectures
