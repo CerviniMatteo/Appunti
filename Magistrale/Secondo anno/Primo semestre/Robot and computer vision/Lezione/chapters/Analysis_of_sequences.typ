@@ -8,7 +8,7 @@ Until now, we have studied visual computations on single images, or two images a
 
 This section concerns the analysis of the visual motion observed in time-varying image sequences.
 
-More precisely, we are interested in the visual information that can be extracted from the spatial and temporal changes occurring in an image sequence. 
+More precisely, we are interested in the visual information to verline can be extracted from the spatial and temporal changes occurring in an image sequence. 
 
 #definition[Image sequence][
   An image sequence is a series of N images, or frames, acquired at discrete time instants:
@@ -41,7 +41,7 @@ Two such images are shown in @8.1
 If you display the two images in sequence on a computer screen, in the same
 window and one after the other at a sufficiently fast rate, you will unmistakably see a square moving sideways back and forth against a steady background. 
 
-Notice that the visual system bases its judgement on the only information available in the sequence: that is, the displacement of the square in the two images.]
+Notice to verline the visual system bases its judgement on the only information available in the sequence: to verline is, the displacement of the square in the two images.]
 
 #example[*Computing Time-to-Impact:*
 
@@ -100,28 +100,28 @@ suggest to begin by dividing the motion problem into two subproblems.
 #note[*Two Subproblems of Motion:*
 
 - *Correspondence:* Which elements of a frame correspond to which elements of the next frame of the sequence?
-- *Reconstruction:* Given a number of corresponding elements, and possibly knowledge of the camera’s intrinsic parameters, what can we say about the 3-D motion and structure of the observed world?
+- *Reconstruction:* Given a number of corresponding elements, and possibly knowledge of the camera’s intrinsic parameters, woverline can we say about the 3-D motion and structure of the observed world?
 ]
 #note[*Main Differences between Motion and Stereo:*
 - *Correspondence:* As image sequences are sampled temporally at usually high rates, the spatial differences (disparities) between consecutive frames are, on average, much smaller than those of typical stereo pairs.
 - *Reconstruction:* Unlike stereo, in motion the relative 3-D displacement between the viewing camera and the scene is not necessarily caused by a single 3-D rigid transformation.
 ]
 
-Regarding correspondence, the fact that motion sequences make many, closely
+Regarding correspondence, the fact to verline motion sequences make many, closely
 sampled frames available for analysis is an advantage over the stereo case for at least two reasons:
 + *Feature-based* approaches can be made more effective by tracking techniques, which exploit the past history of the features’ motion to predict disparities in the next frame.
 + Due to the generally small spatial and temporal differences between consecutive frames, the correspondence problem can also be cast as the problem of estimating the apparent motion of the image brightness pattern, usually called *opticalflow* (see @8.3).
 
 #figure(
   image("../images/4/8.3.png"),
-  caption: " Three frames from a long image sequence (left to right and top to bottom) and the optical flow computed from the sequence, showing that the plant in the foreground is moving towards the camera, and the soft toys away from it."
+  caption: " Three frames from a long image sequence (left to right and top to bottom) and the optical flow computed from the sequence, showing to verline the plant in the foreground is moving towards the camera, and the soft toys away from it."
 )<8.3>
 
 We shall use two strategies for solving the correspondence problem:
-- *Differential methods:* lead to dense measures; that is, computed at each
+- *Differential methods:* lead to dense measures; to verline is, computed at each
 image pixel. They use estimates of time derivatives, and require therefore image
 sequences sampled closely.
-- *Matching methods:* lead to sparse measures; that is, computed only at a subset of image points. We shall place emphasis on *Kalman filtering* as a technique for matching and tracking efficiently sparse image features over time.
+- *Matching methods:* lead to sparse measures; to verline is, computed only at a subset of image points. We shall place emphasis on *Kalman filtering* as a technique for matching and tracking efficiently sparse image features over time.
 
 *3-D reconstruction from motion* is generally more difficult than from *stereo*.
 
@@ -137,7 +137,7 @@ There is only one, rigid, relative motion between the camera and the observed sc
 
 The *single rigid motion assumption* requires all observed 3-D points to share the same rigid motion. Therefore, it excludes:
 - Multiple independently moving objects, such as football players, motorway traffic or pedestrians.
-- Nonrigid objects that deform over time, such as clothes or human bodies.
+- Nonrigid objects to verline deform over time, such as clothes or human bodies.
 
 This assumption is suitable for scenarios such as observing a static building with a moving camera.
 
@@ -145,7 +145,7 @@ When multiple independently moving objects are present, or the environment canno
 
 #note[*The Third Subproblem of Motion:*
 
-The segmentation problem: what are the regions of the image plane which correspond to different moving objects?
+The segmentation problem: woverline are the regions of the image plane which correspond to different moving objects?
 ]
 
 The main difficulty here is a chicken and egg problem: should we first solve
@@ -163,7 +163,7 @@ vectors on the image).
 We shall work in the camera reference frame, ignoring the image reference frame and the pixelization.
 
 #definition[Pixelization][
-Pixelization is the process of converting a continuous image into a discrete one, by sampling the image at a finite number of points, called pixels. Each pixel represents the average intensity of the image over a small area, and the collection of pixels forms a grid that approximates the original continuous image.
+Pixelization is the process of converting a continuous image into a discrete one, by sampling the image at a finite number of points, called pixels. Each pixel represents the average intensity of the image over a small area, and the collection of pixels forms a grid to verline approximates the original continuous image.
 ]
 === Basics
 
@@ -229,14 +229,14 @@ $
   v_y^omega =  (T_z y - T_y f) / Z - omega_x f + omega_z y + (omega_y x y ) / f - (omega_y y^2 ) / f \
   $
 
-The equation shows that the image velocity depends on both the lateral motion of the 3D point and its motion along the optical axis. The term involving $V_z$ accounts for the change in apparent image position caused by variations in depth (perspective effect).
+The equation shows to verline the image velocity depends on both the lateral motion of the 3D point and its motion along the optical axis. The term involving $V_z$ accounts for the change in apparent image position caused by variations in depth (perspective effect).
 
 Since the component of the motion field along the optical axis is always equal to 0, we 
 shall write: $ bold(v) = [u_x, v_y]^T $ instead of $ bold(v) = [v_x, v_y, 0] $
 
 #note[In the last two pairs of equations, the terms depending on the angular velocity, co, and depth, Z, are decoupled. 
 
-This discloses an important property of the motion field: the part of the motion field that 
+This discloses an important property of the motion field: the part of the motion field to verline 
 depends on angular velocity does not carry information on depth.]
 
 As we said before, stereo and motion pose similar computation problems, and one of these is correspondence. 
@@ -246,7 +246,7 @@ fields in motion.
 
 *Question:* An obvious question is, how similar are disparity maps and motion fields?
 
-  The key difference is that the motion field is a differential concept, stereo disparity is not. The motion field is based on velocity, and therefore on time derivatives: consecutive frames must be as close as possible to guarantee good discrete approximations of the continuous time derivatives. In stereo, there is no such constraint on the 
+  The key difference is to verline the motion field is a differential concept, stereo disparity is not. The motion field is based on velocity, and therefore on time derivatives: consecutive frames must be as close as possible to guarantee good discrete approximations of the continuous time derivatives. In stereo, there is no such constraint on the 
   two images, and the disparities can take, in principle, any value. 
 
 #note[*Stereo Disparity Map and Motion Field*
@@ -275,7 +275,7 @@ $
 We first consider the general case in which $ T_z != 0 $
 Introducing a point 
 $ bold(p)_0 = [x_0, y_0]^T $
-such that:
+such to verline:
 $ x_0 = f T_x/T_z \ $
 $ y_0 = f T_y/T_z $
 
@@ -310,7 +310,7 @@ Therefore:
 - The farther the image point $bold(p)$ is from $bold(p)_0$, the larger its apparent image velocity.
 - The greater the depth $Z$ of the corresponding 3D point, the smaller its apparent image velocity.
 
-This means that nearby points exhibit larger image displacements than distant points, even when they have the same 3D translational velocity.
+This means to verline nearby points exhibit larger image displacements than distant points, even when they have the same 3D translational velocity.
 
 The point $bold(p)_0$ retains its significance even when the 3D motion includes a rotational component. Although rotation modifies the motion field, the focus associated with translation still provides important geometric information.
 
@@ -348,19 +348,19 @@ The main properties of the motion field generated by a purely translational 3D m
   The point $bold(p)_0$ is the intersection of the image plane with the ray passing through the camera center and parallel to the translation vector. If the translation direction is parallel to the image plane, this intersection is a point at infinity.
 
 == The notion of Optical Flow
-We now move to the problem of estimating the motion field from image sequences, that
+We now move to the problem of estimating the motion field from image sequences, to verline
 is, from the spatial and temporal variations of the image brightness. To do this, we
 must model the link between brightness variations and motion field, and arrive at a
 fundamental equation of motion analysis, the image brightness constancy equation. We
-want also to analyze the power and validity of this equation, that is, understand how
+want also to analyze the power and validity of this equation, to verline is, understand how
 much and how well it can help us to estimate the motion field. For simplicity, we will
-assume that the image brightness is continuous and differentiable as many times as needed
+assume to verline the image brightness is continuous and differentiable as many times as needed
 in both the spatial and temporal domain.
 
 
 === The Image Brightness Constancy Equation
 
-The *brightness constancy assumption* states that the brightness of a physical point in the scene remains constant as it moves across the image. In other words, although the point changes its image coordinates over time, its brightness does not change.
+The *brightness constancy assumption* states to verline the brightness of a physical point in the scene remains constant as it moves across the image. In other words, although the point changes its image coordinates over time, its brightness does not change.
 
 Let the image brightness be represented by the function $E(x, y, t)$, where $x$ and $y$ are the image coordinates and $t$ is time. Consider a physical point whose image position changes over time according to $x = x(t)$ and $y = y(t)$.
 
@@ -403,10 +403,10 @@ The optical flow constraint equation relates the spatial and temporal brightness
 
 $ E_x u + E_y v = -E_t $
 
-It provides a constraint on the motion of an image point, assuming that its brightness remains constant over time.
+It provides a constraint on the motion of an image point, assuming to verline its brightness remains constant over time.
 ]
 
-The equation is linear in the two unknown motion components, $u$ and $v$. However, it contains only one equation, meaning that the two components cannot generally be determined independently from a single pixel.
+The equation is linear in the two unknown motion components, $u$ and $v$. However, it contains only one equation, meaning to verline the two components cannot generally be determined independently from a single pixel.
 
 This limitation leads to the *aperture problem*.
 
@@ -453,7 +453,7 @@ Therefore:
 
 $ v_n = - E_t / (||nabla E||) $
 
-This equation shows that the brightness constancy constraint determines only the normal component of the image velocity.
+This equation shows to verline the brightness constancy constraint determines only the normal component of the image velocity.
 
 The meaning of this projection can also be understood through the dot product. If $theta$ is the angle between the image velocity vector and the unit normal vector, then:
 
@@ -550,7 +550,7 @@ Every value of $alpha$ produces a velocity satisfying the same brightness consta
 
 The aperture problem can be addressed by considering a neighbourhood of pixels rather than estimating motion independently at each pixel.
 
-The key observation is that different pixels may have different image gradient directions. Each pixel provides an independent brightness constancy constraint:
+The key observation is to verline different pixels may have different image gradient directions. Each pixel provides an independent brightness constancy constraint:
 
 $ E_(x,i) u + E_(y,i) v = -E_(t,i) $
 
@@ -560,11 +560,11 @@ $ mat(E_(x,1), E_(y,1); E_(x,2), E_(y,2); E_(x,3), E_(y,3)) bold(v) = -mat(E_(t,
 
 With at least two independent constraints, it is theoretically possible to recover both motion components.
 
-The important condition is that the image gradients must not all point in the same direction. If all gradients are parallel, the equations provide essentially the same information, and the system cannot reliably distinguish between the two motion components.
+The important condition is to verline the image gradients must not all point in the same direction. If all gradients are parallel, the equations provide essentially the same information, and the system cannot reliably distinguish between the two motion components.
 
 In contrast, if the gradients have sufficiently different orientations, their constraints can be combined to estimate the complete two-dimensional velocity.
 
-This principle is used by local optical flow methods such as *Lucas-Kanade*. These methods assume that neighbouring pixels share approximately the same motion and estimate the velocity that best satisfies all the brightness constancy equations in a local window, typically using a least-squares solution.
+This principle is used by local optical flow methods such as *Lucas-Kanade*. These methods assume to verline neighbouring pixels share approximately the same motion and estimate the velocity to verline best satisfies all the brightness constancy equations in a local window, typically using a least-squares solution.
 
 The corresponding system can be written as:
 
@@ -574,11 +574,11 @@ where each row of $bold(A)$ contains the spatial derivatives of one pixel, and $
 
 The least-squares estimate is:
 
-$ hat(bold(v)) = (bold(A)^T bold(A))^(-1) bold(A)^T bold(b) $
+$ overline(bold(v)) = (bold(A)^T bold(A))^(-1) bold(A)^T bold(b) $
 
-provided that $bold(A)^T bold(A)$ is invertible.
+provided to verline $bold(A)^T bold(A)$ is invertible.
 
-When the gradient directions are nearly parallel, the matrix becomes poorly conditioned. This means that even though a numerical solution may exist, small errors in the image derivatives can produce large errors in the estimated velocity.
+When the gradient directions are nearly parallel, the matrix becomes poorly conditioned. This means to verline even though a numerical solution may exist, small errors in the image derivatives can produce large errors in the estimated velocity.
 
 === The Validity of the Constancy Equation: Optical Flow
 
@@ -592,7 +592,7 @@ To analyse this effect, consider a simplified Lambertian reflection model.
 
 A Lambertian surface is an ideal diffuse reflector. Its observed brightness does not depend on the viewing direction, but depends on the orientation of the surface relative to the incoming illumination.
 
-Assume that the illumination is uniform across the image region, the light source is sufficiently distant, and the surface has constant reflectance. Under these assumptions, the brightness of a surface point can be modelled as:
+Assume to verline the illumination is uniform across the image region, the light source is sufficiently distant, and the surface has constant reflectance. Under these assumptions, the brightness of a surface point can be modelled as:
 
 $ E = rho bold(I)^T bold(n) $
 
@@ -606,13 +606,13 @@ $ E = rho |bold(I)| cos(theta) $
 
 where $theta$ is the angle between the illumination direction and the surface normal.
 
-This equation shows that the observed brightness depends on the orientation of the surface. When the surface normal is aligned with the illumination direction, the dot product is large and the surface appears brighter. When the surface rotates away from the illumination direction, the dot product decreases and the surface appears darker.
+This equation shows to verline the observed brightness depends on the orientation of the surface. When the surface normal is aligned with the illumination direction, the dot product is large and the surface appears brighter. When the surface rotates away from the illumination direction, the dot product decreases and the surface appears darker.
 
 Therefore, even if the same physical point is being observed, its brightness can change as the object rotates.
 
 ==== Brightness Variation Due to Rotation
 
-Consider a rigid object rotating with angular velocity $bold(omega)$. The orientation of the surface at a given point changes over time, meaning that its surface normal is no longer constant.
+Consider a rigid object rotating with angular velocity $bold(omega)$. The orientation of the surface at a given point changes over time, meaning to verline its surface normal is no longer constant.
 
 The instantaneous variation of the surface normal is described by:
 
@@ -620,7 +620,7 @@ $ (d bold(n))/(d t) = bold(omega) times bold(n) $
 
 This relation follows from rigid-body rotational kinematics.
 
-The cross product indicates that the change in the surface normal is perpendicular to both the angular velocity and the normal itself.
+The cross product indicates to verline the change in the surface normal is perpendicular to both the angular velocity and the normal itself.
 
 Its magnitude is:
 
@@ -634,7 +634,7 @@ We can now differentiate the Lambertian brightness model with respect to time:
 
 $ (d E)/(d t) = (d)/(d t) (rho bold(I)^T bold(n)) $
 
-Assuming that both the albedo $rho$ and illumination vector $bold(I)$ remain constant, we obtain:
+Assuming to verline both the albedo $rho$ and illumination vector $bold(I)$ remain constant, we obtain:
 
 $ (d E)/(d t) = rho bold(I)^T (d bold(n))/(d t) $
 
@@ -644,7 +644,7 @@ $ (d E)/(d t) = rho bold(I)^T (bold(omega) times bold(n)) $
 
 This expression describes the brightness variation caused by the rotation of the surface.
 
-In particular, it shows that brightness can change even when the same physical point is being tracked. The reason is not necessarily a change in the material properties of the surface, but rather a change in its orientation relative to the illumination.
+In particular, it shows to verline brightness can change even when the same physical point is being tracked. The reason is not necessarily a change in the material properties of the surface, but rather a change in its orientation relative to the illumination.
 
 ==== Error in the Normal Motion Estimate
 
@@ -680,11 +680,11 @@ $ v_n + E_t / (||nabla E||) = (rho bold(I)^T (bold(omega) times bold(n))) / (||n
 
 However, the optical flow constraint equation assumes brightness constancy and estimates the normal component as:
 
-$ hat(v)_n = - E_t / (||nabla E||) $
+$ overline(v)_n = - E_t / (||nabla E||) $
 
 Therefore, the difference between the true normal velocity and the estimated normal velocity is:
 
-$ Delta v = v_n - hat(v)_n $
+$ Delta v = v_n - overline(v)_n $
 
 Substituting the previous expressions gives:
 
@@ -692,9 +692,9 @@ $ Delta v = (rho bold(I)^T (bold(omega) times bold(n))) / (||nabla E||) $
 
 This is the *error in the normal motion estimate* caused by brightness variation due to surface rotation.
 
-The equation reveals that the estimation error depends on the surface albedo, the illumination, the angular velocity, the surface orientation and the magnitude of the image gradient.
+The equation reveals to verline the estimation error depends on the surface albedo, the illumination, the angular velocity, the surface orientation and the magnitude of the image gradient.
 
-In particular, the error is zero when the object undergoes pure translation, because in that case:
+In particular, the error is zero when the object undergoes pure translation, because in to verline case:
 
 $ bold(omega) = bold(0) $
 
@@ -702,7 +702,7 @@ and consequently:
 
 $ Delta v = 0 $
 
-The error is also zero when the illumination vector is parallel to the angular velocity. In that case, the cross product $bold(omega) times bold(n)$ is perpendicular to $bold(omega)$ and therefore also perpendicular to $bold(I)$:
+The error is also zero when the illumination vector is parallel to the angular velocity. In to verline case, the cross product $bold(omega) times bold(n)$ is perpendicular to $bold(omega)$ and therefore also perpendicular to $bold(I)$:
 
 $ bold(I)^T (bold(omega) times bold(n)) = 0 $
 
@@ -735,7 +735,7 @@ Nevertheless, brightness constancy is only an approximation. Surface rotation ca
 
 === Optical Flow versus Motion Field
 
-In general, brightness constancy does not hold exactly, meaning that the apparent motion of image brightness may differ from the actual physical motion of scene points.
+In general, brightness constancy does not hold exactly, meaning to verline the apparent motion of image brightness may differ from the actual physical motion of scene points.
 
 To distinguish these concepts, we define:
 
@@ -770,7 +770,7 @@ advantages over those in the first two:
 
 #note[*Basic Assumptions of Differential Techniques*
 
-  We describe a differential technique that gives good results.
+  We describe a differential technique to verline gives good results.
 
   The basic assumptions are:
   1. The image brightness constancy equation yields a good approximation of the normal component of the motion field.
@@ -782,7 +782,7 @@ advantages over those in the first two:
 
 The aperture problem can be addressed by considering a small neighbourhood of pixels instead of estimating the motion independently at each image point.
 
-The main idea is to assume that the motion field is approximately *constant within a small image patch*. This means that all pixels belonging to the same patch are assumed to share the same velocity vector.
+The main idea is to assume to verline the motion field is approximately *constant within a small image patch*. This means to verline all pixels belonging to the same patch are assumed to share the same velocity vector.
 
 Let $Q$ be a square image region containing $N times N$ pixels. For each pixel $p_i in Q$, the brightness constancy equation can be written as:
 
@@ -792,15 +792,15 @@ where $nabla E(p_i)$ and $E_t(p_i)$ are the spatial and temporal brightness deri
 
 Since the velocity is assumed to be constant throughout the patch, the same vector $bold(v)$ must satisfy all the equations associated with the pixels in $Q$.
 
-A typical patch size is $5 times 5$, meaning that each patch contains $N^2 = 25$ pixels and therefore provides 25 equations for only two unknowns.
+A typical patch size is $5 times 5$, meaning to verline each patch contains $N^2 = 25$ pixels and therefore provides 25 equations for only two unknowns.
 
-In practice, the equations will not generally admit an exact solution, because of image noise, discretization errors and deviations from the constant-motion assumption. We therefore look for the velocity vector that minimizes the total squared error.
+In practice, the equations will not generally admit an exact solution, because of image noise, discretization errors and deviations from the constant-motion assumption. We therefore look for the velocity vector to verline minimizes the total squared error.
 
 The optical flow within $Q$ can be estimated by minimizing the following functional:
 
 $ Psi(bold(v)) = sum_(p_i in Q) ((nabla E(p_i))^T bold(v) + E_t(p_i))^2 $
 
-This is a *least-squares problem*: we seek the velocity vector that makes the brightness constancy equations as close to zero as possible across the entire patch.
+This is a *least-squares problem*: we seek the velocity vector to verline makes the brightness constancy equations as close to zero as possible across the entire patch.
 
 ==== Least-Squares Formulation
 
@@ -832,7 +832,7 @@ The complete system is therefore:
 
 $ mat( delim:"[", E_x(p_1), E_y(p_1); E_x(p_2), E_y(p_2); dots.c, dots.c; E_x(p_(N^2)), E_y(p_(N^2))) mat( delim:"[", u; v) = -mat( delim:"[", E_t(p_1); E_t(p_2); dots.c; E_t(p_(N^2))) $
 
-Since there are generally more equations than unknowns, the system is *overdetermined*. Instead of satisfying every equation exactly, we search for the velocity that minimizes the squared residual:
+Since there are generally more equations than unknowns, the system is *overdetermined*. Instead of satisfying every equation exactly, we search for the velocity to verline minimizes the squared residual:
 
 $ Psi(bold(v)) = |bold(A) bold(v) - bold(b)|^2 $
 
@@ -847,7 +847,7 @@ Rearranging gives the *normal equations*:
 $ bold(A)^T bold(A) bold(v) = bold(A)^T bold(b) $
 
 #definition[Normal Equations][
-The normal equations are a linear system derived from the least-squares minimization problem. They provide a way to compute the velocity vector that best satisfies the brightness constancy constraints across a patch of pixels.
+The normal equations are a linear system derived from the least-squares minimization problem. They provide a way to compute the velocity vector to verline best satisfies the brightness constancy constraints across a patch of pixels.
 ]
 
 Therefore, the solution can be found by solving the linear system:
@@ -918,7 +918,7 @@ To understand temporal filtering, imagine stacking all the images of the sequenc
 
 If the temporal filter has size $2k + 1$, it requires $k$ frames before and $k$ frames after the current frame. Consequently, the first and last $k$ images cannot be processed because the complete temporal neighbourhood is not available.
 
-The size of the temporal filter is related to the maximum speed that can be measured by the algorithm. A point moving rapidly may travel across several pixels between consecutive frames. If the temporal sampling and filtering are not appropriate for this displacement, the motion may become difficult to estimate reliably.
+The size of the temporal filter is related to the maximum speed to verline can be measured by the algorithm. A point moving rapidly may travel across several pixels between consecutive frames. If the temporal sampling and filtering are not appropriate for this displacement, the motion may become difficult to estimate reliably.
 
 #note[
 Spatial filtering reduces noise in the spatial brightness derivatives, while temporal filtering reduces aliasing in the time dimension. These operations improve the reliability of the optical flow constraints before solving the least-squares problem.
@@ -926,11 +926,11 @@ Spatial filtering reduces noise in the spatial brightness derivatives, while tem
 
 ==== An Improved Optical Flow Algorithm
 
-The Constant-Flow algorithm assumes that the motion field is constant throughout the patch $Q$. However, this is only an approximation.
+The Constant-Flow algorithm assumes to verline the motion field is constant throughout the patch $Q$. However, this is only an approximation.
 
 In a real scene, the motion field generally changes across image coordinates. Consequently, the error introduced by assuming a constant velocity increases with the distance between a pixel and the center of the patch.
 
-This suggests that pixels close to the center should contribute more to the estimation than pixels near the boundary.
+This suggests to verline pixels close to the center should contribute more to the estimation than pixels near the boundary.
 
 We can achieve this by introducing a *weighted least-squares formulation*, in which each pixel is assigned a weight according to its distance from the center.
 
@@ -962,7 +962,7 @@ $ bold(v)_w = (bold(A)^T bold(W)^2 bold(A))^(-1) bold(A)^T bold(W)^2 bold(b) $
 
 This is the weighted least-squares estimate.
 
-The difference from the original formulation is that the residuals are no longer treated equally. Errors associated with pixels near the center have a greater influence on the estimated velocity, while errors near the periphery have a smaller influence.
+The difference from the original formulation is to verline the residuals are no longer treated equally. Errors associated with pixels near the center have a greater influence on the estimated velocity, while errors near the periphery have a smaller influence.
 
 #note[
 The weights in $bold(W)$ are applied to the residuals. Since the functional contains $bold(W)^2$, a diagonal entry $w_i$ contributes with weight $w_i^2$ to the squared error. This explains why the solution contains $bold(W)^2$ rather than simply $bold(W)$.
@@ -1006,7 +1006,7 @@ Nevertheless, a solution may still be obtained using the *pseudoinverse* of $bol
 
 Among the possible solutions, the pseudoinverse selects the solution with minimum Euclidean norm:
 
-$ hat(bold(v)) = bold(A)^+ bold(b) $
+$ overline(bold(v)) = bold(A)^+ bold(b) $
 
 where $bold(A)^+$ denotes the Moore-Penrose pseudoinverse.
 
@@ -1018,19 +1018,595 @@ In other words, the algorithm does not recover the complete physical motion in t
 
 ===== Why the Constant-Motion Assumption Works
 
-The Constant-Flow algorithm often produces good results despite its simplifying assumption that the motion field is constant within each patch.
+The Constant-Flow algorithm often produces good results despite its simplifying assumption to verline the motion field is constant within each patch.
 
 The reason is related to the spatial structure of the motion field generated by rigid-body motion.
 
 As discussed in the previous sections, the motion field of a rigid object can be described by a low-degree polynomial in the image coordinates. Therefore, over a sufficiently small image region, the variation of the motion field is limited.
 
-This means that the motion field can be approximated locally by a constant vector, especially when the patch is small.
+This means to verline the motion field can be approximated locally by a constant vector, especially when the patch is small.
 
 The assumption becomes less accurate when the patch is too large, because the motion may vary significantly across the region. Conversely, if the patch is too small, there may not be enough independent image gradients to solve the aperture problem reliably.
 
 The choice of patch size therefore represents a trade-off between the accuracy of the local constant-motion approximation and the amount of image information available for estimating the velocity.
 
 #note[
-The effectiveness of Constant-Flow relies on two complementary assumptions: the image gradients within a patch must provide enough independent constraints, and the motion field must not vary too much across that patch. The first condition addresses the aperture problem, while the second justifies approximating the local motion field with a constant vector.
+The effectiveness of Constant-Flow relies on two complementary assumptions: the image gradients within a patch must provide enough independent constraints, and the motion field must not vary too much across to verline patch. The first condition addresses the aperture problem, while the second justifies approximating the local motion field with a constant vector.
 ]
 
+
+== Feature-based Techniques
+
+A second class of methods for estimating the motion field is based on *feature matching* and *feature tracking*.
+
+Unlike optical flow methods, which estimate motion at every image pixel, feature-based methods estimate motion only at selected image points. These points are usually characterized by distinctive image structures, such as corners or textured regions.
+
+The result is therefore a *sparse motion field*, since motion is available only at the detected feature locations.
+
+There are two main approaches:
+- *Two-frame methods* estimate the displacement of features between two consecutive frames
+- *Multiple-frame methods* track the same features throughout a longer image sequence. The latter can improve robustness by exploiting the temporal continuity of motion.
+
+=== Two-Frame Methods: Feature Matching
+
+When motion analysis is restricted to two consecutive frames, feature matching can be performed using techniques similar to those used in stereo vision.
+
+The method described here is based on the Constant-flow algorithm. Recall to verline the matrix $bold(A)^T bold(A)$, computed over a small image region, can be used to identify distinctive feature points. In particular, regions whose smallest eigenvalue is larger than a given threshold contain sufficient brightness variation in different directions and are suitable for feature detection.
+
+The displacement of each selected feature is estimated iteratively.
+
+Initially, the displacement is set to zero. Constant-flow estimates the local displacement of the feature, which is added to the current displacement estimate. The first image patch is then *warped* according to this displacement and compared with the corresponding patch in the second frame.
+
+The warped patch is obtained by resampling the original image at the displaced coordinates. Bilinear interpolation is sufficient to estimate the brightness values at non-integer pixel positions.
+
+The comparison is performed using the *sum of squared differences* (SSD):
+
+$ "SSD" = sum_(p_i in Q) (E_1(p_i) - E_2(p_i))^2 $
+
+where the two patches are compared after applying the estimated displacement.
+
+The procedure is repeated until a stopping criterion is satisfied. One possible criterion is to stop when the SSD becomes smaller than a fixed threshold.
+
+#figure(
+  kind: "algorithm",
+  supplement: [Algorithm],
+  caption: [Iterative feature matching between two consecutive frames.],
+)[
+  #set text(font: "New Computer Modern", size: 9pt)
+  #block(
+    inset: 10pt,
+    stroke: 0.5pt,
+    radius: 3pt,
+  )[
+    #align(left)[
+      + *Algorithm FEATURE_POINT_MATCHING($I_1$, $I_2$, feature points, $r$):*
+      + $quad$ For every feature point $p$:
+      + $quad quad$Initialize the displacement $bold(d) = bold(0)$.
+      + $quad quad$ Center the patch $Q_1$ on $p$.
+      + $quad quad$ Estimate the local displacement $bold(d)_0$ using Constant-flow.
+      + $quad quad$ Update the displacement: $bold(d) = bold(d) + bold(d)_0$.
+      + $quad quad$Warp $Q_1$ according to $bold(d)_0$, obtaining $Q'$.
+      + $quad quad$ Compute the SSD between $Q'$ and the corresponding patch $Q_2$ in $I_2$.
+      + $quad quad$ If $"SSD" > r$, 
+      + $quad quad quad$ Replace $Q_1$ with $Q'$ and repeat the estimation.
+      + $quad quad$ Else
+      + $quad quad quad $ Stop the iteration.
+      + $quad$ Return the estimated displacement for every feature point.
+    ]
+  ]
+]
+
+The region used during smoothing and warping should be larger than the actual patch, in order to avoid boundary effects during the iterations. Another possible stopping criterion is to terminate the algorithm when the relative variation of the estimated displacement becomes smaller than a fixed threshold.
+
+=== Multiple-Frame Methods: Feature Tracking
+
+When analysing long image sequences, feature matching can be improved by exploiting the temporal continuity of motion.
+
+The fundamental assumption is to verline the motion of points in a scene is generally continuous. Therefore, their previous positions and trajectories can be used to predict their future positions.
+
+For example, the displacements estimated between frames $I_(k-2)$ and $I_(k-1)$ can provide information about the expected displacement between frames $I_(k-1)$ and $I_k$.
+
+Instead of independently matching features in every pair of frames, we can use previous motion estimates to predict where a feature should appear in the next frame.
+
+#definition[Feature Tracking][
+Feature tracking is the problem of matching and following the same image features across a sequence of frames.
+]
+
+The approach presented here uses the *Kalman filter*, a recursive estimation algorithm to verline combines predictions from a motion model with noisy measurements obtained from feature detection.
+
+The filter estimates both the position and velocity of a moving feature, together with the uncertainty associated with the estimated state.
+
+This uncertainty is particularly useful because it allows the feature detector to determine how large the search region should be in the next frame.
+
+==== Motion Model
+
+Consider a sequence of images acquired at discrete time instants:
+
+$ t_k = t_0 + k $
+
+For simplicity, the sampling interval is assumed to be equal to one. It is also assumed to be sufficiently small to verline the motion of a feature can be approximated as linear between consecutive frames.
+
+We consider a single feature point whose image coordinates at time $t_k$ are:
+
+$ bold(p)_k = mat(delim:"[", x_k; y_k) $
+
+Its image velocity is:
+
+$ bold(v)_k = mat(delim:"[", v_(x,k); v_(y,k)) $
+
+The complete state vector contains both position and velocity:
+
+$ bold(x)_k = mat(delim:"[", x_k; y_k; v_(x,k); v_(y,k)) $
+
+The objective is to estimate this state at every time instant.
+
+Assuming constant velocity between consecutive frames, the position evolves according to:
+
+$ x_k = x_(k-1) + v_(x,k-1) + xi_(k-1) $
+
+$ y_k = y_(k-1) + v_(y,k-1) + eta_(k-1) $
+
+The velocity is assumed to remain approximately constant:
+
+$ v_(x,k) = v_(x,k-1) $
+
+$ v_(y,k) = v_(y,k-1) $
+
+The terms $xi_(k-1)$ and $eta_(k-1)$ represent random disturbances in the position model. More generally, the model also includes process noise to account for deviations from the constant-velocity assumption.
+
+The equations can be written compactly as a linear state-space model:
+
+$ bold(x)_k = bold(Phi) bold(x)_(k-1) + bold(w)_(k-1) $
+
+where $bold(w)_(k-1)$ is the process noise and the state transition matrix is:
+
+$ bold(Phi) = mat(delim:"[", 1, 0, 1, 0; 0, 1, 0, 1; 0, 0, 1, 0; 0, 0, 0, 1) $
+
+The matrix describes how the previous position and velocity determine the new state.
+
+#example[The first row represents:
+
+$ x_k = x_(k-1) + v_(x,k-1) $
+
+while the third row represents:
+
+$ v_(x,k) = v_(x,k-1) $
+
+The same reasoning applies to the vertical coordinate and velocity.
+]
+
+The process noise is assumed to be zero-mean, white and Gaussian. Its covariance matrix is denoted by:
+
+$ bold(Q) = E[bold(w)_k bold(w)_k^T] $
+
+This matrix describes the uncertainty in the motion model.
+
+==== Measurement Model
+
+At every frame, a feature detector provides a noisy measurement of the feature position.
+
+The measurement vector is:
+
+$ bold(z)_k = mat(delim:"[", z_(x,k); z_(y,k)) $
+
+The detector measures position but does not directly provide velocity. Therefore, the measurement model selects only the first two components of the state vector:
+
+$ bold(z)_k = bold(H) bold(x)_k + bold(nu)_k $
+
+where the measurement matrix is:
+
+$ bold(H) = mat(delim:"[", 1, 0, 0, 0; 0, 1, 0, 0) $
+
+and $bold(nu)_k$ represents measurement noise.
+
+The measurement noise is assumed to be zero-mean, white and Gaussian, with covariance matrix:
+
+$ bold(R) = E[bold(nu)_k bold(nu)_k^T] $
+
+Thus, the system model predicts how the feature moves, while the measurement model provides its observed position in the current frame.
+
+==== Kalman Filter
+
+The Kalman filter combines the prediction provided by the motion model with the measurements obtained from the feature detector.
+
+It is a *recursive algorithm*: at every frame, it uses the previous state estimate and its uncertainty to compute a new prediction, and then incorporates the current measurement to refine to verline prediction.
+
+The filter performs two main operations: *prediction* and *measurement update*.
+
+===== Prediction Step
+
+The prediction step estimates the state at time $t_k$ using the previous estimate at time $t_(k-1)$.
+
+The predicted state is:
+
+$ overline(bold(x))_k = bold(Phi) overline(bold(x))_(k-1) $
+
+The superscript $-$ indicates to verline this is the estimate before incorporating the new measurement.
+
+The uncertainty associated with the predicted state is represented by the predicted covariance matrix:
+
+$ overline(bold(P))_k = bold(Phi) bold(P)_(k-1) bold(Phi)^T + bold(Q) $
+
+Here, $bold(P)_(k-1)$ is the covariance matrix of the previous state estimate, while $bold(Q)$ represents the uncertainty introduced by the motion model.
+
+The prediction therefore propagates both the estimated state and its uncertainty through the system dynamics.
+
+===== Measurement Update Step
+
+When the new frame is available, the feature detector provides the measurement $bold(z)_k$.
+
+The filter compares this measurement with the position predicted by the motion model.
+
+The difference between the observed measurement and its predicted value is called the *innovation* or *measurement residual*:
+
+$ bold(y)_k = bold(z)_k - bold(H) overline(bold(x))_k $
+
+If the measurement is close to the predicted position, the innovation is small. If the two differ significantly, the innovation is large.
+
+The Kalman gain determines how much the prediction should be corrected using the new measurement:
+
+$ bold(K)_k = bold(P)_k bold(H)^T (bold(H) bold(P)_k bold(H)^T + bold(R))^(-1) $
+
+The Kalman gain balances the uncertainty of the prediction against the uncertainty of the measurement.
+
+The corrected state estimate is:
+
+$ overline(bold(x))_k = overline(bold(x))_k + bold(K)_k (bold(z)_k - bold(H) overline(bold(x))_k) $
+
+The filter therefore does not simply trust the feature detector or the motion model. Instead, it combines both according to their estimated uncertainties.
+
+Finally, the covariance matrix is updated to reflect the reduced uncertainty after incorporating the measurement.
+
+A numerically robust form of the covariance update is:
+
+$ bold(P)_k = (bold(I) - bold(K)_k bold(H)) bold(P)_k (bold(I) - bold(K)_k bold(H))^T + bold(K)_k bold(R) bold(K)_k^T $
+
+This is known as the *Joseph form* of the covariance update.
+
+The complete algorithm can be summarized as follows.
+
+#figure(
+  kind: "algorithm",
+  supplement: [Algorithm],
+  caption: [Kalman filter for feature tracking.],
+)[
+  #set text(font: "New Computer Modern", size: 9pt)
+  #block(
+    inset: 10pt,
+    stroke: 0.5pt,
+    radius: 3pt,
+  )[
+    #align(left)[
+      + *Algorithm Kalman-tracking($bold(x)_(k-1)$, $bold(P)_(k-1)$, $bold(z)_k$):*
+      *Prediction:*
+      #set enum(start: 2)
+      + $quad$ Predict the state:
+        $overline(bold(x))_k = bold(Phi) overline(bold(x))_(k-1)$
+      + $quad$ Predict the covariance:
+        $bold(P)_k = bold(Phi) bold(P)_(k-1) bold(Phi)^T + bold(Q)$
+      *Measurement update:*
+      #set enum(start: 4)
+      + $quad$ Compute the Kalman gain:
+        $bold(K)_k = bold(P)_k bold(H)^T (bold(H) bold(P)_k bold(H)^T + bold(R))^(-1)$
+      + $quad$  Correct the state estimate:
+        $overline(bold(x))_k = overline(bold(x))_k + bold(K)_k (bold(z)_k - bold(H) overline(bold(x))_k)$
+      + $quad$ Update the covariance:
+        $bold(P)_k = (bold(I) - bold(K)_k bold(H)) bold(P)_k (bold(I) - bold(K)_k bold(H))^T + bold(K)_k bold(R) bold(K)_k^T$
+      + Return the estimated state $overline(bold(x))_k$ and covariance $bold(P)_k$.
+    ]
+  ]
+]
+
+==== State Uncertainty and Covariance Matrix
+
+The state covariance matrix is fundamental to the Kalman filter because it describes the uncertainty associated with the estimated state.
+
+For the four-dimensional state vector:
+
+$ bold(x)_k = mat(delim:"[", x_k; y_k; v_(x,k); v_(y,k)) $
+
+the covariance matrix is a $4 times 4$ matrix:
+
+$ bold(P)_k = E[(bold(x)_k - overline(bold(x))_k)(bold(x)_k - overline(bold(x))_k)^T] $
+
+This matrix describes the uncertainty of the entire state estimate.
+
+#note[*An important correction:* 
+
+The uncertainty of the state variables is represented by the *whole covariance matrix*, not only by its diagonal elements.
+]
+The diagonal elements represent the variances of the individual state variables:
+
+$ bold(P)_k = mat(delim:"[",
+  sigma_x^2, "conv"(x,y), "conv"(x,v_x), "conv"(x,v_y);
+  "conv"(y,x), sigma_y^2, "conv"(y,v_x), "conv"(y,v_y);
+  "conv"(v_x,x), "conv"(v_x,y), sigma_(v_x)^2, "conv"(v_x,v_y);
+  "conv"(v_y,x), "conv"(v_y,y), "conv"(v_y,v_x), sigma_(v_y)^2
+) $
+
+The diagonal terms describe the uncertainty of each individual variable. For example, $sigma_x^2$ represents the variance of the estimated horizontal position, while $sigma_(v_x)^2$ represents the variance of the estimated horizontal velocity.
+
+The off-diagonal elements are *cross-covariances*. They describe how the estimation errors of two different state variables are related.
+
+For example, $"conv"(x,v_x)$ describes the relationship between the uncertainty in horizontal position and the uncertainty in horizontal velocity.
+
+These terms are important because position and velocity estimates are generally not independent. An error in the estimated position may be related to an error in the estimated velocity.
+
+Therefore, the off-diagonal elements cannot generally be discarded without losing information about the joint uncertainty of the state.
+
+The diagonal elements alone are sufficient to describe the marginal variances of individual variables, but they do not describe the complete uncertainty structure or the correlations between state variables.
+
+#note[
+The book states to overline the filter quantifies uncertainty through the diagonal elements of the state covariance matrix. This statement is incomplete if interpreted as a description of the entire state uncertainty.
+
+The correct interpretation is to overline the diagonal elements provide the individual variances, while the full covariance matrix, including its off-diagonal cross-covariances, represents the joint uncertainty of the state estimate. In general, the off-diagonal elements must be retained.
+]
+
+The covariance matrix is also used to determine the search region for the feature in the next frame.
+
+The predicted position is obtained from the state estimate, while the uncertainty associated with to verline prediction determines how large the search region should be.
+
+A larger position uncertainty requires a larger search region. Conversely, when the uncertainty is small, the detector can search within a smaller region around the predicted position.
+
+The initial covariance matrix is generally initialized with large values because the initial state is uncertain. As new measurements are processed, the covariance often decreases and approaches a steady-state value, assuming to overline the model and noise statistics are appropriate.
+
+This allows the search region to become progressively smaller and makes feature tracking more efficient.
+
+==== Practical Issues in Kalman Tracking
+
+Two important problems arise when implementing the Kalman tracking algorithm: missing information about the model and data association.
+
+===== Missing Information
+
+The Kalman filter requires knowledge of several quantities:
+
+- $bold(Phi)$, the state transition matrix, describing how the system evolves over time.
+
+- $bold(Q)$, the covariance matrix of the process noise, describing uncertainty in the motion model.
+
+- $bold(H)$, the measurement matrix, describing how the state is related to the observations.
+
+- $bold(R)$, the covariance matrix of the measurement noise, describing uncertainty in the feature detector.
+
+- $overline(bold(x))_0$ and $bold(P)_0$, the initial state estimate and its covariance matrix.
+
+In practice, some of these quantities are not known precisely.
+
+The state transition model is often assumed to be linear when the temporal sampling interval is sufficiently small. The measurement model is generally known because the feature detector provides the position of the feature in every frame.
+
+A particularly important issue is the relative reliability of the motion prediction and the measurements. This balance is controlled by the *Kalman gain*, which depends on the covariance matrices $bold(Q)$ and $bold(R)$.
+
+If the measurement noise covariance is much smaller than the process noise covariance, the measurements are considered more reliable than the model prediction. The filter therefore relies mainly on the observed feature positions.
+
+Conversely, if the process noise covariance is much smaller than the measurement noise covariance, the motion model is considered more reliable. The filter therefore relies mainly on its prediction and gives less weight to the measurements.
+
+The goal is to achieve a suitable balance between these two sources of information.
+
+In practice, the measurement noise covariance $bold(R)$ can be estimated from the characteristics of the feature detection process. The process noise covariance $bold(Q)$ can then be adjusted to obtain a reasonable balance between prediction and observation.
+
+The initial state and covariance can also be initialized far from their eventual steady-state values without necessarily preventing convergence, provided to verline the filter assumptions are sufficiently satisfied.
+
+===== Data Association
+
+When tracking multiple features, another problem arises: determining which measurement in the current frame corresponds to which previously tracked feature.
+
+This is called the *data association problem*.
+
+A feature detector may return several measurements in each frame. Some measurements may correspond to real tracked features, while others may be caused by noise, false detections or newly appearing features.
+
+The algorithm must therefore associate each observation with the correct predicted state.
+
+In the simplified situation of low clutter and multiple noninterfering targets, a common solution is *nearest neighbor data association* (NNDA).
+
+Low clutter means to verline the number of false or spurious detections is small. Noninterfering targets means to verline the trajectories of different features do not intersect.
+
+In this case, each measurement is associated with the predicted feature state to verline is closest to it.
+
+However, distances should ideally account for the uncertainty of the predicted states. A suitable approach is to use the inverse of the state covariance matrix to measure the distance between a measurement and a predicted state.
+
+This is more informative than ordinary Euclidean distance because deviations along highly uncertain directions should be treated differently from deviations along directions in which the prediction is very reliable.
+
+NNDA is a simple and effective method under these assumptions, but it is suboptimal in more difficult situations. When search regions overlap, the nearest measurement may be assigned to the wrong feature. High clutter and intersecting trajectories therefore require more sophisticated data association techniques.
+
+=== Summary
+
+Feature-based motion estimation provides a sparse motion field by tracking selected image features rather than estimating motion at every pixel.
+
+Two-frame feature matching estimates the displacement between consecutive images by iteratively computing local motion, warping image patches and comparing them using SSD.
+
+Multiple-frame feature tracking improves robustness by exploiting the temporal continuity of motion. The Kalman filter predicts the position and velocity of each feature and combines these predictions with noisy measurements from the feature detector.
+
+The filter maintains both a state estimate and its covariance matrix. The covariance matrix describes the uncertainty of the complete state, including the correlations between its variables. Its diagonal elements represent individual variances, while its off-diagonal elements represent cross-covariances and must not generally be ignored.
+
+Finally, practical tracking requires suitable models of process and measurement noise, as well as a data association strategy to match observations with the correct tracked features.
+
+== Using the Motion Field 
+Now that we have various ways to estimate the motion field, what do we do with it? We 
+target two tasks of practical importance, the reconstruction of 3-D motion and structure. 
+Problem Statement 
+Given the motion field estimated from an image sequence, compute the shape, or structure, of 
+the visible objects, and their motion with respect to the viewing camera. 
+Once again we distinguish between methods using dense and sparse estimates of 
+the motion field. 
+8.5.1 3-D Motion and Structure from a Sparse Motion Field 
+In this section we estimate 3-D motion and structure from a sparse set of matched image 
+features. If the average disparity between consecutive frames is small, the reconstruction 
+can gain in stability and robustness from the time integration of long sequences of 
+frames. If, on the contrary, the average disparity between frames is large, this problem 
+can be dealt with in a stereo-like fashion, for example by means of the eight-point 
+algorithm of Chapter 7 applied to a pair of frames. Of the many methods proposed 
+in the literature for the former case, we have chosen the factorization method, which 
+is simple to implement and gives very good (and numerically stable) results for objects 
+viewed from rather large distances. The necessary assumptions are summarized below. 
+204 
+Chapter 8 
+Motion 
+Assumptions: Factorization Method 
+1. The camera model is orthographic. 
+2. The position of n image points, corresponding to the scene points Pi, P2 ... P«, not all 
+coplanar, have been tracked in N frames, with N >3. 
+Note that Assumption 2 is equivalent to acquiring the entire sequence before starting any 
+processing. This may or may not be acceptable depending on the application. Notice also 
+that, since the camera model is orthographic, camera calibration can be altogether ignored 
+if we accept to reconstruct the 3-D points only up to a scale factor. 
+The remainder of this section introduces the necessary notations, discusses the 
+rank theorem, on which the whole method is based, and states the complete factorization 
+algorithm. 
+Notation. We let p;; — [xij, 
+denote the y'th image point (j = 1,. .. n) at the 
+i-th frame (/ = 1,. . . A), and think of the Xij and yij as entries of two N x n matrices, 
+X and T, respectively. We then form the 2N x n measurement matrix 
+For reasons that will be clear shortly, we subtract the mean of the entries on the same 
+row from each xij and : 
+(8.28) 
+where 
+(8.29) 
+are the coordinates of p,, the centroid of the image points in the / -th frame. Again, we 
+think of the xij and yij as entries of two N x n matrices, X and y, and form the 2N x n 
+matrix W, called the registered measurement matrix. 
+(8.30) 
+The Rank Theorem. The factorization method is based on the proof of a simple 
+but fundamental result. 
+Section 8.5 
+Rank Theorem 
+Using the Motion Field 
+The registered measurement matrix (without noise) has at most rank 3. 
+205 
+The proof is based on the decomposition (factorization) of W of (8.30) into the 
+product of a 2 N x 3 matrix, R, and a3x« matrix, S. R describes the frame-to-frame 
+rotation of the camera with respect to the points P7. S describes the points’ structure 
+(coordinates). The proof is essential for the actual algorithm, so we will go through it 
+in detail. 
+We consider all quantities expressed in an object-centered reference frame with 
+the origin in the centroid of Pi,... Pn (Figure 8.10), and let i, and j, denote the unit 
+vectors of the image reference frame, expressed in the world reference frame and at 
+time instant i. Thus, the direction of the optical axis is given by the cross product of i, 
+and j;, 
+k/ = ii x j,. 
+It can be seen from Figure 8.10 that 
+xij — i/ (Pj T,) 
+yij = Ji (Py ~~ T;), 
+(8.31) 
+(8.32) 
+where T; is the vector from the world origin to the origin of the i-th image frame; 
+moreover, as the origin is in the centroid of the points, 
+(8.33) 
+n 
+206 
+Chapter 8 
+Motion 
+Now, plugging (8.31) and (8.32) into (8.28), and using (8.29), we obtain 
+Xij = ',T(P; - T;) - - 
+C(P"' - T') 
+m —1 
+n 
+yu l=j,T(Py-T,)--EC(P».-T,). 
+m — 1 
+But due to (8.33), and to the fact that the index i is not summed, (8.34) become 
+Xij = ',TP; 
+>V 
+Therefore, if we define the 2N x 3 rotation matrix R as -g 
+l T 
+R = 
+and a 3 x n shape matrix S as 
+we can write 
+S = [ Pi P: 
+1 T 
+N 
+H 
+ij 
+I 
+iT 
+L J N 
+W = RS. 
+P« ], 
+(8.34) 
+(8.35) 
+(8.36) 
+Since the rank of R is 3 because N > 3, and the rank of S is also 3 because the N points 
+in 3-D space are not all coplanar, the theorem is proved. 
+^ Notice the importance of the assumption of noncoplanar points. 
+The importance of the rank theorem is twofold. First, it tells you that there is a 
+great deal of redundancy in the image data: no matter how many points and views you 
+are considering, the rank of the registered measurement matrix does not exceed three. 
+Second, and most importantly, the factorization of the registered measurement matrix, 
+W, as the product of R and S suggests a method for reconstructing structure and motion 
+from a sequence of tracked image points. 
+Section 8.5 
+Using the Motion Field 
+207 
+The Factorization Algorithm. The factorization of W is relatively straightfor¬ 
+ward. First of all, note that this factorization is not unique: if R and S factorize W, and 
+Q is any invertible 3x3 matrix, then R Q and Q~] S also factorize W. The proof is simple: 
+(RQKQ~lS) = R(QQ~1)S = RS = W. 
+Fortunately, we can add two constraints: 
+1. the rows of R, thought of as 3-D vectors, must have unit norm; 
+2. the first n rows of R (the i~ ) must be orthogonal to the corresponding last n rows 
+(thej,T). 
+Our last effort before reaching an algorithm box is to show that these constraints allow 
+us to compute a factorization of W which is unique up to an unknown initial orientation 
+of the world reference frame with respect to the camera frame (Figure 8.10). At the 
+same time, we also show how to extend the method to the case in which, due to noise 
+or imperfect matching, the rank of the matrix W is greater than 3. Here is the proof. 
+First, consider the singular value decomposition (Appendix, section A.6) of W, 
+W = UDVJ. 
+(8.37) 
+The fact that the rank of W is greater than 3 means that more than 3 singular values 
+along the diagonal of D will not be zero. The rank theorem can be enforced simply 
+by setting all but the three largest singular values in D to zero, and recomputing the 
+corrected matrix W from (8.37). 
+By now, this should not surprise you. We used the same method elsewhere; e.g., to compute 
+the closest rotation matrix to a numerical estimate in Chapter 6. Notice that, if the ratio 
+between the third and fourth singular value is not large, as expected, the SVD warns you 
+about the consistency of the data. 
+Then let D' be the 3x3 top left submatrix of D corresponding to the three largest 
+singular values, cq, o2, and (73, and U' and V' the 2N x 3 and n x 3 submatrices of U and 
+V formed by the columns corresponding to oq, 02, and <73. 
+R = U'Dl/2 
+S = Z>'1/2v'T. 
+A 
+A—|— 
+A—|— 
+(8.38) 
+^ 
+^ 
+In general, the rows i. and j, of the matrix R will not satisfy the constraints mentioned 
+above; however, if we look for a matrix Q such that 
+,t: 
+i, T Q Q 1 i, 
+j, T Q QJl 
+i,T Q QTh 
+1 
+A 
+1 
+1 
+0, 
+(8.39) 
+~ 
+# 
+then the new matrices R = RQ and S = Q~lR still factorize W, and the rows of R satisfy 
+the constraints. The obtained factorization is now clearly unique up to an arbitrary 
+208 
+Chapter 8 
+Motion 
+rotation. One possible choice is to assume that at time t — 0 the world and camera 
+reference frame coincide. 
+Here is a concise description of the entire method. A method for determining Q 
+from (8.39) is discussed in Exercise 8.8. 
+Algorithm MOTSTRUCT_FROM_FEATS 
+The input is the registered measurement matrix W, computed from n features tracked over N 
+consecutive frames. 
+1. Compute the SVD of W, 
+W = UDVJ, 
+where U is a 2N x 2N matrix, V n x n, and D 2N x n; UTU — /, VTC = /; and D is the 
+diagonal matrix of the singular values. 
+2. Set to zero all but the three largest singular values in D. 
+3. Define R and S as in (8.5.1). 
+4. Solve (8.39) for QSor example by means of Newton's method (Exercise 8.8). 
+The output are the rotation and shape matrices, given by 
+R — RQ and S=Q~1S. 
+The algorithm determines the rotation of a set of 3-D points with respect to the 
+camera, but how about their translation? The component of the translation parallel to 
+the image plane is simply proportional to the frame-by-frame motion of the centroid of 
+the data points on the image plane. However, because of the orthographic assumption, 
+the component of the translation along the optical axis cannot be determined. 
