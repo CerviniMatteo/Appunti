@@ -753,3 +753,284 @@ Under the assumptions of Lambertian reflectance, a point light source at infinit
 Optical flow techniques therefore estimate apparent image motion from image sequences and use it as an approximation of the physical motion field.
 
 == Estimating the Motion Field 
+The estimation of the motion field is a useful starting point for the solution of many motion problems. 
+
+The many techniques devised by the computer vision community can be 
+roughly divided into two major classes: 
+- *Differential techniques* are based on the spatial and temporal variations of the image  brightness at all pixels, and can be regarded as methods for computing optical flow. 
+- *Matching techniques* estimate the disparity of special image points (features) between frames. 
+
+=== Differential Techniques 
+In recent (and not so recent) years a large number of differential techniques for computing optical flow have been proposed, some of them require the solution of a system of partial differential equations, others the computation of second and higher-order derivatives of the image brightness, others again least-squares estimates of the parameters characterizing the optical flow. 
+
+Methods in the latter class have at least two 
+advantages over those in the first two: 
+- They are not iterative; therefore, they are genuinely local, and less biased than iterative methods by possible discontinuities of the motion field.
+- They do not involve derivatives of order higher than the first; therefore, they are less sensitive to noise than methods requiring higher-order derivatives
+
+#note[*Basic Assumptions of Differential Techniques*
+
+  We describe a differential technique that gives good results.
+
+  The basic assumptions are:
+  1. The image brightness constancy equation yields a good approximation of the normal component of the motion field.
+  2. The motion field is well approximated by a constant vector, $bold(v)$, within any small patch of the image plane.
+]
+
+
+==== An Optical Flow Algorithm
+
+The aperture problem can be addressed by considering a small neighbourhood of pixels instead of estimating the motion independently at each image point.
+
+The main idea is to assume that the motion field is approximately *constant within a small image patch*. This means that all pixels belonging to the same patch are assumed to share the same velocity vector.
+
+Let $Q$ be a square image region containing $N times N$ pixels. For each pixel $p_i in Q$, the brightness constancy equation can be written as:
+
+$ (nabla E(p_i))^T bold(v) + E_t(p_i) = 0 $
+
+where $nabla E(p_i)$ and $E_t(p_i)$ are the spatial and temporal brightness derivatives evaluated at pixel $p_i$, respectively.
+
+Since the velocity is assumed to be constant throughout the patch, the same vector $bold(v)$ must satisfy all the equations associated with the pixels in $Q$.
+
+A typical patch size is $5 times 5$, meaning that each patch contains $N^2 = 25$ pixels and therefore provides 25 equations for only two unknowns.
+
+In practice, the equations will not generally admit an exact solution, because of image noise, discretization errors and deviations from the constant-motion assumption. We therefore look for the velocity vector that minimizes the total squared error.
+
+The optical flow within $Q$ can be estimated by minimizing the following functional:
+
+$ Psi(bold(v)) = sum_(p_i in Q) ((nabla E(p_i))^T bold(v) + E_t(p_i))^2 $
+
+This is a *least-squares problem*: we seek the velocity vector that makes the brightness constancy equations as close to zero as possible across the entire patch.
+
+==== Least-Squares Formulation
+
+To solve the minimization problem, we can rewrite all the individual constraints as a single linear system.
+
+For each pixel $p_i$, the brightness constancy equation is:
+
+$ E_x(p_i) u + E_y(p_i) v = -E_t(p_i) $
+
+where $E_x(p_i)$ and $E_y(p_i)$ are the spatial brightness derivatives, and $E_t(p_i)$ is the temporal derivative.
+
+Collecting the equations for all $N^2$ pixels gives:
+
+$ bold(A) bold(v) = bold(b) $
+
+where $bold(v)$ contains the two unknown motion components:
+
+$ bold(v) = mat(delim:"[", u; v) $
+
+The matrix $bold(A)$ contains the spatial image gradients evaluated at every pixel in the patch. It has $N^2$ rows and two columns:
+
+$ bold(A) = mat(delim:"[", E_x(p_1), E_y(p_1); E_x(p_2), E_y(p_2); dots.c, dots.c; E_x(p_(N^2)), E_y(p_(N^2))) $
+
+The vector $bold(b)$ contains the negative temporal derivatives:
+
+$ bold(b) = -mat( delim:"[", E_t(p_1); E_t(p_2); dots.c; E_t(p_(N^2))) $
+
+The complete system is therefore:
+
+$ mat( delim:"[", E_x(p_1), E_y(p_1); E_x(p_2), E_y(p_2); dots.c, dots.c; E_x(p_(N^2)), E_y(p_(N^2))) mat( delim:"[", u; v) = -mat( delim:"[", E_t(p_1); E_t(p_2); dots.c; E_t(p_(N^2))) $
+
+Since there are generally more equations than unknowns, the system is *overdetermined*. Instead of satisfying every equation exactly, we search for the velocity that minimizes the squared residual:
+
+$ Psi(bold(v)) = |bold(A) bold(v) - bold(b)|^2 $
+
+Here, the residual vector $bold(A) bold(v) - bold(b)$ measures how much each individual brightness constraint is violated by the estimated velocity.
+
+The least-squares solution is obtained by setting the derivative of this functional with respect to $bold(v)$ equal to zero:
+
+$ partial Psi / partial bold(v) = 2 bold(A)^T (bold(A) bold(v) - bold(b)) = bold(0) $
+
+Rearranging gives the *normal equations*:
+
+$ bold(A)^T bold(A) bold(v) = bold(A)^T bold(b) $
+
+#definition[Normal Equations][
+The normal equations are a linear system derived from the least-squares minimization problem. They provide a way to compute the velocity vector that best satisfies the brightness constancy constraints across a patch of pixels.
+]
+
+Therefore, the solution can be found by solving the linear system:
+
+$ bold(A)^T bold(A) bold(v) = bold(A)^T bold(b) $ <eq:normal-equations>
+
+If $bold(A)^T bold(A)$ is invertible, the least-squares solution is:
+
+$ bold(v) = (bold(A)^T bold(A))^(-1) bold(A)^T bold(b) $ <eq:least-squares-flow>
+
+The estimated vector $bold(v)$ represents the optical flow at the *center of the patch* $Q$. By repeating this procedure for every image location, we obtain a dense optical flow field.
+
+#note[
+The matrix $bold(A)$ has dimensions $N^2 times 2$, because every pixel contributes one equation with two unknowns. Consequently, $bold(A)^T bold(A)$ is a $2 times 2$ matrix. This is important because the original system may contain many equations, but the final problem only requires solving a system with two unknowns.
+]
+
+==== Algorithm Constant-Flow
+
+The algorithm receives a time-varying sequence of images:
+
+$ E_1, E_2, dots, E_n $
+
+and estimates the optical flow by assuming locally constant motion inside a square patch $Q$ of size $N times N$, typically with $N = 5$.
+
+Before estimating the spatial and temporal derivatives, the image sequence is filtered to reduce noise and prevent aliasing.
+
+#figure(
+  kind: "algorithm",
+  supplement: [Algorithm],
+  caption: [Optical flow estimation under the assumption of locally constant motion.],
+)[
+  #set text(font: "New Computer Modern", size: 9pt)
+  #block(
+    inset: 10pt,
+    stroke: 0.5pt,
+    radius: 3pt,
+  )[
+    #align(left)[
+      + *Algorithm Constant-Flow($E_1, E_2, dots, E_n$, $Q$):*
+      + Filter every image spatially with a Gaussian filter of standard deviation $sigma_s$.
+      + Filter the image sequence temporally with a Gaussian filter of standard deviation $sigma_t$.
+      + Discard the first and last $k$ images affected by temporal filtering.
+      + For every pixel in every remaining image:
+        + Compute the spatial gradient matrix $bold(A)$ using the pixels in the local patch $Q$.
+        + Compute the temporal derivative vector $bold(b)$.
+        + Solve the normal equations $bold(A)^T bold(A) bold(v) = bold(A)^T bold(b)$.
+        + Assign the estimated velocity $bold(v)$ to the center of the patch.
+      + Return the estimated optical flow field.
+    ]
+  ]
+]
+
+The algorithm uses two Gaussian filters, one for the spatial dimensions and one for the temporal dimension.
+
+*Spatial filtering* is performed independently on each image, using a Gaussian kernel with standard deviation typically equal to:
+
+$ sigma_s = 1.5 " pixels" $
+
+Its purpose is to attenuate image noise before computing the spatial derivatives. Since the image gradient is obtained by differentiating brightness values, noise can significantly affect its estimation.
+
+*Temporal filtering* is performed along the time dimension, using a Gaussian kernel with standard deviation typically equal to:
+
+$ sigma_t = 1.5 " frames" $
+
+Its purpose is to reduce temporal aliasing and make the temporal brightness derivative more reliable.
+
+To understand temporal filtering, imagine stacking all the images of the sequence one on top of another. Each image occupies a different position along the temporal dimension. Filtering is then applied to sequences of pixels having the same spatial coordinates but belonging to different frames.
+
+If the temporal filter has size $2k + 1$, it requires $k$ frames before and $k$ frames after the current frame. Consequently, the first and last $k$ images cannot be processed because the complete temporal neighbourhood is not available.
+
+The size of the temporal filter is related to the maximum speed that can be measured by the algorithm. A point moving rapidly may travel across several pixels between consecutive frames. If the temporal sampling and filtering are not appropriate for this displacement, the motion may become difficult to estimate reliably.
+
+#note[
+Spatial filtering reduces noise in the spatial brightness derivatives, while temporal filtering reduces aliasing in the time dimension. These operations improve the reliability of the optical flow constraints before solving the least-squares problem.
+]
+
+==== An Improved Optical Flow Algorithm
+
+The Constant-Flow algorithm assumes that the motion field is constant throughout the patch $Q$. However, this is only an approximation.
+
+In a real scene, the motion field generally changes across image coordinates. Consequently, the error introduced by assuming a constant velocity increases with the distance between a pixel and the center of the patch.
+
+This suggests that pixels close to the center should contribute more to the estimation than pixels near the boundary.
+
+We can achieve this by introducing a *weighted least-squares formulation*, in which each pixel is assigned a weight according to its distance from the center.
+
+Let $bold(W)$ be a diagonal matrix containing the weights associated with the pixels in $Q$:
+
+$ bold(W) = mat( delim:"[", w_1, 0, dots.c, 0; 0, w_2, dots.c, 0; dots.c, dots.c, dots.c, dots.c; 0, 0, dots.c, w_(N^2)) $
+
+The weights are typically larger for pixels close to the center of the patch and smaller for pixels near its boundaries.
+
+The weighted least-squares functional becomes:
+
+$ Psi_w(bold(v)) = |bold(W)(bold(A) bold(v) - bold(b))|^2 $
+
+Equivalently:
+
+$ Psi_w(bold(v)) = (bold(A) bold(v) - bold(b))^T bold(W)^T bold(W) (bold(A) bold(v) - bold(b)) $
+
+For a diagonal weight matrix, $bold(W)^T = bold(W)$, so:
+
+$ Psi_w(bold(v)) = (bold(A) bold(v) - bold(b))^T bold(W)^2 (bold(A) bold(v) - bold(b)) $
+
+The minimization is performed in the same way as for ordinary least squares. Differentiating with respect to the velocity and setting the result to zero gives:
+
+$ bold(A)^T bold(W)^2 bold(A) bold(v)_w = bold(A)^T bold(W)^2 bold(b) $
+
+Therefore, the weighted solution is:
+
+$ bold(v)_w = (bold(A)^T bold(W)^2 bold(A))^(-1) bold(A)^T bold(W)^2 bold(b) $
+
+This is the weighted least-squares estimate.
+
+The difference from the original formulation is that the residuals are no longer treated equally. Errors associated with pixels near the center have a greater influence on the estimated velocity, while errors near the periphery have a smaller influence.
+
+#note[
+The weights in $bold(W)$ are applied to the residuals. Since the functional contains $bold(W)^2$, a diagonal entry $w_i$ contributes with weight $w_i^2$ to the squared error. This explains why the solution contains $bold(W)^2$ rather than simply $bold(W)$.
+]
+
+==== Concluding Remarks on Optical Flow Methods
+
+It is useful to examine the image regions in which Constant-Flow fails.
+
+As previously discussed, the aperture problem occurs when the available image gradients do not provide enough independent information to determine both components of the motion.
+
+This limitation can be studied by analysing the matrix $bold(A)^T bold(A)$.
+
+For the matrix $bold(A)$ defined above, we have:
+
+$ bold(A)^T bold(A) = mat( delim:"[", sum_(p_i in Q) E_x(p_i)^2, sum_(p_i in Q) E_x(p_i) E_y(p_i); sum_(p_i in Q) E_x(p_i) E_y(p_i), sum_(p_i in Q) E_y(p_i)^2) $ <eq:ata-matrix>
+
+The matrix is symmetric and contains the sums of products of the spatial brightness derivatives over the entire patch.
+
+Its diagonal entries measure the amount of horizontal and vertical brightness variation, respectively. The off-diagonal entries describe how the two gradient components vary together.
+
+The matrix is singular if and only if all the spatial gradients in the patch are either zero or parallel to one another.
+
+To understand why, consider the determinant of the matrix:
+
+$ det(bold(A)^T bold(A)) = (sum E_x^2)(sum E_y^2) - (sum E_x E_y)^2 $
+
+Here, all the sums are evaluated over the pixels belonging to $Q$.
+
+If the gradients are all parallel, they provide information about only one direction of motion. In this case, the two columns of $bold(A)$ are linearly dependent, and the matrix $bold(A)^T bold(A)$ is singular.
+
+If all the gradients are zero, the matrix is also singular because the image contains no spatial brightness variation from which motion can be inferred.
+
+In either case, the system does not contain enough independent information to recover both motion components.
+
+===== The Normal Flow as a Minimum-Norm Solution
+
+When $bold(A)^T bold(A)$ is singular, the inverse required by the ordinary least-squares solution does not exist.
+
+Nevertheless, a solution may still be obtained using the *pseudoinverse* of $bold(A)$.
+
+Among the possible solutions, the pseudoinverse selects the solution with minimum Euclidean norm:
+
+$ hat(bold(v)) = bold(A)^+ bold(b) $
+
+where $bold(A)^+$ denotes the Moore-Penrose pseudoinverse.
+
+When all gradients are parallel, this minimum-norm solution corresponds to the *normal flow*: the velocity component perpendicular to the iso-brightness curves, with no additional tangential component.
+
+This is consistent with the aperture problem. The image data determine the normal component, but provide no information about the tangential component. The minimum-norm solution therefore sets the undetermined tangential component to zero.
+
+In other words, the algorithm does not recover the complete physical motion in this situation. It returns the simplest velocity vector compatible with the available brightness constraints.
+
+===== Why the Constant-Motion Assumption Works
+
+The Constant-Flow algorithm often produces good results despite its simplifying assumption that the motion field is constant within each patch.
+
+The reason is related to the spatial structure of the motion field generated by rigid-body motion.
+
+As discussed in the previous sections, the motion field of a rigid object can be described by a low-degree polynomial in the image coordinates. Therefore, over a sufficiently small image region, the variation of the motion field is limited.
+
+This means that the motion field can be approximated locally by a constant vector, especially when the patch is small.
+
+The assumption becomes less accurate when the patch is too large, because the motion may vary significantly across the region. Conversely, if the patch is too small, there may not be enough independent image gradients to solve the aperture problem reliably.
+
+The choice of patch size therefore represents a trade-off between the accuracy of the local constant-motion approximation and the amount of image information available for estimating the velocity.
+
+#note[
+The effectiveness of Constant-Flow relies on two complementary assumptions: the image gradients within a patch must provide enough independent constraints, and the motion field must not vary too much across that patch. The first condition addresses the aperture problem, while the second justifies approximating the local motion field with a constant vector.
+]
+
