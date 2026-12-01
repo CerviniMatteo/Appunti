@@ -393,27 +393,87 @@ Consider a 5 × 5 grayscale image and a 3 × 3 Sobel kernel. The kernel moves ac
 
 At each position, the corresponding image values are multiplied by the kernel coefficients and summed to produce one output pixel.
 
+// ============================================================
+// INPUT IMAGE
+// ============================================================
 
-#let convolution-demo(pixels, kernel, width: 5, max-value: 255) = {
-  // Matrix dimensions
+#let pixels = (
+  10, 20, 40, 80, 100,
+  20, 50, 80, 90, 130,
+  30, 60, 100, 140, 180,
+  50, 70, 110, 170, 220,
+  60, 90, 150, 200, 255,
+)
+
+#let width = 5
+
+// ============================================================
+// FILTER DEFINITIONS
+// ============================================================
+
+#let filters = (
+  (
+    name: "Sobel X",
+    label: <sobel-x>,
+    kernel: (
+      -1, 0, 1,
+      -2, 0, 2,
+      -1, 0, 1,
+    ),
+  ),
+  (
+    name: "Sobel Y",
+    label: <sobel-y>,
+    kernel: (
+      -1, -2, -1,
+       0,  0,  0,
+       1,  2,  1,
+    ),
+  ),
+  (
+    name: "Prewitt",
+    label: <prewitt>,
+    kernel: (
+      -1, 0, 1,
+      -1, 0, 1,
+      -1, 0, 1,
+    ),
+  ),
+  (
+    name: "Laplacian",
+    label: <laplacian>,
+    kernel: (
+       0,  1,  0,
+       1, -4,  1,
+       0,  1,  0,
+    ),
+  ),
+)
+
+// ============================================================
+// CONVOLUTION FUNCTION
+// ============================================================
+
+#let convolution-demo(
+  pixels,
+  kernel,
+  width: 5,
+  max-value: 255,
+) = {
   let height = calc.floor(pixels.len() / width)
   let kh = calc.floor(calc.sqrt(kernel.len()))
   let kw = kh
 
-  assert(pixels.len() == width * height,
-    message: "Invalid image dimensions")
-  assert(kernel.len() == kh * kw,
-    message: "Kernel must be square")
+  assert(pixels.len() == width * height)
+  assert(kernel.len() == kh * kw)
 
-  // Output dimensions (valid convolution, stride = 1)
   let oh = height - kh + 1
   let ow = width - kw + 1
 
-  assert(oh > 0 and ow > 0,
-    message: "Kernel is larger than the image")
+  assert(oh > 0 and ow > 0)
 
   // Clone original image
-  let pixels_new = array(pixels)
+  let pixels-new = array(pixels)
 
   // Pixel access
   let pixel = (r, c) => pixels.at(r * width + c)
@@ -424,20 +484,22 @@ At each position, the corresponding image values are multiplied by the kernel co
     let c = index - r * ow
 
     let sum = 0
+
     for i in range(kh) {
       for j in range(kw) {
         sum += pixel(r + i, c + j) * kernel.at(i * kw + j)
       }
     }
+
     sum
   })
 
-  // Clip output to valid grayscale range
+  // Clip values
   let output = results.map(v =>
     calc.min(max-value, calc.max(0, v))
   )
 
-  // Update the central pixels, preserving the border
+  // Update central pixels, preserve border
   let row-offset = calc.floor(kh / 2)
   let col-offset = calc.floor(kw / 2)
 
@@ -445,13 +507,21 @@ At each position, the corresponding image values are multiplied by the kernel co
     let r = calc.floor(index / ow)
     let c = index - r * ow
 
-    let target = (r + row-offset) * width + (c + col-offset)
+    let target = (
+      (r + row-offset) * width +
+      (c + col-offset)
+    )
 
-    pixels_new.at(target) = output.at(index)
+    pixels-new.at(target) = output.at(index)
   }
 
+  // ----------------------------------------------------------
   // Image renderer
-  let image-grid = (r: none, c: none, matrix) => grid(
+  // ----------------------------------------------------------
+
+
+
+  let image-grid = (matrix, r: none, c: none) => grid(
     columns: width,
     gutter: 1.15pt,
     align: center + horizon,
@@ -470,21 +540,30 @@ At each position, the corresponding image values are multiplied by the kernel co
         width: 17pt,
         height: 17pt,
         fill: rgb(v, v, v),
-        stroke: 1pt + if highlighted { red } else { gray },
+        stroke: 1pt + if highlighted {
+          red
+        } else {
+          gray
+        },
+
         text(
           weight: "bold",
           size: 8pt,
-          fill: if v < 150 { white } else { black }
+          fill: if v < 150 { white } else { black },
         )[#v]
       )
     })
   )
 
+  // ----------------------------------------------------------
   // Kernel renderer
+  // ----------------------------------------------------------
+
   let kernel-grid = grid(
     columns: kw,
     gutter: 1pt,
     align: center + horizon,
+
     ..kernel.map(v => box(
       width: 17pt,
       height: 17pt,
@@ -494,23 +573,30 @@ At each position, the corresponding image values are multiplied by the kernel co
     ))
   )
 
-  // Output renderer
+  // ----------------------------------------------------------
+  // Progressive output renderer
+  // ----------------------------------------------------------
+
   let output-grid = (n) => grid(
     columns: ow,
     gutter: 1pt,
     align: center + horizon,
+
     ..range(output.len()).map(i => {
       let v = output.at(i)
 
       box(
         width: 17pt,
         height: 17pt,
+
         fill: if i < n {
           rgb(190, 220, 255)
         } else {
           rgb(245, 245, 245)
         },
+
         stroke: 0.5pt + gray,
+
         if i < n {
           text(size: 7pt, weight: "bold")[#v]
         } else {
@@ -520,7 +606,10 @@ At each position, the corresponding image values are multiplied by the kernel co
     })
   )
 
+  // ----------------------------------------------------------
   // Individual convolution step
+  // ----------------------------------------------------------
+
   let stage = (n) => {
     let r = calc.floor((n - 1) / ow)
     let c = (n - 1) - r * ow
@@ -532,9 +621,10 @@ At each position, the corresponding image values are multiplied by the kernel co
       breakable: false,
     )[
       #align(center)[
-        #text(weight: "bold", fill: rgb(90, 55, 140))[
-          Convolution — Step #n
-        ]
+        #text(
+          weight: "bold",
+          fill: rgb(90, 55, 140),
+        )[Convolution — Step #n]
       ]
 
       #v(5pt)
@@ -544,28 +634,37 @@ At each position, the corresponding image values are multiplied by the kernel co
           columns: 3,
           gutter: 5pt,
           align: center,
+
           [
             #text(size: 7pt, weight: "bold")[Image]
             #v(3pt)
-            #image-grid(r: r, c: c, pixels)
+            #image-grid(pixels, r: r, c: c)
           ],
+
           [
             #text(size: 7pt, weight: "bold")[Kernel]
             #v(3pt)
-            #kernel-grid
+            #align(horizon)[
+              #kernel-grid
+            ]
           ],
+
           [
             #text(size: 7pt, weight: "bold")[Output]
             #v(3pt)
-            #output-grid(n)
-          ]
+            #align(horizon)[
+              #output-grid(n)
+            ]
+          ],
         )
       ]
 
       #v(5pt)
 
       #text(size: 7pt, fill: gray)[
-        Window position: row #(r + 1), column #(c + 1).
+        Window position: row #(r + 1),
+        column #(c + 1).
+
         #n of #output.len() output pixels computed.
       ]
 
@@ -577,79 +676,176 @@ At each position, the corresponding image values are multiplied by the kernel co
     ]
   }
 
-  // Complete visualization
-  grid(
-    columns: 2,
-    gutter: 6pt,
+  // ----------------------------------------------------------
+  // Final result
+  // ----------------------------------------------------------
 
-    ..range(1, output.len() + 1).map(stage),
+  let final-result = block(
+    stroke: 0.7pt + rgb(190, 175, 220),
+    radius: 4pt,
+    inset: 7pt,
+    breakable: false,
+  )[
+    #align(center)[
+      #text(
+        weight: "bold",
+        fill: rgb(90, 55, 140),
+      )[Final result]
+    ]
 
-    // Final result
-    block(
-      stroke: 0.7pt + rgb(190, 175, 220),
-      radius: 4pt,
-      inset: 7pt,
-      breakable: false,
-    )[
-      #align(center)[
-        #text(weight: "bold", fill: rgb(90, 55, 140))[
-          Final result
-        ]
+    #v(5pt)
+
+    #align(center)[
+      #grid(
+        columns: 3,
+        gutter: 12pt,
+        align: center + horizon,
+
+        [
+          *Input image*
+          #v(4pt)
+          #image-grid(pixels)
+        ],
+
+        align(center)[
+          #text(size: 20pt, weight: "bold")[→]
+        ],
+
+        [
+          *Output image*
+          #v(4pt)
+          #image-grid(pixels-new)
+        ],
+      )
+    ]
+
+    #v(5pt)
+
+    #align(center)[
+      #text(size: 7pt, fill: gray, style: "italic")[
+        Original image → Convolution output
       ]
+    ]
+  ]
 
-      #v(5pt)
+  // ----------------------------------------------------------
+  // Return visualization
+  // ----------------------------------------------------------
 
-      #align(center)[
-        #grid(
-          columns: 3,
-          gutter: 12pt,
-          align: center + horizon,
-
-          [
-            *Input image*
-            #v(4pt)
-            #image-grid(pixels)
-          ],
-
-          align(center)[
-            #text(size: 20pt, weight: "bold")[→]
-          ],
-
-          [
-            *Output image*
-            #v(4pt)
-            #image-grid(pixels_new)
-          ]
-        )
-      ]
-
-      #v(5pt)
-
-      #align(center)[
-        #text(size: 7pt, fill: gray, style: "italic")[
-          Original image → Convolution output
-        ]
-      ]
-    ],
+  (
+    steps: range(1, output.len() + 1).map(stage),
+    result: final-result,
+    kernel: kernel-grid,
+    output: output,
+    image: pixels-new,
   )
 }
+The following example compares different spatial filters
+applied to the same grayscale image.
+
+#align(center)[
+#block(
+  stroke: 0.7pt + rgb(190, 175, 220),
+  radius: 4pt,
+  inset: 10pt,
+)[
+  #text(
+    weight: "bold",
+    fill: rgb(90, 55, 140),
+    size: 12pt,
+  )[Select a filter to see its convolution process]
+  #grid(
+    columns: 2,
+    gutter: 8pt,
+    align: center + horizon,
+    ..filters.map(f => box(
+      fill: rgb(245, 240, 250),
+      radius: 3pt,
+      inset: 8pt,
+      align(center)[
+        #link(f.label)[
+          #text(
+            weight: "bold",
+            fill: rgb(90, 55, 140),
+          )[ #f.name ]
+        ]
+      ]
+    ))
+  )
+]
+]
+
+#align(center)[
+  #text(
+    weight: "bold",
+    fill: rgb(90, 55, 140),
+    size: 12pt,
+  )[Original image]
+  #grid(
+    columns: width,
+    gutter: 1.15pt,
+    align: center + horizon,
+    ..pixels.map(v => box(
+      width: 17pt,
+      height: 17pt,
+      fill: rgb(v, v, v),
+      stroke: 0.5pt + gray,
+      text(
+        weight: "bold",
+        size: 8pt,
+        fill: if v < 150 { white } else { black },
+      )[#v]
+    ))
+  )
+]
+
+// ============================================================
+// FILTER VARIANTS
+// ============================================================
+#for f in filters [
+
+  #align(center)[
+        #text(
+          weight: "bold",
+          fill: rgb(90, 55, 140),
+          size: 
+          14pt
+        )[#f.name kernel]
+      ]
+  #f.label
+
+  #let demo = convolution-demo(
+    pixels,
+    f.kernel,
+    width: width,
+  )
 
 
-#let pixels = (
-  10, 20, 40, 80, 100,
-  20, 50, 80, 90, 130,
-  30, 60, 100, 140, 180,
-  50, 70, 110, 170, 220,
-  60, 90, 150, 200, 255,
-)
+  #align(center)[
+    #demo.kernel
+  ]
 
-#let kernel = (
-  -1, 0, 1,
-  -2, 0, 2,
-  -1, 0, 1,
-)
 
-#convolution-demo(pixels, kernel)
+  #grid(
+    columns: 2,
+    gutter: 6pt,
+    ..demo.steps,
+    demo.result
+  )
+
+
+  #v(8pt)
+
+  #align(center)[
+    #link(<filter-selection>)[
+      #text(size: 8pt, fill: rgb(90, 55, 140))[
+        Back to filter selection
+      ]
+    ]
+  ]
+]
+
+#label("filter-selection")
 
 #align(center)[
   #text(size: 8pt, style: "italic", fill: gray)[
