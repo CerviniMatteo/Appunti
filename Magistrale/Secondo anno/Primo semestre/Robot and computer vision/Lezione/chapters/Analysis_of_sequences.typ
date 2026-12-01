@@ -357,116 +357,390 @@ much and how well it can help us to estimate the motion field. For simplicity, w
 assume that the image brightness is continuous and differentiable as many times as needed
 in both the spatial and temporal domain.
 
+
 ==== The Image Brightness Constancy Equation
-It is common experience that, under most circumstances, the apparent brightness of moving objects remains constant. 
 
-We have seen that the image irradiance is proportional to the scene radiance in the direction of the optical axis of the camera; if we assume that the proportionality factor is the same across the entire image plane,
-the constancy of the apparent brightness of the observed scene can be written as the stationarity of the image brightness E over time:
+The *brightness constancy assumption* states that the brightness of a physical point in the scene remains constant as it moves across the image. In other words, although the point changes its image coordinates over time, its brightness does not change.
+
+Let the image brightness be represented by the function $E(x, y, t)$, where $x$ and $y$ are the image coordinates and $t$ is time. Consider a physical point whose image position changes over time according to $x = x(t)$ and $y = y(t)$.
+
+The brightness measured at the position of this point is therefore:
+
+$ E(x(t), y(t), t) $
+
+Since we are following the same physical point, the brightness constancy assumption requires its total derivative with respect to time to be zero:
+
 $ (d E)/(d t) = 0 $
-the image brightness, E, should be regarded as a function of both the spatial
-coordinates of the image plane, x and y, and of time, that is:
-$ E = E(x, y, t) $
-Since x and y are in turn functions of t, the total derivative in (8.15) should not be confused with the partial derivative $(partial E)/(partial t).$
-Via the chain rule, we can write the total derivative as:
-$ (d E(x(t), y(t), t))/(d t) = (partial E)/(partial x) (d x)/(d t) + (partial E)/(partial y) (d y)/(d t) + (partial E)/(partial t) $
 
-The partial spatial derivatives of the image brightness are simply the components of the spatial image gradient, $Delta E$, and the temporal derivatives, $(d x)/(d t)$ and $(d y)/(d t)$, the components of the motion field, v. Using these facts, we can rewrite (8.16) as the image
-brightness constancy equation.
+Applying the *chain rule* gives:
 
-#definition[The Image Brightness Constancy Equation][
-Given the image brightness, E = E(x, y, t), and the motion field, bold(v):
-$ (nabla E)^T bold(v) + E_t = 0 $
-The subscript t denotes partial differentiation with respect to time.
+$ (d E)/(d t) = (partial E)/(partial x) (d x)/(d t) + (partial E)/(partial y) (d y)/(d t) + (partial E)/(partial t) $
+
+The terms $partial E / partial x$ and $partial E / partial y$ describe how brightness changes spatially, while $partial E / partial t$ describes how brightness changes over time at a fixed image location.
+
+The image velocity, also called the *motion field*, is defined as:
+
+$ bold(v) = mat(delim:"[", u; v) = mat(delim:"[", d x / d t; d y / d t) $
+
+where $u$ and $v$ are the horizontal and vertical components of image motion, respectively.
+
+The spatial image gradient is:
+
+$ nabla E = mat(delim:"[", partial E / partial x; partial E / partial y) $
+
+Substituting these definitions into the chain rule, and imposing brightness constancy, we obtain:
+
+$ (nabla E)^T bold(v) + partial E / partial t = 0 $
+
+Equivalently:
+
+$ E_x u + E_y v + E_t = 0 $
+
+This is the *image brightness constancy equation*, also known as the *optical flow constraint equation*.
+
+#definition[Optical flow constraint equation][
+The optical flow constraint equation relates the spatial and temporal brightness variations to the image velocity:
+
+$ E_x u + E_y v = -E_t $
+
+It provides a constraint on the motion of an image point, assuming that its brightness remains constant over time.
 ]
 
-We shall now discuss the relevance and applicability of this equation for the
-estimation of the motion field.
+The equation is linear in the two unknown motion components, $u$ and $v$. However, it contains only one equation, meaning that the two components cannot generally be determined independently from a single pixel.
+
+This limitation leads to the *aperture problem*.
 
 ==== The Aperture Problem
-How much of the motion field can be determined through *the Image Brightness Constancy Equation*? 
 
-Only its component in the direction of the spatial image gradient, $v_n$. 
+The *aperture problem* arises because the brightness constancy equation provides only one constraint for two unknown motion components.
 
-We can see this analytically by isolating the measurable quantities in the image brightness constancy equation:
-$ - (E_t)/(||nabla E||) = ((nabla E)^T bold(v))/(||nabla E||) = v_n $
+Consider a small portion of an image observed through an aperture. If the visible region contains a straight edge, it is generally possible to determine the motion perpendicular to the edge, but not the motion parallel to it.
 
-
-#note[*The Aperture Problem:*
-
-The component of the motion field in the direction orthogonal to the spatial image gradient is not constrained by the image brightness constancy equation.
-
-This component is sometimes called the normal component, because the spatial image gradient is normal to
-the spatial direction along which image intensity remains constant.]
-
-The aperture problem arises when the motion of an object is observed through a small region of the image, preventing the complete motion from being determined.
-
-Consider a thin, black rectangle moving against a white background, observed through a small aperture. The aperture is sufficiently narrow that the corners of the rectangle remain outside the visible region, as illustrated in @8.7(a). This situation simulates the limited spatial support of differential methods, which estimate motion using only local image information.
-
-Since only a portion of the rectangle's edge is visible, the observed motion provides enough information to determine only the velocity component perpendicular to the visible edge. The component parallel to the edge remains undetermined, because infinitely many different motions can produce exactly the same observation through the aperture @8.7(b).
-
-It is worth noting that the analogy between the Image Brightness Constancy Equation and @8.7 is not exact. The equation relates the image gradient to the motion field at a single image point, imposing a constraint over an infinitesimally small spatial support. @8.7, instead, illustrates the same ambiguity over a small but finite image region.
+This happens because brightness changes across the edge, whereas brightness remains approximately constant along the edge. Consequently, motion along the edge does not produce an observable brightness variation.
 
 #figure(
   image("../images/4/8.7.png", width: 80%),
-  caption: "The aperture problem: the black and grey lines show two positions of the same image line in two consecutive frames. The image velocity perceived in (a) through the small aperture, v„, is only the component parallel to the image gradient of the true image velocity, v, revealed in (b)."
-)<8.7>
+  caption: [The aperture problem: observing a small portion of an image does not provide enough information to determine the complete motion of an edge.]
+) <8.7>
 
-This observation suggests a possible strategy for overcoming the aperture problem: rather than estimating motion from an individual pixel, we can examine the spatial and temporal variations of image brightness over a neighborhood. By combining information from multiple points, it becomes possible to obtain additional constraints and potentially recover the complete motion vector.
+To understand this mathematically, consider the brightness constancy equation:
 
+$ (nabla E)^T bold(v) + E_t = 0 $
+
+The image gradient $nabla E$ points in the direction of the greatest spatial brightness variation. It is therefore perpendicular to the *iso-brightness curves*, which are curves along which the image brightness remains constant.
+
+We can define the unit vector normal to the iso-brightness curves as:
+
+$ bold(n) = (nabla E) / sqrt(E_x^2 + E_y^2) $
+
+The magnitude of the image gradient is:
+
+$ |nabla E| = sqrt(E_x^2 + E_y^2) $
+
+Using this definition, the brightness constancy equation becomes:
+
+$ |nabla E| bold(n)^T bold(v) + E_t = 0 $
+
+Dividing by the gradient magnitude gives:
+
+$ bold(n)^T bold(v) = - E_t / (||nabla E||) $
+
+The scalar projection of the image velocity onto the gradient direction is called the *normal component of the motion*:
+
+$ v_n = bold(n)^T bold(v) $
+
+Therefore:
+
+$ v_n = - E_t / (||nabla E||) $
+
+This equation shows that the brightness constancy constraint determines only the normal component of the image velocity.
+
+The meaning of this projection can also be understood through the dot product. If $theta$ is the angle between the image velocity vector and the unit normal vector, then:
+
+$ bold(n)^T bold(v) = |bold(n)| |bold(v)| cos(theta) $
+
+Since $bold(n)$ is a unit vector, $|bold(n)| = 1$, and therefore:
+
+$ v_n = |bold(v)| cos(theta) $
+
+The cosine is essential: it expresses how much of the velocity is aligned with the image gradient. The normal component is not necessarily equal to the magnitude of the complete motion vector.
+
+The corresponding normal velocity vector is:
+
+$ bold(v)_n = v_n bold(n) $
+
+The distinction is important: $v_n$ is a scalar, whereas $bold(v)_n$ is a vector.
+
+To describe the remaining component of motion, we introduce a unit tangent vector to the iso-brightness curves. Since the tangent direction must be perpendicular to the image gradient, it can be defined as:
+
+$ bold(t) = 1 / sqrt(E_x^2 + E_y^2) mat(delim:"[", -E_y; E_x) $
+
+By construction:
+
+$ bold(n)^T bold(t) = 0 $
+
+The scalar tangential component of the image velocity is:
+
+$ v_t = bold(t)^T bold(v) $
+
+and the corresponding tangential velocity vector is:
+
+$ bold(v)_t = v_t bold(t) $
+
+The complete image velocity can therefore be decomposed into its normal and tangential components:
+
+$ bold(v) = bold(v)_n + bold(v)_t $
+
+or, equivalently:
+
+$ bold(v) = v_n bold(n) + v_t bold(t) $
+
+The brightness constancy equation cannot determine $v_t$, because the tangent direction is perpendicular to the image gradient:
+
+$ (nabla E)^T bold(t) = 0 $
+
+Consequently, adding any amount of tangential motion to the velocity vector does not change the brightness constancy equation. More precisely, if $bold(v)$ satisfies the equation, then the velocity:
+
+$ bold(v)' = bold(v) + alpha bold(t) $
+
+also satisfies it, for any scalar $alpha$.
+
+This is the mathematical origin of the aperture problem: the normal component of motion can be estimated, but the tangential component remains undetermined.
+
+#note[
+The tangent vector $bold(t)$ introduced here is tangent to an *iso-brightness curve in the image*. It must not be confused with the tangent direction of a physical trajectory in three-dimensional space. Similarly, the normal direction $bold(n)$ here is a two-dimensional image-gradient direction, not the normal vector to a physical surface.
+]
+
+#example[Suppose the spatial brightness gradient and temporal derivative are:
+
+$ nabla E = mat(delim:"[", 3; 4), quad E_t = -10 $
+
+The brightness constancy equation becomes:
+
+$ 3u + 4v = 10 $
+
+The gradient magnitude is:
+
+$ |nabla E| = sqrt(3^2 + 4^2) = 5 $
+
+The unit normal vector is:
+
+$ bold(n) = mat(delim:"[", 3/5; 4/5) $
+
+The normal component of motion is therefore:
+
+$ v_n = -(-10)/5 = 2 $
+
+The normal velocity vector is:
+
+$ bold(v)_n = 2 mat(delim:"[", 3/5; 4/5) = mat(delim:"[", 6/5; 8/5) $
+
+The unit tangent vector is:
+
+$ bold(t) = mat(delim:"[",  -4/5; 3/5) $
+
+The complete velocity can thus be expressed as:
+
+$ bold(v) = mat(delim:"[", 6/5; 8/5) + alpha mat(delim:"[", -4/5; 3/5) $
+]
+
+Every value of $alpha$ produces a velocity satisfying the same brightness constancy equation. Therefore, the normal component is known, but the tangential component cannot be recovered from this pixel alone.
+
+==== Overcoming the Aperture Problem
+
+The aperture problem can be addressed by considering a neighbourhood of pixels rather than estimating motion independently at each pixel.
+
+The key observation is that different pixels may have different image gradient directions. Each pixel provides an independent brightness constancy constraint:
+
+$ E_(x,i) u + E_(y,i) v = -E_(t,i) $
+
+Considering several pixels in the same neighbourhood, we obtain a system of equations:
+
+$ mat(E_(x,1), E_(y,1); E_(x,2), E_(y,2); E_(x,3), E_(y,3)) bold(v) = -mat(E_(t,1); E_(t,2); E_(t,3)) $
+
+With at least two independent constraints, it is theoretically possible to recover both motion components.
+
+The important condition is that the image gradients must not all point in the same direction. If all gradients are parallel, the equations provide essentially the same information, and the system cannot reliably distinguish between the two motion components.
+
+In contrast, if the gradients have sufficiently different orientations, their constraints can be combined to estimate the complete two-dimensional velocity.
+
+This principle is used by local optical flow methods such as *Lucas-Kanade*. These methods assume that neighbouring pixels share approximately the same motion and estimate the velocity that best satisfies all the brightness constancy equations in a local window, typically using a least-squares solution.
+
+The corresponding system can be written as:
+
+$ bold(A) bold(v) = bold(b) $
+
+where each row of $bold(A)$ contains the spatial derivatives of one pixel, and $bold(b)$ contains the negative temporal derivatives.
+
+The least-squares estimate is:
+
+$ hat(bold(v)) = (bold(A)^T bold(A))^(-1) bold(A)^T bold(b) $
+
+provided that $bold(A)^T bold(A)$ is invertible.
+
+When the gradient directions are nearly parallel, the matrix becomes poorly conditioned. This means that even though a numerical solution may exist, small errors in the image derivatives can produce large errors in the estimated velocity.
 
 ==== The Validity of the Constancy Equation: Optical Flow
 
-The brightness constancy equation (8.17) estimates the normal component of the motion field. However, this estimate is not always exact, since image brightness may change even when observing the same moving surface point.
+The brightness constancy assumption is useful for estimating image motion, but it is not always valid.
 
-To analyze the estimation error, we assume a *Lambertian surface* illuminated by a point light source infinitely far from the camera, neglecting photometric distortions. Under these assumptions, the image brightness is
+Even when following the same physical point on a rigid object, its observed brightness may change over time. This can happen when the object rotates, because the orientation of its surface changes with respect to the illumination direction.
 
-$
-E = rho I^T n
-$ <eq:brightness-model>
+To analyse this effect, consider a simplified Lambertian reflection model.
 
-where $rho$ is the surface albedo, $I$ describes the illumination direction and intensity, and $n$ is the unit normal to the surface at point $P$.
+===== Lambertian Surface Model
 
-*Effect of surface rotation*
+A Lambertian surface is an ideal diffuse reflector. Its observed brightness does not depend on the viewing direction, but depends on the orientation of the surface relative to the incoming illumination.
 
-Assuming constant albedo and illumination, brightness variations are caused by changes in the surface orientation. If the surface moves with translational velocity $T$ and angular velocity $omega$, its normal vector evolves according to
+Assume that the illumination is uniform across the image region, the light source is sufficiently distant, and the surface has constant reflectance. Under these assumptions, the brightness of a surface point can be modelled as:
 
-$
-(d n)/(d t) = omega times n
-$ <eq:normal-evolution>
+$ E = rho bold(I)^T bold(n) $
 
-Taking the total temporal derivative of the brightness model and using the brightness constancy equation (8.17), we obtain
+where $rho$ is the surface albedo, $bold(I)$ is the illumination vector, and $bold(n)$ is the unit normal vector to the physical surface.
 
-$
-nabla E^T v + E_t = rho I^T (omega times n)
-$ <eq:eq:brightness-variation>
+The albedo represents the intrinsic reflectance of the surface. The illumination vector describes the direction and intensity of the incident light, while the surface normal describes the orientation of the surface at the considered point.
 
-This equation shows that surface rotation can produce brightness variations, even when tracking the same physical point.
+Since the surface normal is a unit vector, the dot product can also be expressed as:
 
-*Motion estimation error*
+$ E = rho |bold(I)| cos(theta) $
 
-Combining the previous expression with the brightness constancy equation, the error between the true normal component of the motion field and its estimate is
+where $theta$ is the angle between the illumination direction and the surface normal.
 
-$
-Delta v = (rho I^T (omega times n)) / norm(nabla E)
-$ <eq:eq:motion-error>
+This equation shows that the observed brightness depends on the orientation of the surface. When the surface normal is aligned with the illumination direction, the dot product is large and the surface appears brighter. When the surface rotates away from the illumination direction, the dot product decreases and the surface appears darker.
 
-Therefore, the estimation error depends on surface rotation, illumination direction, surface orientation, and the magnitude of the image gradient.
+Therefore, even if the same physical point is being observed, its brightness can change as the object rotates.
 
-The error is exactly zero in two cases:
+===== Brightness Variation Due to Rotation
 
-- *Pure translation:* $omega = 0$, so the surface orientation and brightness remain constant.
-- *Illumination parallel to angular velocity:* $I || omega$, making the numerator zero.
+Consider a rigid object rotating with angular velocity $bold(omega)$. The orientation of the surface at a given point changes over time, meaning that its surface normal is no longer constant.
 
-Moreover, the error decreases as $norm(nabla E)$ increases. Thus, points with strong spatial intensity variations provide more reliable motion estimates.
+The instantaneous variation of the surface normal is described by:
 
-*Optical Flow versus Motion Field*
+$ (d bold(n))/(d t) = bold(omega) times bold(n) $
+
+This relation follows from rigid-body rotational kinematics.
+
+The cross product indicates that the change in the surface normal is perpendicular to both the angular velocity and the normal itself.
+
+Its magnitude is:
+
+$ |(d bold(n))/(d t)| = |bold(omega)| sin(phi) $
+
+where $phi$ is the angle between $bold(omega)$ and $bold(n)$.
+
+The normal changes most rapidly when the angular velocity is perpendicular to the surface normal. If the angular velocity is parallel to the normal, the cross product is zero and the normal does not change instantaneously.
+
+We can now differentiate the Lambertian brightness model with respect to time:
+
+$ (d E)/(d t) = (d)/(d t) (rho bold(I)^T bold(n)) $
+
+Assuming that both the albedo $rho$ and illumination vector $bold(I)$ remain constant, we obtain:
+
+$ (d E)/(d t) = rho bold(I)^T (d bold(n))/(d t) $
+
+Substituting the rotational evolution of the surface normal:
+
+$ (d E)/(d t) = rho bold(I)^T (bold(omega) times bold(n)) $
+
+This expression describes the brightness variation caused by the rotation of the surface.
+
+In particular, it shows that brightness can change even when the same physical point is being tracked. The reason is not necessarily a change in the material properties of the surface, but rather a change in its orientation relative to the illumination.
+
+===== Error in the Normal Motion Estimate
+
+We can now determine how this brightness variation affects the optical flow constraint equation.
+
+Recall the chain rule:
+
+$ (d E)/(d t) = (nabla E)^T bold(v) + E_t $
+
+This equation is an identity: it describes the total brightness variation of a moving image point and does not require brightness constancy.
+
+The brightness constancy assumption corresponds to the special case:
+
+$ (d E)/(d t) = 0 $
+
+However, when surface rotation causes brightness to change, the total derivative is no longer zero. Combining the chain rule with the Lambertian model gives:
+
+$ (nabla E)^T bold(v) + E_t = rho bold(I)^T (bold(omega) times bold(n)) $
+
+This is the more general equation describing the relationship between image motion and brightness variation under the simplified Lambertian model.
+
+Dividing by the image gradient magnitude gives:
+
+$ (nabla E)^T bold(v) / (||nabla E||) + E_t / (||nabla E||) = (rho bold(I)^T (bold(omega) times bold(n))) / (||nabla E||) $
+
+Since the true normal component of image motion is:
+
+$ v_n = (nabla E)^T bold(v) / (||nabla E||) $
+
+we obtain:
+
+$ v_n + E_t / (||nabla E||) = (rho bold(I)^T (bold(omega) times bold(n))) / (||nabla E||) $
+
+However, the optical flow constraint equation assumes brightness constancy and estimates the normal component as:
+
+$ hat(v)_n = - E_t / (||nabla E||) $
+
+Therefore, the difference between the true normal velocity and the estimated normal velocity is:
+
+$ Delta v = v_n - hat(v)_n $
+
+Substituting the previous expressions gives:
+
+$ Delta v = (rho bold(I)^T (bold(omega) times bold(n))) / (||nabla E||) $
+
+This is the *error in the normal motion estimate* caused by brightness variation due to surface rotation.
+
+The equation reveals that the estimation error depends on the surface albedo, the illumination, the angular velocity, the surface orientation and the magnitude of the image gradient.
+
+In particular, the error is zero when the object undergoes pure translation, because in that case:
+
+$ bold(omega) = bold(0) $
+
+and consequently:
+
+$ Delta v = 0 $
+
+The error is also zero when the illumination vector is parallel to the angular velocity. In that case, the cross product $bold(omega) times bold(n)$ is perpendicular to $bold(omega)$ and therefore also perpendicular to $bold(I)$:
+
+$ bold(I)^T (bold(omega) times bold(n)) = 0 $
+
+Thus, the rotational change in surface orientation does not produce a brightness variation in the considered illumination direction.
+
+Finally, for a fixed brightness variation caused by rotation, the error is inversely proportional to the magnitude of the image gradient:
+
+$ |Delta v| = (rho |bold(I)^T (bold(omega) times bold(n))|) / (||nabla E||) $
+
+A stronger image gradient therefore reduces the effect of this particular brightness variation on the estimated normal velocity. Conversely, when the image gradient is very weak, the estimate becomes highly sensitive to brightness changes and measurement errors. If the gradient is zero, the normal direction and the normal velocity estimate are not defined.
+
+#note[
+*The aperture problem* and the *violation of brightness constancy* are two different limitations of optical flow:
+- The aperture problem occurs because one brightness constraint cannot determine both image velocity components, even when brightness is perfectly constant
+-  A violation of brightness constancy introduces an additional error: even the normal component may be estimated incorrectly because the brightness of the tracked point changes over time.
+]
+
+===== Summary
+
+The brightness constancy equation provides a fundamental relationship between image brightness variations and image motion:
+
+$ E_x u + E_y v + E_t = 0 $
+
+However, this equation constrains only the component of motion along the image gradient. The component tangent to iso-brightness curves remains undetermined, giving rise to the aperture problem.
+
+Local optical flow methods overcome this limitation by combining constraints from neighbouring pixels with different gradient directions. Under suitable conditions, this allows both components of image velocity to be estimated.
+
+Nevertheless, brightness constancy is only an approximation. Surface rotation can change the orientation of a Lambertian surface with respect to the illumination, producing brightness variations even when the same physical point is tracked. In this situation, the estimated normal velocity contains an error proportional to the rotationally induced brightness variation and inversely proportional to the image gradient magnitude.
+
+
+=== Optical Flow versus Motion Field
 
 In general, brightness constancy does not hold exactly, meaning that the apparent motion of image brightness may differ from the actual physical motion of scene points.
 
 To distinguish these concepts, we define:
 
 #definition[Optical Flow][
-  The optical flow is a vector field constrained by the brightness constancy equation (8.17), representing the apparent motion of the image brightness pattern over time.
+  The optical flow is a vector field constrained by the brightness constancy equation, representing the apparent motion of the image brightness pattern over time.
 ]
 
 The *motion field* describes the actual projected motion of scene points, whereas the *optical flow* approximates it using variations in image brightness.
@@ -477,3 +751,4 @@ Under the assumptions of Lambertian reflectance, a point light source at infinit
 - The error is exactly zero for pure translation or for rigid motion when the illumination direction is parallel to the angular velocity.
 
 Optical flow techniques therefore estimate apparent image motion from image sequences and use it as an approximation of the physical motion field.
+
