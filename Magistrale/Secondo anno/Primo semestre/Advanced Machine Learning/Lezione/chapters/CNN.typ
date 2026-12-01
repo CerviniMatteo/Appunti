@@ -2157,34 +2157,404 @@ Training a Convolutional Neural Network consists of finding the optimal network 
 The training process involves three main components: a *score function*, a *loss function* and an *optimization algorithm*. These components work together through forward propagation and backpropagation to progressively improve the network's predictions.
 
 #figure[
-  #align(center)[
-    #block(fill: rgb("#ECEFF1"), stroke: 1pt + rgb("#455A64"), inset: 10pt)[
-      #align(center)[*Input image* \ Training sample and label]
+    #align(center)[
+      #block(fill: rgb("#ECEFF1"), stroke: 1pt + rgb("#455A64"), inset: 10pt)[
+        #align(center)[*Input image* \ Training sample and label]
+      ]
+      #align(center)[↓]
+      #block(fill: rgb("#E0F2F1"), stroke: 1pt + rgb("#00796B"), inset: 10pt)[
+        #align(center)[*Forward propagation* \ CNN computes class scores]
+      ]
+      #align(center)[↓]
+      #block(fill: rgb("#E3F2FD"), stroke: 1pt + rgb("#1976D2"), inset: 10pt)[
+        #align(center)[*Loss computation* \ Compare prediction with ground truth]
+      ]
+      #align(center)[↓]
+      #block(fill: rgb("#F3E5F5"), stroke: 1pt + rgb("#7B1FA2"), inset: 10pt)[
+        #align(center)[*Backpropagation* \ Compute gradients of the loss]
+      ]
+      #align(center)[↓]
+      #block(fill: rgb("#FFF3E0"), stroke: 1pt + rgb("#F57C00"), inset: 10pt)[
+        #align(center)[*SGD optimization* \ Update weights and biases]
+      ]
+      #block(fill: rgb("#FFFFFF"), stroke: 1pt + rgb("#000000"), inset: 10pt)[
+        #align(center)[*↻ Repeat over mini-batches and epochs*]
+      ]
     ]
-    #align(center)[↓]
-    #block(fill: rgb("#E0F2F1"), stroke: 1pt + rgb("#00796B"), inset: 10pt)[
-      #align(center)[*Forward propagation* \ CNN computes class scores]
-    ]
-    #align(center)[↓]
-    #block(fill: rgb("#E3F2FD"), stroke: 1pt + rgb("#1976D2"), inset: 10pt)[
-      #align(center)[*Loss computation* \ Compare prediction with ground truth]
-    ]
-  ]
-    #align(center)[↓]
-    #block(fill: rgb("#F3E5F5"), stroke: 1pt + rgb("#7B1FA2"), inset: 10pt)[
-      #align(center)[*Backpropagation* \ Compute gradients of the loss]
-    ]
-]
-#figure[
-  #align(center)[
-    #align(center)[↓]
-    #block(fill: rgb("#FFF3E0"), stroke: 1pt + rgb("#F57C00"), inset: 10pt)[
-      #align(center)[*SGD optimization* \ Update weights and biases]
-    ]
-    #block(fill: rgb("#FFFFFF"), stroke: 1pt + rgb("#000000"), inset: 10pt)[
-      #align(center)[*↻ Repeat over mini-batches and epochs*]
-    ]
-  ]
 ]
 
+== Well known CNN traning problems
+While traning CNNs, several challenges can arise, including:
+- *Data pre-processing:* Images may need to be resized, normalized:
+  - *Local mean subtraction:* subtracting the mean pixel value from each image to center the data
+  $ X = X - mu$
+  - *Normalization:* scaling pixel values to a standard range, such as [0, 1] or [-1, 1], to ensure consistent input distributions
+  $ X = (x - mu ) / sigma $
+#figure(
+  image("../images/4/19.png", width: 65%)
+)
+- *Overfitting:* The model may perform well on the training data but poorly on unseen data. Techniques to mitigate overfitting include:
+  - *Weight decay:* adding a penalty term to the loss function that discourages large weights, effectively constraining the model's capacity.
+  - *Data augmentation:* artificially increasing the size of the training dataset by applying transformations such as rotation, flipping, scaling, and cropping.
+  #figure(
+  image("../images/4/20.png", width: 60%)
+)
+  - *Regularization:* adding penalties to the loss function to discourage complex models, such as L1 or L2 regularization.
+  - *Dropout:* randomly dropping units during training to prevent co-adaptation of neurons.
+  #align(center)[
+    #cetz.canvas({
+    import cetz.draw: *
+
+    // Stili comuni
+    let box-style = (fill: rgb("#f8fafc"), stroke: 1.2pt + rgb("#2563eb"), radius: 4pt)
+    let arrow-style = (mark: (end: "stealth", fill: rgb("#1e293b")), stroke: 1.1pt + rgb("#1e293b"))
+    let node-active = (fill: white, stroke: 0.9pt + black)
+    let node-dropped = (fill: rgb("#fee2e2"), stroke: 0.9pt + rgb("#dc2626"))
+
+    // ==========================================
+    // 1. FASE DI TRAINING (In alto)
+    // ==========================================
+    content((0, 0), [$x_(i j k)$], name: "x_train")
+    
+    rect((1.3, -0.55), (3.3, 0.55), ..box-style, name: "drop_train")
+    content("drop_train", text(weight: "bold", fill: rgb("#1e3a8a"))[Dropout])
+    
+    line("x_train.east", "drop_train.west", ..arrow-style, padding: 4pt)
+
+    content((7.1, 0), [
+      $ y_(i j k) = 1 / (1 - p) cases(
+        x_(i j k) & "with prob. " 1 - p,
+        0 & "otherwise"
+      ) $
+    ], name: "eq_train")
+
+    line("drop_train.east", "eq_train.west", ..arrow-style, padding: 6pt)
+
+    // ==========================================
+    // 2. RETI NEURALI A CONFRONTO (Al centro)
+    // ==========================================
+    let layers = (5, 5, 5, 1) // Numero di neuroni per livello
+    let dx = 0.65
+    let dy = 0.85
+
+    // --- (a) Standard Neural Net ---
+    let ox1 = 1.2
+    let oy1 = -4.2
+
+    // Disegno archi (tutti connessi)
+    for l in range(layers.len() - 1) {
+      let n1 = layers.at(l)
+      let n2 = layers.at(l + 1)
+      for i in range(n1) {
+        for j in range(n2) {
+          let p1 = (ox1 + (i - (n1 - 1) / 2) * dx, oy1 + l * dy)
+          let p2 = (ox1 + (j - (n2 - 1) / 2) * dx, oy1 + (l + 1) * dy)
+          line(p1, p2, stroke: 0.45pt + luma(110), mark: (end: "stealth", scale: 0.45, fill: luma(110)))
+        }
+      }
+    }
+
+    // Disegno nodi
+    for l in range(layers.len()) {
+      let n = layers.at(l)
+      for i in range(n) {
+        let pos = (ox1 + (i - (n - 1) / 2) * dx, oy1 + l * dy)
+        circle(pos, radius: 0.16, ..node-active)
+      }
+    }
+    content((ox1, oy1 - 0.55), text(size: 9.5pt)[(a) Standard Neural Net])
+
+    // --- (b) After applying dropout ---
+    let ox2 = 5.4
+    let oy2 = -4.2
+    // Maschera dei neuroni attivi (1 = attivo, 0 = spento)
+    let mask = (
+      (1, 0, 0, 1, 1),
+      (0, 1, 0, 0, 1),
+      (1, 0, 1, 0, 1),
+      (1,)
+    )
+
+    // Disegno archi (solo tra nodi attivi)
+    for l in range(layers.len() - 1) {
+      let n1 = layers.at(l)
+      let n2 = layers.at(l + 1)
+      for i in range(n1) {
+        for j in range(n2) {
+          if mask.at(l).at(i) == 1 and mask.at(l + 1).at(j) == 1 {
+            let p1 = (ox2 + (i - (n1 - 1) / 2) * dx, oy2 + l * dy)
+            let p2 = (ox2 + (j - (n2 - 1) / 2) * dx, oy2 + (l + 1) * dy)
+            line(p1, p2, stroke: 0.55pt + rgb("#1e293b"), mark: (end: "stealth", scale: 0.5, fill: rgb("#1e293b")))
+          }
+        }
+      }
+    }
+
+    // Disegno nodi (attivi e spenti con X)
+    for l in range(layers.len()) {
+      let n = layers.at(l)
+      for i in range(n) {
+        let pos = (ox2 + (i - (n - 1) / 2) * dx, oy2 + l * dy)
+        if mask.at(l).at(i) == 1 {
+          circle(pos, radius: 0.16, ..node-active)
+        } else {
+          circle(pos, radius: 0.16, ..node-dropped)
+          // Disegno della X interna
+          let r = 0.11
+          line((pos.at(0) - r, pos.at(1) - r), (pos.at(0) + r, pos.at(1) + r), stroke: 0.8pt + rgb("#dc2626"))
+          line((pos.at(0) - r, pos.at(1) + r), (pos.at(0) + r, pos.at(1) - r), stroke: 0.8pt + rgb("#dc2626"))
+        }
+      }
+    }
+    content((ox2, oy2 - 0.55), text(size: 9.5pt)[(b) After applying dropout])
+
+    // ==========================================
+    // 3. FASE DI TEST (In basso)
+    // ==========================================
+    let y_test = -6.5
+    content((0.5, -5.5), anchor: "west", text(size: 12pt, weight: "semibold", fill: rgb("#334155"))[
+      At test time, replaced by identity
+    ])
+
+    content((1.2, y_test), [$x_(i j k)$], name: "x_test")
+    
+    rect((2.5, y_test - 0.55), (4.5, y_test + 0.55), ..box-style, name: "drop_test")
+    content("drop_test", align(center, text(weight: "bold", fill: rgb("#1e3a8a"))[Dropout \ (test)]))
+    
+    line("x_test.east", "drop_test.west", ..arrow-style, padding: 4pt)
+
+    content((6.3, y_test), [$y_(i j k) = x_(i j k)$], name: "eq_test")
+    line("drop_test.east", "eq_test.west", ..arrow-style, padding: 4pt)
+  })
+  ]
+  - Diagnose training
+  #figure(
+  image("../images/4/21.png", width: 80%)
+)
 == Famous CNN Architectures
+We will now briefly overview some of the most influential CNN architectures that have shaped the field of deep learning for computer vision.
+
+ImageNet Large Scale Visual Recognition Challenge (ILSVRC) is an annual competition that has driven the development of CNN architectures. 
+ #figure(
+  image("../images/4/image_net.png", width: 50%)
+)
+
+The challenge involves classifying images into 1,000 categories among 14.197.122 images and 21,841 synsets and localizing objects within them.
+=== ImageNet & ILSVRC
+
+- *ImageNet Database:* 14,197,122 images across 21,841 synsets (J. Deng et al., CVPR 2009).
+- *ImageNet Large Scale Visual Recognition Challenge (ILSVRC):*
+  - Image Classification Challenge subset: 1,000 object classes, 1,431,167 images.
+  - Evaluated via Top-5 error rate (prediction is correct if the ground truth label is among the top 5 predicted classes).
+
+*Historical Classification Error Progression:*
+- *ILSVRC'10 (Shallow):* 28.2% error
+- *ILSVRC'11 (Shallow):* 25.8% error
+- *ILSVRC'12 (AlexNet, 8 layers):* 16.4% error — *First CNN-based winner*
+- *ILSVRC'13 (ZFNet, 8 layers):* 11.7% error
+- *ILSVRC'14 (VGG, 19 layers):* 7.3% error
+- *ILSVRC'14 (GoogLeNet, 22 layers):* 6.7% error
+- *ILSVRC'15 (ResNet, 152 layers):* 3.57% error
+
+#align(center)[
+  #cetz.canvas({
+    import cetz.draw: *
+
+    let bars = (
+      ("ILSVRC'15\nResNet", 3.57, rgb("#ed7d31"), "152 layers"),
+      ("ILSVRC'14\nGoogLeNet", 6.7, rgb("#5b9bd5"), "22 layers"),
+      ("ILSVRC'14\nVGG", 7.3, rgb("#5b9bd5"), "19 layers"),
+      ("ILSVRC'13", 11.7, rgb("#5b9bd5"), "8 layers"),
+      ("ILSVRC'12\nAlexNet", 16.4, rgb("#5b9bd5"), "8 layers"),
+      ("ILSVRC'11", 25.8, rgb("#5b9bd5"), "shallow"),
+      ("ILSVRC'10", 28.2, rgb("#5b9bd5"), "shallow"),
+    )
+
+    line((-0.5, 0), (11.5, 0), stroke: gray + 0.8pt)
+
+    for (i, (label, err, col, depth)) in bars.enumerate() {
+      let x = i * 1.6 + 0.5
+      let h = err * 0.13
+      rect((x - 0.35, 0), (x + 0.35, h), fill: col, stroke: none)
+      content((x, h + 0.25), text(size: 8pt, weight: "bold")[#err])
+      content((x, -0.5), text(size: 7.5pt)[#align(center)[#label]])
+    }
+
+    // Highlight AlexNet
+    rect((4 * 1.6 + 0.5 - 0.65, -1.0), (4 * 1.6 + 0.5 + 0.65, 2.7), stroke: rgb("#c00000") + 1.2pt)
+    content((4 * 1.6 - 1.2, 3.2), text(fill: rgb("#c00000"), size: 8.5pt, weight: "bold")[First CNN-based winner])
+    line((4 * 1.6 - 0.5, 3.0), (4 * 1.6 + 0.2, 2.75), mark: (end: ">"), stroke: rgb("#c00000") + 1pt)
+  })
+]
+
+=== LeNet-5 (LeCun et al., 1998)
+Classic architecture designed for handwritten digit/document recognition:
+`Input (32x32)` $arrow$ `C1: 6@28x28 (Conv)` $arrow$ `S2: 6@14x14 (Subsampling)` $arrow$ `C3: 16@10x10 (Conv)` $arrow$ `S4: 16@5x5 (Subsampling)` $arrow$ `C5: 120 (Conv/FC)` $arrow$ `F6: 84 (FC)` $arrow$ `Output: 10 (Gaussian connections)`.
+
+=== AlexNet (Krizhevsky et al., 2012)
+8-layer CNN architecture (5 convolutional layers + 3 fully connected layers) utilizing ReLU activations, Max Pooling, and Local Response Normalization (LRN).
+
+#align(center)[
+  #cetz.canvas({
+    import cetz.draw: *
+
+    let layers = (
+      ("Input", gray.lighten(60%), gray),
+      ("11x11 conv, 96", rgb("#fde68a"), rgb("#d97706")),
+      ("Pool", rgb("#dbeafe"), rgb("#2563eb")),
+      ("5x5 conv, 256", rgb("#fde68a"), rgb("#d97706")),
+      ("Pool", rgb("#dbeafe"), rgb("#2563eb")),
+      ("3x3 conv, 384", rgb("#fde68a"), rgb("#d97706")),
+      ("3x3 conv, 384", rgb("#fde68a"), rgb("#d97706")),
+      ("3x3 conv, 256", rgb("#fde68a"), rgb("#d97706")),
+      ("Pool", rgb("#dbeafe"), rgb("#2563eb")),
+      ("FC 4096", rgb("#dcfce7"), rgb("#16a34a")),
+      ("FC 4096", rgb("#dcfce7"), rgb("#16a34a")),
+      ("FC 1000", rgb("#dcfce7"), rgb("#16a34a")),
+      ("Softmax", rgb("#fee2e2"), rgb("#dc2626")),
+    )
+
+    for (i, (name, fill-col, stroke-col)) in layers.enumerate() {
+      let y = i * 0.45
+      rect((0, y), (3.2, y + 0.32), fill: fill-col, stroke: stroke-col + 0.9pt)
+      content((1.6, y + 0.16), text(size: 8pt, weight: "bold")[#name])
+    }
+  })
+]
+
+=== VGG (Simonyan & Zisserman, 2014)
+- *Core design:* Replaces large convolutional filters (such as $11 times 11$ or $5 times 5$ in AlexNet) with stacks of uniform, small $3 times 3$ convolutional filters (e.g., VGG16 and VGG19).
+- *Why use smaller filters?*
+  - A stack of three $3 times 3$ conv filters has the exact same effective receptive field as a single $7 times 7$ filter.
+  - Makes the network deeper with more non-linearities (ReLUs), increasing discriminative power.
+  - Requires significantly fewer parameters ($3 times (3^2 C^2) = 27C^2$ vs. $7^2 C^2 = 49C^2$).
+
+=== GoogLeNet / Inception (Szegedy et al., 2015)
+- *Inception Module:* Designs a local network topology ("network within a network") combining multi-scale convolutions ($1 times 1$, $3 times 3$, $5 times 5$) and $3 times 3$ max pooling in parallel, concatenating their outputs.
+- *Bottleneck Layers:* Uses $1 times 1$ convolutions before expensive $3 times 3$ and $5 times 5$ convolutions to reduce feature channel depth and computational cost.
+- *Overall Architecture:*
+  - 1 stem network
+  - 9 Inception modules stacked sequentially
+  - 2 auxiliary classifiers attached to intermediate layers to inject additional gradients during training
+  - 1 final classifier output using global average pooling (removing expensive FC layers)
+
+#align(center)[
+  #cetz.canvas({
+    import cetz.draw: *
+
+    let box(pos, label, fill-col, stroke-col) = {
+      let (x, y) = pos
+      rect((x - 1.1, y - 0.35), (x + 1.1, y + 0.35), fill: fill-col, stroke: stroke-col + 0.9pt)
+      content((x, y), text(size: 7.5pt, weight: "bold")[#align(center)[#label]])
+    }
+
+    // Bottom & Top
+    box((3.75, 0), "Previous Layer", rgb("#e0f2fe"), rgb("#0284c7"))
+    box((3.75, 3.6), "Filter\nconcatenation", rgb("#e0f2fe"), rgb("#0284c7"))
+
+    // Middle row 1
+    box((2.5, 1.2), "1x1\nconvolution", rgb("#fee2e2"), rgb("#dc2626"))
+    box((5.0, 1.2), "1x1\nconvolution", rgb("#fee2e2"), rgb("#dc2626"))
+    box((7.5, 1.2), "3x3 max\npooling", rgb("#dbeafe"), rgb("#2563eb"))
+
+    // Middle row 2
+    box((0.0, 2.4), "1x1\nconvolution", rgb("#fef3c7"), rgb("#d97706"))
+    box((2.5, 2.4), "3x3\nconvolution", rgb("#fef3c7"), rgb("#d97706"))
+    box((5.0, 2.4), "5x5\nconvolution", rgb("#fef3c7"), rgb("#d97706"))
+    box((7.5, 2.4), "1x1\nconvolution", rgb("#fee2e2"), rgb("#dc2626"))
+
+    // Arrows from Previous Layer
+    line((3.75, 0.35), (0.0, 2.05), mark: (end: ">"), stroke: 0.8pt)
+    line((3.75, 0.35), (2.5, 0.85), mark: (end: ">"), stroke: 0.8pt)
+    line((3.75, 0.35), (5.0, 0.85), mark: (end: ">"), stroke: 0.8pt)
+    line((3.75, 0.35), (7.5, 0.85), mark: (end: ">"), stroke: 0.8pt)
+
+    // Vertical connections
+    line((2.5, 1.55), (2.5, 2.05), mark: (end: ">"), stroke: 0.8pt)
+    line((5.0, 1.55), (5.0, 2.05), mark: (end: ">"), stroke: 0.8pt)
+    line((7.5, 1.55), (7.5, 2.05), mark: (end: ">"), stroke: 0.8pt)
+
+    // Arrows to Concatenation
+    line((0.0, 2.75), (3.4, 3.25), mark: (end: ">"), stroke: 0.8pt)
+    line((2.5, 2.75), (3.6, 3.25), mark: (end: ">"), stroke: 0.8pt)
+    line((5.0, 2.75), (3.9, 3.25), mark: (end: ">"), stroke: 0.8pt)
+    line((7.5, 2.75), (4.1, 3.25), mark: (end: ">"), stroke: 0.8pt)
+  })
+]
+
+=== ResNet (He et al., 2016)
+- *The Degradation Problem:* Simply stacking more layers (e.g., 56-layer vs. 20-layer plain networks) leads to *higher* training error as well as higher test error.
+  - *Hypothesis:* This is an optimization problem—deeper models are harder to optimize (e.g., vanishing gradients).
+  - *Solution:* Introduce residual connections that allow the gradient to flow directly through the network, mitigating the vanishing gradient problem.
+  - *Residual Learning Solution:* Instead of directly fitting a desired underlying mapping $H(x)$, stack layers to fit a residual mapping $F(x) = H(x) - x$, so the original mapping becomes $H(x) = F(x) + x$ via identity skip connections.
+- *Architecture Details:*
+  - Stacks residual blocks (each standard block contains two $3 times 3$ conv layers).
+  - For deeper networks (e.g., ResNet-50+), uses *bottleneck* blocks ($1 times 1 arrow 3 times 3 arrow 1 times 1$ conv) to improve efficiency.
+  - Periodically doubles the number of filters and downsamples spatially using stride-2 convolutions (no pooling layers between blocks).
+  - Uses an initial conv layer at the beginning and global average pooling - a single FC layer at the end.
+
+#align(center)[
+  #cetz.canvas({
+    import cetz.draw: *
+
+    // Residual Block
+    content((0, -0.3), text(size: 9pt)[$X$])
+    circle((0, 0.1), radius: 0.08, stroke: 1pt)
+    line((0, 0.18), (0, 0.7), mark: (end: ">"), stroke: 0.9pt)
+
+    rect((-0.9, 0.7), (0.9, 1.3), fill: rgb("#fef3c7"), stroke: rgb("#d97706") + 0.9pt)
+    content((0, 1.0), text(size: 8pt)[conv])
+    line((0, 1.3), (0, 1.9), mark: (end: ">"), stroke: 0.9pt)
+    content((0.45, 1.6), text(size: 8pt)[relu])
+
+    rect((-0.9, 1.9), (0.9, 2.5), fill: rgb("#fef3c7"), stroke: rgb("#d97706") + 0.9pt)
+    content((0, 2.2), text(size: 8pt)[conv])
+    line((0, 2.5), (0, 3.0), mark: (end: ">"), stroke: 0.9pt)
+
+    content((-1.3, 1.6), text(size: 8.5pt)[$F(x)$])
+
+    // Addition node
+    circle((0, 3.18), radius: 0.16, stroke: 1pt)
+    line((-0.1, 3.18), (0.1, 3.18), stroke: 1pt)
+    line((0, 3.08), (0, 3.28), stroke: 1pt)
+
+    // Skip connection
+    bezier((0.08, 0.1), (0.18, 3.18), (2.0, 0.4), (2.0, 2.8), mark: (end: ">"), stroke: 1pt)
+    content((2.1, 1.6), text(size: 8pt)[$X$\ identity])
+
+    // Output
+    line((0, 3.34), (0, 4.0), mark: (end: ">"), stroke: 0.9pt)
+    content((0.45, 3.65), text(size: 8pt)[relu])
+    content((-0.8, 3.25), text(size: 8.5pt)[$F(x) + x$])
+  })
+]
+
+== Transfer Learning
+
+- Training modern deep CNNs with millions of parameters from scratch requires massive datasets that are rarely available in practice.
+- *Standard Practice:* Pretrain a CNN on a very large dataset (e.g., ImageNet: 1.2M images, 1000 classes) and adapt it to a target task.
+- *Why it works:*
+  - *Earlier layers* learn generic visual features (e.g., edge detectors, Gabor-like filters, color blobs) useful across many tasks.
+  - *Later layers* become progressively more specific to the semantic classes of the original dataset.
+
+1. *CNN as a Fixed Feature Extractor:*
+    - Remove the final classification layer (e.g., `FC8` in AlexNet).
+    - Pass new images through the frozen pretrained network to extract feature vectors (e.g., a 4096-d vector from `FC7`).
+    - Train a linear classifier (e.g., Linear SVM or Softmax) on these extracted features for the new task.
+2. *CNN Fine-Tuning:*
+    - Replace and retrain the classifier head on top of the network for the new classes.
+    - Optionally unfreeze and continue backpropagation through some or all earlier layers (typically using a smaller learning rate) to adapt weights to the new domain.
+
+== Decision Matrix: Selecting a Transfer Learning Strategy
+
+#table(
+  columns: (1fr, 1fr, 1.5fr),
+  inset: 8pt,
+  align: horizon,
+  fill: (x, y) => if y == 0 { rgb("#e2e8f0") } else { white },
+  [*Dataset Size*], [*Similarity to Original Dataset*], [*Recommended Strategy*],
+  [Small], [Similar], [Train a linear classifier on CNN features extracted from *higher* layers (fixed feature extractor).],
+  [Large], [Similar], [*Fine-tune* the pretrained CNN (higher layers or full network).],
+  [Small], [Very different], [Train a linear classifier on CNN features extracted from *lower* layers (since higher layers are too task-specific).],
+  [Large], [Very different], [*Train CNN from scratch* or *fine-tune* the entire network (pretrained weights still provide good initialization).]
+)
