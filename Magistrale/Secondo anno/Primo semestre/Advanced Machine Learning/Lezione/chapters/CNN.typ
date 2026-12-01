@@ -227,7 +227,7 @@ $
 All pixels contribute equally to the result. This reduces random noise but also blurs edges and fine details.
 
 #figure(
-  image("../images/4/10.png", width: 100%)
+  image("../images/4/10.png", width: 80%)
 )
 
 ==== Median Filter
@@ -249,7 +249,7 @@ After sorting the values, the median is 12. Therefore, the central value 255 is 
 This makes the median filter particularly effective against *salt-and-pepper noise*, in which white and black pixels appear randomly throughout the image, those values are sorted at the start and at the end of the median vector, and thus do not affect the median value. This allows the median filter to preserve edges better than the mean filter.
 
 #figure(
-  image("../images/4/11.png", width: 80%)
+  image("../images/4/11.png", width: 60%)
 )
 
 ==== Gaussian Filter
@@ -267,7 +267,7 @@ K_"Gaussian" = 1/16 mat(delim: "[",
 $
 
 #figure(
-  image("../images/4/12.png", width: 70%)
+  image("../images/4/12.png", width: 50%)
 )
 
 The Gaussian distribution produces a smooth blur and reduces high-frequency noise. It is also frequently applied before edge detection to avoid detecting noise as edges.
@@ -393,6 +393,248 @@ Consider a 5 × 5 grayscale image and a 3 × 3 Sobel kernel. The kernel moves ac
 
 At each position, the corresponding image values are multiplied by the kernel coefficients and summed to produce one output pixel.
 
+
+#let convolution-demo(pixels, kernel, width: 5, max-value: 255) = {
+  // Matrix dimensions
+  let height = calc.floor(pixels.len() / width)
+  let kh = calc.floor(calc.sqrt(kernel.len()))
+  let kw = kh
+
+  assert(pixels.len() == width * height,
+    message: "Invalid image dimensions")
+  assert(kernel.len() == kh * kw,
+    message: "Kernel must be square")
+
+  // Output dimensions (valid convolution, stride = 1)
+  let oh = height - kh + 1
+  let ow = width - kw + 1
+
+  assert(oh > 0 and ow > 0,
+    message: "Kernel is larger than the image")
+
+  // Clone original image
+  let pixels_new = array(pixels)
+
+  // Pixel access
+  let pixel = (r, c) => pixels.at(r * width + c)
+
+  // Calculate convolution
+  let results = range(oh * ow).map(index => {
+    let r = calc.floor(index / ow)
+    let c = index - r * ow
+
+    let sum = 0
+    for i in range(kh) {
+      for j in range(kw) {
+        sum += pixel(r + i, c + j) * kernel.at(i * kw + j)
+      }
+    }
+    sum
+  })
+
+  // Clip output to valid grayscale range
+  let output = results.map(v =>
+    calc.min(max-value, calc.max(0, v))
+  )
+
+  // Update the central pixels, preserving the border
+  let row-offset = calc.floor(kh / 2)
+  let col-offset = calc.floor(kw / 2)
+
+  for index in range(output.len()) {
+    let r = calc.floor(index / ow)
+    let c = index - r * ow
+
+    let target = (r + row-offset) * width + (c + col-offset)
+
+    pixels_new.at(target) = output.at(index)
+  }
+
+  // Image renderer
+  let image-grid = (r: none, c: none, matrix) => grid(
+    columns: width,
+    gutter: 1.15pt,
+    align: center + horizon,
+    ..range(matrix.len()).map(i => {
+      let y = calc.floor(i / width)
+      let x = i - y * width
+      let v = matrix.at(i)
+
+      let highlighted = if r == none {
+        false
+      } else {
+        y >= r and y < r + kh and x >= c and x < c + kw
+      }
+
+      box(
+        width: 17pt,
+        height: 17pt,
+        fill: rgb(v, v, v),
+        stroke: 1pt + if highlighted { red } else { gray },
+        text(
+          weight: "bold",
+          size: 8pt,
+          fill: if v < 150 { white } else { black }
+        )[#v]
+      )
+    })
+  )
+
+  // Kernel renderer
+  let kernel-grid = grid(
+    columns: kw,
+    gutter: 1pt,
+    align: center + horizon,
+    ..kernel.map(v => box(
+      width: 17pt,
+      height: 17pt,
+      fill: rgb(235, 225, 250),
+      stroke: 0.5pt + purple,
+      text(weight: "bold", size: 8pt)[#v]
+    ))
+  )
+
+  // Output renderer
+  let output-grid = (n) => grid(
+    columns: ow,
+    gutter: 1pt,
+    align: center + horizon,
+    ..range(output.len()).map(i => {
+      let v = output.at(i)
+
+      box(
+        width: 17pt,
+        height: 17pt,
+        fill: if i < n {
+          rgb(190, 220, 255)
+        } else {
+          rgb(245, 245, 245)
+        },
+        stroke: 0.5pt + gray,
+        if i < n {
+          text(size: 7pt, weight: "bold")[#v]
+        } else {
+          text(size: 7pt, fill: gray)[·]
+        }
+      )
+    })
+  )
+
+  // Individual convolution step
+  let stage = (n) => {
+    let r = calc.floor((n - 1) / ow)
+    let c = (n - 1) - r * ow
+
+    block(
+      stroke: 0.7pt + rgb(190, 175, 220),
+      radius: 4pt,
+      inset: 7pt,
+      breakable: false,
+    )[
+      #align(center)[
+        #text(weight: "bold", fill: rgb(90, 55, 140))[
+          Convolution — Step #n
+        ]
+      ]
+
+      #v(5pt)
+
+      #align(center)[
+        #grid(
+          columns: 3,
+          gutter: 5pt,
+          align: center,
+          [
+            #text(size: 7pt, weight: "bold")[Image]
+            #v(3pt)
+            #image-grid(r: r, c: c, pixels)
+          ],
+          [
+            #text(size: 7pt, weight: "bold")[Kernel]
+            #v(3pt)
+            #kernel-grid
+          ],
+          [
+            #text(size: 7pt, weight: "bold")[Output]
+            #v(3pt)
+            #output-grid(n)
+          ]
+        )
+      ]
+
+      #v(5pt)
+
+      #text(size: 7pt, fill: gray)[
+        Window position: row #(r + 1), column #(c + 1).
+        #n of #output.len() output pixels computed.
+      ]
+
+      #v(3pt)
+
+      #text(size: 7pt)[
+        Output value: #output.at(n - 1)
+      ]
+    ]
+  }
+
+  // Complete visualization
+  grid(
+    columns: 2,
+    gutter: 6pt,
+
+    ..range(1, output.len() + 1).map(stage),
+
+    // Final result
+    block(
+      stroke: 0.7pt + rgb(190, 175, 220),
+      radius: 4pt,
+      inset: 7pt,
+      breakable: false,
+    )[
+      #align(center)[
+        #text(weight: "bold", fill: rgb(90, 55, 140))[
+          Final result
+        ]
+      ]
+
+      #v(5pt)
+
+      #align(center)[
+        #grid(
+          columns: 3,
+          gutter: 12pt,
+          align: center + horizon,
+
+          [
+            *Input image*
+            #v(4pt)
+            #image-grid(pixels)
+          ],
+
+          align(center)[
+            #text(size: 20pt, weight: "bold")[→]
+          ],
+
+          [
+            *Output image*
+            #v(4pt)
+            #image-grid(pixels_new)
+          ]
+        )
+      ]
+
+      #v(5pt)
+
+      #align(center)[
+        #text(size: 7pt, fill: gray, style: "italic")[
+          Original image → Convolution output
+        ]
+      ]
+    ],
+  )
+}
+
+
 #let pixels = (
   10, 20, 40, 80, 100,
   20, 50, 80, 90, 130,
@@ -401,210 +643,13 @@ At each position, the corresponding image values are multiplied by the kernel co
   60, 90, 150, 200, 255,
 )
 
-#let results = (
-  160, 170, 190,
-  210, 250, 265,
-  220, 290, 295,
-)
-
-#let pixels_new = (
-  10, 20, 40, 80, 100,
-  20, 160, 170, 190, 130,
-  30, 210, 250, 255, 180,
-  50, 220, 255, 255, 220,
-  60, 90, 150, 200, 255,
-)
-
 #let kernel = (
   -1, 0, 1,
+  -2, 0, 2,
   -1, 0, 1,
-  -1, 0, 1,
 )
 
-#let image-grid(r, c) = grid(
-  columns: 5,
-  gutter: 1.15pt, 
-  align: center + horizon,
-  ..range(25).map(i => {
-    let y = calc.floor(i / 5)
-    let x = i - y * 5
-    let v = pixels.at(i)
-    let highlighted = y >= r and y < r + 3 and x >= c and x < c + 3
-    box(
-      width: 17pt,
-      height: 17pt,
-      fill:  rgb(v, v, v) ,
-      stroke: 1pt + if highlighted { red } else { gray },
-      text(weight: "bold", size: 8pt, fill: if v < 150 { white } else { black })[#v]
-    )
-  })
-)
-
-#let kernel-grid = grid(
-  columns: 3,
-  gutter: 1pt,
-  align: center + horizon,
-  ..kernel.map(v => box(
-    width: 17pt,
-    height: 17pt,
-    fill: rgb(235, 225, 250),
-    stroke: 0.5pt + purple,
-    text(weight: "bold", size: 8pt)[#v]
-  ))
-)
-
-#let output-grid(n) = grid(
-  columns: 3,
-  gutter: 1pt,
-  align: center + horizon,
-  ..range(9).map(i => {
-    box(
-      width: 17pt,
-      height: 17pt,
-      fill: if i < n { rgb(190, 220, 255) } else { rgb(245, 245, 245) },
-      stroke: 0.5pt + gray,
-      if i < n {
-        text(size: 7pt, weight: "bold")[#results.at(i)]
-      } else {
-        text(size: 7pt, fill: gray)[·]
-      }
-    )
-  })
-)
-
-#let convolution-stage(n, r, c) = block(
-  stroke: 0.7pt + rgb(190, 175, 220),
-  radius: 4pt,
-  inset: 7pt,
-  breakable: false,
-)[
-  #align(center)[
-    #text(weight: "bold", fill: rgb(90, 55, 140))[Convolution — Step #n]
-  ]
-
-  #v(5pt)
-
-  #align(center)[
-    #grid(
-      columns: 3,
-      gutter: 5pt,
-      align: center,
-      [
-        #text(size: 7pt, weight: "bold")[Image]
-        #v(3pt)
-        #image-grid(r, c)
-      ],
-      [
-        #text(size: 7pt, weight: "bold")[Kernel]
-        #v(3pt)
-        #kernel-grid
-      ],
-      [
-        #text(size: 7pt, weight: "bold")[Output]
-        #v(3pt)
-        #output-grid(n)
-      ]
-    )
-  ]
-
-  #v(5pt)
-
-  #text(size: 7pt, fill: gray)[
-    Window position: row #(r + 1), column #(c + 1).
-    #if n == 9 [
-      Final convolution output.
-    ] else [
-      #n of 9 output pixels computed.
-    ]
-  ]
-]
-
-#grid(
-  columns: 2,
-  gutter: 6pt,
-
-  convolution-stage(1, 0, 0),
-  convolution-stage(2, 0, 1),
-  convolution-stage(3, 0, 2),
-  convolution-stage(4, 1, 0),
-  convolution-stage(5, 1, 1),
-  convolution-stage(6, 1, 2),
-  convolution-stage(7, 2, 0),
-  convolution-stage(8, 2, 1),
-  convolution-stage(9, 2, 2),
-
-  // Final result
-  block(
-    stroke: 0.7pt + rgb(190, 175, 220),
-    radius: 4pt,
-    inset: 7pt,
-    breakable: false,
-  )[
-    #align(center)[
-      #text(weight: "bold", fill: rgb(90, 55, 140))[
-        Final result
-      ]
-    ]
-
-    #align(center)[
-      #grid(
-        columns: 3,
-        gutter: 12pt,
-        align: center + horizon,
-        [
-          *Input image*
-          #v(4pt)
-          #grid(
-            columns: 5,
-            gutter: 1pt,
-            ..pixels.map(v => box(
-              width: 17pt,
-              height: 17pt,
-              fill: rgb(v, v, v),
-              stroke: 0.5pt + gray,
-              text(
-                weight: "bold",
-                size: 8pt,
-                fill: if v < 127 { white } else { black },
-              )[#v]
-            ))
-          )
-        ],
-
-        align(center)[
-          #text(size: 20pt, weight: "bold")[→]
-        ],
-
-        [
-          *Output image*
-          #v(4pt)
-          #grid(
-            columns: 5,
-            gutter: 1pt,
-            ..pixels_new.map(v => box(
-              width: 17pt,
-              height: 17pt,
-              fill: rgb(v, v, v),
-              stroke: 0.5pt + gray,
-              text(
-                weight: "bold",
-                size: 8pt,
-                fill: if v < 127 { white } else { black },
-              )[#v]
-            ))
-          )
-        ]
-      )
-    ]
-
-    #v(5pt)
-    #align(center)[
-      #text(size: 7pt, fill: gray, style: "italic")[
-        Original image → Convolution output
-      ]
-    ]
-  ],
-)
+#convolution-demo(pixels, kernel)
 
 #align(center)[
   #text(size: 8pt, style: "italic", fill: gray)[
@@ -612,6 +657,7 @@ At each position, the corresponding image values are multiplied by the kernel co
     progressively constructing the output feature map.
   ]
 ]
+#yourturn[Nell'esempio sopra è stato usato un filtro di Sobel per rilevare i bordi verticali. Prova a sostituire il kernel con un filtro di Prewitt o un filtro di Sobel per rilevare i bordi orizzontali e osserva come cambia l'output.]
 
 #note[
   For a color image, convolution is applied independently to each color channel (R, G, and B), producing three separate output feature maps.
