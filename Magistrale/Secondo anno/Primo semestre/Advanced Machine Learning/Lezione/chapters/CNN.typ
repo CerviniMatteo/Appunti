@@ -2340,273 +2340,682 @@ ImageNet Large Scale Visual Recognition Challenge (ILSVRC) is an annual competit
 )
 
 The challenge involves classifying images into 1,000 categories among 14.197.122 images and 21,841 synsets and localizing objects within them.
+
 === ImageNet & ILSVRC
 
-- *ImageNet Database:* 14,197,122 images across 21,841 synsets (J. Deng et al., CVPR 2009).
-- *ImageNet Large Scale Visual Recognition Challenge (ILSVRC):*
-  - Image Classification Challenge subset: 1,000 object classes, 1,431,167 images.
-  - Evaluated via Top-5 error rate (prediction is correct if the ground truth label is among the top 5 predicted classes).
+Before discussing the evolution of modern CNN architectures, it is important to understand the difficulties that made image recognition such a challenging task.
 
-*Historical Classification Error Progression:*
-- *ILSVRC'10 (Shallow):* 28.2% error
-- *ILSVRC'11 (Shallow):* 25.8% error
-- *ILSVRC'12 (AlexNet, 8 layers):* 16.4% error — *First CNN-based winner*
-- *ILSVRC'13 (ZFNet, 8 layers):* 11.7% error
-- *ILSVRC'14 (VGG, 19 layers):* 7.3% error
-- *ILSVRC'14 (GoogLeNet, 22 layers):* 6.7% error
-- *ILSVRC'15 (ResNet, 152 layers):* 3.57% error
+Image recognition is considerably more complex than classifying simple numerical or symbolic data. Natural images exhibit several sources of variability:
+
+- *High dimensionality:* even a relatively small RGB image contains thousands of pixel values. For example, a $224 times 224$ RGB image contains 150,528 input values.
+- *Intra-class variability:* objects belonging to the same category can have very different appearances, shapes, textures, and colors.
+- *Illumination variations:* changes in lighting conditions can significantly modify the pixel values of an image.
+- *Geometric transformations:* rotation, translation, scale, and viewpoint changes can alter the appearance of an object.
+- *Occlusions and background clutter:* objects can be partially hidden or confused with complex backgrounds.
+
+Traditional computer vision approaches generally relied on two separate stages:
+
+1. *Hand-crafted feature extraction:* algorithms such as SIFT and HOG extracted manually designed features, including edges, gradients, corners, and textures.
+2. *Classification:* the extracted features were passed to a classifier, such as an SVM.
+
+The main limitation was that the feature extraction process depended on manually designed descriptors. These descriptors could capture useful visual patterns, but they were not necessarily able to represent increasingly complex semantic concepts.
+
+Furthermore, feature extraction and classification were largely independent processes: the classifier could not directly modify the feature extraction procedure to improve the final recognition task.
+
+=== LeNet-5 (1998): Why Were Early CNNs Not Sufficient?
+
+CNNs already existed before AlexNet. An important example is LeNet-5 (1998), designed for handwritten digit recognition.
+
 
 #align(center)[
   #cetz.canvas({
     import cetz.draw: *
 
-    let bars = (
-      ("ILSVRC'15\nResNet", 3.57, rgb("#ed7d31"), "152 layers"),
-      ("ILSVRC'14\nGoogLeNet", 6.7, rgb("#5b9bd5"), "22 layers"),
-      ("ILSVRC'14\nVGG", 7.3, rgb("#5b9bd5"), "19 layers"),
-      ("ILSVRC'13", 11.7, rgb("#5b9bd5"), "8 layers"),
-      ("ILSVRC'12\nAlexNet", 16.4, rgb("#5b9bd5"), "8 layers"),
-      ("ILSVRC'11", 25.8, rgb("#5b9bd5"), "shallow"),
-      ("ILSVRC'10", 28.2, rgb("#5b9bd5"), "shallow"),
-    )
-
-    line((-0.5, 0), (11.5, 0), stroke: gray + 0.8pt)
-
-    for (i, (label, err, col, depth)) in bars.enumerate() {
-      let x = i * 1.6 + 0.5
-      let h = err * 0.13
-      rect((x - 0.35, 0), (x + 0.35, h), fill: col, stroke: none)
-      content((x, h + 0.25), text(size: 8pt, weight: "bold")[#err])
-      content((x, -0.5), text(size: 7.5pt)[#align(center)[#label]])
+    // Draw a stack of feature maps using slightly offset rectangles.
+    let stack(x, y, w, h, n, fill-col, stroke-col) = {
+      for i in range(n - 1, -1, step: -1) {
+        let d = i * 0.11
+        rect(
+          (x + d, y + d),
+          (x + w + d, y + h + d),
+          fill: fill-col,
+          stroke: stroke-col + 0.9pt
+        )
+      }
     }
 
-    // Highlight AlexNet
-    rect((4 * 1.6 + 0.5 - 0.65, -1.0), (4 * 1.6 + 0.5 + 0.65, 2.7), stroke: rgb("#c00000") + 1.2pt)
-    content((4 * 1.6 - 1.2, 3.2), text(fill: rgb("#c00000"), size: 8.5pt, weight: "bold")[First CNN-based winner])
-    line((4 * 1.6 - 0.5, 3.0), (4 * 1.6 + 0.2, 2.75), mark: (end: ">"), stroke: rgb("#c00000") + 1pt)
+    // Labels and dimensions.
+    let caption(x, name, detail) = {
+      content(
+        (x, 4.0),
+        text(size: 10pt, weight: "bold")[#name]
+      )
+      content(
+        (x, 3.65),
+        text(size: 8pt)[#detail]
+      )
+    }
+
+    // Input image.
+    stack(
+      1, 1.55, 1.0, 1.0, 1,
+      rgb("#e5e7eb"), rgb("#6b7280")
+    )
+    caption(1.3, "Input", "32 × 32")
+
+    // C1: 6 convolutional feature maps.
+    stack(
+      3, 1.65, 0.9, 0.9, 4,
+      rgb("#dbeafe"), rgb("#2563eb")
+    )
+    caption(3.5, "C1", "6 × 28 × 28")
+
+    // S2: trainable subsampling.
+    stack(
+      5.3, 1.8, 0.7, 0.7, 4,
+      rgb("#dcfce7"), rgb("#16a34a")
+    )
+    caption(5.9, "S2", "6 × 14 × 14")
+
+    // C3: 16 convolutional feature maps.
+    stack(
+      7.23, 1.85, 0.65, 0.65, 4,
+      rgb("#dbeafe"), rgb("#2563eb")
+    )
+    caption(7.8, "C3", "16 × 10 × 10")
+
+    // S4: trainable subsampling.
+    stack(
+      9.4, 1.95, 0.48, 0.48, 4,
+      rgb("#dcfce7"), rgb("#16a34a")
+    )
+    caption(9.8, "S4", "16 × 5 × 5")
+
+    // C5: 120 units, obtained by convolution over the 5 × 5 maps.
+    stack(
+      11.3, 1.65, 0.28, 1.05, 4,
+      rgb("#fef3c7"), rgb("#d97706")
+    )
+    caption(11.6, "F5", "120 units")
+
+    // F6: 84 fully connected units.
+    stack(
+      13, 1.75, 0.22, 0.85, 4,
+      rgb("#fef3c7"), rgb("#d97706")
+    )
+    caption(13.3, "F6", "84 units")
+
+    // Output: 10 Gaussian RBF units.
+    stack(
+      14.7, 1.8, 0.18, 0.75, 4,
+      rgb("#fee2e2"), rgb("#dc2626")
+    )
+    caption(14.95, "Output", "10 classes")
+
+    // Connections between stages.
+    let arrows = (
+      (2.2, 2.9),
+      (4.4, 5.2),
+      (6.5, 7.1),
+      (8.4, 9.2),
+      (10.4, 11.2),
+      (12.1, 12.9),
+      (13.7, 14.5),
+    )
+
+    for (x1, x2) in arrows {
+      line(
+        (x1, 2.05),
+        (x2, 2.05),
+        mark: (end: ">"),
+        stroke: rgb("#374151") + 1.2pt
+      )
+    }
+
+    // Legend.
+    rect(
+      (4.0, 0.45), (4.3, 0.7),
+      fill: rgb("#dbeafe"),
+      stroke: rgb("#2563eb") + 0.8pt
+    )
+    content((5.25, 0.58), text(size: 7pt)[Convolution])
+
+    rect(
+      (7.0, 0.45), (7.3, 0.7),
+      fill: rgb("#dcfce7"),
+      stroke: rgb("#16a34a") + 0.8pt
+    )
+    content((8.25, 0.58), text(size: 7pt)[Subsampling])
+
+    rect(
+      (9.7, 0.45), (10, 0.7),
+      fill: rgb("#fef3c7"),
+      stroke: rgb("#d97706") + 0.8pt
+    )
+    content((11.2, 0.58), text(size: 7pt)[Fully connected])
   })
 ]
 
-=== LeNet-5 (LeCun et al., 1998)
-Classic architecture designed for handwritten digit/document recognition:
+
+LeNet demonstrated that convolutional layers could automatically learn useful visual features from data.
+
+However, recognizing handwritten digits is considerably simpler than recognizing thousands of categories of natural objects.
+
+Several limitations prevented early CNNs from scaling effectively to large-scale image recognition:
+
+- *Limited training datasets:* deep neural networks require large amounts of labeled data to learn sufficiently general representations.
+- *Computational limitations:* training deep networks on high-resolution images was computationally expensive. Available hardware made large-scale experiments difficult.
+- *Optimization difficulties:* increasing network depth made training more challenging because gradients could become very small when propagated through multiple layers.
+- *Overfitting:* networks with many parameters could memorize training examples instead of learning representations that generalize to unseen images.
+
+The problem was therefore not the absence of CNNs, but the difficulty of training sufficiently deep and expressive architectures on large collections of natural images.
+
+=== AlexNet (2012): The Turning Point
+
+AlexNet did not introduce CNNs, but demonstrated that a sufficiently deep CNN, trained on a large dataset and supported by GPU acceleration, could outperform traditional computer vision approaches.
+
+Its success was made possible by several important contributions:
+
+- *GPU training:* GPUs made it possible to train much larger networks in reasonable amounts of time.
+- *ReLU activation:* replaced traditional sigmoid and tanh activations. ReLU accelerates training and helps mitigate vanishing gradient problems.
+- *Dropout:* randomly disables neurons during training, reducing co-adaptation and overfitting.
+- *Data augmentation:* generates modified versions of training images, improving generalization.
+- *Max pooling:* reduces spatial dimensions while preserving the strongest activations.
+- *Local Response Normalization (LRN):* introduces local competition between feature maps by normalizing neuron responses.
+
+AlexNet contains 8 learnable layers: 5 convolutional layers and 3 fully connected layers.
+
+#align(center)[
+  #cetz.canvas({
+    import cetz.draw: *
+
+    let layers = (
+      ("Input", "227 x 227 x 3", rgb("#e5e7eb"), gray),
+      ("Conv1", "11 x 11, 96 filters", rgb("#fde68a"), rgb("#d97706")),
+      ("Max Pool", "3 x 3", rgb("#dbeafe"), rgb("#2563eb")),
+      ("Conv2", "5 x 5, 256 filters", rgb("#fde68a"), rgb("#d97706")),
+      ("Max Pool", "3 x 3", rgb("#dbeafe"), rgb("#2563eb")),
+      ("Conv3", "3 x 3, 384 filters", rgb("#fde68a"), rgb("#d97706")),
+      ("Conv4", "3 x 3, 384 filters", rgb("#fde68a"), rgb("#d97706")),
+      ("Conv5", "3 x 3, 256 filters", rgb("#fde68a"), rgb("#d97706")),
+      ("Max Pool", "3 x 3", rgb("#dbeafe"), rgb("#2563eb")),
+      ("FC6", "4096 neurons", rgb("#dcfce7"), rgb("#16a34a")),
+      ("FC7", "4096 neurons", rgb("#dcfce7"), rgb("#16a34a")),
+      ("FC8", "1000 classes", rgb("#fee2e2"), rgb("#dc2626")),
+    )
+
+    for (i, (name, detail, fc, sc)) in layers.enumerate() {
+      let y = i * 1.5
+      rect((-2.0, y), (2.0, y + 0.8), fill: fc, stroke: sc + 0.8pt, radius: 2pt)
+      content((0, y + 0.5), text(size: 8pt, weight: "bold")[#name])
+      content((0, y + 0.2), text(size: 7pt)[#detail])
+      if i < layers.len() - 1 {
+        line((0, y + 0.8), (0, y + 1.5), mark: (end: ">"), stroke: gray + 0.8pt)
+      }
+    }
+  })
+]
+
+AlexNet achieved a Top-5 error rate of 16.4% in ILSVRC 2012, compared with 25.8% in 2011. This result established deep CNNs as the dominant approach for large-scale image classification.
+
+=== ZFNet (2013): Evolution of CNN Architectures
+
+The evolution of CNNs after AlexNet was not simply a matter of continuously adding more layers. Different architectures addressed different limitations of previous networks.
+
+Some focused on improving feature extraction, others on reducing computational complexity, while others introduced new mechanisms to make deeper networks trainable.
+
+
+
+*Main objective: improve feature extraction by correcting limitations in the early convolutional layers.*
+
+ZFNet maintains essentially the same architecture as AlexNet, but modifies some convolutional parameters.
+
+In particular:
+
+- Reduces the first convolutional kernel from $11 times 11$ to $7 times 7$.
+- Reduces the initial stride from 4 to 2.
+- Adjusts other convolutional parameters.
+
+*Why were these changes introduced?*
+
+AlexNet's first convolutional layer used a relatively large kernel and stride. This caused substantial spatial information loss at the beginning of the network.
+
+Using smaller filters and a lower stride preserves more spatial details and allows the network to extract more informative features.
+
+ZFNet also introduced a visualization approach based on deconvolutional networks, making it possible to inspect what individual layers were learning.
+
+This helped researchers understand why certain architectural choices worked and identify limitations in the learned representations.
+
+*Type of change:* optimization of the existing architecture, mainly to improve feature extraction and classification performance.
+
+=== VGG (2014): Increase network depth
+
+*Main objective: increase network depth through a simpler and more uniform architecture.*
+
+#align(center)[
+  #cetz.canvas({
+    import cetz.draw: *
+
+    let blocks = (
+      ("Input", "224 x 224", rgb("#e5e7eb"), gray),
+      ("Block 1", "2 x Conv 3x3", rgb("#fde68a"), rgb("#d97706")),
+      ("Max Pool", "2x2", rgb("#dbeafe"), rgb("#2563eb")),
+      ("Block 2", "2 x Conv 3x3", rgb("#fde68a"), rgb("#d97706")),
+      ("Max Pool", "2x2", rgb("#dbeafe"), rgb("#2563eb")),
+      ("Block 3", "3 x Conv 3x3", rgb("#fde68a"), rgb("#d97706")),
+      ("Block 4", "3 x Conv 3x3", rgb("#fde68a"), rgb("#d97706")),
+      ("Block 5", "3 x Conv 3x3", rgb("#fde68a"), rgb("#d97706")),
+      ("FC layers", "4096, 4096, 1000", rgb("#dcfce7"), rgb("#16a34a")),
+    )
+
+    for (i, (name, detail, fc, sc)) in blocks.enumerate() {
+      let y = i * 1.35
+      rect((-2.1, y), (2.1, y + 0.8), fill: fc, stroke: sc + 0.8pt, radius: 2pt)
+      content((0, y + 0.55), text(size: 8pt, weight: "bold")[#name])
+      content((0, y + 0.25), text(size: 7pt)[#detail])
+      if i < blocks.len() - 1 {
+        line((0, y + 0.8), (0, y + 1.3), mark: (end: ">"), stroke: gray + 0.8pt)
+      }
+    }
+  })
+]
+
+VGG introduces a systematic use of small $3 times 3$ convolutional filters instead of the larger filters employed by previous architectures.
+
+For example, three consecutive $3 times 3$ convolutions have an effective receptive field of $7 times 7$, assuming stride 1 and no intermediate downsampling.
+
+*Why use smaller filters?*
+
+1. *More non-linearities:* each convolution is followed by a ReLU activation. Stacking three convolutions therefore introduces more non-linear transformations than a single large convolution.
+2. *Fewer parameters:* three $3 times 3$ filters require fewer parameters than a single $7 times 7$ filter, assuming the same number of input and output channels.
+3. *Greater depth:* small filters make it easier to construct deeper networks using a regular and repeatable architecture.
+
+VGG16 and VGG19 demonstrate that increasing depth through repeated small convolutions can improve the discriminative power of the network.
+
+However, this approach also increases computational requirements. In particular, the fully connected layers account for a large proportion of the network parameters.
+
+*Type of change:* systematic deepening of the architecture to improve representational capacity and classification performance.
+
+=== GoogLeNet / Inception (2014): Improve computational efficiency 
+
+*Main objective: improve computational efficiency while preserving the ability to extract features at multiple spatial scales.*
+
+Unlike VGG, GoogLeNet does not simply increase the number of sequential layers. It introduces the Inception Module, which processes the same input through multiple parallel operations.
+
+#align(center)[
+  #cetz.canvas({
+    import cetz.draw: *
+
+    let box(pos, label, fill-col, stroke-col, w: 1.65) = {
+      let (x, y) = pos
+      rect((x - w/2, y - 0.3), (x + w/2, y + 0.3), fill: fill-col, stroke: stroke-col + 0.8pt, radius: 2pt)
+      content((x, y), text(size: 7.5pt, weight: "bold")[#align(center)[#label]])
+    }
+
+    box((0, 0), "Previous layer", rgb("#e5e7eb"), gray, w: 2.0)
+
+    let xs = (-3.0, -1.0, 1.0, 3.0)
+    let labels = ("1x1 conv", "1x1 -> 3x3", "1x1 -> 5x5", "3x3 pooling")
+    let fills = (rgb("#fde68a"), rgb("#fde68a"), rgb("#fde68a"), rgb("#dbeafe"))
+    let strokes = (rgb("#d97706"), rgb("#d97706"), rgb("#d97706"), rgb("#2563eb"))
+
+    for (i, x) in xs.enumerate() {
+      line((0, 0.3), (x, 1.15), mark: (end: ">"), stroke: gray + 0.8pt)
+      box((x, 1.45), labels.at(i), fills.at(i), strokes.at(i), w: 1.8)
+      line((x, 1.75), (0, 2.7), mark: (end: ">"), stroke: gray + 0.8pt)
+    }
+
+    box((0, 3.0), "Concatenation", rgb("#dcfce7"), rgb("#16a34a"), w: 2.0)
+    content((0, 3.65), text(size: 8pt, weight: "bold")[Inception output])
+  })
+]
+
+The module performs different operations in parallel:
+
+- $1 times 1$ convolution.
+- $3 times 3$ convolution.
+- $5 times 5$ convolution.
+- $3 times 3$ max pooling.
+
+The outputs are concatenated along the channel dimension.
+
+*Why use parallel operations?*
+
+Objects and their visual features can appear at different spatial scales.
+
+For example, a small convolution can capture local details, while larger convolutions can detect broader spatial structures.
+
+Instead of selecting a single filter size, the network learns to combine information extracted at different scales.
+
+==== Bottleneck Layers
+
+Large convolutions become computationally expensive when the number of channels is high.
+
+GoogLeNet therefore introduces $1 times 1$ convolutions before more expensive $3 times 3$ and $5 times 5$ convolutions.
+
+These operations reduce the number of channels, decreasing the computational cost of subsequent convolutions.
+
+Other important architectural modifications include:
+
+- *Auxiliary classifiers:* intermediate classifiers provide additional gradient signals during training, helping optimization in the deeper parts of the network.
+- *Global Average Pooling:* replaces the large fully connected layers with spatial averaging of feature maps, significantly reducing the number of parameters.
+
+GoogLeNet consists of an initial stem network followed by stacked Inception modules, auxiliary classifiers, and a final classification stage.
+
+*Type of change:* a substantial redesign of the architecture, motivated by computational efficiency and multi-scale feature extraction rather than simply increasing depth.
+
+=== ResNet (2015): Solve the optimization difficulties
+
+*Main objective: solve the optimization difficulties that arise when training extremely deep neural networks.*
+
+Increasing network depth does not necessarily improve performance.
+
+He et al. identified the *Degradation Problem*: deeper plain networks could exhibit higher training error than shallower networks.
+
+For example, a 56-layer network could perform worse than a 20-layer network, even on the training set.
+
+This is different from overfitting: the deeper network is not necessarily memorizing the training data. Instead, it is struggling to optimize the desired mapping.
+
+The problem is related to the difficulty of training very deep networks, including gradient propagation and the increasing complexity of optimization.
+
+==== Residual Learning
+
+ResNet introduces *skip connections*, which allow the input of a block to bypass its intermediate layers and reach its output directly.
+
+#align(center)[
+  #cetz.canvas({
+    import cetz.draw: *
+
+    content((0, 0), text(size: 9pt, weight: "bold")[$x$])
+    line((0, 0.2), (0, 0.8), mark: (end: ">"), stroke: 1pt)
+
+    rect((-1.0, 0.8), (1.0, 1.35), fill: rgb("#fde68a"), stroke: rgb("#d97706") + 1pt)
+    content((0, 1.08), text(size: 8pt)[Conv + ReLU])
+
+    line((0, 1.35), (0, 1.75), mark: (end: ">"), stroke: 1pt)
+
+    rect((-1.0, 1.75), (1.0, 2.3), fill: rgb("#fde68a"), stroke: rgb("#d97706") + 1pt)
+    content((0, 2.02), text(size: 8pt)[Conv])
+
+    line((0, 2.3), (0, 2.85), mark: (end: ">"), stroke: 1pt)
+
+    circle((0, 3.05), radius: 0.18, stroke: 1pt)
+    line((-0.1, 3.05), (0.1, 3.05), stroke: 1pt)
+    line((0, 2.95), (0, 3.15), stroke: 1pt)
+
+    line((0, 3.23), (0, 3.75), mark: (end: ">"), stroke: 1pt)
+    content((0.55, 3.48), text(size: 8pt)[ReLU])
+    content((0, 4.0), text(size: 9pt, weight: "bold")[$F(x) + x$])
+
+    bezier((0.12, 0.0), (0.25, 3.05), (2.2, 0.25), (2.2, 2.7), stroke: rgb("#2563eb") + 1.2pt)
+    line((2.2, 2.7), (0.18, 3.05), mark: (end: ">"), stroke: rgb("#2563eb") + 1.2pt)
+    content((2.35, 1.55), text(size: 8pt, fill: rgb("#2563eb"))[Identity shortcut])
+  })
+]
+
+Instead of directly learning the desired mapping $H(x)$, a residual block learns a residual function:
+
+$
+F(x) = H(x) - x
+$
+
+The final output becomes:
+
+$
+H(x) = F(x) + x
+$
+
+*Why does this help?*
+
+- If the additional layers are not required to modify the input, they can learn a residual function close to zero.
+- The identity shortcut provides a direct path for information and gradients.
+- Optimization becomes easier because the network learns the difference between the desired transformation and the original input.
+
+ResNet also introduces bottleneck blocks in deeper architectures, typically using the sequence:
+
+$
+1 times 1 -> 3 times 3 -> 1 times 1
+$
+
+The first convolution reduces the number of channels, the second extracts spatial features, and the final convolution restores the desired channel dimension.
+
+This reduces computational cost while allowing the network to become much deeper.
+
+*Type of change:* a fundamental modification of the learning mechanism, introduced primarily to overcome optimization difficulties and enable very deep networks.
+
+=== Comparison of Architectural Evolution
+
+#figure(
+  table(
+    columns: (1.1fr, 1.5fr, 2fr),
+    inset: 7pt,
+    stroke: none,
+    align: left,
+    fill: (x, y) => if y == 0 { palettes.light.def.transparentize(86%) } else { none },
+    table.hline(stroke: 0.1em + palettes.light.def),
+    [*Architecture*], [*Main modification*], [*Motivation*],
+    table.hline(stroke: 0.1em + palettes.light.def),
+    [AlexNet], [Deep CNN, ReLU, GPU training], [Overcome previous limitations in large-scale recognition],
+    [ZFNet], [Smaller initial filters and stride], [Preserve spatial information],
+    [VGG], [Repeated $3 times 3$ convolutions], [Increase depth and representational capacity],
+    [GoogLeNet], [Parallel Inception modules], [Multi-scale processing and computational efficiency],
+    [ResNet], [Residual connections], [Solve optimization difficulties in deep networks],
+    table.hline(stroke: 0.1em + palettes.light.def),
+  ),
+  caption: [Main architectural changes and the problems they were designed to address.]
+)
+
+The evolution of CNNs was therefore driven by different objectives:
+
+- ZFNet and VGG primarily improve feature extraction and representational capacity.
+- GoogLeNet changes the organization of computations to improve efficiency and capture features at multiple scales.
+- ResNet introduces a new learning mechanism to make extremely deep networks easier to optimize.
+
+== Transfer Learning
+
+Training modern deep CNNs from scratch requires large labeled datasets and significant computational resources. In many practical applications, collecting enough labeled images is difficult.
+
+*Transfer Learning* addresses this problem by reusing knowledge acquired by a model on a previous task to solve a different but potentially related task.
+
+=== Why Can Knowledge Be Transferred?
+
+A CNN does not learn only to classify images. During training, it also learns a hierarchy of visual representations.
+
+- *Early layers:* learn general visual features, such as edges, orientations, gradients, and color patterns.
+- *Intermediate layers:* combine these simple features to represent textures, shapes, and more complex visual structures.
+- *Deeper layers:* learn increasingly abstract and semantic representations, which become more specific to the original classification task.
+- *Final classifier:* maps the learned representations to the original dataset categories.
+
 #align(center)[
   #cetz.canvas({
     import cetz.draw: *
 
     let stages = (
-      ("Input", "32 × 32", rgb("#e5e7eb"), rgb("#6b7280")),
-      ("C1 · Convolution", "6 feature maps · 28 × 28", rgb("#dbeafe"), rgb("#2563eb")),
-      ("S2 · Subsampling", "6 feature maps · 14 × 14", rgb("#dcfce7"), rgb("#16a34a")),
-      ("C3 · Convolution", "16 feature maps · 10 × 10", rgb("#dbeafe"), rgb("#2563eb")),
-      ("S4 · Subsampling", "16 feature maps · 5 × 5", rgb("#dcfce7"), rgb("#16a34a")),
-      ("C5 · Conv / FC", "120 units", rgb("#fef3c7"), rgb("#d97706")),
-      ("F6 · Fully connected", "84 units", rgb("#fef3c7"), rgb("#d97706")),
-      ("Output", "10 classes · Gaussian connections", rgb("#fee2e2"), rgb("#dc2626")),
+      ("Early layers", "Edges, gradients,\norientations", rgb("#dbeafe"), rgb("#2563eb")),
+      ("Intermediate layers", "Textures, patterns,\nshapes", rgb("#dcfce7"), rgb("#16a34a")),
+      ("Deeper layers", "Object parts and\nsemantic features", rgb("#fef3c7"), rgb("#d97706")),
+      ("Classifier", "Original task\ncategories", rgb("#fee2e2"), rgb("#dc2626")),
     )
 
-    for (i, (name, detail, fill-col, stroke-col)) in stages.enumerate() {
-      let y = i * 1.5
-      rect((0, y), (4.8, y + 0.68), fill: fill-col, stroke: stroke-col + 1pt)
-      content((2.4, y + 0.45), text(size: 8pt, weight: "bold")[#name])
-      content((2.4, y + 0.2), text(size: 7pt)[#detail])
+    for (i, (name, detail, fc, sc)) in stages.enumerate() {
+      let y = i * 2
+      rect((-2.3, y), (2.3, y + 1.3), fill: fc, stroke: sc + 1pt, radius: 2pt)
+      content((0, y + 1), text(size: 8pt, weight: "bold")[#name])
+      content((0, y + 0.45), text(size: 7pt)[#detail])
       if i < stages.len() - 1 {
-        line((2.4, y + 0.68), (2.4, y + 1.42), mark: (end: ">"), stroke: rgb("#374151") + 1.6pt)
+        line((0, y + 1.3), (0, y + 2), mark: (end: ">"), stroke: gray + 0.8pt)
       }
     }
   })
 ]
 
-=== AlexNet (Krizhevsky et al., 2012)
-8-layer CNN architecture (5 convolutional layers + 3 fully connected layers) utilizing ReLU activations, Max Pooling, and Local Response Normalization (LRN).
+The first layers are generally useful across many computer vision tasks because edges, textures, and shapes occur in different types of images.
 
-#align(center,)[
-  #cetz.canvas({
-    import cetz.draw: *
+The deeper layers are more specialized, but can still provide useful representations for related classification problems.
 
-    let layers = (
-      ("FC 4096", rgb("#dcfce7"), rgb("#16a34a")),
-      ("FC 4096", rgb("#dcfce7"), rgb("#16a34a")),
-      ("FC 1000", rgb("#dcfce7"), rgb("#16a34a")),
-      ("Softmax", rgb("#fee2e2"), rgb("#dc2626")),
-    )
+=== Pretraining on ImageNet
 
-    for (i, (name, fill-col, stroke-col)) in layers.enumerate() {
-      let y = i * 1.5
-      rect((0, y), (3.2, y + 0.68), fill: fill-col, stroke: stroke-col + 1pt)
-      content((1.6, y + 0.3), text(size: 8pt, weight: "bold")[#name])
-       if i < layers.len() - 1 {
-        line((1.6, y + 0.68), (1.6, y + 1.42), mark: (end: ">"), stroke: rgb("#374151") + 1.6pt)
-      }
-    }
-  })
-]
+A common strategy is to use a CNN pretrained on ImageNet, which contains approximately 1.2 million training images distributed across 1000 categories.
 
-#align(center,)[
-  #cetz.canvas({
-    import cetz.draw: *
+The network has already learned a large set of visual features during this training process.
 
-    let layers = (
-      ("Input", gray.lighten(60%), gray),
-      ("11x11 conv, 96", rgb("#fde68a"), rgb("#d97706")),
-      ("Pool", rgb("#dbeafe"), rgb("#2563eb")),
-      ("5x5 conv, 256", rgb("#fde68a"), rgb("#d97706")),
-      ("Pool", rgb("#dbeafe"), rgb("#2563eb")),
-      ("3x3 conv, 384", rgb("#fde68a"), rgb("#d97706")),
-      ("3x3 conv, 384", rgb("#fde68a"), rgb("#d97706")),
-      ("3x3 conv, 256", rgb("#fde68a"), rgb("#d97706")),
-      ("Pool", rgb("#dbeafe"), rgb("#2563eb")),
-    )
+Instead of learning all these features again, a new task can reuse the pretrained network and adapt only the necessary components.
 
-    for (i, (name, fill-col, stroke-col)) in layers.enumerate() {
-      let y = i * 1.5
-      rect((0, y), (3.2, y + 0.68), fill: fill-col, stroke: stroke-col + 1pt)
-      content((1.6, y + 0.3), text(size: 8pt, weight: "bold")[#name])
-       if i < layers.len() {
-        line((1.6, y + 0.68), (1.6, y + 1.42), mark: (end: ">"), stroke: rgb("#374151") + 1.6pt)
-      }
-    }
-  })
-]
+For example, AlexNet originally produces predictions for 1000 ImageNet categories. If the target problem contains completely different categories, its original classifier is no longer appropriate.
 
-=== VGG (Simonyan & Zisserman, 2014)
-- *Core design:* Replaces large convolutional filters (such as $11 times 11$ or $5 times 5$ in AlexNet) with stacks of uniform, small $3 times 3$ convolutional filters (e.g., VGG16 and VGG19).
-- *Why use smaller filters?*
-  - A stack of three $3 times 3$ conv filters has the exact same effective receptive field as a single $7 times 7$ filter.
-  - Makes the network deeper with more non-linearities (ReLUs), increasing discriminative power.
-  - Requires significantly fewer parameters ($3 times (3^2 C^2) = 27C^2$ vs. $7^2 C^2 = 49C^2$).
+However, the feature extraction layers can still be useful.
 
-=== GoogLeNet / Inception (Szegedy et al., 2015)
-- *Inception Module:* Designs a local network topology ("network within a network") combining multi-scale convolutions ($1 times 1$, $3 times 3$, $5 times 5$) and $3 times 3$ max pooling in parallel, concatenating their outputs.
-- *Bottleneck Layers:* Uses $1 times 1$ convolutions before expensive $3 times 3$ and $5 times 5$ convolutions to reduce feature channel depth and computational cost.
-- *Overall Architecture:*
-  - 1 stem network
-  - 9 Inception modules stacked sequentially
-  - 2 auxiliary classifiers attached to intermediate layers to inject additional gradients during training
-  - 1 final classifier output using global average pooling (removing expensive FC layers)
+=== CNN as a Fixed Feature Extractor
 
 #align(center)[
   #cetz.canvas({
     import cetz.draw: *
 
-    let box(pos, label, fill-col, stroke-col) = {
+    let box(pos, label, fill-col, stroke-col, w: 2.0) = {
       let (x, y) = pos
-      rect((x - 1.1, y - 0.35), (x + 1.1, y + 0.35), fill: fill-col, stroke: stroke-col + 0.9pt)
+      rect((x - w/2, y - 0.32), (x+w/2, y+0.32), fill: fill-col, stroke: stroke-col + 0.9pt, radius: 2pt)
       content((x, y), text(size: 7.5pt, weight: "bold")[#align(center)[#label]])
     }
 
-    // Bottom & Top
-    box((3.75, 0), "Previous Layer", rgb("#e0f2fe"), rgb("#0284c7"))
-    box((3.75, 3.6), "Filter\nconcatenation", rgb("#e0f2fe"), rgb("#0284c7"))
+    box((0, 0), "Target image", rgb("#e5e7eb"), gray)
+    line((0, 0.32), (0, 0.8), mark: (end: ">"), stroke: 1pt)
 
-    // Middle row 1
-    box((2.5, 1.2), "1x1\nconvolution", rgb("#fee2e2"), rgb("#dc2626"))
-    box((5.0, 1.2), "1x1\nconvolution", rgb("#fee2e2"), rgb("#dc2626"))
-    box((7.5, 1.2), "3x3 max\npooling", rgb("#dbeafe"), rgb("#2563eb"))
+    box((0, 1.15), "Pretrained CNN", rgb("#dbeafe"), rgb("#2563eb"), w: 2.4)
+    content((2.2, 1.15), text(size: 8pt, fill: rgb("#2563eb"))[Frozen weights])
+    line((0, 1.47), (0, 1.95), mark: (end: ">"), stroke: 1pt)
 
-    // Middle row 2
-    box((0.0, 2.4), "1x1\nconvolution", rgb("#fef3c7"), rgb("#d97706"))
-    box((2.5, 2.4), "3x3\nconvolution", rgb("#fef3c7"), rgb("#d97706"))
-    box((5.0, 2.4), "5x5\nconvolution", rgb("#fef3c7"), rgb("#d97706"))
-    box((7.5, 2.4), "1x1\nconvolution", rgb("#fee2e2"), rgb("#dc2626"))
+    box((0, 2.3), "Feature vector", rgb("#dcfce7"), rgb("#16a34a"))
+    line((0, 2.62), (0, 3.1), mark: (end: ">"), stroke: 1pt)
 
-    // Arrows from Previous Layer
-    line((3.75, 0.35), (0.0, 2.05), mark: (end: ">"), stroke: 0.8pt)
-    line((3.75, 0.35), (2.5, 0.85), mark: (end: ">"), stroke: 0.8pt)
-    line((3.75, 0.35), (5.0, 0.85), mark: (end: ">"), stroke: 0.8pt)
-    line((3.75, 0.35), (7.5, 0.85), mark: (end: ">"), stroke: 0.8pt)
+    box((0, 3.45), "New classifier", rgb("#fef3c7"), rgb("#d97706"))
+    line((0, 3.77), (0, 4.2), mark: (end: ">"), stroke: 1pt)
 
-    // Vertical connections
-    line((2.5, 1.55), (2.5, 2.05), mark: (end: ">"), stroke: 0.8pt)
-    line((5.0, 1.55), (5.0, 2.05), mark: (end: ">"), stroke: 0.8pt)
-    line((7.5, 1.55), (7.5, 2.05), mark: (end: ">"), stroke: 0.8pt)
-
-    // Arrows to Concatenation
-    line((0.0, 2.75), (3.4, 3.25), mark: (end: ">"), stroke: 0.8pt)
-    line((2.5, 2.75), (3.6, 3.25), mark: (end: ">"), stroke: 0.8pt)
-    line((5.0, 2.75), (3.9, 3.25), mark: (end: ">"), stroke: 0.8pt)
-    line((7.5, 2.75), (4.1, 3.25), mark: (end: ">"), stroke: 0.8pt)
+    box((0, 4.55), "Target classes", rgb("#fee2e2"), rgb("#dc2626"))
   })
 ]
 
-=== ResNet (He et al., 2016)
-- *The Degradation Problem:* Simply stacking more layers (e.g., 56-layer vs. 20-layer plain networks) leads to *higher* training error as well as higher test error.
-  - *Hypothesis:* This is an optimization problem—deeper models are harder to optimize (e.g., vanishing gradients).
-  - *Solution:* Introduce residual connections that allow the gradient to flow directly through the network, mitigating the vanishing gradient problem.
-  - *Residual Learning Solution:* Instead of directly fitting a desired underlying mapping $H(x)$, stack layers to fit a residual mapping $F(x) = H(x) - x$, so the original mapping becomes $H(x) = F(x) + x$ via identity skip connections.
-- *Architecture Details:*
-  - Stacks residual blocks (each standard block contains two $3 times 3$ conv layers).
-  - For deeper networks (e.g., ResNet-50+), uses *bottleneck* blocks ($1 times 1 arrow 3 times 3 arrow 1 times 1$ conv) to improve efficiency.
-  - Periodically doubles the number of filters and downsamples spatially using stride-2 convolutions (no pooling layers between blocks).
-  - Uses an initial conv layer at the beginning and global average pooling - a single FC layer at the end.
+In this strategy, the pretrained CNN is used only to extract features. Its weights are frozen and are not updated during training.
+
+The procedure is:
+
+1. Load a pretrained CNN.
+2. Remove or ignore its original classification layer.
+3. Pass the new images through the network.
+4. Extract feature vectors from an intermediate layer.
+5. Train a new classifier using these feature vectors and the labels of the target dataset.
+
+For example, AlexNet's FC7 layer produces a feature vector containing 4096 values for each image.
+
+These values represent the image in a feature space learned from ImageNet.
+
+A classifier such as a Linear SVM, Softmax, or k-Nearest Neighbors can then use these representations to distinguish the new categories.
+
+The advantage is that the CNN does not need to be retrained. Only the new classifier must be trained.
+
+=== CNN Fine-Tuning
 
 #align(center)[
   #cetz.canvas({
     import cetz.draw: *
 
-    // Residual Block
-    content((0, -0.3), text(size: 9pt)[$X$])
-    circle((0, 0.1), radius: 0.08, stroke: 1pt)
-    line((0, 0.18), (0, 0.7), mark: (end: ">"), stroke: 0.9pt)
+    rect((-2.0, 0), (2.0, 0.7), fill: rgb("#e5e7eb"), stroke: gray + 1pt)
+    content((0, 0.45), text(size: 8pt, weight: "bold")[Target image])
 
-    rect((-0.9, 0.7), (0.9, 1.3), fill: rgb("#fef3c7"), stroke: rgb("#d97706") + 0.9pt)
-    content((0, 1.0), text(size: 8pt)[conv])
-    line((0, 1.3), (0, 1.9), mark: (end: ">"), stroke: 0.9pt)
-    content((0.45, 1.6), text(size: 8pt)[relu])
+    line((0, 0.7), (0, 1.15), mark: (end: ">"), stroke: 1pt)
 
-    rect((-0.9, 1.9), (0.9, 2.5), fill: rgb("#fef3c7"), stroke: rgb("#d97706") + 0.9pt)
-    content((0, 2.2), text(size: 8pt)[conv])
-    line((0, 2.5), (0, 3.0), mark: (end: ">"), stroke: 0.9pt)
+    rect((-2.0, 1.15), (2.0, 2.05), fill: rgb("#dbeafe"), stroke: rgb("#2563eb") + 1pt)
+    content((0, 1.75), text(size: 8pt, weight: "bold")[Pretrained CNN])
+    content((0, 1.4), text(size: 7pt)[Selected layers unfrozen])
 
-    content((-1.3, 1.6), text(size: 8.5pt)[$F(x)$])
+    line((0, 2.05), (0, 2.5), mark: (end: ">"), stroke: 1pt)
 
-    // Addition node
-    circle((0, 3.18), radius: 0.16, stroke: 1pt)
-    line((-0.1, 3.18), (0.1, 3.18), stroke: 1pt)
-    line((0, 3.08), (0, 3.28), stroke: 1pt)
+    rect((-2.0, 2.5), (2.0, 3.2), fill: rgb("#fef3c7"), stroke: rgb("#d97706") + 1pt)
+    content((0, 2.95), text(size: 8pt, weight: "bold")[New classifier])
 
-    // Skip connection
-    bezier((0.08, 0.1), (0.18, 3.18), (2.0, 0.4), (2.0, 2.8), mark: (end: ">"), stroke: 1pt)
-    content((2.1, 1.6), text(size: 8pt)[$X$\ identity])
+    line((0, 3.2), (0, 3.65), mark: (end: ">"), stroke: 1pt)
 
-    // Output
-    line((0, 3.34), (0, 4.0), mark: (end: ">"), stroke: 0.9pt)
-    content((0.45, 3.65), text(size: 8pt)[relu])
-    content((-0.8, 3.25), text(size: 8.5pt)[$F(x) + x$])
+    rect((-2.0, 3.65), (2.0, 4.35), fill: rgb("#fee2e2"), stroke: rgb("#dc2626") + 1pt)
+    content((0, 4.1), text(size: 8pt, weight: "bold")[Target classes])
+
+    content((3.8, 1.55), text(size: 8pt, fill: rgb("#2563eb"))[Backpropagation])
+    line((2.7, 1.6), (2.1, 1.6), mark: (end: ">"), stroke: rgb("#2563eb") + 1.2pt)
   })
 ]
 
-== Transfer Learning
+Fine-Tuning goes one step further: the pretrained CNN is adapted to the new task by updating some of its weights.
 
-- Training modern deep CNNs with millions of parameters from scratch requires massive datasets that are rarely available in practice.
-- *Standard Practice:* Pretrain a CNN on a very large dataset (e.g., ImageNet: 1.2M images, 1000 classes) and adapt it to a target task.
-- *Why it works:*
-  - *Earlier layers* learn generic visual features (e.g., edge detectors, Gabor-like filters, color blobs) useful across many tasks.
-  - *Later layers* become progressively more specific to the semantic classes of the original dataset.
+The procedure is:
 
-1. *CNN as a Fixed Feature Extractor:*
-    - Remove the final classification layer (e.g., `FC8` in AlexNet).
-    - Pass new images through the frozen pretrained network to extract feature vectors (e.g., a 4096-d vector from `FC7`).
-    - Train a linear classifier (e.g., Linear SVM or Softmax) on these extracted features for the new task.
-2. *CNN Fine-Tuning:*
-    - Replace and retrain the classifier head on top of the network for the new classes.
-    - Optionally unfreeze and continue backpropagation through some or all earlier layers (typically using a smaller learning rate) to adapt weights to the new domain.
+1. Load a pretrained CNN.
+2. Replace the original classification layer with a new classifier for the target categories.
+3. Train the new classifier using the target dataset.
+4. Unfreeze some or all of the pretrained layers.
+5. Continue training through backpropagation, usually using a smaller learning rate.
+
+A smaller learning rate is important because the pretrained network already contains useful representations. Large updates could destroy previously learned features.
+
+Fine-Tuning is particularly useful when the target dataset contains enough examples to adapt the pretrained representations without severe overfitting.
+
+=== Example: Transfer Learning with AlexNet
+
+In the practical assignment, AlexNet is used as a pretrained feature extractor.
+
+The network was originally trained on ImageNet, but its learned representations can be reused to process images belonging to a different dataset.
+
+The important idea is that the original ImageNet classifier is not needed: the assignment uses intermediate activations as feature vectors for the new task.
+
+For example, the MATLAB function `activations` extracts the output of a selected layer:
+
+```matlab
+features = activations(net, imds, 'fc7', ...
+    'OutputAs', 'rows');
+```
+
+Here:
+
+- `net` is the pretrained AlexNet model.
+- `imds` contains the target images.
+- `'fc7'` specifies the layer from which features are extracted.
+- `'OutputAs', 'rows'` represents each image as a row vector.
+
+Each image is therefore transformed into a 4096-dimensional feature vector.
+
+The extracted features can then be associated with the labels of the new dataset and used to train a separate classifier.
+
+The crucial point is that AlexNet's weights remain unchanged: the network is only performing feature extraction.
+
+This is an example of *Fixed Feature Extraction*, not Fine-Tuning.
+
+=== Choosing a Transfer Learning Strategy
+
+The most appropriate strategy depends mainly on two factors:
+
+- The size of the target dataset.
+- The similarity between the original and target domains.
 
 #figure(
   table(
-  columns: (auto, auto, auto),
-  inset: 8pt,
-  stroke: none,
-  align: horizon,
-gutter: 0.1pt,
-  fill: (x, y) => if y == 0 { palettes.light.def.transparentize(86%) } else { white },
-  table.hline(stroke: 0.05em + palettes.light.def),
-  [*Dataset \ Size*], [*Similarity to the \ Original Dataset*], [*Recommended Strategy*],
-  table.hline(stroke: 0.05em + palettes.light.def),
-  [Small], [Similar], [Train a linear classifier on CNN features extracted from *higher* layers (fixed feature extractor).],
-  [Large], [Similar], [*Fine-tune* the pretrained CNN (higher layers or full network).],
-  [Small], [Very different], [Train a linear classifier on CNN features extracted from *lower* layers (since higher layers are too task-specific).],
-  [Large], [Very different], [*Train CNN from scratch* or *fine-tune* the entire network (pretrained weights still provide good initialization).],
-  table.hline(stroke: 0.05em + palettes.light.def)
+    columns: (1fr, 1.5fr, 2.5fr),
+    inset: 7pt,
+    stroke: none,
+    align: left,
+      fill: (x, y) => if y == 0 { palettes.light.def.transparentize(86%) } else { none },
+    table.hline(stroke: 0.1em + palettes.light.def),
+    [*Dataset size*], [*Domain similarity*], [*Recommended strategy*],
+    table.hline(stroke: 0.1em + palettes.light.def),
+    [Small], [Similar], [Fixed feature extractor using higher-level features.],
+    [Large], [Similar], [Fine-tuning the pretrained CNN.],
+    [Small], [Very different], [Feature extraction from earlier layers, which are more general.],
+    [Large], [Very different], [Fine-tuning the entire network or training from scratch.],
+    table.hline(stroke: 0.1em + palettes.light.def),
   ),
-  caption: [Recommended transfer-learning strategies by dataset size and similarity to the original dataset.]
+  caption: [Transfer learning strategies according to target dataset size and domain similarity.]
 )
+
+A small target dataset generally favors fixed feature extraction because updating too many parameters can lead to overfitting.
+
+A large target dataset makes Fine-Tuning more practical because the network can learn to adapt its representations to the new domain.
+
+When the target domain is very different from ImageNet, earlier layers may provide more transferable features than the final layers, which are strongly specialized in the original classification task.
+
+#note[*The fundamental idea of Transfer Learning* is that a CNN learns reusable visual representations, not just a final classification function. These representations can be transferred to new tasks, reducing the amount of data and computation required to build a new model.]
