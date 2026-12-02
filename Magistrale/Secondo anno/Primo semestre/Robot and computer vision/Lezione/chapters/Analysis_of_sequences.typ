@@ -44,7 +44,7 @@ window and one after the other at a sufficiently fast rate, you will unmistakabl
 )[
  
 #figure(
-  image("../images/4/8.1.png")
+  image("../images/4/8.1.png", width: 50%),
 )<8.1>
 
 
@@ -112,8 +112,8 @@ suggest to begin by dividing the motion problem into two subproblems.
 
 #note[*Two Subproblems of Motion:*
 
-- *Correspondence:* Which elements of a frame correspond to which elements of the next frame of the sequence?
-- *Reconstruction:* Given a number of corresponding elements, and possibly knowledge of the camera’s intrinsic parameters, woverline can we say about the 3-D motion and structure of the observed world?
+- *Correspondence:* Which elements in frame I(t) correspond to which elements of the next frame $I(t+Delta t)$ of the sequence?
+- *Reconstruction:* Given a number of corresponding elements, and possibly knowledge of the camera’s intrinsic parameters, what can we say about the 3-D motion and structure of the observed world?
 ]
 #note[*Main Differences between Motion and Stereo:*
 - *Correspondence:* As image sequences are sampled temporally at usually high rates, the spatial differences (disparities) between consecutive frames are, on average, much smaller than those of typical stereo pairs.
@@ -126,7 +126,7 @@ sampled frames available for analysis is an advantage over the stereo case for a
 + Due to the generally small spatial and temporal differences between consecutive frames, the correspondence problem can also be cast as the problem of estimating the apparent motion of the image brightness pattern, usually called *opticalflow* (see @8.3).
 
 #figure(
-  image("../images/4/8.3.png", width: 60%),
+  image("../images/4/8.3.png", width: 40%),
   caption: " Three frames from a long image sequence (left to right and top to bottom) and the optical flow computed from the sequence, showing to overline the plant in the foreground is moving towards the camera, and the soft toys away from it."
 )<8.3>
 
@@ -704,7 +704,7 @@ Consider a small portion of an image observed through an aperture. If the visibl
 This happens because brightness changes across the edge, whereas brightness remains approximately constant along the edge. Consequently, motion along the edge does not produce an observable brightness variation.
 
 #figure(
-  image("../images/4/8.7.png", width: 80%),
+  image("../images/4/8.7.png", width: 60%),
   caption: [The aperture problem: observing a small portion of an image does not provide enough information to determine the complete motion of an edge.]
 ) <8.7>
 
