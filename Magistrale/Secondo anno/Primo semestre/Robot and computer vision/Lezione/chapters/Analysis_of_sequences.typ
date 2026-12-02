@@ -1,7 +1,7 @@
 #import "@preview/scholia:0.1.0": *
 = Analysis of sequences
 
-The analysis of sequences is a fundamental topic in computer and robot vision, as it allows us to understand and interpret the d ynamic aspects of visual information. In this chapter, we will explore the principles and techniques used to analyze image sequences, focusing on motion estimation, tracking, and the extraction of temporal features.
+The analysis of sequences is a fundamental topic in computer and robot vision, as it allows us to understand and interpret the dynamic aspects of visual information. In this chapter, we will explore the principles and techniques used to analyze image sequences, focusing on motion estimation, tracking, and the extraction of temporal features.
 
 == Motion introduction
 Until now, we have studied visual computations on single images, or two images acquired simultaneously.
@@ -50,7 +50,7 @@ window and one after the other at a sufficiently fast rate, you will unmistakabl
 
 Notice that the visual system bases its judgement solely on the information available in the sequence: the displacement of the square between the two images.]
 
-#example[*Computing Time-to-Impact:*
+=== Time to Impact
 
 Visual motion allows us to estimate properties of the 3-D world using only image information, without requiring prior knowledge of the scene.
 
@@ -86,12 +86,6 @@ Taking the ratio between apparent size and its time derivative:
 $
   I(t) / I'(t) = D(t) / V
 $
-]
-#block(
-  fill: palettes.light.eg.transparentize(86%),
-  stroke: (left: 2.5pt + palettes.light.eg),
-  inset: 10pt,
-)[
 
 Since $D(t) = D_0 - V_t$, we obtain:
 
@@ -104,7 +98,6 @@ Therefore, the remaining time-to-impact is:
 $ t_"impact" = I(t) / I'(t) $
 
 This result is particularly important because the time-to-impact can be computed entirely from image measurements, without knowing the actual size $L$ of the object, its 3-D velocity $V$, its distance $D_0$, or the focal length $f$.
-]
 
 === The Problems of Motion Analysis
 It is now time to state the main problems of motion analysis. The analogies with stereo
@@ -1364,7 +1357,7 @@ The procedure is repeated until a stopping criterion is satisfied. One possible 
     radius: 3pt,
   )[
     #align(left)[
-      + *Algorithm FEATURE_POINT_MATCHING($I_1$, $I_2$, feature points, $r$):*
+      + *Algorithm Feature-point-matching($I_1$, $I_2$, feature points, $r$):*
       + $quad$ For every feature point $p$:
       + $quad quad$Initialize the displacement $bold(d) = bold(0)$.
       + $quad quad$ Center the patch $Q_1$ on $p$.
