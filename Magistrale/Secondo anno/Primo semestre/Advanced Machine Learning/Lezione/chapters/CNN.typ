@@ -2389,12 +2389,59 @@ The challenge involves classifying images into 1,000 categories among 14.197.122
 
 === LeNet-5 (LeCun et al., 1998)
 Classic architecture designed for handwritten digit/document recognition:
-`Input (32x32)` $arrow$ `C1: 6@28x28 (Conv)` $arrow$ `S2: 6@14x14 (Subsampling)` $arrow$ `C3: 16@10x10 (Conv)` $arrow$ `S4: 16@5x5 (Subsampling)` $arrow$ `C5: 120 (Conv/FC)` $arrow$ `F6: 84 (FC)` $arrow$ `Output: 10 (Gaussian connections)`.
+#align(center)[
+  #cetz.canvas({
+    import cetz.draw: *
+
+    let stages = (
+      ("Input", "32 × 32", rgb("#e5e7eb"), rgb("#6b7280")),
+      ("C1 · Convolution", "6 feature maps · 28 × 28", rgb("#dbeafe"), rgb("#2563eb")),
+      ("S2 · Subsampling", "6 feature maps · 14 × 14", rgb("#dcfce7"), rgb("#16a34a")),
+      ("C3 · Convolution", "16 feature maps · 10 × 10", rgb("#dbeafe"), rgb("#2563eb")),
+      ("S4 · Subsampling", "16 feature maps · 5 × 5", rgb("#dcfce7"), rgb("#16a34a")),
+      ("C5 · Conv / FC", "120 units", rgb("#fef3c7"), rgb("#d97706")),
+      ("F6 · Fully connected", "84 units", rgb("#fef3c7"), rgb("#d97706")),
+      ("Output", "10 classes · Gaussian connections", rgb("#fee2e2"), rgb("#dc2626")),
+    )
+
+    for (i, (name, detail, fill-col, stroke-col)) in stages.enumerate() {
+      let y = i * 1.5
+      rect((0, y), (4.8, y + 0.68), fill: fill-col, stroke: stroke-col + 1pt)
+      content((2.4, y + 0.45), text(size: 8pt, weight: "bold")[#name])
+      content((2.4, y + 0.2), text(size: 7pt)[#detail])
+      if i < stages.len() - 1 {
+        line((2.4, y + 0.68), (2.4, y + 1.42), mark: (end: ">"), stroke: rgb("#374151") + 1.6pt)
+      }
+    }
+  })
+]
 
 === AlexNet (Krizhevsky et al., 2012)
 8-layer CNN architecture (5 convolutional layers + 3 fully connected layers) utilizing ReLU activations, Max Pooling, and Local Response Normalization (LRN).
 
-#align(center)[
+#align(center,)[
+  #cetz.canvas({
+    import cetz.draw: *
+
+    let layers = (
+      ("FC 4096", rgb("#dcfce7"), rgb("#16a34a")),
+      ("FC 4096", rgb("#dcfce7"), rgb("#16a34a")),
+      ("FC 1000", rgb("#dcfce7"), rgb("#16a34a")),
+      ("Softmax", rgb("#fee2e2"), rgb("#dc2626")),
+    )
+
+    for (i, (name, fill-col, stroke-col)) in layers.enumerate() {
+      let y = i * 1.5
+      rect((0, y), (3.2, y + 0.68), fill: fill-col, stroke: stroke-col + 1pt)
+      content((1.6, y + 0.3), text(size: 8pt, weight: "bold")[#name])
+       if i < layers.len() - 1 {
+        line((1.6, y + 0.68), (1.6, y + 1.42), mark: (end: ">"), stroke: rgb("#374151") + 1.6pt)
+      }
+    }
+  })
+]
+
+#align(center,)[
   #cetz.canvas({
     import cetz.draw: *
 
@@ -2408,16 +2455,15 @@ Classic architecture designed for handwritten digit/document recognition:
       ("3x3 conv, 384", rgb("#fde68a"), rgb("#d97706")),
       ("3x3 conv, 256", rgb("#fde68a"), rgb("#d97706")),
       ("Pool", rgb("#dbeafe"), rgb("#2563eb")),
-      ("FC 4096", rgb("#dcfce7"), rgb("#16a34a")),
-      ("FC 4096", rgb("#dcfce7"), rgb("#16a34a")),
-      ("FC 1000", rgb("#dcfce7"), rgb("#16a34a")),
-      ("Softmax", rgb("#fee2e2"), rgb("#dc2626")),
     )
 
     for (i, (name, fill-col, stroke-col)) in layers.enumerate() {
-      let y = i * 0.45
-      rect((0, y), (3.2, y + 0.32), fill: fill-col, stroke: stroke-col + 0.9pt)
-      content((1.6, y + 0.16), text(size: 8pt, weight: "bold")[#name])
+      let y = i * 1.5
+      rect((0, y), (3.2, y + 0.68), fill: fill-col, stroke: stroke-col + 1pt)
+      content((1.6, y + 0.3), text(size: 8pt, weight: "bold")[#name])
+       if i < layers.len() {
+        line((1.6, y + 0.68), (1.6, y + 1.42), mark: (end: ">"), stroke: rgb("#374151") + 1.6pt)
+      }
     }
   })
 ]
@@ -2545,16 +2591,22 @@ Classic architecture designed for handwritten digit/document recognition:
     - Replace and retrain the classifier head on top of the network for the new classes.
     - Optionally unfreeze and continue backpropagation through some or all earlier layers (typically using a smaller learning rate) to adapt weights to the new domain.
 
-== Decision Matrix: Selecting a Transfer Learning Strategy
-
-#table(
-  columns: (1fr, 1fr, 1.5fr),
+#figure(
+  table(
+  columns: (auto, auto, auto),
   inset: 8pt,
+  stroke: none,
   align: horizon,
-  fill: (x, y) => if y == 0 { rgb("#e2e8f0") } else { white },
-  [*Dataset Size*], [*Similarity to Original Dataset*], [*Recommended Strategy*],
+gutter: 0.1pt,
+  fill: (x, y) => if y == 0 { palettes.light.def.transparentize(86%) } else { white },
+  table.hline(stroke: 0.05em + palettes.light.def),
+  [*Dataset \ Size*], [*Similarity to the \ Original Dataset*], [*Recommended Strategy*],
+  table.hline(stroke: 0.05em + palettes.light.def),
   [Small], [Similar], [Train a linear classifier on CNN features extracted from *higher* layers (fixed feature extractor).],
   [Large], [Similar], [*Fine-tune* the pretrained CNN (higher layers or full network).],
   [Small], [Very different], [Train a linear classifier on CNN features extracted from *lower* layers (since higher layers are too task-specific).],
-  [Large], [Very different], [*Train CNN from scratch* or *fine-tune* the entire network (pretrained weights still provide good initialization).]
+  [Large], [Very different], [*Train CNN from scratch* or *fine-tune* the entire network (pretrained weights still provide good initialization).],
+  table.hline(stroke: 0.05em + palettes.light.def)
+  ),
+  caption: [Recommended transfer-learning strategies by dataset size and similarity to the original dataset.]
 )
