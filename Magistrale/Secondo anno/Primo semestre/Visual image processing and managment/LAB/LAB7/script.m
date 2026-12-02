@@ -1,61 +1,81 @@
+
 net = alexnet;
 sz = net.Layers(1).InputSize;
+%%
+
+%% parallel computing
+if isempty(gcp('nocreate'))
+    parpool('local', feature('numcores'));
+end
 
 %% cut layers
-layersTransfer = net.Layers(1:end-3); %TBD
+layersTransfer = net.Layers(1:end-6); % TBD
 layersTransfer = freezeWeights(layersTransfer);
-
 %% replace layers
 numClasses = 10;
 layers = [layersTransfer
-    fullyConnectedLayer(numClasses, 'WeightLearnRateFactor', 20, ...
-    'BiasLearnRateFactor', 20)
+    fullyConnectedLayer(numClasses,'WeightLearnRateFactor',20,...
+    'BiasLearnRateFactor',30); % TBD
     softmaxLayer
     classificationLayer];
 
-path_db = 'simplicityDB/image.orig/';
-
+%% preparazione dati
+path_db = 'simplicityDB/image.orig';
 imds = imageDatastore(path_db);
-lables = [];
-for ii = 1:size(imds.Files,1)
+labels = [];
+for ii=1:size(imds.Files,1)
     name = imds.Files{ii,1};
-    [p, n, ex] = fileparts(name);
+    [p,n,ex] = fileparts(name);
     class = floor(str2double(n)/100);
-    lables = [lables; class];
+    labels = [labels; class];
 end
-labels = categorical(lables);
-imds = imageDatastore(path_db, 'Labels',labels);
+labels = categorical(labels);
+imds = imageDatastore(path_db,'Labels',labels);
 
-%% split train/test
-[imdsTrain, imdsTest] = splitEachLabel(imds, 0.7, 'randomized');
+%% divisione train-test
+[imdsTrain, imdsValidation, imdsTest] = splitEachLabel(imds, 0.7, 0.15, 0.15, 'randomized');
 
-%% data agumentation
-pixelRange = [-5,5]; 
-imaeAugementer = imageDataAugmenter(...
-    'RandXReflection',true,... % TBD
-    'RandXTranslation', pixelRange,... % TBD
-    'RandYTranslation',pixelRange); % TBD
+%% data augmentation
+pixelRange = [-9 9];
+imageAugmenter = imageDataAugmenter( ...
+    "RandXReflection",true, ... % TBD
+    "RandXTranslation",pixelRange, ... % TBD
+    "RandYTranslation",pixelRange); % TBD
 
-augimdsTrain = augmentedImageDatastore(sz(1:2), imdsTrain, DataAugmentation=imaeAugementer);
+augimdsTrain = augmentedImageDatastore(sz(1:2), imdsTrain, ...
+    "DataAugmentation",imageAugmenter);
+
+augimdsValidation = augmentedImageDatastore(sz(1:2), imdsValidation);
 augimdsTest = augmentedImageDatastore(sz(1:2), imdsTest);
 
-%% configuring fine-tuning
+%% configurazione fine-tuning
 options = trainingOptions('sgdm',...
-    'MiniBatchSize', 10,... % TBD
-    'MaxEpochs',6,... % TBD
-    'InitialLearnRate', 1e-4, ... % TBD
-    'Shuffle','every-epoch', ... % TBD
-    'ValidationData', augimdsTest, ...
-    'ValidationFrequency',3, ... % TBD
-    'Verbose', false, ...
-    'Plots', 'training-progress')
+    'ExecutionEnvironment','cpu',...
+    'MiniBatchSize',30,... % TBD
+    'MaxEpochs',10,... % TBD
+    'InitialLearnRate',5e-4,... % TBD
+    'Shuffle','every-epoch',... % TBD
+    'ValidationData',augimdsValidation,...
+    'ValidationFrequency',15,... % TBD
+    'Verbose',false,...
+    'Plots','training-progress');
 
-
-%% training
+%% training vero e proprio
 netTransfer = trainNetwork(augimdsTrain, layers, options);
+
 
 %% test
 [lab_pred_te, scores] = classify(netTransfer, augimdsTest);
 
-%% performance evaluation
-acc = numel(find(lab_pred_te==imdsTest.Labels)) / numel(lab_pred_te)
+acc = mean(lab_pred_te == imdsTest.Labels);
+
+fprintf('Test Accuracy: %.2f%%\n', acc * 100);
+%% confusion matrix
+figure;
+cm = confusionchart(imdsTest.Labels, lab_pred_te);
+
+cm.Title = 'Confusion Matrix - AlexNet Transfer Learning';
+cm.RowSummary = 'row-normalized';
+cm.ColumnSummary = 'column-normalized';
+cm.Normalization = 'absolute';
+cm.FontSize = 12;
