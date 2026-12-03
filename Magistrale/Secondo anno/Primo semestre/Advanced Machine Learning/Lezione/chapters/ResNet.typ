@@ -210,7 +210,7 @@ The second contribution is particularly important: even if the gradient through 
       content((0, 0), text(size: 9pt, weight: "bold")[$x$])
       line((0, 0.25), (0, 0.65), mark: (end: ">"))
 
-      rect((-1.1, 0.9), (1.1, 1.55),
+      rect((-1.4, 0.9), (1.4, 1.55),
         fill: rgb("#FDE68A"), stroke: rgb("#D97706") + 1pt)
       content((0, 1.22), text(size: 8pt)[Intermediate layers])
 
@@ -229,7 +229,7 @@ The second contribution is particularly important: even if the gradient through 
 
       content((-1.7, 0.4), text(size: 8pt, fill: rgb("#2563EB"))[Direct gradient path])
       content((-1.4, 1.9), text(size: 7pt, fill: rgb("#92400E"))[Main path])
-      content((1.3, 2.65), text(size: 7pt)[Gradient contributions])
+      content((1.6, 2.65), text(size: 7pt)[Gradient contributions])
     })
   ],
   caption: [The shortcut provides an additional route for gradients to propagate through the residual block.]
