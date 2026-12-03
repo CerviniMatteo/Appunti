@@ -517,7 +517,6 @@ In particular, one of the following conditions must hold:
 
 For more complex estimation problems, these conditions may not hold, requiring the use of approximate filtering techniques.
 
-=== Example: Door state estimation
 #example[Door state estimation][
 Consider a robot estimating the state of a door using its camera. To simplify the problem, assume that the door can be in only two possible states: *open* or *closed*. Furthermore, only the robot can change the state of the door.
 
