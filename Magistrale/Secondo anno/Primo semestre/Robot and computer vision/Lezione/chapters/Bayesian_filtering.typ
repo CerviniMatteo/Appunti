@@ -521,20 +521,8 @@ For more complex estimation problems, these conditions may not hold, requiring t
 Consider a robot estimating the state of a door using its camera. To simplify the problem, assume that the door can be in only two possible states: *open* or *closed*. Furthermore, only the robot can change the state of the door.
 
 #figure(
-image("../images/3/robot2.png", width: 40%)
-
+image("../images/3/robot2.png", width: 30%)
 )
-]
-
-
-#block(
-  breakable: true,
-  fill: palettes.light.eg.transparentize(84%),
-  stroke: (left: 2.5pt + palettes.light.eg),
-  inset: 12pt,
-)[
-
-#set text(size: 0.8em)
 
 Initially, the robot does not know the state of the door. Therefore, it assigns equal prior probabilities to the two possible states:
 
@@ -585,7 +573,13 @@ $ p(X_t = "closed" | U_t = "do_nothing", X_(t-1) = "open") = 0 $
 $ p(X_t = "open" | U_t = "do_nothing", X_(t-1) = "closed") = 0 $
 
 $ p(X_t = "closed" | U_t = "do_nothing", X_(t-1) = "closed") = 1 $
-
+]
+#block(
+  breakable: true,
+  fill: palettes.light.eg.transparentize(84%),
+  stroke: (left: 2.5pt + palettes.light.eg),
+  inset: 12pt,
+)[
 *First iteration: $t = 1$*
 
 Suppose that at time $t=1$, the robot takes no control action and observes an open door:
@@ -826,8 +820,6 @@ An alternative representation is the *canonical parameterization*, also known as
 #definition[Precision matrix][The *precision matrix* of a Gaussian distribution is the inverse of the covariance matrix, representing the distribution's concentration and providing information about the relationships between variables.]
 
 #definition[Precision-weighted mean][The *precision-weighted mean* of a Gaussian distribution is the product of the precision matrix and the mean vector, providing a representation that emphasizes the influence of more certain variables.]
-
-#definition[Canonical parameterization][The *canonical parameterization* of a Gaussian distribution is a representation that uses the precision matrix and the precision-weighted mean to describe the distribution's characteristics.]
 
 #definition[Natural parameterization][The *natural parameterization* of a Gaussian distribution is an alternative representation that uses the precision matrix and the precision-weighted mean to describe the distribution's characteristics.]
 
