@@ -339,10 +339,7 @@ and is defined as:
 $ "bel"(x_t) = p(x_t | z_(1:t), u_(1:t)) $
 where $z_(1:t)$ and $u_(1:t)$ represent all measurements and control data available up to time t.
 
-The posterior belief represents the probability distribution over the state $x_t$ at time $t$, conditioned on all measurements received up to time $t$, $z_(1:t)$, and all control data up to time $t$, $u_(1:t)$:
-$
-"bel"(x_t) = p(x_t | z_(1:t), u_(1:t))
-$
+This posterior is the probability distribution over the state $x_t$ at time t, conditioned on all past measurements $z_(1:t)$ and all past controls $u_(1:t)$.
 
 By default, we assume that the belief is calculated after incorporating the current measurement $z_t$.
 
@@ -361,37 +358,42 @@ $
 $
 
 #figure(
-  cetz.canvas({
+  cetz.canvas(length: 0.8cm, {
     import cetz.draw: *
 
     // Belief precedente
     rect(
-      (-3, 5), (3, 6.5),
+      (-4, 5), (4, 6.7),
       fill: rgb("#E8F1FC"),
       stroke: rgb("#5B9BD5"),
       radius: 5pt
     )
-    content((0, 5.75), [
-      #text(fill: rgb("#5B9BD5"))[*Belief precedente*] \
-      $ "bel"(x_(t-1)) $
+    content((0, 6.2), [
+      #text(fill: rgb("#5B9BD5"))[*Posterior Belief*] 
     ])
 
+   content((0, 5.5), [
+      $ "bel"(x_(t-1)) $
+    ])
     // Prediction
     line((0, 5), (0, 4.3), stroke: 1.2pt + gray)
     line((0, 4.3), (0, 3.9), mark: (end: "stealth"), stroke: 1.2pt + gray)
 
     rect(
-      (-3, 1.8), (3, 3.6),
+      (-4, 1.8), (4, 3.9),
       fill: rgb("#FFF4D6"),
       stroke: rgb("#D6A32A"),
       radius: 5pt
     )
-    content((0, 3.3), [
+    content((0, 3.5), [
       #text(fill: rgb("#D6A32A"))[*Prediction*]
     ])
 
-    content((0, 2.4), [
-      *Applico il controllo u_t* \
+    content((0, 2.9), [
+      *Apply control(u_t)*
+    ])
+
+    content((0, 2.3), [
       $ overline("bel")(x_t) $
     ])
 
@@ -400,16 +402,18 @@ $
     line((0, 1.1), (0, 0.7), mark: (end: "stealth"), stroke: 1.2pt + gray)
 
     rect(
-      (-3, -1.5), (3, 0.4),
+      (-4, -1.5), (4, 0.7),
       fill: rgb("#E5F5EA"),
       stroke: rgb("#52A36B"),
       radius: 5pt
     )
-    content((0, 0.1), [
+    content((0, 0.3), [
       #text(fill: rgb("#52A36B"))[*Correction*] \
     ])
-    content((0, -0.8), [
-      *Incorporo la misura $z_t$* \
+    content((0, -0.4), [
+      *Incorporate the measurement($z_t$)* 
+    ])
+    content((0, -1.1), [
       $ "bel"(x_t) $
     ])
   }),
