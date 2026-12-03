@@ -2718,8 +2718,6 @@ This is different from overfitting: the deeper network is not necessarily memori
 
 The problem is related to the difficulty of training very deep networks, including gradient propagation and the increasing complexity of optimization.
 
-==== Residual Learning
-
 ResNet introduces *skip connections*, which allow the input of a block to bypass its intermediate layers and reach its output directly.
 
 #align(center)[

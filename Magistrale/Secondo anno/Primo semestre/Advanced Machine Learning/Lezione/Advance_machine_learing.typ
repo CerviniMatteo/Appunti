@@ -19,6 +19,8 @@
 #pagebreak()
 #include "chapters/CNN.typ"
 #pagebreak()
+#include "chapters/ResNet.typ"
+#pagebreak()
 #include "chapters/Model_compression.typ"
 #pagebreak()
 #include "chapters/RNN.typ"
