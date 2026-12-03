@@ -1,0 +1,106 @@
+
+
+==================================================
+EXECUTION DATE: 03-12-2026 17:16:39
+==================================================
+Network: AlexNet
+Input Size: [227 227 3]
+
+
+==================================================
+EXECUTION DATE: 03-12-2026 17:17:37
+==================================================
+Network: AlexNet
+Input Size: [227 227 3]
+Number of Classes: 10
+Frozen Layers: 1:end-3
+
+--- DATASET SPLIT ---
+Total images:      1000
+Training images:   560
+Validation images: 140
+Test images:       300
+Data leakage: None detected
+
+--- TRAINING CONFIGURATION ---
+Execution Environment: CPU
+Optimizer: SGDM
+MiniBatchSize: 30
+MaxEpochs: 12
+InitialLearnRate: 0.002500
+Shuffle: every-epoch
+ValidationFrequency: 10
+RandXReflection: false
+RandXTranslation: [-5 5]
+RandYTranslation: [-5 5]
+
+--- TEST RESULTS ---
+Training Time: 357.55 seconds
+Test Accuracy: 95.33%
+==================================================
+
+
+==================================================
+EXECUTION DATE: 03-12-2026 17:28:04
+==================================================
+Network: AlexNet
+Input Size: [227 227 3]
+Number of Classes: 10
+Frozen Layers: 1:end-3
+
+--- DATASET SPLIT ---
+Total images:      1000
+Training images:   560
+Validation images: 140
+Test images:       300
+Data leakage: None detected
+
+--- TRAINING CONFIGURATION ---
+Execution Environment: CPU
+Optimizer: SGDM
+MiniBatchSize: 30
+MaxEpochs: 12
+InitialLearnRate: 0.002500
+Shuffle: every-epoch
+ValidationFrequency: 10
+RandXReflection: false
+RandXTranslation: [-7 7]
+RandYTranslation: [-7 7]
+
+--- TEST RESULTS ---
+Training Time: 282.46 seconds
+Test Accuracy: 94.33%
+==================================================
+
+
+==================================================
+EXECUTION DATE: 03-12-2026 17:33:30
+==================================================
+Network: AlexNet
+Input Size: [227 227 3]
+Number of Classes: 10
+Frozen Layers: 1:end-3
+
+--- DATASET SPLIT ---
+Total images:      1000
+Training images:   630
+Validation images: 70
+Test images:       300
+Data leakage: None detected
+
+--- TRAINING CONFIGURATION ---
+Execution Environment: CPU
+Optimizer: SGDM
+MiniBatchSize: 30
+MaxEpochs: 12
+InitialLearnRate: 0.002500
+Shuffle: every-epoch
+ValidationFrequency: 10
+RandXReflection: false
+RandXTranslation: [-7 7]
+RandYTranslation: [-7 7]
+
+--- TEST RESULTS ---
+Training Time: 273.60 seconds
+Test Accuracy: 96.33%
+==================================================
