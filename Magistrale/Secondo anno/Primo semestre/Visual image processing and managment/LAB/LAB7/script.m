@@ -4,8 +4,11 @@ sz = net.Layers(1).InputSize;
 %%
 
 %% parallel computing
+p = parcluster('local');
+p.NumWorkers = 4;
+saveProfile(p);
 if isempty(gcp('nocreate'))
-    parpool('local', feature('numcores'));
+    parpool('local', 4);
 end
 
 %% cut layers
@@ -14,7 +17,7 @@ layersTransfer = freezeWeights(layersTransfer);
 %% replace layers
 numClasses = 10;
 layers = [layersTransfer
-    fullyConnectedLayer(numClasses,'WeightLearnRateFactor',20,...
+    fullyConnectedLayer(numClasses,'WeightLearnRateFactor',30,...
     'BiasLearnRateFactor',30); % TBD
     softmaxLayer
     classificationLayer];
@@ -33,10 +36,11 @@ labels = categorical(labels);
 imds = imageDatastore(path_db,'Labels',labels);
 
 %% divisione train-test
-[imdsTrain, imdsValidation, imdsTest] = splitEachLabel(imds, 0.7, 0.15, 0.15, 'randomized');
+[imdsTrain, imdsTest] = splitEachLabel(imds, 0.7, 'randomized');
+[imdsTrain, imdsValidation] = splitEachLabel(imds, 0.9);
 
 %% data augmentation
-pixelRange = [-9 9];
+pixelRange = [-7 7];
 imageAugmenter = imageDataAugmenter( ...
     "RandXReflection",true, ... % TBD
     "RandXTranslation",pixelRange, ... % TBD
@@ -53,10 +57,10 @@ options = trainingOptions('sgdm',...
     'ExecutionEnvironment','cpu',...
     'MiniBatchSize',30,... % TBD
     'MaxEpochs',10,... % TBD
-    'InitialLearnRate',5e-4,... % TBD
+    'InitialLearnRate', 5e-4,... % TBD
     'Shuffle','every-epoch',... % TBD
     'ValidationData',augimdsValidation,...
-    'ValidationFrequency',15,... % TBD
+    'ValidationFrequency',10,... % TBD
     'Verbose',false,...
     'Plots','training-progress');
 
