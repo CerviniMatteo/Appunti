@@ -902,35 +902,11 @@ the Markov assumptions of the Bayes filter:
 
   Thus, the probability distribution can be written as:
 
-  $ p(x_t | u_t, x_(t-1)) = 1 / sqrt((2 pi)^n det(R_t)) exp(-1/2 (x_t - A_t x_(t-1) - B_t u_t)^T R_t^(-1) (x_t - A_t x_(t-1) - B_t u_t)) $
+  $ p(x_t | u_t, x_(t-1)) = \ 1 / sqrt((2 pi)^n det(R_t)) exp(-1/2 (x_t - A_t x_(t-1) - B_t u_t)^T R_t^(-1) (x_t - A_t x_(t-1) - B_t u_t)) $
 
   This expression describes the probability of reaching a particular state $x_t$, given the previous state and the applied control input.
 
   The covariance matrix $R_t$ determines how uncertain the state transition is: larger covariance values indicate greater uncertainty, while smaller values indicate a more predictable transition.
-
-  #figure(
-    kind: "algorithm",
-    supplement: [Algorithm],
-    caption: [The Kalman filter algorithm],
-  )[
-    #set text(font: "New Computer Modern", size: 9pt)
-    #block(
-      inset: 10pt,
-      stroke: 0.5pt,
-      radius: 3pt,
-    )[
-      #align(left)[
-        + *Algorithm Kalman_filter*($mu_(t-1), Sigma_(t-1), u_t, z_t$)
-        + $quad overline(mu)_t = A_t mu_(t-1) + B_t u_t$
-        + $quad  overline(Sigma)_t = A_t Sigma_(t-1) A_t^T + R_t$
-        + $quad  K_t = overline(Sigma)_t C_t^T (C_t overline(Sigma)_t C_t^T + Q_t)^(-1)$
-        + $quad  mu_t = overline(mu)_t + K_t (z_t - C_t overline(mu)_t)$
-        + $quad Sigma_t = (I - K_t C_t) overline(Sigma)_t$
-        + *Return:* $mu_t, Sigma_t$
-      ]
-    ]
-  ]
-
 + The measurement probability $p(z_t | x_t)$ must also be linear in its arguments, with added Gaussian noise:
   $ z_t = C_t x_t + δ_t $
   Here:
@@ -953,6 +929,30 @@ The Kalman filter represents the belief $"bel"(x_t)$ at time $t$ using two param
 
 - *Mean* $mu_t$, representing the estimated state.
 - *Covariance* $Sigma_t$, representing the uncertainty associated with the estimate.
+
+#figure(
+    kind: "algorithm",
+    supplement: [Algorithm],
+    caption: [The Kalman filter algorithm],
+  )[
+    #set text(font: "New Computer Modern", size: 9pt)
+    #block(
+      inset: 10pt,
+      stroke: 0.5pt,
+      radius: 3pt,
+    )[
+      #align(left)[
+        + *Algorithm Kalman_filter*($mu_(t-1), Sigma_(t-1), u_t, z_t$)
+        + $quad overline(mu)_t = A_t mu_(t-1) + B_t u_t$
+        + $quad  overline(Sigma)_t = A_t Sigma_(t-1) A_t^T + R_t$
+        + $quad  K_t = overline(Sigma)_t C_t^T (C_t overline(Sigma)_t C_t^T + Q_t)^(-1)$
+        + $quad  mu_t = overline(mu)_t + K_t (z_t - C_t overline(mu)_t)$
+        + $quad Sigma_t = (I - K_t C_t) overline(Sigma)_t$
+        + *Return:* $mu_t, Sigma_t$
+      ]
+    ]
+  ]
+
 
 The input of the Kalman filter is the belief at time $t-1$, represented by $mu_(t-1)$ and $Sigma_(t-1)$. To update these parameters, the filter requires the control $u_t$ and the measurement $z_t$.
 

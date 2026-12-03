@@ -104,3 +104,300 @@ RandYTranslation: [-7 7]
 Training Time: 273.60 seconds
 Test Accuracy: 96.33%
 ==================================================
+
+
+==================================================
+EXECUTION DATE: 03-12-2026 19:53:03
+==================================================
+Network: AlexNet
+Input Size: [227 227 3]
+Number of Classes: 10
+Frozen Layers: 1:end-3
+
+--- DATASET SPLIT ---
+Total images:      1000
+Training images:   630
+Validation images: 70
+Test images:       300
+Data leakage: None detected
+
+--- TRAINING CONFIGURATION ---
+Execution Environment: CPU
+Optimizer: SGDM
+MiniBatchSize: 30
+MaxEpochs: 10
+InitialLearnRate: 0.000500
+Shuffle: every-epoch
+ValidationFrequency: 10
+RandXReflection: false
+RandXTranslation: [-7 7]
+RandYTranslation: [-7 7]
+
+--- TEST RESULTS ---
+Training Time: 100.67 seconds
+Test Accuracy: 97.00%
+==================================================
+
+
+==================================================
+EXECUTION DATE: 03-12-2026 19:58:51
+==================================================
+Network: AlexNet
+Input Size: [227 227 3]
+Number of Classes: 10
+Frozen Layers: 1:end-3
+
+--- DATASET SPLIT ---
+Total images:      1000
+Training images:   560
+Validation images: 140
+Test images:       300
+Data leakage: None detected
+
+--- TRAINING CONFIGURATION ---
+Execution Environment: CPU
+Optimizer: SGDM
+MiniBatchSize: 30
+MaxEpochs: 12
+InitialLearnRate: 0.000500
+Shuffle: every-epoch
+ValidationFrequency: 20
+RandXReflection: false
+RandXTranslation: [-7 7]
+RandYTranslation: [-7 7]
+
+--- TEST RESULTS ---
+Training Time: 87.13 seconds
+Test Accuracy: 96.67%
+==================================================
+
+
+==================================================
+EXECUTION DATE: 03-12-2026 20:00:57
+==================================================
+Network: AlexNet
+Input Size: [227 227 3]
+Number of Classes: 10
+Frozen Layers: 1:end-3
+
+--- DATASET SPLIT ---
+Total images:      1000
+Training images:   560
+Validation images: 140
+Test images:       300
+Data leakage: None detected
+
+--- TRAINING CONFIGURATION ---
+Execution Environment: CPU
+Optimizer: SGDM
+MiniBatchSize: 30
+MaxEpochs: 10
+InitialLearnRate: 0.000500
+Shuffle: every-epoch
+ValidationFrequency: 20
+RandXReflection: false
+RandXTranslation: [-7 7]
+RandYTranslation: [-7 7]
+
+--- TEST RESULTS ---
+Training Time: 82.78 seconds
+Test Accuracy: 94.67%
+==================================================
+
+
+==================================================
+EXECUTION DATE: 03-12-2026 20:02:44
+==================================================
+Network: AlexNet
+Input Size: [227 227 3]
+Number of Classes: 10
+Frozen Layers: 1:end-3
+
+--- DATASET SPLIT ---
+Total images:      1000
+Training images:   600
+Validation images: 100
+Test images:       300
+Data leakage: None detected
+
+--- TRAINING CONFIGURATION ---
+Execution Environment: CPU
+Optimizer: SGDM
+MiniBatchSize: 30
+MaxEpochs: 10
+InitialLearnRate: 0.000500
+Shuffle: every-epoch
+ValidationFrequency: 10
+RandXReflection: false
+RandXTranslation: [-7 7]
+RandYTranslation: [-7 7]
+
+--- TEST RESULTS ---
+Training Time: 99.35 seconds
+Test Accuracy: 94.33%
+==================================================
+
+
+==================================================
+EXECUTION DATE: 03-12-2026 20:05:00
+==================================================
+Network: AlexNet
+Input Size: [227 227 3]
+Number of Classes: 10
+Frozen Layers: 1:end-3
+
+--- DATASET SPLIT ---
+Total images:      1000
+Training images:   600
+Validation images: 100
+Test images:       300
+Data leakage: None detected
+
+--- TRAINING CONFIGURATION ---
+Execution Environment: CPU
+Optimizer: SGDM
+MiniBatchSize: 30
+MaxEpochs: 12
+InitialLearnRate: 0.000250
+Shuffle: every-epoch
+ValidationFrequency: 10
+RandXReflection: false
+RandXTranslation: [-7 7]
+RandYTranslation: [-7 7]
+
+--- TEST RESULTS ---
+Training Time: 101.37 seconds
+Test Accuracy: 96.33%
+==================================================
+
+
+==================================================
+EXECUTION DATE: 03-12-2026 20:07:03
+==================================================
+Network: AlexNet
+Input Size: [227 227 3]
+Number of Classes: 10
+Frozen Layers: 1:end-3
+
+--- DATASET SPLIT ---
+Total images:      1000
+Training images:   600
+Validation images: 100
+Test images:       300
+Data leakage: None detected
+
+--- TRAINING CONFIGURATION ---
+Execution Environment: CPU
+Optimizer: SGDM
+MiniBatchSize: 30
+MaxEpochs: 12
+InitialLearnRate: 0.000500
+Shuffle: every-epoch
+ValidationFrequency: 10
+RandXReflection: false
+RandXTranslation: [-7 7]
+RandYTranslation: [-7 7]
+
+--- TEST RESULTS ---
+Training Time: 106.00 seconds
+Test Accuracy: 96.67%
+==================================================
+
+
+==================================================
+EXECUTION DATE: 03-12-2026 20:09:22
+==================================================
+Network: AlexNet
+Input Size: [227 227 3]
+Number of Classes: 10
+Frozen Layers: 1:end-3
+
+--- DATASET SPLIT ---
+Total images:      1000
+Training images:   600
+Validation images: 100
+Test images:       300
+Data leakage: None detected
+
+--- TRAINING CONFIGURATION ---
+Execution Environment: CPU
+Optimizer: SGDM
+MiniBatchSize: 30
+MaxEpochs: 8
+InitialLearnRate: 0.000500
+Shuffle: every-epoch
+ValidationFrequency: 15
+RandXReflection: false
+RandXTranslation: [-7 7]
+RandYTranslation: [-7 7]
+
+--- TEST RESULTS ---
+Training Time: 67.87 seconds
+Test Accuracy: 95.00%
+==================================================
+
+
+==================================================
+EXECUTION DATE: 03-12-2026 20:11:31
+==================================================
+Network: AlexNet
+Input Size: [227 227 3]
+Number of Classes: 10
+Frozen Layers: 1:end-3
+
+--- DATASET SPLIT ---
+Total images:      1000
+Training images:   600
+Validation images: 100
+Test images:       300
+Data leakage: None detected
+
+--- TRAINING CONFIGURATION ---
+Execution Environment: CPU
+Optimizer: SGDM
+MiniBatchSize: 30
+MaxEpochs: 8
+InitialLearnRate: 0.000500
+Shuffle: every-epoch
+ValidationFrequency: 15
+RandXReflection: false
+RandXTranslation: [-7 7]
+RandYTranslation: [-7 7]
+
+--- TEST RESULTS ---
+Training Time: 66.80 seconds
+Test Accuracy: 96.00%
+==================================================
+
+
+==================================================
+EXECUTION DATE: 03-12-2026 20:14:01
+==================================================
+Network: AlexNet
+Input Size: [227 227 3]
+Number of Classes: 10
+Frozen Layers: 1:end-3
+
+--- DATASET SPLIT ---
+Total images:      1000
+Training images:   600
+Validation images: 100
+Test images:       300
+Data leakage: None detected
+
+--- TRAINING CONFIGURATION ---
+Execution Environment: CPU
+Optimizer: SGDM
+MiniBatchSize: 30
+MaxEpochs: 8
+InitialLearnRate: 0.000500
+Shuffle: every-epoch
+ValidationFrequency: 15
+RandXReflection: false
+RandXTranslation: [-7 7]
+RandYTranslation: [-7 7]
+
+--- TEST RESULTS ---
+Training Time: 70.79 seconds
+Test Accuracy: 97.00%
+==================================================

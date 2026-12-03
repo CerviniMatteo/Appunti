@@ -66,8 +66,8 @@ labels = categorical(labels);
 imds = imageDatastore(path_db, 'Labels', labels);
 
 %% divisione train-validation-test
-[imdsTrain, imdsTest] = splitEachLabel(imds, 0.7, 'randomized');
-[imdsTrain, imdsValidation] = splitEachLabel(imdsTrain, 0.9);
+[imdsTrain, imdsValidation, imdsTest] = ...
+    splitEachLabel(imds, 0.6, 0.1, 0.3, 'randomized');
 
 % Check data leakage
 assert(isempty(intersect(imdsTrain.Files, imdsValidation.Files)), ...
@@ -90,7 +90,7 @@ fprintf(logID, 'Data leakage: None detected\n');
 pixelRange = [-7 7];
 
 imageAugmenter = imageDataAugmenter( ...
-    "RandXReflection", false, ...
+    "RandXReflection", true, ...
     "RandXTranslation", pixelRange, ...
     "RandYTranslation", pixelRange);
 
@@ -103,9 +103,9 @@ augimdsTest = augmentedImageDatastore(sz(1:2), imdsTest);
 
 %% configurazione fine-tuning
 miniBatchSize = 30;
-maxEpochs = 12;
-initialLearnRate = 25e-4;
-validationFrequency = 10;
+maxEpochs = 8;
+initialLearnRate = 5e-4;
+validationFrequency = 1;
 
 options = trainingOptions('sgdm', ...
     'ExecutionEnvironment', 'cpu', ...
