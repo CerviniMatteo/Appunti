@@ -1311,7 +1311,7 @@ $
 
 Here, $H_t$ is the Jacobian of the measurement function, evaluated at the predicted mean $overline(mu)_t$.
 
-==== Extended Kalman Filter algorithm
+=== Extended Kalman Filter algorithm
 
 Once the state transition and measurement functions have been linearized, the EKF follows the same structure as the standard Kalman filter.
 
@@ -1343,11 +1343,113 @@ The algorithm alternates between two steps:
 ]
 
 
+==== Linearization of the motion model
+
+Since the motion model $g$ is nonlinear, the covariance cannot be directly propagated using the original function. Instead, the EKF uses a first-order Taylor approximation around the previous state estimate.
+
+The Jacobian of the motion model is:
+
+$
+G_t = (partial g(u_t, mu))/(partial mu)|_(mu=mu_(t-1))
+$
+
+It describes how small variations in the previous state affect the predicted state.
+
+==== Covariance propagation
+
+$
+overline(Sigma)_t =
+G_t Sigma_(t-1) G_t^T + R_t
+$
+
+The covariance is propagated through the linearized motion model:
+
+- $G_t Sigma_(t-1) G_t^T$ transforms the previous state uncertainty into the predicted state uncertainty.
+- $R_t$ adds the uncertainty introduced by the motion model.
+
+The Jacobian appears on both sides of the covariance matrix to correctly propagate uncertainty through the linear transformation.
+
+==== Linearization of the measurement model
+
+Since the measurement model $h$ is also nonlinear, the EKF computes its Jacobian around the predicted state estimate:
+
+$
+H_t = (partial h(mu))/(partial mu)|_(mu=overline(mu)_t)
+$
+
+It describes how variations in the predicted state affect the expected measurement.
+
+==== Kalman Gain
+
+The Kalman Gain is computed as:
+
+$
+K_t =
+overline(Sigma)_t H_t^T
+(H_t overline(Sigma)_t H_t^T + Q_t)^(-1)
+$
+
+The term inside the inverse is the innovation covariance:
+
+$
+S_t = H_t overline(Sigma)_t H_t^T + Q_t
+$
+
+It combines the uncertainty of the predicted measurement with the measurement noise.
+
+The Kalman Gain determines how much the new measurement should influence the prediction:
+
+- High prediction uncertainty increases the reliance on the measurement.
+- High measurement noise decreases the reliance on the measurement, making the filter trust the prediction more.
+
+==== State correction: the innovation
+
+The predicted measurement is obtained by applying the nonlinear measurement model to the predicted state:
+
+$
+overline(z)_t = h(overline(mu)_t)
+$
+
+The innovation (or measurement residual) is the difference between the actual and predicted measurements:
+
+$
+z_t - h(overline(mu)_t)
+$
+
+The state estimate is then corrected:
+
+$
+mu_t = overline(mu)_t +
+K_t (z_t - h(overline(mu)_t))
+$
+
+The Kalman Gain scales the innovation and determines how strongly it corrects the predicted state.
+
+==== Covariance update
+
+After incorporating the measurement, the state uncertainty is reduced:
+
+$
+Sigma_t = (I-K_t H_t) overline(Sigma)_t
+$
+
+This update accounts for the information provided by the new measurement, reducing the uncertainty associated with the state estimate.
+
+A numerically more robust alternative is the Joseph form:
+
+$
+Sigma_t =
+(I-K_t H_t) overline(Sigma)_t (I-K_t H_t)^T
++ K_t Q_t K_t^T
+$
+
+The Joseph form is generally preferred in numerical implementations because it better preserves the symmetry and positive semidefiniteness of the covariance matrix.
+
 #note[
 The EKF makes nonlinear state transitions and measurements manageable by locally approximating them with linear functions using first-order Taylor expansion. The resulting Gaussian belief is an approximation of the true belief, and its accuracy depends on how well the local linearization represents the original nonlinear functions.
 ]
 
-==== The EKF Algorithm
+==== DIfferences between the Kalman Filter and the Extended Kalman Filter
 
 In many ways the EKF is similar to the standard Kalman filter algorithm.
 
