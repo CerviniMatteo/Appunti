@@ -31,7 +31,7 @@ if isempty(gcp('nocreate'))
 end
 
 %% cut layers
-layersTransfer = net.Layers(1:end-3);
+layersTransfer = net.Layers(1:end-3);%TBD
 layersTransfer = freezeWeights(layersTransfer);
 
 %% replace layers
@@ -40,7 +40,7 @@ numClasses = 10;
 layers = [layersTransfer
     fullyConnectedLayer(numClasses, ...
         'WeightLearnRateFactor', 30, ...
-        'BiasLearnRateFactor', 30);
+        'BiasLearnRateFactor', 30); %TBD
     softmaxLayer
     classificationLayer];
 
@@ -69,30 +69,13 @@ imds = imageDatastore(path_db, 'Labels', labels);
 [imdsTrain, imdsValidation, imdsTest] = ...
     splitEachLabel(imds, 0.6, 0.1, 0.3, 'randomized');
 
-% Check data leakage
-assert(isempty(intersect(imdsTrain.Files, imdsValidation.Files)), ...
-    'Leakage between training and validation!');
-
-assert(isempty(intersect(imdsTrain.Files, imdsTest.Files)), ...
-    'Leakage between training and test!');
-
-assert(isempty(intersect(imdsValidation.Files, imdsTest.Files)), ...
-    'Leakage between validation and test!');
-
-fprintf(logID, '\n--- DATASET SPLIT ---\n');
-fprintf(logID, 'Total images:      %d\n', numel(imds.Files));
-fprintf(logID, 'Training images:   %d\n', numel(imdsTrain.Files));
-fprintf(logID, 'Validation images: %d\n', numel(imdsValidation.Files));
-fprintf(logID, 'Test images:       %d\n', numel(imdsTest.Files));
-fprintf(logID, 'Data leakage: None detected\n');
-
 %% data augmentation
 pixelRange = [-7 7];
 
 imageAugmenter = imageDataAugmenter( ...
-    "RandXReflection", true, ...
-    "RandXTranslation", pixelRange, ...
-    "RandYTranslation", pixelRange);
+    "RandXReflection", false, ...%TBD
+    "RandXTranslation", pixelRange, ...%TBD
+    "RandYTranslation", pixelRange); %TBD
 
 augimdsTrain = augmentedImageDatastore(sz(1:2), imdsTrain, ...
     "DataAugmentation", imageAugmenter);
@@ -102,10 +85,10 @@ augimdsValidation = augmentedImageDatastore(sz(1:2), imdsValidation);
 augimdsTest = augmentedImageDatastore(sz(1:2), imdsTest);
 
 %% configurazione fine-tuning
-miniBatchSize = 30;
-maxEpochs = 8;
-initialLearnRate = 5e-4;
-validationFrequency = 1;
+miniBatchSize = 30; %TBD
+maxEpochs = 8; %TBD
+initialLearnRate = 5e-4; %TBD
+validationFrequency = 1; %TBD
 
 options = trainingOptions('sgdm', ...
     'ExecutionEnvironment', 'cpu', ...
