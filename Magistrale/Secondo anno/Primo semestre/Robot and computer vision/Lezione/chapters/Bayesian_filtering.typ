@@ -1336,7 +1336,7 @@ The algorithm alternates between two steps:
   + $quad overline(mu)_t = g(u_t, mu_(t-1))$
   + $quad overline(Sigma)_t = G_t Sigma_(t-1) G_t^T + R_t$
   + $quad K_t = overline(Sigma)_t H_t^T (H_t overline(Sigma)_t H_t^T + Q_t)^(-1)$
-  + $quad mu_t = overline(mu)_t + K_t(z_t - h(overline(mu)_t))$
+  + $quad mu_t = overline(mu)_t + K_t (z_t - h(overline(mu)_t))$
   + $quad Sigma_t = (I - K_t H_t) overline(Sigma)_t$
   + *return* $mu_t, Sigma_t$]
   ]
