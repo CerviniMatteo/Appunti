@@ -86,7 +86,7 @@ augimdsTest = augmentedImageDatastore(sz(1:2), imdsTest);
 
 %% configurazione fine-tuning
 miniBatchSize = 30; %TBD
-maxEpochs = 8; %TBD
+maxEpochs = 10; %TBD
 initialLearnRate = 5e-4; %TBD
 validationFrequency = 1; %TBD
 

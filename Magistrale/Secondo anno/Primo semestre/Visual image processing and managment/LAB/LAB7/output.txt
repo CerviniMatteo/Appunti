@@ -590,3 +590,55 @@ RandYTranslation: [-7 7]
 Training Time: 661.61 seconds
 Test Accuracy: 94.33%
 ==================================================
+
+
+==================================================
+EXECUTION DATE: 04-12-2026 14:24:56
+==================================================
+Network: AlexNet
+Input Size: [227 227 3]
+Number of Classes: 10
+Frozen Layers: 1:end-3
+
+--- TRAINING CONFIGURATION ---
+Execution Environment: CPU
+Optimizer: SGDM
+MiniBatchSize: 30
+MaxEpochs: 10
+InitialLearnRate: 0.000500
+Shuffle: every-epoch
+ValidationFrequency: 1
+RandXReflection: false
+RandXTranslation: [-7 7]
+RandYTranslation: [-7 7]
+
+--- TEST RESULTS ---
+Training Time: 865.73 seconds
+Test Accuracy: 96.33%
+==================================================
+
+
+==================================================
+EXECUTION DATE: 04-12-2026 14:39:51
+==================================================
+Network: AlexNet
+Input Size: [227 227 3]
+Number of Classes: 10
+Frozen Layers: 1:end-3
+
+--- TRAINING CONFIGURATION ---
+Execution Environment: CPU
+Optimizer: SGDM
+MiniBatchSize: 30
+MaxEpochs: 10
+InitialLearnRate: 0.000500
+Shuffle: every-epoch
+ValidationFrequency: 1
+RandXReflection: false
+RandXTranslation: [-7 7]
+RandYTranslation: [-7 7]
+
+--- TEST RESULTS ---
+Training Time: 193.31 seconds
+Test Accuracy: 94.67%
+==================================================
