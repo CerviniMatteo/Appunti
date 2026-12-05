@@ -23,18 +23,18 @@ fprintf(logID, 'Input Size: %s\n', mat2str(sz));
 
 %% parallel computing
 p = parcluster('local');
-p.NumWorkers = 4;
+p.NumWorkers = 6;
 saveProfile(p);
 
 if isempty(gcp('nocreate'))
-    parpool('local', 4);
+    parpool('local', 6);
 end
 
-%% cut layers
+%% taglia layer
 layersTransfer = net.Layers(1:end-3);%TBD
 layersTransfer = freezeWeights(layersTransfer);
 
-%% replace layers
+%% rimpiazza layers
 numClasses = 10;
 
 layers = [layersTransfer
@@ -88,7 +88,7 @@ augimdsTest = augmentedImageDatastore(sz(1:2), imdsTest);
 miniBatchSize = 30; %TBD
 maxEpochs = 10; %TBD
 initialLearnRate = 5e-4; %TBD
-validationFrequency = 1; %TBD
+validationFrequency = 15; %TBD
 
 options = trainingOptions('sgdm', ...
     'ExecutionEnvironment', 'cpu', ...
@@ -101,7 +101,7 @@ options = trainingOptions('sgdm', ...
     'Verbose', false, ...
     'Plots', 'training-progress');
 
-%% save training configuration
+%% salva configurazione 
 fprintf(logID, '\n--- TRAINING CONFIGURATION ---\n');
 fprintf(logID, 'Execution Environment: CPU\n');
 fprintf(logID, 'Optimizer: SGDM\n');
@@ -143,7 +143,7 @@ cm.ColumnSummary = 'column-normalized';
 cm.Normalization = 'absolute';
 cm.FontSize = 12;
 
-%% save results
+%% salva risultati
 fprintf(logID, '\n--- TEST RESULTS ---\n');
 fprintf(logID, 'Training Time: %.2f seconds\n', trainingTime);
 fprintf(logID, 'Test Accuracy: %.2f%%\n', acc * 100);
