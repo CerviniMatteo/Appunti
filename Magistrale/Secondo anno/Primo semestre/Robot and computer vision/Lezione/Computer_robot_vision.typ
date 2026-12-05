@@ -19,4 +19,6 @@
 #pagebreak()
 #include "chapters/Analysis_of_sequences.typ"
 #pagebreak()
+#include "chapters/Robot_vision.typ"
+#pagebreak()
 #include "chapters/Appendix.typ"

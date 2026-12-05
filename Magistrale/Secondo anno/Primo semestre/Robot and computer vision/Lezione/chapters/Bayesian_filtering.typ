@@ -917,7 +917,7 @@ the Markov assumptions of the Bayes filter:
   normal distribution:
     $ p(z_t | x_t) = 1 / sqrt(det(2 pi Q_t)) exp(-1/2 (z_t - C_t x_t)^T Q_t^(-1) (z_t - C_t x_t)) $
 
-+ Finally, the initial belief bel($x_0$) must be normally distributed. ù
++ Finally, the initial belief bel($x_0$) must be normally distributed. 
 
 We will denote the mean of this belief by $mu_0$ and the covariance by $Sigma_0$:
 $ "bel"(x_0) = p(x_0) = 1/sqrt(2 pi Sigma_0) exp(-1/2 (x_0 - mu_0)^T Sigma_0^(-1) (x_0 - mu_0)) $
@@ -1178,7 +1178,7 @@ As illustrated in @3b, the resulting distribution of $Y$ is no longer Gaussian. 
 
 The *Extended Kalman Filter (EKF)* calculates a Gaussian approximation to the true belief.
 
-In the non-linear case, as illustrated in the Figure, the dashed curve in the upper-left graph represents the Gaussian approximation to the actual density of the transformed random variable $Y$.
+In the non-linear case, as illustrated in @3b, the dashed curve in the upper-left graph represents the Gaussian approximation to the actual density of the transformed random variable $Y$.
 
 Accordingly, EKFs represent the belief $"bel"(x_t)$ at time $t$ using two parameters:
 
