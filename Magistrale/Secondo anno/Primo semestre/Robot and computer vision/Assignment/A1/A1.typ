@@ -274,4 +274,12 @@ Finally, the complete robot pose is represented by the homogeneous transformatio
     $
   )
 ]
-= Parametric Bayes Filtering
+= Parametric Extended Bayes Filtering
+For modelling the robot's motion, we can use a parametric approach based on the Kalman filter.
+
+But the Kalman filter is not suitable for non-linear systems, so we need to use an extended version of it, called the Extended Kalman Filter (EKF).
+
+We have two informatio coming from the odometry model:
+- The robot's pose at time $t-1$, represented by the homogeneous transformation $bold(T)^W_(R_(t-1))$.
+- The relative transformation $bold(T)^(R_(t-1))_(R_t)$
+
