@@ -274,12 +274,204 @@ Finally, the complete robot pose is represented by the homogeneous transformatio
     $
   )
 ]
+
 = Parametric Extended Bayes Filtering
-For modelling the robot's motion, we can use a parametric approach based on the Kalman filter.
 
-But the Kalman filter is not suitable for non-linear systems, so we need to use an extended version of it, called the Extended Kalman Filter (EKF).
+To estimate the robot's pose over time, we can use a parametric approach based on the Kalman filter.
 
-We have two informatio coming from the odometry model:
-- The robot's pose at time $t-1$, represented by the homogeneous transformation $bold(T)^W_(R_(t-1))$.
-- The relative transformation $bold(T)^(R_(t-1))_(R_t)$
+However, the standard Kalman filter is designed for linear systems. Since the robot's motion model is generally non-linear, we need the extended version, the *Extended Kalman Filter (EKF)*.
+
+The objective is to combine two sources of information:
+
+- *Odometric data:* provides information about the relative motion of the robot between consecutive time instants.
+- *Camera measurements:* provides information about the robot's absolute position and orientation with respect to the world reference frame.
+
+both of them affected by uncertainty and captured at the same time instant $t$.
+== System Configuration and Inputs
+
+We assume that:
+
+- The robot moves on a 2D plane.
+- The robot is equipped with two colored blobs, which can be detected by the camera.
+- The first point $P_1$ coincides with the origin of the robot reference frame.
+- The second point $P_2$ is located at a known distance $d$ from $P_1$, along the robot's forward axis $x_r$.
+- A fixed camera observes the robot from above. Its projection centre is located at a known height $h$ above the world origin.
+- The camera optical axis is perfectly aligned with the $z_w$ axis, while its image axes are aligned with the world axes.
+
+The system inputs consist of:
+
+- *System configuration:*
+  + Camera position with respect to the world reference frame.
+  + Camera focal length $f$ and height $h$.
+  + Known distance $d$ between the two robot points.
+  + Initial guess of the robot pose with respect to the world reference frame.
+
+- *Sensor measurements:*
+  + Odometric data, describing the relative motion between two consecutive robot poses.
+  + Image data, consisting of the image coordinates of the two detected points, $p_1=(u_1,v_1)$ and $p_2=(u_2,v_2)$, acquired at the same time as the odometric measurements.
+
+== Robot Pose Representation
+
+The robot configuration is represented by the state vector:
+
+$
+bold(x)_t = mat(
+  X_t;
+  Y_t;
+  alpha_t
+)
+$
+
+where $X_t$ and $Y_t$ represent the robot position in the world reference frame, while $alpha_t$ represents its orientation.
+
+The corresponding homogeneous transformation is:
+
+$
+bold(T)^(W)_(R_t) =
+mat(delim:"[",
+  cos alpha_t, -sin alpha_t, X_t;
+  sin alpha_t, cos alpha_t, Y_t;
+  0, 0, 1
+)
+$
+
+At time $t=0$, we assume that the world reference frame coincides with the initial robot reference frame. Therefore:
+
+$
+bold(T)^(W)_(R_0) = I
+$
+
+== Odometric Motion Model
+
+The odometric system provides the relative transformation between two consecutive robot poses:
+
+$
+bold(T)^(R_(t-1))_(R_t)
+$
+
+The updated robot pose in the world reference frame is obtained by composing the relative transformation with the previous pose:
+
+$
+bold(T)^(W)_(R_t) =
+bold(T)^(W)_(R_(t-1))
+dot
+bold(T)^(R_(t-1))_(R_t)
+$
+
+This transformation provides the odometric estimate of the robot pose at the current time.
+
+Since odometry is affected by measurement errors and integration inaccuracies, the estimated pose becomes increasingly uncertain over time. Camera measurements can therefore be used to correct the odometric estimate.
+
+== Camera Measurement Model
+
+The camera detects two colored points belonging to the robot. 
+
+Each point is represented by 3D coordinates in the world reference 
+frame and by 2D image coordinates:
+
+$
+P_1^W = (x_1^W,y_1^W,z_1^W)
+quad
+P_2^W = (x_2^W,y_2^W,z_2^W)
+$
+
+$
+p_1 = (u_1,v_1)
+quad
+p_2 = (u_2,v_2)
+$
+
+The first point $P_1$ coincides with the origin of the robot 
+reference frame, while the second point $P_2$ is located at a 
+known distance $d$ along the robot's forward axis:
+
+$
+P_1^R = mat(0;0;0)
+quad
+P_2^R = mat(d;0;0)
+$
+
+Since the robot moves on a 2D plane, both points have 
+$z_w=0$. Their world coordinates are obtained through the 
+robot-to-world transformation.
+
+The camera projection model relates the 3D world coordinates 
+of the observed points to their 2D image coordinates:
+
+$
+u = f frac(x_w, h-z_w)
+quad
+v = -f frac(y_w, h-z_w)
+$
+
+By inverting these equations, the camera software can convert image coordinates into metric coordinates in the world reference frame:
+
+$
+x_w = frac(h,u)(f)
+quad
+y_w = -frac(h,v)(f)
+$
+
+Consequently, the camera measurements can be expressed directly in metric coordinates:
+
+$
+bold(z)_(i,t) =
+mat(
+  frac(h u_(i,t),f);
+  -frac(h v_(i,t),f)
+)
+$
+
+By combining the observations of the two points, we obtain the complete measurement vector:
+
+$
+bold(z)_t =
+mat(
+  frac(h u_(1,t),f);
+  -frac(h v_(1,t),f);
+  frac(h u_(2,t),f);
+  -frac(h v_(2,t),f)
+)
+$
+
+These measurements provide information about the robot's position and orientation in the world reference frame.
+
+== Measurement Noise Covariance
+
+The camera measurements are affected by uncertainty, mainly due to image acquisition, pixel quantization and blob detection inaccuracies.
+
+Assuming that the image coordinates of the two detected points are independent, their measurement noise covariance matrix is diagonal.
+
+If the pixel measurement variances are denoted by $sigma_(u_1)^2$, $sigma_(v_1)^2$, $sigma_(u_2)^2$ and $sigma_(v_2)^2$, the covariance matrix in metric coordinates is:
+
+$
+bold(Q)_t =
+mat(
+  frac(h^2,sigma_(u_1)^2)(f^2), 0, 0, 0;
+  0, frac(h^2,sigma_(v_1)^2)(f^2), 0, 0;
+  0, 0, frac(h^2,sigma_(u_2)^2)(f^2), 0;
+  0, 0, 0, frac(h^2,sigma_(v_2)^2)(f^2)
+)
+$
+
+== Belief Representation
+
+The robot state is represented probabilistically by a Gaussian belief:
+
+$
+"bel"(bold(x)_t) =
+N(bold(mu)_t,bold(P)_t)
+$
+
+where:
+
+- $bold(mu)_t$ represents the estimated mean robot state.
+- $bold(P)_t$ represents the covariance matrix associated with the state uncertainty.
+
+The EKF combines the odometric prediction with the camera measurements through two main steps:
+
+- *Prediction:* propagates the previous state estimate and its uncertainty using the odometric motion model.
+- *Correction:* incorporates the camera measurements to update the predicted state estimate and its uncertainty.
+
+The corresponding state and measurement noise models will be introduced in the following sections.
 
