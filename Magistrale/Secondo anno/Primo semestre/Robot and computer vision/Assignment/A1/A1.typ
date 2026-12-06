@@ -475,3 +475,58 @@ The EKF combines the odometric prediction with the camera measurements through t
 
 The corresponding state and measurement noise models will be introduced in the following sections.
 
+== Robot belief update
+
+The robot belief update is performed in two main steps: prediction and correction.
+
+The correction equations are derived from the standard Kalman filter equations, adapted to the non-linear case through linearization.
+
+=== Prediction step
+
+The odometry provides the relative motion estimate $u_t$ which is used to predict the robot's new pose:
+
+$
+overline(mu)_t = g(mu_(t-1), u_t)
+$
+
+The predicted covariance is:
+
+$
+overline(Sigma)_t = G_t Sigma_(t-1) G_t^T + R_t
+$
+
+where $G_t$ is the Jacobian of the motion model with respect to the robot state, and $R_t$ represents the uncertainty introduced by the odometry.
+
+=== Correction step
+
+The camera detects two points rigidly attached to the robot and provides the measurement vector $z_t$. The innovation, representing the difference between the camera measurement and the predicted measurement, is:
+
+$
+s_t = z_t - h(overline(mu)_t)
+$
+
+The innovation covariance is:
+
+$
+S_t = H_t overline(Sigma)_t H_t^T + Q_t
+$
+
+The Kalman gain is:
+
+$
+K_t = overline(Sigma)_t H_t^T S_t^(-1)
+$
+
+The robot belief is then corrected using the camera measurement:
+
+$
+mu_t = overline(mu)_t + K_t s_t
+$
+
+Finally, the covariance of the corrected belief is updated as:
+
+$
+Sigma_t = (I - K_t H_t) overline(Sigma)_t
+$
+
+where \(H_t\) is the Jacobian of the measurement model and \(Q_t\) represents the uncertainty of the camera measurements.
