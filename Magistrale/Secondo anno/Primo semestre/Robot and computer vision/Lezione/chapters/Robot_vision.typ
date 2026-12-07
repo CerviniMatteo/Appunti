@@ -1025,14 +1025,8 @@ Let's break down the SfM pipeline into its key components:
     })
   )
   
-  #align(center)[
-    #block(
-      
-      stroke: (palettes.light.eg),
-      inset: 12pt,
-    )[ #text(fill: palettes.light.eg)[*This is done for every point that is visible in two views.*]
-    ]
-  ]
+  #note[This is done for every point that is visible in two views.]
+
 + *Bundle adjustment*:
   - *The process*: A non-linear optimization process that simultaneously refines both the 3D points and camera parameters(tipically the extrinsic ones).
   #cetz.canvas({
@@ -1110,16 +1104,8 @@ Let's break down the SfM pipeline into its key components:
     + *Joint non linear least squares:* simultaneously refines all camera poses $bold(P_i)$ and 3D points $bold(X_j)$ to eliminate the accumulated error.
     + *Reprojection error minimization:* minimizes the 2D pixel distance between observed features $x_"ij"$ and projected 3D points $pi(P_i, X_j)$
 
-      #align(center)[
-        #block(
-          
-          stroke: (palettes.light.eg),
-          inset: 12pt,
-        )[ #text(fill: palettes.light.eg)[$bold("min"_{P_i. X_j} sum_i sum_j v_"ij" dot rho (|| x_"ij" - pi(P_i, X_j) ||^2))$
-        ]
-        ]
-    ]
-
+  $ bold("min"_{P_i. X_j} sum_i sum_j v_"ij" dot rho (|| x_"ij" - pi(P_i, X_j) ||^2)) $
+       
       Where $v_"ij"$ is a visibility indicator (1 if point $j$ is visible in camera $i$, 0 otherwise) and $rho$ is a robust loss function (e.g., Huber or Cauchy loss) to reduce the influence of outliers. 
 
       Moreover $x_"ij"$ represents the observed 2D coordinates of point $j$ in camera $i$ and $pi(P_i, X_j)$ is the projection of the 3D point $X_j$ into camera $P_i$.
@@ -1205,27 +1191,11 @@ Let's break down the SfM pipeline into its key components:
           })
         )
     + *Structure & optimization*:
-    #block(
-        width: 100%,
-        stroke: 2pt + palettes.light.def,
-        inset: 9pt,
-      )[
+    #note[
         *1. Non-Linearity & Solvers* \
         Projection $pi(dot)$ is non-linear; solved iteratively via Gauss-Newton or Levenberg-Marquardt.
-      ]
-      #block(
-        width: 100%,
-        stroke: 2pt + palettes.light.def,
-        inset: 9pt,
-      )[
         *2. Exploiting Sparsity* \
         Each 2D observation depends on only one camera $P_i$ and one 3D point $X_j$ $arrow$ sparse Jacobian.
-      ]
-      #block(
-        width: 100%,
-        stroke: 2pt + palettes.light.def,
-        inset: 9pt,
-      )[
         *3. Schur Complement Trick* \
         Eliminates 3D points algebraically first, solving a much smaller system for camera poses.
       ]
@@ -1408,3 +1378,670 @@ This is because:
   }),
   caption: [Scale ambiguity in monocular reconstruction: a small nearby object and a large distant object produce the exact same 2D image projection.]
 )
+
+== Simultaneous Localization and Mapping (SLAM) 
+
+SLAM creates a map of an unknown environment while simultaneously tracking the camera's position within that map. 
+
+It is a real-time, online process that incrementally builds the 3D scene and estimates camera poses as new images are captured.
+
+
+From a mathematical point of view, SLAM is an inverse problem: given a collection of measurment, the goal is to determine a model of the world(the map) and a set of robot pose(trajectory) that could habe produce those measurements.
+
+#let draw-robot(pos, s: 1.0, body-fill: black, detail-fill: white) = {
+  import cetz.draw: *
+  group({
+    translate(pos)
+    scale(s)
+
+    // Antenna
+    line((0, 0.42), (0, 0.56), stroke: 1.6pt + body-fill)
+    circle((0, 0.60), radius: 0.055, fill: body-fill, stroke: none)
+
+    // Head
+    rect((-0.24, 0.14), (0.24, 0.42), radius: 0.06, fill: body-fill, stroke: none)
+    // Eyes
+    circle((-0.10, 0.28), radius: 0.045, fill: detail-fill, stroke: none)
+    circle(( 0.10, 0.28), radius: 0.045, fill: detail-fill, stroke: none)
+
+    // Torso
+    rect((-0.28, -0.32), (0.28, 0.08), radius: 0.05, fill: body-fill, stroke: none)
+    // Pulse line inside torso
+    line(
+      (-0.18, -0.12), (-0.09, -0.12), (-0.04, -0.02),
+      (0.03, -0.22), (0.09, -0.07), (0.14, -0.12), (0.19, -0.12),
+      stroke: 1.1pt + detail-fill
+    )
+
+    // Left arm (raised)
+    line((-0.28, -0.05), (-0.48, -0.05), (-0.48, 0.14), stroke: 2.0pt + body-fill)
+    arc((-0.56, 0.22), start: 180deg, delta: 180deg, radius: 0.08, stroke: 1.6pt + body-fill)
+
+    // Right arm (lowered)
+    line((0.28, -0.05), (0.48, -0.05), (0.48, -0.22), stroke: 2.0pt + body-fill)
+    arc((0.56, -0.30), start: 0deg, delta: 180deg, radius: 0.08, stroke: 1.6pt + body-fill)
+
+    // Tracked base / wheels
+    rect((-0.42, -0.56), (0.42, -0.36), radius: 0.10, fill: body-fill, stroke: none)
+    circle((-0.22, -0.46), radius: 0.045, fill: detail-fill, stroke: none)
+    circle(( 0.00, -0.46), radius: 0.045, fill: detail-fill, stroke: none)
+    circle(( 0.22, -0.46), radius: 0.045, fill: detail-fill, stroke: none)
+  })
+}
+
+In an unknown environment without external positioning systems, a mobile robot must simultaneously build a map of its surroundings and estimate its own trajectory within that map. Because both odometry and sensor measurements are noisy, uncertainty grows over time and must be jointly minimized across robot poses and observed landmarks.
+
+#figure(
+  cetz.canvas({
+    import cetz.draw: *
+
+    let wall-stroke = 2.5pt + black
+
+    // Left stepped wall
+    line((-3.2, 1.3), (-3.2, 0.0), (-2.3, 0.0), (-2.3, -1.6), stroke: wall-stroke)
+
+    // Top-right stepped wall + circular landmark
+    line((1.1, 1.85), (3.9, 1.85), (3.9, 1.15), (4.7, 1.15), stroke: wall-stroke)
+    circle((3.1, 1.45), radius: (0.58, 0.34), stroke: 1.8pt + black)
+
+    // Bottom-right stepped wall + circular landmark
+    line((1.0, -1.75), (1.75, -1.75), (1.75, -1.05), (4.5, -1.05), stroke: wall-stroke)
+    circle((1.05, -1.25), radius: (0.48, 0.34), stroke: 1.8pt + black)
+
+    // Robot
+    draw-robot((-0.7, 0.65), s: 0.95)
+  }),
+  caption: [Mobile robot navigating an unknown environment containing walls and landmarks.]
+)
+
+From an high level perspective, SLAM can be seen as a combination of two subproblems:
+- *Localization*: given a map of the environment, given sensor measurment estimate the robot position(trajectory) within that map.ù
+
+#figure(
+  cetz.canvas({
+    import cetz.draw: *
+
+    let wall-stroke = 2.4pt + black
+    let c-ell = luma(165)
+    let c-rob = luma(95)
+
+    // Stepped walls (environment features)
+    line((-3.9, 1.7), (-3.9, 1.1), (-3.3, 1.1), (-3.3, 0.4), stroke: wall-stroke)
+    line((1.2, 1.85), (2.5, 1.85), (2.5, 1.65), (4.0, 1.65), stroke: wall-stroke)
+    line((2.5, -1.25), (3.6, -1.25), (3.6, -0.65), (4.7, -0.65), stroke: wall-stroke)
+
+    // Pose 1 (left, tilted uncertainty ellipse)
+    group({
+      translate((-1.5, 0.15))
+      rotate(24deg)
+      circle((0, 0), radius: (0.68, 1.05), fill: c-ell, stroke: none)
+    })
+    draw-robot((-1.5, 0.15), s: 0.85, body-fill: c-rob, detail-fill: c-ell)
+
+    // Pose 2 (center, vertical uncertainty ellipse)
+    circle((0.35, 0.65), radius: (0.68, 1.05), fill: c-ell, stroke: none)
+    draw-robot((0.35, 0.65), s: 0.85, body-fill: c-rob, detail-fill: c-ell)
+
+    // Pose 3 (right, slightly tilted uncertainty ellipse)
+    group({
+      translate((2.35, 0.0))
+      rotate(12deg)
+      circle((0, 0), radius: (0.72, 1.08), fill: c-ell, stroke: none)
+    })
+    draw-robot((2.35, 0.0), s: 0.85, body-fill: c-rob, detail-fill: c-ell)
+
+    // Odometry links between consecutive poses
+    line((-1.25, 0.25), (0.15, 0.70), stroke: 1.8pt + c-rob)
+    line((0.65, 0.60), (2.15, -0.05), stroke: 1.8pt + c-rob)
+
+    // Dashed observation rays to wall corners
+    line((-1.5, 0.65), (-3.85, 1.45), stroke: (paint: black, thickness: 1.1pt, dash: "dashed"))
+    line((0.45, 0.85), (2.45, 1.80), stroke: (paint: black, thickness: 1.1pt, dash: "dashed"))
+    line((2.55, 0.35), (3.55, -1.20), stroke: (paint: black, thickness: 1.1pt, dash: "dashed"))
+
+    // Uncertainty question marks
+    content((-1.5, 1.65), text(fill: luma(145), weight: "bold", size: 28pt)[?])
+    content((0.40, -0.95), text(fill: luma(145), weight: "bold", size: 28pt)[?])
+    content((3.45, 0.75), text(fill: luma(145), weight: "bold", size: 28pt)[?])
+  })
+)
+- *Mapping*: given a set of sensor measurment and the robot position(trajectory), build a map of the environment (landmarks, walls, etc.) that is consistent with those measurments.
+#figure(
+  cetz.canvas({
+    import cetz.draw: *
+
+    let c-ell  = luma(168)
+    let c-wall = luma(105)
+
+    // 1. Uncertainty ellipses around the landmarks / map features
+    // Left landmark ellipse
+    group({
+      translate((-3.6, 0.85))
+      rotate(22deg)
+      circle((0, 0), radius: (0.58, 1.15), fill: c-ell, stroke: none)
+    })
+
+    // Top-right landmark ellipse
+    group({
+      translate((2.5, 1.75))
+      rotate(-8deg)
+      circle((0, 0), radius: (1.75, 0.65), fill: c-ell, stroke: none)
+    })
+
+    // Bottom-right landmark ellipse
+    group({
+      translate((3.55, -0.95))
+      rotate(6deg)
+      circle((0, 0), radius: (1.45, 0.65), fill: c-ell, stroke: none)
+    })
+
+    // 2. Stepped walls (uncertain landmarks inside the ellipses)
+    let wall-stroke = 2.4pt + c-wall
+    line((-3.9, 1.65), (-3.9, 1.00), (-3.35, 1.00), (-3.35, 0.25), stroke: wall-stroke)
+    line((1.2, 1.85), (2.5, 1.85), (2.5, 1.68), (3.85, 1.68), stroke: wall-stroke)
+    line((2.5, -1.22), (3.6, -1.22), (3.6, -0.68), (4.65, -0.68), stroke: wall-stroke)
+
+    // 3. Known robot poses along the trajectory (solid black)
+    draw-robot((-1.5, 0.15), s: 0.85, body-fill: black, detail-fill: white)
+    draw-robot((0.35, 0.65), s: 0.85, body-fill: black, detail-fill: white)
+    draw-robot((2.35, 0.0),  s: 0.85, body-fill: black, detail-fill: white)
+
+    // Odometry links between consecutive poses
+    line((-1.25, 0.25), (0.15, 0.70), stroke: 1.8pt + black)
+    line((0.65, 0.60), (2.15, -0.05), stroke: 1.8pt + black)
+
+    // 4. Dashed observation rays to uncertain landmarks
+    line((-1.5, 0.65), (-3.85, 1.38), stroke: (paint: black, thickness: 1.1pt, dash: "dashed"))
+    line((0.45, 0.85), (2.45, 1.80), stroke: (paint: black, thickness: 1.1pt, dash: "dashed"))
+    line((2.55, 0.35), (3.55, -1.18), stroke: (paint: black, thickness: 1.1pt, dash: "dashed"))
+
+    // 5. Question marks next to the uncertain map features
+    content((-3.9, 2.55), text(fill: luma(145), weight: "bold", size: 30pt)[?])
+    content((4.55, 1.85), text(fill: luma(145), weight: "bold", size: 30pt)[?])
+    content((4.75, -1.75), text(fill: luma(145), weight: "bold", size: 30pt)[?])
+  })
+)
+
+In a single iamge SLAM has both robot path and map unknown, and the robot must estimate both simultaneously, robot path erros correlates errors in the map, and vice versa.
+
+#figure(
+  cetz.canvas({
+    import cetz.draw: *
+
+    let c-ell  = luma(168)
+    let c-wall = luma(105)
+    let c-rob  = luma(95)
+
+    // Title
+    content((0.0, 2.85), text(size: 13pt)[Robot path and map are both unknown])
+
+    // 1. Uncertainty ellipses around the landmarks / map features
+    // Left landmark ellipse
+    group({
+      translate((-3.6, 0.85))
+      rotate(22deg)
+      circle((0, 0), radius: (0.58, 1.15), fill: c-ell, stroke: none)
+    })
+
+    // Top-right landmark ellipse
+    group({
+      translate((2.5, 1.75))
+      rotate(-8deg)
+      circle((0, 0), radius: (1.75, 0.65), fill: c-ell, stroke: none)
+    })
+
+    // Bottom-right landmark ellipse
+    group({
+      translate((3.55, -0.95))
+      rotate(6deg)
+      circle((0, 0), radius: (1.45, 0.65), fill: c-ell, stroke: none)
+    })
+
+    // 2. Stepped walls (uncertain landmarks inside the ellipses)
+    let wall-stroke = 2.4pt + c-wall
+    line((-3.9, 1.65), (-3.9, 1.00), (-3.35, 1.00), (-3.35, 0.25), stroke: wall-stroke)
+    line((1.2, 1.85), (2.5, 1.85), (2.5, 1.68), (3.85, 1.68), stroke: wall-stroke)
+    line((2.5, -1.22), (3.6, -1.22), (3.6, -0.68), (4.65, -0.68), stroke: wall-stroke)
+
+    // 3. Uncertain robot poses along the trajectory (gray covariance ellipses + gray robots)
+    // Pose 1 (left)
+    group({
+      translate((-1.5, 0.15))
+      rotate(24deg)
+      circle((0, 0), radius: (0.68, 1.05), fill: c-ell, stroke: none)
+    })
+    draw-robot((-1.5, 0.15), s: 0.85, body-fill: c-rob, detail-fill: c-ell)
+
+    // Pose 2 (center)
+    circle((0.35, 0.65), radius: (0.68, 1.05), fill: c-ell, stroke: none)
+    draw-robot((0.35, 0.65), s: 0.85, body-fill: c-rob, detail-fill: c-ell)
+
+    // Pose 3 (right)
+    group({
+      translate((2.35, 0.0))
+      rotate(12deg)
+      circle((0, 0), radius: (0.72, 1.08), fill: c-ell, stroke: none)
+    })
+    draw-robot((2.35, 0.0), s: 0.85, body-fill: c-rob, detail-fill: c-ell)
+
+    // Odometry links between consecutive poses
+    line((-1.25, 0.25), (0.15, 0.70), stroke: 1.8pt + c-rob)
+    line((0.65, 0.60), (2.15, -0.05), stroke: 1.8pt + c-rob)
+
+    // 4. Dashed observation rays to uncertain landmarks
+    line((-1.5, 0.65), (-3.85, 1.38), stroke: (paint: black, thickness: 1.1pt, dash: "dashed"))
+    line((0.45, 0.85), (2.45, 1.80), stroke: (paint: black, thickness: 1.1pt, dash: "dashed"))
+    line((2.55, 0.35), (3.55, -1.18), stroke: (paint: black, thickness: 1.1pt, dash: "dashed"))
+
+    // 5. Question marks next to both uncertain map features and uncertain robot poses
+    content((-3.9, 2.45), text(fill: luma(145), weight: "bold", size: 28pt)[?])
+    content((-1.5, 1.65), text(fill: luma(145), weight: "bold", size: 28pt)[?])
+    content((0.40, -0.95), text(fill: luma(145), weight: "bold", size: 28pt)[?])
+    content((3.45, 0.75), text(fill: luma(145), weight: "bold", size: 28pt)[?])
+    content((4.55, 1.85), text(fill: luma(145), weight: "bold", size: 28pt)[?])
+    content((5.15, -1.15), text(fill: luma(145), weight: "bold", size: 28pt)[?])
+  })
+)
+
+We have a *chicken-and-egg problem*: the robot needs a map to localize itself, but it also needs to know its own position to build a map.
+  
+  #note[In order to have accurately localize, we need good maps, but to have good maps, we ned to acurately localize
+  ]
+
+  === Localization problem
+  The *task* is to estimate a robot's pose within a known reference frame.
+
+  #figure(
+  cetz.canvas({
+    import cetz.draw: *
+
+    let c-axis = palettes.light.def.transparentize(60%)
+    let c-dash = palettes.light.def.transparentize(30%)
+    let c-navy = palettes.light.def
+    let c-fill = palettes.light.def.transparentize(90%)
+    // Coordinate Axes (X and Y)
+    line((-0.3, 0), (3.4, 0), stroke: 1.2pt + c-axis, mark: (end: ">", fill: c-axis, scale: 0.65))
+    line((0, -0.3), (0, 3.0), stroke: 1.2pt + c-axis, mark: (end: ">", fill: c-axis, scale: 0.65))
+
+    content((3.15, -0.35), text(size: 11pt)[X])
+    content((-0.35, 2.75), text(size: 11pt)[Y])
+
+    // Dashed curved trajectory
+    let pose = (2.5, 2.15)
+    bezier(
+      (0.3, 0.45), (2.38, 2.02),
+      (0.95, 1.55), (1.75, 0.95),
+      stroke: (paint: c-dash, thickness: 1.4pt, dash: "dashed"),
+      mark: (end: ">", fill: c-dash, scale: 0.65)
+    )
+
+    // Robot pose circle (x, y)
+    circle(pose, radius: 0.14, fill: c-fill, stroke: 1.4pt + c-navy)
+
+    // Heading arrow (theta)
+    line(
+      pose, (3.25, 2.6),
+      stroke: 1.4pt + c-navy,
+      mark: (end: ">", fill: c-navy, scale: 0.65)
+    )
+
+    // Pose label (x, y, theta)
+    content((2.45, 2.72), text(size: 11pt)[$(x, y, theta)$])
+  })
+  )
+
+  Which is a fundamental preequisite for many robotics applications, including autonomous navigation, path planning, and obstacle avoidance.
+  
+  Requires continously tracking a state vector over discrete time steps.
+=== Mapping with Known Poses
+
+The objective of robotic mapping is to infer the spatial structure of the surrounding environment from noisy sensor observations.
+
+- *Known Poses Assumption:* Assuming the robot's trajectory $x_(1:t)$ is known at every time step, the mapping problem reduces to estimating the posterior probability distribution over the map $m$ given all past poses and sensor measurements $z_(1:t)$:
+  $ p(m | x_(1:t), z_(1:t)) $
+- *Key Challenges:*
+  - *Sensor noise:* Measurements are inherently uncertain and corrupted by noise.
+  - *High dimensionality:* Environments contain a vast number of spatial variables or grid cells to estimate.
+  - *Data association:* Determining whether a newly observed feature corresponds to a previously mapped landmark or a brand-new one.
+#grid(
+  columns: 2,
+  gutter: 1em,
+  [- *Feature based method:* it uses spars 2D/3D landmarks to represent the environment, which is more memory efficient than dense grid maps.],
+  [#figure(image("../images/5/26.png", width: 80%))],
+  [- *Grid-based method:* it discretizes the environment into a grid of cells, each representing occupancy probability, which is more suitable for complex environments with irregular structures.],
+  [#figure(image("../images/5/27.png", width: 80%))],
+)
+
+=== SLAM solutions
+  #note[SLAM doesn't refer to a singular techinque or method, but a family of them]
+
+  There exist many different SLAM algorithms, each with its own strengths and weaknesses. Some of the most popular approaches include:
+  - *Extended Kalman Filter (EKF) SLAM:* A probabilistic approach that linearizes the nonlinear motion and observation models around the current estimate, maintaining a Gaussian belief over the robot's pose and map.
+  - *Particle Filter (PF) SLAM:* A non-parametric approach that represents the belief distribution using a set of weighted particles, allowing for multi-modal distributions and better handling of non-linearities.
+  - *FastSLAM:* A hybrid approach that combines particle filters for robot pose estimation with Kalman filters for landmark estimation, improving computational efficiency.
+  - *Graph-Based SLAM:* A global optimization approach that formulates the SLAM problem as a factor graph, where nodes represent robot poses and landmarks, and edges represent constraints from odometry and observations. The entire graph is optimized to find the most likely configuration of poses and landmarks.
+
+  === SLAM Taxonomy
+
+SLAM algorithms can be classified along four independent design dimensions:
+
+#grid(
+  columns: (1fr, 1fr),
+  gutter: 12pt,
+  // 1. Temporal Axis
+  block(
+    width: 100%,
+    fill: rgb("#f3f5f7"),
+    stroke: 0.8pt + luma(140),
+    inset: 12pt,
+  )[
+    *1. Temporal Axis*
+    #v(0.4em)
+    #align(center)[
+      Online SLAM \
+      *vs.* \
+      Full (Offline) SLAM
+    ]
+  ],
+  // 2. Mathematical Engine
+  block(
+    width: 100%,
+    fill: rgb("#dfeed8"),
+    stroke: 0.8pt + luma(140),
+    inset: 12pt,
+  )[
+    *2. Mathematical Engine*
+    #v(0.4em)
+    #align(center)[
+      Recursive filters (EKF, PF) \
+      *vs.* \
+      Graph optimization
+    ]
+  ],
+  // 3. Map Representation
+  block(
+    width: 100%,
+    fill: rgb("#f6ba9e"),
+    stroke: 0.8pt + luma(140),
+    inset: 12pt,
+  )[
+    *3. Map Representation*
+    #v(0.4em)
+    #align(center)[
+      Sparse landmarks \
+      *vs.* \
+      Occupancy grid
+    ]
+  ],
+  // 4. Sensor Modality
+  block(
+    width: 100%,
+    fill: rgb("#fdf1cb"),
+    stroke: 0.8pt + luma(140),
+    inset: 12pt,
+  )[
+    *4. Sensor Modality*
+    #v(0.4em)
+    #align(center)[
+      Visual SLAM (Cameras) \
+      *vs.* \
+      Non-Visual (LiDAR, RGB-D, ...)
+    ]
+  ],
+)
+
+- *Temporal Axis:*
+  - *Online SLAM:* Estimates only the current robot pose $x_t$ and the map $m$ incrementally via the posterior $p(x_t, m | z_(1:t), u_(1:t))$. It marginalizes out past poses $x_(1:t-1)$ step-by-step and performs local incremental updates upon loop closure using the latest observations and controls ($z_t, u_t$).
+  - *Full (Offline) SLAM:* Estimates the entire trajectory $x_(1:t)$ and the map $m$ simultaneously via the full posterior $p(x_(1:t), m | z_(1:t), u_(1:t))$. It keeps all historical poses explicit, allowing loop closures to retroactively relax and correct the entire past path.
+- *Mathematical Engine:* *Recursive filters* (such as Extended Kalman Filters or Particle Filters) marginalize out past poses step-by-step, while *Graph optimization* formulates SLAM as a sparse nonlinear least-squares problem over a pose-landmark graph.
+- *Map Representation:* *Sparse landmarks* model the environment as a discrete set of salient geometric features, whereas *Occupancy grids* discretize space into regular cells storing obstacle probabilities.
+- *Sensor Modality:* *Visual SLAM* relies primarily on cameras (monocular, stereo), while *Non-Visual SLAM* uses active depth or range sensors such as LiDAR, RGB-D cameras, or sonar.
+
+#text(size: 0.8em)[
+  #table(
+    columns: (auto, auto, auto, auto, auto),
+    inset: 8pt,
+    align: left + horizon,
+    stroke: none,
+    fill: (x, y) => if y == 0 { palettes.light.def.transparentize(86%) } else { white },
+    table.hline(stroke: 1pt + palettes.light.def),
+    [*Paradigm*], [*Horizon*], [*Engine*], [*Map*], [*Sensors(typical)*],
+    table.hline(stroke: 1pt+ palettes.light.def),
+    [*EKF-SLAM*],     [Online],        [Gaussian Filter],     [Landmarks],        [LiDAR / Visual],
+    [*FastSLAM*],     [Online / Full], [RBPF + EKF],          [Landmarks],        [LiDAR / Visual],
+    [*Grid SLAM*],    [Online / Full], [RBPF + Scan Match],   [Occupancy Grid],   [LiDAR],
+    [*Graph SLAM*],   [Full],          [Graph Optimization],  [Grid / Landmarks], [Visual / LiDAR],
+    table.hline(stroke: 1pt+ palettes.light.def)
+  )
+]
+=== Probabilistic Formulation of SLAM
+
+Rather than computing a single deterministic guess, modern SLAM formulates localization and mapping strictly as a joint posterior probability distribution over both the robot's path and the surrounding environment. Specifically, the goal is to estimate the true trajectory $x_(1:t)$ alongside the map $m$ by conditioning on the entire history of noisy sensor observations $z_(1:t)$ and control inputs $u_(1:t)$, expressed as $p(x_(1:t), m | z_(1:t), u_(1:t))$. 
+
+By operating directly on probability distributions, this framework explicitly models and propagates the inherent uncertainty arising from both imperfect robot actuation and noisy sensor measurements.
+
+#figure(
+  cetz.canvas({
+    import cetz.draw: *
+
+    let r = 0.42
+    let dx = 1.65
+    let dy = 1.35
+    let c-obs = luma(215)
+    let st = 1.1pt + black
+
+    // Control inputs u (top row, unshaded)
+    for (i, lbl) in ($u_(t-1)$, $u_t$, $u_(t+1)$).enumerate() {
+      let x = (i - 1) * dx
+      circle((x, dy), radius: r, fill: white, stroke: st, name: "u" + str(i))
+      content((x, dy), lbl)
+    }
+
+    // Robot poses x (middle row, unshaded)
+    for (i, lbl) in ($x_(t-1)$, $x_t$, $x_(t+1)$).enumerate() {
+      let x = (i - 1) * dx
+      circle((x, 0), radius: r, fill: white, stroke: st, name: "x" + str(i))
+      content((x, 0), lbl)
+    }
+
+    // Sensor observations z (bottom row, shaded gray)
+    for (i, lbl) in ($z_(t-1)$, $z_t$, $z_(t+1)$).enumerate() {
+      let x = (i - 1) * dx
+      circle((x, -dy), radius: r, fill: c-obs, stroke: st, name: "z" + str(i))
+      content((x, -dy), lbl)
+    }
+
+    // Map node m (bottom center, unshaded)
+    circle((0, -2 * dy), radius: r, fill: white, stroke: st, name: "m")
+    content((0, -2 * dy), $m$)
+
+    // Arrows: u -> x, x -> z, m -> z
+    for i in range(3) {
+      line("u" + str(i), "x" + str(i), stroke: st, mark: (end: ">", fill: black, scale: 0.55))
+      line("x" + str(i), "z" + str(i), stroke: st, mark: (end: ">", fill: black, scale: 0.55))
+      line("m", "z" + str(i), stroke: st, mark: (end: ">", fill: black, scale: 0.55))
+    }
+
+    // Horizontal motion model arrows: x_{t-1} -> x_t -> x_{t+1}
+    line("x0", "x1", stroke: st, mark: (end: ">", fill: black, scale: 0.55))
+    line("x1", "x2", stroke: st, mark: (end: ">", fill: black, scale: 0.55))
+  }),
+  caption: [Dynamic Bayesian Network (DBN) representation of the SLAM problem, illustrating the conditional dependencies between control inputs ($u$), hidden robot poses ($x$), observed sensor measurements ($z$, shaded), and the static map ($m$).]
+)
+
+=== Filter-based SLAM
+
+Traditionally, online SLAM is solved using recursive Bayesian filters—most notably the *Extended Kalman Filter (EKF)*. 
+
+In EKF-SLAM, the current robot pose and the entire set of map landmarks are stacked together and modeled jointly as a single, high-dimensional Gaussian random variable (characterized by a mean vector $mu_t$ and a full covariance matrix $Sigma_t$).
+
+Estimation proceeds recursively in a two-step cycle:
+
+#figure(
+  cetz.canvas({
+    import cetz.draw: *
+
+    let box-stroke = 1.2pt + palettes.light.def
+    let arrow-color =  palettes.light.def
+
+    // Left box: Prediction Step
+    rect(
+      (-5, -1), (-0.7, 0.75),
+      stroke: box-stroke,
+      fill: white,
+      name: "pred"
+    )
+    content("pred", align(center)[
+      *Prediction Step* \
+      (using motion models \
+      Odometry - IMU)
+    ])
+
+    // Right box: Correction Step
+    rect(
+      (0.8, -1), (5.5, 0.75),
+      stroke: box-stroke,
+      fill: white,
+      name: "corr"
+    )
+    content("corr", align(center)[
+      *Correction Step* \
+      (using observation models \
+      Cameras - LiDAR)
+    ])
+
+    // Top curved arrow: Prediction -> Correction
+    bezier(
+      (-2.65, 0.90), (2.65, 0.90),
+      (-1.2, 1.95), (1.2, 1.95),
+      stroke: 2.2pt + arrow-color,
+      mark: (end: ">", fill: arrow-color, scale: 0.75)
+    )
+
+    // Bottom curved arrow: Correction -> Prediction
+    bezier(
+      (2.65, -1.15), (-2.65, -1.15),
+      (1.2, -1.95), (-1.2, -1.95),
+      stroke: 2.2pt + arrow-color,
+      mark: (end: ">", fill: arrow-color, scale: 0.75)
+    )
+
+    // Time step label on bottom arrow
+    content((0, -2.1), text(size: 11pt)[$t -> t + 1$])
+  }),
+  caption: [Recursive Prediction–Correction loop in EKF-SLAM.]
+)
+
+- *Prediction Step:* Propagates the robot's pose and increases uncertainty using kinematic motion models driven by proprioceptive sensors (such as wheel odometry or an IMU).
+- *Correction Step:* Updates both the robot pose and landmark estimates while shrinking covariance using exteroceptive sensor observations (such as cameras or LiDAR) via linearized measurement models.
+
+=== Introduction to Graph SLAM
+
+Unlike recursive Bayesian filters that marginalize out past states step-by-step, *Graph SLAM* formulates localization and mapping entirely as a global nonlinear optimization problem. It models the robot's complete trajectory history alongside observed environment landmarks as a single unified spatial graph, effectively overcoming the cubic spatial scaling and irreversible linearization errors inherent to filter-based methods.
+
+#figure(
+  cetz.canvas({
+    import cetz.draw: *
+
+    let r = 0.34
+    let node-stroke = 1.6pt + black
+    let edge-stroke = 1.6pt + black
+
+    let nodes = (
+      (-3.2,  0.15),
+      (-1.6, -0.25),
+      ( 0.0, -0.15),
+      ( 1.6,  0.30),
+      ( 3.2,  0.10),
+    )
+
+    for (i, pos) in nodes.enumerate() {
+      circle(pos, radius: r, fill: white, stroke: node-stroke, name: "n" + str(i))
+    }
+
+    for i in range(nodes.len() - 1) {
+      line("n" + str(i), "n" + str(i + 1), stroke: edge-stroke)
+    }
+  }),
+  caption: [Pose-graph representation in Graph SLAM, where nodes encode historical robot poses (or landmarks) and edges represent spatial constraints derived from odometry and sensor observations.]
+)
+
+- *Global Optimization:* Instead of updating a single current state estimate recursively, Graph SLAM constructs a sparse nonlinear least-squares objective over all historical variables and solves for the globally consistent maximum-likelihood configuration.
+- *Unified Spatial Graph:* Robot poses $x_(1:t)$ and map features $m$ are explicitly retained as nodes in a factor/pose graph, while relative motion measurements and sensor observations form edges (spatial constraints) connecting them.
+- *Overcoming Filter Limitations:* By exploiting the natural sparsity of the resulting information matrix and allowing repeated re-linearization around updated state estimates, Graph SLAM avoids both the $O(N^2)$ covariance-update bottleneck of EKF-SLAM and the accumulation of permanent linearization errors.
+
+=== Grid-Based SLAM
+
+Grid based slam is a method that represents the environment as a discrete grid of cells, each storing the probability of occupancy. This approach is particularly useful for mapping complex environments with irregular structures, as it does not rely on explicit feature extraction or landmark detection.
+
+#grid(
+  columns: (1.2fr, 1fr),
+  gutter: 15pt,
+  align: horizon,
+  [ + *Dense Volumetric Representation* \
+      Replaces discrete landmark points with a continuous spatial lattice of fixed-resolution grid cells.
+    + *Probabilistic Occupancy* \
+      Each individual cell $m_i$ stores a binary random variable representing the statistical probability $p(m_i | x_(1:t), z_(1:t))$ of that region being occupied by an obstacle or free space.
+    + *Sensor & Environment Suitability* \
+      Eliminates the need for explicit feature extraction, making it ideal for unstructured environments and naturally compatible with dense range-finding sensors such as LiDAR.
+  ],
+  figure(image("../images/5/28.png", width: 100%))
+)
+
+=== Visual SLAM (vSLAM)
+
+*Visual SLAM* uses cameras as the primary exteroceptive sensor to simultaneously estimate camera motion and reconstruct the 3D scene. Because cameras are lightweight, inexpensive, and capture rich appearance information, visual approaches are widely adopted across robotics and augmented reality.
+
+- *Optical Sensors:* Relies on monocular, stereo, RGB-D, or Visual-Inertial (VI-SLAM) camera setups.
+- *Semantic Richness:* Rich texture and visual appearance enable reliable place recognition and loop closure detection.
+- *Core Challenges:* Suffers from monocular scale ambiguity, poor illumination, and featureless or textureless surfaces.
+
+#note[
+  Depending on how image information is processed, vSLAM splits into two main paradigms:
+  - *Feature-Based Methods:* Extract and track sparse salient keypoints across frames, estimating poses and 3D structure by minimizing *keypoint reprojection error* (e.g., *ORB-SLAM*).
+  - *Direct (Dense) Methods:* Operate directly on raw pixel intensities without feature extraction, optimizing geometry and motion by minimizing *photometric error* across image gradients (e.g., *LSD-SLAM*).
+]
+
+=== Non-Visual SLAM (LiDAR, RGB-D, Radar, Sonar)
+
+*Non-Visual SLAM* relies on active range-finding and depth sensors—such as LiDAR, RGB-D cameras, Radar, and Sonar—to directly perceive 3D environmental geometry. By emitting signals rather than depending on ambient light and visual texture, these approaches overcome several fundamental limitations of passive cameras, though they introduce distinct hardware and geometric trade-offs.
+
+#note[
+  Active depth sensors provide *direct metric depth* (accurate 3D ranges without monocular scale ambiguity) and *lighting independence*, ensuring robust operation in complete darkness or textureless environments. However, these advantages come with *system trade-offs*, including higher sensor cost, increased power consumption, and geometric aliasing in repetitive or symmetric environments (such as long featureless corridors).
+]
+
+=== Mathematical Engines in SLAM: Summary & Trade-Offs
+
+Different SLAM mathematical backends balance computational scalability, non-linearity handling, and global map consistency in distinct ways:
+
+- *EKF-SLAM:* Suited for *small* maps; strictly bound by *linear* Gaussian assumptions, which limits scalability and introduces linearization errors in large or highly non-linear environments.
+- *FastSLAM (PF):* Handles larger maps and *non-linearities* well by factorizing trajectory and landmark estimation via a Rao-Blackwellized Particle Filter, but risks *particle depletion* over time (especially during large loop closures).
+- *Graph SLAM:* Built even for large-scale environments, *targets geometric coherence* via *global optimization* over a sparse pose-landmark graph; represents the current state-of-the-art. It is significantly more accurate and robust than EKF-SLAM and FastSLAM, though retaining the full pose graph requires higher memory and computational resources as the environment scales.
+
+=== SfM vs. Visual SLAM
+
+Although *Structure from Motion (SfM)* and *Visual SLAM* share identical geometric and mathematical foundations—most notably Bundle Adjustment—they are designed around different operational constraints and end goals:
+
+#note[    *Structure from Motion (SfM)*
+    #v(0.5em)
+    - Offline, batch processing over unordered image collections.
+    - Prioritizes high-precision, dense 3D scene reconstruction.
+  ]
+  #note[
+    *Visual SLAM*
+    #v(0.5em)
+    - Real-time, incremental processing over sequential video streams.
+    - Prioritizes continuous pose tracking, navigation, and sparse mapping.
+  ]
+=== Synthesis: The Architecture of Autonomy
+
+Modern autonomous navigation builds directly upon the convergence of geometric vision and probabilistic estimation:
+
+- *Structure from Motion* provides the foundational projective geometry for extracting static 3D structure from observer motion.
+- *SLAM* adapts and evolves these geometric principles into real-time probabilistic or optimization-based frameworks tailored for continuous navigation.
+- *Modern autonomous systems* rely on *Graph SLAM* as their core backend to guarantee long-term global consistency across large, complex environments.
+#note[
+  SLAM is fundamentally tailored for active navigation: while online SLAM formulations enable step-by-step real-time tracking and local reconstruction, the majority of modern autonomous systems rely on *Graph SLAM* to ensure long-term global consistency. In practice, hybrid architectures often combine a fast *online* front-end for immediate pose estimation and initial tracking with an *offline* (or background) global optimization backend to refine the entire trajectory and eliminate accumulated drift.
+]
+
+== Graph SLAM
