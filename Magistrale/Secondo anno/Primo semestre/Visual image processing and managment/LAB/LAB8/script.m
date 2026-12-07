@@ -3,18 +3,6 @@ CLIP = clipNetwork("resnet50", ModelName='trainedClip');
 if isempty(gcp('nocreate'))
     parpool('local', feature('numcores'));
 end
-%% ex 1
-I = imread("kobi.png");
-imshow(I);
-classNames = ["birds","bee", "cat", "dog"];
-[predClass, scores] = classify(CLIP, I, classNames);
-
-%% ex 1
-I = imread("peppers.png");
-imshow(I);
-classNames = ["birdsa", "a table with peppe", "cat", "dog"];
-[predClass, scores] = classify(CLIP, I, classNames);
-
 %% estrazione embedding immagini tr
 indir = 'simplicityDB/image.orig/';
 
@@ -52,29 +40,44 @@ end
 toc
 
 %% classes definition
-classNames = ["bird", "cat", "dog", "horse", "sheep", "cow", "bear", ...
-    "giraffe", "zebra", "elephant"]; % <--- TBD
+classNames = [
+    "a photo of aboriginal people"
+    "a photo of a beach"
+    "a photo of buildings"
+    "a photo of a bus"
+    "a photo of dinosaurs"
+    "a photo of elephants"
+    "a photo of roses"
+    "a photo of horses"
+    "a photo of mountains"
+    "a photo of food"
+]; % <--- TBD
 
 %% extract class text embeddings
 
-cls_emb = extractTextEmbedding(CLIP, classNames);
+cls_emb = extractTextEmbeddings(CLIP, classNames);
 
 %% zero-shot classificpation of the text set
-pred_class = [];
+pred_class = []; 
+feat_te = normalize(feat_te, 2, 'norm');
+cls_emb = normalize(cls_emb, 1, 'norm');
 for ii = 1:size(feat_te,1)
     %% TBD: normalizzazione emb?
-    D = []; % <--- TBD
+    D = pdist2(feat_te(ii,:), cls_emb', 'euclidean'); % <--- TBD
     u = find(D == min(D));
     pred_class = [pred_class; u(1)-1];
 end
 
-acc = numel(find(pred_class == labeles_te / numel(labeles_te)))
+acc = sum(pred_class == labeles_te) / numel(labeles_te) * 100
 
 figure;
-cm = confusionchart(labels_te, pred_class);
+cm = confusionchart(labeles_te, pred_class);
 
 cm.Title = 'Confusion Matrix - AlexNet Transfer Learning';
 cm.RowSummary = 'row-normalized';
 cm.ColumnSummary = 'column-normalized';
 cm.Normalization = 'absolute';
 cm.FontSize = 12;
+
+%%
+delete(gcp('nocreate'));
