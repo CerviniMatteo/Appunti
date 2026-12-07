@@ -907,413 +907,504 @@ Stereoscopy is not the only way to perceive depth. We can also reconstruct a 3D 
     + Triangulation and PnP
     + Bundle adjustment
 ] 
-    + *Feature extraction*: 
-      - Identifies distinctive scale-invariant points within each individual image, using e.g SIFT, SURF, or ORB.
-      - Extracted features must remain mathematically robust to rotation, scaling and illumination changes. 
-    + *Feature matching*:
-      - Establishes correspondences between features across multiple overlapping images, often using nearest-neighbor search in the descriptor space.
-      - Identifies the exact same physical 3D point projected onto different 2D views.
-      - Incorrect matches(outliers) lead to several global reconstruction errors, so robust outlier rejection methods (e.g., RANSAC) are applied to filter them out.
-      #figure(
-        cetz.canvas({
-          import cetz.draw: *
 
-          let c-line = rgb("#2b3a4a")
+Let's break down the SfM pipeline into its key components:
 
-          // Key points
-          let p3d = (0, 2.2)
-          let c1  = (-3.4, -0.5)
-          let c2  = (3.4, -0.5)
++ *Feature extraction*: 
+  - Identifies distinctive scale-invariant points within each individual image, using e.g SIFT, SURF, or ORB.
+  - Extracted features must remain mathematically robust to rotation, scaling and illumination changes. 
++ *Feature matching*:
+  - Establishes correspondences between features across multiple overlapping images, often using nearest-neighbor search in the descriptor space.
+  - Identifies the exact same physical 3D point projected onto different 2D views.
+  - Incorrect matches(outliers) lead to several global reconstruction errors, so robust outlier rejection methods (e.g., RANSAC) are applied to filter them out.
+  #figure(
+    cetz.canvas({
+      import cetz.draw: *
 
-          // Left image plane (perspective parallelogram)
-          let l-tl = (-3.15, 2.05)
-          let l-tr = (-0.95, 1.05)
-          let l-br = (-0.95, -0.75)
-          let l-bl = (-3.15, 0.25)
+      let c-line = rgb("#2b3a4a")
 
-          // Right image plane (perspective parallelogram)
-          let r-tl = (0.95, 1.05)
-          let r-tr = (3.15, 2.05)
-          let r-br = (3.15, 0.25)
-          let r-bl = (0.95, -0.75)
+      // Key points
+      let p3d = (0, 2.2)
+      let c1  = (-3.4, -0.5)
+      let c2  = (3.4, -0.5)
 
-          // Projection rays
-          line(c1, p3d, stroke: 1.1pt + c-line)
-          line(c2, p3d, stroke: 1.1pt + c-line)
+      // Left image plane (perspective parallelogram)
+      let l-tl = (-3.15, 2.05)
+      let l-tr = (-0.95, 1.05)
+      let l-br = (-0.95, -0.75)
+      let l-bl = (-3.15, 0.25)
 
-          // Image planes
-          line(l-tl, l-tr, l-br, l-bl, close: true, stroke: 1.1pt + c-line)
-          line(r-tl, r-tr, r-br, r-bl, close: true, stroke: 1.1pt + c-line)
+      // Right image plane (perspective parallelogram)
+      let r-tl = (0.95, 1.05)
+      let r-tr = (3.15, 2.05)
+      let r-br = (3.15, 0.25)
+      let r-bl = (0.95, -0.75)
 
-          // Hollow circles at 3D point and camera centers (with white fill to mask line ends)
-          circle(p3d, radius: 0.06, fill: white, stroke: 1.1pt + c-line)
-          circle(c1,  radius: 0.06, fill: white, stroke: 1.1pt + c-line)
-          circle(c2,  radius: 0.06, fill: white, stroke: 1.1pt + c-line)
+      // Projection rays
+      line(c1, p3d, stroke: 1.1pt + c-line)
+      line(c2, p3d, stroke: 1.1pt + c-line)
 
-          // Labels
-          content((-3.55, -0.75), anchor: "north", text(fill: c-line, size: 11pt)[C1])
-          content((3.55, -0.75),  anchor: "north", text(fill: c-line, size: 11pt)[C2])
-        })
-    )
-    + *Epipolar geometry*:
-      - Geometrically constraints the search space fro matching features between two views.
-      - A detected point in one image must lie along a specific line (the *epipolar line*) in the other image, reducing the correspondence search from 2D to 1D.
-      - Significantly reduces the computational cost and false-positive rate of feature matching.
-    + *Triangulation and PnP*:
-      - Computes the actual 3D world coordinates of a matched feature. 
+      // Image planes
+      line(l-tl, l-tr, l-br, l-bl, close: true, stroke: 1.1pt + c-line)
+      line(r-tl, r-tr, r-br, r-bl, close: true, stroke: 1.1pt + c-line)
 
-      - Typically solved via linear least squares using the respective camera projection matrices.
+      // Hollow circles at 3D point and camera centers (with white fill to mask line ends)
+      circle(p3d, radius: 0.06, fill: white, stroke: 1.1pt + c-line)
+      circle(c1,  radius: 0.06, fill: white, stroke: 1.1pt + c-line)
+      circle(c2,  radius: 0.06, fill: white, stroke: 1.1pt + c-line)
 
-      - Mathematically, finds the intersection of projection rays extending from known camera poses.
-      #figure(
-        cetz.canvas({
-          import cetz.draw: *
+      // Labels
+      content((-3.55, -0.75), anchor: "north", text(fill: c-line, size: 11pt)[C1])
+      content((3.55, -0.75),  anchor: "north", text(fill: c-line, size: 11pt)[C2])
+    })
+)
++ *Epipolar geometry*:
+  - Geometrically constraints the search space fro matching features between two views.
+  - A detected point in one image must lie along a specific line (the *epipolar line*) in the other image, reducing the correspondence search from 2D to 1D.
+  - Significantly reduces the computational cost and false-positive rate of feature matching.
++ *Triangulation and PnP*:
+  - Computes the actual 3D world coordinates of a matched feature. 
 
-          let c-ray  = rgb("#304968")
-          let c-fill = rgb("#4e78b8")
-          let c-edge = rgb("#243342")
+  - Typically solved via linear least squares using the respective camera projection matrices.
 
-          // Key points
-          let x3d = (0, 2.35)
-          let p1  = (-3.3, -0.45)
-          let p2  = (3.3, -0.45)
+  - Mathematically, finds the intersection of projection rays extending from known camera poses.
+  #figure(
+    cetz.canvas({
+      import cetz.draw: *
 
-          // Left image plane (perspective parallelogram)
-          let l-tl = (-3.10, 1.75)
-          let l-tr = (-1.15, 0.78)
-          let l-br = (-1.15, -0.82)
-          let l-bl = (-3.10, 0.15)
+      let c-ray  = rgb("#304968")
+      let c-fill = rgb("#4e78b8")
+      let c-edge = rgb("#243342")
 
-          // Right image plane (perspective parallelogram)
-          let r-tl = (1.15, 0.78)
-          let r-tr = (3.10, 1.75)
-          let r-br = (3.10, 0.15)
-          let r-bl = (1.15, -0.82)
+      // Key points
+      let x3d = (0, 2.35)
+      let p1  = (-3.3, -0.45)
+      let p2  = (3.3, -0.45)
 
-          // Projected 2D feature points on the image planes
-          let u1 = (-2.12, 0.55)
-          let u2 = (2.12, 0.55)
+      // Left image plane (perspective parallelogram)
+      let l-tl = (-3.10, 1.75)
+      let l-tr = (-1.15, 0.78)
+      let l-br = (-1.15, -0.82)
+      let l-bl = (-3.10, 0.15)
 
-          // 1. Back half of rays (behind image planes, slightly lighter for occlusion feel)
-          line(u1, x3d, stroke: 1.25pt + c-ray.lighten(30%))
-          line(u2, x3d, stroke: 1.25pt + c-ray.lighten(30%))
+      // Right image plane (perspective parallelogram)
+      let r-tl = (1.15, 0.78)
+      let r-tr = (3.10, 1.75)
+      let r-br = (3.10, 0.15)
+      let r-bl = (1.15, -0.82)
 
-          // 2. Ray extensions past X (matching the crossing lines at the top of the diagram)
-          line(x3d, (-0.75, 2.98), stroke: 1.25pt + c-ray)
-          line(x3d, (0.75, 2.98),  stroke: 1.25pt + c-ray)
+      // Projected 2D feature points on the image planes
+      let u1 = (-2.12, 0.55)
+      let u2 = (2.12, 0.55)
 
-          // 3. Image planes (semi-transparent white fill to soften the occluded ray segment)
-          line(l-tl, l-tr, l-br, l-bl, close: true, fill: rgb(255, 255, 255, 190), stroke: 1.1pt + c-edge)
-          line(r-tl, r-tr, r-br, r-bl, close: true, fill: rgb(255, 255, 255, 190), stroke: 1.1pt + c-edge)
+      // 1. Back half of rays (behind image planes, slightly lighter for occlusion feel)
+      line(u1, x3d, stroke: 1.25pt + c-ray.lighten(30%))
+      line(u2, x3d, stroke: 1.25pt + c-ray.lighten(30%))
 
-          // 4. Front half of rays (from camera centers P1, P2 up to the image planes)
-          line(p1, u1, stroke: 1.25pt + c-ray)
-          line(p2, u2, stroke: 1.25pt + c-ray)
+      // 2. Ray extensions past X (matching the crossing lines at the top of the diagram)
+      line(x3d, (-0.75, 2.98), stroke: 1.25pt + c-ray)
+      line(x3d, (0.75, 2.98),  stroke: 1.25pt + c-ray)
 
-          // 5. Blue feature dots on image planes and 3D point X
-          circle(u1,  radius: 0.075, fill: c-fill, stroke: 1.1pt + c-edge)
-          circle(u2,  radius: 0.075, fill: c-fill, stroke: 1.1pt + c-edge)
-          circle(x3d, radius: 0.125, fill: c-fill, stroke: 1.2pt + c-edge)
+      // 3. Image planes (semi-transparent white fill to soften the occluded ray segment)
+      line(l-tl, l-tr, l-br, l-bl, close: true, fill: rgb(255, 255, 255, 190), stroke: 1.1pt + c-edge)
+      line(r-tl, r-tr, r-br, r-bl, close: true, fill: rgb(255, 255, 255, 190), stroke: 1.1pt + c-edge)
 
-          // 6. Labels
-          content((0, 2.78), text(size: 12pt)[$X$])
-          content((-3.45, -0.72), text(size: 11.5pt)[$P_1$])
-          content((3.45, -0.72),  text(size: 11.5pt)[$P_2$])
-        })
-      )
+      // 4. Front half of rays (from camera centers P1, P2 up to the image planes)
+      line(p1, u1, stroke: 1.25pt + c-ray)
+      line(p2, u2, stroke: 1.25pt + c-ray)
+
+      // 5. Blue feature dots on image planes and 3D point X
+      circle(u1,  radius: 0.075, fill: c-fill, stroke: 1.1pt + c-edge)
+      circle(u2,  radius: 0.075, fill: c-fill, stroke: 1.1pt + c-edge)
+      circle(x3d, radius: 0.125, fill: c-fill, stroke: 1.2pt + c-edge)
+
+      // 6. Labels
+      content((0, 2.78), text(size: 12pt)[$X$])
+      content((-3.45, -0.72), text(size: 11.5pt)[$P_1$])
+      content((3.45, -0.72),  text(size: 11.5pt)[$P_2$])
+    })
+  )
+  
+  #align(center)[
+    #block(
       
+      stroke: (palettes.light.eg),
+      inset: 12pt,
+    )[ #text(fill: palettes.light.eg)[*This is done for every point that is visible in two views.*]
+    ]
+  ]
++ *Bundle adjustment*:
+  - *The process*: A non-linear optimization process that simultaneously refines both the 3D points and camera parameters(tipically the extrinsic ones).
+  #cetz.canvas({
+      import cetz.draw: *
+
+      let c-line = luma(35)
+      let target = (0, 2.8)
+
+      // 3D Point at the top
+      circle(target, radius: 0.11, fill: black, stroke: none)
+      content((0.28, 2.8), anchor: "west", text(weight: "bold", size: 11pt)[3D point])
+
+      // Helper to draw each camera (image plane + frustum + lens + projection ray)
+      let draw-view(pos, ang, label-text, label-offset) = {
+        group({
+          translate(pos)
+          rotate(ang)
+
+          // Image plane (rectangle perpendicular to optical axis)
+          let pw = 0.62
+          let ph = 0.34
+          rect((-pw, -ph), (pw, ph), fill: white, stroke: 0.9pt + c-line)
+
+          // Camera body / frustum (pointing up toward +y)
+          let apex = (0, 0)
+          let f-tl = (-0.24, -0.78)
+          let f-tr = ( 0.24, -0.78)
+          let f-bl = (-0.32, -1.12)
+          let f-br = ( 0.32, -1.12)
+
+          // Fill body white to cleanly mask behind-plane lines
+          line(apex, f-tl, f-bl, f-br, f-tr, close: true, fill: white, stroke: none)
+
+          // Frustum edges
+          line(apex, f-tl, stroke: 0.9pt + c-line)
+          line(apex, f-tr, stroke: 0.9pt + c-line)
+          line(f-tl, f-tr, f-br, f-bl, close: true, stroke: 0.9pt + c-line)
+
+          // Lens circle on front face
+          circle((0, -0.95), radius: 0.09, fill: white, stroke: 0.9pt + c-line)
+
+          // Projected 2D point on image plane
+          circle(apex, radius: 0.065, fill: black, stroke: none)
+
+          anchor("proj", apex)
+        }, name: "v")
+
+        // Ray from 3D point to projected point on image plane
+        line(target, "v.proj", stroke: 1.0pt + c-line)
+
+        // Camera label
+        content(
+          (pos.at(0) + label-offset.at(0), pos.at(1) + label-offset.at(1)),
+          text(size: 10pt)[#label-text]
+        )
+      }
+
+      // 7 Camera poses arranged in a semi-circular arc
+      let views = (
+        (pos: (-4.1,  0.45), ang: -54deg, lbl: "Camera 1", off: (-0.85, -1.15)),
+        (pos: (-2.85, -0.25), ang: -37deg, lbl: "Camera 2", off: (-0.65, -1.25)),
+        (pos: (-1.45, -0.70), ang: -19deg, lbl: "Camera 3", off: (-0.40, -1.35)),
+        (pos: ( 0.0,  -0.85), ang:   0deg, lbl: "Camera 4", off: ( 0.0,  -1.42)),
+        (pos: ( 1.45, -0.70), ang:  19deg, lbl: "Camera 5", off: ( 0.40, -1.35)),
+        (pos: ( 2.85, -0.25), ang:  37deg, lbl: "Camera 6", off: ( 0.65, -1.25)),
+        (pos: ( 4.1,  0.45), ang:  54deg, lbl: "Camera 7", off: ( 0.85, -1.15)),
+      )
+
+      for v in views {
+        draw-view(v.pos, v.ang, v.lbl, v.off)
+      }
+    })
+  -  *Objective*: Minimizes the global *reprojection error* across all images and all points.
+  - *The mechanism*: Adjusts the mathematical bundle of light rays to best fit the observed 2D features:
+    + *Joint non linear least squares:* simultaneously refines all camera poses $bold(P_i)$ and 3D points $bold(X_j)$ to eliminate the accumulated error.
+    + *Reprojection error minimization:* minimizes the 2D pixel distance between observed features $x_"ij"$ and projected 3D points $pi(P_i, X_j)$
+
       #align(center)[
         #block(
           
           stroke: (palettes.light.eg),
           inset: 12pt,
-        )[ #text(fill: palettes.light.eg)[*This is done for every point that is visible in two views.*]
+        )[ #text(fill: palettes.light.eg)[$bold("min"_{P_i. X_j} sum_i sum_j v_"ij" dot rho (|| x_"ij" - pi(P_i, X_j) ||^2))$
         ]
+        ]
+    ]
+
+      Where $v_"ij"$ is a visibility indicator (1 if point $j$ is visible in camera $i$, 0 otherwise) and $rho$ is a robust loss function (e.g., Huber or Cauchy loss) to reduce the influence of outliers. 
+
+      Moreover $x_"ij"$ represents the observed 2D coordinates of point $j$ in camera $i$ and $pi(P_i, X_j)$ is the projection of the 3D point $X_j$ into camera $P_i$.
+
+        #figure(
+          cetz.canvas({
+            import cetz.draw: *
+
+            let c-navy = rgb("#16324f")
+            let c-red  = rgb("#b82927")
+            let c-plane-fill = luma(242)
+            let c-plane-edge = luma(110)
+
+            // Key 3D and Camera points
+            let x3d = (0, 2.3)
+            let c1  = (-4.6, -0.3)
+            let c2  = (4.6, -0.3)
+
+            // Left image plane (skewed parallelogram)
+            let l-tl = (-3.65, 1.35)
+            let l-tr = (-2.35, 1.35)
+            let l-br = (-2.65, -0.15)
+            let l-bl = (-3.95, -0.15)
+
+            // Right image plane (skewed parallelogram)
+            let r-tl = (2.35, 1.35)
+            let r-tr = (3.65, 1.35)
+            let r-br = (3.95, -0.15)
+            let r-bl = (2.65, -0.15)
+
+            // Projected points on the rays
+            let proj1 = (-3.15, 0.52)
+            let proj2 = (3.15, 0.52)
+
+            // Observed / measured 2D points (with noise/error)
+            let obs1 = (-2.75, 0.72)
+            let obs2 = (2.75, 0.72)
+
+            // 1. Image planes
+            line(l-tl, l-tr, l-br, l-bl, close: true, fill: c-plane-fill, stroke: 0.9pt + c-plane-edge)
+            line(r-tl, r-tr, r-br, r-bl, close: true, fill: c-plane-fill, stroke: 0.9pt + c-plane-edge)
+
+            // 2. Projection rays from Camera centers to 3D Point
+            line(c1, x3d, stroke: 1.1pt + c-navy)
+            line(c2, x3d, stroke: 1.1pt + c-navy)
+
+            // 3. Camera center hollow circles
+            circle(c1, radius: 0.11, fill: white, stroke: 1.2pt + black)
+            circle(c2, radius: 0.11, fill: white, stroke: 1.2pt + black)
+
+            // 4. Projected points (navy) and Observed points (red)
+            circle(proj1, radius: 0.085, fill: c-navy, stroke: none)
+            circle(proj2, radius: 0.085, fill: c-navy, stroke: none)
+            circle(obs1,  radius: 0.085, fill: c-red,  stroke: none)
+            circle(obs2,  radius: 0.085, fill: c-red,  stroke: none)
+
+            // 5. Reprojection error double-headed arrows
+            line(
+              (-3.04, 0.57), (-2.85, 0.67),
+              stroke: 1.0pt + c-red,
+              mark: (start: ">", end: ">", fill: c-red, scale: 0.45)
+            )
+            line(
+              (3.04, 0.57), (2.85, 0.67),
+              stroke: 1.0pt + c-red,
+              mark: (start: ">", end: ">", fill: c-red, scale: 0.45)
+            )
+
+            // 6. 3D Point X_j at the top
+            circle(x3d, radius: 0.17, fill: c-navy, stroke: 1.1pt + black)
+
+            // 7. Labels
+            content((0.35, 2.3), anchor: "west", text(weight: "bold", size: 11pt)[3D Point $X_j$])
+
+            content((-3.7, -0.7), anchor: "east", text(weight: "bold", size: 10.5pt)[Camera $P_1$])
+            content((3.8, -0.7),  anchor: "west", text(weight: "bold", size: 10.5pt)[Camera $P_2$])
+
+            content((-2.95, 0.98), text(weight: "bold", size: 9.5pt)[$bold(x_(1j))$])
+            content((2.95, 0.98),  text(weight: "bold", size: 9.5pt)[$bold(x_(2j))$])
+
+            content((-2.45, 0.48), anchor: "west", text(fill: c-red, weight: "bold", size: 9.5pt)[Error $e_(1j)$])
+            content((2.45, 0.48),  anchor: "east", text(fill: c-red, weight: "bold", size: 9.5pt)[Error $e_(2j)$])
+          })
+        )
+    + *Structure & optimization*:
+    #block(
+        width: 100%,
+        stroke: 2pt + palettes.light.def,
+        inset: 9pt,
+      )[
+        *1. Non-Linearity & Solvers* \
+        Projection $pi(dot)$ is non-linear; solved iteratively via Gauss-Newton or Levenberg-Marquardt.
       ]
-    + *Bundle adjustment*:
-      - *The process*: A non-linear optimization process that simultaneously refines both the 3D points and camera parameters(tipically the extrinsic ones).
-      #cetz.canvas({
-          import cetz.draw: *
+      #block(
+        width: 100%,
+        stroke: 2pt + palettes.light.def,
+        inset: 9pt,
+      )[
+        *2. Exploiting Sparsity* \
+        Each 2D observation depends on only one camera $P_i$ and one 3D point $X_j$ $arrow$ sparse Jacobian.
+      ]
+      #block(
+        width: 100%,
+        stroke: 2pt + palettes.light.def,
+        inset: 9pt,
+      )[
+        *3. Schur Complement Trick* \
+        Eliminates 3D points algebraically first, solving a much smaller system for camera poses.
+      ]
 
-          let c-line = luma(35)
-          let target = (0, 2.8)
+  #align(center)[
+    #cetz.canvas({
+      import cetz.draw: *
 
-          // 3D Point at the top
-          circle(target, radius: 0.11, fill: black, stroke: none)
-          content((0.28, 2.8), anchor: "west", text(weight: "bold", size: 11pt)[3D point])
+      let c-navy   = rgb("#16324f")
+      let c-blue   = rgb("#2b5b84")
+      let c-green  = rgb("#2e6f40")
+      let c-border = luma(120)
+      let c-cam-bg = rgb("#edf4fa")
+      let c-pts-bg = rgb("#eef7f1")
 
-          // Helper to draw each camera (image plane + frustum + lens + projection ray)
-          let draw-view(pos, ang, label-text, label-offset) = {
-            group({
-              translate(pos)
-              rotate(ang)
+      // Coordinate principali della matrice (quadrata, suddivisa asimmetricamente)
+      let x0 = -2.4
+      let x1 = -0.8   // Separatore tra Camere e Punti 3D
+      let x2 =  2.4
 
-              // Image plane (rectangle perpendicular to optical axis)
-              let pw = 0.62
-              let ph = 0.34
-              rect((-pw, -ph), (pw, ph), fill: white, stroke: 0.9pt + c-line)
+      let y0 =  2.0
+      let y1 =  0.4   // Separatore orizzontale (y0 - y1 == x1 - x0 = 1.6 -> blocco U quadrato!)
+      let y2 = -2.8   // (y1 - y2 == x2 - x1 = 3.2 -> blocco V quadrato!)
 
-              // Camera body / frustum (pointing up toward +y)
-              let apex = (0, 0)
-              let f-tl = (-0.24, -0.78)
-              let f-tr = ( 0.24, -0.78)
-              let f-bl = (-0.32, -1.12)
-              let f-br = ( 0.32, -1.12)
+      // Titolo
+      content((0.0, 2.55), text(weight: "bold", size: 10.5pt, fill: c-navy)[
+        Sparse Hessian Matrix ($H = J^T J$)
+      ])
 
-              // Fill body white to cleanly mask behind-plane lines
-              line(apex, f-tl, f-bl, f-br, f-tr, close: true, fill: white, stroke: none)
+      // 1. Blocco Top-Left: U - Cameras (Block Diagonal)
+      rect((x0, y1), (x1, y0), fill: c-cam-bg, stroke: 0.9pt + c-border)
+      content(((x0 + x1)/2, y1 + 0.8), align(center, text(weight: "bold", size: 8pt, fill: c-navy)[
+        Cameras $U$
+      ]))
 
-              // Frustum edges
-              line(apex, f-tl, stroke: 0.9pt + c-line)
-              line(apex, f-tr, stroke: 0.9pt + c-line)
-              line(f-tl, f-tr, f-br, f-bl, close: true, stroke: 0.9pt + c-line)
+      // 2. Blocco Top-Right: W (Sparse)
+      rect((x1, y1), (x2, y0), fill: white, stroke: 0.9pt + c-border)
+      content(((x1 + x2)/2, (y0 + y1)/2), text(fill: luma(70), size: 9.5pt)[
+        $W$ (Sparse)
+      ])
 
-              // Lens circle on front face
-              circle((0, -0.95), radius: 0.09, fill: white, stroke: 0.9pt + c-line)
+      // 3. Blocco Bottom-Left: W^T (Sparse)
+      rect((x0, y2), (x1, y1), fill: white, stroke: 0.9pt + c-border)
+      content(((x0 + x1)/2, (y1 + y2)/2), align(center, text(fill: luma(70), size: 9.5pt)[
+        $W^T$ \ (Sparse)
+      ]))
 
-              // Projected 2D point on image plane
-              circle(apex, radius: 0.065, fill: black, stroke: none)
 
-              anchor("proj", apex)
-            }, name: "v")
+      let step-p = (x2 - x1) / 8
+  
 
-            // Ray from 3D point to projected point on image plane
-            line(target, "v.proj", stroke: 1.0pt + c-line)
+      // 4. Blocco Bottom-Right: V - 3D Points (Strictly Block-Diagonal)
+      rect((x1, y2), (x2, y1), fill: c-pts-bg, stroke: 1.0pt + c-navy)
+      // Mini-blocchi 3x3 lungo la diagonale di V
 
-            // Camera label
-            content(
-              (pos.at(0) + label-offset.at(0), pos.at(1) + label-offset.at(1)),
-              text(size: 10pt)[#label-text]
-            )
-          }
+      content((x1 + 1.55, y2 + 1.55), align(center, text(weight: "bold", size: 9.5pt, fill: c-navy)[
+        3D Points $V$ \ (Block-Diagonal)
+      ]))
 
-          // 7 Camera poses arranged in a semi-circular arc
-          let views = (
-            (pos: (-4.1,  0.45), ang: -54deg, lbl: "Camera 1", off: (-0.85, -1.15)),
-            (pos: (-2.85, -0.25), ang: -37deg, lbl: "Camera 2", off: (-0.65, -1.25)),
-            (pos: (-1.45, -0.70), ang: -19deg, lbl: "Camera 3", off: (-0.40, -1.35)),
-            (pos: ( 0.0,  -0.85), ang:   0deg, lbl: "Camera 4", off: ( 0.0,  -1.42)),
-            (pos: ( 1.45, -0.70), ang:  19deg, lbl: "Camera 5", off: ( 0.40, -1.35)),
-            (pos: ( 2.85, -0.25), ang:  37deg, lbl: "Camera 6", off: ( 0.65, -1.25)),
-            (pos: ( 4.1,  0.45), ang:  54deg, lbl: "Camera 7", off: ( 0.85, -1.15)),
-          )
+      // Annotazioni dimensionali laterali (N_cam << N_pts)
+      line((x0 - 0.22, y0), (x0 - 0.22, y1), stroke: 0.7pt + luma(100), mark: (symbol: "|"))
+      content((x0 - 0.35, (y0 + y1)/2), anchor: "east", text(size: 8pt, fill: luma(80))[$N_"cam"$])
 
-          for v in views {
-            draw-view(v.pos, v.ang, v.lbl, v.off)
-          }
-        })
-      -  *Objective*: Minimizes the global *reprojection error* across all images and all points.
-      - *The mechanism*: Adjusts the mathematical bundle of light rays to best fit the observed 2D features:
-        + *Joint non linear least squares:* simultaneously refines all camera poses $bold(P_i)$ and 3D points $bold(X_j)$ to eliminate the accumulated error.
-        + *Reprojection error minimization:* minimizes the 2D pixel distance between observed features $x_"ij"$ and projected 3D points $pi(P_i, X_j)$
+      line((x0 - 0.22, y1), (x0 - 0.22, y2), stroke: 0.7pt + luma(100), mark: (symbol: "|"))
+      content((x0 - 0.35, (y1 + y2)/2), anchor: "east", text(size: 8pt, fill: luma(80))[$N_"pts"$])
 
-          #align(center)[
-            #block(
-              
-              stroke: (palettes.light.eg),
-              inset: 12pt,
-            )[ #text(fill: palettes.light.eg)[$bold("min"_{P_i. X_j} sum_i sum_j v_"ij" dot rho (|| x_"ij" - pi(P_i, X_j) ||^2))$
-            ]
-            ]
-        ]
+      // Bordo esterno nitido della matrice H
+      rect((x0, y2), (x2, y0), stroke: 1.1pt + c-navy)
 
-          Where $v_"ij"$ is a visibility indicator (1 if point $j$ is visible in camera $i$, 0 otherwise) and $rho$ is a robust loss function (e.g., Huber or Cauchy loss) to reduce the influence of outliers. 
+      // Didascalia finale sulla complessità
+      content((0.0, y2 - 0.45), text(weight: "bold", size: 9.5pt, fill: c-navy)[
+        $O((N_"cam" + N_"pts")^3) approx O(N^3) arrow O(N_"cam"^3)$ complexity reduction
+      ])
+    })
+  ]
 
-          Moreover $x_"ij"$ represents the observed 2D coordinates of point $j$ in camera $i$ and $pi(P_i, X_j)$ is the projection of the 3D point $X_j$ into camera $P_i$.
-
-            #figure(
-              cetz.canvas({
-                import cetz.draw: *
-
-                let c-navy = rgb("#16324f")
-                let c-red  = rgb("#b82927")
-                let c-plane-fill = luma(242)
-                let c-plane-edge = luma(110)
-
-                // Key 3D and Camera points
-                let x3d = (0, 2.3)
-                let c1  = (-4.6, -0.3)
-                let c2  = (4.6, -0.3)
-
-                // Left image plane (skewed parallelogram)
-                let l-tl = (-3.65, 1.35)
-                let l-tr = (-2.35, 1.35)
-                let l-br = (-2.65, -0.15)
-                let l-bl = (-3.95, -0.15)
-
-                // Right image plane (skewed parallelogram)
-                let r-tl = (2.35, 1.35)
-                let r-tr = (3.65, 1.35)
-                let r-br = (3.95, -0.15)
-                let r-bl = (2.65, -0.15)
-
-                // Projected points on the rays
-                let proj1 = (-3.15, 0.52)
-                let proj2 = (3.15, 0.52)
-
-                // Observed / measured 2D points (with noise/error)
-                let obs1 = (-2.75, 0.72)
-                let obs2 = (2.75, 0.72)
-
-                // 1. Image planes
-                line(l-tl, l-tr, l-br, l-bl, close: true, fill: c-plane-fill, stroke: 0.9pt + c-plane-edge)
-                line(r-tl, r-tr, r-br, r-bl, close: true, fill: c-plane-fill, stroke: 0.9pt + c-plane-edge)
-
-                // 2. Projection rays from Camera centers to 3D Point
-                line(c1, x3d, stroke: 1.1pt + c-navy)
-                line(c2, x3d, stroke: 1.1pt + c-navy)
-
-                // 3. Camera center hollow circles
-                circle(c1, radius: 0.11, fill: white, stroke: 1.2pt + black)
-                circle(c2, radius: 0.11, fill: white, stroke: 1.2pt + black)
-
-                // 4. Projected points (navy) and Observed points (red)
-                circle(proj1, radius: 0.085, fill: c-navy, stroke: none)
-                circle(proj2, radius: 0.085, fill: c-navy, stroke: none)
-                circle(obs1,  radius: 0.085, fill: c-red,  stroke: none)
-                circle(obs2,  radius: 0.085, fill: c-red,  stroke: none)
-
-                // 5. Reprojection error double-headed arrows
-                line(
-                  (-3.04, 0.57), (-2.85, 0.67),
-                  stroke: 1.0pt + c-red,
-                  mark: (start: ">", end: ">", fill: c-red, scale: 0.45)
-                )
-                line(
-                  (3.04, 0.57), (2.85, 0.67),
-                  stroke: 1.0pt + c-red,
-                  mark: (start: ">", end: ">", fill: c-red, scale: 0.45)
-                )
-
-                // 6. 3D Point X_j at the top
-                circle(x3d, radius: 0.17, fill: c-navy, stroke: 1.1pt + black)
-
-                // 7. Labels
-                content((0.35, 2.3), anchor: "west", text(weight: "bold", size: 11pt)[3D Point $X_j$])
-
-                content((-3.7, -0.7), anchor: "east", text(weight: "bold", size: 10.5pt)[Camera $P_1$])
-                content((3.8, -0.7),  anchor: "west", text(weight: "bold", size: 10.5pt)[Camera $P_2$])
-
-                content((-2.95, 0.98), text(weight: "bold", size: 9.5pt)[$bold(x_(1j))$])
-                content((2.95, 0.98),  text(weight: "bold", size: 9.5pt)[$bold(x_(2j))$])
-
-                content((-2.45, 0.48), anchor: "west", text(fill: c-red, weight: "bold", size: 9.5pt)[Error $e_(1j)$])
-                content((2.45, 0.48),  anchor: "east", text(fill: c-red, weight: "bold", size: 9.5pt)[Error $e_(2j)$])
-              })
-            )
-        + *Structure & optimization*:
-        #block(
-            width: 100%,
-            stroke: 2pt + palettes.light.def,
-            inset: 9pt,
-          )[
-            *1. Non-Linearity & Solvers* \
-            Projection $pi(dot)$ is non-linear; solved iteratively via Gauss-Newton or Levenberg-Marquardt.
-          ]
-          #block(
-            width: 100%,
-            stroke: 2pt + palettes.light.def,
-            inset: 9pt,
-          )[
-            *2. Exploiting Sparsity* \
-            Each 2D observation depends on only one camera $P_i$ and one 3D point $X_j$ $arrow$ sparse Jacobian.
-          ]
-          #block(
-            width: 100%,
-            stroke: 2pt + palettes.light.def,
-            inset: 9pt,
-          )[
-            *3. Schur Complement Trick* \
-            Eliminates 3D points algebraically first, solving a much smaller system for camera poses.
-          ]
+    In *Bundle Adjustment*, each step of Gauss-Newton or Levenberg-Marquardt solves the linear system $H Delta x = -b$, where $H = J^T J$ is a single global symmetric matrix of size $(6 N_"cam" + 3 N_"pts") times (6 N_"cam" + 3 N_"pts")$. 
     
-      #align(center)[
-        #cetz.canvas({
-          import cetz.draw: *
+    Because each 2D reprojection error $e_(i j)$ depends only on one camera $P_i$ and one 3D point $X_j$, $H$ exhibits a sparse *arrow-head block structure* partitioned into four submatrices:
 
-          let c-navy   = rgb("#16324f")
-          let c-blue   = rgb("#2b5b84")
-          let c-green  = rgb("#2e6f40")
-          let c-border = luma(120)
-          let c-cam-bg = rgb("#edf4fa")
-          let c-pts-bg = rgb("#eef7f1")
+    - *Camera Submatrix ($U$):* Located in the top-left corner, with total size $(6 N_"cam") times (6 N_"cam")$. It is block-diagonal with $N_"cam"$ independent $6 times 6$ blocks along the diagonal—each containing the extrinsic parameters of a single camera (3 for rotation and 3 for translation)—while all off-diagonal entries are zero (assuming intrinsics are fixed).
+    - *3D Points Submatrix ($V$):* Located in the bottom-right corner, with total size $(3 N_"pts") times (3 N_"pts")$. It is strictly block-diagonal with $N_"pts"$ independent $3 times 3$ blocks along the diagonal—each corresponding to the $(X, Y, Z)$ coordinates of a single 3D point—while all off-diagonal entries are zero because 3D points do not directly interact with one another.
+    - *Cross-Coupling Submatrices ($W$ and $W^T$):* Located in the top-right ($(6 N_"cam") times (3 N_"pts")$) and bottom-left ($(3 N_"pts") times (6 N_"cam")$) corners. These sparse off-diagonal blocks encode the visibility graph: a $6 times 3$ (or $3 times 6$) sub-block at position $(i, j)$ is non-zero only if 3D point $X_j$ is observed by camera $P_i$.
+    Because each reprojection error $e_(i j)$ depends on only one camera $P_i$ and one 3D point $X_j$.
+    
+    
+    $H = J^T J$ forms a sparse *arrow-head matrix*:
+      - *$U$ (Cameras):* Block-diagonal ($6 times 6$ blocks).
+      - *$V$ (3D Points):* Strictly block-diagonal ($3 times 3$ blocks), since points do not interact directly.
+      - *$W, W^T$:* Sparse off-diagonal blocks encoding point-camera visibility.
 
-          // Coordinate principali della matrice (quadrata, suddivisa asimmetricamente)
-          let x0 = -2.4
-          let x1 = -0.8   // Separatore tra Camere e Punti 3D
-          let x2 =  2.4
+      Because $V$ is block-diagonal, inverting it is fast ($O(N_"pts")$). Using the *Schur Complement*, we eliminate the 3D points first and solve a smaller system only for the cameras, reducing complexity from $O(N^3)$ to $O(N_"cam"^3)$.
 
-          let y0 =  2.0
-          let y1 =  0.4   // Separatore orizzontale (y0 - y1 == x1 - x0 = 1.6 -> blocco U quadrato!)
-          let y2 = -2.8   // (y1 - y2 == x2 - x1 = 3.2 -> blocco V quadrato!)
+      Since usually the number of camera is less than 100, the number of points is larger than the number of cameras, and the Schur complement trick is a key optimization in bundle adjustment.
 
-          // Titolo
-          content((0.0, 2.55), text(weight: "bold", size: 10.5pt, fill: c-navy)[
-            Sparse Hessian Matrix ($H = J^T J$)
-          ])
+=== Scale Ambiguity in Monocular SfM
+The SfM pipeline can reconstruct the 3D scene geometry and camera poses from a sequence of images, but it cannot determine the absolute scale of the scene. 
 
-          // 1. Blocco Top-Left: U - Cameras (Block Diagonal)
-          rect((x0, y1), (x1, y0), fill: c-cam-bg, stroke: 0.9pt + c-border)
-          content(((x0 + x1)/2, y1 + 0.8), align(center, text(weight: "bold", size: 8pt, fill: c-navy)[
-            Cameras $U$
-          ]))
+This is because:
+- A single moving camera provides bearing information, not absolute distance.
+- The resulting 3D reconstruction is geometrically accurate up to an unknown global scaling factor.
+- Determining absolute metric scale requires external sensors (e.g., IMU, GPS) or objects of known physical dimensions in the scene.
 
-          // 2. Blocco Top-Right: W (Sparse)
-          rect((x1, y1), (x2, y0), fill: white, stroke: 0.9pt + c-border)
-          content(((x1 + x2)/2, (y0 + y1)/2), text(fill: luma(70), size: 9.5pt)[
-            $W$ (Sparse)
-          ])
+#figure(
+  cetz.canvas({
+    import cetz.draw: *
 
-          // 3. Blocco Bottom-Left: W^T (Sparse)
-          rect((x0, y2), (x1, y1), fill: white, stroke: 0.9pt + c-border)
-          content(((x0 + x1)/2, (y1 + y2)/2), align(center, text(fill: luma(70), size: 9.5pt)[
-            $W^T$ \ (Sparse)
-          ]))
+    let c-blue = rgb("#4a77b5")
+    let c-gray = luma(140)
+    let c-dark = luma(50)
 
+    // Camera optical center C
+    let c = (-3.5, -1.2)
 
-          let step-p = (x2 - x1) / 8
-      
+    // Optical axis (dashed)
+    line(c, (4.8, 2.3), stroke: (paint: c-gray, thickness: 0.9pt, dash: "dashed"))
 
-          // 4. Blocco Bottom-Right: V - 3D Points (Strictly Block-Diagonal)
-          rect((x1, y2), (x2, y1), fill: c-pts-bg, stroke: 1.0pt + c-navy)
-          // Mini-blocchi 3x3 lungo la diagonale di V
+    // Image plane (skewed parallelogram)
+    let ip-bl = (-3.2, -1.75)
+    let ip-tl = (-3.2, -0.35)
+    let ip-tr = (-2.1, -0.95)
+    let ip-br = (-2.1, -2.35)
+    line(ip-bl, ip-tl, ip-tr, ip-br, close: true, fill: rgb(255, 255, 255, 200), stroke: 0.8pt + c-blue.lighten(30%))
 
-          content((x1 + 1.55, y2 + 1.55), align(center, text(weight: "bold", size: 9.5pt, fill: c-navy)[
-            3D Points $V$ \ (Block-Diagonal)
-          ]))
+    // Projected 2D square on image plane
+    let p-bl = (-2.85, -1.35)
+    let p-tl = (-2.85, -0.75)
+    let p-tr = (-2.40, -1.00)
+    let p-br = (-2.40, -1.60)
 
-          // Annotazioni dimensionali laterali (N_cam << N_pts)
-          line((x0 - 0.22, y0), (x0 - 0.22, y1), stroke: 0.7pt + luma(100), mark: (symbol: "|"))
-          content((x0 - 0.35, (y0 + y1)/2), anchor: "east", text(size: 8pt, fill: luma(80))[$N_"cam"$])
+    // Small Object (closer)
+    let s-bl = (-0.8, -0.45)
+    let s-tl = (-0.8,  0.45)
+    let s-tr = (-0.15, 0.10)
+    let s-br = (-0.15, -0.80)
 
-          line((x0 - 0.22, y1), (x0 - 0.22, y2), stroke: 0.7pt + luma(100), mark: (symbol: "|"))
-          content((x0 - 0.35, (y1 + y2)/2), anchor: "east", text(size: 8pt, fill: luma(80))[$N_"pts"$])
+    // Large Object, Unknown Scale (farther)
+    let l-bl = (2.6,  0.75)
+    let l-tl = (2.6,  2.55)
+    let l-tr = (3.85, 1.85)
+    let l-br = (3.85, 0.05)
 
-          // Bordo esterno nitido della matrice H
-          rect((x0, y2), (x2, y0), stroke: 1.1pt + c-navy)
+    // Projection rays from C through the small object to the large object
+    line(c, l-tl, stroke: 0.85pt + c-blue.lighten(25%), mark: (end: ">", fill: c-blue.lighten(25%), scale: 0.5))
+    line(c, l-br, stroke: 0.85pt + c-blue.lighten(25%), mark: (end: ">", fill: c-blue.lighten(25%), scale: 0.5))
+    line(c, l-tr, stroke: 0.7pt + c-blue.lighten(45%))
+    line(c, l-bl, stroke: 0.7pt + c-blue.lighten(45%))
 
-          // Didascalia finale sulla complessità
-          content((0.0, y2 - 0.45), text(weight: "bold", size: 9.5pt, fill: c-navy)[
-            $O((N_"cam" + N_"pts")^3) approx O(N^3) arrow O(N_"cam"^3)$ complexity reduction
-          ])
-        })
-      ]
+    // Draw rectangles (Image projection, Small Object, Large Object)
+    line(p-bl, p-tl, p-tr, p-br, close: true, stroke: 1.0pt + c-blue)
+    line(s-bl, s-tl, s-tr, s-br, close: true, fill: rgb(255, 255, 255, 160), stroke: 1.1pt + c-blue)
+    line(l-bl, l-tl, l-tr, l-br, close: true, fill: rgb(255, 255, 255, 160), stroke: 1.2pt + c-blue)
 
-        In *Bundle Adjustment*, each step of Gauss-Newton or Levenberg-Marquardt solves the linear system $H Delta x = -b$, where $H = J^T J$ is a single global symmetric matrix of size $(6 N_"cam" + 3 N_"pts") times (6 N_"cam" + 3 N_"pts")$. 
-        
-        Because each 2D reprojection error $e_(i j)$ depends only on one camera $P_i$ and one 3D point $X_j$, $H$ exhibits a sparse *arrow-head block structure* partitioned into four submatrices:
+    // Camera center circle & label
+    circle(c, radius: 0.09, fill: c-blue.lighten(40%), stroke: 1.0pt + c-blue)
+    content((-3.55, -1.55), text(weight: "bold", size: 10pt, fill: c-dark)[C])
 
-        - *Camera Submatrix ($U$):* Located in the top-left corner, with total size $(6 N_"cam") times (6 N_"cam")$. It is block-diagonal with $N_"cam"$ independent $6 times 6$ blocks along the diagonal—each containing the extrinsic parameters of a single camera (3 for rotation and 3 for translation)—while all off-diagonal entries are zero (assuming intrinsics are fixed).
-        - *3D Points Submatrix ($V$):* Located in the bottom-right corner, with total size $(3 N_"pts") times (3 N_"pts")$. It is strictly block-diagonal with $N_"pts"$ independent $3 times 3$ blocks along the diagonal—each corresponding to the $(X, Y, Z)$ coordinates of a single 3D point—while all off-diagonal entries are zero because 3D points do not directly interact with one another.
-        - *Cross-Coupling Submatrices ($W$ and $W^T$):* Located in the top-right ($(6 N_"cam") times (3 N_"pts")$) and bottom-left ($(3 N_"pts") times (6 N_"cam")$) corners. These sparse off-diagonal blocks encode the visibility graph: a $6 times 3$ (or $3 times 6$) sub-block at position $(i, j)$ is non-zero only if 3D point $X_j$ is observed by camera $P_i$.
-        Because each reprojection error $e_(i j)$ depends on only one camera $P_i$ and one 3D point $X_j$.
-        
-        
-        $H = J^T J$ forms a sparse *arrow-head matrix*:
-          - *$U$ (Cameras):* Block-diagonal ($6 times 6$ blocks).
-          - *$V$ (3D Points):* Strictly block-diagonal ($3 times 3$ blocks), since points do not interact directly.
-          - *$W, W^T$:* Sparse off-diagonal blocks encoding point-camera visibility.
+    // Distance arrows with "?"
+    line(
+      (-1.95, -1.75), (-0.15, -0.95),
+      stroke: 0.9pt + c-gray,
+      mark: (start: ">", end: ">", fill: c-gray, scale: 0.5)
+    )
+    content((-0.95, -1.62), text(size: 10pt, fill: c-dark)[?])
 
-          Because $V$ is block-diagonal, inverting it is fast ($O(N_"pts")$). Using the *Schur Complement*, we eliminate the 3D points first and solve a smaller system only for the cameras, reducing complexity from $O(N^3)$ to $O(N_"cam"^3)$.
+    line(
+      (-1.85, -2.15), (3.80, -0.10),
+      stroke: 0.9pt + c-gray,
+      mark: (start: ">", end: ">", fill: c-gray, scale: 0.5)
+    )
+    content((1.35, -1.35), text(size: 10pt, fill: c-dark)[?])
 
-          Since usually the number of camera is less than 100, the number of points is larger than the number of cameras, and the Schur complement trick is a key optimization in bundle adjustment.
+    // Object labels
+    content((-0.48, 0.82), align(center, text(size: 9pt, fill: c-dark)[
+      Small \ Object
+    ]))
+    content((3.22, 2.95), align(center, text(size: 9.5pt, fill: c-dark)[
+      Large Object, \ Unknown Scale
+    ]))
+  }),
+  caption: [Scale ambiguity in monocular reconstruction: a small nearby object and a large distant object produce the exact same 2D image projection.]
+)
