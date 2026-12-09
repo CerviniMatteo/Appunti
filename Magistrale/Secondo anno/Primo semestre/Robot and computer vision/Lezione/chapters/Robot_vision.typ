@@ -898,6 +898,7 @@ Stereoscopy is not the only way to perceive depth. We can also reconstruct a 3D 
   #text(size: 11pt, weight: "bold", fill: palettes.light.def)[Structure from Motion Algorithm]\
   #text(size: 10pt)[The goal of *SfM* is to reconstruct the 3D scene and estimate camera poses simultaneously from a sequence of images.]
   #v(0.35em)
+  - *Unknowns:* 3D coordinates of scene points and camera poses (position and orientation) for each frame.
   - *Optimization:* typically formulated as an offline, global problem.
   - *Output:* a dense 3D point cloud and detailed geometric models.
   - *Pipeline:*
