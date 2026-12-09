@@ -420,17 +420,17 @@ mat(
   frac(h u_(i,t),f);
   -frac(h v_(i,t),f)
 )
+= mat(
+  x_(i,t)^W;
+  y_(i,t)^W
+)
 $
 
 By combining the observations of the two points, we obtain the complete measurement vector:
 
 $
 bold(z)_t =
-mat(
-  frac(h u_(1,t),f);
-  -frac(h v_(1,t),f);
-  frac(h u_(2,t),f);
-  -frac(h v_(2,t),f)
+mat(delim: "[", x_(1,t)^W; y_(1,t)^W; x_(2,t)^W; y_(2,t)^W
 )
 $
 
