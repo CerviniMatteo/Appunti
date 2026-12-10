@@ -257,6 +257,24 @@ The position corresponds to the translation component, given by the last column:
   $
 ]
 
+Using the trigonometric identities for the sine and cosine of a sum, we can simplify the expressions for the updated position:
+#align(center)[
+  #set text(size: 1.1em)
+  $
+    mat(delim: "[", X_t; Y_t) = cases(
+      mat(delim: "[",
+        X_(t-1) + rho (sin(alpha_(t-1) + theta.alt) - sin(alpha_(t-1)));
+        Y_(t-1) + rho (cos(alpha_(t-1) + theta.alt) - cos(alpha_(t-1)))
+      ) & "if" theta.alt != 0,
+
+      mat(delim: "[",
+        X_(t-1) + s cos(alpha_(t-1));
+        Y_(t-1) - s sin(alpha_(t-1))
+      ) & "if" theta.alt = 0
+    )
+  $
+]
+
 Finally, the complete robot pose is represented by the homogeneous transformation:
 
 #align(center)[
@@ -595,7 +613,7 @@ The correction equations are derived from the standard Kalman filter equations, 
 The odometry provides the relative motion estimate $u_t$ which is used to predict the robot's new pose:
 
 $
-overline(mu)_t = g(mu_(t-1), u_t)
+overline(mu)_t = g(mu_(t-1), u_t) + epsilon_t
 $
 
 where where $epsilon_t$ is the state transition noise, assumed to be Gaussian with zero mean and covariance $R_t$:
