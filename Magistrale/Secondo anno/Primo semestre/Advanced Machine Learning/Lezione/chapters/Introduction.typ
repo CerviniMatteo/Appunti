@@ -109,7 +109,7 @@ $ K(x,y) = chevron.l f(x), f(y) chevron.r $
 
 Computing the kernel directly from its definition would require first evaluating $f(x)$ and $f(y)$ and then calculating their inner product, which can be expensive when $m$ is very large. The *kernel trick* consists of finding a function that computes this inner product directly from the original inputs, without explicitly constructing the high-dimensional representations.
 
-=== Example: The Polynomial Kernel
+#example[
 
 Consider two three-dimensional vectors:
 
@@ -158,7 +158,7 @@ More generally, the polynomial kernel of degree $d$ is
 $ K(x,y) = (chevron.l x,y chevron.r + c)^d $
 
 where $c$ is a constant.
-
+]
 == Four Approaches to the Same Task
 
 #figure(image("../images/1/6.png", width: 100%))

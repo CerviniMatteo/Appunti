@@ -418,7 +418,7 @@ Each convolution has a specific purpose:
   caption: [Bottleneck residual block: dimensionality reduction, spatial processing and dimensionality restoration.]
 )
 
-==== Why is it called a bottleneck?
+#example[
 
 Consider an input with 256 channels.
 
@@ -439,6 +439,7 @@ The central convolution therefore requires only a fraction of the original param
 The first and last $1 times 1$ convolutions introduce additional parameters, but the overall bottleneck structure remains substantially more efficient than directly applying a $3 times 3$ convolution at the full channel dimension.
 
 *The bottleneck does not reduce the final output dimensionality:* it temporarily compresses the representation and then restores its dimensions.
+]
 
 == Building a Deep ResNet
 
