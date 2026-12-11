@@ -203,7 +203,7 @@ Expanding the matrix products, we obtain the updated transformation matrix:
       mat(
         cos(alpha_(t-1) + theta.alt),
         sin(alpha_(t-1) + theta.alt),
-        X_t;
+        X_(t-1);
         -sin(alpha_(t-1) + theta.alt),
         cos(alpha_(t-1) + theta.alt),
         Y_t;
@@ -211,8 +211,8 @@ Expanding the matrix products, we obtain the updated transformation matrix:
       ) & "if" theta.alt != 0,
 
       mat(
-        cos(alpha_(t-1)), sin(alpha_(t-1)), X_t;
-        -sin(alpha_(t-1)), cos(alpha_(t-1)), Y_t;
+        cos(alpha_(t-1)), sin(alpha_(t-1)), X_(t-1);
+        -sin(alpha_(t-1)), cos(alpha_(t-1)), Y_(t-1);
         0, 0, 1
       ) & "if" theta.alt = 0
     )
@@ -361,18 +361,7 @@ $
 
 
 
-== Odometric Motion Model
-
-The odometric system provides the relative transformation between
-two consecutive robot poses:
-
-$
-bold(T)^(R_(t-1))_(R_t)
-$
-
-This transformation describes the robot displacement and rotation
-between two consecutive time instants, expressed in the previous
-robot reference frame.
+== State Transition Model
 
 The robot pose in the world reference frame is represented by:
 
@@ -385,36 +374,88 @@ mat(
 )
 $
 
+The odometric measurements provide the relative transformation
+between two consecutive robot poses:
+
+#align(center)[
+  #set text(size: 1.1em)
+  $
+    bold(T)^W_(R_t) = cases(
+      mat(
+        cos(alpha_(t-1) + theta.alt),
+        sin(alpha_(t-1) + theta.alt),
+        X_(t-1);
+        -sin(alpha_(t-1) + theta.alt),
+        cos(alpha_(t-1) + theta.alt),
+        Y_t;
+        0, 0, 1
+      ) & "if" theta.alt != 0,
+
+      mat(
+        cos(alpha_(t-1)), sin(alpha_(t-1)), X_(t-1);
+        -sin(alpha_(t-1)), cos(alpha_(t-1)), Y_(t-1);
+        0, 0, 1
+      ) & "if" theta.alt = 0
+    )
+  $
+]
+
+This transformation describes the robot displacement and rotation
+between two consecutive time instants, expressed in the previous
+robot reference frame.
+
 The updated robot pose in the world reference frame is obtained
-by composing the relative transformation with the previous pose:
+by composing the relative transformation with the previous pose.
+The resulting state transition equations are:
 
-$
-bold(T)^(W)_(R_t) =
-bold(T)^(W)_(R_(t-1))
-dot
-bold(T)^(R_(t-1))_(R_t)
-$
+#align(center)[
+  #set text(size: 1.1em)
+  $
+    mat(delim: "[", X_t; Y_t) = cases(
+      mat(delim: "[",
+        X_(t-1) + rho (sin(alpha_(t-1) + theta.alt) - sin(alpha_(t-1)));
+        Y_(t-1) + rho (cos(alpha_(t-1) + theta.alt) - cos(alpha_(t-1)))
+      ) & "if" theta.alt != 0,
 
-This transformation provides the odometric estimate of the robot
-pose at the current time.
+      mat(delim: "[",
+        X_(t-1) + s cos(alpha_(t-1));
+        Y_(t-1) - s sin(alpha_(t-1))
+      ) & "if" theta.alt = 0
+    )
+  $
+]
 
-Since odometry is a non-linear process, we can model the
-odometric motion model as a function *g* that maps the previous
-robot pose and the relative transformation to the current robot
-pose:
+From this we can extract the previous robot pose:
+$  bold(x)_(t-1) = mat(X_(t-1); Y_(t-1); alpha_(t-1)) $ 
+and the control input, which is the relative transformation between two consecutive robot poses:
+$  u_t = cases(
+      mat(delim: "[",
+        rho (sin(alpha_(t-1) + theta.alt) - sin(alpha_(t-1)));
+        rho (cos(alpha_(t-1) + theta.alt) - cos(alpha_(t-1)))
+      ) & "if" theta.alt != 0,
+
+      mat(delim: "[",
+        s cos(alpha_(t-1));
+        s sin(alpha_(t-1))
+      ) & "if" theta.alt = 0
+    ).
+  $
+
+Since the odometric motion model is non-linear, it can be represented
+by a function *g* that maps the previous robot pose and the relative
+transformation to the current robot pose:
 
 $
 bold(x)_t =
 g(
   bold(x)_(t-1),
-  bold(T)^(R_(t-1))_(R_t)
+  u_t
 )
 $
 
 where:
 - $bold(x)_(t-1)$ is the previous robot pose in the world reference frame, representing the system state at time $t-1$.
-- $bold(T)^(R_(t-1))_(R_t)$ is the relative transformation between two consecutive robot poses, representing the control input.
-
+- $u_t$ is the relative transformation between two consecutive robot poses, representing the control input at time $t$.
 
 == Camera Measurement Model
 
