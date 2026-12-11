@@ -18,24 +18,85 @@ Using this information, we can compute the distance traveled by the robot's cent
 $
   cases(
     d = s_"dx" (b/(s_"sx" - s_"dx")),
-    theta.alt = (s_"dx" - s_"sx") / b
+    theta.alt = (s_"sx" - s_"dx") / b
   )
 $
 
 The sign of $theta.alt$ determines the direction of rotation: a positive value corresponds to a counterclockwise rotation, while a negative value corresponds to a clockwise rotation.
 
-== Primitive Transformations
 
-The objective is to estimate the new robot pose at time $t$, given its previous pose at time $t-1$ and the motion measured by the wheels.
 
-The pose of the robot $(X_(t-1), Y_(t-1), alpha_(t-1))$ at time t−1, is described in form of a roto-translation matrix in homogeneous coordinates in the plane, with respect to the world reference frame.:
+== Elementary Transformations
+
+The objective is to estimate the new robot pose at time $t$, given its
+previous pose at time $t-1$ and the motion measured by the wheels.
+
+The robot reference frame is defined according to the following
+configuration:
+
+#figure(
+  image("robot.png"),
+  caption: "Robot configuration and reference frames",
+)
+
+In this configuration, the $y$-axis is aligned with the wheels' axis,
+while the $x$-axis is aligned with the forward direction of the robot.
+The angular displacement $theta.alt$ is defined according to the
+direction of rotation shown in the figure. In particular, a positive
+angular displacement corresponds to a clockwise rotation of the robot
+reference frame: the $x$-axis moves towards the right, i.e. in the
+direction opposite to the positive $y$-axis.
+
+The pose of the robot at time $t-1$, represented by
+$(X_(t-1), Y_(t-1), alpha_(t-1))$ with respect to the world reference
+frame, is expressed as a homogeneous roto-translation matrix:
 
 $
-  bold(T)^W_R_(t-1) =
-  mat(delim: "[", cos(alpha_(t-1)), sin(alpha_(t-1)), X_(t-1); 
-                  - sin(alpha_(t-1)), cos(alpha_(t-1)), Y_(t-1);
-                  0, 0, 1)
+  bold(T)^W_(R_(t-1)) =
+  mat(delim: "[",
+    cos(alpha_(t-1)), sin(alpha_(t-1)), X_(t-1);
+    -sin(alpha_(t-1)), cos(alpha_(t-1)), Y_(t-1);
+    0, 0, 1
+  )
 $
+
+The rotational component of this matrix corresponds to a rotation
+of $-alpha_(t-1)$ with respect to the standard counterclockwise
+rotation convention. This is consistent with the adopted reference
+frame, in which positive angular values correspond to clockwise
+rotations. Therefore, the rotation matrix uses the negative angle.
+
+The angular displacement is obtained from the wheel measurements as:
+
+$
+  theta.alt = (s_"sx" - s_"dx") / b
+$
+
+where $s_"sx"$ and $s_"dx"$ represent the distances travelled by the
+left and right wheels, respectively, and $b$ is the distance between
+the wheels.
+
+When the robot turns right, the left wheel travels a longer arc than
+the right wheel, hence $s_"sx" > s_"dx"$ and the computed angular
+displacement is positive. As illustrated in the figure, this
+corresponds to a clockwise rotation: the forward $x$-axis changes
+its orientation towards the right, opposite to the positive
+direction of the $y$-axis. Consequently, the corresponding rotation
+in the homogeneous transformation matrix is represented by the
+negative angle.
+
+Conversely, when the robot turns left, the right wheel travels a
+longer arc, hence $s_"dx" > s_"sx"$ and the computed angular
+displacement is negative. The resulting negative angular value
+automatically produces the opposite rotation when used with the
+same negative-angle convention in the rotation matrix.
+
+Therefore, the sign of the angular displacement obtained from the
+wheel measurements automatically determines the correct direction
+of rotation, without requiring any additional sign adjustment.
+This ensures that the homogeneous transformation consistently
+represents the robot orientation for both directions of rotation.
+
 
 === Translation in the Robot Reference Frame
 
@@ -83,7 +144,7 @@ $
   )
 $
 
-== Elementary Transformations
+== Odometry pose transformations
 
 The robot's motion can be described by combining three elementary transformations: a translation to the instantaneous center of rotation (CIR), a rotation around the CIR, and a translation back to the robot's reference frame.
 
