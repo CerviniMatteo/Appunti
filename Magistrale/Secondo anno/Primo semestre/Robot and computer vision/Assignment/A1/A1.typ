@@ -32,12 +32,12 @@ The objective is to estimate the new robot pose at time $t$, given its
 previous pose at time $t-1$ and the motion measured by the wheels.
 
 The robot reference frame is defined according to the following
-configuration:
+configuration in @robot_pose:
 
 #figure(
   image("robot.png"),
   caption: "Robot configuration and reference frames",
-)
+)<robot_pose>
 
 In this configuration, the $y$-axis is aligned with the wheels' axis,
 while the $x$-axis is aligned with the forward direction of the robot.
@@ -78,7 +78,7 @@ the wheels.
 
 When the robot turns right, the left wheel travels a longer arc than
 the right wheel, hence $s_"sx" > s_"dx"$ and the computed angular
-displacement is positive. As illustrated in the figure, this
+displacement is positive. As illustrated in @robot_pose, this
 corresponds to a clockwise rotation: the forward $x$-axis changes
 its orientation towards the right, opposite to the positive
 direction of the $y$-axis. Consequently, the corresponding rotation
@@ -212,9 +212,11 @@ Thus, the resulting relative transformation is:
   $
 ]
 
+
 === Computing the Robot Pose in the World Frame
 
-The updated robot pose is obtained by composing the relative transformation with the previous world pose:
+The updated robot pose is obtained by composing the relative
+transformation with the previous world pose:
 
 $
   bold(T)^W_(R_t) =
@@ -222,121 +224,179 @@ $
   bold(T)^(R_(t-1))_(R_t)
 $
 
-By substituting the corresponding transformations for rotational and straight motion, we obtain:
+==== Turning Motion
+
+When the robot is turning, the relative transformation describes
+a rotation around the instantaneous center of rotation. By
+substituting the corresponding transformations, we obtain:
 
 #align(center)[
   #set text(size: 1.1em)
   $
-    bold(T)^W_(R_t) = cases(
-      mat(delim: "[",
-        cos(alpha_(t-1)), sin(alpha_(t-1)), X_(t-1);
-        -sin(alpha_(t-1)), cos(alpha_(t-1)), Y_(t-1);
-        0, 0, 1
+    bold(T)^W_(R_t) =
+    mat(delim: "[",
+      cos(alpha_(t-1)), sin(alpha_(t-1)), X_(t-1);
+      -sin(alpha_(t-1)), cos(alpha_(t-1)), Y_(t-1);
+      0, 0, 1
+    )
+    mat(delim: "[",
+      cos(theta.alt), sin(theta.alt), rho sin(theta.alt);
+      -sin(theta.alt), cos(theta.alt), rho(cos(theta.alt)-1);
+      0, 0, 1
+    )
+  $
+]
+
+Expanding the matrix product, we obtain the updated transformation
+matrix:
+
+#align(center)[
+  #set text(size: 1.1em)
+  $
+    bold(T)^W_(R_t) =
+    mat(
+      cos(alpha_(t-1) + theta.alt),
+      sin(alpha_(t-1) + theta.alt),
+      X_t;
+      -sin(alpha_(t-1) + theta.alt),
+      cos(alpha_(t-1) + theta.alt),
+      Y_t;
+      0, 0, 1
+    )
+  $
+]
+
+The robot's updated orientation is therefore:
+
+#align(center)[
+  $
+    alpha_t = alpha_(t-1) + theta.alt
+  $
+]
+
+The updated position corresponds to the translation component,
+given by the last column of the resulting matrix:
+
+#align(center)[
+  #set text(size: 1.1em)
+  $
+    mat(delim: "[", X_t; Y_t) =
+    mat(delim: "[",
+      X_(t-1) + rho (
+        cos(alpha_(t-1)) sin(theta.alt)
+        + sin(alpha_(t-1)) (cos(theta.alt) - 1)
+      );
+      Y_(t-1) + rho (
+        -sin(alpha_(t-1)) sin(theta.alt)
+        + cos(alpha_(t-1)) (cos(theta.alt) - 1)
       )
-      mat(delim: "[",
-        cos(theta.alt), sin(theta.alt), rho sin(theta.alt);
-        -sin(theta.alt), cos(theta.alt), rho(cos(theta.alt)-1);
-        0, 0, 1
-      ) & "if" theta.alt != 0,
+    )
+  $
+]
 
-      mat(delim: "[",
-        cos(alpha_(t-1)), sin(alpha_(t-1)), X_(t-1);
-        -sin(alpha_(t-1)), cos(alpha_(t-1)), Y_(t-1);
-        0, 0, 1
+Using the trigonometric identities for the sine and cosine of a sum,
+we can simplify the expressions for the updated position:
+
+#align(center)[
+  #set text(size: 1.1em)
+  $
+    mat(delim: "[", X_t; Y_t) =
+    mat(delim: "[",
+      X_(t-1) + rho (
+        sin(alpha_(t-1) + theta.alt)
+        - sin(alpha_(t-1))
+      );
+      Y_(t-1) + rho (
+        cos(alpha_(t-1) + theta.alt)
+        - cos(alpha_(t-1))
       )
-      mat(delim: "[",
-        1, 0, s;
-        0, 1, 0;
-        0, 0, 1
-      ) & "if" theta.alt = 0
     )
   $
 ]
 
-where, in the case of straight motion, the distance traveled by the robot's center is $s = s_"dx" = s_"sx"$.
+==== Straight Motion
 
-Expanding the matrix products, we obtain the updated transformation matrix:
+When the robot moves in a straight line, there is no angular
+displacement, i.e. $theta.alt = 0$. The relative transformation
+therefore reduces to a pure translation along the robot's
+forward direction:
+
+$
+  bold(T)^(R_(t-1))_(R_t) =
+  mat(delim: "[",
+    1, 0, s;
+    0, 1, 0;
+    0, 0, 1
+  )
+$
+
+where the distance travelled by the robot's center is:
+
+$
+  s = s_"dx" = s_"sx"
+$
+
+By composing the relative transformation with the previous world
+pose, we obtain:
 
 #align(center)[
   #set text(size: 1.1em)
   $
-    bold(T)^W_(R_t) = cases(
-      mat(
-        cos(alpha_(t-1) + theta.alt),
-        sin(alpha_(t-1) + theta.alt),
-        X_(t-1);
-        -sin(alpha_(t-1) + theta.alt),
-        cos(alpha_(t-1) + theta.alt),
-        Y_t;
-        0, 0, 1
-      ) & "if" theta.alt != 0,
-
-      mat(
-        cos(alpha_(t-1)), sin(alpha_(t-1)), X_(t-1);
-        -sin(alpha_(t-1)), cos(alpha_(t-1)), Y_(t-1);
-        0, 0, 1
-      ) & "if" theta.alt = 0
+    bold(T)^W_(R_t) =
+    mat(delim: "[",
+      cos(alpha_(t-1)), sin(alpha_(t-1)), X_(t-1);
+      -sin(alpha_(t-1)), cos(alpha_(t-1)), Y_(t-1);
+      0, 0, 1
+    )
+    mat(delim: "[",
+      1, 0, s;
+      0, 1, 0;
+      0, 0, 1
     )
   $
 ]
 
-The robot's pose can now be extracted from the rotation and translation components of the resulting matrix.
-
-The orientation is given by:
-
-#align(center)[
-  $
-    alpha_t = cases(
-      alpha_(t-1) + theta.alt & "if" theta.alt != 0,
-      alpha_(t-1) & "if" theta.alt = 0
-    )
-  $
-]
-
-The position corresponds to the translation component, given by the last column:
+Expanding the matrix product, the updated transformation becomes:
 
 #align(center)[
   #set text(size: 1.1em)
   $
-    mat(delim: "[", X_t; Y_t) = cases(
-      mat(delim: "[",
-        X_(t-1) + rho (
-          cos(alpha_(t-1)) sin(theta.alt)
-          + sin(alpha_(t-1)) (cos(theta.alt) - 1)
-        );
-        Y_(t-1) + rho (
-          -sin(alpha_(t-1)) sin(theta.alt)
-          + cos(alpha_(t-1)) (cos(theta.alt) - 1)
-        )
-      ) & "if" theta.alt != 0,
-
-      mat(delim: "[",
-        X_(t-1) + s cos(alpha_(t-1));
-        Y_(t-1) - s sin(alpha_(t-1))
-      ) & "if" theta.alt = 0
+    bold(T)^W_(R_t) =
+    mat(
+      cos(alpha_(t-1)), sin(alpha_(t-1)),
+      X_(t-1) + s cos(alpha_(t-1));
+      -sin(alpha_(t-1)), cos(alpha_(t-1)),
+      Y_(t-1) - s sin(alpha_(t-1));
+      0, 0, 1
     )
   $
 ]
 
-Using the trigonometric identities for the sine and cosine of a sum, we can simplify the expressions for the updated position:
+Since there is no rotation, the robot orientation remains unchanged:
+
+#align(center)[
+  $
+    alpha_t = alpha_(t-1)
+  $
+]
+
+The updated position is given by the translation component:
+
 #align(center)[
   #set text(size: 1.1em)
   $
-    mat(delim: "[", X_t; Y_t) = cases(
-      mat(delim: "[",
-        X_(t-1) + rho (sin(alpha_(t-1) + theta.alt) - sin(alpha_(t-1)));
-        Y_(t-1) + rho (cos(alpha_(t-1) + theta.alt) - cos(alpha_(t-1)))
-      ) & "if" theta.alt != 0,
-
-      mat(delim: "[",
-        X_(t-1) + s cos(alpha_(t-1));
-        Y_(t-1) - s sin(alpha_(t-1))
-      ) & "if" theta.alt = 0
+    mat(delim: "[", X_t; Y_t) =
+    mat(delim: "[",
+      X_(t-1) + s cos(alpha_(t-1));
+      Y_(t-1) - s sin(alpha_(t-1))
     )
   $
 ]
 
-Finally, the complete robot pose is represented by the homogeneous transformation:
+=== Updated Robot Pose
+
+In both cases, the updated robot pose can be extracted from the
+resulting homogeneous transformation matrix. Its general form is:
 
 #align(center)[
   #set text(size: 1.2em)
@@ -345,7 +405,8 @@ Finally, the complete robot pose is represented by the homogeneous transformatio
     stroke: 0.8pt,
     radius: 3pt,
     $
-      bold(T)^W_(R_t) = mat(
+      bold(T)^W_(R_t) =
+      mat(
         cos(alpha_t), sin(alpha_t), X_t;
         -sin(alpha_t), cos(alpha_t), Y_t;
         0, 0, 1
@@ -353,7 +414,7 @@ Finally, the complete robot pose is represented by the homogeneous transformatio
     $
   )
 ]
-
+#pagebreak()
 = Parametric Extended Bayes Filtering
 
 To estimate the robot's pose over time, we can use a parametric approach based on the Kalman filter.
