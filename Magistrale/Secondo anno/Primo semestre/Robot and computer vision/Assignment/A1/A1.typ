@@ -483,101 +483,161 @@ $
 
 
 
+
 == State Transition Model
 
-The robot pose in the world reference frame is represented by:
+The robot pose in the world reference frame is represented by the
+state vector:
 
 $
-bold(x)_t =
-mat(
-  x_t;
-  y_t;
-  theta.alt_t
-)
+  bold(x)_t =
+  mat(
+    X_t;
+    Y_t;
+    alpha_t
+  )
 $
 
 The odometric measurements provide the relative transformation
-between two consecutive robot poses:
+between two consecutive robot poses. By composing this
+transformation with the previous robot pose, we can determine
+the updated robot pose in the world reference frame.
+
+=== Odometric control input
+
+The resulting state transition equations depend on the type of
+motion performed by the robot.
+
+==== Turning Motion
+
+When the robot is turning, the updated position is given by:
 
 #align(center)[
   #set text(size: 1.1em)
   $
-    bold(T)^W_(R_t) = cases(
-      mat(
-        cos(alpha_(t-1) + theta.alt),
-        sin(alpha_(t-1) + theta.alt),
-        X_(t-1);
-        -sin(alpha_(t-1) + theta.alt),
-        cos(alpha_(t-1) + theta.alt),
-        Y_t;
-        0, 0, 1
-      ) & "if" theta.alt != 0,
-
-      mat(
-        cos(alpha_(t-1)), sin(alpha_(t-1)), X_(t-1);
-        -sin(alpha_(t-1)), cos(alpha_(t-1)), Y_(t-1);
-        0, 0, 1
-      ) & "if" theta.alt = 0
+    mat(delim: "[", X_t; Y_t) =
+    mat(delim: "[",
+      X_(t-1) + rho (
+        sin(alpha_(t-1) + theta.alt)
+        - sin(alpha_(t-1))
+      );
+      Y_(t-1) + rho (
+        cos(alpha_(t-1) + theta.alt)
+        - cos(alpha_(t-1))
+      )
     )
   $
 ]
 
-This transformation describes the robot displacement and rotation
-between two consecutive time instants, expressed in the previous
-robot reference frame.
+The updated orientation is:
 
-The updated robot pose in the world reference frame is obtained
-by composing the relative transformation with the previous pose.
-The resulting state transition equations are:
+$
+  alpha_t = alpha_(t-1) + theta.alt
+$
+
+Therefore, the updated robot pose is:
+
+$
+  bold(x)_t =
+  mat(
+    X_t;
+    Y_t;
+    alpha_(t-1) + theta.alt
+  )
+$
+
+==== Straight Motion
+
+When the robot moves in a straight line, the angular displacement
+is zero and the distance travelled by the robot's center is
+$s = s_"dx" = s_"sx"$.
+
+The updated position is:
 
 #align(center)[
   #set text(size: 1.1em)
   $
-    mat(delim: "[", X_t; Y_t) = cases(
-      mat(delim: "[",
-        X_(t-1) + rho (sin(alpha_(t-1) + theta.alt) - sin(alpha_(t-1)));
-        Y_(t-1) + rho (cos(alpha_(t-1) + theta.alt) - cos(alpha_(t-1)))
-      ) & "if" theta.alt != 0,
-
-      mat(delim: "[",
-        X_(t-1) + s cos(alpha_(t-1));
-        Y_(t-1) - s sin(alpha_(t-1))
-      ) & "if" theta.alt = 0
+    mat(delim: "[", X_t; Y_t) =
+    mat(delim: "[",
+      X_(t-1) + s cos(alpha_(t-1));
+      Y_(t-1) - s sin(alpha_(t-1))
     )
   $
 ]
 
-From this we can extract the previous robot pose:
-$  bold(x)_(t-1) = mat(X_(t-1); Y_(t-1); alpha_(t-1)) $ 
-and the control input, which is the relative transformation between two consecutive robot poses:
-$  u_t = cases(
-      mat(delim: "[",
-        rho (sin(alpha_(t-1) + theta.alt) - sin(alpha_(t-1)));
-        rho (cos(alpha_(t-1) + theta.alt) - cos(alpha_(t-1)))
-      ) & "if" theta.alt != 0,
+Since there is no rotation, the robot orientation remains unchanged:
 
-      mat(delim: "[",
-        s cos(alpha_(t-1));
-        s sin(alpha_(t-1))
-      ) & "if" theta.alt = 0
+$
+  alpha_t = alpha_(t-1)
+$
+
+Therefore, the updated robot pose is:
+
+$
+  bold(x)_t =
+  mat(
+    X_(t-1) + s cos(alpha_(t-1));
+    Y_(t-1) - s sin(alpha_(t-1));
+    alpha_(t-1)
+  )
+$
+
+=== State Transition Function
+
+From the previous equations, we can identify the previous robot
+pose:
+
+$
+  bold(x)_(t-1) =
+  mat(
+    X_(t-1);
+    Y_(t-1);
+    alpha_(t-1)
+  )
+$
+
+The control input contains the relative motion parameters
+obtained from the odometric measurements:
+
+- For turning motion, the control input is represented by
+  $
+    u_t =
+    mat(
+      rho (sin(alpha_(t-1) + theta.alt) - sin(alpha_(t-1)));
+      rho (cos(alpha_(t-1) + theta.alt) - cos(alpha_(t-1)))
+    ).
+  $
+
+- For straight motion, the control input is represented by
+  $
+    u_t =
+    mat(
+      s cos(alpha_(t-1));
+      -s sin(alpha_(t-1))
     ).
   $
 
 Since the odometric motion model is non-linear, it can be represented
-by a function *g* that maps the previous robot pose and the relative
-transformation to the current robot pose:
+by a function *g* that maps the previous robot pose and the control
+input to the current robot pose:
 
 $
-bold(x)_t =
-g(
-  bold(x)_(t-1),
-  u_t
-)
+  bold(x)_t =
+  g(
+    bold(x)_(t-1),
+    u_t
+  )
 $
 
 where:
-- $bold(x)_(t-1)$ is the previous robot pose in the world reference frame, representing the system state at time $t-1$.
-- $u_t$ is the relative transformation between two consecutive robot poses, representing the control input at time $t$.
+
+- $bold(x)_(t-1)$ is the previous robot pose in the world reference
+  frame, representing the system state at time $t-1$.
+- $u_t$ contains the odometric motion parameters, representing the
+  control input at time $t$.
+- $g$ is the non-linear state transition function that predicts
+  the robot pose at time $t$.
+
 
 == Camera Measurement Model
 
@@ -638,8 +698,8 @@ in metric coordinates:
 $
 bold(z)_(i,t) =
 mat(
-  frac(h u_(i,t),f);
-  -frac(h v_(i,t),f)
+  (h u_(i,t))/f;
+  -(h v_(i,t))/f
 )
 =
 mat(
@@ -663,7 +723,6 @@ $
 
 These measurements provide information about the robot's
 position and orientation in the world reference frame.
-
 
 To compare the camera measurements with the odometric estimate,
 we need to predict the world coordinates of the two observed
@@ -689,7 +748,18 @@ quad
 P_2^R = mat(d;0;1)
 $
 
-Applying the robot-to-world transformation($T_R^W$) to the first point gives its
+The robot-to-world transformation is defined as:
+
+$
+T_R^W =
+mat(
+  cos(theta.alt_t), sin(theta.alt_t), x_t;
+  -sin(theta.alt_t), cos(theta.alt_t), y_t;
+  0, 0, 1
+)
+$
+
+Applying this transformation to the first point gives its
 expected world coordinates:
 
 $
@@ -723,7 +793,7 @@ T_R^W mat(d;0;1)
 =
 mat(
   x_t + d cos(theta.alt_t);
-  y_t + d sin(theta.alt_t);
+  y_t - d sin(theta.alt_t);
   1
 )
 $
@@ -737,13 +807,12 @@ mat(
   x_t;
   y_t;
   x_t + d cos(theta.alt_t);
-  y_t + d sin(theta.alt_t)
+  y_t - d sin(theta.alt_t)
 )
 $
 
 This function predicts the world coordinates of the two
 observed points based on the current robot pose estimate.
-
 == Belief Representation
 
 The robot state is represented probabilistically by a Gaussian belief:
