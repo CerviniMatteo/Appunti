@@ -848,7 +848,7 @@ $
 overline(mu)_t = g(mu_(t-1), u_t) + epsilon_t
 $
 
-where where $epsilon_t$ is the state transition noise, assumed to be Gaussian with zero mean and covariance $R_t$:
+where $epsilon_t$ is the state transition noise, assumed to be Gaussian with zero mean and covariance $R_t$:
 $ epsilon_t approx N(0, R_t) $
 
 === Correction step
