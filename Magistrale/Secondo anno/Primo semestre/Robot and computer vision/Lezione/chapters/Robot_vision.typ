@@ -2045,4 +2045,314 @@ Modern autonomous navigation builds directly upon the convergence of geometric v
   SLAM is fundamentally tailored for active navigation: while online SLAM formulations enable step-by-step real-time tracking and local reconstruction, the majority of modern autonomous systems rely on *Graph SLAM* to ensure long-term global consistency. In practice, hybrid architectures often combine a fast *online* front-end for immediate pose estimation and initial tracking with an *offline* (or background) global optimization backend to refine the entire trajectory and eliminate accumulated drift.
 ]
 
-== Graph SLAM
+== Observer localization
+Observer localization is the process of determining the position and orientation of a robot or camera in a known environment. It is a fundamental problem in robotics and computer vision, as it allows the observer to understand its location relative to the surrounding world.
+
+
+=== The intrinsic reference frame of a curve in 3D
+
+A curve in three-dimensional space does not generally follow a straight path or remain confined to a single plane. As we move along it, its direction changes and, in general, the plane in which it bends also changes.
+
+To describe this local geometric behaviour, we introduce the *intrinsic reference frame*, a coordinate system that moves along the curve and adapts to its geometry.
+
+Unlike a fixed Cartesian reference frame, this local frame is defined directly by the curve itself. It allows us to describe its direction, bending and twisting at every point, independently of the particular coordinate system used to represent it.
+
+#definition[Osculating Circle][
+Before defining the intrinsic reference frame, we first consider how a curve behaves locally around a point.
+
+At any point $P$ of a sufficiently smooth curve with non-zero curvature, the *osculating circle* is the circle that best approximates the curve locally.
+
+It is characterized by three properties:
+
+- *Position:* it passes through the point $P$.
+- *Tangency:* it shares the same tangent line as the curve at $P$.
+- *Curvature:* it has the same curvature as the curve at $P$.
+
+#figure(
+  cetz.canvas(length: 1.1cm, {
+    import cetz.draw: *
+
+    // 1. Curva C (apertura verso l'alto, tangente al cerchio in P(0,0))
+    // Con raggio r = 1.5, il cerchio osculatore ha equazione approssimata y = x^2 / 3
+    bezier(
+      (-1.9, 1.7),
+      (-0.35, 0),
+      (-0.85, 0),
+      (-1.3, 0.55),
+      stroke: (paint: black, thickness: 1pt)
+    )
+    bezier(
+      (0, 0),
+      (2.2, 0.85),
+      (0.7, 0),
+      (1.4, 0.35),
+      stroke: (paint: black, thickness: 1pt)
+    )
+
+    // 2. Cerchio osculatore (sopra la curva, centro in (0, 1.5), raggio 1.5)
+    circle(
+      (0, 1.5),
+      radius: 1.5,
+      stroke: (paint: rgb("#1D4ED8"), thickness: 1pt)
+    )
+
+    // 3. Retta tangente orizzontale in P
+    line(
+      (-1.4, 0),
+      (1.4, 0),
+      stroke: (paint: rgb("#3B82F6"), thickness: 0.9pt)
+    )
+
+    // 4. Simbolo dell'angolo retto in P
+    rect(
+      (0, 0),
+      (0.18, 0.18),
+      stroke: (paint: rgb("#DC2626"), thickness: 0.8pt)
+    )
+
+    // 5. Vettore raggio r dal punto P al centro di curvatura
+    line(
+      (0, 0),
+      (0, 1.44),
+      stroke: (paint: rgb("#DC2626"), thickness: 1.1pt),
+      mark: (end: ">", fill: rgb("#DC2626"), scale: 0.8)
+    )
+
+    // 6. Punti P (nero) e centro (rosso)
+    circle((0, 0), radius: 0.045, fill: black)
+    circle((0, 1.5), radius: 0.045, fill: rgb("#DC2626"))
+
+    // 7. Etichette
+    content((-2.1, 1.6), [$C$])
+    content((-0, -0.25), [$P$])
+    content((0.28, 0.78), text(fill: rgb("#DC2626"))[$r$])
+  }),
+  caption: [Curve $C$ and its osculating circle at point $P$, showing the tangent line, radius of curvature $r$, and center of curvature.],
+)
+
+The centre of the osculating circle is called the *centre of curvature*, while its radius $R$ is called the *radius of curvature*.
+]
+
+#block(
+  breakable: true,
+  fill: palettes.light.def.transparentize(90%),
+  stroke: (left: 2.5pt + palettes.light.def),
+  inset: 12pt,
+)[
+The centre lies along the principal normal direction, at a distance $R$ from the point $P$. The osculating circle is contained in the *osculating plane*, which describes the local plane in which the curve bends.
+
+
+The osculating circle therefore provides a local circular approximation of the curve. Its radius describes how sharply the curve bends: a small radius corresponds to a sharp bend, whereas a large radius corresponds to a smoother trajectory.
+
+This geometric construction provides the basis for defining the local directions of the intrinsic reference frame.
+]
+
+Having introduced the osculating circle, we can now define a reference frame that follows the geometry of the curve.
+
+
+#definition[Intrinsic Reference Frame (Frenet–Serret Frame)][
+The *intrinsic reference frame*, also known as the *Frenet–Serret frame* or *TNB frame*, is a local moving orthonormal coordinate system attached to a regular curve in three-dimensional space.
+
+Let a spatial curve be parametrized by its position vector:
+
+$
+bold(r)(t) =
+mat(
+  x(t);
+  y(t);
+  z(t)
+)
+$
+
+where $t$ is a parameter that identifies each point along the curve, and $bold(r)(t)$ is the position vector of the corresponding point with respect to the chosen coordinate origin.
+
+As the parameter $t$ varies, the position vector describes the curve in three-dimensional space. Its derivative $bold(r)'(t)$ is tangent to the curve and describes how the position vector changes with respect to $t$. Its magnitude represents the rate at which the curve is traversed.
+
+To describe the geometry of the curve independently of the parameterization, we introduce the *arc length* $s$, which measures the distance travelled along the curve from a reference point. It is defined by:
+
+$
+s(t) = integral_0^t norm(bold(r)'(u)) dif u
+$
+
+The quantity $bold(r)'(u)$ is the derivative of the position vector with respect to the parameter $u$, while $norm(bold(r)'(u))$ represents the corresponding rate of change of position. Integrating this quantity from $0$ to $t$ gives the accumulated arc length along the curve, from the reference point $bold(r)(0)$ to the current point $bold(r)(t)$.
+
+This change of parameter is valid because the curve is regular, meaning that its derivative never vanishes:
+
+$
+bold(r)'(t) eq.not bold(0)
+$
+
+Using arc length as parameter allows us to describe how the frame changes with respect to the actual distance travelled along the curve, rather than with respect to an arbitrary parameter.
+]
+
+At a regular point $P$ with non-zero curvature, the *intrinsic reference frame* is formed by three mutually perpendicular unit vectors.
+
+#definition[The Three Unit Basis Vectors][
+The three vectors are obtained from the local geometry of the curve and the osculating circle:
+
+- *Unit Tangent Vector ($bold(T)$):* points along the tangent line to the curve in the direction of motion. It describes the instantaneous direction of the curve.
+
+  $
+  bold(T)(s) =
+  (dif bold(r)) / (dif s)
+  =
+  (bold(r)'(t)) / norm(bold(r)'(t))
+  $
+
+- *Principal Unit Normal Vector ($bold(N)$):* points towards the centre of curvature of the osculating circle. It indicates the direction in which the curve is bending.
+
+  $
+  bold(N)(s) =
+  frac(
+    bold(T)'(s),
+    norm(bold(T)'(s))
+  )
+  $
+
+- *Unit Binormal Vector ($bold(B)$):* is perpendicular to both the tangent and principal normal vectors. It completes the right-handed orthonormal reference frame.
+
+  $
+  bold(B)(s) = bold(T)(s) times bold(N)(s)
+  $
+
+The three vectors form an orthonormal basis:
+
+$
+bold(T) dot bold(N) = 0
+quad
+bold(T) dot bold(B) = 0
+quad
+bold(N) dot bold(B) = 0
+$
+
+$
+norm(bold(T)) = norm(bold(N)) = norm(bold(B)) = 1
+$
+
+Together, these vectors define three local coordinate directions:
+
+- $bold(T)$ describes the direction in which we move along the curve.
+- $bold(N)$ describes the direction towards which the curve bends.
+- $bold(B)$ describes the direction perpendicular to the plane containing the local bend.
+
+Consequently, any local direction can be expressed as a combination of these three basis vectors. Since the frame moves along the curve, it provides a natural way to describe the changing orientation of the curve at each point.
+]
+
+The three basis vectors also define three mutually perpendicular planes passing through the point $P$.
+
+#definition[Local Planes Defined by the Frame][
+
+These planes provide different geometric perspectives on the curve:
+
+- *Osculating Plane:* spanned by $bold(T)$ and $bold(N)$. It contains the osculating circle and describes the local plane in which the curve bends.
+
+- *Normal Plane:* spanned by $bold(N)$ and $bold(B)$. It is perpendicular to the tangent vector $bold(T)$.
+
+- *Rectifying Plane:* spanned by $bold(T)$ and $bold(B)$. It is perpendicular to the principal normal vector $bold(N)$.
+
+The osculating plane is particularly important because it contains the local circular approximation of the curve. As we move along a spatial curve, this plane may change its orientation, revealing how the curve twists in three-dimensional space.
+]
+
+The intrinsic reference frame is not fixed: as the point $P$ moves along the curve, its three basis vectors continuously change their orientation.
+
+To describe this evolution, we introduce two scalar quantities: *curvature* and *torsion*. Together, they characterize the local bending and twisting behaviour of a sufficiently smooth spatial curve.
+
+#definition[Curvature ($kappa$)][
+Curvature measures how rapidly the direction of the tangent vector changes along the curve. It is defined as the magnitude of the derivative of the unit tangent vector with respect to arc length:
+
+$
+kappa(s) =
+norm(
+  (dif bold(T)(s)) / (dif s)
+)
+$
+
+Equivalently, it represents the reciprocal of the radius of the osculating circle:
+
+$
+kappa = 1 / R
+$
+
+A high curvature corresponds to a sharp bend and a small radius of curvature, whereas a low curvature corresponds to a smoother bend and a larger radius.
+
+For a general parametrization $bold(r)(t)$, curvature can also be computed as:
+
+$
+kappa(t) =
+
+  norm(bold(r)'(t) times bold(r)''(t))/
+  norm(bold(r)'(t))^3
+$
+
+For a straight line, the curvature is zero and the radius of curvature tends to infinity.
+
+Geometrically, curvature describes how quickly the tangent vector rotates towards the principal normal direction as we move along the curve. It therefore determines how the curve bends within its osculating plane.
+]
+
+#definition[Torsion ($tau$)][
+
+While curvature describes how the curve bends, it does not completely describe its three-dimensional shape. In fact, a curve can also change the orientation of its osculating plane as it progresses through space.
+
+*Torsion* measures how rapidly the osculating plane rotates around the tangent vector as the point moves along the curve.
+
+In other words, it describes how the curve twists out of its current osculating plane, measuring its deviation from planar behaviour.
+
+It can be expressed through the variation of the binormal vector:
+
+$
+tau(s) =
+- (dif bold(B)(s)) / (dif s) dot bold(N)(s)
+$
+
+A zero torsion indicates that the osculating plane does not rotate along the curve, meaning that the curve is planar. A non-zero torsion indicates that the curve twists in three-dimensional space.
+]
+
+Therefore, *curvature* and *torsion* describe two complementary aspects of a curve: 
+- Curvature determines how much it bends, 
+- While torsion determines how much it twists.
+
+#definition[Frenet–Serret Formulas][
+The previous quantities can be combined to describe the complete evolution of the intrinsic reference frame.
+
+
+The *Frenet–Serret formulas* express the derivatives of the three basis vectors with respect to arc length:
+
+$
+(dif bold(T)) / (dif s) = kappa bold(N)
+$
+]
+#block(
+  breakable: true,
+  fill: palettes.light.def.transparentize(90%),
+  stroke: (left: 2.5pt + palettes.light.def),
+  inset: 12pt,
+)[
+$
+(dif bold(N)) / (dif s) =
+-kappa bold(T) + tau bold(B)
+$
+
+$
+(dif bold(B)) / (dif s) = -tau bold(N)
+$
+
+These equations describe how the intrinsic reference frame rotates as it moves along the curve:
+
+- Curvature controls the rotation of the tangent and principal normal vectors within the osculating plane.
+- Torsion controls the rotation of the osculating plane around the tangent vector.
+
+The Frenet–Serret formulas therefore provide a complete local description of the orientation changes of the frame along a regular curve with non-zero curvature.
+]
+
+The intrinsic reference frame provides a natural way to describe the geometry of a spatial curve without relying on a fixed global coordinate system.
+
+By expressing directions and geometric quantities relative to the moving frame, we can analyse the local orientation, bending and twisting of a curve.
+
+This representation is particularly useful in differential geometry, computer graphics, trajectory generation and robotics. 
+#example[In robotics, it can be used to describe the orientation of a robot moving along a spatial path, while curvature and torsion provide information about the geometric characteristics of that path.
+]
+#remark[
+In summary, the *Frenet–Serret frame* allows us to describe not only where a curve is located, but also how it is oriented, how it bends and how it twists as we move along it.
+]
+
+== Velocity model
