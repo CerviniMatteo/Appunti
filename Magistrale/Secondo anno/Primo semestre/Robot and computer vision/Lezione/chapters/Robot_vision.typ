@@ -61,11 +61,11 @@ The ICP algorithm aims to find the rigid transformation, consisting of a rotatio
 
 At each iteration, the algorithm performs two main operations:
 
-==== 1. Nearest-neighbor correspondences
+==== Nearest-neighbor correspondences
 
 For each point $x_i$ in the moving curve $X$, find its closest point $y_i$ in the reference curve $Y$, according to the Euclidean distance.
 
-==== 2. Rotation and translation estimation
+==== Rotation and translation estimation
 
 Once the correspondences have been established, estimate the optimal rotation $R$ and translation $t$ that minimize the sum of squared distances between corresponding points.
 
@@ -2045,7 +2045,7 @@ Modern autonomous navigation builds directly upon the convergence of geometric v
   SLAM is fundamentally tailored for active navigation: while online SLAM formulations enable step-by-step real-time tracking and local reconstruction, the majority of modern autonomous systems rely on *Graph SLAM* to ensure long-term global consistency. In practice, hybrid architectures often combine a fast *online* front-end for immediate pose estimation and initial tracking with an *offline* (or background) global optimization backend to refine the entire trajectory and eliminate accumulated drift.
 ]
 
-== Observer localization
+== Introduction to Observer localization
 Observer localization is the process of determining the position and orientation of a robot or camera in a known environment. It is a fundamental problem in robotics and computer vision, as it allows the observer to understand its location relative to the surrounding world.
 
 
@@ -2355,4 +2355,646 @@ This representation is particularly useful in differential geometry, computer gr
 In summary, the *Frenet–Serret frame* allows us to describe not only where a curve is located, but also how it is oriented, how it bends and how it twists as we move along it.
 ]
 
-== Velocity model
+
+=== Introduction to Robot Motion Models and Kinematic Configuration
+
+Robot motion models describe how a robot's state changes as a
+consequence of control actions. They represent the *state transition
+probability*:
+
+$
+p(bold(x)_t | bold(u)_t, bold(x)_(t-1))
+$
+
+This probability distribution plays a fundamental role in the
+*prediction step* of the Bayes filter, as it describes the possible
+states the robot may reach after executing a control action.
+
+Unlike deterministic kinematics, probabilistic robotics accounts
+for uncertainty in the outcome of motion. Such uncertainty may
+arise from:
+- Control noise and inaccuracies in the robot's actuators.
+- Unmodeled external effects and environmental interactions.
+- Imperfections in the motion model itself.
+
+Consequently, instead of predicting a single resulting state,
+the motion model describes a probability distribution over
+the possible resulting states.
+
+The models considered in this section focus on mobile robots
+operating in planar environments. Although more sophisticated
+models, such as robot dynamics, are possible, probabilistic
+kinematics has proven particularly effective in practical
+mobile robotics applications.
+
+#note[An important observation is that accurately characterizing
+every source of uncertainty is not always necessary. In practice,
+overestimating uncertainty can improve robustness against
+unmodeled effects and violations of the Markov assumptions.]
+
+
+==== Robot Pose
+
+Kinematics describes how control actions affect the configuration
+of a robot.
+
+A rigid body in three-dimensional space can be described by
+six variables:
+- Three Cartesian coordinates: $x, y, z$.
+- Three orientation angles: roll, pitch and yaw.
+
+For mobile robots operating in a planar environment, the
+configuration can be simplified to three variables, collectively
+called the *pose*:
+
+$
+bold(x) =
+mat(
+  x;
+  y;
+  theta
+)
+$
+
+where:
+- $x, y$ represent the robot's position in the global coordinate
+  system.
+- $theta$ represents its angular orientation.
+
+The orientation is also referred to as *bearing* or *heading
+direction*.
+
+The heading angle is measured counterclockwise from the
+positive global $x$-axis:
+- $theta = 0$: the robot points along the positive $x$-axis.
+- $theta = pi/2$: the robot points along the positive $y$-axis.
+
+#figure(
+  cetz.canvas(length: 1cm, {
+    import cetz.draw: *
+
+    // Coordinate del robot e angolo di heading
+    let rx = 2.6
+    let ry = 2.1
+    let r = 0.65
+    let theta_ang = 120deg
+
+    // 1. Sistema di riferimento globale (assi x e y)
+    line((0, 0), (5.5, 0), stroke: 0.9pt + black, mark: (end: ">", fill: black))
+    line((0, 0), (0, 3.6), stroke: 0.9pt + black, mark: (end: ">", fill: black))
+    
+    // Origine
+    circle((0, 0), radius: 0.05, fill: black)
+    content((0, -0.3), [$chevron.l 0, 0 chevron.r$])
+    content((5.7, 0), [$x$])
+    content((0, 3.8), [$y$])
+
+    // 2. Proiezioni tratteggiate sugli assi x e y
+    line((rx, 0), (rx, ry), stroke: (paint: gray, thickness: 0.8pt, dash: "dashed"))
+    line((0, ry), (rx, ry), stroke: (paint: gray, thickness: 0.8pt, dash: "dashed"))
+    content((rx, -0.3), [$x$])
+    content((-0.3, ry), [$y$])
+
+    // 3. Corpo del robot (cerchio spesso) e segmento interno di heading
+    circle((rx, ry), radius: r, stroke: 2.5pt + rgb("#7A4E9D"), fill: rgb("#C9B6E4").transparentize(65%))
+    line(
+      (rx, ry),
+      (rx + r * calc.cos(theta_ang), ry + r * calc.sin(theta_ang)),
+      stroke: 1.8pt + rgb("#7A4E9D")
+    )
+
+    // 4. Linea di estensione fino all'asse x per mostrare l'angolo theta
+    // Intersezione della retta passante per (rx, ry) con inclinazione theta sull'asse y = 0
+    let ix = rx - ry / calc.tan(theta_ang)
+    line((rx, ry), (ix, 0), stroke: 0.8pt + rgb("#40916C"))
+
+    // Arco dell'angolo theta sull'asse x
+    arc(
+      (ix+0.75, 0),
+      start: 0deg,
+      stop: theta_ang,
+      radius: 0.75,
+      stroke: 0.9pt + rgb("#40916C")
+    )
+    content((ix + 0.2, 0.35), [$ theta $])
+
+    // 5. Puntatore alla posizione (x, y) del centro del robot
+    circle((rx, ry), radius: 0.05, fill: black)
+    line((rx + 1.1, ry), (rx + 0.1, ry), stroke: 0.8pt + black, mark: (end: ">"))
+    content((rx + 1.65, ry), [$chevron.l x, y chevron.r$])
+  }),
+  caption: [Robot pose in a global coordinate system. The position is described by $chevron.l x, y chevron.r$, while $theta$ determines the heading direction.]
+)
+
+==== Location
+
+A *location* describes the position of an object without considering
+its orientation.
+
+It is therefore represented by a two-dimensional vector:
+
+$
+bold(l) =
+mat(
+  x;
+  y
+)
+$
+
+The distinction between pose and location is important when
+describing the robot and its environment:
+- *Pose*: position and orientation of the robot.
+- *Location*: position of an object, without orientation.
+
+The pose of the robot and the locations of objects in the
+environment can jointly constitute the kinematic state
+$bold(x)_t$ of the robot-environment system.
+
+=== Probabilistic Kinematics
+
+The probabilistic kinematic model, also called the *motion model*,
+describes the uncertainty associated with the robot's movement.
+
+It is represented by the conditional probability distribution:
+
+$
+p(bold(x)_t | bold(u)_t, bold(x)_(t-1))
+$
+
+where:
+- $bold(x)_(t-1)$ is the previous robot pose.
+- $bold(u)_t$ is the control action.
+- $bold(x)_t$ is the resulting robot pose.
+
+The model describes the probability of reaching a particular
+pose after executing a control action from a known initial pose.
+
+Unlike a deterministic motion model, which predicts a single
+resulting pose, a probabilistic model accounts for the fact that
+the actual movement may differ from the expected one.
+
+#figure(
+  cetz.canvas(length: 1cm, {
+    import cetz.draw: *
+
+    // Initial pose
+    circle((0, 0), radius: 0.12,
+      fill: rgb("#7A4E9D"),
+      stroke: 0.8pt + rgb("#7A4E9D")
+    )
+    line((0, 0), (0.9, 0),
+      stroke: 1.2pt + rgb("#7A4E9D"),
+      mark: (end: ">")
+    )
+    content((-0.1, -0.45), [$bold(x)_(t-1)$])
+
+    // Expected trajectory
+    line((0.9, 0), (4.0, 0),
+      stroke: 1.2pt + rgb("#40916C"),
+      dash: "dashed",
+      mark: (end: ">")
+    )
+    content((2.3, 0.3), [$bold(u)_t$])
+
+    // Possible resulting positions
+    for p in (
+      (3.5, 0.15),
+      (3.8, 0.55),
+      (4.1, 0.2),
+      (3.9, -0.4),
+      (4.35, -0.1),
+      (3.55, -0.55),
+      (4.5, 0.55),
+      (4.7, -0.35),
+      (3.3, 0.45),
+    ) {
+      circle(p, radius: 0.055,
+        fill: rgb("#C9B6E4"),
+        stroke: none
+      )
+    }
+
+    // Most likely resulting pose
+    circle((4.0, 0), radius: 0.13,
+      fill: rgb("#7A4E9D"),
+      stroke: 0.8pt + rgb("#7A4E9D")
+    )
+    line((4.0, 0), (4.8, 0.15),
+      stroke: 1.2pt + rgb("#7A4E9D"),
+      mark: (end: ">")
+    )
+    content((4.5, -0.65), [$bold(x)_t$])
+
+    // Uncertainty indication
+    circle((4.0, 0), radius: 0.85,
+      stroke: 0.8pt + rgb("#7A4E9D").transparentize(25%),
+      fill: none,
+      dash: "dashed"
+    )
+  }),
+  caption: [Illustration of a probabilistic motion model. A control
+  action produces a distribution of possible resulting poses
+  rather than a single deterministic outcome.]
+)
+
+The probability distribution is influenced by the type of motion
+and the uncertainty associated with the control action.
+
+For example, when a robot moves forward, uncertainty may affect
+both:
+- *Translation*: the actual distance travelled may differ from
+  the expected distance.
+- *Rotation*: the robot may experience an unintended change
+  in its heading direction.
+
+More complicated movements generally produce more uncertainty
+in the resulting pose.
+
+=== Motion Model Approaches
+
+This chapter introduces two complementary probabilistic motion
+models, depending on the available motion information.
+
+#table(
+  columns: (auto, auto, auto),
+  align: left,
+  stroke: none,
+  table.hline(stroke: 1.5pt + palettes.light.def),
+  table.header(
+    [*Model*],
+    [*Velocity Motion Model*],
+    [*Odometry Motion Model*],
+  ),
+   table.hline(stroke: 1.5pt + palettes.light.def),
+  [Input information],
+  [Velocity commands sent to the motors.],
+  [Measured displacement and rotation.],
+  [Motion information],
+  [Translational and rotational velocities.],
+  [Distance travelled and angle turned.],
+  [Typical application],
+  [Probabilistic motion planning.],
+  [Robot state estimation.],
+   table.hline(stroke: 1.5pt + palettes.light.def)
+)
+
+Velocity models describe the effects of commands sent to the
+robot's actuators. They are useful for predicting motion before
+it takes place, for example during collision avoidance.
+
+Odometry models use measurements obtained from the robot's
+movement, typically through wheel encoders. They are generally
+more accurate because they rely on measured wheel motion rather
+than assuming that the robot perfectly executes velocity commands.
+
+However, odometry measurements are only available after the
+motion has been executed.
+
+Therefore:
+- *Velocity models* are primarily used for motion prediction
+  and probabilistic planning.
+- *Odometry models* are primarily used for state estimation.
+
+Both approaches incorporate uncertainty into the motion
+description, allowing probabilistic filtering algorithms to
+account for deviations between expected and actual robot motion.
+
+== Velocity Motion Model
+
+The velocity motion model assumes that we can control a robot through two velocities, a rotational and a translational velocity. 
+#note[Many commercial robots offer control interfaces where the programmer specifies velocities. Drive trains commonly controlled in this way include differential drives, Acker
+man drives, and synchro-drives.] 
+
+Drive systems not covered by our model are those without non-holonomic constraints, such as robots equipped with Mecanum wheels or legged robots.
+
+#definition[Non-Holonomic Constraint][
+A *non-holonomic constraint* is a restriction on the motion of a system that cannot be expressed solely in terms of the system's configuration variables. In other words, it is a constraint that depends on the system's velocities and cannot be integrated into a constraint on the configuration space.
+]
+
+We will denote the translational velocity at time t by $v_t$, and the rotational velocity by $omega_t$.
+
+ Hence, we have:
+ $  
+   u_t = mat(v_t; omega_t)
+ $
+
+=== Closed-Form Calculation
+
+The *velocity motion model* computes the probability of reaching
+a hypothesized successor pose after executing a velocity command
+for a fixed time interval $Delta t$.
+
+The conditional probability is:
+
+$
+p(bold(x)_t | bold(u)_t, bold(x)_(t-1))
+$
+
+The model takes as input:
+- Initial robot pose:
+  $
+  bold(x)_(t-1) = mat(x; y; theta)
+  $
+- Velocity control:
+  $
+  bold(u)_t = mat(v; omega)
+  $
+- Hypothesized successor pose:
+  $
+  bold(x)_t = mat(x'; y'; theta')
+  $
+- Control duration: $Delta t$.
+
+Its output is the probability of reaching the hypothesized
+successor pose after executing the specified control.
+
+==== Motion Error Parameters
+
+The model first computes the motion that would result from
+an ideal, error-free execution of the velocity command.
+The corresponding ideal translational and rotational velocities
+are denoted by:
+
+$
+hat(v), quad hat(omega)
+$
+
+The actual motion may differ from this ideal prediction due
+to translational and rotational errors.
+
+These errors are characterized by six robot-specific parameters:
+
+$
+alpha_1, alpha_2, ..., alpha_6
+$
+
+The parameters determine the amount of uncertainty associated
+with the motion components and are used to calculate the
+variances of the corresponding error variables.
+
+==== Error Probability Function
+
+The function $ "prob"(x,beta^2) $ evaluates the probability
+of an error value $x$ under a zero-centered random variable
+with variance $beta^2$.
+
+Two possible probability distributions can be used to model
+the motion errors:
+- *Normal distribution*: errors follow a Gaussian distribution.
+- *Triangular distribution*: errors follow a symmetric
+  triangular distribution centered at zero.
+
+Both distributions model errors with zero mean, while their
+variance determines the magnitude of the uncertainty.
+
+==== Effect of Motion Uncertainty
+
+The resulting probability distribution depends on the relative
+amount of translational and rotational uncertainty.
+
+For the same velocity command, different combinations of
+motion error parameters produce different successor pose
+distributions.
+
+#figure(
+  cetz.canvas(length: 1cm, {
+    import cetz.draw: *
+
+    // Three distributions, same nominal motion
+    for (i, params) in (
+      (0, (0.65, 0.65)),
+      (1, (1.0, 0.3)),
+      (2, (0.3, 1.0)),
+    ) {
+      let ox = i * 4.1
+
+      // Nominal trajectory
+      line((ox, 0), (ox + 2.5, 0),
+        stroke: 1pt + rgb("#40916C"),
+        dash: "dashed",
+        mark: (end: ">")
+      )
+
+      // Initial pose
+      circle((ox, 0), radius: 0.09,
+        fill: rgb("#7A4E9D"),
+        stroke: none
+      )
+
+      // Uncertainty envelope
+      if i == 0 {
+        circle((ox + 2.5, 0), radius: 0.8,
+          stroke: 0.9pt + rgb("#7A4E9D"),
+          fill: rgb("#C9B6E4").transparentize(45%)
+        )
+      } else if i == 1 {
+        circle((ox + 2.5, 0), radius: 0.95,
+          stroke: 0.9pt + rgb("#7A4E9D"),
+          fill: rgb("#C9B6E4").transparentize(45%)
+        )
+      } else {
+        circle((ox + 2.5, 0), radius: 0.8,
+          stroke: 0.9pt + rgb("#7A4E9D"),
+          fill: rgb("#C9B6E4").transparentize(45%)
+        )
+      }
+
+      circle((ox + 2.5, 0), radius: 0.07,
+        fill: rgb("#7A4E9D"),
+        stroke: none
+      )
+    }
+
+    content((1.25, -1.05), [Moderate errors])
+    content((5.35, -1.05), [Higher translation error])
+    content((9.45, -1.05), [Higher rotation error])
+  }),
+  caption: [Qualitative illustration of the effect of different
+  translational and rotational uncertainty levels on the
+  resulting pose distribution. The nominal motion is the same.]
+)
+
+
+- *Moderate uncertainty*: both translational and rotational
+  errors produce a spread in the resulting pose.
+- *Higher translational uncertainty*: the distribution becomes
+  more spread along the direction of motion.
+- *Higher rotational uncertainty*: the uncertainty in heading
+  produces a larger lateral spread in the resulting position.
+
+Thus, the parameters $alpha_1,...,alpha_6$ control the shape
+of the resulting probability distribution and allow the model
+to account for the motion inaccuracies of a specific robot.
+
+
+=== Sampling from the Velocity Motion Model
+
+In Particle Filters, it is sufficient to *sample* from the motion
+model rather than explicitly calculate the probability of an
+arbitrary successor pose.
+
+The two operations are different:
+
+- *Density calculation*: given $bold(u)_t$, $bold(x)_(t-1)$
+  and a hypothesized successor pose $bold(x)_t$, compute
+  $p(bold(x)_t | bold(u)_t, bold(x)_(t-1))$.
+- *Sampling*: given $bold(u)_t$ and $bold(x)_(t-1)$,
+  generate a random successor pose $bold(x)_t$ according
+  to the motion model.
+
+Sampling is particularly convenient because it only requires
+a forward simulation of the robot's motion. Conversely,
+calculating the probability of a hypothesized pose requires
+reasoning backwards about the errors that could have produced it.
+
+==== Sampling Algorithm
+
+The sampling procedure perturbs the commanded translational
+and rotational velocities by adding random noise.
+
+The resulting noisy velocities are then used to simulate
+the robot's motion over the time interval $Delta t$.
+
+#figure(
+  kind: "algorithm",
+  supplement: [Algorithm],
+  caption: [Sampling from the velocity motion model.],
+)[
+  #set text(size: 9pt)
+  #block(
+    inset: 10pt,
+    stroke: 0.5pt,
+    radius: 4pt,
+  )[
+    #align(left)[
+      + *Algorithm sample_motion_model_velocity*($bold(u)_t, bold(x)_(t-1)$):
+      + $quad hat(v) & = v + "sample"(alpha_1 v^2 + alpha_2 omega^2)$
+      + $quad hat(omega) & = omega + "sample"(alpha_3 v^2 + alpha_4 omega^2)$
+      + $quad hat(gamma) & = "sample"(alpha_5 v^2 + alpha_6 omega^2)$
+      + $quad x' & = x - frac(hat(v),hat(omega)) sin(theta) + frac(hat(v),hat(omega)) sin(theta + hat(omega) Delta t)$
+      + $quad y' & = y + frac(hat(v),hat(omega)) cos(theta) - frac(hat(v),hat(omega)) cos(theta + hat(omega) Delta t)$
+      + $quad theta' & = theta + hat(omega) Delta t + hat(gamma) Delta t$
+      + *return* $bold(x)_t = (x', y', theta')^T$
+    ]
+  ]
+]
+
+The algorithm introduces three random perturbations:
+
+- $hat(v)$: noisy translational velocity.
+- $hat(omega)$: noisy rotational velocity.
+- $hat(gamma)$: additional rotational error affecting the final
+  heading direction.
+
+The motion noise is characterized by a diagonal covariance
+matrix:
+
+$
+bold(Sigma) =
+mat(
+  sigma_v^2, 0, 0;
+  0, sigma_omega^2, 0;
+  0, 0, sigma_gamma^2
+)
+$
+
+where:
+
+$
+sigma_v^2 = alpha_1 v^2 + alpha_2 omega^2
+$
+
+$
+sigma_omega^2 = alpha_3 v^2 + alpha_4 omega^2
+$
+
+$
+sigma_gamma^2 = alpha_5 v^2 + alpha_6 omega^2
+$
+
+The function $"sample"(sigma^2)$ generates a random sample
+from a zero-mean distribution with variance $sigma^2$.
+
+
+==== Sampling Distributions
+
+The random noise can be generated using different probability
+distributions. Two possible choices are:
+
+- *Normal distribution*: generates Gaussian noise with zero
+  mean and the specified variance.
+- *Triangular distribution*: generates noise with zero mean
+  and the specified variance, using a symmetric triangular
+  probability distribution.
+#figure(
+  image("../images/5/29.png", width: 90%),
+  caption: [Sampling from the velocity motion model, using different parameters. Each diagram shows 500 samples.]
+)
+
+The choice of distribution determines how random perturbations
+are generated, while the variance controls their magnitude.
+
+
+
+==== Resulting Pose Distribution
+
+Repeatedly executing the sampling algorithm with the same
+initial pose and control produces different successor poses.
+
+The collection of generated poses approximates the probability
+distribution of the motion model.
+
+This is the principle used by Particle Filters: each particle
+is propagated independently through the motion model, producing
+a new set of particles that represents the predicted robot
+state distribution.
+
+#figure(
+  cetz.canvas(length: 1cm, {
+    import cetz.draw: *
+
+    // Initial pose
+    circle((0, 0), radius: 0.1,
+      fill: rgb("#7A4E9D"),
+      stroke: none
+    )
+    line((0, 0), (0.8, 0),
+      stroke: 1pt + rgb("#7A4E9D"),
+      mark: (end: ">")
+    )
+
+    // Nominal trajectory
+    line((0.8, 0), (4.2, 0),
+      stroke: 1pt + rgb("#40916C"),
+      dash: "dashed"
+    )
+
+    // Sampled successor poses
+    for p in (
+      (3.8, 0.2), (4.1, 0.4), (4.4, 0.1),
+      (3.7, -0.3), (4.3, -0.4), (4.6, 0.5),
+      (3.5, 0.5), (4.0, -0.1), (4.7, -0.2),
+      (3.9, 0.65), (4.5, -0.55), (3.4, -0.1),
+      (4.2, 0.7), (4.8, 0.15), (3.6, -0.6),
+      (4.1, -0.65), (4.6, 0.75), (3.3, 0.25),
+      (4.4, -0.15), (3.8, -0.45), (4.9, 0.4),
+    ) {
+      circle(p, radius: 0.045,
+        fill: rgb("#C9B6E4"),
+        stroke: none
+      )
+    }
+
+    // Nominal successor
+    circle((4.1, 0), radius: 0.11,
+      fill: rgb("#7A4E9D"),
+      stroke: none
+    )
+
+    content((0, -0.55), [$bold(x)_(t-1)$])
+    content((4.2, -1.0), [Sampled successor poses])
+    content((2.3, 0.25), [Nominal trajectory])
+  }),
+  caption: [Illustration of sampled successor poses. Each sample
+  represents a possible outcome of the same motion command.]
+)
