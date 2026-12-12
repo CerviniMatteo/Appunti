@@ -3360,3 +3360,610 @@ making the two motion models more similar.
 ]
 
 == Introduction to Robot Perception
+
+Environment measurement models describe how sensor measurements are generated from the physical environment. They represent the second domain-specific model in probabilistic robotics, alongside motion models.
+
+The measurement model depends on the type of sensor:
+- Imaging sensors, such as cameras, are modeled using projective geometry.
+- Range sensors, such as sonar and laser, are modeled by describing signal propagation and reflection from surfaces.
+Unlike deterministic models, probabilistic measurement models explicitly account for sensor uncertainty. They are defined by the conditional probability distribution:
+
+$
+p(bold(z)_t | bold(x)_t, m)
+$
+
+where:
+- $bold(x)_t$ is the robot pose at time $t$;
+- $bold(z)_t$ is the sensor measurement at time $t$;
+- $m$ is the map of the environment.
+=== Sensor Noise and Measurement Uncertainty
+
+Sensor measurements are affected by different types of errors, depending on the sensor characteristics and the physical properties of the environment.
+
+Sonar sensors emit ultrasound waves and measure the distance based on their echoes. When sound waves hit smooth surfaces, such as walls, they are usually reflected specularly. If the surface is hit at an angle, the echo may travel in a direction different from the sensor, resulting in measurements larger than the actual distance to the nearest object.
+
+Other sources of errors include:
+- Cross-talk between sensors, caused by one sensor receiving the signal emitted by another.
+- Unexpected objects near the robot, such as people, which may produce short readings.
+Laser range finders operate similarly to sonar sensors, but use light beams instead of ultrasound waves. Their beams are much more focused, allowing more accurate range measurements. A typical 2-D laser scanner performs measurements at regular angular intervals.
+
+#figure(
+  image("../images/5/32.png", width: 90%),
+  caption: [(a) Typical ultrasound scan of a robot in its environment. (b) A misreading in ultrasonic sensing. This effect occurs when firing a sonar signal towards a reflective surface at an angle α that exceeds half the opening angle of the sensor.]
+)
+
+In general, a more accurate sensor model leads to better estimation results. However, accurately modeling all physical phenomena is often impractical because sensor responses depend on many variables, such as surface material and orientation.
+
+Probabilistic robotics addresses this limitation by modeling the measurement process as a conditional probability distribution:
+
+$
+p(bold(z)_t | bold(x)_t, m)
+$
+
+rather than as a deterministic function:
+
+$
+bold(z)_t = f(bold(x)_t)
+$
+
+This allows uncertainty and inaccuracies in the sensor model to be incorporated into the probabilistic formulation, making it possible to use relatively simple models while accounting for their limitations.
+
+=== Multiple Measurements
+
+Many sensors generate multiple measurement values in a single observation. 
+
+#example[Cameras produce arrays of pixel values (brightness, saturation and color), while range finders generate entire scans containing multiple distance measurements.
+
+If a measurement contains $K$ individual values, it can be represented as:
+
+$
+bold(z)_t = {z_t^1, dots, z_t^K}
+$
+
+where $z_t^k$ denotes the $k$-th individual measurement (e.g., one range value).
+
+Assuming independence between the noise affecting individual measurements, the overall measurement likelihood can be expressed as the product of the individual measurement likelihoods:
+
+$
+p(bold(z)_t | bold(x)_t, m)
+=
+product_(k=1)^K
+p(z_t^k | bold(x)_t, m)
+$
+
+This formulation introduces an independence assumption between individual sensor measurements. In practice, this assumption is not always valid, since dependencies may arise from:
+- People or objects affecting multiple adjacent sensor measurements.
+- Errors in the environment map $m$.
+- Approximations in the posterior probability distribution.
+]
+
+For simplicity, the independence assumption is adopted.
+
+=== Maps
+
+To model the generation of sensor measurements, it is necessary to describe the environment in which they are generated. 
+
+#definition[Map][A map represents the environment as a collection of objects and their properties, including their locations.
+
+Formally, a map $m$ is defined as a set of $N$ objects:
+
+$
+m = {m_1, m_2, dots, m_N}
+$
+
+where $N$ is the total number of objects in the environment, and each $m_n$ describes the properties of an object.
+]
+
+Maps are generally classified into two representations:
+
+- Feature-based maps: each index $n$ identifies a specific feature in the environment. The corresponding $m_n$ contains the properties and Cartesian coordinates of that feature. These maps describe the environment only at the locations where objects or features are present. They are particularly useful in robotic mapping because the position of individual features can be easily updated as new sensor measurements become available.
+
+- Location-based maps: each index $n$ identifies a specific location in the environment, and $m_n$ describes the properties of that location. In planar maps, elements are commonly denoted by $m_(x,y)$, explicitly identifying the corresponding world coordinates.
+
+Unlike feature-based maps, location-based maps provide information about the entire environment, including both occupied and unoccupied regions (free space). For this reason, they are also referred to as volumetric maps.
+
+A classical location-based representation is the occupancy grid map. 
+
+#definition[Occupancy Grid Map][An occupancy grid map is a location-based representation that assigns a binary occupancy value to each $(x,y)$ coordinate, indicating whether the corresponding location is occupied by an object or free.]
+
+Occupancy grid maps are particularly useful for mobile robot navigation because they allow the robot to identify unoccupied regions and plan collision-free paths.
+
+Throughout probabilistic robotics, the distinction between the physical environment and its map is often omitted. Although sensor measurements are physically generated by objects in the environment, sensor models are conventionally conditioned on the map $m$. Therefore, measurements are represented as depending on the map rather than directly on the physical objects.
+
+== Beam Models of Range Finders
+Range finders are among the most popular sensors in robotics. Our first measurement model in this section is therefore an approximative physical model of range finders.
+
+Range finders measure the range to nearby objects. Range may be measured along a beam—which is a good model of the workings of laser range finders—or within a cone—which is the preferable model of
+ultrasonic sensors.
+
+#definition[Beam][A *beam* is a straight line along which a range measurement is taken. The beam originates at the sensor and extends in the direction of the sensor's orientation.]
+
+#definition[Range Finder][A *range finder* is a sensor that measures the distance to nearby objects along a beam or within a cone. Range finders are commonly used in robotics for obstacle detection, mapping, and navigation.]
+
+=== The Basic Measurement Algorithm
+Our model incorporates four types of measurement errors, all of which are
+essential to making this model work: 
++ Small measurement noise
++ Errors due to unexpected objects
++ Errors due to failures to detect objects
++ Random unexplained noise. 
+
+The desired model:
+$ p(z_t | x_t,m) $
+
+is therefore a mixture of
+four densities, each of which corresponds to a particular type of error:
+
+==== Correct Range with Local Measurement Noise
+
+In an ideal environment, a range finder would always measure the correct distance to the nearest object within its measurement field.
+
+Let $z_t^(k*)$ denote the true range corresponding to the actual measurement $z_t^k$. This value depends on the robot pose $bold(x)_t$ and the environment map $m$.
+
+The true range is determined differently depending on the map representation:
+- Location-based maps: using ray casting, which simulates a ray emitted from the sensor until it intersects an occupied location.
+- Feature-based maps: searching for the closest feature within the sensor measurement cone.
+
+Even when the sensor correctly identifies the nearest object, the measured range is affected by local measurement noise, caused by factors such as limited sensor resolution and atmospheric effects on the measurement signal.
+
+This noise is modeled using a narrow Gaussian distribution $p_"hit"$, with mean equal to the true range $z_t^(k*)$ and standard deviation $sigma_"hit"$:
+$
+  p_"hit"(z_t^k | bold(x)_t, m) = cases(
+    eta cal(N)(z_t^k; z_t^(k*), sigma_"hit"^2) & "if" 0 <= z_t^k <= z_"max",
+    0 & "otherwise"
+  )
+$
+
+where $cal(N)$ denotes the univariate normal distribution:
+$
+  cal(N)(z_t^k; z_t^(k*), sigma_"hit"^2) = 1 / sqrt(2 pi sigma_"hit"^2) exp(-(z_t^k - z_t^(k*))^2 / (2 sigma_"hit"^2))
+$
+
+The parameter $sigma_"hit"$ represents the standard deviation of the measurement noise and is intrinsic to the sensor model.
+
+Since range measurements are limited to the interval $[0, z_"max"]$, the Gaussian must be normalized over this interval. The normalization factor is:
+$
+  eta = (integral_0^(z_"max") cal(N)(z_t^k; z_t^(k*), sigma_"hit"^2) dif z_t^k)^(-1)
+$
+
+As shown in @6.3a, the Gaussian distribution is centered at the true range $z_t^(k*)$,
+#figure(
+  image("../images/5/6.3a.png", width: 40%),
+  caption: [Gaussian distribution $p_"hit"$ centered at $z_t^(k*)$.],
+) <6.3a>
+expressing that measurements close to the expected distance are more likely.
+
+==== Unexpected Objects
+
+In real environments, the map $m$ is generally static, whereas the environment itself may be dynamic. Consequently, objects not represented in the map can enter the sensor measurement field and produce unexpectedly short range measurements.
+
+A typical example is a person moving near the robot. Such objects can either be explicitly included in the state vector and their positions estimated, or treated as an additional source of sensor noise.
+
+When treated as sensor noise, unexpected objects can only produce measurements shorter than the expected true range $z_t^(k*)$, not longer.
+
+Furthermore, the probability of detecting an unexpected object decreases with its distance from the sensor. Consider two independently appearing objects at distances $r_1$ and $r_2$, with $r_1 < r_2$. A measurement corresponding to $r_1$ only requires the first object to be present. To measure $r_2$, however, the second object must be present while the first one must be absent. Therefore, shorter measurements are more likely.
+
+This behavior is modeled using an exponential distribution:
+$
+  p_"short"(z_t^k | bold(x)_t, m) = cases(
+    eta lambda_"short" exp(-lambda_"short" z_t^k) & "if" 0 <= z_t^k <= z_t^(k*),
+    0 & "otherwise"
+  )
+$
+
+where $lambda_"short"$ is an intrinsic parameter of the measurement model controlling how quickly the probability decreases with distance.
+
+Since the distribution is restricted to the interval $[0, z_t^(k*)]$, it requires a normalization factor $eta$.
+
+Starting from the normalization condition:
+$
+  integral_0^(z_t^(k*)) lambda_"short" exp(-lambda_"short" z_t^k) dif z_t^k = 1 - exp(-lambda_"short" z_t^(k*))
+$
+
+we obtain:
+$
+  eta = 1 / (1 - exp(-lambda_"short" z_t^(k*)))
+$
+
+
+@6.3b illustrates the exponential distribution, which decreases as the measured range increases:
+
+#figure(
+  image("../images/5/6.3b.png", width: 40%),
+  caption: [Exponential distribution $p_"short"$, which decreases as the measured range increases.],
+)<6.3b>
+
+
+==== Sensor Failures
+
+Range finders may sometimes fail to detect objects altogether. This occurs frequently with sonar sensors because of specular reflections, but also with laser range finders when detecting black, light-absorbing objects or when operating under bright sunlight.
+
+A typical consequence of sensor failure is a maximum-range measurement, in which the sensor returns its maximum allowable value $z_"max"$.
+
+This behavior is modeled using a point-mass distribution concentrated at $z_"max"$:
+$
+  p_"max"(z_t^k | bold(x)_t, m) = I(z_t^k = z_"max") = cases(
+    1 & "if" z_t^k = z_"max",
+    0 & "otherwise"
+  )
+$
+where $I$ is the indicator function, which returns 1 when its argument is true and 0 otherwise.
+
+Unlike the previous distributions, $p_"max"$ is a discrete distribution and does not possess a probability density function. Nevertheless, it can still be used to evaluate the probability of a measurement.
+
+For visualization purposes, @6.3c represents this point mass as a very narrow uniform distribution centered at $z_"max"$.
+
+#figure(
+  image("../images/5/6.3c.png", width: 40%),
+  caption: [Point-mass distribution $p_"max"$, which is concentrated at the maximum range $z_"max"$],
+)<6.3c>
+==== Random Measurements
+
+Finally, range finders may occasionally produce entirely unexplained measurements, for example due to phantom readings caused by sonar reflections or cross-talk between different sensors.
+
+These measurements are modeled using a uniform distribution over the entire sensor measurement range $[0, z_"max"]$:
+$
+  p_"rand"(z_t^k | bold(x)_t, m) = cases(
+    1 / z_"max" & "if" 0 <= z_t^k < z_"max",
+    0 & "otherwise"
+  )
+$
+This distribution assigns equal probability to every possible measurement within the sensor range, independently of the expected true distance.
+
+@6.3d 
+
+#figure(
+  image("../images/5/6.3d.png", width: 40%),
+  caption: [Uniform distribution $p_"rand"$, which assigns equal probability to all measurements within the sensor range.],
+)<6.3d>
+
+illustrates the uniform distribution.
+
+==== Mixture of the Four Models
+
+The four distributions describe different sources of measurement uncertainty. To obtain a complete range finder measurement model, they are combined through a weighted average:
+$
+  p(z_t^k | bold(x)_t, m) = \
+  z_"hit" p_"hit"(z_t^k | bold(x)_t, m) +
+  z_"short" p_"short"(z_t^k | bold(x)_t, m) +
+  z_"max" p_"max"(z_t^k | bold(x)_t, m) +
+  z_"rand" p_"rand"(z_t^k | bold(x)_t, m)
+$
+
+The four parameters represent the weights associated with each measurement model:
+- $z_"hit"$: probability weight of correct measurements with local noise.
+- $z_"short"$: probability weight of measurements caused by unexpected objects.
+- $z_"max"$: probability weight of sensor failures.
+- $z_"rand"$: probability weight of random measurements.
+
+These weights must satisfy:
+$
+  z_"hit" + z_"short" + z_"max" + z_"rand" = 1
+$
+
+The resulting probability distribution combines the characteristics of all four models, allowing the measurement model to account for different types of sensor uncertainty.
+
+A typical density resulting from this linear combination of the individual
+densities: 
+$
+  p(z_t^k | bold(x)_t, m) =
+  mat(
+    z_"hit";
+    z_"short";
+    z_"max";
+    z_"rand"
+  )^T
+  dot
+  mat(
+    p_"hit"(z_t^k | bold(x)_t, m);
+    p_"short"(z_t^k | bold(x)_t, m);
+    p_"max"(z_t^k | bold(x)_t, m);
+    p_"rand"(z_t^k | bold(x)_t, m)
+  )
+$
+
+ is shown in @6.4
+
+#figure(
+  image("../images/5/6.4.png", width: 50%),
+  caption: [“Pseudo-density” of a typical mixture distribution $p(z_t^k | x_t,m)$.],
+)<6.4>
+
+ illustrates an example of the resulting combined probability distribution.
+
+=== Beam Range Finder Algorithm
+
+The `beam_range_finder_model` algorithm computes the likelihood of an entire range scan $bold(z)_t$, given the robot pose $bold(x)_t$ and the environment map $m$.
+
+It relies on the conditional independence assumption between individual measurements, multiplying their likelihoods to obtain the probability of the complete scan.
+
+#figure(
+  kind: "algorithm",
+  supplement: [Algorithm],
+  caption: [Computing the likelihood of a range scan.],
+)[
+  #set text(size: 9pt)
+  #block(
+    inset: 10pt,
+    stroke: 0.5pt,
+    radius: 4pt,
+  )[
+  #align(left)[
+    + *Algorithm beam_range_finder_model*($bold(z)_t, bold(x)_t, m$):
+    + $quad q & = 1$
+    + $quad$ *for* each measurement $z_t^k$ *do*
+    
+    +  $quad quad$  Compute expected true range $z_t^(k*)$ using ray casting.
+
+    + $quad quad$  Evaluate the four individual probability distributions.
+
+    + $quad quad$ Combine them using their respective weights to obtain the measurement likelihood.
+
+    + $quad quad $  $q & = q times p(z_t^k | bold(x)_t, m)$
+    + $quad$ *return* $q$
+  ]
+]
+]
+
+Formally, the algorithm computes:
+$
+  q = product_(k=1)^K p(z_t^k | bold(x)_t, m)
+$
+
+where each individual likelihood is given by the mixture model defined above.
+
+Thus, the algorithm combines ray casting, the four probabilistic measurement models and the independence assumption to evaluate how likely an observed range scan is for a given robot pose and map.
+
+=== Adjusting the Intrinsic Model Parameters
+
+The intrinsic parameters of the beam-based sensor model determine the shape of the measurement probability distributions. They include:
+
+- *Mixing parameters*: $z_"hit"$, $z_"short"$, $z_"max"$, and $z_"rand"$.
+- *Noise parameters*: $sigma_"hit"$ and $lambda_"short"$.
+
+The complete set of intrinsic parameters is denoted by $Theta$.
+
+These parameters can be determined manually, by adjusting the probability distributions until they match the observed sensor behavior, or learned automatically from actual measurement data.
+
+==== Learning Parameters from Sensor Data
+
+One way to determine the intrinsic parameters is to rely on actual sensor measurements.
+
+@6.5 depicts two series of 10,000 measurements obtained with a mobile robot traveling through a typical office environment. Both plots show only range measurements for which the expected range was approximately 3 meters (between 2.9 m and 3.1 m). The left plot depicts the data for sonar sensors, while the right plot shows the corresponding data for laser sensors. The x-axis represents the reading number, while the y-axis represents the measured range.
+
+#figure(
+  image("../images/5/6.5.png", width: 100%),
+  caption: [Range measurements collected by sonar (left) and laser (right) sensors.],
+) <6.5>
+
+The two sensors exhibit substantially different characteristics:
+
+- *Sonar sensors* suffer from greater measurement noise and detection errors. They frequently fail to detect obstacles and instead report the maximum sensor range.
+- *Laser sensors* are considerably more accurate, although they occasionally produce false measurements.
+
+These differences motivate learning the intrinsic parameters directly from sensor data.
+
+==== Maximum Likelihood Estimation (MLE)
+
+Given a reference dataset $Z = {z_i}$, the corresponding robot poses $X = {x_i}$, and the map $m$, each measurement $z_i$ is associated with the robot pose $x_i$ at which it was acquired.
+
+The likelihood of the complete dataset is:
+
+$
+p(Z | X, m, Theta)
+$
+
+The objective is to determine the intrinsic parameters $Theta$ that maximize this likelihood:
+
+$
+hat(Theta) = arg max_(Theta) p(Z | X, m, Theta)
+$
+
+An estimator that determines parameters by maximizing the likelihood of observed data is called a *Maximum Likelihood (ML) Estimator*.
+
+==== Expectation-Maximization (EM)
+
+The algorithm `learn_intrinsic_parameters` estimates the maximum likelihood parameters using the *Expectation-Maximization (EM)* algorithm.
+
+It requires an initial estimate of $sigma_"hit"$ and $lambda_"short"$ and iteratively performs two steps.
+
+**1. Expectation step (E-step)**
+
+For each measurement $z_i$, the algorithm evaluates the four individual components of the sensor model and computes their normalized probabilities:
+
+$
+eta_i = (
+  p_"hit"(z_i | x_i,m) +
+  p_"short"(z_i | x_i,m) +
+  p_"max"(z_i | x_i,m) +
+  p_"rand"(z_i | x_i,m)
+)^(-1)
+$
+
+The probability that the measurement was generated by each component is then estimated:
+
+$
+e_(i,"hit") = eta_i p_"hit"(z_i | x_i,m)
+$
+
+$
+e_(i,"short") = eta_i p_"short"(z_i | x_i,m)
+$
+
+$
+e_(i,"max") = eta_i p_"max"(z_i | x_i,m)
+$
+
+$
+e_(i,"rand") = eta_i p_"rand"(z_i | x_i,m)
+$
+
+These auxiliary variables, called *responsibilities*, represent the estimated contribution of each component to the observed measurement.
+
+**2. Maximization step (M-step)**
+
+The mixing parameters are updated by averaging the corresponding responsibilities over the entire dataset:
+
+$
+z_"hit" = |Z|^(-1) sum_i e_(i,"hit")
+$
+
+$
+z_"short" = |Z|^(-1) sum_i e_(i,"short")
+$
+
+$
+z_"max" = |Z|^(-1) sum_i e_(i,"max")
+$
+
+$
+z_"rand" = |Z|^(-1) sum_i e_(i,"rand")
+$
+
+The noise parameters are updated using the weighted measurements:
+
+$
+sigma_"hit" =
+sqrt(
+  (sum_i e_(i,"hit") (z_i-z_i^*)^2) /
+  (sum_i e_(i,"hit"))
+)
+$
+
+$
+lambda_"short" =
+(sum_i e_(i,"short")) /
+(sum_i e_(i,"short") z_i)
+$
+
+where $z_i^*$ is the expected measurement obtained from the robot pose and map.
+
+The E-step and M-step are repeated until a convergence criterion is satisfied. Since updating the intrinsic parameters changes the responsibilities, the algorithm must iterate. In practice, approximately twelve iterations are usually sufficient to obtain good estimates.
+
+#figure(
+  kind: "algorithm",
+  supplement: [Algorithm],
+  caption: [Learning the intrinsic parameters of the beam-based sensor model from data.],
+)[
+  #set text(size: 9pt)
+  #block(
+    inset: 10pt,
+    stroke: 0.5pt,
+    radius: 4pt,
+  )[
+    #align(left)[
+      + *Algorithm learn_intrinsic_parameters*($Z, X, m$):
+      + $quad$ *repeat until convergence*
+      + $quad quad $ *for* each measurement $z_i$ *do*
+      + $quad quad quad$ Compute $eta_i$, the normalization factor.
+      + $quad quad quad$ Compute the four responsibilities $e_(i,"xxx")$.
+      + $quad quad$ *end for*
+      
+      $ quad quad quad$ Update the mixing parameters:
+      
+      + $quad quad quad z_"hit", z_"short", z_"max", z_"rand"$
+      +$quad quad quad$ Update the noise parameters:
+      + $quad quad  quad sigma_"hit", lambda_"short"$
+      + $quad$*end repeat*
+      + $quad$ *return* $Theta = {z_"hit",z_"short",z_"max",z_"rand",sigma_"hit",lambda_"short"}$
+    ]
+  ]
+]
+
+==== Analysis of the Learned Sensor Models
+
+The learned probability distributions can be compared for different expected ranges and sensor types.
+
+#figure(
+  image("../images/5/6.6.png", width: 70%),
+  caption: [pproximation of the beam model based on (a) sonar data and (b) laser
+range data. The sensor models depicted on the left were obtained by a maximum
+likelihood approximation to the data sets depicted in @6.5.],
+)<6.6>
+The results highlight several characteristics:
+
+- *Measurement accuracy depends on range:* for both sensor types, shorter expected ranges produce narrower Gaussian distributions, indicating more accurate measurements.
+- *Laser sensors are more accurate:* their Gaussian distributions are narrower and they produce fewer maximum-range measurements than sonar sensors.
+- *Short and random measurements remain significant:* both sensor types exhibit a relatively high likelihood of these error components.
+
+A high probability assigned to short and random measurements has both a disadvantage and an advantage:
+
+- *Disadvantage:* it reduces the information provided by each measurement, since the likelihood difference between a correct hit and a random measurement becomes smaller.
+- *Advantage:* it makes the sensor model more robust to unmodeled systematic disturbances, such as people obstructing the robot's path for extended periods.
+==== Application to Robot Localization
+
+The learned sensor model can also be used to evaluate the likelihood of a complete range scan at different robot poses.
+
+#figure(
+  image("../images/5/6.7a.png", width: 40%),
+  caption: [Likelihood for different positions],
+)<6.7a>
+
+The robot is placed in a previously acquired occupancy grid map at its true pose. The likelihood of the observed scan is then evaluated over the map, maximizing over the robot orientation $theta$ to obtain a likelihood distribution in the $x-y$ plane.
+
+#figure(
+  image("../images/5/6.7b.png", width: 80%),
+  caption: [Likelihood distribution of the range scan projected into the $x-y$ plane.],
+)<6.7b>
+
+Darker regions indicate higher likelihood. The regions with the highest likelihood are located along the corridor, since the observed scan is geometrically more consistent with corridor locations than with positions inside the surrounding rooms.
+
+However, the likelihood is spread across a large portion of the corridor, indicating that a single scan is insufficient to determine the robot's exact pose.
+
+This ambiguity is mainly caused by the corridor's geometric symmetry. Furthermore, the likelihood distribution forms two narrow horizontal bands because the robot orientation is unknown: each band corresponds to one of the two possible heading directions consistent with the observed scan.
+
+=== Practical Considerations
+
+Computing the likelihood of all sensor measurements can be computationally expensive, especially for laser range scanners, which produce hundreds of measurements per scan at several scans per second.
+
+Since each beam requires a ray casting operation for every robot pose being evaluated, processing the entire scan may prevent real-time localization.
+
+Several approaches can reduce this computational burden and improve estimation reliability.
+
+- *Measurement subsampling:* instead of processing every beam, only a subset of measurements is considered (e.g., 8 equally spaced measurements instead of 360). This reduces computational cost and also limits the effects of correlated noise, since adjacent measurements are often not independent.
+
+- *Reducing measurement confidence:* when adjacent measurements are strongly correlated, treating them as independent can make the robot overconfident and produce suboptimal estimates. A possible solution is to replace the measurement likelihood with a weaker version:
+
+  $
+  p(z_t^k | x_t,m)^alpha
+  quad "with" quad alpha < 1
+  $
+
+  This reduces the information extracted from each measurement, since its log-likelihood is scaled by $alpha$:
+
+  $
+  log p(z_t^k | x_t,m)^alpha =
+  alpha log p(z_t^k | x_t,m)
+  $
+
+- *Application-specific parameter learning:* instead of learning the intrinsic parameters using a single time step ML estimator, they can be optimized for the final localization task over multiple time steps, for example through gradient descent. This approach can yield better localization results (Thrun, 1998a).
+
+- *Pre-computing ray casting:* since ray casting is the main computational bottleneck, expected ranges $z_t^(k*)$ can be pre-computed for discrete robot poses and stored in lookup tables. This replaces expensive online ray casting with faster table lookups.
+
+  For indoor mobile robot localization, a grid resolution of approximately 15 cm and 2 degrees has been found to provide a good trade-off between memory requirements and computational speed. This approach can achieve speed-ups of an order of magnitude compared with online ray casting, although it requires substantial memory.
+
+=== Limitations of the Beam Model
+
+Despite being closely related to the geometry and physics of range finders, the beam-based sensor model has two major limitations: *lack of smoothness* and *high computational cost*.
+
+==== Lack of smoothness
+
+In cluttered environments containing many small obstacles, such as chairs and tables, even small changes in the robot pose can significantly affect the expected range of a sensor beam.
+
+Consequently, the measurement likelihood $p(z_t^k | x_t,m)$ can vary abruptly with the robot pose $x_t$, making the model highly discontinuous. The heading direction $theta_t$ is particularly sensitive, since small angular changes can produce large displacements in the $x-y$ plane at greater distances.
+
+This lack of smoothness has two important consequences:
+
+- *Approximate belief representations:* nearby robot poses can have significantly different likelihoods. Therefore, an approximate belief representation may fail to capture the correct state, introducing errors in the posterior distribution.
+- *Hill climbing methods:* the large number of local maxima makes optimization prone to getting trapped in local minima, preventing the identification of the most likely robot pose.
+
+==== High computational cost
+
+Evaluating the likelihood of each sensor measurement requires ray casting, which is computationally expensive when repeated for many measurements and candidate robot poses.
+
+Pre-computing expected ranges over a discrete three-dimensional pose grid can reduce the runtime cost, but introduces two drawbacks:
+
+- The initial pre-computation is computationally expensive.
+- The resulting lookup tables require substantial memory because they cover a large three-dimensional state space.
+
+Thus, pre-computation improves runtime performance at the expense of increased memory requirements and an expensive offline initialization phase.
