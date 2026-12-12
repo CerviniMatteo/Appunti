@@ -2998,3 +2998,365 @@ state distribution.
   caption: [Illustration of sampled successor poses. Each sample
   represents a possible outcome of the same motion command.]
 )
+
+== Odometry Motion Model
+
+The velocity motion model uses the commanded translational
+and rotational velocities to predict the robot's motion.
+
+Alternatively, the robot's motion can be estimated using
+*odometry measurements*, commonly obtained by integrating
+wheel encoder information.
+
+Most commercial robots periodically provide odometry estimates
+(e.g., every 0.1 seconds), describing the displacement and
+rotation measured over consecutive time intervals.
+
+#note[
+  Odometry measurements are obtained from the robot's actual
+  wheel motion rather than directly from the commanded
+  velocities.
+]
+
+=== Odometry-Based Motion Estimation
+
+The odometry motion model uses odometry measurements instead
+of velocity commands to describe the robot's movement.
+
+Although odometry is affected by measurement errors, drift
+and wheel slippage, it is generally more accurate than the
+velocity motion model.
+
+This is because velocity-based predictions additionally
+suffer from discrepancies between the commanded velocities
+and the actual behavior of the robot's motion controllers,
+which are only approximated by the mathematical model.
+
+=== Limitations and Applications
+
+A fundamental limitation of odometry is that measurements
+are only available *after the robot has moved*.
+
+Consequently, the two motion models have different applications:
+
+- *Odometry motion model*: primarily used for robot state
+  estimation, localization and mapping, since it provides
+  information about the motion that has already occurred.
+- *Velocity motion model*: primarily used for motion planning
+  and control, since it predicts the effects of commands
+  before their execution.
+
+Therefore, although odometry generally provides more accurate
+motion estimates, it cannot directly replace velocity-based
+predictions in applications requiring prior knowledge of
+the effects of a planned motion.
+
+#figure(
+  image("../images/5/30.png", width: 50%),
+  caption: [Odometry model: The robot motion in the time interval (t − 1,t\] is approximated by a rotation $delta_"rot"_1$, followed by a translation $delta_"trans"$ and a second rotation $delta_"rot"_2$. The turns and translations are noisy.]
+)
+
+
+=== Closed-Form Calculation
+
+Technically, odometry measurements are sensor measurements
+rather than control commands. Modeling them as measurements
+would require including the actual robot velocity among the
+state variables, increasing the dimensionality of the state
+space.
+
+To keep the state representation compact, odometry measurements
+are commonly treated as control inputs.
+
+Unlike the velocity motion model, which uses commanded
+translational and rotational velocities, the odometry motion
+model uses the relative displacement estimated by the robot's
+internal odometry system.
+
+Let the actual robot poses at two consecutive time instants
+be represented by:
+
+$
+bold(x)_(t-1) = mat(x; y; theta)
+quad
+bold(x)_t = mat(x'; y'; theta')
+$
+
+The robot's internal odometry provides estimates of these
+poses in its own coordinate system:
+
+$
+overline(bold(x))_(t-1) = mat(overline(x); overline(y); overline(theta))
+$
+
+$
+overline(bold(x))_t = mat(overline(x)'; overline(y)'; overline(theta)')
+$
+
+The overline indicates that these measurements belong to the
+robot's internal odometry reference frame, whose transformation
+with respect to the global world frame is unknown.
+
+The key idea is that, although the absolute odometry poses
+cannot directly determine the robot's global position, their
+relative difference provides an estimate of the actual
+robot displacement.
+
+Therefore, the odometry information is represented by the
+pair of consecutive measurements:
+
+$
+bold(u)_t =
+(overline(bold(x))_(t-1), overline(bold(x))_t)
+$
+
+==== Relative Motion Decomposition
+
+The relative odometric displacement can be decomposed into
+three consecutive motion components:
+
+1. Initial rotation: $delta_("rot"1)$.
+2. Translation: $delta_("trans")$.
+3. Final rotation: $delta_("rot"2)$.
+
+These three parameters are sufficient to reconstruct the
+relative motion between the two odometry measurements.
+
+#figure(
+  cetz.canvas(length: 1cm, {
+    import cetz.draw: *
+
+    // Initial pose
+    circle((0, 0), radius: 0.08,
+      fill: rgb("#7A4E9D"), stroke: none)
+    line((0, 0), (1.1, 0),
+      stroke: 1pt + rgb("#7A4E9D"),
+      mark: (end: ">"))
+    content((-0.15, -0.35), [$overline(bold(x))_(t-1)$])
+
+    // First rotation
+    arc((0, 0), start: 0deg, stop: 35deg,
+      radius: 0.65,
+      stroke: 1.2pt + rgb("#40916C"))
+    content((0.85, 0.5), [$delta_("rot"1)$])
+
+    // Translation
+    line((0, 0), (3.0, 2.1),
+      stroke: 1.5pt + rgb("#40916C"),
+      mark: (end: ">"))
+    content((1.5, 1.35), [$delta_("trans")$])
+
+    // Final pose
+    circle((3.0, 2.1), radius: 0.08,
+      fill: rgb("#7A4E9D"), stroke: none)
+    line((3.0, 2.1), (4.0, 3.1),
+      stroke: 1pt + rgb("#7A4E9D"),
+      mark: (end: ">"))
+    content((3.1, 2.55), [$delta_("rot"2)$])
+    content((3.2, 1.7), [$overline(bold(x))_t$])
+
+    // Final orientation
+    arc((3.0, 2.1), start: 35deg, stop: 45deg,
+      radius: 0.55,
+      stroke: 1.2pt + rgb("#40916C"))
+  }),
+  caption: [Decomposition of relative odometric motion into an
+  initial rotation, a translation and a final rotation.]
+)
+
+The three motion components are obtained directly from the
+odometry readings:
+
+$
+delta_("rot"1) =
+tan^(-1)(overline(y)' - overline(y), overline(x)' - overline(x))
+- overline(theta)
+$
+
+$
+delta_("trans") =
+sqrt(
+  (overline(x)' - overline(x))^2 +
+  (overline(y)' - overline(y))^2
+)
+$
+
+$
+delta_("rot"2) =
+overline(theta)' - overline(theta) - delta_("rot"1)
+$
+
+All angular differences must be normalized to the interval
+$[-pi, pi]$.
+
+==== Odometry Motion Model
+
+The odometry motion model computes the probability of reaching
+a hypothesized successor pose given the initial pose and
+the relative odometry measurements:
+
+$
+p(bold(x)_t | bold(u)_t, bold(x)_(t-1))
+$
+
+The algorithm first extracts the three relative motion
+parameters from the odometry measurements. It then computes
+the corresponding motion parameters implied by the initial
+and hypothesized successor poses.
+
+The latter are denoted by:
+
+$
+hat(delta)_("rot1"), quad
+hat(delta)_("trans"), quad
+hat(delta)_("rot2")
+$
+
+The algorithm is therefore:
+
+#figure(
+  kind: "algorithm",
+  supplement: [Algorithm],
+  caption: [Closed-form calculation of the odometry motion model.],
+)[
+  #set text(size: 9pt)
+  #block(
+    inset: 10pt,
+    stroke: 0.5pt,
+    radius: 4pt,
+  )[
+    #align(left)[
+      + *Algorithm motion_model_odometry*($bold(x)_t, bold(u)_t, bold(x)_(t-1)$):
+      + $quad delta_("rot"_1) & = tan^(-1)(overline(y)' - overline(y), overline(x)' - overline(x)) - overline(theta)$
+      + $quad delta_("trans") & = sqrt((overline(x)' - overline(x))^2 + (overline(y)' - overline(y))^2)$
+      + $quad delta_("rot"_2) & = overline(theta)' - overline(theta) - delta_("rot"1)$
+      + $quad hat(delta)_("rot"_1) & = tan^(-1)(y' - y, x' - x) - theta$
+      + $quad hat(delta)_("trans") & = sqrt((x' - x)^2 + (y' - y)^2)$
+      + $quad hat(delta)_("rot"_2) & = theta' - theta - hat(delta)_("rot1")$
+      + $quad p_1 & = "prob"(delta_("rot"_1) - hat(delta)_("rot"_1), sigma_("rot"1)^2)$
+      + $quad p_2 & = "prob"(delta_("trans") - hat(delta)_("trans"), sigma_("trans")^2)$
+      + $quad p_3 & = "prob"(delta_("rot"_2) - hat(delta)_("rot"_2), sigma_("rot"2)^2)$
+      + *return* $p_1 p_2 p_3$
+    ]
+  ]
+]
+
+The variances of the three motion errors are determined by
+four robot-specific parameters:
+
+$
+sigma_("rot"_1)^2 =
+alpha_1 hat(delta)_("rot"_1)^2 +
+alpha_2 hat(delta)_("trans")^2
+$
+
+$
+sigma_("trans")^2 =
+alpha_3 hat(delta)_("trans")^2 +
+alpha_4 hat(delta)_("rot"_1)^2 +
+alpha_4 hat(delta)_("rot"_2)^2
+$
+
+$
+sigma_("rot"_2)^2 =
+alpha_1 hat(delta)_("rot"_2)^2 +
+alpha_2 hat(delta)_("trans")^2
+$
+
+The three variances can be collected into a diagonal covariance
+matrix, assuming that the motion errors are independent:
+
+$
+Sigma =
+mat(
+  sigma_("rot"_1)^2, 0, 0;
+  0, sigma_("trans")^2, 0;
+  0, 0, sigma_("rot"_2)^2
+)
+$
+
+The diagonal elements represent the variances of the
+rotational and translational errors, while the off-diagonal
+elements are zero because the errors are assumed to be
+uncorrelated.
+
+The function $"prob"(a,beta^2)$ evaluates the probability
+of an error $a$ under a zero-mean distribution with variance
+$beta^2$.
+
+The final probability is obtained by multiplying the three
+individual probabilities:
+
+$
+p(bold(x)_t | bold(u)_t, bold(x)_(t-1))
+= p_1 p_2 p_3
+$
+
+This multiplication assumes that the three motion error
+sources are independent.
+
+==== Sampling from the Odometry Motion Model
+
+As with the velocity motion model, Particle Filters can
+generate successor poses by sampling from the odometry
+motion model instead of explicitly calculating its density.
+
+The three relative motion parameters are independently
+perturbed by random noise, and the resulting noisy motion
+is applied to the initial robot pose.
+
+#figure(
+  kind: "algorithm",
+  supplement: [Algorithm],
+  caption: [Sampling from the odometry motion model.],
+)[
+  #set text(size: 9pt)
+  #block(
+    inset: 10pt,
+    stroke: 0.5pt,
+    radius: 4pt,
+  )[
+    #align(left)[
+      + *Algorithm sample_motion_model_odometry*($bold(u)_t, bold(x)_(t-1)$):
+      + $quad delta_("rot"_1) & = tan^(-1)(overline(y)' - overline(y), overline(x)' - overline(x)) - overline(theta)$
+      + $quad delta_("trans") & = sqrt((overline(x)' - overline(x))^2 + (overline(y)' - overline(y))^2)$
+      + $quad delta_("rot"_2) & = overline(theta)' - overline(theta) - delta_("rot"_1)$
+      + $quad hat(delta)_("rot"_1) & = delta_("rot"_1) - "sample"(sigma_("rot"_1)^2)$
+      + $quad hat(delta)_("trans") & = delta_("trans") - "sample"(sigma_("trans")^2)$
+      + $quad hat(delta)_("rot"_2) & = delta_("rot"_2) - "sample" (sigma_("rot"_2)^2)$
+      + $quad x' & = x + hat(delta)_("trans") cos(theta + hat(delta)_("rot"_1))$
+      + $quad y' & = y + hat(delta)_("trans") sin(theta + hat(delta)_("rot"_1))$
+      + $quad theta' & = theta + hat(delta)_("rot"_1) + hat(delta)_("rot"_2)$
+      + *return* $bold(x)_t = (x',y',theta')^T$
+    ]
+  ]
+]
+
+The sampling procedure follows the same three-step motion
+decomposition:
+- The initial rotation changes the robot's heading.
+- The translation moves the robot along its new heading.
+- The final rotation determines its resulting orientation.
+
+The noise parameters $alpha_1,...,alpha_4$ determine
+the uncertainty associated with the three motion components.
+
+#figure(
+  image("../images/5/31.png", width: 50%),
+  caption: [ Sampling from the odometry motion model, using different parameters. Each diagram shows 500 samples]
+)
+
+==== Comparison of Motion Models
+
+The odometry motion model is generally more accurate than
+the velocity motion model. However, the difference between
+the two becomes less significant when consecutive odometry
+measurements are taken at short time intervals.
+
+#example[When the robot updates its belief every
+$0.1$ seconds, the accumulated displacement and rotation
+between consecutive measurements are relatively small,
+making the two motion models more similar.
+]
+
+== Introduction to Robot Perception
