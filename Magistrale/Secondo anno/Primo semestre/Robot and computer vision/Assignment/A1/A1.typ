@@ -815,6 +815,22 @@ The control input contains the relative motion parameters obtained from the odom
 
 Since the odometric motion model is non-linear, it can be represented by a function $g$ that maps the previous robot pose and the control input to the current robot pose:
 
+
+  $
+    bold(x)_t =
+    g(
+      bold(u)_t,
+      bold(x)_(t-1)
+    )
+$
+
+where:
+
+- $bold(x)_(t-1)$ is the previous robot pose in the world reference frame, representing the system state at time $t-1$.
+- $bold(u)_t$ contains the relative odometric motion parameters, representing the control input at time $t$.
+- $g$ is the non-linear state transition function that predicts the robot pose at time $t$.
+The formulation in expanded form for the different types of motion is:
+- For turning motion:
 #align(center)[
   #rect(
     inset: 12pt,
@@ -822,32 +838,40 @@ Since the odometric motion model is non-linear, it can be represented by a funct
     radius: 3pt,
     $
       bold(x)_t =
-      g(
-        bold(x)_(t-1),
-        bold(u)_t
+      g(underbrace(mat(rho (sin(theta.alt));
+          rho (cos(theta.alt) - 1);
+          theta.alt),
+          bold(u)_t
+      ),     
+        underbrace(
+          mat(X_(t-1);
+           Y_(t-1);
+           alpha_(t-1)),
+           bold(x)_(t-1))
       )
     $
   )
 ]
-
-where:
-
-- $bold(x)_(t-1)$ is the previous robot pose in the world reference frame, representing the system state at time $t-1$.
-- $bold(u)_t$ contains the relative odometric motion parameters, representing the control input at time $t$.
-- $g$ is the non-linear state transition function that predicts the robot pose at time $t$.
-
-=== Motion Probability
-
-The odometry motion model evaluates the probability of a hypothesized successor pose given the initial pose and the relative odometry measurements:
-
-$
-p(bold(x)_t | bold(u)_t, bold(x)_(t-1))
-$
-
-To compute this probability, the model extracts the relative motion parameters from the odometry measurements and compares them with the motion parameters implied by the initial and hypothesized successor poses.
-
-The difference between these parameters represents the motion error, which is used to evaluate the likelihood of the hypothesized successor pose.
-
+- For straight motion:
+#align(center)[
+  #rect(
+    inset: 12pt,
+    stroke: 0.8pt,
+    radius: 3pt,
+    $
+      bold(x)_t =
+      g(underbrace(mat(s;0;0),
+          bold(u)_t
+      ),     
+        underbrace(
+          mat(X_(t-1);
+           Y_(t-1);
+           alpha_(t-1)),
+           bold(x)_(t-1))
+      )
+    $
+  )
+]
 == Camera Measurement Model
 
 The camera detects two colored points belonging to the robot.
