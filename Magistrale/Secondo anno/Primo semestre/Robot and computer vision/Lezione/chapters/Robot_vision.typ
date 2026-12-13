@@ -3967,3 +3967,324 @@ Pre-computing expected ranges over a discrete three-dimensional pose grid can re
 - The resulting lookup tables require substantial memory because they cover a large three-dimensional state space.
 
 Thus, pre-computation improves runtime performance at the expense of increased memory requirements and an expensive offline initialization phase.
+
+
+== Likelihood Fields for Range Finders
+
+The *likelihood field model* is an alternative to the beam-based range finder model that overcomes some of its limitations. The resulting posterior distributions are much smoother, even in cluttered environments, and the computation is more efficient.
+
+Unlike the beam-based model, the likelihood field does not have a plausible physical interpretation. It is an *ad hoc* algorithm that does not necessarily compute a conditional probability derived from a meaningful generative model of sensor physics. Nevertheless, it works well in practice.
+
+=== Mapping Measurements into Global Coordinates
+
+The key idea is to project the endpoints of the sensor measurements into the global coordinate system of the map.
+
+To perform this transformation, we need to know the robot pose, the sensor position relative to the robot, and the orientation of the sensor beam.
+
+Let the robot pose at time $t$ be:
+
+$
+bold(x)_t =
+mat(
+  x;
+  y;
+  theta
+)
+$
+
+The sensor position relative to the robot's local coordinate frame is described by:
+
+$
+bold(x)_(k,"sens") =
+mat(
+  x_(k,"sens");
+  y_(k,"sens")
+)
+$
+
+The angular orientation of the sensor beam relative to the robot heading is denoted by $theta_(k,"sens")$. Both the sensor position and its angular orientation are sensor-specific parameters.
+
+The endpoint of the measurement $z_t^k$ is transformed into global coordinates as follows:
+
+$
+bold(x)_(z_t^k) =
+mat(
+  x_(z_t^k);
+  y_(z_t^k)
+)
+=
+mat(
+  x;
+  y
+)
++
+mat(
+  cos theta & -sin theta;
+  sin theta & cos theta
+)
+mat(
+  x_(k,"sens");
+  y_(k,"sens")
+)
++
+z_t^k
+mat(
+  cos(theta + theta_(k,"sens"));
+  sin(theta + theta_(k,"sens"))
+)
+$
+
+This transformation accounts for:
+- The robot position in the global frame.
+- The sensor displacement relative to the robot.
+- The direction and range of the measured sensor beam.
+
+#note[
+The endpoint coordinates are meaningful only when the sensor detects an obstacle. If the range sensor returns its maximum value $z_t^k = z_max$, the resulting coordinates have no physical meaning, even though the measurement still carries information.
+]
+
+Therefore, the likelihood field model simply discards maximum-range measurements.
+
+=== Measurement Probability Model
+
+Similar to the beam-based range finder model, the likelihood field model considers three sources of noise and uncertainty:
+
+==== Measurement Noise
+
+Measurement noise is modeled using a zero-centered Gaussian distribution.
+
+Given the endpoint coordinates $bold(x)_(z_t^k)$, let $"dist"$ denote the Euclidean distance between the measured endpoint and the nearest occupied location in the map $m$:
+
+$
+"dist" =
+min_((x',y') \in m)
+sqrt(
+  (x_(z_t^k)-x')^2 +
+  (y_(z_t^k)-y')^2
+)
+$
+
+The probability of a sensor measurement is then given by:
+
+$
+p_"hit" (z_t^k | bold(x)_t,m)
+=
+epsilon_(sigma_"hit")("dist")
+$per
+
+where $epsilon_(sigma_"hit")$ is a zero-centered Gaussian distribution with standard deviation $sigma_"hit"$.
+
+The probability is highest when the measured endpoint lies directly on an obstacle and decreases as its distance from the nearest obstacle increases.
+
+#figure(
+  image("../images/5/6.8.png", width: 80%),
+  caption: [
+    (a) Example environment with three obstacles (gray). The robot is located towards the bottom of the figure and takes a measurement $z_t^k$ as indicated by the dashed line.
+
+    (b) Likelihood field for this obstacle configuration. The darker a location, the less likely it is to perceive an obstacle there. The probability $p(z_t^k | bold(x)_t,m)$ for the specific sensor beam is shown in @6.9.
+  ]
+) <6.8>
+
+The likelihood field represents the probability of detecting an obstacle as a function of its global $(x,y)$ coordinates.
+
+The density $p_"hit"$ can also be obtained by intersecting the likelihood field with the sensor axis, indicated by the dashed line in @6.8. The resulting one-dimensional probability distribution is shown in @6.9(a).
+
+==== Sensor Failures
+
+As in the beam-based model, maximum-range readings are assigned a distinct likelihood. This is modeled using a point-mass distribution:
+
+$
+p_"max" (z_t^k | bold(x)_t,m)
+$
+
+#definition[Point-Mass Distribution][
+A point-mass distribution is a probability distribution that assigns all its probability to a single point.
+]
+
+==== Unexplained Random Measurements
+
+Finally, a uniform distribution is used to model random measurements caused by unexplained perception errors:
+
+$
+p_"rand" (z_t^k | bold(x)_t,m)
+$
+
+==== Combined Measurement Model
+
+The desired measurement probability combines all three distributions using the mixing parameters $z_"hit"$, $z_"rand"$, and $z_"max"$:
+
+$
+p(z_t^k | bold(x)_t,m)
+=
+z_"hit" p_"hit" (z_t^k | bold(x)_t,m)
++
+z_"rand" p_"rand" (z_t^k | bold(x)_t,m)
++
+z_"max" p_"max" (z_t^k | bold(x)_t,m)
+$
+
+#figure(
+  image("../images/5/6.9.png", width: 80%),
+  caption: [
+    (a) Probability $p_"hit" (z_t^k)$ as a function of the measurement $z_t^k$, for the situation depicted in @6.8. Here the sensor beam passes by three obstacles, with respective nearest points $o_1$, $o_2$, and $o_3$.
+
+    (b) Sensor probability $p(z_t^k | bold(x)_t,m)$, obtained for the situation depicted in @6.8, by adding the two uniform distributions.
+  ]
+) <6.9>
+
+The resulting distribution combines the Gaussian likelihood $p_"hit"$ with the maximum-range and random measurement distributions, as illustrated in @6.9(b).
+
+As for the beam-based sensor model, the mixing parameters can be adjusted manually or learned using the maximum likelihood (ML) estimator.
+
+#definition[Likelihood Field][
+A representation of the likelihood of detecting an obstacle as a function of its global $(x,y)$ coordinates is called a *likelihood field*.
+]
+
+=== Likelihood Field Range Finder Algorithm
+
+The algorithm computes the probability of an entire sensor scan by multiplying the individual measurement probabilities, assuming independence between the noise affecting different sensor beams.
+
+#figure(
+  kind: "algorithm",
+  supplement: [Algorithm],
+  caption: [Likelihood field range finder model]
+)[
+  #set text(size: 9pt)
+  #block(
+    inset: 10pt,
+    stroke: 0.5pt,
+    radius: 4pt,
+  )[
+    #align(left)[
+     +  *Algorithm* Likelihood_field_range_finder_model($z_t, bold(x)_t, m$)
+
+    + $quad quad$ Initialize the accumulated measurement probability:
+        $q = 1$
+
+    + $quad quad$ For each sensor measurement $z_t^k$:
+
+    + $quad quad quad$ If $z_t^k != z_max$:
+
+     $quad quad quad quad $Transform the measurement endpoint into global coordinates:
+
+    + $quad quad quad quad x_(z_t^k) =
+            x +
+            x_(k,"sens") cos theta -
+            y_(k,"sens") sin theta +
+            z_t^k cos(theta + theta_(k,"sens"))
+            $
+    + $quad quad quad quad y_(z_t^k) =
+            y_(z_t^k) =
+            y +
+            y_(k,"sens") cos theta +
+            x_(k,"sens") sin theta +
+            z_t^k sin(theta + theta_(k,"sens"))
+            $
+
+      $quad quad quad quad$ Compute the Euclidean distance to the nearest occupied location in the map:
+
+    + $quad quad quad quad "dist" =
+            min_((x',y') in m)
+            sqrt(
+              (x_(z_t^k)-x')^2 +
+              (y_(z_t^k)-y')^2
+            )
+            $
+
+      $quad quad quad quad $ Update the accumulated probability:
+
+    + $quad quad quad quad q = q * (
+              z_"hit" * "prob"("dist",sigma_"hit")
+              + z_"rand" / z_max
+            )
+            $
+
+    + $quad$  *Return:* $q$
+    ]
+  ]
+]
+
+The algorithm follows the same outer-loop structure as the beam-based model. The accumulated probability $q$ is initialized to one and updated for every valid measurement.
+
+The condition checks whether the sensor reading corresponds to the maximum range. If so, the measurement is ignored.
+
+For all other measurements, the algorithm:
+- Computes the endpoint coordinates in the global reference frame.
+- Finds the nearest occupied location in the map and calculates its Euclidean distance.
+- Evaluates the Gaussian probability using $"prob"("dist",sigma_"hit")$.
+- Combines the Gaussian likelihood with the uniform random measurement component.
+- Multiplies the resulting probability by the accumulated likelihood.
+
+The function $"prob"("dist",sigma_"hit")$ computes the probability density of $"dist"$ under a zero-centered Gaussian distribution with standard deviation $sigma_"hit"$.
+
+=== Computational Efficiency
+
+The search for the nearest occupied location in the map is the most computationally expensive operation in the likelihood field algorithm.
+
+To speed up this search, it is advantageous to *pre-compute the likelihood field*. In this way, calculating the probability of a measurement requires only a coordinate transformation followed by a table lookup.
+
+#note[
+When a discrete grid is used, the lookup provides only an approximation because it might return coordinates that do not correspond exactly to the nearest obstacle.
+
+However, the resulting approximation typically has only a small effect on the measurement probability $p(z_t^k | bold(x)_t,m)$, even when moderately coarse grids are used.
+]
+
+#example[
+Consider a sensor endpoint projected into the global coordinate system. Instead of tracing the entire sensor beam and evaluating its possible intersections with obstacles, the likelihood field directly retrieves the probability associated with the endpoint location.
+
+If the endpoint lies close to an occupied cell, the Gaussian likelihood is high. If it lies far from any obstacle, the likelihood is low.
+]
+
+
+=== Extensions
+
+A key advantage of the likelihood field model over the beam-based model is its *smoothness*. Due to the smoothness of the Euclidean distance function, small changes in the robot pose $bold(x)_t$ only produce small changes in the resulting measurement probability distribution $p(z_t^k | bold(x)_t,m)$.
+
+Another advantage is that the pre-computation takes place in 2-D rather than 3-D, reducing the amount of information that needs to be stored.
+
+However, the likelihood field model has three main disadvantages:
+
++ *Dynamic obstacles:* The model does not explicitly account for people and other dynamic objects that might cause unexpected short-range measurements.
+
++ *Visibility constraints:* The model treats sensors as if they could see through walls. This is because ray casting is replaced by a nearest neighbor search, which cannot determine whether the path between the sensor and a measured endpoint is intercepted by an obstacle.
+
++ *Map uncertainty:* The model does not account for uncertainty in the map. In particular, it cannot properly handle unexplored areas, where the map is highly uncertain or unspecified.
+
+The basic algorithm `likelihood_field_range_finder_model` can be extended to reduce the impact of these limitations.
+
+One possible extension consists in classifying map occupancy values into three categories instead of only two:
+
+- *Occupied:* Locations containing obstacles.
+- *Free:* Locations known to be free of obstacles.
+- *Unknown:* Unexplored locations for which occupancy information is unavailable.
+
+When a sensor measurement endpoint $bold(x)_(z_t^k)$ falls into the *unknown* region, its probability is assumed to be constant:
+
+$
+p(z_t^k | bold(x)_t,m) = 1 / z_max
+$
+
+This is a crude probabilistic model, since it assumes that every sensor measurement is equally likely in unexplored space.
+
+#figure(
+  image("../images/5/6.10.png", width: 80%),
+  caption: [(a) Occupancy grid map of the San Jose Tech Museum, (b) pre-processed
+likelihood field.]
+) <6.10>
+
+As illustrated in @6.10, the distance to the nearest obstacle is used only inside the map, corresponding to the explored terrain. Outside the explored region, the measurement probability $p(z_t^k | bold(x)_t,m)$ is constant.
+
+For computational efficiency, it is advantageous to pre-compute the nearest neighbor for a fine-grained 2-D grid.
+
+#figure(
+  image("../images/5/6.11.png", width: 80%),
+  caption: [(a) Sensor scan, from a bird’s eye perspective. The robot is placed at the
+bottom of this figure, generating a proximity scan that consists of the 180 dots in front
+of the robot. (b) Likelihood function generated from this sensor scan. The darker a
+region, the smaller the likelihood for sensing an object there. Notice that occluded
+regions are white, hence infer no penalty.]
+) <6.11>
+
+Likelihood fields can also be defined over the visible space covered by the most recent scan, which effectively defines a *local map*.
+
+As shown in @6.11, this representation plays an important role in techniques that align individual sensor scans.
