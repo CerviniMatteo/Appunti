@@ -668,10 +668,10 @@ $
 alpha_t = alpha_(t-1) + theta.alt
 $
 
-Therefore, the updated robot pose is:
+Therefore, the prediction of the updated robot pose is:
 
  $
-    bold(x)_t =
+    overline(bold(x))_t =
     mat(
       X_t;
       Y_t;
@@ -688,7 +688,7 @@ in expanded form:
     stroke: 0.8pt,
     radius: 3pt,
     $
-      bold(x)_t =
+      overline(bold(x))_t =
       mat(
         X_(t-1) + rho (
         sin(alpha_(t-1) + theta.alt)
@@ -730,7 +730,7 @@ $
 alpha_t = alpha_(t-1)
 $
 
-Therefore, the updated robot pose is:
+Therefore, the prediction of the updated robot pose is:
 
 #align(center)[
   #set text(size: 1.1em)
@@ -752,7 +752,7 @@ In expanded form:
     stroke: 0.8pt,
     radius: 3pt,
     $
-      bold(x)_t =
+      overline(bold(x))_t =
       mat(
         X_(t-1) + s cos(alpha_(t-1));
         Y_(t-1) - s sin(alpha_(t-1));
@@ -817,7 +817,7 @@ Since the odometric motion model is non-linear, it can be represented by a funct
 
 
   $
-    bold(x)_t =
+    overline(bold(x))_t =
     g(
       bold(u)_t,
       bold(x)_(t-1)
@@ -837,7 +837,7 @@ The formulation in expanded form for the different types of motion is:
     stroke: 0.8pt,
     radius: 3pt,
     $
-      bold(x)_t =
+      overline(bold(x))_t =
       g(underbrace(mat(rho (sin(theta.alt));
           rho (cos(theta.alt) - 1);
           theta.alt),
@@ -859,7 +859,7 @@ The formulation in expanded form for the different types of motion is:
     stroke: 0.8pt,
     radius: 3pt,
     $
-      bold(x)_t =
+      overline(bold(x))_t =
       g(underbrace(mat(s;0;0),
           bold(u)_t
       ),     
