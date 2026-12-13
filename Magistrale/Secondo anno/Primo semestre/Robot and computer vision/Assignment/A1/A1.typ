@@ -929,7 +929,7 @@ Consequently, the camera measurements can be expressed directly
 in metric coordinates:
 
 $
-bold(z)_(i,t) =
+overline(bold(z))_(i,t) =
 mat(
   (h u_(i,t))/f;
   -(h v_(i,t))/f
@@ -944,8 +944,14 @@ $
 By combining the observations of the two points, we obtain the
 complete measurement vector:
 
+#align(center)[
+   #rect(
+    inset: 12pt,
+    stroke: 0.8pt,
+    radius: 3pt,
+
 $
-bold(z)_t =
+overline(bold(z))_t =
 mat(
   x_(1,t)^W;
   y_(1,t)^W;
@@ -953,6 +959,8 @@ mat(
   y_(2,t)^W
 )
 $
+)
+]
 
 These measurements provide information about the robot's
 position and orientation in the world reference frame.
@@ -961,16 +969,23 @@ To compare the camera measurements with the odometric estimate,
 we need to predict the world coordinates of the two observed
 points from the robot pose.
 
-The robot state is represented by its 2D pose:
+The prediction of therobot state is represented by its 2D pose:
 
+#align(center)[
+   #rect(
+    inset: 12pt,
+    stroke: 0.8pt,
+    radius: 3pt,
 $
-bold(x)_t =
+overline(bold(x))_t =
 mat(
   x_t;
   y_t;
   alpha_t
 )
 $
+   )
+]
 
 We represent the two points in homogeneous coordinates in the
 robot reference frame, starting from the robot origin:
@@ -1031,8 +1046,7 @@ mat(
 )
 $
 
-We can therefore define the measurement function *h* as a mapping
-from the robot pose to the expected camera measurements:
+In expanded form the measurement vector is:
 
 #align(center)[
   #rect(
@@ -1040,7 +1054,7 @@ from the robot pose to the expected camera measurements:
     stroke: 0.8pt,
     radius: 3pt,
     $
-      bold(h)(bold(x)_t) =
+      overline(bold(z))_t =
       mat(
         x_t;
         y_t;
@@ -1050,6 +1064,39 @@ from the robot pose to the expected camera measurements:
     $
   )
 ]
+
+We can therefore define the measurement function *h* as a mapping
+from the robot pose to the expected camera measurements:
+
+
+#align(center)[
+   #rect(
+    inset: 12pt,
+    stroke: 0.8pt,
+    radius: 3pt,
+    $
+      overline(bold(z))_t = h(overline(bold(x))_t)
+    $
+   )
+]  
+
+and in expanded form is:
+
+
+#align(center)[
+   #rect(
+    inset: 12pt,
+    stroke: 0.8pt,
+    radius: 3pt,
+    $
+      overline(bold(z))_t = h(mat(
+        x_t;
+        y_t;
+        alpha_t
+      ))
+    $
+   )
+]  
 
 This measurement function applies to both turning and straight
 motion. During straight motion, the robot orientation remains
@@ -1070,7 +1117,7 @@ The correction equations are derived from the standard Kalman filter equations, 
 
 The odometry provides the relative motion estimate $u_t$, which is used to predict the robot's new pose:
 $
-  bold(overline(x))_t = mat(x_t; y_t; alpha_t)
+  overline(bold(x))_t = mat(x_t; y_t; alpha_t)
 $
 
 #align(center)[
@@ -1111,7 +1158,7 @@ The covariance matrix $R_t$ represents the uncertainty associated with the odome
 The camera detects two points rigidly attached to the robot and provides the measurement vector $bold(z)_t$:
 
 $
-bold(z)_t =
+overline(bold(z))_t =
 mat(
   x_"1,t"^W;
   y_"1,t"^W;
@@ -1124,7 +1171,7 @@ The measurement equation is:
 
 #align(center)[
   #rect(inset: 12pt, stroke: 0.8pt, radius: 3pt)[
-    $ bold(z)_t = h(overline(bold(x)_t)) + delta_t $
+    $ overline(bold(z))_t = h(overline(bold(x)_t)) + delta_t $
   ]
 ]
 
