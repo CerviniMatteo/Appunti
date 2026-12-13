@@ -4671,11 +4671,13 @@ In practice, however, a considerable amount of information is sacrificed when us
 
 This loss of information makes certain problems more difficult, such as the data association problem of determining whether the robot has revisited a previously explored location.
 
+#example[
 The effects of feature extraction can be understood through a simple example.
 
 When opening your eyes, the visual image of the surrounding environment is probably sufficient to determine unambiguously where you are, even if your global position was uncertain beforehand.
 
 If, on the other hand, you only perceive a few features, such as the relative positions of doorposts and windowsills, you would probably be much less certain about your location. The available information might even be insufficient for global localization.
+]
 
 With the advent of faster computers, features have gradually lost importance in robotics.
 
@@ -4683,4 +4685,19 @@ In particular, when using range sensors, most state-of-the-art algorithms rely o
 
 Nevertheless, features remain useful for educational purposes. They allow us to introduce the basic concepts of probabilistic robotics and, with appropriate treatment of problems such as the correspondence problem, they can also be applied when maps consist of dense sets of scan points.
 
-For this reason, several algorithms in this book are first introduced using feature-based representations and subsequently extended to work with raw sensor measurements.
+For this reason, several algorithms in this notes are first introduced using feature-based representations and subsequently extended to work with raw sensor measurements.
+
+
+== Practical Considerations in Robot Perception
+
+The choice of a measurement model requires a trade-off between *physical realism* and its suitability for the algorithm using it. A physically realistic model may exhibit undesirable properties, such as probabilities that are not smooth with respect to the robot pose, potentially causing problems for algorithms such as particle filters.
+
+In general, more accurate models that extract more information from sensor measurements are preferable. Feature-based models, however, reduce the available information by projecting high-dimensional measurements into a lower-dimensional feature space. This may lead to inferior results, although it provides computational advantages.
+
+Another important issue is *overconfidence*. To make probabilistic algorithms computationally tractable, dependencies between measurements and latent variables present in the physical world are often ignored. Consequently, algorithms that integrate multiple observations may accumulate excessive confidence, eventually leading to incorrect conclusions.
+
+To mitigate this problem, it is useful to artificially reduce the information conveyed by sensor measurements.
+#remark[ One possibility is to project measurements into a lower-dimensional feature space, although this introduces information loss. A better alternative is to uniformly reduce the information by raising the measurement model to a power $alpha$. This reduces the confidence of the model without introducing additional variance into the outcome of the probabilistic algorithm.
+]
+
+== Introduction to Mobile Robot Localization
