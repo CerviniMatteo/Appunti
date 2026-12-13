@@ -944,7 +944,7 @@ bold(x)_t =
 mat(
   x_t;
   y_t;
-  theta.alt_t
+  alpha_t
 )
 $
 
@@ -962,8 +962,8 @@ The robot-to-world transformation is defined as:
 $
 T_R^W =
 mat(
-  cos(theta.alt_t), sin(theta.alt_t), x_t;
-  -sin(theta.alt_t), cos(theta.alt_t), y_t;
+  cos(alpha_t), sin(alpha_t), x_t;
+  -sin(alpha_t), cos(alpha_t), y_t;
   0, 0, 1
 )
 $
@@ -1001,8 +1001,8 @@ mat(
 T_R^W mat(l;0;1)
 =
 mat(
-  x_t + l cos(theta.alt_t);
-  y_t - l sin(theta.alt_t);
+  x_t + l cos(alpha_t);
+  y_t - l sin(alpha_t);
   1
 )
 $
@@ -1020,8 +1020,8 @@ from the robot pose to the expected camera measurements:
       mat(
         x_t;
         y_t;
-        x_t + l cos(theta.alt_t);
-        y_t - l sin(theta.alt_t)
+        x_t + l cos(alpha_t);
+        y_t - l sin(alpha_t)
       )
     $
   )
@@ -1035,26 +1035,6 @@ reference frame remains constant.
 
 The function therefore predicts the world coordinates of the two
 observed points based on the current robot pose estimate.
-== Belief Representation
-
-The robot state is represented probabilistically by a Gaussian belief:
-
-$
-"bel"(bold(x)_t) =
-N(bold(mu)_t,bold(Sigma)_t)
-$
-
-where:
-
-- $bold(mu)_t$ represents the estimated mean robot state.
-- $bold(Sigma)_t$ represents the covariance matrix associated with the state uncertainty.
-
-The EKF combines the odometric prediction with the camera measurements through two main steps:
-
-- *Prediction:* propagates the previous state estimate and its uncertainty using the odometric motion model.
-- *Correction:* incorporates the camera measurements to update the predicted state estimate and its uncertainty.
-
-The corresponding state and measurement noise models will be introduced in the following sections.
 
 == Robot belief update equations
 
@@ -1064,12 +1044,15 @@ The correction equations are derived from the standard Kalman filter equations, 
 
 === Prediction Step
 
-The odometry provides the relative motion estimate $bold(u)_t$, which is used to predict the robot's new pose:
+The odometry provides the relative motion estimate $u_t$, which is used to predict the robot's new pose:
+$
+  bold(overline(x))_t = mat(x_t; y_t; alpha_t)
+$
 
 #align(center)[
   #rect(inset: 12pt, stroke: 0.8pt, radius: 3pt)[
     $
-      overline(mu)_t = g(mu_(t-1), bold(u)_t) + epsilon_t
+      bold(overline(x))_t = g(bold(u_t), bold(x_(t-1)))) + epsilon_t
     $
   ]
 ]
@@ -1106,10 +1089,10 @@ The camera detects two points rigidly attached to the robot and provides the mea
 $
 bold(z)_t =
 mat(
-  u_1;
-  v_1;
-  u_2;
-  v_2
+  x_"1,t"^W;
+  y_"1,t"^W;
+  x_"2,t"^W;
+  y_"2,t"^W
 )
 $
 
@@ -1117,7 +1100,7 @@ The measurement equation is:
 
 #align(center)[
   #rect(inset: 12pt, stroke: 0.8pt, radius: 3pt)[
-    $ bold(z)_t = h(overline(mu)_t) + delta_t $
+    $ bold(z)_t = h(overline(bold(x)_t)) + delta_t $
   ]
 ]
 
@@ -1129,12 +1112,9 @@ where $h$ is the measurement function that predicts the camera measurements from
   ]
 ]
 
-The covariance matrix $Q_t$ represents the uncertainty associated with the camera measurements.
+The covariance matrix $Q_t$ accounts for both the intrinsic camera measurement noise and the uncertainty associated with the software identification of the two colored points.
 
-In addition to the intrinsic camera measurement noise, the uncertainty associated with the registration of the two colored points on the robot must also be considered. Therefore, $Q_t$ accounts for both sources of measurement uncertainty.
-
-Assuming that the measurement errors affecting the two points are independent and that their image coordinates are also uncorrelated, the covariance matrix is diagonal:
-
+Since the two colored points occupy distinct, non-overlapping image regions, their identification processes are assumed to be independent. Furthermore, assuming that the horizontal and vertical measurement errors are uncorrelated, the covariance matrix is diagonal:
 #align(center)[
   #rect(
     inset: 12pt,
@@ -1142,10 +1122,10 @@ Assuming that the measurement errors affecting the two points are independent an
     radius: 3pt,
     $
       Q_t = mat(delim:"[",
-        sigma_"q1"^2, 0, 0, 0;
-        0, sigma_"q2"^2, 0, 0;
-        0, 0, sigma_"q3"^2, 0;
-        0, 0, 0, sigma_"q4"^2
+        sigma_"q_u"^2, 0, 0, 0;
+        0, sigma_"q_v"^2, 0, 0;
+        0, 0, sigma_"q_u"^2, 0;
+        0, 0, 0, sigma_"q_v"^2
       )
     $
   )
