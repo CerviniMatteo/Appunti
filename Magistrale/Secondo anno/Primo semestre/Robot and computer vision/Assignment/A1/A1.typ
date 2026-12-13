@@ -608,35 +608,42 @@ bold(T)^(W)_(R_0) = I
 $
 
 
+== Odometry Motion Model
 
-
-== State Transition Model
-
-The robot pose in the world reference frame is represented by the
-state vector:
+The odometry motion model computes the probability of reaching a hypothesized successor pose given the initial pose and the relative odometry measurements:
 
 $
-  bold(x)_t =
-  mat(
-    X_t;
-    Y_t;
-    alpha_t
-  )
+p(bold(x)_t | bold(u)_t, bold(x)_(t-1))
 $
 
-The odometric measurements provide the relative transformation
-between two consecutive robot poses. By composing this
-transformation with the previous robot pose, we can determine
-the updated robot pose in the world reference frame.
+The model first extracts the relative motion parameters from the odometry measurements. It then computes the corresponding motion parameters implied by the initial and hypothesized successor poses. By comparing these two sets of parameters, it evaluates the likelihood of the hypothesized motion.
 
-=== Odometric control input
+=== State Representation
 
-The resulting state transition equations depend on the type of
-motion performed by the robot.
+The robot pose in the world reference frame is represented by the state vector:
+
+$
+bold(x)_t =
+mat(
+  X_t;
+  Y_t;
+  alpha_t
+)
+$
+
+where $X_t$ and $Y_t$ represent the robot position and $alpha_t$ its orientation.
+
+The odometric measurements provide the relative transformation between two consecutive robot poses. By composing this transformation with the previous robot pose, we can determine the updated robot pose in the world reference frame.
+
+=== Odometric Motion
+
+The resulting state transition equations depend on the type of motion performed by the robot.
 
 ==== Turning Motion
 
-When the robot is turning, the updated position is given by:
+When the robot performs a turning motion, its trajectory is modelled as an arc of a circle. The relative motion is described by the rotation angle $theta.alt$ and the turning radius $rho$.
+
+The updated position is given by:
 
 #align(center)[
   #set text(size: 1.1em)
@@ -658,31 +665,51 @@ When the robot is turning, the updated position is given by:
 The updated orientation is:
 
 $
-  alpha_t = alpha_(t-1) + theta.alt
+alpha_t = alpha_(t-1) + theta.alt
 $
 
 Therefore, the updated robot pose is:
+
+ $
+    bold(x)_t =
+    mat(
+      X_t;
+      Y_t;
+      alpha_(t-1) + theta.alt
+    )
+  $
+
+in expanded form:
+
+
 #align(center)[
   #rect(
     inset: 12pt,
     stroke: 0.8pt,
     radius: 3pt,
-$
-  bold(x)_t =
-  mat(
-    X_t;
-    Y_t;
-    alpha_(t-1) + theta.alt
+    $
+      bold(x)_t =
+      mat(
+        X_(t-1) + rho (
+        sin(alpha_(t-1) + theta.alt)
+        - sin(alpha_(t-1))
+      );
+      Y_(t-1) + rho (
+        cos(alpha_(t-1) + theta.alt)
+        - cos(alpha_(t-1))
+      );
+        alpha_(t-1) + theta.alt
+      )
+    $
   )
-$
-)
 ]
-
 ==== Straight Motion
 
-When the robot moves in a straight line, the angular displacement
-is zero and the distance travelled by the robot's center is
-$s = s_"dx" = s_"sx"$.
+When the robot moves in a straight line, the angular displacement is zero and the distance travelled by the robot's center is:
+
+$
+s = s_"dx" = s_"sx"
+$
 
 The updated position is:
 
@@ -700,102 +727,126 @@ The updated position is:
 Since there is no rotation, the robot orientation remains unchanged:
 
 $
-  alpha_t = alpha_(t-1)
+alpha_t = alpha_(t-1)
 $
 
 Therefore, the updated robot pose is:
+
+#align(center)[
+  #set text(size: 1.1em)
+  $
+    mat(delim: "[", X_t; Y_t) =
+    mat(delim: "[",
+      X_(t-1);
+      Y_(t-1);
+      alpha_(t-1)
+    )
+  $
+]
+
+In expanded form:
+
 #align(center)[
   #rect(
     inset: 12pt,
     stroke: 0.8pt,
     radius: 3pt,
-$
-  bold(x)_t =
-  mat(
-    X_(t-1) + s cos(alpha_(t-1));
-    Y_(t-1) - s sin(alpha_(t-1));
-    alpha_(t-1)
-  )
-$
+    $
+      bold(x)_t =
+      mat(
+        X_(t-1) + s cos(alpha_(t-1));
+        Y_(t-1) - s sin(alpha_(t-1));
+        alpha_(t-1)
+      )
+    $
   )
 ]
 
 === State Transition Function
 
-From the previous equations, we can identify the previous robot
-pose:
+The previous robot pose is represented by:
 
 $
-  bold(x)_(t-1) =
-  mat(
-    X_(t-1);
-    Y_(t-1);
-    alpha_(t-1)
-  )
+bold(x)_(t-1) =
+mat(
+  X_(t-1);
+  Y_(t-1);
+  alpha_(t-1)
+)
 $
 
-The control input contains the relative motion parameters
-obtained from the odometric measurements:
+The control input contains the relative motion parameters obtained from the odometric measurements:
 
-- For turning motion, the control input is represented by
-#align(center)[
-  #rect(
-    inset: 12pt,
-    stroke: 0.8pt,
-    radius: 3pt,
-  $
-    u_t =
-    mat(
-      rho (sin(alpha_(t-1) + theta.alt) - sin(alpha_(t-1)));
-      rho (cos(alpha_(t-1) + theta.alt) - cos(alpha_(t-1)))
-    ).
-  $
-  )
-  ]
+- For turning motion, the control input is represented by:
 
-- For straight motion, the control input is represented by
   #align(center)[
     #rect(
-    inset: 12pt,
-    stroke: 0.8pt,
-    radius: 3pt,
-  $
-    u_t =
-    mat(
-      s cos(alpha_(t-1));
-      -s sin(alpha_(t-1))
-    ).
-  $
+      inset: 12pt,
+      stroke: 0.8pt,
+      radius: 3pt,
+      $
+        bold(u)_t =
+        mat(
+          rho (sin(theta.alt));
+          rho (cos(theta.alt) - 1);
+          theta.alt
+        )
+      $
     )
   ]
 
-Since the odometric motion model is non-linear, it can be represented
-by a function *g* that maps the previous robot pose and the control
-input to the current robot pose:
+- For straight motion, the control input is represented by:
+
+  #align(center)[
+    #rect(
+      inset: 12pt,
+      stroke: 0.8pt,
+      radius: 3pt,
+      $
+        bold(u)_t =
+        mat(
+          s;
+          0;
+          0
+        )
+      $
+    )
+  ]
+
+Since the odometric motion model is non-linear, it can be represented by a function $g$ that maps the previous robot pose and the control input to the current robot pose:
+
 #align(center)[
   #rect(
     inset: 12pt,
     stroke: 0.8pt,
     radius: 3pt,
-$
-  bold(x)_t =
-  g(
-    bold(x)_(t-1),
-    u_t
-  )
-$
+    $
+      bold(x)_t =
+      g(
+        bold(x)_(t-1),
+        bold(u)_t
+      )
+    $
   )
 ]
 
 where:
 
-- $bold(x)_(t-1)$ is the previous robot pose in the world reference
-  frame, representing the system state at time $t-1$.
-- $u_t$ contains the odometric motion parameters, representing the
-  control input at time $t$.
-- $g$ is the non-linear state transition function that predicts
-  the robot pose at time $t$.
+- $bold(x)_(t-1)$ is the previous robot pose in the world reference frame, representing the system state at time $t-1$.
+- $bold(u)_t$ contains the relative odometric motion parameters, representing the control input at time $t$.
+- $g$ is the non-linear state transition function that predicts the robot pose at time $t$.
 
+=== Motion Probability
+
+The odometry motion model evaluates the probability of a hypothesized successor pose given the initial pose and the relative odometry measurements:
+
+$
+p(bold(x)_t | bold(u)_t, bold(x)_(t-1))
+$
+
+To compute this probability, the model extracts the relative motion parameters from the odometry measurements and compares them with the motion parameters implied by the initial and hypothesized successor poses.
+
+The difference between these parameters represents the motion error, which is used to evaluate the likelihood of the hypothesized successor pose.
 
 == Camera Measurement Model
 
@@ -1011,19 +1062,19 @@ The robot belief update is performed in two main steps: prediction and correctio
 
 The correction equations are derived from the standard Kalman filter equations, adapted to the non-linear case through linearization.
 
-=== Prediction step
+=== Prediction Step
 
-The odometry provides the relative motion estimate $u_t$ which is used to predict the robot's new pose:
+The odometry provides the relative motion estimate $bold(u)_t$, which is used to predict the robot's new pose:
 
 #align(center)[
   #rect(inset: 12pt, stroke: 0.8pt, radius: 3pt)[
     $
-    overline(mu)_t = g(mu_(t-1), u_t) + epsilon_t
+      overline(mu)_t = g(mu_(t-1), bold(u)_t) + epsilon_t
     $
   ]
 ]
 
-where $epsilon_t$ is the state transition noise, assumed to be Gaussian with zero mean and covariance $R_t$:
+where $epsilon_t$ represents the state transition noise, assumed to be Gaussian with zero mean and covariance $R_t$:
 
 #align(center)[
   #rect(inset: 12pt, stroke: 0.8pt, radius: 3pt)[
@@ -1031,22 +1082,71 @@ where $epsilon_t$ is the state transition noise, assumed to be Gaussian with zer
   ]
 ]
 
-=== Correction step
+The covariance matrix $R_t$ represents the uncertainty associated with the odometric motion. Since the differential-drive robot has two translational displacements and one angular displacement, we assume three independent motion errors. Therefore, $R_t$ is a diagonal covariance matrix:
 
-The camera detects two points rigidly attached to the robot and provides the measurement vector $z_t$. 
+#align(center)[
+  #rect(
+    inset: 12pt,
+    stroke: 0.8pt,
+    radius: 3pt,
+    $
+      R_t = mat(delim:"[",
+        sigma_"r1"^2, 0, 0;
+        0, sigma_"r2"^2, 0;
+        0, 0, sigma_"r3"^2
+      )
+    $
+  )
+]
+
+=== Correction Step
+
+The camera detects two points rigidly attached to the robot and provides the measurement vector $bold(z)_t$:
+
+$
+bold(z)_t =
+mat(
+  u_1;
+  v_1;
+  u_2;
+  v_2
+)
+$
 
 The measurement equation is:
 
 #align(center)[
-#rect(inset: 12pt, stroke: 0.8pt, radius: 3pt)[
-  $ z_t = h(overline(mu)_t) + delta_t $
-]
+  #rect(inset: 12pt, stroke: 0.8pt, radius: 3pt)[
+    $ bold(z)_t = h(overline(mu)_t) + delta_t $
+  ]
 ]
 
-where $delta_t$ is the measurement noise, assumed to be Gaussian with zero mean and covariance $Q_t$:
+where $h$ is the measurement function that predicts the camera measurements from the robot pose, and $delta_t$ represents the measurement noise, assumed to be Gaussian with zero mean and covariance $Q_t$:
 
 #align(center)[
   #rect(inset: 12pt, stroke: 0.8pt, radius: 3pt)[
     $ delta_t approx N(0, Q_t) $
   ]
+]
+
+The covariance matrix $Q_t$ represents the uncertainty associated with the camera measurements.
+
+In addition to the intrinsic camera measurement noise, the uncertainty associated with the registration of the two colored points on the robot must also be considered. Therefore, $Q_t$ accounts for both sources of measurement uncertainty.
+
+Assuming that the measurement errors affecting the two points are independent and that their image coordinates are also uncorrelated, the covariance matrix is diagonal:
+
+#align(center)[
+  #rect(
+    inset: 12pt,
+    stroke: 0.8pt,
+    radius: 3pt,
+    $
+      Q_t = mat(delim:"[",
+        sigma_"q1"^2, 0, 0, 0;
+        0, sigma_"q2"^2, 0, 0;
+        0, 0, sigma_"q3"^2, 0;
+        0, 0, 0, sigma_"q4"^2
+      )
+    $
+  )
 ]
