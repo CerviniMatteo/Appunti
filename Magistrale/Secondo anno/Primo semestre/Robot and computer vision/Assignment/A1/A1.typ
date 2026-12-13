@@ -1,5 +1,6 @@
 #import "@preview/scholia:0.1.0": *
 #show: scholia.with()
+#show math.equation.where(block: true): it => align(center, it)
 
 #cover("Computer and robot vision", subtitle: "First assignment", author: "Cervini Matteo", date: "A.A. 26/27")
 
@@ -103,7 +104,14 @@ represents the robot orientation for both directions of rotation.
 The first step is to translate the robot's pose from the previous pose at time $t-1$ to the CIR, using a translation along the local $y$-axis.
 
 The translation distance is:
+#align(center)[
+  #rect(
+    inset: 12pt,
+    stroke: 0.8pt,
+    radius: 3pt,
 $ rho = d + b/2 $
+  )
+]
 
 However, we are traveling against the y-axis direction, therefore, the corresponding homogeneous transformation is:
 
@@ -202,6 +210,10 @@ Thus, the resulting relative transformation is:
 
 #align(center)[
   #set text(size: 1.2em)
+  #rect(
+    inset: 12pt,
+    stroke: 0.8pt,
+    radius: 3pt,
   $
     bold(T)^(R_(t-1))_(R_t) =
     mat(delim: "[",
@@ -210,6 +222,7 @@ Thus, the resulting relative transformation is:
       0, 0, 1
     )
   $
+  )
 ]
 
 
@@ -228,18 +241,19 @@ $
 
 When the robot is turning, the relative transformation describes
 a rotation around the instantaneous center of rotation. By
-substituting the corresponding transformations, we obtain:
+composing the previous robot pose with the relative transformation,
+we obtain:
 
 #align(center)[
   #set text(size: 1.1em)
   $
     bold(T)^W_(R_t) =
-    mat(delim: "[",
+    mat(
       cos(alpha_(t-1)), sin(alpha_(t-1)), X_(t-1);
       -sin(alpha_(t-1)), cos(alpha_(t-1)), Y_(t-1);
       0, 0, 1
     )
-    mat(delim: "[",
+    mat(
       cos(theta.alt), sin(theta.alt), rho sin(theta.alt);
       -sin(theta.alt), cos(theta.alt), rho(cos(theta.alt)-1);
       0, 0, 1
@@ -247,11 +261,80 @@ substituting the corresponding transformations, we obtain:
   $
 ]
 
-Expanding the matrix product, we obtain the updated transformation
-matrix:
+Expanding the matrix product, we obtain:
 
 #align(center)[
+  #set text(size: 1em)
+  $
+    bold(T)^W_(R_t) =
+    mat(
+      cos(alpha_(t-1)) cos(theta.alt) - sin(alpha_(t-1)) sin(theta.alt),
+      cos(alpha_(t-1)) sin(theta.alt) + sin(alpha_(t-1)) cos(theta.alt),
+      X_t;
+      -sin(alpha_(t-1)) cos(theta.alt) - cos(alpha_(t-1)) sin(theta.alt),
+      -sin(alpha_(t-1)) sin(theta.alt) + cos(alpha_(t-1)) cos(theta.alt),
+      Y_t;
+      0, 0, 1
+    )
+  $
+]
+
+Using the trigonometric identities for the sine and cosine of a sum we can simplify the expressions for the updated position.
+
+For the $X$ coordinate:
+
+$
+X_t = X_(t-1) + rho (
+  cos(alpha_(t-1)) sin(theta.alt)
+  + sin(alpha_(t-1)) (cos(theta.alt)-1)
+)
+$
+
+#align(center)[
+#rect(
+    inset: 12pt,
+    stroke: 0.8pt,
+    radius: 3pt,  
+$
+X_t = X_(t-1) + rho (
+  sin(alpha_(t-1) + theta.alt)
+  - sin(alpha_(t-1))
+)
+$
+)
+]
+
+Similarly, for the $Y$ coordinate:
+
+$
+Y_t = Y_(t-1) + rho (
+  -sin(alpha_(t-1)) sin(theta.alt)
+  + cos(alpha_(t-1)) (cos(theta.alt)-1)
+)
+$
+#align(center)[
+  #rect(
+    inset: 12pt,
+    stroke: 0.8pt,
+    radius: 3pt,
+$
+Y_t = Y_(t-1) + rho (
+  cos(alpha_(t-1) + theta.alt)
+  - cos(alpha_(t-1))
+)
+$
+)
+]
+
+The rotation components can be simplified using the same
+trigonometric identities. The transformation matrix can therefore
+be rewritten in a more compact form:
+#align(center)[
   #set text(size: 1.1em)
+  #rect(
+    inset: 12pt,
+    stroke: 0.8pt,
+    radius: 3pt,
   $
     bold(T)^W_(R_t) =
     mat(
@@ -264,52 +347,51 @@ matrix:
       0, 0, 1
     )
   $
+  )
 ]
 
-The robot's updated orientation is therefore:
+The translation components can also be expressed in a more compact
+form by applying the same trigonometric identities:
 
 #align(center)[
+  #set text(size: 1.1em)
+  #rect(
+    inset: 12pt,
+    stroke: 0.8pt,
+    radius: 3pt,
+  $
+    mat(X_t; Y_t) =
+    mat(
+      X_(t-1) + rho (sin(alpha_(t-1) + theta.alt) - sin(alpha_(t-1)));
+      Y_(t-1) + rho (cos(alpha_(t-1) + theta.alt) - cos(alpha_(t-1)))
+    )
+  $
+  )
+]
+
+From the resulting transformation matrix, we can extract the
+updated robot pose. Its orientation is given by:
+
+#align(center)[
+  #rect(
+    inset: 12pt,
+    stroke: 0.8pt,
+    radius: 3pt,
   $
     alpha_t = alpha_(t-1) + theta.alt
   $
+  )
 ]
 
-The updated position corresponds to the translation component,
-given by the last column of the resulting matrix:
+Therefore, the updated robot pose is:
 
 #align(center)[
-  #set text(size: 1.1em)
   $
-    mat(delim: "[", X_t; Y_t) =
-    mat(delim: "[",
-      X_(t-1) + rho (
-        cos(alpha_(t-1)) sin(theta.alt)
-        + sin(alpha_(t-1)) (cos(theta.alt) - 1)
-      );
-      Y_(t-1) + rho (
-        -sin(alpha_(t-1)) sin(theta.alt)
-        + cos(alpha_(t-1)) (cos(theta.alt) - 1)
-      )
-    )
-  $
-]
-
-Using the trigonometric identities for the sine and cosine of a sum,
-we can simplify the expressions for the updated position:
-
-#align(center)[
-  #set text(size: 1.1em)
-  $
-    mat(delim: "[", X_t; Y_t) =
-    mat(delim: "[",
-      X_(t-1) + rho (
-        sin(alpha_(t-1) + theta.alt)
-        - sin(alpha_(t-1))
-      );
-      Y_(t-1) + rho (
-        cos(alpha_(t-1) + theta.alt)
-        - cos(alpha_(t-1))
-      )
+    bold(x)_t =
+    mat(
+      X_t;
+      Y_t;
+      alpha_t
     )
   $
 ]
@@ -353,10 +435,17 @@ $
 
 where $s$ is the distance travelled by the robot's center,
 equal to the distance travelled by either wheel:
-
+#align(center)[
+#rect(
+    inset: 12pt,
+    stroke: 0.8pt,
+    radius: 3pt,
 $
+
   s = s_"dx" = s_"sx"
 $
+)
+]
 
 By composing the relative transformation with the previous world
 pose, we obtain:
@@ -382,6 +471,10 @@ Expanding the matrix product, the updated transformation becomes:
 
 #align(center)[
   #set text(size: 1.1em)
+  #rect(
+    inset: 12pt,
+    stroke: 0.8pt,
+    radius: 3pt,
   $
     bold(T)^W_(R_t) =
     mat(
@@ -392,20 +485,30 @@ Expanding the matrix product, the updated transformation becomes:
       0, 0, 1
     )
   $
+  )
 ]
 
 Since there is no rotation, the robot orientation remains unchanged:
 
 #align(center)[
+  #rect(
+    inset: 12pt,
+    stroke: 0.8pt,
+    radius: 3pt,
   $
     alpha_t = alpha_(t-1)
   $
+  )
 ]
 
 The updated position is given by the translation component:
 
 #align(center)[
   #set text(size: 1.1em)
+  #rect(
+    inset: 12pt,
+    stroke: 0.8pt,
+    radius: 3pt,
   $
     mat(delim: "[", X_t; Y_t) =
     mat(delim: "[",
@@ -413,6 +516,7 @@ The updated position is given by the translation component:
       Y_(t-1) - s sin(alpha_(t-1))
     )
   $
+  )
 ]
 
 === Updated Robot Pose
@@ -484,15 +588,15 @@ bold(x)_t = mat(
 )
 $
 
-where $X_t$ and $Y_t$ represent the robot position in the world reference frame, while $alpha_t$ represents its orientation.
+where $X_t$ and $Y_t$ represent the robot position in the world reference frame, while $alpha_t$ represents its orientation. All angles follow the adopted clockwise-positive convention.
 
 The corresponding homogeneous transformation is:
 
 $
 bold(T)^(W)_(R_t) =
 mat(delim:"[",
-  cos alpha_t, -sin alpha_t, X_t;
-  sin alpha_t, cos alpha_t, Y_t;
+  cos alpha_t, sin alpha_t, X_t;
+  -sin alpha_t, cos alpha_t, Y_t;
   0, 0, 1
 )
 $
@@ -558,7 +662,11 @@ $
 $
 
 Therefore, the updated robot pose is:
-
+#align(center)[
+  #rect(
+    inset: 12pt,
+    stroke: 0.8pt,
+    radius: 3pt,
 $
   bold(x)_t =
   mat(
@@ -567,6 +675,8 @@ $
     alpha_(t-1) + theta.alt
   )
 $
+)
+]
 
 ==== Straight Motion
 
@@ -594,7 +704,11 @@ $
 $
 
 Therefore, the updated robot pose is:
-
+#align(center)[
+  #rect(
+    inset: 12pt,
+    stroke: 0.8pt,
+    radius: 3pt,
 $
   bold(x)_t =
   mat(
@@ -603,6 +717,8 @@ $
     alpha_(t-1)
   )
 $
+  )
+]
 
 === State Transition Function
 
@@ -622,6 +738,11 @@ The control input contains the relative motion parameters
 obtained from the odometric measurements:
 
 - For turning motion, the control input is represented by
+#align(center)[
+  #rect(
+    inset: 12pt,
+    stroke: 0.8pt,
+    radius: 3pt,
   $
     u_t =
     mat(
@@ -629,8 +750,15 @@ obtained from the odometric measurements:
       rho (cos(alpha_(t-1) + theta.alt) - cos(alpha_(t-1)))
     ).
   $
+  )
+  ]
 
 - For straight motion, the control input is represented by
+  #align(center)[
+    #rect(
+    inset: 12pt,
+    stroke: 0.8pt,
+    radius: 3pt,
   $
     u_t =
     mat(
@@ -638,11 +766,17 @@ obtained from the odometric measurements:
       -s sin(alpha_(t-1))
     ).
   $
+    )
+  ]
 
 Since the odometric motion model is non-linear, it can be represented
 by a function *g* that maps the previous robot pose and the control
 input to the current robot pose:
-
+#align(center)[
+  #rect(
+    inset: 12pt,
+    stroke: 0.8pt,
+    radius: 3pt,
 $
   bold(x)_t =
   g(
@@ -650,6 +784,8 @@ $
     u_t
   )
 $
+  )
+]
 
 where:
 
@@ -682,12 +818,12 @@ $
 
 The first point $P_1$ coincides with the origin of the robot
 reference frame, while the second point $P_2$ is located at a
-known distance $d$ along the robot's forward axis:
+known distance $l$ along the robot's forward axis:
 
 $
 P_1^R = mat(0;0;0)
 quad
-P_2^R = mat(d;0;0)
+P_2^R = mat(l;0;0)
 $
 
 Since the robot moves on a 2D plane, both points have
@@ -767,7 +903,7 @@ robot reference frame, starting from the robot origin:
 $
 P_1^R = mat(0;0;1)
 quad
-P_2^R = mat(d;0;1)
+P_2^R = mat(l;0;1)
 $
 
 The robot-to-world transformation is defined as:
@@ -811,11 +947,11 @@ mat(
   1
 )
 =
-T_R^W mat(d;0;1)
+T_R^W mat(l;0;1)
 =
 mat(
-  x_t + d cos(theta.alt_t);
-  y_t - d sin(theta.alt_t);
+  x_t + l cos(theta.alt_t);
+  y_t - l sin(theta.alt_t);
   1
 )
 $
@@ -823,17 +959,30 @@ $
 We can therefore define the measurement function *h* as a mapping
 from the robot pose to the expected camera measurements:
 
-$
-bold(h)(bold(x)_t) =
-mat(
-  x_t;
-  y_t;
-  x_t + d cos(theta.alt_t);
-  y_t - d sin(theta.alt_t)
-)
-$
+#align(center)[
+  #rect(
+    inset: 12pt,
+    stroke: 0.8pt,
+    radius: 3pt,
+    $
+      bold(h)(bold(x)_t) =
+      mat(
+        x_t;
+        y_t;
+        x_t + l cos(theta.alt_t);
+        y_t - l sin(theta.alt_t)
+      )
+    $
+  )
+]
 
-This function predicts the world coordinates of the two
+This measurement function applies to both turning and straight
+motion. During straight motion, the robot orientation remains
+unchanged, while during turning motion it changes. In both cases,
+the relative position of the two observed points in the robot
+reference frame remains constant.
+
+The function therefore predicts the world coordinates of the two
 observed points based on the current robot pose estimate.
 == Belief Representation
 
@@ -866,19 +1015,38 @@ The correction equations are derived from the standard Kalman filter equations, 
 
 The odometry provides the relative motion estimate $u_t$ which is used to predict the robot's new pose:
 
-$
-overline(mu)_t = g(mu_(t-1), u_t) + epsilon_t
-$
+#align(center)[
+  #rect(inset: 12pt, stroke: 0.8pt, radius: 3pt)[
+    $
+    overline(mu)_t = g(mu_(t-1), u_t) + epsilon_t
+    $
+  ]
+]
 
 where $epsilon_t$ is the state transition noise, assumed to be Gaussian with zero mean and covariance $R_t$:
-$ epsilon_t approx N(0, R_t) $
+
+#align(center)[
+  #rect(inset: 12pt, stroke: 0.8pt, radius: 3pt)[
+    $ epsilon_t approx N(0, R_t) $
+  ]
+]
 
 === Correction step
 
 The camera detects two points rigidly attached to the robot and provides the measurement vector $z_t$. 
 
 The measurement equation is:
-$ z_t = h(overline(mu)_t) + delta_t $
+
+#align(center)[
+#rect(inset: 12pt, stroke: 0.8pt, radius: 3pt)[
+  $ z_t = h(overline(mu)_t) + delta_t $
+]
+]
 
 where $delta_t$ is the measurement noise, assumed to be Gaussian with zero mean and covariance $Q_t$:
-$ delta_t approx N(0, Q_t) $
+
+#align(center)[
+  #rect(inset: 12pt, stroke: 0.8pt, radius: 3pt)[
+    $ delta_t approx N(0, Q_t) $
+  ]
+]
