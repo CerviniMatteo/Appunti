@@ -316,10 +316,31 @@ we can simplify the expressions for the updated position:
 
 ==== Straight Motion
 
-When the robot moves in a straight line, there is no angular
-displacement, i.e. $theta.alt = 0$. The relative transformation
-therefore reduces to a pure translation along the robot's
-forward direction:
+When the robot moves in a straight line, both wheels travel
+the same distance, so the difference between their arc lengths
+is zero. Consequently, the angular displacement is:
+
+$
+theta.alt = frac(s_"sx" - s_"dx", b) = 0
+$
+
+From the geometric relationship defining the radius of
+curvature:
+
+$
+d = s_"dx" frac(b, s_"sx" - s_"dx")
+$
+
+as the difference between the wheel displacements approaches
+zero, the denominator approaches zero and the radius of
+curvature tends to infinity. In this case, the robot follows
+a straight trajectory rather than a circular arc.
+
+Therefore, the robot follows a straight trajectory rather
+than a circular arc.
+
+The relative transformation consequently reduces to a pure
+translation along the robot's forward direction:
 
 $
   bold(T)^(R_(t-1))_(R_t) =
@@ -330,7 +351,8 @@ $
   )
 $
 
-where the distance travelled by the robot's center is:
+where $s$ is the distance travelled by the robot's center,
+equal to the distance travelled by either wheel:
 
 $
   s = s_"dx" = s_"sx"
