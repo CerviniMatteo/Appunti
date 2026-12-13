@@ -4288,3 +4288,399 @@ regions are white, hence infer no penalty.]
 Likelihood fields can also be defined over the visible space covered by the most recent scan, which effectively defines a *local map*.
 
 As shown in @6.11, this representation plays an important role in techniques that align individual sensor scans.
+
+
+== Feature-Based Measurement Models
+
+Feature-based  measurement models are based on the idea of extracting relevant features from sensor data to improve the accuracy and efficiency of the robot's perception.
+
+=== Feature Extraction
+
+The sensor models discussed so far are all based on *raw sensor measurements*. An alternative approach consists in extracting *features* from the measurements.
+
+If we denote the feature extractor as a function $f$, the features extracted from a range measurement are given by:
+
+$
+f(z_t)
+$
+
+Most feature extractors extract a small number of features from high-dimensional sensor measurements.
+
+A key advantage of this approach is the substantial reduction in computational complexity. While inference in the high-dimensional measurement space can be computationally expensive, inference in the corresponding low-dimensional feature space can be orders of magnitude more efficient.
+
+The discussion of specific algorithms for feature extraction is beyond the scope of this course. The literature provides a wide range of feature extraction techniques for different types of sensors.
+
+For range sensors, common features include:
+
+- *Lines*, which typically correspond to walls.
+- *Corners*, which correspond to corners in the environment.
+- *Local minima* in range scans, which may correspond to objects such as tree trunks.
+
+When cameras are used for navigation, image processing falls into the domain of *computer vision*. Computer vision provides numerous techniques for extracting features from camera images.
+
+Popular visual features include edges, corners, distinctive patterns, and objects with distinctive appearances.
+
+In robotics, it is also common to define entire places as features, such as hallways and intersections.
+
+=== Landmark Measurements
+
+In many robotics applications, features correspond to distinct objects in the physical world. For example, in indoor environments, features may correspond to doorposts or windowsills, whereas outdoors they may correspond to tree trunks or corners of buildings.
+
+#definition[Landmarks][
+Physical objects that are used as features for robot navigation are called *landmarks*.
+]
+
+The most common model for processing landmarks assumes that the sensor can measure the *range* and *bearing* of a landmark relative to the robot's local coordinate frame.
+
+Sensors providing these measurements are called *range and bearing sensors*.
+
+The existence of a range-and-bearing sensor is a reasonable assumption. Any local feature extracted from range scans comes with range and bearing information. Similarly, visual features detected using stereo vision also provide range and bearing information.
+
+In addition to range and bearing, the feature extractor may generate a *signature*.
+
+#definition[Landmark Signature][
+A *signature* is a numerical value that characterizes a landmark. For example, it may represent the average color of the observed landmark.
+
+Alternatively, it may be an integer identifying the type of landmark or a multidimensional vector describing several properties, such as its height and color.
+]
+
+Let $r$ denote the range, $phi$ the bearing, and $s$ the signature of an observed landmark.
+
+The feature vector is represented as a collection of triplets:
+
+$
+f(z_t) =
+product_i f_t^i
+=
+{
+mat(r_t^1;phi_t^1;s_t^1),
+mat(r_t^2;phi_t^2;s_t^2),
+dots
+}
+$ <6.38>
+
+The number of features identified at each time step is variable.
+
+Many probabilistic robotics algorithms assume *conditional independence* between the features. Under this assumption, the probability of the complete feature vector can be expressed as the product of the individual feature probabilities:
+
+$
+p(f(z_t) | bold(x)_t,m)
+=
+product_i
+p(r_t^i,phi_t^i,s_t^i | bold(x)_t,m)
+$ <6.39>
+
+Conditional independence holds when the noise affecting each individual measurement $(r_t^i,phi_t^i,s_t^i)^T$ is independent of the noise affecting every other measurement $(r_t^j,phi_t^j,s_t^j)^T$, for $i != j$.
+
+Under this assumption, features can be processed one at a time, just as in the range measurement models discussed previously. This considerably simplifies the development of algorithms implementing probabilistic measurement models.
+
+Let us now define a sensor model for features.
+
+At the beginning of this chapter, two types of maps were distinguished: *feature-based maps* and *location-based maps*. Landmark measurement models are usually defined only for feature-based maps.
+
+A feature-based map consists of a list of features:
+
+$
+m = {m^1,m^2,dots,m^n}
+$
+
+Each feature may possess a signature and a location coordinate.
+
+The location of a feature $m^j$, denoted by $m_x^j$ and $m_y^j$, corresponds to its coordinates in the global reference frame of the map.
+
+The measurement vector for a noise-free landmark sensor can be easily specified using standard geometric relationships.
+
+Noise in landmark perception is modeled using independent Gaussian noise affecting the range, bearing, and signature.
+
+The resulting measurement model considers the case in which the $i$-th observed feature at time $t$ corresponds to the $j$-th landmark in the map.
+
+As usual, the robot pose is represented by:
+
+$
+bold(x)_t =
+mat(
+  x;
+  y;
+  theta
+)
+$
+
+The measurement model is:
+
+$
+mat(
+  r_t^i;
+  phi_t^i;
+  s_t^i
+)
+=
+mat(
+  sqrt((m_x^j-x)^2+(m_y^j-y)^2);
+  tan^(-1)(m_y^j-y,m_x^j-x)-theta;
+  s^j
+)
++
+mat(
+  epsilon_(sigma_r);
+  epsilon_(sigma_phi);
+  epsilon_(sigma_s)
+)
+$ <6.40>
+
+Here, $epsilon_(sigma_r)$, $epsilon_(sigma_phi)$, and $epsilon_(sigma_s)$ are zero-mean Gaussian error variables with standard deviations $sigma_r$, $sigma_phi$, and $sigma_s$, respectively.
+
+The three noise components are assumed to be independent.
+
+=== Sensor Model with Known Correspondence
+
+A key problem associated with range-and-bearing sensors is known as the *data association problem*.
+
+#definition[Data Association Problem][
+The *data association problem* arises when observed landmarks cannot be uniquely identified, so that uncertainty remains regarding the identity of an observed feature and its correspondence to a landmark in the map.
+]
+
+To develop a range-and-bearing sensor model, it is useful to introduce a *correspondence variable* between an observed feature $f_t^i$ and a landmark $m^j$ in the map.
+
+This variable is denoted by $c_t^i$ and takes values in:
+
+$
+c_t^i in {1,dots,N+1}
+$
+
+where $N$ is the number of landmarks in the map $m$.
+
+If $c_t^i=j <= N$, the $i$-th feature observed at time $t$ corresponds to the $j$-th landmark in the map.
+
+In other words, $c_t^i$ represents the true identity of the observed feature.
+
+The only exception is the case:
+
+$
+c_t^i = N+1
+$
+
+In this case, the observed feature does not correspond to any feature in the map.
+
+This possibility is important for handling *spurious landmarks*, but it is also relevant to robotic mapping, where the robot may encounter landmarks that have not previously been observed or included in the map.
+
+The following algorithm computes the probability of a feature measurement $f_t^i$ when its correspondence $c_t^i$ is known and satisfies $c_t^i <= N$.
+
+The algorithm first retrieves the corresponding landmark from the map. It then calculates the true range and bearing to that landmark and evaluates the probability of the observed range, bearing, and signature.
+
+The individual probabilities are multiplied under the assumption that the measurement noise affecting these three quantities is independent.
+
+#figure(
+  kind: "algorithm",
+  supplement: [Algorithm],
+  caption: [Landmark model with known correspondence]
+)[
+  #block(
+    inset: 10pt,
+    stroke: 0.5pt,
+    radius: 4pt,
+  )[
+    #set text(size: 9pt)
+    #align(left)[
+    + *Algorithm* `landmark_model_known_correspondence`($f_t^t, c_t^i, x_t, m)$
+   
+      $quad$ Retrieve the corresponding landmark index:
+
+    + $quad j = c_t^i$
+
+      $quad$ Calculate the true range to the landmark:
+
+    + $quad hat(r) = sqrt((m_x^j-x)^2+(m_y^j-y)^2)$
+
+      $quad$ Calculate the true bearing to the landmark:
+
+    + $quad hat(phi) = tan^(-1)(m_y^j-y,m_x^j-x)-theta$
+
+      $quad$ Calculate the measurement probability:
+
+    + $quad q = "prob"(r_t^i-hat(r),sigma_r) dot "prob"(phi_t^i-hat(phi),sigma_phi) dot "prob"(s_t^i-s^j,sigma_s)$
+
+      $quad$ Return the measurement probability:
+
+    + $quad$ *Return:* $q$.
+    ]
+  ]
+]
+
+The algorithm's  output is the numerical probability of the observed feature given its known correspondence, the map, and the robot pose:
+
+$
+p(f_t^i | c_t^i,m,bold(x)_t)
+$
+
+=== Sampling Poses
+
+Sometimes it is desirable to sample robot poses $bold(x)_t$ that correspond to a measurement $f_t^i$ with known feature identity $c_t^i$.
+
+Sampling algorithms of this kind have already been encountered in the previous chapter, where robot motion models were discussed. Similar sampling models are also useful for sensor models.
+
+For example, when performing global robot localization, it is useful to generate pose samples that incorporate sensor measurements. These samples can provide initial guesses for the robot pose.
+
+In the general case, sampling robot poses $bold(x)_t$ corresponding to a sensor measurement $z_t$ is difficult. However, for the landmark measurement model, an efficient sampling algorithm can be derived.
+
+Such sampling is possible only under additional assumptions. In particular, we need to know the prior distribution:
+
+$
+p(bold(x)_t | c_t^i,m)
+$
+
+For simplicity, let us assume that this prior is uniform, although this is generally not the case.
+
+Using Bayes' rule, we obtain:
+
+$
+p(bold(x)_t | f_t^i,c_t^i,m)
+=
+eta
+p(f_t^i | c_t^i,bold(x)_t,m)
+p(bold(x)_t | c_t^i,m)
+$
+
+Under the uniform prior assumption, the prior can be absorbed into the normalization constant $eta$, giving:
+
+$
+p(bold(x)_t | f_t^i,c_t^i,m)
+=
+eta
+p(f_t^i | c_t^i,bold(x)_t,m)
+$ <6.41>
+
+Therefore, sampling from $p(bold(x)_t | f_t^i,c_t^i,m)$ can be achieved by using the inverse of the sensor model $p(f_t^i | c_t^i,bold(x)_t,m)$.
+
+The following algorithm samples robot poses from a landmark measurement with known correspondence.
+
+#figure(
+  kind: "algorithm",
+  supplement: [Algorithm],
+  caption: [Sampling poses from a landmark measurement with known correspondence]
+)[
+  #block(
+    inset: 10pt,
+    stroke: 0.5pt,
+    radius: 4pt,
+  )[
+    #set text(size: 9pt)
+#align(left)[
+    + *Algorithm* `sample_landmark_model_known_correspondence`(f_t^i, c_t^i, m)
+    
+      $quad$ Retrieve the corresponding landmark index:
+
+    + $quad j = c_t^i$
+
+      $quad$ Sample a random angle:
+
+    + $quad hat(gamma) = "rand"(0, 2 pi)$
+
+     $quad$ Sample a perturbed range:
+
+    + $quad hat(r) = r_t^i + "sample"(sigma_r)$
+
+     $quad$ Sample a perturbed bearing:
+
+    + $quad hat(phi) = phi_t^i + "sample"(sigma_phi)$
+
+      $quad$ Calculate the robot position:
+
+    + $quad x = m_x^j + hat(r) cos(hat(gamma))
+    $
+    + $quad y = m_y^j + hat(r) sin(hat(gamma))
+      $
+
+      $quad$Calculate the robot orientation:
+
+    + $quad theta = hat(gamma)-pi-hat(phi)
+      $
+
+      $quad$ Return the sampled pose:
+
+    + $quad bold(x)_t = mat(x;y;theta)
+      $
+
+    + $quad$ *Return:* Sampled robot pose $bold(x)_t$.
+    ]
+  ]
+]
+
+The algorithm is not immediately intuitive.
+
+Even in the noise-free case, observing a landmark does not uniquely determine the robot's position. Instead, the robot may be located anywhere on a circle around the landmark, whose radius corresponds to the measured range.
+
+This ambiguity also follows from the fact that range and bearing provide only two constraints in the three-dimensional space of robot poses $(x,y,theta)$.
+
+To implement the pose sampler, it is therefore necessary to sample the remaining free parameter, which determines the robot's position along the circle around the landmark.
+
+This parameter is denoted by $hat(gamma)$ and is randomly selected in the third step of the alorithm.
+The next two steps perturb the measured range and bearing. This exploits the fact that, for Gaussian distributions, the mean and the measurement are treated symmetrically.
+
+Finally, the robot position and orientation are recovered using the sampled values $hat(gamma)$, $hat(r)$, and $hat(phi)$.
+
+#figure(
+  image("../images/5/6.13.png", width: 85%),
+  caption: [
+    Landmark detection model:
+
+    (a) Posterior distribution of the robot pose given that it detected a landmark at a distance of 5 m and a relative bearing of 30 degrees, projected onto the 2-D plane.
+
+    (b) Sample robot poses generated from such a detection. The lines indicate the orientation of the poses.
+  ]
+) <6.13>
+
+Figure @6.13 illustrates the posterior distribution $p(bold(x)_t | f_t^i,c_t^i,m)$ on the left and a sample generated using the algorithm `sample_landmark_model_known_correspondence` on the right.
+
+The posterior distribution is projected into the $(x,y)$ space, where it forms a ring around the landmark with radius corresponding to the measured range $r_t^i$.
+
+In the three-dimensional pose space, this distribution forms a spiral that unfolds the ring according to the robot orientation $theta$.
+
+=== Further Considerations
+
+Both algorithms for landmark-based measurements presented above assume that the correspondence between observed features and map landmarks is known.
+
+The case of unknown correspondence will be discussed in detail in later sections, when addressing algorithms for localization and mapping under unknown correspondence.
+
+A further consideration concerns the use of landmark signatures.
+
+Most published algorithms do not explicitly incorporate appearance features. When signatures are not provided, all landmarks are treated as identical, making the data association problem of estimating the correspondence variables more difficult.
+
+The signature has been included in the measurement model because it provides a valuable source of information that can often be easily extracted from sensor measurements.
+
+As discussed earlier, the main motivation for using features instead of the full measurement vector is computational. Managing a few hundred features is much easier than processing billions of raw range measurements.
+
+However, reducing measurements to features comes at a price.
+
+In the robotics literature, features are often mistakenly treated as *sufficient statistics* of the measurement vector $z_t$.
+
+#definition[Sufficient Statistics][
+Let $X$ be a variable of interest, such as a map or a robot pose, and let $Y$ represent additional information that may be available, such as past sensor measurements.
+
+The feature extractor $f$ produces sufficient statistics of the measurement vector $z_t$ if:
+
+$
+p(X | z_t,Y)
+=
+p(X | f(z_t),Y)
+$
+
+In other words, the extracted features retain all the information contained in the original measurement vector that is relevant to estimating $X$, given the additional information $Y$.
+]
+
+In practice, however, a considerable amount of information is sacrificed when using features instead of the full measurement vector.
+
+This loss of information makes certain problems more difficult, such as the data association problem of determining whether the robot has revisited a previously explored location.
+
+The effects of feature extraction can be understood through a simple example.
+
+When opening your eyes, the visual image of the surrounding environment is probably sufficient to determine unambiguously where you are, even if your global position was uncertain beforehand.
+
+If, on the other hand, you only perceive a few features, such as the relative positions of doorposts and windowsills, you would probably be much less certain about your location. The available information might even be insufficient for global localization.
+
+With the advent of faster computers, features have gradually lost importance in robotics.
+
+In particular, when using range sensors, most state-of-the-art algorithms rely on dense measurement vectors and dense location-based maps to represent the environment.
+
+Nevertheless, features remain useful for educational purposes. They allow us to introduce the basic concepts of probabilistic robotics and, with appropriate treatment of problems such as the correspondence problem, they can also be applied when maps consist of dense sets of scan points.
+
+For this reason, several algorithms in this book are first introduced using feature-based representations and subsequently extended to work with raw sensor measurements.
