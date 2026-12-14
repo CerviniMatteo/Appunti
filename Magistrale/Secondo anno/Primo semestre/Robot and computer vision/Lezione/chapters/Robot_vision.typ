@@ -3105,7 +3105,7 @@ The algorithm `learn_intrinsic_parameters` estimates the maximum likelihood para
 
 It requires an initial estimate of $sigma_"hit"$ and $lambda_"short"$ and iteratively performs two steps.
 
-**1. Expectation step (E-step)**
+*1. Expectation step (E-step)*
 
 For each measurement $z_i$, the algorithm evaluates the four individual components of the sensor model and computes their normalized probabilities:
 
@@ -3138,7 +3138,7 @@ $
 
 These auxiliary variables, called *responsibilities*, represent the estimated contribution of each component to the observed measurement.
 
-**2. Maximization step (M-step)**
+*2. Maximization step (M-step)*
 
 The mixing parameters are updated by averaging the corresponding responsibilities over the entire dataset:
 
@@ -4038,15 +4038,17 @@ To mitigate this problem, it is useful to artificially reduce the information co
 #remark[ One possibility is to project measurements into a lower-dimensional feature space, although this introduces information loss. A better alternative is to uniformly reduce the information by raising the measurement model to a power $alpha$. This reduces the confidence of the model without introducing additional variance into the outcome of the probabilistic algorithm.
 ]
 
-== Introduction to Mobile Robot Localization
+== Mobile Robot Localization
 This section introduces a number of concrete algorithms for mobile robot
 localization.
+
+=== Introduction to mobile robot localization
 
 #definition[Mobile robot localization][Mobile robot localization is the problem of determining the pose of a robot relative to a given map of the environment. It is often called *position estimation*. Mobile robot localization is an instance of the general localization problem, which is the most basic perceptual problem in robotics.]
 
 Nearly all robotics tasks require knowledge of the location of objects that are being manipulated.
 
-The techniques described in this and subsequent chapter are equally applicable for object localization tasks.
+The techniques described in this and subsequent sections are equally applicable for object localization tasks.
 
 @7.1 
 
@@ -4060,15 +4062,411 @@ depicts a graphical model for the mobile robot localization problem. The robot i
 
 #definition[Localization][Localization is the process of establishing correspondence between the map coordinate system and the robot’s local coordinate system.]
 
-Knowing the coordinate transformation allows the robot to express the location of objects of interest in its own coordinate frame, which is essential for navigation. Given the robot pose $ x_t = (x, y, theta)^T $ this transformation can be determined, assuming the pose is expressed in the same coordinate frame as the map.
+Knowing the coordinate transformation allows the robot to express the location of objects of interest in its own coordinate frame, which is essential for navigation. 
 
-However, the robot pose cannot usually be measured directly, since robots do not possess noise-free sensors for measuring it. Instead, it must be inferred from sensor data. A single measurement is generally insufficient to determine the robot's pose, so information must be integrated over time. 
+Given the robot pose $ x_t = (x, y, theta)^T $ this transformation can be determined, assuming the pose is expressed in the same coordinate frame as the map.
+
+#note[However, the robot pose cannot usually be measured directly, since robots do not possess noise-free sensors for measuring it. Instead, it must be inferred from sensor data. A single measurement is generally insufficient to determine the robot's pose, so information must be integrated over time. ]
 
 #example[In a building with similar-looking corridors, a single range scan may not be sufficient to identify the robot's location.]
 
 Localization techniques support different map representations, including feature-based maps, metric maps, topological maps, occupancy grids, and image mosaics. Localization assumes that an accurate map is already available.
 
 This section presents probabilistic algorithms for mobile robot localization, all based on variants of the Bayes filter. It discusses their advantages, limitations, and extensions for different localization problems.
+
+=== A Taxonomy of Localization Problems
+
+Localization problems differ in difficulty depending on the initial knowledge available to the robot, the environment, and the way localization is performed. We distinguish four main dimensions.
+
+#definition[Local vs. Global Localization][
+  Localization problems can be classified according to the robot's initial knowledge of its pose:
+
+  - *Position Tracking*: assumes that the initial robot pose is known. The robot only needs to account for motion uncertainty, which is generally small. Pose uncertainty is therefore often represented by a unimodal distribution, such as a Gaussian.
+
+  - *Global Localization*: assumes that the initial robot pose is unknown. The robot must determine its position without assuming that the pose error is bounded. Multiple hypotheses may be necessary, making this problem more difficult than position tracking.
+
+  - *Kidnapped Robot Problem*: extends global localization by considering situations in which the robot is unexpectedly moved to another location during operation. The robot may incorrectly believe it knows its pose, so it must be able to detect localization failures and recover.
+]
+
+#note[
+  The kidnapped robot problem is important even when physical kidnapping is unlikely, since localization algorithms cannot be guaranteed never to fail. Their ability to recover from failures is essential for autonomous operation.
+]
+
+#definition[Static vs. Dynamic Environments][
+  Another important dimension concerns changes in the environment:
+
+  - *Static Environment*: only the robot moves, while all other objects remain fixed. This assumption simplifies probabilistic localization.
+
+  - *Dynamic Environment*: other objects may change their position or configuration over time. Examples include people, movable furniture, doors, and changing daylight conditions for camera-equipped robots.
+]
+
+Dynamic environments can be handled in two main ways:
+- Include moving entities in the state vector, increasing the computational and modeling complexity.
+- Filter sensor measurements to reduce the effects of unmodeled dynamic objects.
+
+#definition[Passive vs. Active Localization][
+  Localization can also be classified according to whether the localization algorithm controls the robot's motion:
+
+  - *Passive Localization*: the algorithm only observes the robot's movements, which are determined by other tasks or controllers.
+
+  - *Active Localization*: the algorithm controls the robot's movements to reduce localization uncertainty or avoid risks caused by an uncertain pose.
+]
+
+#example[Localization in a Symmetric Corridor][
+  Consider a robot navigating a symmetric corridor. Its belief may contain two possible symmetric poses, making it impossible to determine which pose is correct using measurements collected inside the corridor.
+
+  By actively moving into a room, the robot can exploit additional environmental information to resolve this ambiguity.
+
+#figure(
+  image("../images/5/7.3.png", width: 40%),
+  caption: [Active localization in a symmetric corridor. The robot must move into a room to resolve the ambiguity between two possible poses.]
+)
+]
+
+Active localization generally provides better localization results, but requires control over the robot. In practice, passive localization is also necessary because robots must remain capable of localizing themselves while performing other tasks.
+
+#definition[Single-Robot vs. Multi-Robot Localization][
+  The final dimension concerns the number of robots involved:
+
+  - *Single-Robot Localization*: considers one robot, with all measurements collected by its own sensors.
+
+  - *Multi-Robot Localization*: considers teams of robots. If robots can detect each other and estimate their relative positions, one robot's localization belief can help improve another's.
+]
+
+Multi-robot localization introduces additional challenges concerning belief representation and communication between robots.
+
+#note[
+  These four dimensions describe the main characteristics affecting localization difficulty. Other relevant factors include the amount of information provided by sensor measurements, information lost through motion, and environmental symmetry. Symmetric environments are generally more difficult because they introduce additional localization ambiguities.
+]
+
+=== Markov Localization
+
+Markov Localization is the direct application of the Bayes Filter to mobile robot localization. It estimates the robot's pose by combining motion information and sensor measurements, given a map $m$.
+
+#definition[Markov Localization][
+  Markov Localization updates the robot's belief at each time step through two operations:
+
+  - *Prediction*: uses the motion model to estimate the new pose belief.
+  - *Correction*: uses the measurement model and the map to update the predicted belief.
+
+  The resulting belief is:
+
+  $
+  "bel"(x_t) = eta p(z_t | x_t, m)
+  integral p(x_t | u_t, x_(t-1), m)
+  "bel"(x_(t-1)) dif x_(t-1)
+  $
+
+  where $u_t$ is the motion input, $z_t$ is the sensor measurement, $m$ is the map, and $eta$ is a normalization factor.
+]
+
+The map is used by the measurement model and may also be incorporated into the motion model. Markov Localization can address position tracking, global localization, and the kidnapped robot problem in static environments.
+
+The initial belief $"bel"(x_0)$ depends on the localization problem:
+
+- *Position Tracking*: when the initial pose is known, the belief is initialized as a point-mass distribution centered at the known pose $bar(x)_0$. If the initial pose is only approximately known, a narrow Gaussian distribution can be used instead:
+
+  $
+  "bel"(x_0) = delta(x_0 - bar(x)_0)
+  $
+
+  $
+  "bel"(x_0) = N(x_0; bar(x)_0, Sigma)
+  $
+
+  where $Sigma$ represents the initial pose uncertainty.
+
+- *Global Localization*: when the initial pose is completely unknown, the belief is initialized uniformly over all valid poses in the map:
+
+  $
+  "bel"(x_0) = 1 / (|X|)
+  $
+
+  where $|X|$ is the volume of the valid pose space.
+
+- *Partial Knowledge*: when some information about the initial position is available, the belief can be restricted accordingly. For example, if the robot is known to start inside a specific corridor, the initial belief can be uniform within that corridor and zero elsewhere.
+
+#example[Markov Localization in a One-Dimensional Hallway][
+  Consider a hallway with three identical doors. Initially, the robot knows its heading direction but not its position. Its initial belief is therefore uniform over all possible locations.
+
+
+  As the robot observes a door, the measurement model assigns higher probability to positions consistent with that observation. 
+
+
+  Multiplying the measurement probability by the prior belief produces a multi-modal posterior, since multiple doors are indistinguishable.
+
+  As the robot moves, the motion model propagates the belief through the possible outcomes of the movement. Motion uncertainty spreads and flattens the distribution.
+]
+
+#block(
+fill: palettes.light.eg.transparentize(86%),
+stroke: (left: 2.5pt + palettes.light.eg),
+inset: 12pt,
+)[
+
+  A subsequent observation updates the belief again, concentrating probability around the most likely robot position. Repeated movements and measurements progressively improve localization.
+
+
+#figure(
+  image("../images/5/7.5.png", width: 55%),
+  caption: [Markov Localization in a one-dimensional hallway with three indistinguishable doors. The belief is progressively updated through sensor measurements and robot motion.]
+)
+]
+
+Markov Localization is independent of the underlying representation of the state space. It can therefore be implemented using different probabilistic representations, including:
+
+- *Kalman Filters*: represent the belief through its first and second moments.
+- *Grid-Based Filters*: represent the belief using discrete distributions over the state space.
+- *Particle Filters*: represent the belief using a set of weighted samples.
+
+These representations provide the basis for the localization algorithms discussed in the following sections.
+
+=== EKF Localization
+
+The *Extended Kalman Filter Localization* (EKF Localization) algorithm is a
+special case of Markov Localization. Unlike the general Markov approach,
+which can represent arbitrary probability distributions, EKF Localization
+approximates the robot belief using a Gaussian distribution, described by
+its first two moments:
+
+$
+"bel"(bold(x)_t) approx
+N(bold(mu)_t, bold(Sigma)_t)
+$
+
+where $bold(mu)_t$ is the estimated robot pose and
+$bold(Sigma)_t$ is its covariance matrix.
+
+The algorithm assumes a *feature-based map*, represented by a collection
+of point landmarks. At each time step, the robot observes nearby features
+through measurements of their range and bearing:
+
+$
+bold(z)_t = {bold(z)_t^1, bold(z)_t^2, dots, bold(z)_t^n}
+$
+
+Each observation must be associated with the corresponding landmark in
+the map. This association is represented by a *correspondence variable*
+$c_t^i$, which identifies the landmark observed by the $i$-th measurement.
+
+Initially, we assume that all correspondences are known. A more general
+approach allows ambiguous associations and estimates the correspondence
+using a maximum likelihood estimator, treating the resulting estimate as
+if it were the true correspondence.
+
+#example[
+Consider again the one-dimensional corridor with three doors in figure @7.6.
+
+To use an EKF in this environment, two assumptions are required:
+
+- *Known correspondences:* each door has a unique identity, so the robot
+  can determine which landmark it is observing.
+- *Known initial pose:* the initial robot position is approximately
+  known and can therefore be represented by a Gaussian distribution.
+
+Initially, the belief is a Gaussian centered near Door 1. As the robot moves
+along the corridor, motion uncertainty increases the variance of the
+distribution, making the belief wider.
+
+When the robot observes Door 2, the corresponding measurement provides
+additional information about its position. The measurement update combines
+this information with the predicted belief, producing a posterior with
+smaller variance.
+
+After further movement, uncertainty increases again because of motion
+noise. This alternation between motion and measurement updates is the
+fundamental mechanism of EKF Localization.
+
+#figure(
+  image("../images/5/7.6.png", width: 60%),
+  caption: [EKF Localization in a one-dimensional corridor. The belief is
+  represented by a unimodal Gaussian throughout the process.]
+)<7.6>
+]
+
+The concrete EKF Localization algorithm uses:
+
+- A feature-based map containing point landmarks.
+- The *velocity motion model* to predict the robot's movement.
+- A range-and-bearing measurement model to observe landmarks.
+
+Its inputs are the previous pose estimate and covariance,
+$(bold(mu)_(t-1), bold(Sigma)_(t-1))$, the control $bold(u)_t$,
+the map $m$, the observations $bold(z)_t$, and their correspondences
+$bold(c)_t$.
+
+The algorithm performs two main steps.
+
+*1. Motion update (prediction)*
+
+The robot motion model predicts the new pose and propagates its uncertainty:
+
+$
+overline(bold(mu))_t= g(bold(mu)_(t-1), bold(u)_t)
+$
+
+$
+overline(bold(Sigma))_t =
+bold(G)_t bold(Sigma)_(t-1) bold(G)_t^T
++
+bold(V)_t bold(M)_t bold(V)_t^T
+$
+
+Here, $bold(G)_t$ and $bold(V)_t$ are Jacobians of the motion model,
+while $bold(M)_t$ represents the control noise covariance.
+
+*2. Measurement update (correction)*
+
+For each observed feature, the algorithm:
+
+- Uses its correspondence variable to identify the associated landmark.
+- Computes the predicted measurement $hat(bold(z))_t^i$.
+- Computes the measurement Jacobian $bold(H)_t^i$.
+- Calculates the innovation covariance and Kalman gain.
+- Corrects the pose estimate and reduces its uncertainty.
+
+The main equations are:
+
+$
+bold(S)_t^i =
+overline(bold(Sigma))_t (bold(H)_t^i)^T + bold(Q)_t
+$
+
+$
+bold(K)_t^i =
+overline(bold(Sigma))_t (bold(H)_t^i)^T
+(bold(S)_t^i)^(-1)
+$
+
+$
+bold(mu)_t =
+overline(bold(mu))_t +
+bold(K)_t^i
+(bold(z)_t^i - hat(bold(z))_t^i)
+$
+
+$
+bold(Sigma)_t =
+(bold(I) - bold(K)_t^i bold(H)_t^i)
+overline(bold(Sigma))_t
+$
+
+The correction is repeated for every observed feature, updating the
+estimate after each measurement.
+
+#note[
+The measurement residual involves the difference between two angles.
+This difference must be normalized to the interval $(-pi, pi]$ to avoid
+incorrect results caused by the angular periodicity.
+]
+
+The algorithm also computes the likelihood of the observations,
+$p(bold(z)_t)$, which measures how well the observed features agree with
+the predicted measurements.
+
+#note[
+The formulation shown here does not handle the special case of straight
+motion, where the angular velocity is $omega_t = 0$. This case requires
+a separate treatment of the motion equations.
+]
+
+=== Practical Considerations
+
+EKF and MHT localization are widely used for position tracking. Their
+implementations can be improved through several techniques that increase
+computational efficiency and robustness.
+
+==== Improving Data Association
+
+- *Efficient search:* comparing every observation with every landmark in
+  the map can be computationally expensive. Instead, simple spatial tests
+  can eliminate implausible candidates, considerably reducing the number
+  of comparisons.
+
+- *Mutual exclusion principle:* different observed features should
+  generally correspond to different landmarks. In other words, two
+  distinct observations must not be assigned to the same landmark:
+
+  $
+  i != j => hat(c)_t^i != hat(c)_t^j
+  $
+
+  This constraint reduces the number of possible correspondence
+  assignments. An implementation can first estimate correspondences
+  independently and then resolve any violations.
+
+- *Outlier rejection:* some observations may not correspond to any
+  landmark in the map. These measurements are classified as outliers and
+  must not contribute to the robot pose update.
+
+==== Limitations of Gaussian Localization
+
+EKF and UKF localization are mainly suitable for *position tracking*,
+where uncertainty is relatively small. Their limitations arise from
+representing the robot belief with a single Gaussian:
+
+- A unimodal Gaussian cannot adequately represent multiple possible
+  robot locations, as required by global localization.
+- It cannot properly represent hard spatial constraints, such as the
+  impossibility of the robot being inside a wall.
+- Large uncertainty increases the probability of incorrect data
+  associations. A single wrong correspondence can cause subsequent
+  localization errors.
+- Linearization is reliable only near the current estimate. Large
+  orientation uncertainty can therefore cause the EKF and UKF to fail;
+  as a rule of thumb, standard deviations above approximately
+  $20 degree$ may already be problematic.
+
+==== Advantages of MHT Localization
+
+The *Multiple Hypothesis Tracking* (MHT) algorithm addresses several
+of these limitations by maintaining multiple Gaussian hypotheses,
+rather than a single Gaussian:
+
+- It can handle global localization by maintaining multiple possible
+  robot poses.
+- It can address the kidnapped robot problem by introducing new
+  hypotheses.
+- Multiple Gaussians can approximate spatial constraints more effectively.
+- It is more robust to incorrect correspondence assignments, provided
+  the correct correspondence is represented among the hypotheses.
+
+However, MHT has a higher computational cost and still suffers from
+linearization errors when implemented with EKF updates. Alternatively,
+each hypothesis can use a UKF.
+
+==== Feature Selection and Negative Information
+
+Feature selection involves balancing two competing objectives:
+
+- A sufficiently large number of landmarks helps keep pose uncertainty
+  small.
+- Landmarks must be distinctive and reliably detected to avoid incorrect
+  correspondences and spurious observations.
+
+MHT is generally more tolerant of data association errors. Dense
+landmark environments can also benefit EKF and UKF, provided that
+mutual exclusion is enforced.
+
+#definition[Negative Information][
+*Negative information* is information obtained from the absence of an
+expected observation. For example, failing to detect the Eiffel Tower
+makes it less likely that the robot is located near it.
+]
+
+EKF and UKF localization generally ignore negative information because
+the absence of a feature can produce non-Gaussian beliefs, which cannot
+be represented adequately using only a mean and covariance. Standard
+MHT also tends to ignore it, although the absence of an expected
+landmark can be incorporated by reducing the weights of hypotheses
+that predicted its observation.
+
+#note[
+Despite these limitations, Gaussian localization techniques can be
+surprisingly robust. In practice, successful *data association* is
+often more important than strictly satisfying the assumptions of the
+linearized Gaussian models.
+]
 
 == Simultaneous Localization and Mapping (SLAM) 
 
