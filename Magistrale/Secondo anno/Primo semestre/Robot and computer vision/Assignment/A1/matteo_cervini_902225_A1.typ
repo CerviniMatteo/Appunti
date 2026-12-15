@@ -794,9 +794,9 @@ then the result is explicitly expressed as:
   )
 ]
 
-This measurement equation holds identically for both turning and straight motion, as the rigid geometry of the two points in the robot frame is invariant(reason why the measurement equation is in compact form).
+This measurement equation holds identically for both turning and straight motion, as the rigid geometry of the two points in the robot frame is invariant (which is why the measurement equation is in compact form).
 
-To account for the uncertainties affecting the sensor measurements, the measurement models is extended with additive noise terms.
+To account for the uncertainties affecting the sensor measurements, the measurement model is extended with additive noise terms.
 
 Including the measurement noise $bold(delta)_t$, the actual sensor measurement vector $bold(z)_t = mat(u_(1,t); v_(1,t); u_(2,t); v_(2,t))$ is related to the current robot state by:
 
