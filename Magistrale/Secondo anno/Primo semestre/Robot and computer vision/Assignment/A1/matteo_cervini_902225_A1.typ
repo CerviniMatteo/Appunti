@@ -42,7 +42,7 @@ In this configuration, the $x$-axis is aligned with the forward direction of the
 The robot configuration is represented by the state vector:
 
 $
-bold(x)_t = mat(
+R_t = mat(
   X_t;
   Y_t;
   alpha_t
@@ -353,7 +353,7 @@ From the resulting transformation matrix, we extract the updated robot pose. Its
   )
 ]
 
-Substituting the expressions for $rho$ and $theta.alt$ in terms of the control inputs $s_"sx"$ and $s_"dx"$, each component of the next state vector is written explicitly as:
+Substituting the expressions for $rho$ and $theta.alt$ in terms of the control inputs $s_"sx"$ and $s_"dx"$, each component of the robot pose is written explicitly as:
 
 #align(center)[
   #rect(
@@ -361,7 +361,7 @@ Substituting the expressions for $rho$ and $theta.alt$ in terms of the control i
     stroke: 0.8pt,
     radius: 3pt,
     $
-      bold(x)_t =
+      R_t =
       mat(
         X_t;
         Y_t;
@@ -450,7 +450,7 @@ Expanding the matrix product, the updated transformation becomes:
   )
 ]
 
-Therefore, in the rectilinear case, the updated state vector in terms of the wheel arcs is:
+Therefore, in the rectilinear case, the next robot pose in terms of the wheel arcs is:
 
 #align(center)[
   #set text(size: 1.05em)
@@ -459,7 +459,7 @@ Therefore, in the rectilinear case, the updated state vector in terms of the whe
     stroke: 0.8pt,
     radius: 3pt,
     $
-      bold(x)_t =
+      R_t =
       mat(
         X_t;
         Y_t;
