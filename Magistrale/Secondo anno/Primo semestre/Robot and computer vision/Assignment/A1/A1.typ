@@ -755,6 +755,27 @@ Substituting the world coordinates of $P_1$ and $P_2$ into the camera projection
     radius: 3pt,
     $
       overline(bold(z))_t = bold(h)(overline(bold(x))_t) =
+      bold(h)(underbrace(mat(
+        X_t;
+        Y_t;
+        alpha_t
+      ),
+      overline(bold(x))_t
+      )
+      )
+    $
+  )
+]
+
+then the result is explicitly expressed as:
+
+#align(center)[
+  #rect(
+    inset: 12pt,
+    stroke: 0.8pt,
+    radius: 3pt,
+    $
+      overline(bold(z))_t =
       mat(
         u_(1,t);
         v_(1,t);
