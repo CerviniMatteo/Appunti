@@ -479,13 +479,14 @@ Therefore, in the rectilinear case, the updated state vector in terms of the whe
     $
   )
 ]
-
+#note[
+  Since the wheel measurements are noisy, $theta.alt = 0$ is never obtained exactly, and $rho$ diverges as $theta.alt -> 0$, making the turning formulas numerically unstable. Hence, at the beginning of each control loop iteration, the angular displacement must be checked: if $|theta.alt| < epsilon$ (e.g. $epsilon = 10^(-6)$ rad), the motion is treated as rectilinear and the straight-motion update is used, since for very small $theta.alt$ the trajectory is practically straight. This check is needed also when the robot is commanded to move straight, because equal commanded wheel arcs do not guarantee $s_"sx" = s_"dx"$ in the measurements.
+]
 === Updated Robot Pose
 
 In both cases, the updated robot pose can be extracted from the resulting homogeneous transformation matrix. Its general form is:
 
 #align(center)[
-  #set text(size: 1.15em)
   #rect(
     inset: 12pt,
     stroke: 0.8pt,
@@ -627,53 +628,6 @@ In the particular case of rectilinear motion ($s_"sx" = s_"dx"$), the state tran
     $
   )
 ]
-In expanded component form, for the generic rototranslation case ($s_"sx" != s_"dx"$):
-
-#align(center)[
-  #rect(
-    inset: 12pt,
-    stroke: 0.8pt,
-    radius: 3pt,
-    $
-      mat(
-        overline(X)_t;
-        overline(Y)_t;
-        overline(alpha)_t
-      )
-      =
-      mat(
-        X_(t-1) + (b (s_"sx" + s_"dx")) / (2 (s_"sx" - s_"dx")) (sin(alpha_(t-1) + (s_"sx" - s_"dx") / b) - sin(alpha_(t-1)));
-        Y_(t-1) + (b (s_"sx" + s_"dx")) / (2 (s_"sx" - s_"dx")) (cos(alpha_(t-1) + (s_"sx" - s_"dx") / b) - cos(alpha_(t-1)));
-        alpha_(t-1) + (s_"sx" - s_"dx") / b
-      )
-    $
-  )
-]
-
-In the particular case of rectilinear motion ($s_"sx" = s_"dx"$), the state transition reduces to:
-
-#align(center)[
-  #rect(
-    inset: 12pt,
-    stroke: 0.8pt,
-    radius: 3pt,
-    $
-      mat(
-        overline(X)_t;
-        overline(Y)_t;
-        overline(alpha)_t
-      )
-      =
-      mat(
-        X_(t-1) + (s_"sx" + s_"dx") / 2 cos(alpha_(t-1));
-        Y_(t-1) - (s_"sx" + s_"dx") / 2 sin(alpha_(t-1));
-        alpha_(t-1)
-      )
-    $
-  )
-]
-
-To account for the uncertainties affecting the odometric actuators the state transition is extended with additive noise terms.
 
 Including the state transition noise $bold(epsilon)_t$, the state transition equation becomes:
 
