@@ -48,6 +48,36 @@ angular displacement corresponds to a clockwise rotation of the robot
 reference frame: the $x$-axis moves towards the right, i.e. in the
 direction opposite to the positive $y$-axis.
 
+
+The robot configuration is represented by the state vector:
+
+$
+bold(x)_t = mat(
+  X_t;
+  Y_t;
+  alpha_t
+)
+$
+
+where $X_t$ and $Y_t$ represent the robot position in the world reference frame, while $alpha_t$ represents its orientation. All angles follow the adopted clockwise-positive convention.
+
+The corresponding homogeneous transformation is:
+
+$
+bold(T)^(W)_(R_t) =
+mat(delim:"[",
+  cos alpha_t, sin alpha_t, X_t;
+  -sin alpha_t, cos alpha_t, Y_t;
+  0, 0, 1
+)
+$
+
+At time $t=0$, we assume that the world reference frame coincides with the initial robot reference frame. Therefore:
+
+$
+bold(T)^(W)_(R_0) = I
+$
+
 The pose of the robot at time $t-1$, represented by
 $(X_(t-1), Y_(t-1), alpha_(t-1))$ with respect to the world reference
 frame, is expressed as a homogeneous roto-translation matrix:
@@ -159,8 +189,8 @@ The robot's motion can be described by combining three elementary transformation
 The complete odometry update is therefore:
 
 $
-  bold(R)_t =
-  bold(R)_(t-1)
+  bold(T)^W_(R_t) =
+  bold(T)^W_(R_(t-1))
   bold(T)_("CIR"_(t-1))^(R_(t-1))
   bold(T)_("CIR"_t)^("CIR"_(t-1))
   bold(T)_(R_t)^("CIR"_t)
@@ -575,38 +605,6 @@ The system inputs consist of:
 - *Sensor measurements:*
   + Odometric data, describing the relative motion between two consecutive robot poses.
   + Image data, consisting of the image coordinates of the two detected points, $p_1=(u_1,v_1)$ and $p_2=(u_2,v_2)$, acquired at the same time as the odometric measurements.
-
-== Robot Pose Representation
-
-The robot configuration is represented by the state vector:
-
-$
-bold(x)_t = mat(
-  X_t;
-  Y_t;
-  alpha_t
-)
-$
-
-where $X_t$ and $Y_t$ represent the robot position in the world reference frame, while $alpha_t$ represents its orientation. All angles follow the adopted clockwise-positive convention.
-
-The corresponding homogeneous transformation is:
-
-$
-bold(T)^(W)_(R_t) =
-mat(delim:"[",
-  cos alpha_t, sin alpha_t, X_t;
-  -sin alpha_t, cos alpha_t, Y_t;
-  0, 0, 1
-)
-$
-
-At time $t=0$, we assume that the world reference frame coincides with the initial robot reference frame. Therefore:
-
-$
-bold(T)^(W)_(R_0) = I
-$
-
 
 == Odometry Motion Model
 
