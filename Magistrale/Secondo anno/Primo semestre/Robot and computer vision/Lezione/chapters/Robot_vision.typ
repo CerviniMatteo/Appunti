@@ -5662,7 +5662,779 @@ Modern autonomous navigation builds directly upon the convergence of geometric v
 
 #remark[Localization and mapping are interdependent and must be solved jointly, accounting for the correlations between landmark estimates.]
 
-===  Part 1
-
 #definition[Simultaneous Localization and Mapping (SLAM)][SLAM is a process by which a mobile
 robot can build a map of an environment and at the same time use this map to deduce its location. In SLAM, both the trajectory of the platform and the location of all landmarks are estimated online without the need for any a priori knowledge of location.]
+
+Consider a mobile robot moving through
+an environment taking relative observations of a number of unknown landmarks using a sensor located on the robot as
+shown in @part1.1.
+
+At a time instant k, the following quantities are defined:
+- $bold(x_k)$ : the state vector describing the location and orientation of the vehicle
+- $bold(u_k)$ : the control vector, applied at time $k$−1 to drive the vehicle to a state $x_k$ at time $k$
+- $bold(m_i)$: a vector describing the location of the $i$-th landmark, whose true location is assumed to be time invariant
+- $bold(z_"ik")$: an observation of the location of the $i$-th landmark, taken from the vehicle at time $k$. When there are multiple landmark observations at one time, or when the specific landmark is not relevant to the discussion, the observation is written simply as $bold(z_k)$.
+
+In addition, the following sets are also defined:
+- $bold(X)_(0:k) = lr((bold(x)_0, bold(x)_1, dots, bold(x)_k)) = lr((bold(X)_(0:k-1), bold(x)_k))$: the history of vehicle locations
+- $bold(U)_(0:k) = lr((bold(u)_1, bold(u)_2, dots, bold(u)_k)) = lr((bold(U)_(0:k-1), bold(u)_k))$: the history of control inputs
+- $bold(m) = lr((bold(m)_1, bold(m)_2, dots, bold(m)_n))$: the set of all landmarks
+- $bold(Z)_(0:k) = lr((bold(z)_1, bold(z)_2, dots, bold(z)_k)) = lr((bold(Z)_(0:k-1), bold(z)_k))$: the set of all landmark observations
+
+#figure(
+  image("../images/5/part1.1.png", width: 50%),
+  caption: [The essential SLAM problem. A simultaneous estimate of both robot and
+landmark locations is required. The true locations are never known or measured
+directly. Observations are made between true robot and landmark locations]
+)<part1.1>
+
+=== Probabilistic SLAM
+
+In its probabilistic formulation, the Simultaneous Localization and Mapping (SLAM) problem consists of computing the joint posterior probability distribution
+$
+P(x_k, m | Z_(0:k), U_(0:k), x_0)
+$
+
+at every time step $k$. This distribution describes the joint uncertainty over the vehicle state $x_k$ and the map $m$, given all observations $Z_(0:k)$, all control inputs $U_(0:k)$, and the initial vehicle state $x_0$.
+
+A recursive solution is desirable. Starting from the posterior distribution estimated at time $k$-1, the algorithm incorporates a new control input $u_k$ and a new observation $z_k$, using Bayes' theorem. This requires two probabilistic models: a motion model and an observation model.
+
+#definition[Observation model][
+The observation model describes the probability of obtaining a measurement $z_k$ when the vehicle position and the map are known:
+$
+P(z_k | x_k, m).
+$
+
+It expresses how the expected sensor measurements depend on the current vehicle state and the positions of the landmarks.
+]
+
+It is reasonable to assume that, once the vehicle state and the map are known, observations are conditionally independent of one another.
+
+#definition[Motion model][
+The motion model describes the probability of a state transition given the previous vehicle state and the applied control input:
+$
+P(x_k | x_(k-1), u_k).
+$
+
+The transition is modelled as a Markov process: the next state $x_k$ depends only on the previous state $x_(k-1)$ and the control input $u_k$, and is independent of the map and previous observations.
+]
+
+Using these two models, probabilistic SLAM can be implemented through a recursive two-step procedure: a prediction (or time-update) followed by a correction (or measurement-update).
+
+==== Time update
+
+The prediction step propagates the previous posterior distribution through the motion model:
+$
+
+&P(x_k,m | Z_(0:k-1),U_(0:k),x_0) = integral P(x_k | x_(k-1),u_k) times P(x_(k-1),m | Z_(0:k-1),U_(0:k-1),x_0)
+  d x_(k-1).
+
+$
+
+This step predicts the new vehicle state while retaining the uncertainty associated with the map.
+
+==== Measurement update
+
+When a new observation $z_k$ becomes available, the predicted distribution is corrected using the observation model:
+$
+
+&P(x_k,m | Z_(0:k),U_(0:k),x_0) = frac(
+P(z_k | x_k,m)
+P(x_k,m | Z_(0:k-1),U_(0:k),x_0)
+, 
+P(z_k | Z_(0:k-1),U_(0:k))
+)
+
+$
+
+The observation modifies the predicted distribution according to the likelihood of obtaining the measurement from the current vehicle state and map.
+
+#v(2em)
+
+#note[
+The prediction step incorporates information from the vehicle motion, whereas the measurement update incorporates information from the sensor observations. Together, they provide a recursive estimate of the joint vehicle state and map.
+]
+
+Equations above define a recursive procedure for computing the joint posterior distribution of the vehicle state and the map at time $k$. The result depends on the motion model $P(x_k | x_(k-1),u_k)$ and the observation model $P(z_k | x_k,m)$.
+
+It is useful to distinguish SLAM from its two related problems:
+
+- *Map building*: the objective is to compute the map distribution
+  $
+  P(m | X_(0:k),Z_(0:k),U_(0:k)),
+  $
+
+    assuming that the vehicle trajectory is known, or at least deterministic, with respect to the initial vehicle position. The map is constructed by combining observations acquired from different vehicle positions.
+
+- *Localization*: the objective is to compute the vehicle state distribution
+  $
+  P(x_k | Z_(0:k),U_(0:k),m),
+  $
+
+    assuming that the landmark positions are known with certainty. The goal is to estimate the vehicle position relative to these landmarks.
+
+=== Structure of Probabilistic SLAM
+
+To simplify the notation, the dependence on the complete observation and control histories can be omitted when it is clear from the context. The joint posterior distribution can therefore be written more compactly as
+$
+P(x_k,m | z_k)
+$
+
+or simply
+$
+P(x_k,m).
+$
+
+The observation model $P(z_k | x_k,m)$ explicitly describes the dependence of measurements on both the vehicle position and the landmark positions. Consequently, the joint posterior cannot be separated into two independent distributions:
+$
+P(x_k,m | z_k)
+!=
+P(x_k | z_k)P(m | z_k).
+$
+
+Such a decomposition would neglect the dependence between the vehicle estimate and the map estimate, leading to inconsistent results.
+
+The structure of SLAM is more informative than this expression initially suggests. As illustrated in @part1.1, a significant part of the error affecting estimated landmark positions is shared among different landmarks. This common error originates from uncertainty in the vehicle position at the moment when the observations are acquired.
+
+As a consequence, landmark position estimates are highly correlated. 
+
+In practical terms, the relative position between two landmarks, ($m_i,m_j$), can be known accurately even when the absolute position of either landmark is uncertain.
+
+In probabilistic terms, the joint distribution
+$
+P(m_i,m_j)
+$
+
+can be sharply concentrated, even when the individual marginal distributions
+$
+P(m_i), quad quad  P(m_j)
+$
+
+are widely spread.
+
+The most important insight behind SLAM is that the correlations between landmark estimates increase monotonically as additional observations are collected. This result has been formally demonstrated for the linear Gaussian case, while a general proof for arbitrary probabilistic models remains an open problem in the paper.
+
+The practical consequence is that the relative positions of landmarks become progressively more accurate and do not diverge as the vehicle moves. In probabilistic terms, the joint distribution over the map:
+$
+P(m)
+$
+
+becomes increasingly concentrated as observations are added.
+
+==== Landmark correlations
+
+This convergence occurs because observations acquired by the robot can be interpreted as nearly independent measurements of the relative positions between landmarks.
+
+Consider a vehicle at position $x_k$, observing two landmarks $m_i$ and $m_j$. Their relative position does not depend on the coordinate frame of the vehicle. Therefore, repeated observations from the same position provide additional measurements of the relationship between the two landmarks.
+
+Now suppose that the vehicle moves to a new position $x_(k+1)$ and observes landmark $m_j$ again. This observation updates the estimated vehicle position and the position of $m_j$ relative to the previous vehicle position $x_k$.
+
+Because $m_i$ and $m_j$ are correlated through previous measurements, the update also affects the estimated position of $m_i$, even though the vehicle does not observe it from the new position.
+
+Furthermore, the use of the same measurement information to update both landmarks increases their correlation.
+
+The measurements are described as nearly independent because their observation errors are not completely independent: successive observations are connected through the uncertainty in the vehicle motion.
+
+At position $x_(k+1)$, the vehicle may also observe two previously unseen landmarks relative to $m_j$. These landmarks immediately become correlated with the existing map. Subsequent observations can propagate corrections through the entire network, updating $m_j$, $m_i$, and the other connected landmarks.
+
+Therefore, the map can be interpreted as a network of landmarks linked by relative-position constraints. Every new observation contributes information to this network and increases the precision of the relationships between its elements.
+
+==== Spring network analogy
+
+The correlation structure can be visualized as a network of springs connecting all landmarks, or equivalently as a rubber sheet in which the landmarks are embedded, as in @part1.2:
+#figure(
+  image("../images/5/part1.2.png", width: 40%),
+  caption: [ Spring network analogy. The landmarks are connected
+by springs describing correlations between landmarks. As the
+vehicle moves back and forth through the environment, spring
+stiffness or correlations increase (red links become thicker). As
+landmarks are observed and estimated locations are corrected,
+these changes are propagated through the spring network.
+Note, the robot itself is correlated to the map]
+)<part1.2>
+
+An observation in a local region acts like a displacement applied to the spring network. Its effect is strongest near the observed landmarks and propagates towards more distant landmarks according to the local stiffness of the network, which represents the strength of the correlations.
+
+As the vehicle moves through the environment and observes additional landmarks, the springs become progressively stiffer. In the limit, the network approaches a rigid configuration, providing an accurate representation of the relative geometry of the environment.
+
+As the map is built, the accuracy of the vehicle position relative to the map is limited by the quality of the map itself and by the accuracy of the relative measurements provided by the sensors.
+
+In the theoretical limit, the accuracy of the vehicle's relative position approaches the localization accuracy that could be achieved if the map were already available.
+
+#example[
+Suppose a robot observes two landmarks and estimates their relative distance accurately, but its absolute position in the world is uncertain.
+
+When the robot moves and observes one of these landmarks again, the new observation can improve the estimated position of the second landmark as well. This is possible because the two landmarks are correlated through their previously estimated relative position.
+
+Thus, information about one landmark can improve the estimate of another landmark even when the latter is not directly observed.
+]
+
+=== Solutions to the SLAM Problem
+
+Solving probabilistic SLAM requires suitable representations of the observation model and the motion model. These representations must allow the prior and posterior distributions to be computed efficiently and consistently.
+
+The most common approach represents the system using a state-space model with additive Gaussian noise. This leads to the use of the Extended Kalman Filter (EKF) to solve SLAM.
+
+An important alternative represents the vehicle motion using samples drawn from a more general, potentially non-Gaussian probability distribution. This approach leads to the Rao-Blackwellized Particle Filter, commonly known as FastSLAM.
+
+*EKF-SLAM* and *FastSLAM* are two of the most important approaches discussed in the literature. Other alternatives, such as the information-state formulation, have also been proposed and offer further possibilities. 
+
+=== EKF-SLAM
+
+The *EKF-SLAM* method represents the vehicle motion model as
+$
+P(x_k | x_(k-1),u_k)
+quad  arrow.l.r.double quad 
+x_k=f(x_(k-1),u_k)+epsilon_k,
+$
+
+where $f(dot)$ describes the vehicle kinematics and $epsilon_k$ is an additive, zero-mean Gaussian motion disturbance with covariance $Q_k$.
+
+The observation model is represented as
+$
+P(z_k | x_k,m)
+quad  arrow.l.r.double quad 
+z_k=h(x_k,m)+delta_k,
+$
+
+where $h(dot)$ describes the observation geometry and $delta_k$ is an additive, zero-mean Gaussian observation error with covariance $R_k$.
+
+Both noise terms are assumed to be uncorrelated Gaussian disturbances.
+
+Using these models, the standard Extended Kalman Filter can be applied to estimate the mean of the joint posterior distribution:
+$
+mat(delim: "[", hat(x)_(k|k); hat(m)_k)
+=
+bb(E)
+[
+mat(delim: "[", x_k; m)
+| Z_(0:k)
+].
+$
+
+The associated covariance matrix is
+$
+P_(k|k)
+=
+mat(delim: "[", P_"xx" ,  P_"xm"; P_"xm"^(T) ,  P_"mm")_(k|k)
+$
+which can be written as:
+$
+  P_(k|k) = E mat(delim: "[", (x_k - hat(x)_(k|k)); (m - hat(m)_k)) mat(delim: "[", (x_k - hat(x)_(k|k)); (m - hat(m)_k))^(T) | Z_(0:k)
+$
+It describes the uncertainty in the vehicle state, the map, and their mutual correlations.
+
+==== Time update
+
+The predicted vehicle state is obtained by applying the motion model to the previous estimate:
+$
+hat(x)_(k|k-1)
+=
+f(hat(x)_(k-1|k-1),u_k).
+$
+
+The predicted vehicle covariance is
+$
+P_"xx",k|k-1  
+$
+
+which is based on the Jacobian $nabla f$m of the motion model, evaluated at the previous state estimate, and the covariance matrix $Q_t$ of the motion model noise.
+
+#note[
+In general, stationary landmarks do not require a time-update step. A prediction step is necessary, however, when landmarks are allowed to move.
+]
+
+==== Observation update
+
+When a new observation is received, the joint state estimate is corrected:
+$
+mat(delim: "[", hat(x)_(k|k); hat(m)_k)
+=
+mat(delim: "[", hat(x)_(k|k-1); hat(m)_(k-1))
++
+W_k
+[
+z_k-h(hat(x)_(k|k-1),hat(m)_(k-1))
+].
+$
+
+The covariance is updated according to
+$
+P_(k|k)
+=
+P_(k|k-1)-W_k S_k W_k^T,
+$
+
+where
+$
+S_k
+
+$
+
+is the innovation covariance, and
+$
+W_k
+$
+
+is the Kalman gain.
+
+Here, instead is used the Jacobian $nabla h$ of the observation model, evaluated at the predicted vehicle and map estimates.
+
+#note[
+The EKF-SLAM algorithm maintains a joint covariance matrix for the vehicle and all landmarks. This matrix is essential because it represents the correlations between landmark estimates and between the map and the vehicle.
+]
+
+The EKF-SLAM solution is well established and shares many advantages and limitations with conventional EKF methods used in navigation and tracking. Four important aspects are discussed below.
+
+==== Convergence
+
+In EKF-SLAM, map convergence is reflected in the *monotonic reduction* of the determinant of the map covariance matrix $P_("mm",k)$, as well as the covariance submatrices associated with pairs of landmarks.
+
+#definition[Convergence of SLAM][The convergence of SLAM refers to the process by which the uncertainty in the estimated positions of landmarks decreases over time as more observations are collected. This is typically measured by the reduction in the determinant of the covariance matrix associated with the landmark estimates.]
+#definition[Monotonic reduction][A monotonic reduction is a process in which a quantity decreases continuously over time without increasing at any point. In the context of SLAM, it refers to the continuous decrease in uncertainty of landmark positions as more observations are made.]
+
+The individual landmark variances converge towards lower bounds determined by the initial uncertainty in the vehicle position and by the observation uncertainty.
+
+@part1.3 illustrates the typical convergence behaviour of landmark position uncertainty. When a landmark is first observed, its uncertainty depends on both the uncertainty in the vehicle position and the measurement uncertainty. As the robot collects further observations, the standard deviations decrease monotonically towards a lower bound. New landmarks can also be added to the map as the vehicle moves.
+
+#figure(
+  image("../images/5/part1.3.png", width: 50%),
+  caption: [The convergence in landmark uncertainty. The
+plot shows a time history of standard deviations of a set of
+landmark locations. A landmark is initially observed with
+uncertainty inherited from the robot location and observation.
+Over time, the standard deviations reduce monotonically to a
+lower bound. New landmarks are acquired during motion]
+)<part1.3>
+
+==== Computational effort
+
+The observation update requires updating all landmarks and the joint covariance matrix whenever a new observation is processed.
+
+#note[In a straightforward implementation, the computational cost therefore grows more than quadratically($O(n^(2.4))$) with the number of landmarks.]
+
+A substantial amount of research has focused on developing more efficient variants of EKF-SLAM. Real-time implementations involving thousands of landmarks have been demonstrated. These improvements are discussed in Part II of the tutorial.
+
+==== Data association
+
+The standard EKF-SLAM formulation is particularly sensitive to incorrect associations between observations and landmarks.
+
+The loop-closure problem is especially challenging: when the robot returns to a previously visited region after travelling a considerable distance, it must correctly recognize landmarks that have already been observed.
+
+The problem becomes even more difficult in environments where landmarks are not simple point features and may appear different depending on the observation viewpoint.
+
+==== Nonlinearity
+
+EKF-SLAM uses linearized approximations of nonlinear motion and observation models. It therefore inherits the limitations associated with linearization.
+
+Nonlinearity can significantly affect the quality of the estimates and may lead to inconsistency, sometimes with substantial errors.
+
+Convergence and consistency can only be guaranteed in the linear case.
+
+=== Rao-Blackwellized Filter
+
+The FastSLAM algorithm, introduced by Montemerlo et al., represented a fundamental change in the design of recursive probabilistic SLAM algorithms.
+
+Earlier approaches mainly focused on improving EKF-SLAM while retaining its essential linear Gaussian assumptions. FastSLAM instead uses recursive Monte Carlo sampling, or particle filtering, to represent nonlinear vehicle motion and non-Gaussian vehicle pose distributions directly.
+
+The observation model is still linearized in FastSLAM. However, this is generally considered a reasonable approximation for range-bearing measurements when the vehicle pose is known.
+
+This approach was influenced by earlier probabilistic mapping experiments by Murphy and Thrun.
+
+
+#definition[Rao-Blackwellized Particle Filter][The Rao-Blackwellized Particle Filter is a method for estimating the posterior distribution of a system by decomposing it into two parts: one part is estimated using a particle filter, while the other part is estimated analytically using a conditional distribution. In the context of SLAM, FastSLAM uses particles to represent the vehicle trajectory and an EKF to estimate the map conditioned on each particle.]
+
+==== Rao-Blackwellization
+
+The high dimensionality of the SLAM state space makes a direct application of particle filters computationally infeasible.
+
+However, the number of variables that must be sampled can be reduced using *Rao-Blackwellization*.
+
+The joint distribution can be factorized using the product rule:
+$
+P(x_1,x_2)=P(x_2 | x_1)P(x_1).
+$
+
+If the conditional distribution $P(x_2 | x_1)$ can be represented analytically, only $P(x_1)$ needs to be sampled:
+$
+x_1^((i)) tilde P(x_1).
+$
+
+The joint distribution is then represented by a set of samples and their corresponding conditional distributions:
+$
+\{
+x_1^((i)),P(x_2 | x_1^((i)))
+\}_(i=1)^(N).
+$
+
+The marginal distribution of $x_2$ can be approximated as
+$
+P(x_2)
+approx
+frac(1, N)
+sum_(i=1)^(N)
+P(x_2 | x_1^((i))).
+$
+
+This representation can provide a more accurate estimate of the marginal distribution than directly sampling the entire joint state space.
+
+==== Factorization of the SLAM state
+
+In SLAM, the joint state can be divided into two components: the vehicle trajectory and the conditional map.
+
+The corresponding factorization is
+$
+P(bold(X)_(0:k),bold(m) | bold(Z)_(0:k),bold(U)_(0:k),bold(x)_0
+=
+P(bold(m) | bold(X)_(0:k),bold(Z)_(0:k))
+P(bold(X)_(0:k) | bold(Z)_(0:k),bold(U)_(0:k),bold(x)_0).
+$
+
+The distribution is expressed in terms of the complete vehicle trajectory $bold(X)_(0:k)$, rather than only the current pose $bold(x)_k$.
+
+#remark[This distinction is fundamental. When the complete vehicle trajectory is known, the map landmarks become conditionally independent, as illustrated in @part1.4.]
+
+#figure(
+  image("../images/5/part1.4.png", width: 60%),
+  caption: [A graphical model of the SLAM algorithm. If the history of pose states are known exactly then, since the observations are conditionally independent, the map states are also conditionally independent. For FastSLAM, each particle defines a different
+vehicle trajectory hypothesis]
+)<part1.4>
+
+This conditional independence is the key property that makes FastSLAM computationally efficient. Instead of maintaining a joint covariance matrix for the entire map, the algorithm represents the landmarks using independent Gaussian distributions.
+
+Consequently, the map representation has linear complexity with respect to the number of landmarks, rather than the quadratic complexity associated with the joint EKF-SLAM covariance matrix.
+
+The essential structure of FastSLAM is therefore a Rao-Blackwellized state representation:
+- The vehicle trajectory is represented by weighted particles.
+- The map is computed analytically, conditioned on each particle trajectory.
+At time $k$, the joint distribution is represented by
+$
+\{
+w_k^((i)),
+bold(X)_(0:k)^((i)),
+P(bold(m) | bold(X)_(0:k)^((i)),bold(Z)_(0:k))
+\}_(i=1)^(N),
+$
+
+where each particle contains a vehicle trajectory hypothesis, its importance weight, and an associated map.
+
+For each particle, the map is composed of independent Gaussian landmark distributions:
+$
+P(m | X_(0:k)^((i)),Z_(0:k))
+=
+product_(j=1)^(M)
+P(m_j | X_(0:k)^((i)),Z_(0:k)).
+$
+
+Recursive estimation is therefore performed through two complementary procedures:
+- Particle filtering estimates the vehicle trajectory.
+- The EKF estimates the individual landmark positions.
+==== Map update
+
+Updating the map associated with a given trajectory particle is straightforward.
+
+Each observed landmark is processed individually using an EKF measurement update, assuming that the vehicle pose represented by the particle is known.
+
+Landmarks that are not observed remain unchanged.
+
+@part1.5 illustrates a single realization of the vehicle trajectory in FastSLAM. At each update step, a proposal distribution is used to sample a new vehicle pose. Assuming that this sampled pose is correct, the observed landmarks are then updated.
+
+The resulting map is therefore conditioned on the accuracy of the particle trajectory. By maintaining multiple trajectories, FastSLAM obtains a probabilistic representation of the vehicle position.
+
+#figure(
+  image("../images/5/part1.5.png", width: 50%),
+  caption: [A single realization of robot trajectory in the FastSLAM algorithm. The ellipsoids show the proposal distribution for each update stage, from which a robot pose is sampled, and, assuming this pose is perfect, the observed landmarks are updated. Thus, the map for a single particle is governed by the accuracy of the trajectory. Many such trajectories provide a probabilistic model of robot location.]
+)<part1.5>
+
+==== Particle propagation
+
+The propagation of vehicle pose particles is more complex than the map update.
+
+The theoretical basis of particle filtering comes from *Sequential Importance Sampling (SIS)*, a recursive sampling method. 
+
+#definition[Sequential Importance Sampling (SIS)][SIS represents a joint distribution over a sequence of states and uses the product rule to express it recursively:
+$
+P(bold(x)_0,bold(x)_1,dots,bold(x)_T | bold(Z)_(0:T))
+= P(bold(x)_0 | Z_(0:T))
+  dot P(bold(x)_1 | bold(x)_0,Z_(0:T))
+  dot dots
+  dot P(bold(x)_T | bold(X)_(0:T-1),bold(Z)_(0:T)).
+$
+
+At each time step $k$, particles are drawn from a proposal distribution
+$
+pi(bold(x)_k | bold(X)_(0:k-1),bold(Z)_(0:k)),
+$
+
+which approximates the desired posterior distribution.
+
+Importance weights are then assigned to compensate for the difference between the proposal distribution and the target distribution.
+
+As time progresses, the approximation error tends to increase. This produces greater variation in the particle weights and reduces statistical accuracy.
+
+A resampling step can restore approximately uniform weights, but it also removes some of the historical information carried by the particles.
+]
+
+#note[*This leads to an important limitation:* SIS with resampling produces reliable statistics mainly for systems that exponentially forget their past. In other words, the process noise must cause the current state to become increasingly independent of earlier states.]
+
+==== General Rao-Blackwellized particle filter
+
+The general structure of a Rao-Blackwellized particle filter for SLAM can be described through four steps.
+
+Assume that, at time $k-1$, the joint state is represented by
+$
+\{
+w_(k-1)^((i)),
+X_(0:k-1)^((i)),
+P(m | X_(0:k-1)^((i)),Z_(0:k-1))
+\}_(i=1)^(N).
+$
+
++ *Sampling the new pose*
+
+  For each particle, a proposal distribution is computed using its specific trajectory history. A new pose is then sampled:
+  $
+  x_k^((i))
+  tilde
+  pi(x_k | X_(0:k-1)^((i)),Z_(0:k),u_k).
+  $
+
+  The new pose is appended to the particle trajectory:
+  $
+  X_(0:k)^((i)) = {X_(0:k-1)^((i)),x_k^((i))\}.
+  $
+
++ *Importance weighting*
+
+  Each particle receives an importance weight:
+  $
+  w_k^((i))
+  =
+  w_(k-1)^((i))
+  frac(
+  P(z_k | X_(0:k)^((i)),Z_(0:k-1))
+  P(x_k^((i)) | x_(k-1)^((i)),u_k)
+  , 
+  pi(x_k^((i)) | X_(0:k-1)^((i)),Z_(0:k),u_k)
+  ).
+  $
+
+  The numerator contains the observation model and the motion model.
+
+  The observation term differs from the original observation model because Rao-Blackwellization requires the map to be marginalized out:
+  $
+  P(z_k | X_(0:k),Z_(0:k-1)) = 
+  integral
+  P(z_k | x_k,m)
+  P(m | X_(0:k-1),Z_(0:k-1))
+ d m.
+
+  $
+
++ *Resampling*
+
+  If necessary, particles are resampled from the current particle set.
+
+  The decision of when to resample is an open implementation problem. Different approaches resample at every time step, after a fixed number of steps, or when the variance of the particle weights exceeds a specified threshold.
+
+  Resampling selects particles with replacement, with a probability proportional to their importance weights. Each selected particle retains its associated map and receives a uniform weight:
+  $
+  w_k^((i))=frac(1, N).
+  $
+
++ *Map update:*
+
+  For each particle, an EKF update is performed on the observed landmarks.
+
+  This is a mapping operation in which the vehicle pose is assumed to be known, since it is provided by the particle trajectory.
+
+#note[
+The particle filter estimates possible vehicle trajectories, while the EKF updates the map associated with each trajectory. The two processes together provide the Rao-Blackwellized representation used by FastSLAM.
+]
+
+==== FastSLAM 1.0 and FastSLAM 2.0
+
+The two versions of FastSLAM described in the literature, FastSLAM 1.0 and FastSLAM 2.0, differ in the proposal distribution used during particle sampling and, consequently, in the importance-weight calculation.
+
+FastSLAM 2.0 is generally the more efficient of the two approaches.
+
+===== FastSLAM 1.0
+
+In *FastSLAM 1.0*, the proposal distribution is simply the motion model:
+$
+x_k^((i))
+tilde
+P(x_k | x_(k-1)^((i)),u_k).
+$
+
+As a result, the importance weights are calculated using the marginalized observation model:
+$
+w_k^((i))
+=
+w_(k-1)^((i))
+P(z_k | X_(0:k)^((i)),Z_(0:k-1)).
+$
+
+The new pose is sampled using the motion information alone, and the observation is used afterwards to determine the particle weight.
+
+===== FastSLAM 2.0
+
+*FastSLAM 2.0* incorporates the current observation directly into the proposal distribution:
+$
+x_k^((i))
+tilde
+P(x_k | X_(0:k-1)^((i)),Z_(0:k),u_k).
+$
+
+The proposal distribution is given by
+$
+
+P(x_k | X_(0:k-1)^((i)),Z_(0:k),u_k) =
+frac(1, C) " "
+P(z_k | x_k,X_(0:k-1)^((i)),Z_(0:k-1))
+P(x_k | x_(k-1)^((i)),u_k),
+
+$
+
+where $C$ is a normalizing constant.
+
+The corresponding importance weight becomes
+$
+w_k^((i))=w_(k-1)^((i))C.
+$
+
+The advantage of FastSLAM 2.0 is that its proposal distribution is locally optimal. For each particle, it produces the smallest possible variance in the importance weight, conditioned on the available information $X_(0:k-1)^((i))$, $Z_(0:k)$, and $U_(0:k)$.
+
+==== Statistical limitations
+
+Both FastSLAM 1.0 and FastSLAM 2.0 suffer from particle degeneration because they cannot completely forget the past.
+
+Marginalizing the map introduces a dependence on the history of vehicle poses and measurements. When resampling removes part of this history, statistical accuracy can be lost.
+
+Nevertheless, experimental results obtained with FastSLAM 2.0 in real outdoor environments demonstrate that the algorithm can generate accurate maps in practice.
+
+=== Implementation of SLAM
+
+Practical implementations of probabilistic SLAM have become increasingly impressive over the years, covering larger areas and operating in more challenging environments.
+
+Two representative implementations are discussed below, followed by examples of other applications.
+
+==== Explore and return experiment
+
+The explore and return experiment by Newman et al. was a medium-scale indoor implementation designed to validate the non-divergence properties of EKF-SLAM, as shown in @part1.6.
+
+The experiment involved a robot returning autonomously to a precisely marked starting position.
+
+An important aspect of the experiment is that the return journey was performed entirely autonomously. During the exploration phase, the robot was driven manually, but the operator did not have direct visual contact with it. Instead, the operator relied exclusively on a real-time rendering of the map generated by the robot.
+
+Once the exploration phase was completed, the robot planned a path and returned to its starting position without human intervention.
+
+#figure(
+  image("../images/5/part1.6.png", width: 70%),
+  caption: [The indoor explore-and-return experiment by Newman et al. The robot explores the environment and subsequently plans and executes an autonomous return to its starting position.]
+)<part1.6>
+
+==== Large-scale outdoor SLAM
+
+Guivant and Nebot pioneered the application of SLAM in very large outdoor environments, see @part1.7.
+
+#figure(
+  image("../images/5/part1.7.png", width: 56%),
+  caption: [Large-scale outdoor SLAM implementation by Guivant and Nebot.]
+)<part1.7>
+
+Their work addressed several challenges associated with real-time operation, including high-speed vehicle motion, non-flat terrain, and dynamic objects in the environment.
+
+Their results are particularly significant because they were compared with accurate RTK-GPS ground-truth measurements. This provided an independent assessment of the algorithm's practical accuracy, including its ability to close several large loops.
+
+The logged data collected during the Victoria Park experiments is publicly available and has become a widely used benchmark within the SLAM research community.
+
+==== SLAM application domains
+
+SLAM has been applied in a wide variety of environments and domains, including:
+- Indoor environments.
+- Outdoor environments.
+- Aerial applications.
+- Subsea applications.
+Different sensing modalities have also been investigated, including bearing-only and range-only measurements.
+
+Another notable approach is Consistent Pose Estimation (CPE). Unlike conventional SLAM approaches, CPE is based on topological mapping and data alignment. It is particularly noteworthy because of its results in large indoor environments.
+
+==== Software and datasets
+
+Several researchers in the SLAM community have developed software implementations of SLAM algorithms. These implementations are available in programming environments such as MATLAB, C++, and Java, and are listed in the table below.
+
+#block[
+#set text(size: 8pt)
+#table(
+    columns: (auto, auto, auto),
+    align: left,
+    stroke: (x, y) => {
+      if y == 0 {
+        (
+          top: (paint: palettes.light.def, thickness: 0.8pt),
+          bottom: (paint: palettes.light.def, thickness: 0.8pt),
+          left: (paint: palettes.light.def, thickness: 0.8pt),
+          right: (paint: palettes.light.def, thickness: 0.8pt),
+        )
+      } else {
+        (
+          left: (paint: palettes.light.def, thickness: if x == 0 { 0.8pt } else { 0pt }),
+          right: (paint: palettes.light.def, thickness: if x == 2 { 0.8pt } else { 0pt }),
+          bottom: (paint: palettes.light.def, thickness: if y == 8 { 0.8pt } else { 0pt }),
+        )
+      }
+    },
+    table.header(
+      table.cell(
+        colspan: 3,
+        fill: palettes.light.def,
+        align: center
+      )[#text(fill: white, weight: "bold")[ Open-source SLAM software.]],
+      table.hline(stroke: 0.8pt + palettes.light.def),
+      [*Author*], [*Description*], [*Link*],
+    ),
+    table.hline(stroke: 0.8pt + palettes.light.def),
+    [Kai Arras],
+    [The _CAS Robot Navigation Toolbox_, a MATLAB simulation toolbox for robot localization and mapping],
+    link("http://www.cas.kth.se/toolbox/index.html"),
+
+    [Tim Bailey],
+    [MATLAB simulators for EKF-SLAM, UKF-SLAM, and FastSLAM 1.0 and 2.0.],
+    link("http://www.acfr.usyd.edu.au/homepages/academic/tbailey/software/index.html"),
+
+    [Mark Paskin],
+    [Java library with several SLAM variants, including Kalman filter, information filter, and thin junction tree forms. Includes a MATLAB interface.],
+    link("http://www.stanford.edu/~paskin/slam/"),
+
+    [Andrew Davison],
+    [_Scene_, a C++ library for map-building and localization. Facilitates real-time single camera SLAM.],
+    link("http://www.doc.ic.ac.uk/~ajd/Scene/index.html"),
+
+    [José Neira],
+    [MATLAB EKF-SLAM simulator that demonstrates joint compatibility branch-and-bound data association.],
+    link("http://webdiis.unizar.es/~neira/software/slam/slamsim.htm"),
+
+    [Dirk Hähnel],
+    [C language grid-based version of FastSLAM.],
+    link("http://www.informatik.uni-freiburg.de/~haehnel/old/download.html"),
+
+    [Various],
+    [MATLAB code from the 2002 SLAM summer school.],
+    link("http://www.cas.kth.se/slam/toc.html"),
+  )]<table1.1>
+
+#note[
+Real-world datasets are essential for evaluating SLAM methods because they allow algorithms to be tested against sensor measurements acquired in actual environments, rather than only against simulated observations.
+]
+
+=== Conclusions
+
+This article has presented the SLAM problem, its fundamental theoretical formulation and the main computational methods used to solve it. It has also examined several practical implementations and experimental demonstrations.
+
+Although SLAM is now a well-established and theoretically understood problem in robotics, several practical challenges remain, particularly in complex outdoor environments.
+
+
+#note[
+SLAM is theoretically well understood, but achieving robust and efficient implementations in complex real-world environments remains an open challenge.
+]
