@@ -487,3 +487,53 @@ The concept of entropy originates in information theory. The information content
 $ I(x) = -log_2 p(x) $
 
 In the discrete case, this quantity represents the number of bits required to encode $x$ using an optimal encoding, assuming that $p(x)$ is its probability of occurrence. Therefore, entropy represents the *expected information content* of a random variable.
+
+#pagebreak()
+
+= Mahalanobis Distance
+
+The *Mahalanobis distance* measures the distance between a point and a distribution, taking into account the correlations and different scales of the variables.
+
+#definition[Mahalanobis Distance][
+Given a point $bold(x) in RR^n$, a mean vector $bold(mu)$ and a covariance matrix $bold(Sigma)$, the squared Mahalanobis distance is defined as:
+
+$ d_M^2(bold(x), bold(mu)) = (bold(x)-bold(mu))^T bold(Sigma)^(-1) (bold(x)-bold(mu)) $
+
+The distance is therefore:
+
+$ d_M(bold(x), bold(mu)) = sqrt((bold(x)-bold(mu))^T bold(Sigma)^(-1) (bold(x)-bold(mu))) $
+]
+
+== Interpretation
+
+Unlike the Euclidean distance, the Mahalanobis distance accounts for the covariance structure of the data:
+
+- Variables with higher variance contribute less to the distance.
+- Correlated variables are not treated as independent.
+- The distance is invariant under invertible linear transformations.
+
+If the covariance matrix is the identity matrix, the Mahalanobis distance reduces to the Euclidean distance.
+
+== Application to Gaussian Distributions
+
+For a multivariate Gaussian distribution:
+
+$ bold(x) ~ cal(N)(bold(mu), bold(Sigma)) $
+
+the squared Mahalanobis distance measures how far a point lies from the mean in terms of standard deviations, accounting for the shape of the distribution.
+
+In particular, under the Gaussian assumption:
+
+$ d_M^2(bold(x), bold(mu)) ~ chi^2(n) $
+
+where $n$ is the dimensionality of the distribution.
+
+This property makes the Mahalanobis distance useful for:
+
+- Outlier detection.
+- Data association in computer vision.
+- Feature matching and tracking.
+- Statistical hypothesis testing.
+
+#definition[Chi-squared Distribution][
+The *chi-squared distribution* with $n$ degrees of freedom is the distribution of a sum of the squares of $n$ independent standard normal random variables. It is denoted as $chi^2(n)$.]

@@ -6428,13 +6428,379 @@ Several researchers in the SLAM community have developed software implementation
 Real-world datasets are essential for evaluating SLAM methods because they allow algorithms to be tested against sensor measurements acquired in actual environments, rather than only against simulated observations.
 ]
 
-=== Conclusions
+=== Computational Complexity
 
-This article has presented the SLAM problem, its fundamental theoretical formulation and the main computational methods used to solve it. It has also examined several practical implementations and experimental demonstrations.
+The state-based SLAM formulation estimates a joint state containing the robot pose and the locations of stationary landmarks. Its structure is special:
 
-Although SLAM is now a well-established and theoretically understood problem in robotics, several practical challenges remain, particularly in complex outdoor environments.
+- The motion model directly changes only the robot pose.
+- The observation model relates the robot pose to the particular landmark being observed.
+- Correlations between robot and landmark estimates must nevertheless be maintained to obtain consistent estimates.
 
+Algorithms for reducing computational complexity exploit these properties.
+
+Computationally efficient SLAM algorithms can be divided into two broad classes.
+
+#definition[Optimal algorithm][An optimal computationally efficient algorithm reduces the amount of computation while producing the same state estimate and covariance as the corresponding full-form SLAM algorithm.]
+
+#definition[Conservative algorithm][A conservative algorithm produces an estimate whose uncertainty is larger than, or equal to, that of the optimal solution. It may sacrifice some accuracy to reduce computational cost.]
+
+An estimate whose covariance is smaller than the covariance of the optimal solution is *inconsistent*: it is overconfident and does not correctly represent the uncertainty of the estimator. Such a result is not a valid solution to the estimation problem.
+
+The main strategies are:
+
+- *State augmentation:* exploit the fact that the motion model affects only the robot pose.
+- *Partitioned updates:* perform frequent updates on a local subset of the map and less frequent updates on the global map.
+- *Sparsification:* exploit sparse structure in the information representation.
+- *Submapping:* divide the environment into local maps connected through reference transformations.
+
+=== State Augmentation
+
+At time step $k$, the joint SLAM state is composed of the vehicle pose and the map landmarks:
+
+$ x_k = (x_(v,k), m) $
+
+where $x_(v,k)$ is the robot pose and $m$ contains the landmark locations. The motion model propagates the robot pose using the control input $u_k$, while the map remains unchanged:
+
+$ x_k = f(x_(k-1), u_k) = mat(f_v (x_(v,k-1), u_k); m) $ 
+
+The notation above expresses the fact that only the vehicle component is propagated by the motion model.
+
+==== Efficient covariance prediction
+
+In a standard EKF-SLAM implementation, covariance prediction requires expensive matrix operations, resulting in cubic complexity with respect to the number of landmarks. However, the motion model affects only the vehicle pose, while the map landmarks remain unchanged.
+
+By exploiting this structure, the covariance matrix can be partitioned into vehicle, vehicle-map, and map blocks. The prediction then needs to update only the vehicle covariance and the vehicle-map correlations, leaving the map covariance unchanged.
+
+This reduces the computational cost of covariance prediction from cubic to linear complexity in the number of landmarks, without sacrificing optimality.
+
+==== Adding a new landmark
+
+A new landmark is initialized from the current vehicle pose and its observation:
+
+$ m_"new" = b(x_(v,k), z_k) $
+
+The augmented state is therefore
+
+$ x_k^+ = mat(x_(v,k); m; b(x_(v,k), z_k)) $
+
+More generally, suppose a new state component is a function only of a subset $x_2$ of the existing state and of a noisy input $q$:
+
+$ x^+ = mat(x_1; x_2; f(x_2,q)) $
+
+The covariance augmentation then requires operations involving only the covariance blocks associated with $x_2$ and the new state. It does not require recomputing every relationship in the complete state vector.
+
+#note[The ordinary SLAM prediction step can be interpreted as a special case of state augmentation: the new vehicle pose is added to the state, while the previous vehicle pose is removed by marginalization. The same structural idea also makes the initialization of new landmarks efficient.]
+
+#example[Suppose a map contains hundreds of landmarks, but the robot motion model changes only the three-dimensional robot pose. A full covariance multiplication would unnecessarily process the entire map block. By propagating only the vehicle block and updating the vehicle-map cross-covariance, the prediction cost grows linearly with the number of landmarks.]
+
+=== Partitioned Updates and Submap Methods
+
+A conventional EKF-SLAM observation update modifies the robot pose and the complete map whenever a new measurement arrives. Its computational cost grows quadratically with the number of landmarks. Partitioned update methods reduce this cost by restricting high-frequency updates to a small local region and updating the global map less frequently.
+
+There are two main approaches to partitioned updates:
+
+- *Global-coordinate partitioning:* updates are performed in a local region, but coordinates remain globally referenced. This approach is used by the Compressed EKF (CEKF) and the postponement algorithm.
+- *Local-submap partitioning:* a short-term submap is created with its own local coordinate frame. Frequent observations are processed within this frame. Examples include the Constrained Local Submap Filter (CLSF) and the local map sequencing algorithm.
+
+The local-submap approach is particularly useful because frequent operations take place in a local coordinate frame. This avoids very large global covariances, improves numerical stability, and reduces the effects of linearization errors.
+
+==== Global and relative submaps
+
+Submap methods provide another way to address the more than quadratic computational cost of measurement updates. 
+
+They divide the environment into smaller regions, each represented by a submap with its own local coordinate frame. Nearby landmarks are estimated relative to that frame, using the standard optimal SLAM algorithm and only the landmarks belonging to the corresponding submap.
+
+The resulting submaps are organized hierarchically. This structure improves computational efficiency, although the resulting global estimate is generally no longer optimal. There are two fundamental types of submap organization: *globally referenced submaps* and *relatively referenced submaps*, illustrated in @part2.3.
+
+#figure(
+  image("../images/5/part2.3.png", width: 100%),
+  caption: [Comparison between globally referenced and relatively referenced submaps.]
+) <part2.3>
+
+===== Global submaps
+
+Global submap methods estimate the location of every submap coordinate frame relative to a common global reference frame. Each submap therefore maintains its own local representation of nearby landmarks, while its position is also known in the global coordinate system.
+
+This approach is adopted by several methods:
+
+- Relative Landmark Representation (RLR).
+- Hierarchical SLAM.
+- Constant Time SLAM (CTS).
+
+By maintaining a conservative estimate of the global map, these methods reduce computational complexity from quadratic dependence on the number of landmarks to linear or even constant-time dependence.
+
+However, because all submap frames are ultimately referenced to a common global coordinate frame, global submaps do not eliminate linearization problems caused by large pose uncertainties.
+
+===== Relative submaps
+
+Relative submap methods differ from global submaps because they do not maintain a common global coordinate frame. Instead, the location of each submap is represented only relative to its neighboring submaps.
+
+The submaps are connected in a graphical network, where each connection describes the relative relationship between neighboring coordinate frames. A global estimate can still be recovered by composing the relative transformations along a path through this network.
+
+By avoiding global-level data fusion, relative submaps address both computational complexity and nonlinear estimation issues. In particular, they avoid the need to maintain a single global estimate whose uncertainty can become very large.
+
+The original concept of relative submaps was introduced by Chong and Kleeman and was subsequently developed by Williams through the Constrained Relative Submap Filter (CRSF).
+
+==== Constrained local submap representation
+
+A specific implementation of local-submap partitioning is the Constrained Local Submap Filter (CLSF). It maintains two complementary SLAM estimates, illustrated in @part2.1:
+
+- *Global map:* contains globally referenced landmarks and the global pose of the local submap reference frame.
+- *Local submap:* contains the robot pose and nearby landmarks, all expressed relative to the submap's local coordinate frame.
+
+#figure(
+  image("../images/5/part2.1.png", width: 50%),
+  caption: [The constrained local submap filter. The local map is updated as observations arrive and is periodically registered against the global map.]
+) <part2.1>
+
+When new observations arrive, conventional SLAM updates are performed entirely within the local submap and involve only its landmarks. This makes the computational cost of frequent measurement updates independent of the total number of landmarks in the global map.
+
+The global robot pose can be recovered by composing the robot pose expressed in the local frame with the global pose of the submap reference frame.
+
+Periodically, the local submap is registered against the global map. Features shared by the two maps provide constraints that are used to update the global estimate. After registration, a new local submap is initialized and the process continues.
+
+This approach offers several advantages:
+
+- *Reduced computational cost:* frequent measurement updates involve only landmarks in the local submap, rather than the complete map.
+- *Lower global update frequency:* global map updates and propagation of local estimates can be performed as background operations.
+- *Improved numerical stability:* local coordinate frames generally have lower uncertainty, reducing errors introduced by linearization.
+- *More robust data association:* submap registration can exploit batch-validation methods to improve the reliability of landmark correspondences.
+
+Overall, partitioned updates reduce the computational burden of SLAM by separating frequent local estimation from less frequent global map updates. Submap organization provides different ways of maintaining the relationships between local regions: global submaps use a common reference frame, whereas relative submaps preserve only relationships between neighboring regions.
+
+#note[Future challenges will center on methods enabling large-scale implementations in increasingly unstructured environments and especially in situations where
+GPS-like solutions are unavailable or unreliabl]
+
+=== Sparsification
+
+The EKF represents a Gaussian state estimate through its mean and covariance:
+
+$ hat(mu)_k, quad Sigma_k $
+
+An equivalent representation is the canonical, or information, form, described by an information vector $hat(y)_k$ and an information matrix $Y_k$:
+
+$ Omega_k = Sigma_k^(-1) $
+
+$ hat(xi)_k = Sigma_k^(-1) hat(mu)_k $
+
+The information matrix describes how state variables constrain one another. In large-scale SLAM problems, many off-diagonal entries of a normalized information matrix are close to zero. This motivates sparsification: setting selected small entries to zero to obtain a sparse matrix and more efficient computations.
+
+Early sparsification methods demonstrated substantial computational savings, but some were later shown to be inconsistent. Subsequent work developed consistent sparse formulations, including methods that are both exactly sparse and optimal.
+
+==== Why state augmentation creates sparsity
+
+The key observation is that state augmentation is sparse in information form. Consider a state split into $x_1$ and $x_2$, where a new component is generated from $x_2$ and process noise:
+
+$ x^+ = mat(x_1; x_2; f(x_2) + q) $
+
+with zero-mean noise $q$ and covariance $Q$. The information-form augmentation introduces new constraints involving the variables used to generate the new state. It does not directly create links to unrelated state variables.
+
+If $x_1$ contains most of the map, the resulting information matrix can be updated with constant-time complexity with respect to the dimension of $x_1$, under the assumed sparse structure. This contrasts with the corresponding covariance-form augmentation, whose cost grows linearly with the dimension of $x_1$.
+
+The sparsity patterns and the effect of marginalization are illustrated in @part2.2:
+
+#figure(image("../images/5/part2.2.png", width: 60%), caption: [Sparsity patterns in the information matrix. Direct measurement constraints produce a sparse structure; marginalization can introduce additional links and increase matrix density.]) <part2.2> An exactly sparse information-form SLAM solution can therefore be obtained by augmenting the state with a new robot pose at each time step and retaining the previous poses:
+
+$ x_k = (x_(v,k)^T, x_(v,k-1)^T, dots, x_(v,1)^T, m^T)^T $
+
+In this representation, information-matrix entries are nonzero only between poses and landmarks directly connected by measurement information. Observation updates preserve this sparse structure because each observation links the robot pose to the observed landmark.
+
+
+==== The effect of marginalization
+
+Retaining every past robot pose preserves sparsity, but it also causes the state vector to grow indefinitely. Removing old poses through marginalization is therefore desirable. However, marginalization introduces links between all variables that were connected to the eliminated states.
+
+If all past poses are marginalized, the resulting information matrix can become dense. A compromise is to retain selected *anchoring poses*. These poses separate different regions of the trajectory and allow many other poses to be marginalized without introducing excessive density. The resulting matrix remains reasonably sparse while avoiding the need to store the complete pose history.
+
+==== Practical limitations
+
+Despite its attractive sparse structure, information-form SLAM has practical limitations. In particular, the state mean and covariance are often needed during operation:
+
+- The mean is required to linearize the motion and observation models.
+- The mean and covariance are required to compute validation gates for data association.
+- Recovering the complete covariance can be expensive and may require cubic complexity in the number of landmarks.
+
+The mean can often be recovered efficiently using iterative methods such as *conjugate gradients*.
+
+#definition[Conjugate gradient method][The conjugate gradient method is an iterative algorithm for solving systems of linear equations, particularly those with large, sparse, symmetric positive-definite matrices. It is often used to recover the mean state in information-form SLAM without explicitly computing the full covariance matrix.
+
+Respect to well-kown methods like Gauss-Seidel, this method is generally more efficient for large-scale problems.]
+
+Efficient methods also exist for simple data-association gating. However, robust batch-validation methods may require access to the full covariance, reducing the computational advantage of the sparse representation.
+
+#note[Sparsity of the information matrix does not automatically make every SLAM operation cheap. The cost of recovering the mean and covariance, especially for robust data association, must also be considered.]
+
+=== Data Association
+
+Data association is a critical problem in SLAM. Before incorporating a new observation into the map, the algorithm must determine whether it corresponds to an existing landmark or to a previously unseen one.
+
+Incorrect associations can introduce significant errors into the map estimate and cause the localization algorithm to diverge. Since associations are generally difficult to revise after measurements have been fused, reliable data association is essential for robust SLAM.
+
+==== Batch Validation
+
+Traditional SLAM implementations use statistical validation gating to evaluate each observation independently. An observation is accepted when its measured position is sufficiently close to the predicted position of a landmark.
+
+However, individual gating becomes unreliable when the robot pose is highly uncertain or the environment contains many similar landmarks.
+
+Batch validation improves reliability by evaluating multiple associations simultaneously. Instead of considering each correspondence independently, it exploits the geometric relationships between landmarks to determine whether a group of associations is mutually compatible.
+
+Two important methods are:
+
+- *Joint Compatibility Branch and Bound (JCBB):* uses a tree-search strategy to find mutually compatible associations.
+- *Combined Constraint Data Association (CCDA):* uses a graph-search strategy, where possible associations are represented as nodes and compatibility relationships as edges.
+
+#figure(
+  image("../images/5/part2.4.png", width: 45%),
+  caption: [Combined Constraint Data Association. Nodes represent possible individual associations, while edges indicate mutual compatibility. A clique identifies a set of associations that can coexist.]
+) <part2.4>
+
+Batch validation can provide reliable data association even when the robot pose is poorly known. However, in large and complex environments, additional techniques such as multihypothesis tracking may still be necessary.
+
+==== Appearance Signatures
+
+Geometric information is not the only way to establish landmark correspondences. Sensors such as cameras provide additional information about shape, colour, and texture, which can be used to recognize previously observed places.
+
+Appearance signatures are particularly useful for loop closure, helping the robot recognize that it has returned to a previously visited location.
+
+Some approaches compare sequences of images rather than individual frames. This provides more distinctive similarity measures and reduces false matches by identifying correspondences that are uncommon in the environment.
+
+Appearance information can therefore complement geometric validation and improve the reliability of data association.
+
+==== Multihypothesis Data Association
+
+When an observation can correspond to several landmarks, selecting a single association immediately can be dangerous. 
+
+*Multihypothesis tracking (MHT)* addresses this ambiguity by maintaining multiple possible association hypotheses.
+
+Each hypothesis produces a separate estimate, and the algorithm progressively eliminates hypotheses with low likelihood. This creates a branching structure of possible interpretations of the observations.
+
+In SLAM, this approach is particularly relevant to loop closure. A robot can maintain several possible loop-closure hypotheses, including the possibility that no loop has actually occurred.
+
+The main limitation is computational complexity, since maintaining multiple hypotheses requires additional map estimates. Sparsification and submap methods can help make this approach more tractable.
+
+#note[FastSLAM also has an inherent multihypothesis structure: each particle represents a different trajectory hypothesis and maintains its own map estimate. This allows data association to be performed independently for each particle.]
+
+=== Environment Representation
+
+Traditional SLAM represents the environment using discrete geometric landmarks, such as points, lines, and circles. This representation works well in structured environments but becomes less suitable in complex or unstructured environments, where identifiable geometric features may be difficult to extract.
+
+Several approaches have therefore been developed to represent environments using incomplete observations, arbitrary-shaped landmarks, three-dimensional data, and complete robot trajectories.
+
+==== Partial Observability and Delayed Mapping
+
+The information provided by a sensor depends on its sensing modality. For example:
+
+- *Sonar sensors* provide range measurements but often have poor angular resolution because of their wide beams and side lobes.
+- *Monocular cameras* provide bearing information but generally cannot determine the distance to a landmark from a single observation.
+
+Consequently, a single measurement may be insufficient to determine a landmark position. The robot must observe the same feature from multiple viewpoints before obtaining a sufficiently accurate estimate.
+
+#figure(
+  image("../images/5/part2.5.png", width: 55%),
+  caption: [Partial observability: multiple observations from different viewpoints are required to constrain a landmark location.]
+) <part2.5>
+
+One solution is *delayed mapping*. Instead of immediately initializing a landmark, the algorithm stores the measurements and the corresponding robot poses. Once enough observations have been collected, the landmark is initialized through a batch update.
+
+Delayed fusion is useful beyond partial observability. Accumulating measurements before making an estimation decision allows more accurate batch processing, reduces linearization errors, and improves data association through batch validation.
+
+Methods such as bundle adjustment and iterative smoothing can exploit the accumulated information to obtain improved estimates.
+
+==== Nongeometric Landmarks
+
+SLAM is not restricted to simple geometric landmarks. Arbitrary-shaped objects can also be represented by attaching a coordinate frame to a model of the object.
+
+The shape model describes the object's geometry independently of the SLAM estimation process. When the robot observes the object, the model is aligned with the sensor measurements. The resulting estimate of the model coordinate frame, expressed relative to the robot, can then be used as an observation in an EKF-SLAM update.
+
+#figure(
+  image("../images/5/part2.6.png", width: 65%),
+  caption: [SLAM with arbitrary-shaped landmarks: a shape model is aligned with sensor measurements, producing an observation of its reference frame.]
+) <part2.6>
+
+This approach separates the estimation of landmark position from the representation of its shape, allowing SLAM to work with more complex objects and richer environmental descriptions.
+
+==== 3-D SLAM
+
+Three-dimensional SLAM extends the mapping and localization problem beyond planar environments. Although the underlying principles are similar to those of 2-D SLAM, the problem becomes more complex because of the additional degrees of freedom in robot motion and the increased difficulty of sensor and feature modeling.
+
+Three main approaches can be distinguished:
+
+- *2-D SLAM with additional 3-D mapping:* the robot estimates its motion in a plane while additional sensors reconstruct vertical structures. This is suitable when the robot is constrained to planar motion.
+- *Full 3-D landmark-based SLAM:* the robot pose and three-dimensional landmarks are jointly estimated, allowing full six-degree-of-freedom motion.
+- *Scan-based 3-D SLAM:* the algorithm estimates a history of robot poses and aligns the corresponding three-dimensional scans to reconstruct the environment.
+
+These approaches differ mainly in how they represent the environment and how much freedom is allowed in the robot motion model.
+
+==== Trajectory-Oriented SLAM
+
+Traditional SLAM estimates the robot pose together with the positions of landmarks. An alternative is to estimate the entire robot trajectory instead.
+
+In trajectory-oriented SLAM, the state contains the current and previous robot poses. Each pose is associated with sensor measurements, such as laser scans or images, which can be aligned to reconstruct a global representation of the environment.
+
+#figure(
+  image("../images/5/part2.7.png", width: 65%),
+  caption: [Trajectory-based SLAM: sensor scans acquired at different robot poses are aligned to construct a global map.]
+) <part2.7>
+
+This formulation is particularly useful when discrete geometric landmarks are difficult to identify but direct alignment of sensor measurements is reliable.
+
+The map is no longer explicitly represented as a set of landmarks in the estimated state. Instead, it is reconstructed from the measurements associated with the estimated poses.
+
+Several approaches follow this idea:
+
+- *FastSLAM:* each particle represents a different trajectory hypothesis and maintains its own map.
+- *Pose-aligned scan or grid methods:* sensor measurements are aligned using the estimated robot poses.
+- *Consistent Pose Estimation (CPE):* poses are connected through a graphical network rather than maintained in a single joint state vector.
+- *Sparse information-form SLAM:* exploits sparse estimation techniques to represent the trajectory efficiently.
+
+Despite its advantages, trajectory-oriented SLAM has an important limitation: the state and the amount of stored measurement data grow over time. For long-term applications, it is therefore necessary to compress or combine accumulated data into a more compact map representation.
+
+==== Embedded Auxiliary Information
+
+Trajectory-based SLAM also makes it possible to associate additional spatial information with each robot pose.
+
+Besides sensor measurements used for mapping, the system can store environmental properties such as temperature, humidity, soil salinity, or terrain characteristics. This information can support mapping, data association, path planning, and other robotic tasks.
+
+DenseSLAM extends this idea to traditional landmark-based SLAM. Auxiliary information is stored in a dense representation, such as an occupancy grid, whose spatial relationship with the environment is maintained using the landmarks in the SLAM map.
+
+As the landmark estimates evolve, the associated grid regions are adjusted accordingly. This allows dense environmental information to remain spatially consistent with the estimated map.
+
+==== Dynamic Environments
+
+Real environments are not completely static. People, vehicles, and movable objects can change position, while temporary structures may disappear or be relocated.
+
+A SLAM algorithm must distinguish between stationary landmarks and dynamic objects. Treating a moving object as a permanent landmark can introduce errors into the map and compromise localization.
+
+Two main strategies are used:
+
+- *Detection and removal:* dynamic objects are identified and excluded from sensor measurements before they are incorporated into the SLAM map. Obsolete landmarks can also be removed to maintain an up-to-date representation of the environment.
+- *Explicit tracking:* moving objects are included in an additional state representation and tracked using motion models.
+
+Explicitly estimating both stationary and moving objects increases computational complexity. A practical alternative is to perform the stationary SLAM update first and then track dynamic objects separately.
+
+#note[The past decade, in particular, has seen substantial progress in our understanding of the SLAM
+problem and in the development of efficient, consistent, and robust SLAM algorithms. ]
+
+=== Conclusions and Future Directions
+
+SLAM has made substantial progress in computational efficiency, estimation consistency, data association, and environment representation. Its standard state-space formulation is now well understood, while alternative approaches based on information form, delayed fusion, appearance signatures, and trajectory estimation continue to expand its capabilities.
+
+The main computational improvements exploit the particular structure of the SLAM problem. Motion directly affects the robot pose, whereas each observation involves only a robot-landmark pair. By exploiting this structure, state augmentation reduces the computational cost of EKF covariance prediction from cubic to linear growth in the number of landmarks. Partitioned updates further reduce the cost of measurement processing by restricting frequent observations to local regions or submaps, while global corrections are performed less frequently.
+
+Information-form SLAM provides another way to improve computational efficiency by exploiting sparse constraints between poses and landmarks. However, marginalization can introduce additional connections between states, making the information matrix dense. Anchoring poses helps preserve sparsity, although recovering the mean and covariance remains an important computational challenge.
+
+Beyond computational efficiency, robust SLAM also depends on reliable data association and suitable environment representations. Batch validation, appearance signatures, and multihypothesis methods improve the ability to recognize previously observed landmarks and close loops. Delayed mapping addresses partial observability by accumulating measurements before initializing landmarks, while trajectory-based and nongeometric approaches extend SLAM to environments where conventional geometric features are insufficient. Additional challenges arise in three-dimensional and dynamic environments, where the system must represent complex structures and distinguish stationary landmarks from moving objects.
+
+Despite this progress, several directions remain particularly important:
+
+- *Large-scale mapping:* developing algorithms capable of handling extensive and increasingly unstructured environments.
+- *Improved estimation:* combining delayed data fusion, batch association, and iterative smoothing to increase accuracy and robustness.
+- *Alternative representations:* exploiting appearance-based and trajectory-oriented methods when reliable geometric landmarks are unavailable.
+- *Distributed mapping:* extending information-form SLAM to multiple robots and sensor networks.
+- *Dynamic environments:* improving the representation and tracking of both stationary and moving objects.
+
+The ultimate challenge is to demonstrate reliable autonomous mapping and localization in large real-world environments where GPS is unavailable or unreliable, including forests, underwater environments, entire cities, and planetary surfaces.
 
 #note[
-SLAM is theoretically well understood, but achieving robust and efficient implementations in complex real-world environments remains an open challenge.
+SLAM is now a well-established theoretical framework, but achieving robust, efficient, and scalable implementations in complex real-world environments remains an open challenge.
 ]
