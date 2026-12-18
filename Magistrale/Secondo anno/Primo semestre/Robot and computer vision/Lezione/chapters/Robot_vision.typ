@@ -4856,8 +4856,6 @@ The figure illustrates how people can obstruct the robot's range finder. Since t
 
   This test is performed before the measurement integration step in MCL. Measurements classified as outliers are excluded from the localization update.
 
-  ==== Asymmetric Measurement Rejection
-
   An important property of this method is that it preferentially rejects measurements that are *shorter than expected*, while retaining measurements that are unexpectedly long.
 
   This asymmetry reflects the physical characteristics of the problem: people can obstruct a range sensor and produce shorter-than-expected measurements, but they generally cannot produce measurements longer than the actual distance to a mapped obstacle.
@@ -4974,14 +4972,11 @@ Overall, MCL is particularly popular because it combines a relatively simple imp
 
 == Introduction to SLAM 
 
-SLAM stands for Simultaneous Localization and Mapping.
-
-SLAM creates a map of an unknown environment while simultaneously tracking the camera's position within that map. 
+SLAM stands for *Simultaneous Localization and Mapping*, it creates a map of an unknown environment while simultaneously tracking the camera's position within that map. 
 
 It is a real-time, online process that incrementally builds the 3D scene and estimates camera poses as new images are captured.
 
-
-From a mathematical point of view, SLAM is an inverse problem: given a collection of measurment, the goal is to determine a model of the world(the map) and a set of robot pose(trajectory) that could habe produce those measurements.
+#note[From a mathematical point of view, SLAM is an inverse problem: given a collection of measurment, the goal is to determine a model of the world(the map) and a set of robot pose(trajectory) that could habe produce those measurements.]
 
 #let draw-robot(pos, s: 1.0, body-fill: black, detail-fill: white) = {
   import cetz.draw: *
@@ -5050,11 +5045,13 @@ In an unknown environment without external positioning systems, a mobile robot m
 )
 
 From an high level perspective, SLAM can be seen as a combination of two subproblems:
-- *Localization*: given a map of the environment, given sensor measurment estimate the robot position(trajectory) within that map.ù
+- *Localization*: given a map of the environment, given sensor measurment estimate the robot position(trajectory) within that mapù
 
 #figure(
   cetz.canvas({
     import cetz.draw: *
+
+    content((0.0, 2.85), text(size: 13pt)[Localization])
 
     let wall-stroke = 2.4pt + black
     let c-ell = luma(165)
@@ -5104,6 +5101,8 @@ From an high level perspective, SLAM can be seen as a combination of two subprob
 #figure(
   cetz.canvas({
     import cetz.draw: *
+
+    content((0.0, 2.85), text(size: 13pt)[Mapping])
 
     let c-ell  = luma(168)
     let c-wall = luma(105)
@@ -5157,7 +5156,7 @@ From an high level perspective, SLAM can be seen as a combination of two subprob
   })
 )
 
-In a single iamge SLAM has both robot path and map unknown, and the robot must estimate both simultaneously, robot path erros correlates errors in the map, and vice versa.
+We can discribe SLAM using one single image that has both the robot path and map unknown, and the robot must estimate both simultaneously, robot path erros correlates errors in the map, and vice versa.
 
 #figure(
   cetz.canvas({
@@ -5238,9 +5237,10 @@ In a single iamge SLAM has both robot path and map unknown, and the robot must e
   })
 )
 
-We have a *chicken-and-egg problem*: the robot needs a map to localize itself, but it also needs to know its own position to build a map.
+ #note[
+  - We have a *chicken-and-egg problem*: the robot needs a map to localize itself, but it also needs to know its own position to build a map.
   
-  #note[In order to have accurately localize, we need good maps, but to have good maps, we ned to acurately localize
+  - In order to have accurately localize, we need good maps, but to have good maps, we ned to acurately localize
   ]
 
   === Localization problem
@@ -5285,19 +5285,24 @@ We have a *chicken-and-egg problem*: the robot needs a map to localize itself, b
   })
   )
 
-  Which is a fundamental preequisite for many robotics applications, including autonomous navigation, path planning, and obstacle avoidance.
+  #note[
+    - Which is a fundamental preequisite for many robotics applications, including autonomous navigation, path planning, and obstacle avoidance:
   
-  Requires continously tracking a state vector over discrete time steps.
+    - Requires continously tracking a state vector over discrete time steps.
+  ]
 === Mapping with Known Poses
 
 The objective of robotic mapping is to infer the spatial structure of the surrounding environment from noisy sensor observations.
 
-- *Known Poses Assumption:* Assuming the robot's trajectory $x_(1:t)$ is known at every time step, the mapping problem reduces to estimating the posterior probability distribution over the map $m$ given all past poses and sensor measurements $z_(1:t)$:
+Assuming the robot's trajectory $x_(1:t)$ is known at every time step, the mapping problem reduces to estimating the posterior probability distribution over the map $m$ given all past poses and sensor measurements $z_(1:t)$:
   $ p(m | x_(1:t), z_(1:t)) $
-- *Key Challenges:*
+
+Key challenges in robotic mapping include:
   - *Sensor noise:* Measurements are inherently uncertain and corrupted by noise.
   - *High dimensionality:* Environments contain a vast number of spatial variables or grid cells to estimate.
   - *Data association:* Determining whether a newly observed feature corresponds to a previously mapped landmark or a brand-new one.
+
+We can identify two main approaches to represent the environment:
 #grid(
   columns: 2,
   gutter: 1em,
@@ -5386,7 +5391,9 @@ SLAM algorithms can be classified along four independent design dimensions:
 )
 
 - *Temporal Axis:*
-  - *Online SLAM:* Estimates only the current robot pose $x_t$ and the map $m$ incrementally via the posterior $p(x_t, m | z_(1:t), u_(1:t))$. It marginalizes out past poses $x_(1:t-1)$ step-by-step and performs local incremental updates upon loop closure using the latest observations and controls ($z_t, u_t$).
+  - *Online SLAM:* Estimates only the current robot pose $x_t$ and the map $m$ incrementally via the posterior $p(x_t, m | z_(1:t), u_(1:t))$. 
+  
+    It marginalizes out past poses $x_(1:t-1)$ step-by-step and performs local incremental updates upon loop closure using the latest observations and controls ($z_t, u_t$).
   - *Full (Offline) SLAM:* Estimates the entire trajectory $x_(1:t)$ and the map $m$ simultaneously via the full posterior $p(x_(1:t), m | z_(1:t), u_(1:t))$. It keeps all historical poses explicit, allowing loop closures to retroactively relax and correct the entire past path.
 - *Mathematical Engine:* *Recursive filters* (such as Extended Kalman Filters or Particle Filters) marginalize out past poses step-by-step, while *Graph optimization* formulates SLAM as a sparse nonlinear least-squares problem over a pose-landmark graph.
 - *Map Representation:* *Sparse landmarks* model the environment as a discrete set of salient geometric features, whereas *Occupancy grids* discretize space into regular cells storing obstacle probabilities.
@@ -5618,17 +5625,17 @@ Different SLAM mathematical backends balance computational scalability, non-line
 Although *Structure from Motion (SfM)* and *Visual SLAM* share identical geometric and mathematical foundations—most notably Bundle Adjustment—they are designed around different operational constraints and end goals:
 
 #note[    *Structure from Motion (SfM)*
-    #v(0.5em)
+
     - Offline, batch processing over unordered image collections.
     - Prioritizes high-precision, dense 3D scene reconstruction.
   ]
   #note[
     *Visual SLAM*
-    #v(0.5em)
+
     - Real-time, incremental processing over sequential video streams.
     - Prioritizes continuous pose tracking, navigation, and sparse mapping.
   ]
-=== Synthesis: The Architecture of Autonomy
+=== Conclusions
 
 Modern autonomous navigation builds directly upon the convergence of geometric vision and probabilistic estimation:
 
@@ -5638,3 +5645,24 @@ Modern autonomous navigation builds directly upon the convergence of geometric v
 #note[
   SLAM is fundamentally tailored for active navigation: while online SLAM formulations enable step-by-step real-time tracking and local reconstruction, the majority of modern autonomous systems rely on *Graph SLAM* to ensure long-term global consistency. In practice, hybrid architectures often combine a fast *online* front-end for immediate pose estimation and initial tracking with an *offline* (or background) global optimization backend to refine the entire trajectory and eliminate accumulated drift.
 ]
+
+== SLAM
+
+*Simultaneous Localization and Mapping (SLAM)* extends visual navigation to autonomous robotics by jointly estimating the robot's pose and building a map of an initially unknown environment.
+
+#note[
+  The probabilistic foundations of SLAM emerged in 1986, when researchers such as Smith, Cheeseman and Durrant-Whyte studied the application of estimation theory to mapping and localization.
+
+  A key discovery was that landmark estimates are correlated due to the shared uncertainty in the robot pose. Therefore, consistent mapping requires jointly estimating the robot pose and all landmark positions.
+
+  Initially, these correlations were considered problematic. However, the conceptual breakthrough came with the realization that they are essential to the convergence of the joint estimation problem. The acronym *SLAM* was introduced in 1995.
+
+  Subsequent research focused on computational efficiency, *data association* and *loop closure*. By 2006, SLAM had been successfully implemented in indoor, outdoor and underwater environments, although practical challenges remained.
+]
+
+#remark[Localization and mapping are interdependent and must be solved jointly, accounting for the correlations between landmark estimates.]
+
+===  Part 1
+
+#definition[Simultaneous Localization and Mapping (SLAM)][SLAM is a process by which a mobile
+robot can build a map of an environment and at the same time use this map to deduce its location. In SLAM, both the trajectory of the platform and the location of all landmarks are estimated online without the need for any a priori knowledge of location.]
