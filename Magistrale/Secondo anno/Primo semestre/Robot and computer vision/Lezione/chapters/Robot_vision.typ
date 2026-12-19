@@ -6713,7 +6713,7 @@ SLAM is not restricted to simple geometric landmarks. Arbitrary-shaped objects c
 The shape model describes the object's geometry independently of the SLAM estimation process. When the robot observes the object, the model is aligned with the sensor measurements. The resulting estimate of the model coordinate frame, expressed relative to the robot, can then be used as an observation in an EKF-SLAM update.
 
 #figure(
-  image("../images/5/part2.6.png", width: 65%),
+  image("../images/5/part2.6.png", width: 50%),
   caption: [SLAM with arbitrary-shaped landmarks: a shape model is aligned with sensor measurements, producing an observation of its reference frame.]
 ) <part2.6>
 
@@ -6738,7 +6738,7 @@ Traditional SLAM estimates the robot pose together with the positions of landmar
 In trajectory-oriented SLAM, the state contains the current and previous robot poses. Each pose is associated with sensor measurements, such as laser scans or images, which can be aligned to reconstruct a global representation of the environment.
 
 #figure(
-  image("../images/5/part2.7.png", width: 65%),
+  image("../images/5/part2.7.png", width: 50%),
   caption: [Trajectory-based SLAM: sensor scans acquired at different robot poses are aligned to construct a global map.]
 ) <part2.7>
 
@@ -6804,3 +6804,757 @@ The ultimate challenge is to demonstrate reliable autonomous mapping and localiz
 #note[
 SLAM is now a well-established theoretical framework, but achieving robust, efficient, and scalable implementations in complex real-world environments remains an open challenge.
 ]
+
+== Graph-Based SLAM
+
+SLAM enables autonomous robots to operate in unknown environments without relying on external positioning systems, such as GNSS.
+
+SLAM algorithms can be classified into two main categories: *filtering* and *smoothing* approaches.
+
+*Filtering* approaches formulate SLAM as an incremental state estimation problem. The system state consists of the current robot pose and the map, which are continuously updated as new sensor measurements become available.
+
+Common techniques include:
+- Kalman Filters (KF) and Extended Kalman Filters (EKF).
+- Particle Filters.
+- Information Filters.
+
+These methods are referred to as *online SLAM* because they incrementally estimate the current state without explicitly optimizing the entire robot trajectory.
+
+*Smoothing(full SLAM)* approaches estimate the complete robot trajectory using the full set of available measurements.
+
+Unlike filtering methods, they can revise previous pose estimates when new information becomes available. The problem is typically formulated as a nonlinear least-squares optimization.
+
+These methods are referred to as *full SLAM* because they consider the entire robot trajectory rather than only its current state.
+
+@part3.1 shows four types of robots using SLAM technology: autonomous cars, industrial mobile manipulation robots, agricultural robots, and exploration robots. Image (a) shows an instrumented car that uses maps to localize itself in traffic. Image (b) depicts a mobile manipulation robot that uses accurate position estimates and does not require induction lines on factory floors. The robot in image (c) uses SLAM technology to accurately estimate the positions of the plants on the field in a precision agriculture setting. Image (d) shows a robot that uses SLAM technology to
+
+#figure(
+  image("../images/5/part3.1.png", width: 100%)
+) <part3.1>
+
+=== Introduction
+
+*Graph-Based SLAM* represents the SLAM problem using a graph whose structure encodes the robot poses and the constraints provided by sensor measurements.
+
+The graph consists of two fundamental elements:
+
+- *Nodes:* represent robot poses or landmarks.
+- *Edges:* represent sensor measurements that constrain the relative configuration of connected nodes.
+
+Since sensor measurements are affected by noise, the constraints encoded by different edges may be inconsistent with one another.
+
+The objective is to find the configuration of all nodes that is maximally consistent with the available measurements. This is achieved by solving an optimization problem, typically formulated as a nonlinear least-squares minimization.
+
+#note[
+  The graph-based formulation transforms SLAM into an optimization problem in which the robot poses are the variables to estimate and sensor measurements provide the constraints.
+]
+
+Graph-Based SLAM has become a widely adopted approach thanks to advances in optimization algorithms and sparse linear algebra, which allow large optimization problems to be solved efficiently.
+
+Its main advantages include:
+- High estimation accuracy through joint trajectory optimization.
+- The possibility of incorporating new constraints and revising previous estimates.
+- Efficient handling of large-scale environments by exploiting sparse matrix structures.
+
+SLAM is employed in several robotic applications, including:
+- Autonomous vehicles.
+- Industrial and logistics robots.
+- Agricultural robots.
+- Autonomous exploration robots.
+
+Its main purpose is to enable accurate navigation and mapping in environments where external positioning systems are unavailable or unreliable.
+
+#table(
+  columns: (1fr, 2fr),
+  stroke:none,
+  table.hline(stroke: 1pt + palettes.light.def),
+  [*Concept*], [*Description*],
+  table.hline(stroke: 1pt + palettes.light.def),
+  [SLAM], [Simultaneous estimation of robot pose and environment map.],
+  [Filtering], [Incremental estimation of the current state.],
+  [Smoothing], [Joint estimation of the complete robot trajectory.],
+  [Graph-Based SLAM], [Graph representation of poses and sensor constraints.],
+  [Nodes], [Robot poses or landmarks.],
+  [Edges], [Relative measurements and constraints.],
+  [Optimization], [Search for the most consistent graph configuration.],
+  [Sparse linear algebra], [Efficient solution of large-scale optimization problems.],
+  table.hline(stroke: 1pt + palettes.light.def)
+
+)
+
+@part3.2 illustrates 2D and 3D maps estimated by the SLAM algorithm
+#figure(
+  image("../images/5/part3.2.png", width: 100%),
+  caption: [ (a) A 3D map of the Stanford parking garage acquired with an instrumented car (bottom), and the corresponding satellite view (top). This map has been subsequently used to realize an autonomous parking behavior. (b) Point cloud map acquired at the university of Freiburg (courtesy of Kai. M. Wurm) and relative satellite image. (c) Occupancy grid map acquired at the hospital of Freiburg. Top: a bird’s eye view of the area, bottom: the occupancy grid representation. The gray areas represent unobserved regions, the white part represents traversable space while the black points indicate occupied regions.]
+) <part3.2>
+
+
+=== Probabilistic Formulation of SLAM 
+Solving the SLAM problem consists of estimating the robot trajectory and the map of the environment as the robot moves in it. 
+
+#note[Due to the inherent noise in the sensor measurements, a SLAM problem is usually described by means of probabilistic tools.]
+
+The robot is assumed to move in an unknown environment, along a trajectory described by the sequence of random variables:
+$ bold(x)_(1:T) = { bold(x)_1,dots,bold(x)_T }. $
+
+While moving, it acquires a sequence of odometry measurements:
+$ bold(u)_(1:T) = { bold(u)_1,dots,bold(u)_T } $
+and perceptions of the environment:
+$ bold(z)_(1:T) = { bold(z)_1,dots,bold(z)_T } $
+
+Solving the full SLAM problem consists of estimating the posterior probability of the robot’s trajectory 
+$bold(x)_(1:T)$ and the map $bold(m)$ of the environment given all the measurements plus an initial 
+position $bold(x)_0$:
+$
+p(bold(x)_(1:T), bold(m) | bold(z)_(1:T), bold(u)_(1:T), bold(x)_0) 
+$
+
+The initial position $bold(x)_0$ defines the position of the map and can be chosen arbitrarily. 
+For the convenience of notation, in the remainder of this document, we will omit 
+$bold(x)_0$. 
+
+The poses $bold(x)_(1:T)$ and the odometry $bold(u)_(1:T)$ are usually represented as 2D or 3D 
+transformations in SO(2) or in SO(3), while the map can be represented in different 
+ways. 
+
+Maps can be parametrized as a set of spatially located landmarks, by dense representations like occupancy grids, by surface maps, or by raw sensor measurements. The choice of a particular map representation depends on the sensors used, the characteristics of the environment, and the estimation algorithm:
+- Landmark maps are often preferred for environments where locally distinguishable features can be identified and when (monocular) cameras are used.
+
+- In contrast, dense representations are usually used in conjunction with range sensors. 
+
+@part3.2 illustrates three typical dense map representations for 3D and 2D: 
+- Multilevel surface maps
+- Point clouds
+- Occupancy grids. 
+
+@part3.3 shows a typical 2D landmark-based map:
+
+#figure(
+  image("../images/5/part3.3.png", width: 100%),
+  caption: [Landmark based maps acquired at the German Aerospace Center. In this setup the 
+landmarks consist in white circles painted on the ground that are detected by the robot through vision, as shown in the left image. The right image illustrates the trajectory of the robot and the estimated positions of the landmarks. These images are courtesy of Udo Frese and Christoph Hertzberg]
+) <part3.3>
+
+Estimating the posterior given involves operating in high-dimensional state spaces. This high dimensionality would result in intractable solutions if the SLAM problem did not have a well-defined structure. This structure arises from certain and commonly done assumptions, namely the *static world assumption* and the *Markov assumption*. 
+
+A convenient way to describe this structure is via the *dynamic Bayesian network (DBN)* depicted in @part3.4. 
+
+#definition[Bayesian Network][A Bayesian network is a graphical model that describes a stochastic process as a directed graph. The graph has one node for each random variable in the process, and a directed edge (or arrow) between two nodes models a conditional dependence between them.]
+#definition[Dynamic Bayesian Network][A dynamic Bayesian network (DBN) is a Bayesian network that describes a stochastic process evolving over time. It consists of a sequence of random variables, each representing the state of the system at a specific time step. The DBN captures the temporal dependencies between these variables, allowing for probabilistic reasoning about the evolution of the system over time.]
+#figure(
+  image("../images/5/part3.4.png", width: 60%),
+  caption: [ Dynamic Bayesian Network of the SLAM process]
+) <part3.4>
+In  @part3.4 one can distinguish blue/gray nodes indicating the observed variables (here $bold(z)_{1:T}$ and $bold(u)_{1:T}$ ) and white nodes which are the hidden variables. 
+
+The hidden variables $bold(x)_{1:T}$ and $bold(m)$ model the robot’s trajectory and the map of the environment. 
+
+The connectivity of the DBN follows a recurrent pattern characterized by the state-transition model and the observation model.
+
+The transition model
+$ p(bold(x)_t | bold(x)_(t-1), bold(u)_t) $
+is represented by the two incoming edges to $bold(x)_t$. It gives the probability that the robot is in state $bold(x)_t$ at time $t$, given that it was in state $bold(x)_(t-1)$ at time $t$-1 and acquired the odometry measurement $bold(u)_t$.
+
+The observation model
+$ p(bold(z)_t | bold(x)_t, bold(m)) $
+represents the likelihood of obtaining observation $bold(z)_t$ when the robot is at pose $bold(x)_t$ in the static map $bold(m)$.
+
+#note[The exteroceptive observation $bold(z)_t$ therefore depends only on the current robot pose and the map.]
+
+Expressing SLAM as a DBN _highlights its temporal structure_, making this formalism particularly suitable for filtering methods used to solve the SLAM problem.
+
+An alternative representation is the so-called *graph-based* or *network-based* formulation, which _highlights the underlying spatial structure_. 
+
+In graph-based SLAM, the nodes in the graph represent the poses of the robot. Spatial constraints between poses, obtained from odometry measurements $bold(u)_t$ or observations $bold(z)_t$, are encoded in the edges between the nodes.
+
+A pose graph can be regarded as a special case of a factor graph. 
+
+#definition[Factor Graph][A factor graph is a bipartite graph that represents the factorization of a function. It consists of variable nodes, which represent the variables of the function, and factor nodes, which represent the factors or constraints that relate the variables. Edges connect variable nodes to factor nodes, indicating which variables are involved in each factor.
+The variables are the nodes of the graph, while the factors encode the likelihood of a relative measurement associated with an edge. ]
+
+Graph-based SLAM algorithms construct this graph from the raw sensor measurements:
+- Each node represents a robot pose and a measurement acquired at that pose. 
+- Each edge represents a spatial constraint relating two robot poses.
+- Each edge is associated with a constraint, which is a probability distribution over the relative transformation between the poses. 
+- The relative transformation is either obtained from odometry measurements between consecutive robot poses or by aligning observations acquired at two distinct locations.
+
+Once the graph has been constructed, the objective is to find the configuration of the nodes that best satisfies all constraints. Thus, graph-based SLAM is divided into two tasks:
+- Constructing the graph from the raw measurements, known as the _front-end_;
+- Finding the most likely node configuration given the graph edges, known as the _back-end_ or graph optimization.
+
+The front-end is strongly dependent on the sensors used. The back-end instead operates on an abstract representation of the data in the form of the SLAM graph and is therefore sensor-agnostic. 
+
+#note[In this section, we describe an easy-to-implement but efficient back-end for graph-based SLAM. 
+
+@part3.5 depicts an uncorrected pose graph and the corresponding corrected one:
+
+#figure(
+  image("../images/5/part3.5.png", width: 80%),
+  caption: [ Pose-graph corresponding to a data-set recorded at MIT Killian Court (courtesy of Mike Bosse and John Leonard) (left) and after (right) optimization. The maps are obtained by rendering the laser scans according to the robot positions in the graph
+]
+) <part3.5>]
+
+===  Graph-Based SLAM
+
+A graph-based SLAM approach constructs a more abstract estimation problem by abstracting the raw sensor measurements. These raw measurements are replaced by the edges in the graph, which can then be seen as “virtual measurements”. 
+
+More specifically, each arc between two nodes represents a probability distribution over the relative positions of the two configurations, conditioned on their mutual measurements.
+
+In general, the observation model $p(z_t | x_t,m_t)$ is multi-modal and therefore the Gaussian assumption does not hold. This means that a single observation $z_t$
+might result in multiple potential edges connecting different poses in the graph.
+Thus, the graph connectivity itself might need to be described as a probability distribution. 
+
+Directly dealing with this multi-modality in the estimation process leads to a combinatorial explosion of the complexity. As a result, most practical approaches restrict the estimate to the most likely topology. 
+
+Thus, one needs to determine the most likely constraint resulting from an observation. This decision depends on the probability distribution over the robot poses. 
+
+#remark[This problem is known as data association and is usually addressed by the SLAM front-end.]
+
+To compute the correct data-association, a front-end usually requires a consistent estimate of the conditional prior over the robot trajectory $ p(x_(1:T) | z_(1:T), u_(1:T)) $
+
+This requires interleaving the execution of the front-end and of the back-end while the robot explores the environment. Therefore, the accuracy and the efficiency of the back-end is crucial when designing a solid SLAM system.
+
+#note[We will not describe sophisticated approaches to the data association problem. 
+
+Such methods tackle association by means of spectral clustering, joint compatibility branch and bound  or backtracking. We rather assume that the given front-end provides consistent estimates.]
+
+#definition[Spectral clustering][Spectral clustering is a technique that uses the eigenvalues and eigenvectors of a similarity matrix to partition data points into clusters. It is particularly effective for identifying complex cluster structures in high-dimensional spaces.]
+
+If the observations are affected by Gaussian noise and the data association is known, a graph-based mapping algorithm aims to compute a Gaussian approximation of the posterior over the robot trajectory. 
+
+This involves computing the mean of this Gaussian as this node configuration maximizes the likelihood of the observations.
+
+#note[Once the mean is known, the information matrix of the Gaussian can be obtained. In the following, we will characterize the task of finding
+this maximum as a constraint optimization problem.
+
+@part3.6 illustrates some of the notation that will be used in the following.
+#figure(
+  image("../images/5/part3.6.png", width: 55%),
+  caption: [A pose-graph representation of a SLAM process. Every node in the graph corresponds to a robot pose. Nearby poses are connected by edges that model spatial constraints between robot poses arising from measurements. Edges $bold(e)_(t−1" "t)$ between consecutive poses model odometry measurements, while the other edges represent spatial constraints arising from multiple observations of the same part of the environment]
+) <part3.6>
+]
+
+
+Let $ x = (x_1, ..., x_T)^T $ be a vector of parameters, where $x_i$ describes the pose of node $i$. 
+
+Let $ z_(i j) $ and $ Omega_(i j) $ be, respectively, the mean and the
+information matrix of a virtual measurement between node $i$ and node $j$. 
+
+This virtual measurement is a transformation that makes the observations acquired at node $i$ maximally overlap with the observations acquired at node $j$. 
+
+Let $ hat(z)_(i j)(x_i, x_j) $ be the prediction of a virtual measurement given the poses $x_i$ and $x_j$. Usually, this prediction is the relative transformation between the two nodes. The log-likelihood $l_(i j)$ of a measurement $z_(i j)$ is
+therefore
+
+$ l_(i j) prop
+  (z_(i j) - hat(z)_(i j)(x_i, x_j))^T
+  Omega_(i j)
+  (z_(i j) - hat(z)_(i j)(x_i, x_j)).
+$
+
+Let $ bold(e)(x_i, x_j, z_(i j)) $ be a function that computes the difference between the predicted observation $hat(z)_(i j)$ and the real observation $z_(i j)$ acquired by the robot. For simplicity, the indices of the measurement are included in the name of the error function:
+
+$ e_(i j)(x_i, x_j) = z_(i j) - hat(z)_(i j)(x_i, x_j). $
+
+@part3.7 illustrates the functions and the quantities that play a role in defining an edge of the graph:
+
+#figure(
+  image("../images/5/part3.7.png", width: 70%),
+  caption: [Aspects of an edge connecting vertex $x_i$ and vertex $x_j$. This edge originates from the measurement $z_(i j)$. From the relative position of the two nodes, it is possible to compute the expected measurement $hat(z)_(i j)$, which represents $x_j$ seen in the frame of $x_i$. The error $e_(i j)(x_i, x_j)$ depends on the displacement between the expected and the real measurement. An edge is fully characterized by its error function $e_(i j)(x_i, x_j)$ and by the information matrix $Omega_(i j)$ of the measurement, which accounts for its uncertainty.]
+) <part3.7>
+Let $C$ be the set of pairs of indices for which a constraint
+(observation) $z$ exists. The goal of a maximum likelihood approach is to find the configuration of the nodes $x^*$ that minimize the negative log likelihood
+$F(x)$ over all the observations
+
+$ F(x) =
+  sum_(<i,j> in C)
+  e_"ij"^T Omega_"ij" e_"ij".
+$
+
+thus, it seeks to solve the following equation:
+
+$ x^* = arg min_x F(x). $
+
+#note[We will describe an approach to solve $bold(x)^*$ and to compute a Gaussian approximation of the posterior over the robot trajectory.
+Whereas the proposed approach utilizes standard optimization methods, like the Gauss-Newton or the Levenberg-Marquardt algorithms, it is efficient because it effectively exploits the structure of the problem.
+ We first describe a direct implementation of traditional non-linear least-squares optimization. 
+ 
+ Subsequently, we introduce a workaround that allows dealing with the singularities in the representation of the robot poses elegantly.]
+
+==== Error Minimization via Iterative Local Linearizations
+
+If a good initial guess $hat(x)$ of the robot's poses is known, the optimization problem can be solved using iterative methods such as *Gauss-Newton* or *Levenberg-Marquardt*.
+
+The main idea is to approximate the nonlinear error function through a first-order Taylor expansion around the current estimate:
+
+$ e_"ij" (hat(x) + Delta x) approx e_"ij" + J_"ij" Delta x $
+
+where:
+- $e_"ij"$ is the error evaluated at the current estimate.
+- $J_"ij"$ is the Jacobian of the error function.
+- $Delta x$ represents the increments applied to the robot poses.
+
+This approximation transforms the original nonlinear optimization problem into a quadratic one:
+
+$ F(hat(x) + Delta x) approx c + 2b^T Delta x + Delta x^T Omega Delta x $
+
+The minimum is obtained by solving the linear system:
+
+$ Omega Delta x^* = -b $
+
+Here, $Omega$ is the *information matrix* (also known as the approximated Hessian), while $b$ is the coefficient vector.
+
+The solution is used to update the current estimate:
+
+$ x^* = hat(x) + Delta x^* $
+
+#figure(
+  kind: "algorithm",
+  supplement: [Algorithm],
+  caption: [Gauss-Newton algorithm for graph-based SLAM.],
+)[
+  #set text(font: "New Computer Modern", size: 9pt)
+  #block(
+    inset: 10pt,
+    stroke: 0.5pt,
+    radius: 3pt,
+  )[
+    #align(left)[
+      + *Algorithm:* Gauss-Newton (Current estimate $hat(bold(x))$)
+      + $quad$ *Repeat until convergence:*
+      + $quad$ Linearize the error functions around the current estimate:
+          $ e_(i j)(hat(bold(x)) + Delta bold(x)) approx e_(i j) + J_(i j) Delta bold(x) $
+      + $quad$ Solve the resulting linear system:
+          $ Omega Delta bold(x)^* = -bold(b) $
+      + $quad$ Update the robot poses:
+          $ bold(x)^* = hat(bold(x)) + Delta bold(x)^* $
+      + $quad$ *Return:* optimized robot poses $bold(x)^*$.
+    ]
+  ]
+]
+
+#note[A limitation of this approach is that it assumes the parameter space is Euclidean. 
+
+However, robot poses include rotations, which belong to non-Euclidean spaces. Directly updating these parameters can therefore produce invalid or suboptimal solutions.]
+
+==== Considerations About the Structure of the Linearized System
+
+The linear system has a particular structure that comes from the connectivity of the pose graph.
+
+Each constraint connects only two nodes, $i$ and $j$. Consequently, its Jacobian and its contribution to the information matrix involve only the variables associated with those two poses.
+
+This produces a *sparse information matrix*: most of its elements are zero.
+
+This sparsity is extremely important because it allows SLAM algorithms to solve large optimization problems efficiently without processing unnecessary zero elements.
+
+Some important considerations are:
+
+- The information matrix is symmetric and positive semi-definite.
+- Each edge contributes only to the blocks associated with its two connected nodes.
+- The matrix can be pre-allocated and updated by iterating over the graph edges.
+- Since the matrix is symmetric, it is sufficient to store its upper triangular part.
+
+An additional issue is that the entire pose graph can be translated and rotated without changing the relative measurements between nodes. Therefore, the optimization problem has no unique global reference frame.
+
+To remove this ambiguity, one node is conventionally fixed (usually the first node), defining the reference frame of the map.
+
+#remark[This operation means fixing the pose of that node, so it is not changed by the optimizer. For example, if the first node is set to $(0, 0, 0)$ in 2D, the estimated poses of all the other nodes are expressed relative to it.
+
+There are two related reasons for using a fixed node:
+
+- *Gauge freedom*: without an anchor, infinitely many solutions exist because the same map can be rigidly translated and/or rotated into any other location.
+- *Rank deficiency*: the information matrix may therefore be singular, since there is no information that distinguishes the global translation and rotation of the entire graph.
+
+Fixing one node anchors the coordinate frame and removes the gauge freedom, allowing the linear system to be solved uniquely (up to numerical precision). It is important that the anchor pose is not considered variable; otherwise, the ambiguity would remain. The usual choice is the first node, but any node with sufficiently reliable measurements can be used.]
+
+*Solving the linear system*
+
+The main computational cost of batch graph-based SLAM comes from solving:
+
+$ Omega Delta x = -b $
+
+Two main families of methods are used:
+
+- *Iterative methods*: progressively approximate the solution, often using preconditioned conjugate gradients (PCG).
+- *Direct methods*: compute the solution using matrix factorizations, such as Cholesky or QR decomposition.
+
+#definition[Preconditioner.][A preconditioner is a matrix that is used to improve the numerical properties of a linear system, making it easier to solve.]
+
+#definition[Conjugate Gradient (CG) method][The Conjugate Gradient (CG) method is an iterative algorithm for solving systems of linear equations with a symmetric positive-definite matrix. It is particularly effective for large, sparse systems, as it converges to the solution in a finite number of steps equal to the size of the matrix. The method generates a sequence of search directions that are conjugate to each other, allowing for efficient minimization of the quadratic form associated with the system.]
+
+#definition[Preconditioned Conjugate Gradient (PCG)][The Preconditioned Conjugate Gradient (PCG) method is an iterative algorithm for solving large, sparse linear systems of equations. It improves the convergence rate of the standard conjugate gradient method by applying a preconditioner that transforms the original system into a more favorable form. The preconditioner is chosen to approximate the inverse of the coefficient matrix, reducing the condition number and accelerating convergence.]
+
+#note[For sparse direct solvers, the ordering of variables is important because it affects the number of additional non-zero elements introduced during factorization (*fill-in*). A good ordering reduces memory requirements and computational cost.]
+
+#note[Since the graph connectivity does not change during the optimization iterations, the variable ordering can generally be computed only once.]
+
+
+==== Least Squares on a Manifold
+
+The previous optimization approach assumes that all parameters belong to a Euclidean space. However, robot poses contain both translations and rotations:
+
+- Translations belong to a Euclidean space.
+- Rotations belong to non-Euclidean spaces, such as $"SO"(2)$ and $"SO"(3)$.
+
+This creates a problem when optimizing rotations.
+
+#example[Rotations are often represented using rotation matrices or quaternions. These representations are over-parametrized, meaning that their components must satisfy additional constraints. Directly applying the standard additive update can violate these constraints and produce invalid rotations.]
+
+One solution is to use minimal rotation representations, but these can introduce singularities.
+
+An alternative is to perform optimization locally on a manifold.
+
+A manifold is a mathematical space that can be approximated as Euclidean in a sufficiently small neighborhood, even if its global structure is non-Euclidean.
+
+The key idea is to introduce the operator $plus.square$, which maps a small Euclidean increment into the original pose representation:
+
+$ x = hat(x) plus.square Delta x $
+
+Instead of directly adding increments to the pose parameters, the optimization computes them in a local Euclidean approximation and then maps them back onto the manifold.
+
+The corresponding update rule becomes:
+
+$ x^* = hat(x) plus.square Delta x^* $
+
+The error functions are linearized using these local increments, and the resulting optimization problem still has the same sparse structure as the standard Gauss-Newton formulation.
+
+#note[*Take away:* 
+
+Manifold-based optimization allows SLAM to optimize translations and rotations correctly while respecting the mathematical constraints of rotation representations. It preserves the efficiency of sparse least-squares optimization while avoiding invalid pose updates.]
+
+=== Dealing with Outliers
+
+The pose-graph optimization described in the previous sections assumes that all edges represent correct measurements, although they may be affected by noise. In real-world scenarios, however, this assumption does not always hold because incorrect data associations can introduce wrong constraints, commonly referred to as *outliers*. Conversely, correct measurements are called *inliers*.
+
+A common assumption behind outlier rejection techniques is that inliers tend to agree towards a common solution, whereas outliers do not. This principle is exploited by consensus-based methods such as RANSAC.
+
+In pose-graph optimization, the standard quadratic error function can be problematic because it gives a disproportionately large weight to measurements with large errors. Consequently, even a small number of outliers can significantly affect the final solution.
+
+However, large errors do not necessarily indicate outliers. They can also occur when the initial estimate is far from the optimal solution.
+
+==== Robust cost functions
+
+A common solution is to replace the standard quadratic cost function with a *robust cost function*, which grows more slowly than a quadratic function as the error increases.
+
+Instead of minimizing the sum of squared errors, we minimize a transformed error:
+
+$ F(x) = sum_(<i,j> in C) rho(u_"ij"(x)) $
+
+where $rho(·)$ is the robust cost function and $u_"ij"(x)$ represents the magnitude of the measurement error.
+
+The main purpose of this function is to reduce the influence of measurements with large errors, making the optimization less sensitive to outliers.
+
+==== Iteratively Reweighted Least Squares (IRLS)
+
+An important technique for implementing robust cost functions is *Iteratively Reweighted Least Squares (IRLS)*.
+
+The idea is to associate each measurement with a scaling factor that depends on its current error. This factor modifies the corresponding information matrix, effectively changing the weight assigned to that measurement.
+
+#figure(
+  kind: "algorithm",
+  supplement: [Algorithm],
+  caption: [Iteratively Reweighted Least Squares (IRLS) algorithm.],
+)[
+  #set text(font: "New Computer Modern", size: 9pt)
+  #block(
+    inset: 10pt,
+    stroke: 0.5pt,
+    radius: 3pt,
+  )[
+    #align(left)[
+      + *Algorithm:* Iteratively Reweighted Least Squares (IRLS)
+      + $quad$ *Repeat until convergence:*
+      + $quad$ Evaluate the error of each constraint.
+      + $quad$ Compute a scaling factor from the robust cost function.
+      + $quad$ Reweight the information matrices using the computed scaling factors.
+      + $quad$ Perform standard least-squares optimization with the modified weights.
+      + $quad$ *Return:* the optimized solution less affected by outliers.
+    ]
+  ]
+]
+
+#remark[As the optimization progresses, the weights stabilize, allowing the algorithm to converge towards a solution that is less affected by outliers.]
+
+@part3.9 illustrates some of the most common cost function used in robotics and computer vision.
+
+#figure(
+  image("../images/5/part3.9.png", width: 50%),
+  caption: [Commonly used robust kernel functions. The  kernel threshold is set to 1 in all cases]
+) <part3.9>
+
+==== Recovering the solution uncertainty
+
+Robust cost functions also affect the information matrix $Omega$, potentially biasing the estimated uncertainty of the solution.
+
+To obtain a more reliable uncertainty estimate, after convergence the information matrix should be recomputed considering only inliers and disabling the robust cost function.
+
+#note[*Key takeaway:* 
+
+Robust cost functions make graph-based SLAM more resistant to incorrect measurements by reducing the influence of outliers. 
+
+IRLS achieves this by iteratively reweighting constraints while retaining the standard least-squares optimization framework.]
+
+
+=== Practical Applications
+
+We will se practical applications of graph-based SLAM, first in 2D mapping and then in 3D, highlighting the advantages of manifold representations.
+
+==== 2D Mapping
+
+The proposed algorithm is evaluated using data recorded by a mobile robot equipped with a laser range finder at the Intel Research Laboratory in Seattle. 
+
+The dataset contains:
+- Odometry measurements describing the relative transformations between consecutive robot poses.
+- 2D laser range measurements describing the surrounding environment.
+The pose graph is constructed according to the following procedure:
+*Algorithm overview*
+#set text(font: "New Computer Modern", size: 9pt)
+  #block(
+    inset: 15pt,
+    stroke: 0.5pt,
+    radius: 3pt,
+  )[
+  + *Algorithm:* Pose graph construction
+  + $quad$ *Node creation:* A new vertex is added whenever the robot moves more than 0.5 m or rotates more than 0.5°. Each node stores the corresponding laser observation.
+
+  + $quad$ *Odometry constraints:* The current laser scan is matched with the previously acquired scan using a scan-matching algorithm. The resulting relative transformation improves the odometry estimate and is added as an edge to the graph.
+
+  + $quad$ *Loop closure detection:* When the robot revisits a previously explored area, the current scan is matched against past observations. If a match is successful, a new edge is added, representing the relative transformation that best aligns the two scans.
+
+    Matching against every previous scan would be inefficient and error-prone. Instead, the algorithm uses the current estimate of the robot pose and its uncertainty to select candidate nodes. In particular, it considers past poses whose $3 sigma$ marginal covariance regions contain the current robot pose.
+
+  + $quad$ *Graph optimization:* Whenever a loop closure is detected, the entire pose graph is optimized to obtain a globally consistent trajectory and map.]
+
+*Experimental results*
+
+At the end of the experiment, the graph contains 1802 nodes and 3546 edges. Despite its size, the optimization takes approximately 100 ms on a standard laptop equipped with an Intel Core2 processor at 2.4 GHz.
+
+Since the robot moves at approximately 1 m/s, optimization is sufficiently fast to be performed after every new node rather than only when a loop closure is detected.
+
+The optimization significantly improves the consistency of the trajectory and the resulting map. The uncertainty of the robot poses can also be represented through covariance ellipses: smaller ellipses indicate more accurately localized poses.
+
+@part3.10 shows the effect of the optimization process on the trajectory, while @part3.11 illustrates the uncertainty 
+ellipses.
+
+#figure(
+  image("../images/5/part3.10.png", width: 75%),
+  caption: [ Intel research lab. Left: unoptimized pose graph overlayed on top of the resulting map. Right: the optimized pose graph and the resulting consistent map]
+) <part3.10>
+
+#figure(
+  image("../images/5/part3.11.png", width: 45%),
+  caption: [Pose uncertainty estimate for a real-world data set]
+) <part3.11>
+
+
+In this 2D case, poses belong to $"SO"(2)$ and do not require an over-parametrized representation. Therefore, manifold optimization does not provide a particular advantage over the standard formulation.
+
+==== Extension to 3D
+
+Extending the same SLAM approach to 3D is relatively straightforward. The main changes concern the sensor processing and the representation of the poses.
+
+Instead of matching 2D laser scans, the algorithm operates on 3D point clouds:
+- *Scan matching:* The ICP (Iterative Closest Point) algorithm is used to align consecutive point clouds.
+- *Loop closure detection:* The approach proposed by Steder et al. is used to identify previously visited areas.
+- *Pose representation:* Each node and constraint belongs to $"SO"(3)$.
+
+A 3D pose requires six parameters: three for translation and three for rotation.
+
+A minimal representation can use a translation vector and three Euler angles. However, this representation is subject to singularities. To avoid them, rotations can instead be represented using an over-parametrized representation, such as quaternions.
+
+This leads to the use of the robustified manifold version of the Gauss-Newton algorithm
+
+#block(
+  width: 100%,
+  inset: 10pt,
+  stroke: 0.5pt,
+  radius: 3pt,
+)[
+  #align(left)[
+    + *Algorithm:* Robustified manifold optimization
+      
+      The algorithm combines the two ideas introduced previously:
+      - *Manifold optimization*, which ensures that pose updates respect the constraints of the rotation representation.
+      - *Robust optimization*, which reduces the influence of incorrect measurements through iterative reweighting.
+    + $quad$ *Repeat until convergence:*
+    + $quad quad$ Compute the local Jacobians associated with the manifold representation.
+    + $quad quad$ Evaluate the error of each constraint and compute its robust scaling factor.
+    + $quad quad$ Build the sparse linear system using the reweighted constraints and the manifold Jacobians.
+    + $quad quad$ Fix the first node and solve the linear system.
+    + $quad quad$ Update every pose using the manifold operator.
+  ]
+]
+
+#note[Although Robustified Manifold Optimization has the same computational complexity as Pose Graph Optimization, it provides substantially better convergence properties, particularly in 3D environments.]
+
+=== Further Reading
+
+SLAM has been an important research topic in robotics for more than two decades, leading to the development of numerous approaches. This subsection reviews the main developments in graph-based SLAM, focusing on optimization methods, graph construction, and complete SLAM systems.
+
+==== Development of Graph-Based SLAM
+
+Lu and Milios were among the first to introduce global map refinement through the optimization of a system of constraints. Their approach used nonlinear least-squares optimization to find a configuration of poses that minimizes the overall error in the graph.
+
+However, their original formulation used a Euclidean representation of poses and did not explicitly address the efficient solution of sparse linear systems. Consequently, implementations based on dense solvers suffered from significant computational costs.
+
+Their system relied on ICP for constructing the graph but had difficulties detecting large loop closures.
+
+Later, Gutmann and Konolige proposed an improved graph construction method based on correlative search for loop closure detection. Their approach also reduced the computational cost of the back-end by triggering optimization only when a significant loop closure was detected.
+
+==== Main Pose-Graph Optimization Approaches
+
+Over time, several techniques have been developed to minimize the error in pose graphs. They can be broadly classified according to how they update the robot poses.
+
+*1. Nonlinear relaxation*
+
+Relaxation methods iteratively move individual nodes towards positions that better satisfy the constraints with their neighboring nodes.
+
+They are relatively simple to implement and robust, but generally suffer from slow convergence.
+
+An important improvement was introduced by Frese et al. through *Multi-Level Relaxation (MLR)*. This method performs optimization at different resolutions, improving convergence speed by first solving a coarser version of the problem and then refining the solution.
+
+*2. Gradient descent methods*
+
+Gradient-based approaches compute an update for all poses at each iteration, moving the system in a direction that reduces the overall error.
+
+A variation is *Stochastic Gradient Descent*, which optimizes only a subset of constraints, or even a single constraint, at each iteration.
+
+Olson et al. proposed an efficient sequential parametrization of the poses that allows updates to be performed in logarithmic time.
+
+Grisetti et al. subsequently extended this approach using a tree parametrization of the graph. By exploiting a spanning tree, each constraint update can affect a larger portion of the trajectory, improving convergence speed.
+
+*3. Nonlinear Least Squares (NLS)*
+
+Nonlinear least-squares approaches are among the most widely used techniques in modern graph-based SLAM because they generally provide faster convergence than other iterative methods.
+
+They are based on the Gauss-Newton formulation introduced earlier and mainly differ in:
+- The parametrization of the pose graph.
+- The method used to solve the sparse linear system.
+
+An important development was introduced by Dellaert and Kaess, who exploited sparse matrix factorizations to solve the linearized optimization problem efficiently.
+
+Subsequently, several systems extended these ideas to support online optimization and more general least-squares problems.
+
+==== Sparse Optimization Frameworks
+
+Several frameworks have been developed to make graph optimization more efficient and flexible.
+
+- *iSAM:* Proposed by Kaess et al., it extends sparse optimization to online SLAM. It exploits partial variable reorderings to efficiently update the sparse factorization as new measurements are added.
+
+- *iSAM 2.0:* An evolution of iSAM that introduces a dedicated strategy for incrementally solving the linear system, improving the efficiency of online optimization.
+
+- *g2o:* Developed by Kuemmerle et al., it is a general C++ framework for optimizing sparse least-squares problems, including pose graphs. An important characteristic is the separation between graph representation, optimization algorithms and the computation of initial estimates.
+
+- *Ceres Solver:* Google's optimization framework supports nonlinear least-squares problems and automatic differentiation, allowing Jacobian matrices to be computed automatically.
+
+These frameworks provide the computational foundations used by many modern SLAM systems.
+
+==== Hierarchical Optimization
+
+For very large environments, solving the entire pose graph simultaneously can become computationally expensive.
+
+Hierarchical approaches address this problem using a divide-and-conquer strategy:
+1. The original problem is divided into smaller subproblems.
+2. Each subproblem is independently optimized to produce a local map.
+3. The relationships between local maps are used to construct a smaller global optimization problem.
+4. The global solution aligns the local maps into a consistent representation of the environment.
+
+Ni et al. and Grisetti et al. proposed different hierarchical approaches.
+
+Their methods differ in how they represent the relationships between subproblems and how they solve the resulting global optimization. Some approaches are specifically designed for pose graphs, while others support more general optimization problems.
+
+==== SLAM Front-Ends and Back-Ends
+
+An important distinction in graph-based SLAM is between the front-end and the back-end.
+
+- *Front-end:* Processes sensor measurements and extracts the constraints used to construct the pose graph. It is responsible for data association and loop closure detection.
+- *Back-end:* Uses the resulting constraints to optimize the robot poses and obtain a globally consistent map.
+
+#example[Olson proposed a front-end that uses spectral clustering for outlier rejection. Statistical methods such as the $chi^2$ test and joint compatibility tests are also commonly used to determine whether measurements represent valid data associations.]
+
+Other approaches focus on integrating the two components into complete 3D SLAM systems. 
+
+#example[Nüchter et al., for instance, developed an integrated system for 3D mapping, with particular attention to the front-end and constraint extraction.]
+
+More recent methods also exploit *surfels* (surface elements) to represent and register large 3D scenes efficiently.
+
+#definition[Surface element][A  surface element is a small disk that represents a local surface patch in 3D space. It is defined by its position, normal vector, and radius. Surfels are used in computer graphics and computer vision for efficient rendering and surface reconstruction, particularly in real-time applications.]
+
+#definition[Surface reconstruction][Surface reconstruction is the process of creating a continuous surface representation from discrete data points, such as point clouds or depth maps. It involves estimating the underlying geometry of an object or scene and generating a mesh or surface model that accurately represents its shape.]
+
+#definition[Mash][A mash is a 3D mapping system that uses surface elements (surfels) to represent the environment. It allows for efficient registration of large-scale 3D scenes by leveraging the geometric properties of surfels, enabling real-time mapping and localization in complex environments.]
+
+#definition[Surfels-based SLAM][Surfels-based SLAM is a simultaneous localization and mapping approach that uses surfels to represent the environment. It allows for efficient registration of large 3D scenes by leveraging the geometric properties of surfels, enabling real-time mapping and localization in complex environments.]
+Machine learning has further influenced SLAM, particularly in:
+- Constructing semantic maps.
+- Detecting and removing dynamic objects.
+- Improving the robustness of loop closure detection.
+
+==== Complete Graph-Based SLAM Systems
+
+The optimization methods described above constitute the foundation of the back-end, but a complete SLAM system must also integrate sensor processing, tracking, data association and loop closure detection.
+
+Several systems have been developed by combining these components.
+
+*Visual SLAM systems*
+
+- *FrameSLAM:* One of the early online large-scale stereo visual SLAM systems. It uses feature-based tracking, bundle adjustment and IMU information integrated into visual odometry. It also exploits CenSure features.
+
+- *Klein and Murray's Parallel Tracking and Mapping:* A compact monocular visual SLAM approach designed to operate on limited hardware. It achieves high frame rates by separating tracking and mapping into two different threads.
+
+- *S-PTAM:* A stereo visual SLAM system that uses BRIEF binary features for camera tracking. It separates tracking and bundle adjustment into two parallel threads, using g2o for optimization. Unlike systems with explicit relocalization, it relies on bundle adjustment to maintain map consistency, resulting in computational costs that grow with the environment size.
+
+- *ORB-SLAM and ORB-SLAM2:* Visual SLAM systems supporting monocular and stereo cameras. They achieve robust tracking and relocalization using ORB features. Loop closures are detected using a Bag of Words approach, allowing previously visited areas to be recognized efficiently. ORB-SLAM2 uses g2o for local bundle adjustment and employs three parallel threads for tracking, relocalization and optimization.
+
+- *LSD-SLAM:* A direct, featureless SLAM approach that operates at the pixel level rather than relying on explicit feature extraction. It exploits image intensity changes and supports relocalization and loop closure detection. When a loop closure is detected, the back-end optimizes the entire map.
+
+- *ProSLAM:* An educational stereo SLAM pipeline that uses binary features and g2o as its optimization back-end. It emphasizes a straightforward yet efficient architecture.
+
+*RGB-D and dense mapping systems*
+
+The introduction of depth cameras around 2010 encouraged the development of dense 3D mapping approaches.
+
+- *KinectFusion (KinFu):* One of the first systems to exploit GPU computation to incrementally construct dense volumetric maps from depth images. It uses a Truncated Signed Distance Function (TSDF) to represent the environment and a variant of point-to-plane ICP to align consecutive measurements. Its original formulation was mainly suitable for small environments because it did not enforce global map consistency.
+
+- *Continuous:* Extends KinectFusion-based tracking to large-scale SLAM. It incrementally constructs a pose graph by combining local maps obtained from sequences of depth measurements. Visual information is used to detect loop closures, while iSAM provides the optimization back-end.
+
+- *ATLAS:* Introduces a two-level hierarchical graph representation. A Kalman filter is used to construct the lower-level representation, while global optimization aligns the local maps at the higher level.
+
+- *Hierarchical SLAM:* Similar to ATLAS, it uses independent local maps that are subsequently combined into a global representation.
+
+- *Karto SLAM and Google Cartographer:* Graph-based SLAM systems designed for 2D laser data. They combine scan registration in the front-end with graph optimization in the back-end to produce occupancy maps suitable for robot navigation.
+
+- *Map merging approaches:* Other methods reduce graph complexity by merging nearby local maps. This limits the number of nodes, improves computational performance and can increase robustness to changes in the environment.
+
+==== Towards Unified SLAM Systems
+
+A recent trend in the SLAM community is the integration of front-ends, back-ends and other components into unified frameworks.
+
+*MATLAB:* Provides an environment for organizing and combining different SLAM components. It standardizes data structures and interfaces, allowing researchers to test and compare different algorithms through a command-line interface.
+
+*RTAB-Map (Real-Time Appearance-Based Mapping):* Proposed by Labbé and Michaud, it provides a generalized pipeline for depth-camera and laser-based systems. It supports multiple front-ends capable of processing heterogeneous sensor data, facilitating the integration of different mapping approaches.
+
+==== Recent Developments and Research Directions
+
+More recent research explores the use of deep learning to improve the capabilities of SLAM systems.
+
+One of its most promising applications is the front-end, particularly improving the robustness of loop closure detection.
+
+Deep learning is also used for:
+- Change detection in previously mapped environments.
+- Identification and removal of dynamic objects.
+- Construction of semantic maps, enriching geometric representations with information about the environment.
+
+These capabilities are particularly important for *life-long SLAM*, where a robot must continuously update its map as the environment changes over time.
+
+Finally, most optimization approaches discussed in this chapter are iterative and depend on the initial estimate. An alternative was proposed by Carlone et al., who introduced a linear formulation for 2D pose-graph optimization that converges in a single iteration and does not depend on the initial guess. However, this approach is restricted to particular covariance matrix structures.
+
+=== Conclusion
+
+Modern graph-based SLAM systems combine a front-end that extracts reliable constraints with a back-end that efficiently optimizes the pose graph. Advances in sparse optimization, hierarchical mapping, robust data association and deep learning have progressively improved their scalability, accuracy and ability to operate in complex and changing environments.
+
+This section presented a tutorial on graph-based SLAM and provided the essential 
+ingredients needed to build a SLAM system. 
+
+Many state-of-the-art approaches to SLAM utilize these ideas to realize highly efficient implementations that can solve fairly large SLAM problems.
+
+== VSLAM with inverse depth
