@@ -1,4 +1,5 @@
 #import "@preview/scholia:0.1.0": *
+#show: scholia.with()
 #import "@preview/cetz:0.5.3" as cetz
 = Robot Vision
 
@@ -7558,3 +7559,391 @@ ingredients needed to build a SLAM system.
 Many state-of-the-art approaches to SLAM utilize these ideas to realize highly efficient implementations that can solve fairly large SLAM problems.
 
 == VSLAM with inverse depth
+
+VSLAM (Visual Simultaneous Localization and Mapping) is a technique that uses visual information to simultaneously estimate the motion of a camera and reconstruct the 3D structure of the environment.
+
+One of the main challenges in VSLAM is landmark depth estimation, especially for points located far from the camera. When the depth is poorly constrained, the uncertainty associated with a landmark may become highly non-Gaussian, making conventional Gaussian-based filtering unreliable.
+
+=== Landmark estimation
+
+The main problem is correctly estimating the depth of landmarks in the scene.
+
+Traditional Cartesian parameterization represents a landmark using its 3D coordinates:
+
+$
+  p = (X, Y, Z)
+$
+
+However, when a feature is far from the camera, its depth is poorly constrained by the observations. This typically occurs when the camera undergoes a small translation, producing *low parallax*.
+
+In these conditions, the uncertainty distribution becomes highly asymmetric and may extend over a large range of possible depths.
+
+Consequently, a Gaussian approximation becomes unreliable:
+
+- *Mean:* the Gaussian mean may no longer be close to the nominal solution.
+- *Covariance:* the covariance does not adequately represent the actual uncertainty distribution.
+
+This makes the EKF linearization and subsequent landmark estimation potentially inaccurate.
+
+#figure(
+  image("../images/5/34.png", width: 100%),
+  caption: [
+    *The not-so-happy case (low parallax):* Even when viewing rays intersect, the resulting uncertainty region (shown across $1 sigma$, $2 sigma$, and $3 sigma$ bounds) is elongated and skewed. A standard Gaussian approximation poorly captures this distribution, requiring a Gaussianity test before EKF initialization.
+  ],
+)
+
+
+
+#figure(
+  image("../images/5/35.png", width: 100%),
+  caption: [
+    *The unhappy case (zero/negligible parallax):* When the camera undergoes little to no lateral translation, the viewing rays are nearly parallel and the depth uncertainty extends indefinitely along the ray, leaving no usable intersection to estimate depth.
+  ],
+)
+
+
+=== Unified inverse depth
+
+The objective is to find a landmark parameterization that allows Gaussian initialization of features regardless of their distance from the camera, without delaying their exploitation.
+
+The motivation can be summarized as follows:
+
+1. *Non-Gaussian Cartesian uncertainty:* Features observed with low parallax have highly non-Gaussian uncertainty distributions in Cartesian coordinates, creating difficulties for data association.
+
+2. *Importance of low-parallax features:* Even if distant features provide little information about camera translation, they remain useful for estimating the observer's orientation.
+
+3. *Avoid delaying feature exploitation:* Waiting until a feature has sufficient parallax before initializing it means discarding potentially valuable information during the initial observations.
+
+4. *Nearby features are less problematic:* Features with high parallax are generally better constrained and have uncertainty distributions that are closer to Gaussian.
+
+5. *A unified parameterization:* We seek a representation that allows immediate Gaussian initialization of both distant and nearby features:
+   - Distant features contribute primarily to orientation estimation.
+   - Nearby features provide information about translation.
+
+   This makes it possible to exploit well-established Kalman filtering techniques without waiting for sufficient parallax.
+
+*Inverse depth representation:* By representing depth through its inverse, the uncertainty distribution becomes approximately Gaussian, even for features located very far from the camera.
+
+The key idea is therefore to represent landmark depth using *inverse depth rather than Cartesian depth*, allowing the EKF to handle both distant and nearby features more consistently.
+
+
+#definition[Inverse Depth Representation][Instead of storing a 3D point directly in Cartesian coordinates $(X, Y, Z)$, we explicitly parameterize the *inverse depth* of a feature along a semi-infinite ray anchored at the optical center of the camera from which it was *first observed*.
+]
+
+This representation provides three major advantages:
+1. A Gaussian distribution over inverse depth spans a depth range from nearby *all the way to infinity* ($rho = 0$), allowing seamless transition to finite depths for features that initially appeared at infinity.
+2. No special delayed initialization process is required: features are tracked immediately from the first frame, contribute to camera orientation estimates, and have their correlations with the rest of the map modeled properly.
+3. Because of the projective geometry of a pinhole camera, the image measurement function is *nearly linear* in the inverse depth coordinate.
+
+=== Inverse Depth Parameterization
+
+A landmark $i$ is represented by a 6-dimensional vector $y_i$ in the world frame $W$:
+
+$
+  y_i = vec(x_i, y_i, z_i, theta_i, phi_i, rho_i) = (x_i, y_i, z_i, theta_i, phi_i, rho_i)^top
+$
+
+where:
+- $(x_i, y_i, z_i)^top$: optical center of the camera (in world coordinates) when feature $i$ was first observed.
+- $theta_i, phi_i$: *azimuth* and *elevation* angles (coded in the world frame) defining the unit directional vector $m(theta_i, phi_i)$ of the viewing ray.
+- $rho_i = 1 / d_i$: *inverse depth* along the ray, where $d_i$ is the Euclidean distance from $(x_i, y_i, z_i)^top$ to the 3D point.
+
+The unit directional vector $m(theta_i, phi_i)$ is given by:
+
+$
+  m(theta_i, phi_i) = vec(
+    cos phi_i sin theta_i,
+    -sin phi_i,
+    cos phi_i cos theta_i
+  )
+$
+
+Consequently, the 3D Cartesian coordinates of the landmark can always be recovered from its inverse depth state as:
+
+$
+  vec(X_i, Y_i, Z_i) = vec(x_i, y_i, z_i) + frac(1, rho_i) m(theta_i, phi_i)
+$
+
+#figure(
+  cetz.canvas({
+    import cetz.draw: *
+
+    // World frame W
+    line((0, 0), (1.2, 0), mark: (end: ">"), stroke: 1.2pt)
+    content((1.4, 0), [$X_W$])
+    line((0, 0), (0, 1.2), mark: (end: ">"), stroke: 1.2pt)
+    content((0, 1.4), [$Y_W$])
+    line((0, 0), (-0.7, -0.6), mark: (end: ">"), stroke: 1.2pt)
+    content((-0.9, -0.7), [$Z_W$])
+    content((-0.35, 0.25), [*W*])
+
+    // First camera optical center (x_i, y_i, z_i)
+    let c0 = (2.0, 2.2)
+    circle(c0, radius: 0.08, fill: black)
+    content((1.3, 2.55), [$(x_i, y_i, z_i)^top$])
+
+    // Current camera pose r^WC
+    let cw = (2.8, 0.6)
+    circle(cw, radius: 0.08, fill: blue)
+    content((3.1, 0.3), [$r^(W C), q^(W C)$])
+
+    // Vector r^WC from world to current camera
+    line((0, 0), cw, mark: (end: ">"), stroke: (paint: blue, thickness: 1pt, dash: "dashed"))
+
+    // 3D Landmark P
+    let p = (6.8, 2.8)
+    circle(p, radius: 0.09, fill: red, stroke: red)
+    content((7.2, 3.15), [$P = (X_i, Y_i, Z_i)^top$])
+
+    // Ray from first camera to P
+    line(c0, p, stroke: (paint: black, thickness: 1.2pt))
+    // Unit vector m
+    line(c0, (3.4, 2.375), mark: (end: ">"), stroke: (paint: green.darken(20%), thickness: 1.8pt))
+    content((3.2, 2.68), text(fill: green.darken(20%))[$m(theta_i, phi_i)$])
+    content((5.0, 3), [$d_i = 1 / rho_i$])
+
+    // Projection ray from current camera to P (h^C_rho)
+    line(cw, p, mark: (end: ">"), stroke: (paint: orange.darken(10%), thickness: 1.1pt, dash: "dotted"))
+    content((5.2, 1.4), text(fill: orange.darken(10%))[$h_rho^C$])
+  }),
+  caption: [
+    *Unified Inverse Depth geometry:* A landmark $P$ is anchored at the optical center $(x_i, y_i, z_i)^top$ where it was first observed, along the unit ray $m(theta_i, phi_i)$ at distance $d_i = 1/rho_i$. From a new camera pose $(r^(W C), q^(W C))$, the observation ray is computed as $h_rho^C$.
+  ],
+)
+#figure(
+  image("../images/5/36.png", width: 80%),
+)
+#figure(
+  image("../images/5/37.png", width: 60%),
+)
+=== Joint State Vector & Motion Model
+
+As in standard EKF-SLAM, we maintain a single joint state vector $x$ containing the camera state $x_v$ and all map features $y_1, dots, y_n$, assuming the camera moves in a static scene:
+
+$
+  x = (x_v^top, y_1^top, y_2^top, dots, y_n^top)^top
+$
+
+The camera state $x_v$ follows a *constant linear and angular velocity* motion model $f_v$:
+
+$
+  f_v = vec(
+    r_(k+1)^(W C),
+    q_(k+1)^(W C),
+    v_(k+1)^W,
+    omega_(k+1)^C
+  ) = vec(
+    r_k^(W C) + (v_k^W + V^W) Delta t,
+    q_k^(W C) times q((omega_k^C + Omega^C) Delta t),
+    v_k^W + V^W,
+    omega_k^C + Omega^C
+  )
+$
+
+where:
+- $r^(W C) in RR^3$ is the camera position in the world frame.
+- $q^(W C)$ is the unit quaternion describing camera orientation.
+- $v^W, omega^C$ are linear and angular velocities.
+- $V^W = a^W Delta t$ and $Omega^C = alpha^C Delta t$ are zero-mean Gaussian impulses modeling unknown linear and angular accelerations over step $Delta t$.
+
+#note[In global optimization approaches such as Bundle Adjustment, the equivalent batch structure produces the sparse arrow-head Hessian $H = J^top J$ partitioned into camera block $U$, landmark block-diagonal $V$, and cross-terms $W, W^top$ already seen in the previous section. In EKF-SLAM, instead of batch-solving $H Delta x = -b$, correlations are propagated sequentially via the joint covariance matrix $P$.)]
+
+=== Measurement Model & Distortion
+Let's now consider the measurement model for a single landmark $i$ observed from the camera.  
+==== Pinhole Projection
+
+In the camera reference frame $C$, the 3D ray toward feature $i$ is:
+
+- *For Cartesian (XYZ) points:*
+$
+  h^C = h_(X Y Z)^C = R^(C W) (vec(X_i, Y_i, Z_i) - r^(W C))
+$
+
+- *For Inverse Depth points:*
+$
+  h^C = h_rho^C = R^(C W) (rho_i (vec(x_i, y_i, z_i) - r^(W C)) + m(theta_i, phi_i))
+$
+
+*Mathematical insight:* Notice that in $h_rho^C$, we multiplied the standard Cartesian projection by $rho_i$. Because the pinhole camera projection only depends on the *ratio* $h_x / h_z$ and $h_y / h_z$, any positive scalar factor cancels out. Crucially, when $rho_i = 0$ (landmark at infinity), the translation term vanishes completely and $h_rho^C = R^(C W) m(theta_i, phi_i)$ remains completely well-defined and finite—avoiding division by zero or infinite state coordinates.
+
+The undistorted pixel coordinates $(u_u, v_u)$ are obtained via the pinhole model:
+
+$
+  h = vec(u, v) = vec(
+    u_0 - frac(f, d_x) frac(h_x, h_z),
+    v_0 - frac(f, d_y) frac(h_y, h_z)
+  )
+$
+
+where $(u_0, v_0)$ is the principal point, $f$ is the focal length, and $(d_x, d_y)$ are the pixel dimensions.
+
+==== Radial Distortion & Undistortion
+
+To account for lens radial distortion (parameters $kappa_1, kappa_2$), we map between distorted coordinates $(u_d, v_d)$ and undistorted coordinates $(u_u, v_u)$:
+
+$
+  vec(u_u, v_u) = h_u(u_d, v_d) = vec(
+    u_0 + (u_d - u_0)(1 + kappa_1 r_d^2 + kappa_2 r_d^4),
+    v_0 + (v_d - v_0)(1 + kappa_1 r_d^2 + kappa_2 r_d^4)
+  )
+$
+
+with distorted radius:
+$
+  r_d = sqrt((d_x (u_d - u_0))^2 + (d_y (v_d - v_0))^2)
+$
+
+The inverse (distortion) mapping is:
+$
+  vec(u_d, v_d) = h_d(u_u, v_u) = vec(
+    u_0 + frac(u_u - u_0, 1 + kappa_1 r_d^2 + kappa_2 r_d^4),
+    v_0 + frac(v_u - v_0, 1 + kappa_1 r_d^2 + kappa_2 r_d^4)
+  )
+$
+where $r_u = r_d (1 + kappa_1 r_d^2 + kappa_2 r_d^4)$ and $r_u = sqrt((d_x (u_u - u_0))^2 + (d_y (v_u - v_0))^2)$.
+
+==== Analytical Jacobians for Distortion
+
+To propagate covariance through the measurement function inside the EKF, we need the analytical Jacobian of the undistortion mapping $frac(partial h_u, partial (u_d, v_d))$:
+
+$
+  frac(partial h_u, partial (u_d, v_d)) = mat(
+    (1 + kappa_1 r_d^2 + kappa_2 r_d^4) + 2((u_d - u_0) d_x)^2 (kappa_1 + 2 kappa_2 r_d^2),
+    2 d_y^2 (u_d - u_0)(v_d - v_0)(kappa_1 + 2 kappa_2 r_d^2);
+    2 d_x^2 (v_d - v_0)(u_d - u_0)(kappa_1 + 2 kappa_2 r_d^2),
+    (1 + kappa_1 r_d^2 + kappa_2 r_d^4) + 2((v_d - v_0) d_y)^2 (kappa_1 + 2 kappa_2 r_d^2)
+  )
+$
+
+By the inverse function theorem, the Jacobian of the distortion mapping is obtained by inverting this $2 times 2$ matrix:
+
+$
+  frac(partial h_d, partial (u_u, v_u)) |_(u_u, v_u) = (frac(partial h_u, partial (u_d, v_d)) |_(h_d(u_u, v_u)))^(-1)
+$
+
+=== Linearity Analysis
+
+#yourturn[Why does inverse depth yield a much better Gaussian approximation than Cartesian depth $Z$?]
+We measure how strongly a nonlinear function $f(x)$ bends across the $95%$ confidence interval: $ [mu_x - 2 sigma_x, mu_x + 2 sigma_x] $.
+
+#figure(
+  cetz.canvas({
+    import cetz.draw: *
+
+    // Axes
+    line((0, 0), (6.0, 0), mark: (end: ">"), stroke: 1pt)
+    line((0, 0), (0, 4.2), mark: (end: ">"), stroke: 1pt)
+
+    // Nonlinear curve f(x)
+    bezier((0.2, 0.8), (4.6, 3.9), (2.8, 0.9), (4.0, 1.5), stroke: 1.8pt)
+    content((4.1, 3.8), [$f(x)$])
+
+    // mu_x and +-2sigma
+    let x0 = 3.2
+    let y0 = 1.68
+    let x_m = 2.0
+    let x_p = 4.2
+    line((x0, 0), (x0, y0), stroke: (dash: "dashed", paint: black))
+    line((0, y0), (x0, y0), stroke: (dash: "dashed", paint: black))
+    content((x0, -0.35), [$mu_x$])
+    content((-0.55, y0), [$f(mu_x)$])
+
+    line((x_m, 0), (x_m, 1.02), stroke: 0.8pt)
+    content((x_m, -0.35), [$mu_x - 2 sigma_x$])
+    line((x_p, 0), (x_p, 3.1), stroke: 0.8pt)
+    content((x_p, -0.35), [$mu_x + 2 sigma_x$])
+
+    // Tangent lines
+    line((1.5, 0), (4.5, 2.65), stroke: (paint: blue, thickness: 0.8pt))
+    content((5.5, 2.55), text(fill: blue)[tangent at $mu_x$])
+    line((1.0, 0.65), (3.4, 1.55), stroke: (paint: green.darken(20%), thickness: 0.8pt))
+    content((3.5, 0.7), text(fill: green.darken(20%))[tangent at $mu_x - 2 sigma_x$])
+    line((3.5, 1.2), (4.85, 4.15), stroke: (paint: red, thickness: 0.8pt))
+    content((6.2, 3.65), text(fill: red)[tangent at $mu_x + 2 sigma_x$])
+  }),
+  caption: [
+    *Departure from linearity:* The variation of the first derivative (slope of the tangents) over $[mu_x - 2 sigma_x, mu_x + 2 sigma_x]$ quantifies how non-Gaussian the propagated distribution becomes.
+  ],
+)
+
+Expanding the first derivative in a Taylor series around $mu_x$:
+
+$
+  frac(partial f, partial x)(mu_x + Delta x) approx frac(partial f, partial x) |_(mu_x) + frac(partial^2 f, partial x^2) |_(mu_x) Delta x
+$
+
+The relative slope variation across the $4 sigma_x$ interval defines the dimensionless *linearity index* $L$:
+
+$
+  L = abs(frac(frac(partial f, partial x)(mu_x - 2 sigma_x) - frac(partial f, partial x)(mu_x + 2 sigma_x), frac(partial f, partial x)(mu_x))) approx abs(frac(frac(partial^2 f, partial x^2) |_(mu_x) 2 sigma_x, frac(partial f, partial x) |_(mu_x)))
+$
+
+A small value $L << 1$ means the function is nearly linear over the uncertainty interval, so EKF linearization is accurate and Gaussianity is preserved.
+
+Evaluating $L$ for the projective observation ratio $x/y$ under a parallax angle $alpha$ between the first and second camera views (with $d_0 = 1/rho_0$ the estimated depth from camera 1, and $d_1$ the depth along the viewing axis of camera 2) yields:
+
+- *Cartesian XYZ parameterization:*
+$
+  L_(X Y Z) = frac(4 sigma_d, d_1) abs(cos alpha)
+$
+- *Unified Inverse Depth parameterization:*
+$
+  L_rho = frac(4 sigma_rho, rho_0) abs(1 - frac(d_0, d_1) cos alpha)
+$
+#figure(
+  image("../images/5/38.png", width: 75%),
+  caption: [
+    *Linearity index comparison:* The linearity index $L_(X Y Z)$ for Cartesian XYZ coordinates grows unbounded as depth uncertainty $sigma_d$ increases, while the inverse depth linearity index $L_rho$ remains close to zero even for large $sigma_rho$.
+  ],
+)
+
+#note[*Key takeaway*:
+
+For distant features ($d_1 >> 0$, low parallax $alpha approx 0$), $L_(X Y Z)$ can grow very large when depth uncertainty $sigma_d$ is huge. In contrast, for inverse depth, $1 - frac(d_0, d_1) cos alpha approx 0$ when $d_0 approx d_1$ and $alpha$ is small, keeping $L_rho$ *very close to zero* regardless of how far the feature is.]
+
+=== Feature Initialization
+
+When a new feature $i$ is detected for the first time at undistorted pixel $(u, v)$ (normalized coordinates), its initial 6D state vector $hat(y)_i$ is computed directly from the current camera pose estimate $(hat(r)^(W C), hat(q)^(W C))$:
+
+$
+  hat(y)_i = (hat(x)_i, hat(y)_i, hat(z)_i, hat(theta)_i, hat(phi)_i, hat(rho)_i)^top
+$
+
+where:
+1. *Anchor position:*
+$
+  vec(hat(x)_i, hat(y)_i, hat(z)_i) = hat(r)^(W C)
+$
+2. *Ray direction in world frame:*
+$
+  h^W = R_(W C)(hat(q)^(W C)) vec(u, v, 1)
+$
+3. *Azimuth and elevation angles:*
+$
+  vec(hat(theta)_i, hat(phi)_i) = vec(
+    arctan(h_x^W, h_z^W),
+    arctan(-h_y^W, sqrt((h_x^W)^2 + (h_z^W)^2))
+  )
+$
+4. *Initial inverse depth:*
+$
+  hat(rho)_i = rho_0
+$
+
+*Covariance initialization:* The covariance of $(hat(x)_i, hat(y)_i, hat(z)_i, hat(theta)_i, hat(phi)_i)$ is propagated analytically from the image measurement error covariance $R_i$ and the current EKF state covariance $hat(R)_(k|k)$.
+
+For the inverse depth prior, $rho_0$ and $sigma_rho$ are chosen empirically so that the $95%$ confidence interval ($[rho_0 - 2 sigma_rho, rho_0 + 2 sigma_rho]$) spans from close to the camera all the way *past infinity* ($rho = 0$). 
+
+#note[In the original paper's experiments:
+- $hat(rho)_0 = 0.1 "m"^(-1)$
+- $sigma_rho = 0.5 "m"^(-1)$
+- Resulting $95%$ confidence interval: $[1.1, -0.9]$ (which clearly contains $rho = 0$, i.e., infinity).]
+
+=== Practical Improvements
+
+Because each inverse depth feature requires *6 state variables* instead of *3* (doubling the landmark state dimension and quadrupling the cost of EKF covariance updates per feature), two main optimizations are used in practice:
+
+1. *Conversion from Inverse Depth to XYZ:* Once a feature accumulates enough parallax and its linearity index $L_(X Y Z)$ drops below a safe threshold, it is converted back to the compact 3-parameter Cartesian representation $(X_i, Y_i, Z_i)^top$.
+2. *Anchored / Shared Camera Pose:* All features first observed simultaneously from the same frame share the same anchor camera pose $(x_i, y_i, z_i)^top$, eliminating redundant copies of the camera position in the state vector (e.g., *T. Pietzsch, BMVC 2008*; *Imre et al., ICRA 2009*).
+
+===
