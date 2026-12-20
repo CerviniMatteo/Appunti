@@ -7946,4 +7946,143 @@ Because each inverse depth feature requires *6 state variables* instead of *3* (
 1. *Conversion from Inverse Depth to XYZ:* Once a feature accumulates enough parallax and its linearity index $L_(X Y Z)$ drops below a safe threshold, it is converted back to the compact 3-parameter Cartesian representation $(X_i, Y_i, Z_i)^top$.
 2. *Anchored / Shared Camera Pose:* All features first observed simultaneously from the same frame share the same anchor camera pose $(x_i, y_i, z_i)^top$, eliminating redundant copies of the camera position in the state vector (e.g., *T. Pietzsch, BMVC 2008*; *Imre et al., ICRA 2009*).
 
-===
+=== Inverse Scaling Parametrization 
+
+The *Inverse Scaling Parametrization* is a compact, alternative parameterization for monocular SLAM that improves upon the 6-parameter Unified Inverse Depth representation by requiring only *4 parameters* per landmark while preserving low non-linearity and undelayed initialization.
+
+#definition[Inverse Scaling Representation][Instead of storing a 3D point directly in Cartesian coordinates $(X, Y, Z)$, we explicitly parameterize the *inverse scaling factor* $omega = 1 / alpha$ of a feature along a semi-infinite ray anchored at the optical center of the camera from which it was *first observed*.]
+
+==== Homogeneous Coordinates & Scaling
+
+Consider a 3D landmark $X = (X, Y, Z, 1)^top$ expressed in homogeneous coordinates relative to the camera optical center $C$. Any 3D point $X_i$ lying along the same viewing ray through pixel $x = (u, v)$ is simply a scaled version of $X$ by a positive factor $alpha_i$:
+
+$
+  X = vec(X, Y, Z, 1), quad X_i = vec(alpha_i X, alpha_i Y, alpha_i Z, 1)
+$
+
+Because homogeneous coordinates are invariant to multiplication by a non-zero scalar, we can divide $X_i$ by $alpha_i$:
+
+$
+  X_i equiv frac(1, alpha_i) X_i = vec(X, Y, Z, 1 / alpha_i)
+$
+
+Fixing the reference point on the normalized image plane at distance $f$ (the focal length), the 3D landmark is encoded directly using its image coordinates $(u, v)$, the focal length $f$, and the *inverse scaling factor* $omega = 1 / alpha$:
+
+$
+  X = vec(X, Y, Z, 1) equiv vec(u, v, f, 1 / alpha) equiv vec(u, v, f, omega)
+$
+
+where:
+- $(u, v)$ are the observed coordinates of the feature on the image plane.
+- $f$ is the known focal length (constant).
+- $omega = 1 / alpha$ encodes the inverse distance along the viewing ray: as $omega -> 0$, the landmark moves toward infinity; as $omega$ increases, the landmark moves closer to the camera.
+
+#figure(
+  image("../images/5/part4.1.png", width: 100%),
+  caption: [All 3D points $X_1, X, X_2$ along the same viewing ray from camera center $C$ project onto the same pixel $x = (u, v)$ on the image plane at distance $f$. Dividing their homogeneous coordinates by the scale factor $alpha_i$ yields the compact representation $(u, v, f, omega)^top$ with $omega = 1 / alpha$.
+  ],
+)
+
+=== Uncertainty Modeling & Gaussian Approximation
+
+When a feature is observed from two camera views $C_k$ and $C_(k+1)$, measurement noise in the image plane (assumed Gaussian around each observed pixel) propagates into 3D space along the intersecting viewing rays.
+
+Using *Monte Carlo simulations*, one can compare the true propagated point cloud (ground truth) against the Gaussian approximation produced by the EKF under different parameterizations:
+- Under standard Cartesian coordinates, the resulting cloud is elongated and skewed (non-Gaussian), especially at low parallax.
+- Under the *Inverse Scaling representation*, the uncertainty distribution in the parameter space remains much closer to a symmetric Gaussian, making the EKF's first-order covariance propagation far more accurate.
+
+#figure(
+  image("../images/5/part4.2.png", width: 75%),
+  caption: [ Gaussian measurement errors at two camera poses $C_k$ and $C_(k+1)$ intersect to produce an asymmetric 3D uncertainty cloud (red dots) around the true landmark position.
+  ],
+)
+
+=== EKF State Vector & Feature Initialization
+
+In a monocular SLAM pipeline using the Extended Kalman Filter (EKF), the joint state vector $x_k$ combines the camera pose (relative to the world frame $W$) and the landmark parameters.
+
+When a new feature is initialized from the image:
+- The inverse scaling parameter is initialized empirically using the minimum expected depth $min_d$ in the scene, for instance:
+$
+  hat(omega) = f / (2 dot min_d)
+$
+- This ensures the confidence interval covers depths from close to the camera up to infinity ($omega = 0$) from the very first frame (undelayed initialization), while requiring fewer state variables (4 instead of 6) than Unified Inverse Depth.
+
+=== Linearity Analysis vs. Unified Inverse Depth
+
+To compare the non-linearity of the measurement model between *Inverse Scaling* and *Unified Inverse Depth*, we again evaluate the dimensionless *linearity index* $L$ over the uncertainty interval around the mean $mu_x = 0$:
+
+$
+  L = abs(frac(frac(partial^2 f, partial x^2)|_(mu_x = 0) 2 sigma_x, frac(partial f, partial x)|_(mu_x = 0)))
+$
+
+Consider a landmark $P$ (with true estimate $tilde(P)$) observed by *Camera 0* at angle $theta_0$ (pixel $u_0$, focal length $f = 1$, distance $d_0 = 1 / rho_0$) and by *Camera 1* at angle $theta_1$ (pixel $u_1$, distance $d_1$), separated by a parallax angle $alpha$.
+
+#figure(
+  image("../images/5/part4.3.png", width: 75%),
+  caption: [ Left: geometric setup comparing the viewing rays of Camera 0 and Camera 1 with parallax angle $alpha$, depths $d_0, d_1$, and off-axis angles $theta_0, theta_1$. Right: plot of the linearity index $L$ as a function of $theta_0$ [rad] for increasing values of the parallax angle $alpha$. Inverse Scaling consistently achieves a lower $L$ (more linear behavior) than Unified Inverse Depth.
+  ],
+)
+
+=== Uncertainty Comparison: Inverse Scaling vs. Inverse Depth vs. Ground Truth
+
+The PDF compares the probability density functions (PDFs) estimated by *Inverse Scaling* (blue), *Unified Inverse Depth* (brown/gold), and the true *Ground Truth* distribution (red) for landmarks at different distances (e.g., nearby at $2.5 "m"$ and distant at $15 "m"$) along both the $X$ and $Y$ coordinates.
+
+Across the test cases:
+- For the *distant feature ($15 "m"$)*, both Inverse Scaling and Inverse Depth closely track the skewed Ground Truth density, successfully capturing the long tail of depth uncertainty.
+- Along both the *$X$ and $Y$ axes*, the *Inverse Scaling* curve hugs the Ground Truth peak and tails noticeably more tightly than *Unified Inverse Depth*, which tends to overestimate the variance (wider, flatter bell curve).
+
+#figure(
+  image("../images/5/part4.4.png", width: 100%),
+  caption: [ Probability density of the depth estimate comparing Inverse Scaling (blue), Inverse Depth (brown), and Ground Truth (red). Both parameterizations accurately match the Ground Truth skewness.
+  ],
+)
+
+#figure(
+  image("../images/5/part4.5.png", width: 100%),
+  caption: [ Inverse Scaling (blue) reproduces the peak height and spread of the Ground Truth distribution (red) more accurately than Inverse Depth (brown), which exhibits a wider, flatter curve.
+  ],
+)
+
+#figure(
+  image("../images/5/part4.6.png", width: 100%),
+  caption: [Inverse Scaling (blue) again stays closer to the Ground Truth distribution (red) compared to Inverse Depth (brown) both at the mode and in the tails.
+  ],
+)
+
+=== Changing Reference Frame: Robocentric vs. Non-Robocentric Initialization
+
+When mapping a scene, landmarks can be initialized in two ways relative to the camera motion:
+- *Robocentric Initialization:* features are expressed directly in the local frame of the camera that observes them.
+- *Non-Robocentric Initialization:* features are transformed into a fixed global world frame $W$ using the current camera pose estimate.
+
+When the camera pose is assumed perfectly known (no uncertainty in the rototranslation), both frames produce a tightly aligned, elongated point cloud along the viewing ray. However, when *uncertainty in the rototranslation* (rotation and translation error of the camera) is included, the point cloud spreads laterally in both approaches, illustrating how camera pose uncertainty couples with landmark uncertainty during frame transformations.
+
+#figure(
+  image("../images/5/part4.7.png", width: 100%),
+  caption: [Landmark uncertainty cloud transformed into the global frame $(X, Y)$ from a camera frame (red axes) located at $(50, 50)$ without pose uncertainty.
+  ],
+)
+
+#figure(
+  image("../images/5/part4.8.png", width: 100%),
+  caption: [Adding uncertainty to the camera's rotation and translation (dashed purple axes) noticeably widens both uncertainty clouds laterally.
+  ],
+)
+
+=== Experimental Results & Conclusions
+
+The method was evaluated on both:
+- *Simulated datasets:* indoor-to-outdoor (*movimento dall'interno*) and outdoor-to-indoor (*movimento dall'esterno*) camera trajectories.
+- *Real datasets:* desktop and wall scenes (*desk and wall scene*, *desks, floor, wall, etc. scene*).
+
+In summary, the *Inverse Scaling Parametrization* achieves:
+1. *Proper uncertainty modeling* for both low-parallax (distant) and high-parallax (nearby) features.
+2. *Higher linearity* than Unified Inverse Depth.
+3. *Lower dimensionality:* only *4 parameters* per landmark instead of 6.
+4. *Undelayed initialization:* features are usable immediately from the first observation.
+
+Ongoing research directions noted in the slides include:
+- MonoSLAM with Bearing-Only Tracking.
+- Integration on Large Maps.
+- Online Self-Calibration.
