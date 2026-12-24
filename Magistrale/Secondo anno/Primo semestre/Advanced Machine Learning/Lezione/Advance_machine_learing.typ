@@ -29,6 +29,6 @@
 #pagebreak()
 #include "chapters/Transformers.typ"
 #pagebreak()
-#include "chapters/Autoencoders.typ"
-#pagebreak()
 #include "chapters/Federeted_learning.typ"
+#pagebreak()
+#include "chapters/Self_supervised_learning.typ"
