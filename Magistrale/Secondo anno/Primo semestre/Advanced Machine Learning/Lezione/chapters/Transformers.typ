@@ -485,7 +485,7 @@ The *key vector* $bold(k)_m = bold(W)_k bold(x)_m + bold(b)_k$ is a linear proje
 Asking a question and offering an answer are *asymmetric* roles. If we compared raw input vectors directly via $bold(x)_m^top bold(x)_n$, the similarity would always be symmetric and each token would tend to attend mostly to itself. Learning separate matrices $bold(W)_q$ and $bold(W)_k$ allows the network to extract two distinct facets from every embedding: one for *searching* and one for *being found*.
 
 #example[Resolving "it" with Queries and Keys][
-In the passage *"The restaurant refused to serve me a ham sandwich because **it** only cooks vegetarian food"*:
+In the passage *"The restaurant refused to serve me a ham sandwich because *it* only cooks vegetarian food"*:
 - The *query* $bold(q)_("it")$ looks for a singular noun capable of cooking.
 - The *key* $bold(k)_("restaurant")$ advertises an entity/place that prepares food.
 - The *key* $bold(k)_("sandwich")$ advertises a food item (not something that cooks).
@@ -665,4 +665,235 @@ This mechanism fulfills both of our initial requirements:
 + *Dynamic, content-dependent connections:* There are direct connections between all inputs (words), and the strength of each connection depends on the inputs themselves via the attention weights $a[bold(x)_m, bold(x)_n]$.
 ]
 
-== Matrix form
+== Self-Attention in Matrix Form
+
+Instead of looping over each token separately, the _self-attention_ mechanism can be computed in parallel by stacking the $N$ input vectors $x_1, dots, x_N in RR^D$ as the *columns* of a single matrix:
+
+$
+  X = mat(x_1, x_2, dots, x_N) in RR^(D times N)
+$
+
+Here, $D$ is the feature (embedding) dimension of each token and $N$ is the sequence length.
+
+=== Linear Projections: Queries, Keys, and Values
+
+To obtain the *Queries* ($Q$), *Keys* ($K$), and *Values* ($V$) for all tokens simultaneously, we apply three learned affine transformations:
+
+$
+  V[X] &= b_v bold(1)^T + B_v X \
+  Q[X] &= b_q bold(1)^T + B_q X \
+  K[X] &= b_k bold(1)^T + B_k X
+$
+
+- *$B_v, B_q, B_k in RR^(D times D)$* are learnable weight matrices (assuming the projection preserves the input dimension $D$).
+- *$b_v, b_q, b_k in RR^(D times 1)$* are learnable bias vectors.
+- *$bold(1)^T in RR^(1 times N)$* is a row vector of ones. The outer product $b bold(1)^T$ *broadcasts* the bias vector across all $N$ columns so every token receives the same bias offset.
+
+=== Computing the Self-Attention Output
+
+Once $Q, K, V$ are computed, the self-attention layer outputs:
+
+$
+  "sa"[X] = V[X] dot "softmax" [(K[X]^T Q[X]) / sqrt(D_q)]
+  = V dot "softmax" [(K^T Q) / sqrt(D_q)]
+$
+
+How each operation works:
++ *Similarity Scores ($K^T Q$):* Computes all pairwise dot products between keys and queries, producing an $N times N$ matrix where entry $(i, j)$ measures how much token $j$ (query) attends to token $i$ (key).
++ *Column-wise Softmax ($"Softmax"[dot]$):* Applied *independently to each column* $j$ of $K^T Q$. This converts raw similarity scores into non-negative attention weights that sum to $1$ for every query token.
++ *Weighted Aggregation ($V dot A$):* Multiplies $V$ ($D times N$) by the attention matrix $A = "Softmax"[K^T Q]$ ($N times N$). Each column $j$ of the output is a convex combination of all value vectors, weighted by how relevant each token is to token $j$.
+
+#align(center,
+  table(
+    columns: (auto, auto, auto),
+    inset: 7pt,
+    align: (left, center, left),
+    fill: (_, y) => if y == 0 { palettes.light.def.transparentize(86%)},
+    stroke: none,
+    table.hline(stroke: 1pt + palettes.light.def),
+    [*Tensor / Term*], [*Shape*], [*Meaning*],
+    table.hline(stroke: 1pt + palettes.light.def),
+    [$X$], [$D times N$], [Input sequence ($N$ column vectors)],
+    [$Q, K, V$], [$D times N$], [Projected queries, keys, and values],
+    [$K^T Q$], [$N times N$], [Pairwise key–query similarity scores],
+    [$A = "Softmax"[K^T Q]$], [$N times N$], [Column-normalized attention weights],
+    [$"sa"[X] = V dot A$], [$D times N$], [Context-aware output embeddings],
+    table.hline(stroke: 1pt + palettes.light.def)
+  )
+)
+#note[
+  *Practical Note:* In standard Transformer architectures (e.g., _Attention Is All You Need_), the dot product $K^T Q$ is typically divided by $sqrt(D)$ before applying Softmax (_scaled dot-product attention_) to prevent large values from saturating the softmax gradients.
+]
+
+#align(center)[
+  #canvas(length: 0.9cm, {
+    import draw: *
+
+    // --- Palette colori ---
+    let bg-box      = rgb("#e1f2ef")
+    let border-box  = rgb("#68a69c")
+    let title-col   = rgb("#1f645b")
+    let ink         = rgb("#1f2933")
+    let grid-col    = rgb("#7b8794")
+    let dim-col     = rgb("#52606d")
+
+    let wire-style  = (stroke: 0.85pt + ink)
+    let arrow-style = (mark: (end: ">", fill: ink, scale: 0.6), stroke: 0.85pt + ink)
+
+    // --- Funzione matrice ---
+    // Disegna la griglia centrata in (cx, cy) e restituisce i suoi limiti
+    let draw-matrix(
+      name, cx, cy, rows, cols,
+      cell: 0.23,
+      row-label: "",
+      col-label: "",
+      caption: none,
+    ) = {
+      let w = cols * cell
+      let h = rows * cell
+      let x0 = cx - w / 2
+      let y0 = cy - h / 2
+
+      // Fondo bianco + ombra leggerissima per dare profondità
+      rect(
+        (x0 + 0.05, y0 - 0.05), (x0 + w + 0.05, y0 + h - 0.05),
+        fill: rgb(0, 0, 0, 12), stroke: none
+      )
+      rect((x0, y0), (x0 + w, y0 + h), fill: white, stroke: none)
+
+      // Griglia interna sottile
+      for r in range(1, rows) {
+        line((x0, y0 + r * cell), (x0 + w, y0 + r * cell), stroke: 0.45pt + grid-col)
+      }
+      for c in range(1, cols) {
+        line((x0 + c * cell, y0), (x0 + c * cell, y0 + h), stroke: 0.45pt + grid-col)
+      }
+
+      // Bordo esterno netto
+      rect((x0, y0), (x0 + w, y0 + h), fill: none, stroke: 0.75pt + ink)
+
+      // Etichette dimensioni (D a sinistra, N in alto)
+      if row-label != "" {
+        content((x0 - 0.16, cy), anchor: "east", text(size: 8.5pt, fill: dim-col)[#row-label])
+      }
+      if col-label != "" {
+        content((cx, y0 + h + 0.14), anchor: "south", text(size: 8.5pt, fill: dim-col)[#col-label])
+      }
+
+      // Didascalia sotto la matrice
+      if caption != none {
+        content(
+          (cx, y0 - 0.18),
+          anchor: "north",
+          align(center)[#set par(leading: 0.45em); #text(size: 8.5pt, fill: ink)[#caption]]
+        )
+      }
+
+      // Ancore esatte sui bordi
+      anchor(name + "-L", (x0, cy))
+      anchor(name + "-R", (x0 + w, cy))
+    }
+
+    // --- Coordinate principali (layout simmetrico) ---
+    let cell = 0.23
+    let x-in  = 0.75
+    let x-qkv = 4.60
+    let x-att = 8.90
+    let x-out = 13.30
+
+    let lift  =  0.70
+    let y-q   =  3.05 + lift
+    let y-k   =  0.00 + lift
+    let y-v   = -3.05 + lift
+    let y-att =  1.525 + lift // esattamente a metà tra Q e K
+
+    // Distanza da centro matrice al bordo sinistro/destro
+    let hw-5 = (5 * cell) / 2  // 0.575
+
+    // --- Contenitore "Self-attention" ---
+    rect(
+      (2.25, -4.65), (11.20, 5.95),
+      radius: 0.45,
+      fill: bg-box,
+      stroke: 1pt + border-box
+    )
+    content(
+      (8, 5.5),
+      anchor: "east",
+      text(size: 11pt, weight: "bold", fill: title-col)[Self-attention]
+    )
+
+    // --- 1. Input X ---
+    draw-matrix(
+      "X", x-in, y-k, 8, 5, cell: cell,
+      row-label: $D$, col-label: $N$,
+      caption: [*Input*, $bold(X)$]
+    )
+
+    // --- 2. Queries Q ---
+    draw-matrix(
+      "Q", x-qkv, y-q, 8, 5, cell: cell,
+      row-label: $D$, col-label: $N$,
+      caption: [*Queries*\ $bold(Q) = bold(b)_q bold(1)^T + bold(B)_q bold(X)$]
+    )
+
+    // --- 3. Keys K ---
+    draw-matrix(
+      "K", x-qkv, y-k, 8, 5, cell: cell,
+      row-label: $D$, col-label: $N$,
+      caption: [*Keys*\ $bold(K) = bold(b)_k bold(1)^T + bold(B)_k bold(X)$]
+    )
+
+    // --- 4. Values V ---
+    draw-matrix(
+      "V", x-qkv, y-v, 8, 5, cell: cell,
+      row-label: $D$, col-label: $N$,
+      caption: [*Values*\ $bold(V) = bold(b)_v bold(1)^T + bold(B)_v bold(X)$]
+    )
+
+    // --- 5. Attention Matrix ---
+    draw-matrix(
+      "A", x-att, y-att, 5, 5, cell: cell,
+      row-label: $N$, col-label: $N$,
+      caption: [*Attention*\ $"Softmax"[bold(K)^T bold(Q)]$]
+    )
+
+    // --- 6. Output ---
+    draw-matrix(
+      "O", x-out, y-k, 8, 5, cell: cell,
+      row-label: $D$, col-label: $N$,
+      caption: [*Output*\ $bold(V) dot "Softmax"[bold(K)^T bold(Q)]$]
+    )
+
+    // --- Collegamenti e frecce ortogonali ---
+
+    // Input X -> biforcazione verso Q, K, V
+    let x-split = 2.85
+    let target-qkv = x-qkv - hw-5 - 0.55 // si ferma prima dell'etichetta "D"
+
+    line("X-R", (x-split, y-k), ..wire-style)
+    line((x-split, y-q), (x-split, y-v), ..wire-style)
+    line((x-split, y-q), (target-qkv, y-q), ..arrow-style)
+    line((x-split, y-k), (target-qkv, y-k), ..arrow-style)
+    line((x-split, y-v), (target-qkv, y-v), ..arrow-style)
+
+    // Q e K -> Attention Matrix
+    let x-merge-qk = 6.75
+    let target-att = x-att - hw-5 - 0.55
+
+    line("Q-R", (x-merge-qk, y-q), ..wire-style)
+    line("K-R", (x-merge-qk, y-k), ..wire-style)
+    line((x-merge-qk, y-q), (x-merge-qk, y-k), ..wire-style)
+    line((x-merge-qk, y-att), (target-att, y-att), ..arrow-style)
+
+    // Attention e V -> Output
+    let x-merge-out = 10.65
+    let target-out = x-out - hw-5 - 0.55
+
+    line("A-R", (x-merge-out, y-att), ..wire-style)
+    line("V-R", (x-merge-out, y-v), ..wire-style)
+    line((x-merge-out, y-att), (x-merge-out, y-v), ..wire-style)
+    line((x-merge-out, y-k), (target-out, y-k), ..arrow-style)
+  })
+]
+
