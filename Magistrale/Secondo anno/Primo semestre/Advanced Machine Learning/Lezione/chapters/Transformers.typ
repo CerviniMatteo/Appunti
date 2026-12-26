@@ -680,12 +680,12 @@ Here, $D$ is the feature (embedding) dimension of each token and $N$ is the sequ
 To obtain the *Queries* ($Q$), *Keys* ($K$), and *Values* ($V$) for all tokens simultaneously, we apply three learned affine transformations:
 
 $
-  V[X] &= b_v bold(1)^T + B_v X \
-  Q[X] &= b_q bold(1)^T + B_q X \
-  K[X] &= b_k bold(1)^T + B_k X
+  V[X] &= b_v bold(1)^T + W_v X \
+  Q[X] &= b_q bold(1)^T + W_q X \
+  K[X] &= b_k bold(1)^T + W_k X
 $
 
-- *$B_v, B_q, B_k in RR^(D times D)$* are learnable weight matrices (assuming the projection preserves the input dimension $D$).
+- *$W_v, W_q, W_k in RR^(D times D)$* are learnable weight matrices (assuming the projection preserves the input dimension $D$).
 - *$b_v, b_q, b_k in RR^(D times 1)$* are learnable bias vectors.
 - *$bold(1)^T in RR^(1 times N)$* is a row vector of ones. The outer product $b bold(1)^T$ *broadcasts* the bias vector across all $N$ columns so every token receives the same bias offset.
 
@@ -897,3 +897,528 @@ How each operation works:
   })
 ]
 
+
+== Positional Encoding
+
+The self-attention mechanism is *permutation equivariant*: it compares every token with every other token, completely ignoring their order in the sentence. Without positional information, the model effectively treats a sentence as an unordered bag of words.
+
+#example[_"The woman ate the chicken"_ and _"The chicken ate the woman"_ contain the exact same words. Without positional encoding, self-attention would give them the exact same representation, even though their meanings are completely opposite.]
+
+To solve this, we must explicitly inject information about token order into the model. There are two main strategies:
+- *Absolute position embeddings* (marking *where* each word sits)
+- *Relative position embeddings* (marking *how far apart* two words are)
+
+=== Absolute Position Embeddings
+
+Absolute positional encoding works like putting a unique timestamp or seat number on every position in the sentence. Before the tokens enter self-attention, each word's semantic representation (what the word *means*) is combined with a positional representation (where the word *is*—first, second, third, etc.).
+
+As a result, the model receives a single representation that carries both meaning and location. Even if the exact same word appears twice in a sentence (e.g., _"The"_ at position 0 and _"the"_ at position 3), the model can now tell them apart because they carry different position tags.
+
+There are two ways to create these position tags:
+
+- *Sinusoidal (fixed):* Introduced in the original Transformer (Vaswani et al., 2017), it generates a unique wave-like pattern for each position using repeating signals at different speeds—some change rapidly from one word to the next to capture fine-grained order, while others change slowly to capture broad position across long texts. Because this pattern is fixed in advance, the model doesn't have to learn it and can even assign meaningful tags to sentences longer than anything it saw during training.
+
+  For position $"pos"$ and dimension pair index $m$:
+
+  $
+    "PE"_("pos", 2m) = sin(frac("pos", 10000^((2m)/d))), quad
+    "PE"_("pos", 2m+1) = cos(frac("pos", 10000^((2m)/d)))
+  $
+
+  The frequency decreases across dimensions:
+  - Low dimensions ($m$ small) oscillate *fast*, capturing local differences between adjacent positions.
+  - High dimensions ($m$ large) oscillate *slowly*, capturing global position across the sequence.
+
+- *Learned:* Instead of using a fixed rule, the model treats each position tag as something to discover during training, just like word meanings. This allows the model to tailor position cues specifically to the patterns of the data it is trained on. The downside is that it uses extra memory/parameters and only works up to the maximum sentence length the model was trained on.
+
+  Each position $i$ has a trainable vector $p_i in RR^d$, stacked into the matrix:
+
+  $
+    P = [p_0; p_1; dots; p_(n-1)]
+  $
+
+where all $p_i$ are learned via backpropagation
+
+#figure(
+  canvas({
+    import draw: *
+
+    let n = 4
+    let w = 1.6
+    let gap = 0.28
+    let tokens = ("The", "woman", "ate", "it")
+
+    // Left labels
+    content((-0.3, 3.32), anchor: "east", [*Input word*])
+    content((-0.3, 2.52), anchor: "east", [*Meaning*])
+    content((-0.3, 1.47), anchor: "east", [*Position tag*])
+    content((-0.3, 0.42), anchor: "east", [*Combined*])
+
+    for i in range(n) {
+      let x = i * (w + gap)
+      let cx = x + w / 2
+
+      // Raw token label
+      content((cx, 3.32), text(style: "italic", fill: rgb("#444444"))[#tokens.at(i)])
+
+      // Meaning box
+      rect((x, 2.25), (x + w, 2.8),
+        fill: rgb("#EFE6DD"),
+        stroke: (paint: rgb("#7A4E9D"), thickness: 0.9pt),
+        radius: 3pt)
+      content((cx, 2.52), text(size: 8.5pt)[Meaning])
+
+      // Plus symbol
+      content((cx, 2.0), text(weight: "bold", fill: rgb("#555555"))[$+$])
+
+      // Position tag box
+      rect((x, 1.2), (x + w, 1.75),
+        fill: rgb("#C9B6E4"),
+        stroke: (paint: rgb("#7A4E9D"), thickness: 0.9pt),
+        radius: 3pt)
+      content((cx, 1.47), text(size: 8.5pt)[Pos #i])
+
+      // Arrow down
+      line((cx, 1.15), (cx, 0.78), mark: (end: ">"), stroke: 0.8pt + rgb("#1B4332"))
+
+      // Combined box
+      rect((x, 0.15), (x + w, 0.7),
+        fill: rgb("#D8E9DF"),
+        stroke: (paint: rgb("#1B4332"), thickness: 0.9pt),
+        radius: 3pt)
+      content((cx, 0.42), text(size: 8pt)[#tokens.at(i) (at #i)])
+    }
+
+    // Right annotation
+    rect((7.55, 0.5), (10.5, 3.5),
+      fill: rgb("#F8F8F8"),
+      stroke: (paint: rgb("#CCCCCC"), thickness: 0.7pt, dash: "dashed"),
+      radius: 4pt)
+    content((9, 1.98), align(center)[
+      #text(size: 8.5pt)[
+        *What it does:*\
+        Stamps each word\
+        with its exact seat\
+        number *once*,\
+        before self-attention\
+        begins.
+      ]
+    ])
+  }),
+  caption: [Absolute positional encoding: each word's meaning is combined with a tag representing its exact index in the sentence before the model compares words.]
+)
+
+=== Relative Position Embeddings
+
+In language, knowing *how far apart* two words are is often much more useful than knowing their exact position from the start of the sentence. 
+
+#example[Whether a noun sits right next to the verb that describes it matters the same whether the phrase appears at the beginning of a sentence or near the end.
+]
+Relative position embeddings shift the focus from absolute location to *pairwise distance* between words. Instead of stamping each word with a fixed seat number before attention starts, the model injects distance information directly *inside* the attention step when comparing a word with another word.
+
+To keep things practical on very long texts, distances beyond a certain limit are usually grouped together (capping how far apart two words are treated as being).
+
+- *Relative attention bias:* The simplest version nudges the attention score up or down depending on how many steps apart two words are.
+- *Full relative representations (Shaw et al., 2018):* A richer version lets the distance directly influence both *which words get attended to* and *what information is pulled from them*.
+
+This makes relative encodings especially strong at capturing local grammar, recognizing the same phrase patterns anywhere in a text, and handling sequences of varying lengths.
+
+
+#figure(
+  canvas({
+    import draw: *
+    let n = 4
+    let cell = 1.3
+    let tokens = ("The", "woman", "ate", "it")
+
+    // Axis titles
+    content((2.3, 5.9), [*Word being attended to (Key)*])
+    content((-1.45, 2.3), angle: 90deg, [*Current word (Query)*])
+
+    for i in range(n) {
+      let y = (n - i - 0.5) * cell
+      let x = (i + 0.5) * cell
+      content((-0.65, y), align(right)[#text(size: 8.5pt)[#tokens.at(i)]])
+      content((x, n * cell + 0.3), text(size: 8.5pt)[#tokens.at(i)])
+    }
+
+    for i in range(n) {
+      for j in range(n) {
+        let d = j - i
+        let shade = if d == 0 { rgb("#C9B6E4") }
+          else if d > 0 { rgb("#D8E9DF") }
+          else { rgb("#EFE6DD") }
+        let label = if d == 0 { "self" }
+          else if d > 0 { "+" + str(d) + " ahead" }
+          else { str(d) + " back" }
+
+        rect((j * cell, (n - i - 1) * cell),
+          ((j + 1) * cell, (n - i) * cell),
+          fill: shade,
+          stroke: (paint: rgb("#777777"), thickness: 0.7pt))
+        content(((j + 0.5) * cell, (n - i - 0.5) * cell), text(size: 8pt)[*#label*])
+      }
+    }
+
+    // Legend
+    let lx = 5.85
+    content((lx + 1, 3.7), [*Direction*])
+    rect((lx, 3.0), (lx + 0.4, 3.35), fill: rgb("#C9B6E4"), stroke: 0.6pt)
+    content((lx + 0.55, 3.17), anchor: "west", text(size: 8.5pt)[Same word])
+    rect((lx, 2.45), (lx + 0.4, 2.8), fill: rgb("#D8E9DF"), stroke: 0.6pt)
+    content((lx + 0.55, 2.62), anchor: "west", text(size: 8.5pt)[Following word])
+    rect((lx, 1.9), (lx + 0.4, 2.25), fill: rgb("#EFE6DD"), stroke: 0.6pt)
+    content((lx + 0.55, 2.07), anchor: "west", text(size: 8.5pt)[Preceding word])
+    content((lx + 1.5, 0.95), align(left)[
+      #text(size: 8pt, fill: rgb("#555555"))[
+        Every diagonal shares\
+        the exact same distance,\
+        so relationships work the\
+        same anywhere in the text.
+      ]
+    ])
+  }),
+  caption: [Relative distance matrix: each cell shows how many words ahead or behind another word is relative to the current word.]
+)
+
+== Scaled Dot-Product Self-Attention
+
+As the query/key dimension $D_q$ grows, the variance of the dot product $q dot k$ scales proportionally to $D_q$. Large scores push Softmax into flat, saturated regions where *gradients nearly vanish*, stalling training.
+
+To keep score variance around $1$ (assuming unit-variance inputs), the dot products are divided by $sqrt(D_q)$:
+
+$
+  "Sa"[X] = V dot "Softmax"(frac(K^T Q, sqrt(D_q)))
+$
+
+#figure(
+  canvas(length: 1cm, {
+    import draw: *
+
+    // --- Panel 1: Raw vs Scaled Scores ---
+    content((2.1, 3.65), [*1. Dot-product scores ($D_q = 4$)*])
+    content((2.1, 3.2), text(size: 7.5pt, fill: rgb("#555555"))[Raw inputs: $q dot k_1 = 4.0$, $q dot k_2 = 0.0$])
+
+    // Grid & axes
+    for y in (0.5, 1.0, 1.5, 2.0, 2.5) {
+      line((0, y), (4.2, y), stroke: (paint: rgb("#E5E5E5"), thickness: 0.5pt, dash: "dotted"))
+    }
+    line((0, 0), (4.2, 0), stroke: 0.9pt + rgb("#333333"))
+    line((0, 0), (0, 2.75), stroke: 0.9pt + rgb("#333333"))
+
+    // Y-axis ticks
+    for (val, label) in ((0.0, "0"), (1.25, "2"), (2.5, "4")) {
+      line((-0.1, val), (0, val), stroke: 0.8pt)
+      content((-0.2, val), anchor: "east", text(size: 7.5pt)[#label])
+    }
+
+    // Unscaled group (k1=4 -> 2.5, k2=0 -> 0.06)
+    rect((0.4, 0), (1.05, 2.5), fill: rgb("#C9B6E4"), stroke: 0.8pt + rgb("#7A4E9D"), radius: (north: 2pt))
+    content((0.725, 2.7), text(size: 7.5pt, weight: "bold")[4.0])
+    content((0.725, 0.25), text(size: 7pt, fill: rgb("#3A1F5D"))[$k_1$])
+
+    rect((1.15, 0), (1.8, 0.06), fill: rgb("#C9B6E4"), stroke: 0.8pt + rgb("#7A4E9D"))
+    content((1.475, 0.25), text(size: 7.5pt)[0.0 ($k_2$)])
+    content((1.1, -0.35), text(size: 8pt, weight: "bold")[Unscaled])
+
+    // Scaled group (k1=2 -> 1.25, k2=0 -> 0.06)
+    rect((2.35, 0), (3.0, 1.25), fill: rgb("#D8E9DF"), stroke: 0.8pt + rgb("#40916C"), radius: (north: 2pt))
+    content((2.675, 1.45), text(size: 7.5pt, weight: "bold")[2.0])
+    content((2.675, 0.25), text(size: 7pt, fill: rgb("#1B4332"))[$k_1$])
+
+    rect((3.1, 0), (3.75, 0.06), fill: rgb("#D8E9DF"), stroke: 0.8pt + rgb("#40916C"))
+    content((3.425, 0.25), text(size: 7.5pt)[0.0 ($k_2$)])
+    content((3.05, -0.35), text(size: 8pt, weight: "bold")[Scaled ($÷ 2$)])
+
+    // --- Connector Arrow ---
+    line((4.45, 1.35), (5.35, 1.35), mark: (end: ">"), stroke: 1.1pt + rgb("#555555"))
+    content((4.9, 1.65), text(size: 7.5pt, weight: "bold")[Softmax])
+
+    // --- Panel 2: Attention Weights ---
+    content((7.8, 3.65), [*2. Attention weights ($alpha_i$)*])
+    content((7.8, 3.2), text(size: 7.5pt, fill: rgb("#555555"))[Sum of weights = 100%])
+
+    let bar_x = 5.7
+    let max_w = 3.2
+
+    // Unscaled bars
+    content((bar_x, 2.55), anchor: "west", text(size: 8pt, weight: "bold", fill: rgb("#5A327A"))[Unscaled — saturated (winner takes all)])
+    rect((bar_x, 1.95), (bar_x + max_w * 0.982, 2.33), fill: rgb("#7A4E9D"), radius: 2pt)
+    content((bar_x + max_w * 0.982 + 0.15, 2.14), anchor: "west", text(size: 7.5pt, weight: "bold")[98.2% ($k_1$)])
+
+    rect((bar_x, 1.48), (bar_x + max_w * 0.018, 1.86), fill: rgb("#40916C"), radius: 1pt)
+    content((bar_x + max_w * 0.018 + 0.15, 1.67), anchor: "west", text(size: 7.5pt)[1.8% ($k_2$) — nearly ignored])
+
+    // Divider line
+    line((bar_x, 1.25), (bar_x + 4.3, 1.25), stroke: (paint: rgb("#E0E0E0"), thickness: 0.6pt))
+
+    // Scaled bars
+    content((bar_x, 0.95), anchor: "west", text(size: 8pt, weight: "bold", fill: rgb("#1B4332"))[Scaled — smoother distribution])
+    rect((bar_x, 0.35), (bar_x + max_w * 0.881, 0.73), fill: rgb("#7A4E9D"), radius: 2pt)
+    content((bar_x + max_w * 0.881 + 0.15, 0.54), anchor: "west", text(size: 7.5pt, weight: "bold")[88.1% ($k_1$)])
+
+    rect((bar_x, -0.12), (bar_x + max_w * 0.119, 0.26), fill: rgb("#40916C"), radius: 2pt)
+    content((bar_x + max_w * 0.119 + 0.15, 0.07), anchor: "west", text(size: 7.5pt)[11.9% ($k_2$) — contributes])
+
+    // --- Panel 3: Gradient Impact ---
+    rect((10.85, -0.25), (14.1, 2.85),
+      fill: rgb("#F8F9FA"),
+      stroke: (paint: rgb("#B0BEC5"), thickness: 0.8pt, dash: "dashed"),
+      radius: 4pt)
+    content((12.475, 3.65), [*3. Training signal*])
+    content((12.475, 3.2), text(size: 7.5pt, fill: rgb("#555555"))[Softmax gradient $p_1(1 - p_1)$])
+
+    // Mini gradient bar comparison
+    content((11.15, 2.35), anchor: "west", text(size: 7.5pt)[*Unscaled:* `0.018`])
+    rect((11.15, 1.9), (11.15 + 0.43, 2.18), fill: rgb("#7A4E9D"), radius: 1pt)
+
+    content((11.15, 1.45), anchor: "west", text(size: 7.5pt)[*Scaled:* `0.105`])
+    rect((11.15, 1.0), (11.15 + 2.5, 1.28), fill: rgb("#40916C"), radius: 1pt)
+
+    line((11.15, 0.72), (13.8, 0.72), stroke: 0.5pt + rgb("#CCCCCC"))
+    content((12.475, 0.25), align(center)[
+      #text(size: 8pt, fill: rgb("#1B4332"))[
+        *~6× stronger gradient*\
+        #text(size: 7pt, fill: rgb("#444444"))[avoids vanishing updates]
+      ]
+    ])
+  }),
+  caption: [Effect of scaling for $D_q = 4$ with raw scores $(4, 0)$. Dividing by $sqrt(D_q) = 2$ keeps Softmax out of saturation, allows secondary tokens ($k_2$) to contribute, and preserves a ~6× stronger gradient during backpropagation.]
+)
+
+#note[*Key takeaways*:
+- *Prevents Softmax saturation:* Keeps attention scores in a well-behaved range regardless of $D_q$.
+- *Stabilizes training:* Larger gradients flow through Softmax back into $W^Q$ and $W^K$.
+- *Zero overhead:* Adds no trainable parameters and only a negligible $O(n^2)$ scaling step on top of the $O(n^2 D_q)$ matrix multiplication.
+]
+
+== Multi-Head Self-Attention
+
+In practice, multiple self-attention mechanisms are applied *in parallel*; this is known as *multi-head self-attention*. 
+
+Given $H$ heads, we compute $H$ distinct sets of values, keys, and queries:
+
+$
+  V_h [X] &= b_(v h) bold(1)^T + W_(v h) X \
+  Q_h [X] &= b_(q h) bold(1)^T + W_(q h) X \
+  K_h [X] &= b_(k h) bold(1)^T + W_(k h) X
+$
+
+The $h$-th self-attention mechanism (*head*) is then written as:
+
+$
+  "Sa"_h [X] = V_h dot "Softmax"[frac(K_h^T Q_h, sqrt(D_q))]
+$
+
+Each head has its own learnable parameters ($W_(v h), W_(q h), W_(k h)$ and $b_(v h), b_(q h), b_(k h)$). Typically, if the input dimension is $D$ and there are $H$ heads, the dimension of $V_h, Q_h, K_h$ is set to *$D slash H$* for efficient implementation.
+
+=== Combining the Heads
+
+The outputs of all $H$ heads are vertically concatenated and combined using a final linear transformation $W_c$:
+
+$
+  "MhSa"[X] = W_c [ "Sa"_1 [X]^T, "Sa"_2 [X]^T, dots, "Sa"_H [X]^T ]
+$
+
+Using multiple heads appears to be essential for Transformers to perform well, likely because it allows the model to attend to different representation subspaces simultaneously and makes the network more robust to poor initializations.
+
+#align(center)[
+  #canvas(length: 0.9cm, {
+    import draw: *
+
+    // --- Palette colori ---
+    let head1-bg     = rgb("#dff2ef")
+    let head1-border = rgb("#62a89d")
+    let head1-title  = rgb("#1c645b")
+
+    let head2-bg     = rgb("#f0dfd5")
+    let head2-border = rgb("#c98867")
+    let head2-title  = rgb("#8a4626")
+
+    let ink          = rgb("#1f2933")
+    let grid-col     = rgb("#7b8794")
+    let dim-col      = rgb("#52606d")
+
+    let wire-style   = (stroke: 0.8pt + ink)
+    let arrow-style  = (mark: (end: ">", fill: ink, scale: 0.55), stroke: 0.8pt + ink)
+
+    // --- Funzione matrice ---
+    let draw-matrix(
+      name, cx, cy, rows, cols,
+      cell: 0.21,
+      row-label: "",
+      col-label: "",
+      caption: none,
+      fill-color: white,
+      split-at: none,
+      split-color: none,
+    ) = {
+      let w = cols * cell
+      let h = rows * cell
+      let x0 = cx - w / 2
+      let y0 = cy - h / 2
+
+      // Ombra leggera
+      rect(
+        (x0 + 0.04, y0 - 0.04), (x0 + w + 0.04, y0 + h - 0.04),
+        fill: rgb(0, 0, 0, 12), stroke: none
+      )
+      // Sfondo base
+      rect((x0, y0), (x0 + w, y0 + h), fill: fill-color, stroke: none)
+
+      // Eventuale riempimento bicolore per la matrice concatenata finale
+      if split-at != none and split-color != none {
+        rect((x0, y0 + split-at * cell), (x0 + w, y0 + h), fill: split-color.at(0), stroke: none)
+        rect((x0, y0), (x0 + w, y0 + split-at * cell), fill: split-color.at(1), stroke: none)
+      }
+
+      // Griglia interna
+      for r in range(1, rows) {
+        line((x0, y0 + r * cell), (x0 + w, y0 + r * cell), stroke: 0.4pt + grid-col)
+      }
+      for c in range(1, cols) {
+        line((x0 + c * cell, y0), (x0 + c * cell, y0 + h), stroke: 0.4pt + grid-col)
+      }
+
+      // Bordo esterno netto
+      rect((x0, y0), (x0 + w, y0 + h), fill: none, stroke: 0.7pt + ink)
+
+      // Etichette dimensioni
+      if row-label != "" {
+        content((x0 - 0.14, cy), anchor: "east", text(size: 7.2pt, fill: dim-col)[#row-label])
+      }
+      if col-label != "" {
+        content((cx, y0 + h + 0.10), anchor: "south", text(size: 7.2pt, fill: dim-col)[#col-label])
+      }
+
+      // Didascalia sotto
+      if caption != none {
+        content(
+          (cx, y0 - 0.14),
+          anchor: "north",
+          align(center)[#set par(leading: 0.4em); #text(size: 7.8pt, fill: ink)[#caption]]
+        )
+      }
+
+      anchor(name + "-L", (x0, cy))
+      anchor(name + "-R", (x0 + w, cy))
+    }
+
+    // --- Helper per disegnare una singola Head ---
+    let draw-head(prefix, y-center, bg, border, title-col, title-text, out-label) = {
+      let y-q   = y-center + 1.95
+      let y-k   = y-center + 0.00
+      let y-v   = y-center - 1.95
+      let y-att = y-center + 0.975
+
+      // Box della Head
+      rect(
+        (2.45, y-center - 3.10), (12.15, y-center + 3.15),
+        radius: 0.35,
+        fill: bg,
+        stroke: 0.9pt + border
+      )
+      content(
+        (11.85, y-center + 2.82),
+        anchor: "east",
+        text(size: 9.5pt, weight: "bold", fill: title-col)[#title-text]
+      )
+
+      let cell = 0.21
+      let hw   = (5 * cell) / 2 // 0.525
+      let x-qkv = 4.40
+      let x-att = 7.45
+      let x-out = 10.75
+
+      draw-matrix(prefix + "Q", x-qkv, y-q, 4, 5, cell: cell, row-label: $D slash H$, col-label: $N$, caption: [Queries])
+      draw-matrix(prefix + "K", x-qkv, y-k, 4, 5, cell: cell, row-label: $D slash H$, col-label: $N$, caption: [Keys])
+      draw-matrix(prefix + "V", x-qkv, y-v, 4, 5, cell: cell, row-label: $D slash H$, col-label: $N$, caption: [Values])
+      draw-matrix(prefix + "A", x-att, y-att, 5, 5, cell: cell, row-label: $N$, col-label: $N$, caption: [Attention])
+      draw-matrix(prefix + "O", x-out, y-k, 4, 5, cell: cell, row-label: $D slash H$, col-label: $N$, caption: out-label)
+
+      // Biforcazione interna -> Q, K, V
+      let x-in-split = 2.70
+      let target-qkv = x-qkv - hw - 0.85
+      line((x-in-split, y-q), (x-in-split, y-v), ..wire-style)
+      line((x-in-split, y-q), (target-qkv, y-q), ..arrow-style)
+      line((x-in-split, y-k), (target-qkv, y-k), ..arrow-style)
+      line((x-in-split, y-v), (target-qkv, y-v), ..arrow-style)
+
+      // Q e K -> Attention
+      let x-qk = 5.70
+      let target-att = x-att - hw - 0.45
+      line(prefix + "Q-R", (x-qk, y-q), ..wire-style)
+      line(prefix + "K-R", (x-qk, y-k), ..wire-style)
+      line((x-qk, y-q), (x-qk, y-k), ..wire-style)
+      line((x-qk, y-att), (target-att, y-att), ..arrow-style)
+
+      // Attention e V -> Head Output
+      let x-av = 8.9
+      let target-ho = x-out - hw - 0.9
+      line(prefix + "A-R", (x-av, y-att), ..wire-style)
+      line(prefix + "V-R", (x-av, y-v), ..wire-style)
+      line((x-av, y-att), (x-av, y-v), ..wire-style)
+      line((x-av, y-k), (target-ho, y-k), ..arrow-style)
+
+      anchor(prefix + "-in",  (x-in-split, y-k))
+      anchor(prefix + "-out", (x-out + hw, y-k))
+    }
+
+    // --- Disegno delle due Head ---
+    draw-head("H1",  3.55, head1-bg, head1-border, head1-title, "Head 1", [Head 1 Output,\ $bold("Sa")_1[bold(X)]$])
+    draw-head("H2", -3.55, head2-bg, head2-border, head2-title, "Head 2", [Head 2 Output,\ $bold("Sa")_2[bold(X)]$])
+
+    // --- Input X (esterno a sinistra) ---
+    draw-matrix(
+      "X", 0.65, 0.0, 8, 5, cell: 0.21,
+      row-label: $D$, col-label: $N$,
+      caption: [*Input*, $bold(X)$]
+    )
+
+    // --- Output finale concatenato (esterno a destra) ---
+    draw-matrix(
+      "OUT", 14.55, 0.0, 8, 5, cell: 0.21,
+      row-label: $D$, col-label: $N$,
+      split-at: 4, split-color: (head1-bg, head2-bg),
+      caption: [Concatenate\ and transform,\ $bold(W)_c [bold("Sa")_1[bold(X)]; bold("Sa")_2[bold(X)]]$]
+    )
+
+    // --- Connessioni esterne ---
+    // Da Input X alle due Head
+    let x-ext-split = 1.90
+    line("X-R", (x-ext-split, 0.0), ..wire-style)
+    line((x-ext-split, 3.55), (x-ext-split, -3.55), ..wire-style)
+    line((x-ext-split, 3.55), "H1-in", ..wire-style)
+    line((x-ext-split, -3.55), "H2-in", ..wire-style)
+
+    // Dalle due Head all'Output finale
+    let x-ext-merge = 12.75
+    line("H1-out", (x-ext-merge, 3.55), ..wire-style)
+    line("H2-out", (x-ext-merge, -3.55), ..wire-style)
+    line((x-ext-merge, 3.55), (x-ext-merge, -3.55), ..wire-style)
+    line((x-ext-merge, 0.0), (13.65, 0.0), ..arrow-style)
+  })
+]
+
+=== The mean of the Final Linear Combination 
+
+During Multi-Head Attention, each head operates *independently* in its own subspace, capturing a different aspect of the sequence (e.g., syntax, coreference, or local context). Concatenating their outputs simply places these separate views side by side without letting them interact.
+
+The final linear projection ($W_c$) solves this by:
+- *Fusing the perspectives:* It mixes and weights the information from all heads into a single unified representation, as if they had been learned jointly.
+- *Matching dimensions:* It projects the concatenated vector back to the original embedding size ($d_"model"$), ready for the next layer.
+
+=== Learned and Dynamic Merging of Attention Heads
+
+In standard Multi-Head Attention, the final projection matrix $W_c$ is *learned* during training, but it remains *static*: it combines the heads in the exact same way for every input.
+
+To make the merging process richer or adaptive (similar in spirit to how architectures like WhisperAT learn weighted combinations across layers), several variants exist:
+
+- *Talking-Heads Attention (Shazeer et al., 2020):* Introduces learned linear projections that mix the attention scores across heads both *before* and *after* the Softmax. This lets the heads interact throughout the attention step rather than staying independent until the end.
+
+- *Gated Multi-Head Attention:* Learns an input-dependent gate $g_i$ for each head (often via a sigmoid) that dynamically scales how much each head contributes before applying $W_c$:
+  $
+    "Output" = W_c dot "Concat"(g_1 dot "head"_1, dots, g_h dot "head"_h)
+  $
+
+- *Mixture-of-Heads (MoH):* Inspired by Mixture-of-Experts, a learned router selects and weights only a subset of heads for each token, dynamically deciding which perspectives matter most for that specific input.
