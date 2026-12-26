@@ -1622,10 +1622,10 @@ In practice, models use *sub-word tokenizers* such as *Byte Pair Encoding (BPE)*
 
 Each token in the vocabulary $cal(V)$ is mapped to a fixed learned vector of size $D$ (the same token always maps to the same embedding):
 - The $N$ input tokens are represented as a matrix $T in RR^(|cal(V)| times N)$, where each column is a one-hot vector for one token.
-- The vocabulary embeddings are stored in a learned matrix $Omega_e in RR^(D times |cal(V)|)$.
+- The vocabulary embeddings are stored in a learned matrix $W_e in RR^(D times |cal(V)|)$.
 - The input embedding matrix is computed as:
   $
-    X = Omega_e T
+    X = W_e T
   $
 
 With typical values such as $D = 1024$ and $|cal(V)| = 30,000$, the embedding layer alone already contains a very large number of trainable parameters.
@@ -1795,28 +1795,30 @@ A masked input sentence is passed through the embedding layer and then through t
 #note[BERT stands for Bidirectional Encoder Representations from Transformers. It is bidirectional because the self-attention mechanism allows each token to attend to all other tokens in the input sequence, regardless of their position.]
 === Decoder Model Example: GPT-3
 
-While structurally very similar to an encoder, a *decoder* has a different goal: generating the next token in a sequence.
-
-*GPT-3* constructs an *autoregressive* generative language model that factors the joint probability of $N$ tokens into a product of conditionals:
+While structurally very similar to an encoder, a *decoder* has a different goal: generating the next token in a sequence. *GPT-3* is an *autoregressive* generative language model that factors the joint probability of $N$ observed tokens into a product of conditional probabilities:
 
 $
   Pr(t_1, t_2, dots, t_N) = Pr(t_1) product_(n=2)^N Pr(t_n mid(|) t_1, dots, t_(n-1))
 $
 
-To generate text, we start with a prompt (or a special `<start>` token), compute the probability distribution over possible next tokens, pick the most likely token or sample from the distribution, append it to the input, and repeat.
+Because it defines a probability distribution over text sequences, it can be used to generate new text:
+1. We start with an initial prompt (or a special `<start>` token) and pass it into the network.
+2. The decoder outputs a probability distribution over the next possible token.
+3. We either pick the most likely token or sample from this distribution.
+4. The extended sequence is fed back into the decoder to predict the next token, repeating the process to generate long passages.
 
 *Specifications:*
-- *Context length:* 2,048 tokens (batch size: 3.2 million tokens)
+- *Context length:* 2,048 tokens (batch size: 3.2 million tokens processed in parallel)
 - *Embedding size:* $D = 12,288$
-- *Depth:* 96 Transformer layers (some using sparse attention)
-- *Attention heads:* 96 heads per layer ($d_k = d_q = d_v = 128$)
+- *Depth:* 96 Transformer layers (some implementing sparse attention)
+- *Attention heads:* 96 heads per layer ($d_q = d_k = d_v = 128$)
 - *Training & size:* Trained on 300 billion tokens; *175 billion parameters*
 
 #figure(
   canvas(length: 1cm, {
     import draw: *
 
-    // --- 0. Decoder Layer Container (disegnato per primo così non copre le frecce) ---
+    // --- 0. Decoder Layer Container ---
     rect((2.3, 0.15), (10.6, 3.85),
       fill: rgb("#F4F6F8"),
       stroke: (paint: rgb("#5C7A91"), thickness: 0.9pt),
@@ -1833,7 +1835,6 @@ To generate text, we start with a prompt (or a special `<start>` token), compute
         stroke: (paint: rgb("#7A4E9D"), thickness: 0.7pt),
         radius: 3pt)
       content((0.75, ty.at(i)), text(size: 6.5pt)[#tokens.at(i)])
-      // Arrow directly into Masked Self-Attention
       line((1.5, ty.at(i)), (2.65, ty.at(i)), mark: (end: ">"), stroke: 0.7pt + rgb("#555555"))
     }
     content((0.75, 0.35), text(size: 6pt, fill: rgb("#555555"))[\+ Pos. Enc.])
@@ -1846,7 +1847,6 @@ To generate text, we start with a prompt (or a special `<start>` token), compute
     content((3.85, 2.9), text(size: 6.3pt, weight: "bold", fill: rgb("#9E4B2E"))[Masked (Causal)])
     content((3.85, 2.62), text(size: 6.3pt, weight: "bold", fill: rgb("#9E4B2E"))[Self-Attention])
 
-    // Causal connections ONLY (token i attends only to j <= i, where index 0 is top "It")
     let ny = (2.15, 1.55, 0.95)
     for i in range(3) {
       for j in range(3) {
@@ -1862,10 +1862,8 @@ To generate text, we start with a prompt (or a special `<start>` token), compute
     }
     content((3.85, 0.4), text(size: 5.8pt, fill: rgb("#555555"))[96 heads ($d_k = 128$)])
 
-    // Residual 1 junction dot + shortcut arc above attention
-    line((2.47, 2.85), (2.47, 3.32), stroke: 0.8pt + rgb("#5C7A91"))
-     line((2.47, 1.95), (2.47, 2.75), stroke: 0.8pt + rgb("#5C7A91"))
-     line((2.47, 1.05), (2.47, 1.85), stroke: 0.8pt + rgb("#5C7A91"))
+    // Residual 1 shortcut arc above attention
+    line((2.47, 1.0), (2.47, 3.32), stroke: 0.8pt + rgb("#5C7A91"))
     line((2.47, 3.32), (5.55, 3.32), stroke: 0.8pt + rgb("#5C7A91"))
     line((5.55, 3.32), (5.55, 2.06), mark: (end: ">"), stroke: 0.8pt + rgb("#5C7A91"))
 
@@ -1885,7 +1883,8 @@ To generate text, we start with a prompt (or a special `<start>` token), compute
     // LayerNorm 1 -> MLP
     line((6.55, 1.9), (7.0, 1.9), mark: (end: ">"), stroke: 0.7pt + rgb("#444444"))
 
-    // Residual 2 junction dot + shortcut arc above MLP
+    // Residual 2 shortcut arc above MLP
+    circle((6.75, 1.9), radius: 0.05, fill: rgb("#5C7A91"), stroke: none)
     line((6.75, 1.9), (6.75, 3.32), stroke: 0.65pt + rgb("#5C7A91"))
     line((6.75, 3.32), (9.4, 3.32), stroke: 0.65pt + rgb("#5C7A91"))
     line((9.4, 3.32), (9.4, 2.06), mark: (end: ">"), stroke: 0.65pt + rgb("#5C7A91"))
@@ -1911,15 +1910,9 @@ To generate text, we start with a prompt (or a special `<start>` token), compute
         line((7.95, hy), (8.6, oy), stroke: (paint: rgb("#7FA3BC"), thickness: 0.4pt))
       }
     }
-    for iy in in_y {
-      circle((7.3, iy), radius: 0.1, fill: rgb("#C8D8E4"), stroke: 0.5pt + rgb("#456173"))
-    }
-    for hy in hid_y {
-      circle((7.95, hy), radius: 0.1, fill: rgb("#89B0C9"), stroke: 0.5pt + rgb("#456173"))
-    }
-    for oy in out_y {
-      circle((8.6, oy), radius: 0.1, fill: rgb("#C8D8E4"), stroke: 0.5pt + rgb("#456173"))
-    }
+    for iy in in_y { circle((7.3, iy), radius: 0.1, fill: rgb("#C8D8E4"), stroke: 0.5pt + rgb("#456173")) }
+    for hy in hid_y { circle((7.95, hy), radius: 0.1, fill: rgb("#89B0C9"), stroke: 0.5pt + rgb("#456173")) }
+    for oy in out_y { circle((8.6, oy), radius: 0.1, fill: rgb("#C8D8E4"), stroke: 0.5pt + rgb("#456173")) }
     content((7.95, 0.4), text(size: 5.8pt, fill: rgb("#555555"))[$D = 12288$])
 
     // MLP -> Add 2
@@ -1955,7 +1948,6 @@ To generate text, we start with a prompt (or a special `<start>` token), compute
   caption: [High-level architecture of GPT-3 (Decoder): input tokens pass through 96 stacked layers using causal/masked self-attention (attending only to past and current tokens), residual connections, LayerNorm, and a token-wise MLP. The LM Head outputs the next token, which is appended back to the prompt.]
 )
 
-
 Structurally, a decoder layer (like in GPT-3) is nearly identical to an encoder layer (like in BERT): both stack Self-Attention, residual connections, LayerNorm, and a token-wise MLP. Inside the layer, the main difference is *causal masking*, which ensures each token only attends to itself and previous tokens.
 
 At the macro level, the red feedback arrow in GPT-3 represents an *autoregressive loop*, which can visually resemble a backward skip connection or backpropagation, though it does something completely different:
@@ -1965,142 +1957,428 @@ At the macro level, the red feedback arrow in GPT-3 represents an *autoregressiv
 === Encoder–Decoder Example: Machine Translation
 
 Sequence-to-sequence tasks like machine translation (e.g., English → Italian) require both an *Encoder* to understand the source sentence and a *Decoder* to generate the target sentence:
-- The *Encoder* processes the entire source sentence bidirectionally through Transformer layers to build output representations for every token.
-- During training, the *Decoder* receives the ground-truth target sentence and learns to predict the next token at each position. During inference, it generates the translation autoregressively, one token at a time.
+- The *Encoder* processes the entire source sentence bidirectionally through Transformer layers to build output representations $X_e$ for every token.
+- During training, the *Decoder* receives the ground-truth target sentence $X_d$ and learns to predict the next token at each position. During inference, it generates the translation autoregressively, one token at a time.
 - *Cross-attention (encoder–decoder attention):* In the decoder layers, an extra attention block lets the decoder consult the encoder's output at every step:
-  - *Queries ($Q$)* come from the *Decoder* (what the decoder is currently trying to translate).
-  - *Keys ($K$) and Values ($V$)* come from the *Encoder* (the full meaning of the source sentence).
-
-  Each translated word is therefore conditioned on both the previously generated output words and the entire source sentence.
+  - *Queries ($Q$)* come from the *Decoder* input $X_d$ (what the decoder is currently trying to translate).
+  - *Keys ($K$) and Values ($V$)* come from the *Encoder* output $X_e$ (the full meaning of the source sentence).
 
 #figure(
   canvas(length: 1cm, {
     import draw: *
 
-    // --- 1. Encoder Side (Source: English) ---
-    rect((0.0, 0.3), (4.6, 3.6),
-      fill: col-purple-pale,
-      stroke: (paint: col-purple, thickness: 0.9pt),
-      radius: 5pt)
-    content((2.3, 3.3), text(size: 7.5pt, weight: "bold", fill: col-purple)[ENCODER (Source: EN)])
+    // --- 1. Source Input (EN) ---
+    rect((0.0, 0.9), (1.75, 2.7),
+      fill: col-purple-pale, stroke: 0.8pt + col-purple, radius: 4pt)
+    content((0.875, 2.3), text(size: 6.8pt, weight: "bold", fill: col-purple)[Source (EN)])
+    content((0.875, 1.5), align(center)[#text(size: 6.2pt, style: "italic")["The cat\ sleeps"]])
+    line((1.75, 1.8), (2.25, 1.8), mark: (end: ">"), stroke: 0.9pt + col-purple)
 
-    // Input tokens EN
-    let en = ("The", "cat", "sleeps")
-    let ey = (2.5, 1.7, 0.9)
-    for i in range(3) {
-      rect((0.25, ey.at(i) - 0.25), (1.35, ey.at(i) + 0.25),
-        fill: white, stroke: 0.6pt + col-purple, radius: 2pt)
-      content((0.8, ey.at(i)), text(size: 6.5pt)[#en.at(i)])
-      line((1.35, ey.at(i)), (1.85, ey.at(i)), mark: (end: ">"), stroke: 0.6pt + col-purple)
-    }
+    // --- 2. Encoder Stack ---
+    rect((2.25, 0.65), (4.95, 2.95),
+      fill: col-purple, stroke: 0.9pt + col-purple, radius: 5pt)
+    content((3.6, 2.62), text(size: 7.2pt, weight: "bold", fill: white)[ENCODER])
+    rect((2.55, 0.95), (4.65, 2.25),
+      fill: white, stroke: none, radius: 3pt)
+    content((3.6, 1.6), align(center)[#text(size: 6.2pt, fill: col-purple)[*Bidirectional*\ Self-Attention\ + MLP + Norm]])
 
-    // Encoder layers block
-    rect((1.85, 0.65), (4.3, 2.8),
-      fill: col-purple, stroke: (paint: col-purple, thickness: 0.8pt), radius: 4pt)
-    content((3.075, 1.95), align(center)[#text(size: 7pt, weight: "bold", fill: white)[Bidirectional\ Self-Attention\ + MLP]])
-    content((3.075, 1.05), text(size: 6pt, fill: col-purple-pale)[Context vectors])
+    // --- Cross-Attention Bridge (K, V) ---
+    line((4.95, 1.8), (6.05, 1.8), mark: (end: ">"), stroke: 1.1pt + col-accent)
+    content((5.5, 2.15), text(size: 6.5pt, weight: "bold", fill: col-accent)[$K, V$])
+    content((5.5, 1.48), text(size: 5.3pt, fill: col-slate)[$X_e$])
 
-    // --- Cross-Attention Bridge (K, V from Encoder) ---
-    line((4.3, 1.95), (6.0, 1.95), mark: (end: ">"), stroke: (paint: col-accent, thickness: 1.1pt))
-    content((5.15, 2.25), text(size: 6.5pt, weight: "bold", fill: col-accent)[$K, V$])
-    content((5.15, 1.65), text(size: 5.5pt, fill: col-slate)[from source])
+    // --- 3. Decoder Stack ---
+    rect((6.05, 0.65), (10.55, 2.95),
+      fill: col-green, stroke: 0.9pt + col-dark, radius: 5pt)
+    content((8.3, 2.62), text(size: 7.2pt, weight: "bold", fill: white)[DECODER])
 
-    // --- 2. Decoder Side (Target: IT) ---
-    rect((5.7, 0.3), (12.6, 3.6),
-      fill: col-green-pale,
-      stroke: (paint: col-dark, thickness: 0.9pt),
-      radius: 5pt)
-    content((9.15, 3.3), text(size: 7.5pt, weight: "bold", fill: col-dark)[DECODER (Target: IT)])
+    rect((6.35, 0.95), (8.25, 2.25),
+      fill: col-accent, stroke: none, radius: 3pt)
+    content((7.3, 1.6), align(center)[#text(size: 6.2pt, weight: "bold", fill: white)[Cross-\ Attention\ ($Q, K, V$)]])
 
-    // Cross-Attention block
-    rect((6.0, 1.0), (8.2, 2.65),
-      fill: col-accent, stroke: (paint: col-accent, thickness: 0.8pt), radius: 4pt)
-    content((7.1, 2.05), align(center)[#text(size: 7pt, weight: "bold", fill: white)[Cross-\ Attention]])
-    content((7.1, 1.35), text(size: 6pt, fill: white)[$Q$ (dec) · $K, V$ (enc)])
+    line((8.25, 1.6), (8.55, 1.6), mark: (end: ">"), stroke: 0.8pt + white)
 
-    // Arrow to Masked SA + MLP
-    line((8.2, 1.82), (8.75, 1.82), mark: (end: ">"), stroke: 0.8pt + col-dark)
+    rect((8.55, 0.95), (10.25, 2.25),
+      fill: white, stroke: none, radius: 3pt)
+    content((9.4, 1.6), align(center)[#text(size: 6.2pt, fill: col-dark)[*Masked SA*\ + MLP\ + Softmax]])
 
-    // Decoder MLP / Masked SA
-    rect((8.75, 1.0), (10.55, 2.65),
-      fill: col-green, stroke: (paint: col-dark, thickness: 0.8pt), radius: 4pt)
-    content((9.65, 1.82), align(center)[#text(size: 6.8pt, weight: "bold", fill: white)[Masked SA\ + MLP\ + Softmax]])
+    // --- 4. Target Output (IT) ---
+    line((10.55, 1.8), (11.05, 1.8), mark: (end: ">"), stroke: 0.9pt + col-dark)
+    rect((11.05, 0.9), (12.8, 2.7),
+      fill: col-green-pale, stroke: 0.8pt + col-dark, radius: 4pt)
+    content((11.925, 2.3), text(size: 6.8pt, weight: "bold", fill: col-dark)[Target (IT)])
+    content((11.925, 1.5), align(center)[#text(size: 6.2pt, style: "italic")["Il gatto\ dorme"]])
 
-    // Output tokens IT
-    line((10.55, 1.82), (11.0, 1.82), mark: (end: ">"), stroke: 0.8pt + col-dark)
-    rect((11.0, 1.15), (12.35, 2.5),
-      fill: white, stroke: 0.8pt + col-dark, radius: 3pt)
-    content((11.675, 2.15), text(size: 6.5pt, weight: "bold", fill: col-dark)[Output])
-    content((11.675, 1.55), align(center)[#text(size: 6.3pt, style: "italic")[Il gatto\ dorme]])
-
-    // Query arrow (Q) coming from previously generated tokens
-    let loop_c = col-dark
-    line((11.675, 1.15), (11.675, 0.55), stroke: (paint: loop_c, thickness: 0.8pt, dash: "dashed"))
-    line((11.675, 0.55), (7.1, 0.55), stroke: (paint: loop_c, thickness: 0.8pt, dash: "dashed"))
-    line((7.1, 0.55), (7.1, 1.0), mark: (end: ">"), stroke: (paint: loop_c, thickness: 0.8pt, dash: "dashed"))
-    content((9.4, 0.75), text(size: 5.8pt, fill: col-dark)[*Autoregressive $Q$:* previously generated words])
+    // --- Autoregressive Feedback Loop (Q) ---
+    let loop_stroke = (paint: col-dark, thickness: 0.85pt, dash: "dashed")
+    line((11.925, 0.9), (11.925, 0.25), stroke: loop_stroke)
+    line((11.925, 0.25), (7.3, 0.25), stroke: loop_stroke)
+    line((7.3, 0.25), (7.3, 0.65), mark: (end: ">"), stroke: loop_stroke)
+    content((9.6, 0.0), text(size: 5.8pt, fill: col-dark)[*Autoregressive $Q$:* previous target tokens fed back])
   }),
-  caption: [Machine translation with an Encoder–Decoder Transformer. The encoder reads the source sentence once and provides Keys and Values ($K, V$) via cross-attention, while the decoder generates the target sentence token by token.]
+  caption: [High-level Encoder–Decoder architecture for machine translation: the encoder maps the source sentence to $X_e$ (providing $K, V$), while the decoder generates the target sentence token by token.]
+)
+
+#figure(
+  canvas(length: 1cm, {
+    import draw: *
+
+    // --- Modern Cross-Attention Zoom ---
+    rect((2.3, 0.35), (10.3, 3.65),
+      fill: col-gray-light, stroke: (paint: col-dark, thickness: 0.9pt), radius: 5pt)
+    content((6.3, 3.35), text(size: 7.2pt, weight: "bold", fill: col-dark)[Inside Cross-Attention (Decoder ↔ Encoder)])
+
+    // Decoder Input X_d
+    rect((0.0, 2.25), (1.85, 3.15), fill: col-green-pale, stroke: 0.8pt + col-dark, radius: 4pt)
+    content((0.925, 2.7), align(center)[#text(size: 6.3pt, weight: "bold", fill: col-dark)[$X_d$\ (Target Decoder)]])
+    line((1.85, 2.7), (2.75, 2.7), mark: (end: ">"), stroke: 0.85pt + col-dark)
+
+    // Encoder Output X_e
+    rect((0.0, 0.85), (1.85, 1.75), fill: col-purple-pale, stroke: 0.8pt + col-purple, radius: 4pt)
+    content((0.925, 1.3), align(center)[#text(size: 6.3pt, weight: "bold", fill: col-purple)[$X_e$\ (Source Encoder)]])
+    line((1.85, 1.3), (2.45, 1.3), stroke: 0.85pt + col-purple)
+    circle((2.45, 1.3), radius: 0.05, fill: col-purple, stroke: none)
+    line((2.45, 1.3), (2.45, 1.75), stroke: 0.8pt + col-purple)
+    line((2.45, 1.75), (2.75, 1.75), mark: (end: ">"), stroke: 0.8pt + col-purple)
+    line((2.45, 1.3), (2.45, 0.88), stroke: 0.8pt + col-purple)
+    line((2.45, 0.88), (2.75, 0.88), mark: (end: ">"), stroke: 0.8pt + col-purple)
+
+    // Projection Boxes Q, K, V
+    rect((2.75, 2.38), (5.05, 3.02), fill: col-green, stroke: none, radius: 3pt)
+    content((3.9, 2.7), text(size: 6pt, weight: "bold", fill: white)[$Q = b_q bold(1)^T + W_q X_d$])
+
+    rect((2.75, 1.43), (5.05, 2.07), fill: col-purple, stroke: none, radius: 3pt)
+    content((3.9, 1.75), text(size: 6pt, weight: "bold", fill: white)[$K = b_k bold(1)^T + W_k X_e$])
+
+    rect((2.75, 0.56), (5.05, 1.2), fill: col-purple, stroke: none, radius: 3pt)
+    content((3.9, 0.88), text(size: 6pt, weight: "bold", fill: white)[$V = b_v bold(1)^T + W_v X_e$])
+
+    // Attention Scores Box
+    line((5.05, 2.7), (5.55, 2.7), stroke: 0.8pt + col-slate)
+    line((5.55, 2.7), (5.55, 2.22), stroke: 0.8pt + col-slate)
+    line((5.05, 1.75), (5.55, 1.75), stroke: 0.8pt + col-slate)
+    line((5.55, 1.75), (5.55, 2.22), stroke: 0.8pt + col-slate)
+    line((5.55, 2.22), (5.95, 2.22), mark: (end: ">"), stroke: 0.85pt + col-slate)
+
+    rect((5.95, 1.75), (8.25, 2.7), fill: col-accent, stroke: none, radius: 4pt)
+    content((7.1, 2.22), align(center)[#text(size: 6.2pt, weight: "bold", fill: white)[Attention Weights\ $"Softmax"[K^T Q / sqrt(d_k)]$]])
+
+    // Weighted Sum with V
+    line((8.25, 2.22), (8.75, 2.22), stroke: 0.8pt + col-slate)
+    line((8.75, 2.22), (8.75, 1.6), mark: (end: ">"), stroke: 0.8pt + col-slate)
+    line((5.05, 0.88), (8.75, 0.88), stroke: 0.8pt + col-slate)
+    line((8.75, 0.88), (8.75, 1.24), mark: (end: ">"), stroke: 0.8pt + col-slate)
+
+    circle((8.75, 1.42), radius: 0.18, fill: white, stroke: 0.8pt + col-dark)
+    content((8.75, 1.42), text(size: 7pt, weight: "bold", fill: col-dark)[$times$])
+
+    // Output
+    line((8.93, 1.42), (10.75, 1.42), mark: (end: ">"), stroke: 0.9pt + col-dark)
+    rect((10.75, 0.92), (12.8, 1.92), fill: col-green-pale, stroke: 0.8pt + col-dark, radius: 4pt)
+    content((11.775, 1.42), align(center)[#text(size: 6.2pt, weight: "bold", fill: col-dark)[Output\ $V dot "Softmax"[dots]$]])
+  }),
+  caption: [Detailed view of Cross-Attention: Queries ($Q$) are projected from the decoder target $X_d$, while Keys ($K$) and Values ($V$) are projected from the encoder source $X_e$.]
 )
 
 === Encoder–Decoder Example: Whisper (Speech-to-Text)
 
 *Whisper* uses the *exact same* Encoder–Decoder Transformer paradigm, simply replacing input text tokens with *audio features*:
 1. Raw audio is converted into a *Log-Mel Spectrogram* (a 2D time–frequency representation).
-2. A short stack of *1D convolutions* processes the spectrogram and passes it to the *Transformer Encoder*, which builds audio representations.
-3. The *Transformer Decoder* takes special task tokens (e.g., `<|transcribe|>`, `<|it|>`) and uses *Cross-Attention* over the encoder's audio features to generate the text transcription autoregressively.
-
+2. Two *1D convolutions* process the spectrogram and downsample the time axis before passing it to the *Transformer Encoder*.
+3. The *Transformer Decoder* takes special task tokens (e.g., `<|start|>`, `<|en|>`, `<|transcribe|>`) and uses *Cross-Attention* over the encoder's audio features to generate the text transcription autoregressively.
 #figure(
   canvas(length: 1cm, {
     import draw: *
 
     // --- 1. Audio Input ---
-    rect((0.0, 1.1), (1.7, 2.5),
-      fill: col-gray-light, stroke: 0.8pt + col-slate, radius: 3pt)
-    content((0.85, 2.15), text(size: 6.8pt, weight: "bold", fill: col-slate)[Audio Wave])
-    // Simple stylized waveform
-    line((0.25, 1.55), (0.4, 1.85), (0.55, 1.3), (0.7, 1.9), (0.85, 1.4), (1.0, 1.8), (1.15, 1.35), (1.3, 1.75), (1.45, 1.55),
+    rect((0.0, 0.95), (1.75, 2.65),
+      fill: col-gray-light, stroke: 0.8pt + col-slate, radius: 4pt)
+    content((0.875, 2.28), text(size: 6.6pt, weight: "bold", fill: col-slate)[Audio Wave])
+    line((0.22, 1.55), (0.38, 1.9), (0.54, 1.3), (0.7, 1.95), (0.86, 1.35), (1.02, 1.85), (1.18, 1.35), (1.34, 1.8), (1.5, 1.55),
       stroke: (paint: col-purple, thickness: 0.9pt))
 
-    line((1.7, 1.8), (2.15, 1.8), mark: (end: ">"), stroke: 0.8pt + col-slate)
+    line((1.75, 1.8), (2.2, 1.8), mark: (end: ">"), stroke: 0.85pt + col-slate)
 
     // --- 2. Log-Mel Spectrogram ---
-    rect((2.15, 1.1), (3.8, 2.5),
-      fill: col-purple-pale, stroke: 0.8pt + col-purple, radius: 3pt)
-    content((2.975, 2.0), align(center)[#text(size: 6.3pt, weight: "bold", fill: col-purple)[Log-Mel\ Spectrogram]])
-    content((2.975, 1.38), text(size: 5.5pt, fill: col-slate)[(time × freq)])
+    rect((2.2, 0.95), (3.85, 2.65),
+      fill: col-purple-pale, stroke: 0.8pt + col-purple, radius: 4pt)
+    content((3.025, 2.0), align(center)[#text(size: 6.3pt, weight: "bold", fill: col-purple)[Log-Mel\ Spectrogram]])
+    content((3.025, 1.32), text(size: 5.5pt, fill: col-slate)[(80 × T)])
 
-    line((3.8, 1.8), (4.25, 1.8), mark: (end: ">"), stroke: 0.8pt + col-purple)
+    line((3.85, 1.8), (4.3, 1.8), mark: (end: ">"), stroke: 0.85pt + col-purple)
 
     // --- 3. Whisper Encoder ---
-    rect((4.25, 0.75), (6.5, 2.85),
-      fill: col-purple, stroke: 0.9pt + col-purple, radius: 4pt)
-    content((5.375, 2.5), text(size: 7pt, weight: "bold", fill: white)[ENCODER])
-    content((5.375, 1.7), align(center)[#text(size: 6.3pt, fill: col-purple-pale)[2× Conv1D\ + Transformer\ Encoder layers]])
+    rect((4.3, 0.65), (6.65, 2.95),
+      fill: col-purple, stroke: 0.9pt + col-purple, radius: 5pt)
+    content((5.475, 2.62), text(size: 7pt, weight: "bold", fill: white)[ENCODER])
+    rect((4.55, 0.95), (6.4, 2.25),
+      fill: white, stroke: none, radius: 3pt)
+    content((5.475, 1.6), align(center)[#text(size: 6.1pt, fill: col-purple)[*2× Conv1D*\ + Transformer\ Encoder layers]])
 
     // --- Cross-Attention Bridge ---
-    line((6.5, 1.8), (7.65, 1.8), mark: (end: ">"), stroke: (paint: col-accent, thickness: 1.1pt))
-    content((7.075, 2.12), text(size: 6.3pt, weight: "bold", fill: col-accent)[$K, V$])
-    content((7.075, 1.5), text(size: 5.3pt, fill: col-slate)[audio])
+    line((6.65, 1.8), (7.65, 1.8), mark: (end: ">"), stroke: 1.1pt + col-accent)
+    content((7.15, 2.12), text(size: 6.3pt, weight: "bold", fill: col-accent)[$K, V$])
+    content((7.15, 1.48), text(size: 5.3pt, fill: col-slate)[audio])
 
     // --- 4. Whisper Decoder ---
-    rect((7.65, 0.75), (10.5, 2.85),
-      fill: col-green, stroke: 0.9pt + col-dark, radius: 4pt)
-    content((9.075, 2.5), text(size: 7pt, weight: "bold", fill: white)[DECODER])
-    rect((7.95, 1.1), (10.2, 2.15),
+    rect((7.65, 0.65), (10.55, 2.95),
+      fill: col-green, stroke: 0.9pt + col-dark, radius: 5pt)
+    content((9.1, 2.62), text(size: 7pt, weight: "bold", fill: white)[DECODER])
+    rect((7.95, 0.95), (10.25, 2.25),
       fill: col-accent, stroke: none, radius: 3pt)
-    content((9.075, 1.62), align(center)[#text(size: 6.2pt, weight: "bold", fill: white)[Masked SA +\ Cross-Attention\ + MLP]])
+    content((9.1, 1.6), align(center)[#text(size: 6.2pt, weight: "bold", fill: white)[Masked SA +\ Cross-Attention\ + MLP]])
 
     // --- 5. Text Output ---
-    line((10.5, 1.8), (11.0, 1.8), mark: (end: ">"), stroke: 0.8pt + col-dark)
-    rect((11.0, 1.1), (12.8, 2.5),
-      fill: col-green-pale, stroke: 0.8pt + col-dark, radius: 3pt)
-    content((11.9, 2.15), text(size: 6.8pt, weight: "bold", fill: col-dark)[Transcript])
-    content((11.9, 1.55), align(center)[#text(size: 6.1pt, style: "italic")["The cat\ sleeps."]])
+    line((10.55, 1.8), (11.05, 1.8), mark: (end: ">"), stroke: 0.85pt + col-dark)
+    rect((11.05, 0.95), (12.8, 2.65),
+      fill: col-green-pale, stroke: 0.8pt + col-dark, radius: 4pt)
+    content((11.925, 2.28), text(size: 6.6pt, weight: "bold", fill: col-dark)[Transcript])
+    content((11.925, 1.55), align(center)[#text(size: 6.1pt, style: "italic")["The cat\ sleeps."]])
 
-    // Task token prompt feeding decoder
-    content((9.075, 0.35), text(size: 5.6pt, fill: col-dark)[`<|start|> <|en|> <|transcribe|>`])
-    line((9.075, 0.5), (9.075, 0.75), mark: (end: ">"), stroke: 0.7pt + col-dark)
+    // Task tokens feeding decoder
+    content((9.1, 0.25), text(size: 5.6pt, fill: col-dark)[`<|start|> <|en|> <|transcribe|>`])
+    line((9.1, 0.42), (9.1, 0.65), mark: (end: ">"), stroke: 0.75pt + col-dark)
   }),
-  caption: [High-level architecture of Whisper: an Encoder–Decoder Transformer where the encoder converts a Log-Mel spectrogram into audio features ($K, V$) and the decoder autoregressively transcribes them into text.]
+  caption: [Whisper (1/5) — High-level architecture: an Encoder–Decoder Transformer where the encoder converts a Log-Mel spectrogram into audio features ($K, V$) and the decoder autoregressively transcribes them into text.]
+)
+
+#figure(
+  canvas(length: 1cm, {
+    import draw: *
+
+    // --- Whisper Encoder Inside View ---
+    rect((2.0, 0.35), (10.6, 2.95),
+      fill: col-gray-light, stroke: (paint: col-purple, thickness: 0.9pt), radius: 5pt)
+    content((6.3, 2.65), text(size: 7.2pt, weight: "bold", fill: col-purple)[Inside Whisper Encoder (Audio Feature Pipeline)])
+
+    // Input spectrogram
+    rect((0.0, 0.9), (1.55, 2.1), fill: col-purple-pale, stroke: 0.8pt + col-purple, radius: 4pt)
+    content((0.775, 1.5), align(center)[#text(size: 6pt, weight: "bold", fill: col-purple)[Log-Mel\ 80 × T]])
+    line((1.55, 1.5), (2.35, 1.5), mark: (end: ">"), stroke: 0.85pt + col-purple)
+
+    // Conv1D 1
+    rect((2.35, 0.9), (4.05, 2.1), fill: col-purple, stroke: none, radius: 4pt)
+    content((3.2, 1.5), align(center)[#text(size: 6.1pt, weight: "bold", fill: white)[Conv1D + GELU\ #text(size: 5.3pt, weight: "regular")[stride 1]]])
+    line((4.05, 1.5), (4.5, 1.5), mark: (end: ">"), stroke: 0.85pt + col-purple)
+
+    // Conv1D 2 (downsampling)
+    rect((4.5, 0.9), (6.2, 2.1), fill: col-purple, stroke: none, radius: 4pt)
+    content((5.35, 1.5), align(center)[#text(size: 6.1pt, weight: "bold", fill: white)[Conv1D + GELU\ #text(size: 5.3pt, weight: "regular")[stride 2 (T/2)]]])
+    line((6.2, 1.5), (6.65, 1.5), mark: (end: ">"), stroke: 0.85pt + col-purple)
+
+    // + Sinusoidal Pos Enc
+    circle((6.88, 1.5), radius: 0.22, fill: white, stroke: 0.8pt + col-purple)
+    content((6.88, 1.5), text(size: 7.5pt, weight: "bold", fill: col-purple)[$+$])
+    content((6.88, 0.78), text(size: 5.3pt, fill: col-slate)[Sinusoidal\ Pos. Enc.])
+    line((7.1, 1.5), (7.55, 1.5), mark: (end: ">"), stroke: 0.85pt + col-purple)
+
+    // Transformer Encoder Blocks
+    rect((7.55, 0.8), (10.2, 2.2), fill: col-accent, stroke: none, radius: 4pt)
+    content((8.875, 1.5), align(center)[#text(size: 6.2pt, weight: "bold", fill: white)[N× Transformer\ Encoder Blocks\ #text(size: 5.3pt, weight: "regular")[Self-Attn + MLP]]])
+
+    // Output to Decoder Cross-Attention
+    line((10.2, 1.5), (11.05, 1.5), mark: (end: ">"), stroke: 0.9pt + col-accent)
+    rect((11.05, 0.9), (13.8, 2.1), fill: col-green-pale, stroke: 0.8pt + col-dark, radius: 4pt)
+    content((12.4, 1.5), align(center)[#text(size: 6pt, weight: "bold", fill: col-dark)[Audio $K, V$ → Decoder]])
+  }),
+  caption: [Whisper (2/5) — Audio feature pipeline in the Encoder: two 1D convolutions (the second with stride 2 to halve the temporal length) extract local acoustic patterns before sinusoidal positional encodings and Transformer blocks.]
+)
+
+#figure(
+  canvas(length: 1cm, {
+    import draw: *
+
+    // --- Extended Whisper Cross-Attention (Audio <-> Text) ---
+    rect((2.3, 0.35), (10.3, 3.65),
+      fill: col-gray-light, stroke: (paint: col-dark, thickness: 0.9pt), radius: 5pt)
+    content((6.3, 3.35), text(size: 7.2pt, weight: "bold", fill: col-dark)[Inside Whisper Cross-Attention (Text Decoder ↔ Audio Encoder)])
+
+    // Decoder Input X_d (task tokens + previous text)
+    rect((0.0, 2.25), (1.85, 3.15), fill: col-green-pale, stroke: 0.8pt + col-dark, radius: 4pt)
+    content((0.925, 2.7), align(center)[#text(size: 6.1pt, weight: "bold", fill: col-dark)[$X_d$ (Text)\ #text(size: 5.1pt, weight: "regular")[tokens + prompt]]])
+    line((1.85, 2.7), (2.75, 2.7), mark: (end: ">"), stroke: 0.85pt + col-dark)
+
+    // Encoder Output X_e (audio features)
+    rect((0.0, 0.85), (1.85, 1.75), fill: col-purple-pale, stroke: 0.8pt + col-purple, radius: 4pt)
+    content((0.925, 1.3), align(center)[#text(size: 6.1pt, weight: "bold", fill: col-purple)[$X_e$ (Audio)\ #text(size: 5.1pt, weight: "regular")[Encoder output]]])
+    line((1.85, 1.3), (2.45, 1.3), stroke: 0.85pt + col-purple)
+    circle((2.45, 1.3), radius: 0.05, fill: col-purple, stroke: none)
+    line((2.45, 1.3), (2.45, 1.75), stroke: 0.8pt + col-purple)
+    line((2.45, 1.75), (2.75, 1.75), mark: (end: ">"), stroke: 0.8pt + col-purple)
+    line((2.45, 1.3), (2.45, 0.88), stroke: 0.8pt + col-purple)
+    line((2.45, 0.88), (2.75, 0.88), mark: (end: ">"), stroke: 0.8pt + col-purple)
+
+    // Projection Boxes Q, K, V
+    rect((2.75, 2.38), (5.05, 3.02), fill: col-green, stroke: none, radius: 3pt)
+    content((3.9, 2.7), text(size: 6pt, weight: "bold", fill: white)[$Q = b_q bold(1)^T + W_q X_d$])
+
+    rect((2.75, 1.43), (5.05, 2.07), fill: col-purple, stroke: none, radius: 3pt)
+    content((3.9, 1.75), text(size: 6pt, weight: "bold", fill: white)[$K = b_k bold(1)^T + W_k X_e$])
+
+    rect((2.75, 0.56), (5.05, 1.2), fill: col-purple, stroke: none, radius: 3pt)
+    content((3.9, 0.88), text(size: 6pt, weight: "bold", fill: white)[$V = b_v bold(1)^T + W_v X_e$])
+
+    // Attention Scores Box
+    line((5.05, 2.7), (5.55, 2.7), stroke: 0.8pt + col-slate)
+    line((5.55, 2.7), (5.55, 2.22), stroke: 0.8pt + col-slate)
+    line((5.05, 1.75), (5.55, 1.75), stroke: 0.8pt + col-slate)
+    line((5.55, 1.75), (5.55, 2.22), stroke: 0.8pt + col-slate)
+    line((5.55, 2.22), (5.95, 2.22), mark: (end: ">"), stroke: 0.85pt + col-slate)
+
+    rect((5.95, 1.75), (8.25, 2.7), fill: col-accent, stroke: none, radius: 4pt)
+    content((7.1, 2.22), align(center)[#text(size: 6.2pt, weight: "bold", fill: white)[Attention Weights\ $"Softmax"[K^T Q / sqrt(d_k)]$]])
+
+    // Weighted Sum with V
+    line((8.25, 2.22), (8.75, 2.22), stroke: 0.8pt + col-slate)
+    line((8.75, 2.22), (8.75, 1.6), mark: (end: ">"), stroke: 0.8pt + col-slate)
+    line((5.05, 0.88), (8.75, 0.88), stroke: 0.8pt + col-slate)
+    line((8.75, 0.88), (8.75, 1.24), mark: (end: ">"), stroke: 0.8pt + col-slate)
+
+    circle((8.75, 1.42), radius: 0.18, fill: white, stroke: 0.8pt + col-dark)
+    content((8.75, 1.42), text(size: 7pt, weight: "bold", fill: col-dark)[$times$])
+
+    // Output
+    line((8.93, 1.42), (10.75, 1.42), mark: (end: ">"), stroke: 0.9pt + col-dark)
+    rect((10.75, 0.92), (13.5, 1.92), fill: col-green-pale, stroke: 0.8pt + col-dark, radius: 4pt)
+    content((12.1, 1.42), align(center)[#text(size: 6.2pt, weight: "bold", fill: col-dark)[Output → Next Token]])
+  }),
+  caption: [Whisper (3/5) — Extended view of Cross-Attention: text Queries ($Q$) from the decoder ($X_d$) attend to audio Keys ($K$) and Values ($V$) from the encoder ($X_e$) to align spoken audio with the predicted transcript.]
+)
+
+#figure(
+  canvas(length: 1cm, {
+    import draw: *
+
+    // --- Outer Container ---
+    rect((1.8, 0.3), (11.2, 3.6),
+      fill: col-gray-light, stroke: (paint: col-purple, thickness: 0.9pt), radius: 5pt)
+    content((6.5, 3.25), text(size: 7.2pt, weight: "bold", fill: col-purple)[Inside Whisper Encoder Block (repeated $N$ times)])
+
+    // Input
+    rect((0.0, 1.15), (1.35, 2.25), fill: col-purple-pale, stroke: 0.8pt + col-purple, radius: 4pt)
+    content((0.675, 1.7), align(center)[#text(size: 5.8pt, weight: "bold", fill: col-purple)[Audio\ Tokens]])
+    line((1.35, 1.7), (2.25, 1.7), mark: (end: ">"), stroke: 0.85pt + col-purple)
+
+    // Residual 1 shortcut
+    line((2.0, 1.7), (2.0, 2.85), stroke: 0.75pt + col-purple)
+    line((2.0, 2.85), (5.55, 2.85), stroke: 0.75pt + col-purple)
+    line((5.55, 2.85), (5.55, 1.88), mark: (end: ">"), stroke: 0.75pt + col-purple)
+
+    // LayerNorm 1
+    rect((2.25, 1.05), (2.75, 2.35), fill: rgb("#99E2DC"), stroke: 0.7pt + rgb("#2A7F78"), radius: 2pt)
+    content((2.5, 1.7), angle: 90deg, text(size: 5.4pt, weight: "bold", fill: rgb("#114B47"))[LayerNorm])
+    line((2.75, 1.7), (3.1, 1.7), mark: (end: ">"), stroke: 0.8pt + col-slate)
+
+    // Self-Attention
+    rect((3.1, 1.05), (5.05, 2.35), fill: col-purple, stroke: none, radius: 4pt)
+    content((4.075, 1.7), align(center)[#text(size: 6pt, weight: "bold", fill: white)[Multi-Head\ Self-Attention\ #text(size: 5pt, weight: "regular")[(unmasked)]]])
+    line((5.05, 1.7), (5.37, 1.7), mark: (end: ">"), stroke: 0.8pt + col-slate)
+
+    // Add 1
+    circle((5.55, 1.7), radius: 0.18, fill: white, stroke: 0.8pt + col-purple)
+    content((5.55, 1.7), text(size: 7pt, weight: "bold", fill: col-purple)[$+$])
+    line((5.73, 1.7), (6.3, 1.7), mark: (end: ">"), stroke: 0.8pt + col-slate)
+
+    // Residual 2 shortcut
+
+    line((6.0, 1.7), (6.0, 2.85), stroke: 0.75pt + col-purple)
+    line((6.0, 2.85), (10.35, 2.85), stroke: 0.75pt + col-purple)
+    line((10.35, 2.85), (10.35, 1.88), mark: (end: ">"), stroke: 0.75pt + col-purple)
+
+    // LayerNorm 2
+    rect((6.3, 1.05), (6.8, 2.35), fill: rgb("#99E2DC"), stroke: 0.7pt + rgb("#2A7F78"), radius: 2pt)
+    content((6.55, 1.7), angle: 90deg, text(size: 5.4pt, weight: "bold", fill: rgb("#114B47"))[LayerNorm])
+    line((6.8, 1.7), (7.15, 1.7), mark: (end: ">"), stroke: 0.8pt + col-slate)
+
+    // MLP
+    rect((7.15, 1.05), (9.85, 2.35), fill: col-accent, stroke: none, radius: 4pt)
+    content((8.5, 1.7), align(center)[#text(size: 6pt, weight: "bold", fill: white)[MLP (FFN)\ #text(size: 5pt, weight: "regular")[Linear → GELU → Linear]]])
+    line((9.85, 1.7), (10.17, 1.7), mark: (end: ">"), stroke: 0.8pt + col-slate)
+
+    // Add 2
+    circle((10.35, 1.7), radius: 0.18, fill: white, stroke: 0.8pt + col-purple)
+    content((10.35, 1.7), text(size: 7pt, weight: "bold", fill: col-purple)[$+$])
+
+    // Output
+    line((10.53, 1.7), (11.55, 1.7), mark: (end: ">"), stroke: 0.85pt + col-purple)
+    rect((11.55, 1.15), (12.8, 2.25), fill: col-purple-pale, stroke: 0.8pt + col-purple, radius: 4pt)
+    content((12.175, 1.7), align(center)[#text(size: 5.8pt, weight: "bold", fill: col-purple)[$X_e$\ (Audio)]])
+  }),
+  caption: [Whisper (4/5) — Inside a single Encoder block (Pre-Norm architecture): LayerNorm precedes both unmasked Multi-Head Self-Attention and the GELU MLP, each wrapped in a residual connection.]
+)
+
+#figure(
+  canvas(length: 1cm, {
+    import draw: *
+
+    // --- Outer Container ---
+    rect((1.6, 0.3), (11.35, 3.85),
+      fill: col-gray-light, stroke: (paint: col-dark, thickness: 0.9pt), radius: 5pt)
+    content((6.475, 3.5), text(size: 7.2pt, weight: "bold", fill: col-dark)[Inside Whisper Decoder Block (repeated $N$ times)])
+
+    // Input (text tokens)
+    rect((0.0, 1.35), (1.25, 2.45), fill: col-green-pale, stroke: 0.8pt + col-dark, radius: 4pt)
+    content((0.625, 1.9), align(center)[#text(size: 5.6pt, weight: "bold", fill: col-dark)[Text\ Tokens]])
+    line((1.25, 1.9), (2.0, 1.9), mark: (end: ">"), stroke: 0.8pt + col-dark)
+
+    // --- Sub-block 1: Masked Self-Attention ---
+    line((1.8, 1.95), (1.8, 3.05), stroke: 0.7pt + col-dark)
+    line((1.8, 3.05), (4.4, 3.05), stroke: 0.7pt + col-dark)
+    line((4.4, 3.05), (4.4, 2.07), mark: (end: ">"), stroke: 0.7pt + col-dark)
+
+    rect((2.0, 1.25), (2.42, 2.55), fill: rgb("#99E2DC"), stroke: 0.65pt + rgb("#2A7F78"), radius: 2pt)
+    content((2.21, 1.9), angle: 90deg, text(size: 5.2pt, weight: "bold", fill: rgb("#114B47"))[LN])
+    line((2.42, 1.9), (2.62, 1.9), mark: (end: ">"), stroke: 0.75pt + col-slate)
+
+    rect((2.62, 1.25), (4.0, 2.55), fill: col-green, stroke: none, radius: 4pt)
+    content((3.31, 1.9), align(center)[#text(size: 5.6pt, weight: "bold", fill: white)[Masked\ Self-Attn\ #text(size: 4.8pt, weight: "regular")[(causal)]]])
+    line((4.0, 1.9), (4.23, 1.9), mark: (end: ">"), stroke: 0.75pt + col-slate)
+
+    circle((4.4, 1.9), radius: 0.16, fill: white, stroke: 0.75pt + col-dark)
+    content((4.4, 1.9), text(size: 6.5pt, weight: "bold", fill: col-dark)[$+$])
+    line((4.56, 1.9), (5.0, 1.9), mark: (end: ">"), stroke: 0.75pt + col-slate)
+
+    // --- Sub-block 2: Cross-Attention (Audio K, V) ---
+    line((4.78, 1.95), (4.78, 3.05), stroke: 0.7pt + col-dark)
+    line((4.78, 3.05), (7.55, 3.05), stroke: 0.7pt + col-dark)
+    line((7.55, 3.05), (7.55, 2.07), mark: (end: ">"), stroke: 0.7pt + col-dark)
+
+    rect((5.0, 1.25), (5.42, 2.55), fill: rgb("#99E2DC"), stroke: 0.65pt + rgb("#2A7F78"), radius: 2pt)
+    content((5.21, 1.9), angle: 90deg, text(size: 5.2pt, weight: "bold", fill: rgb("#114B47"))[LN])
+    line((5.42, 1.9), (5.62, 1.9), mark: (end: ">"), stroke: 0.75pt + col-slate)
+
+    rect((5.62, 1.25), (7.15, 2.55), fill: col-accent, stroke: none, radius: 4pt)
+    content((6.385, 1.9), align(center)[#text(size: 5.6pt, weight: "bold", fill: white)[Cross-\ Attention\ #text(size: 4.8pt, weight: "regular")[$Q$ text · $K, V$ audio]]])
+
+    // Audio K, V coming from Encoder (bottom)
+    line((6.385, 0.52), (6.385, 1.25), mark: (end: ">"), stroke: 0.9pt + col-purple)
+    content((6.385, 0.12), text(size: 5.5pt, weight: "bold", fill: col-purple)[Audio $K, V$ (from Encoder $X_e$)])
+
+    line((7.15, 1.9), (7.38, 1.9), mark: (end: ">"), stroke: 0.75pt + col-slate)
+    circle((7.55, 1.9), radius: 0.16, fill: white, stroke: 0.75pt + col-dark)
+    content((7.55, 1.9), text(size: 6.5pt, weight: "bold", fill: col-dark)[$+$])
+    line((7.71, 1.9), (8.15, 1.9), mark: (end: ">"), stroke: 0.75pt + col-slate)
+
+    // --- Sub-block 3: MLP (FFN) ---
+    line((7.93, 1.95), (7.93, 3.05), stroke: 0.7pt + col-dark)
+    line((7.93, 3.05), (10.75, 3.05), stroke: 0.7pt + col-dark)
+    line((10.75, 3.05), (10.75, 2.07), mark: (end: ">"), stroke: 0.7pt + col-dark)
+
+    rect((8.15, 1.25), (8.57, 2.55), fill: rgb("#99E2DC"), stroke: 0.65pt + rgb("#2A7F78"), radius: 2pt)
+    content((8.36, 1.9), angle: 90deg, text(size: 5.2pt, weight: "bold", fill: rgb("#114B47"))[LN])
+    line((8.57, 1.9), (8.77, 1.9), mark: (end: ">"), stroke: 0.75pt + col-slate)
+
+    rect((8.77, 1.25), (10.35, 2.55), fill: col-green, stroke: none, radius: 4pt)
+    content((9.56, 1.9), align(center)[#text(size: 5.6pt, weight: "bold", fill: white)[MLP (FFN)\ #text(size: 4.8pt, weight: "regular")[Linear → GELU\ → Linear]]])
+    line((10.35, 1.9), (10.58, 1.9), mark: (end: ">"), stroke: 0.75pt + col-slate)
+
+    circle((10.75, 1.9), radius: 0.16, fill: white, stroke: 0.75pt + col-dark)
+    content((10.75, 1.9), text(size: 6.5pt, weight: "bold", fill: col-dark)[$+$])
+
+    // Output
+    line((10.91, 1.9), (11.65, 1.9), mark: (end: ">"), stroke: 0.85pt + col-dark)
+    rect((11.65, 1.35), (12.8, 2.45), fill: col-green-pale, stroke: 0.8pt + col-dark, radius: 4pt)
+    content((12.225, 1.9), align(center)[#text(size: 5.6pt, weight: "bold", fill: col-dark)[Next\ Layer /\ Logits]])
+  }),
+  caption: [Whisper (5/5) — Inside a single Decoder block: causal Masked Self-Attention, Cross-Attention (text Queries $Q$ with audio Keys/Values $K, V$ from the encoder), and a GELU MLP, each preceded by LayerNorm (`LN`) and wrapped in a residual connection.]
 )
