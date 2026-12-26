@@ -1,9 +1,10 @@
 #import "@preview/scholia:0.1.0": *
-= Federeted Learning
-The standard setting in Machine Learning (ML) considers a centralized dataset processed in a
-tightly integrated system.
+#import "@preview/cetz:0.5.3"
 
-But in the real world data is often decentralized across many parties
+= Federated Learning
+The standard setting in Machine Learning (ML) considers a centralized dataset processed in a tightly integrated system.
+
+But in the real world data is often decentralized across many parties.
 
 #figure(
   image("../images/7/1.png", width: 80%)
@@ -13,14 +14,14 @@ But in the real world data is often decentralized across many parties
 We need to consider a decentralized setting where data is distributed across multiple devices or nodes, each with its own local dataset. This is particularly relevant in scenarios where data privacy and security are paramount, such as in healthcare or finance.
 
 But we need to care about the following issues:
-+ Sending the data may be too costly: 
++ Sending the data may be too costly:
   - Self-driving cars are expected to generate several TBs of data a day
-  - Some wireless devices have limited bandwidth/power 
-+ Data may be considered too sensitive
+  - Some wireless devices have limited bandwidth/power
++ Data may be considered too sensitive:
   - We see a growing public awareness and regulations on data privacy
   - Keeping control of data can give a competitive advantage in business and research
 
-  == Limitations of Local Learning
+== Limitations of Local Learning
 If each party trains a model independently without collaboration, they face two main issues:
 + The local dataset may be *too small*:
   - Sub-par predictive performance (e.g., due to overfitting)
@@ -47,6 +48,41 @@ The general iterative workflow proceeds as follows:
   + $quad$ Parties update their copy of the model and *iterate*.
 ]
 
+#align(center)[
+  #cetz.canvas({
+    import cetz.draw: *
+
+    // Server node
+    rect((-1.8, 2.2), (1.8, 3.2), radius: 0.15, fill: luma(245), stroke: 1pt + palettes.light.def, name: "server")
+    content("server", [*Central Server* \ #text(size: 8pt)[Global Model $theta$]])
+
+    // Client nodes
+    let clients = (
+      (-3.6, 0, "c1", "Client 1", $cal(D)_1$),
+      (-1.2, 0, "c2", "Client 2", $cal(D)_2$),
+      (1.2, 0, "c3", "Client 3", $cal(D)_3$),
+      (3.6, 0, "c4", "Client K", $cal(D)_K$),
+    )
+
+    for (x, y, id, label, data) in clients {
+      rect((x - 0.9, y - 0.55), (x + 0.9, y + 0.55), radius: 0.12, fill: white, stroke: 0.8pt + palettes.light.def, name: id)
+      content(id, [#text(size: 8.5pt)[*#label*] \ #text(size: 7.5pt)[Data #data]])
+
+      // Down arrow (global model)
+      line((x * 0.4 - 0.12, 2.2), (x - 0.12, 0.55), mark: (end: ">"), stroke: 0.7pt + blue.darken(20%))
+      // Up arrow (local update)
+      line((x + 0.12, 0.55), (x * 0.4 + 0.12, 2.2), mark: (end: ">"), stroke: 0.7pt + green.darken(30%))
+    }
+
+    // Legend
+    line((-3.7, -1.1), (-3, -1.1), mark: (end: ">"), stroke: 0.8pt + blue.darken(20%))
+    content((-1.4, -1.1), text(size: 7.5pt)[1. Broadcast global model $theta$])
+
+    line((0.8, -1.1), (1.5, -1.1), mark: (end: ">"), stroke: 0.8pt + green.darken(30%))
+    content((3.0, -1.1), text(size: 7.5pt)[2. Send local updates $theta_k$])
+  })
+]
+
 The goal is for the final model to be *as good as the centralized solution* (ideally), or at least *better than what each party can learn on its own*.
 
 == Key Differences with Distributed Learning
@@ -65,6 +101,41 @@ Federated Learning systems can be categorized along two main dimensions: the *sc
 === Cross-device vs. Cross-silo FL
 This distinction depends on who is participating in the federation. *Cross-device FL* typically involves edge devices such as smartphones or IoT sensors, whereas *cross-silo FL* involves a smaller number of organizations (e.g., hospitals, banks, or companies) collaborating on a shared task.
 
+#align(center)[
+  #cetz.canvas({
+    import cetz.draw: *
+
+    // --- Left: Cross-device ---
+    content((-3.2, 2.7), [*Cross-device FL*])
+    rect((-3.9, 1.7), (-2.5, 2.2), radius: 0.1, fill: luma(245), stroke: 0.8pt + palettes.light.def, name: "cd_s")
+    content("cd_s", text(size: 7.5pt)[Server])
+
+    for i in range(7) {
+      let x = -5.0 + i * 0.6
+      rect((x - 0.18, 0.0), (x + 0.18, 0.5), radius: 0.05, fill: white, stroke: 0.6pt + palettes.light.def, name: "d" + str(i))
+      content("d" + str(i), text(size: 6pt)[D])
+      line((-3.2, 1.7), (x, 0.5), stroke: 0.5pt + gray)
+    }
+    content((-3.2, -0.45), text(size: 7pt, fill: luma(80))[Many edge devices (up to $10^10$)])
+
+    // Divider
+    line((0, -0.7), (0, 2.8), stroke: (dash: "dashed", thickness: 0.5pt, paint: luma(180)))
+
+    // --- Right: Cross-silo ---
+    content((3.2, 2.7), [*Cross-silo FL*])
+    rect((2.5, 1.7), (3.9, 2.2), radius: 0.1, fill: luma(245), stroke: 0.8pt + palettes.light.def, name: "cs_s")
+    content("cs_s", text(size: 7.5pt)[Server])
+
+    let silos = (1.5, 3.2, 4.9)
+    for (idx, x) in silos.enumerate() {
+      rect((x - 0.55, -0.05), (x + 0.55, 0.6), radius: 0.08, fill: white, stroke: 0.8pt + palettes.light.def, name: "s" + str(idx))
+      content("s" + str(idx), text(size: 7pt)[Silo #(idx + 1)])
+      line((3.2, 1.7), (x, 0.6), stroke: 0.6pt + gray)
+    }
+    content((3.2, -0.45), text(size: 7pt, fill: luma(80))[Few organizations (2–100)])
+  })
+]
+
 #align(center,
   table(
     columns: 2,
@@ -82,6 +153,46 @@ This distinction depends on who is participating in the federation. *Cross-devic
 
 === Server Orchestrated vs. Fully Decentralized FL
 This distinction refers to how model updates are exchanged and aggregated. In *server orchestrated FL*, a central server coordinates the process and aggregates updates from all clients. In *fully decentralized FL* (also known as peer-to-peer FL), there is no central authority: parties communicate directly with their neighbors to perform local aggregations.
+
+#align(center)[
+  #cetz.canvas({
+    import cetz.draw: *
+
+    // --- Left: Server Orchestrated ---
+    content((-3.0, 2.5), [*Server Orchestrated*])
+    rect((-3.6, 1.0), (-2.4, 1.6), radius: 0.1, fill: luma(245), stroke: 0.9pt + palettes.light.def, name: "so_s")
+    content("so_s", text(size: 7.5pt)[*Server*])
+
+    let so_nodes = ((-4.3, 0.0), (-3.0, -0.2), (-1.7, 0.0), (-4.3, 2.0), (-1.7, 2.0))
+    for (idx, pos) in so_nodes.enumerate() {
+      circle(pos, radius: 0.25, fill: white, stroke: 0.7pt + palettes.light.def, name: "so" + str(idx))
+      content("so" + str(idx), text(size: 6.5pt)[$P_#(idx + 1)$])
+      line("so_s", "so" + str(idx), mark: (start: ">", end: ">"), stroke: 0.5pt + gray)
+    }
+
+    // Divider
+    line((0, -0.6), (0, 2.6), stroke: (dash: "dashed", thickness: 0.5pt, paint: luma(180)))
+
+    // --- Right: Fully Decentralized ---
+    content((3.0, 2.5), [*Fully Decentralized*])
+    let fd_nodes = (
+      (3.0, 1.9, "p1", $P_1$),
+      (4.2, 1.0, "p2", $P_2$),
+      (3.5, -0.1, "p3", $P_3$),
+      (2.5, -0.1, "p4", $P_4$),
+      (1.8, 1.0, "p5", $P_5$),
+    )
+    for (x, y, id, label) in fd_nodes {
+      circle((x, y), radius: 0.27, fill: white, stroke: 0.7pt + palettes.light.def, name: id)
+      content(id, text(size: 6.5pt)[#label])
+    }
+    // Peer-to-peer edges
+    let edges = (("p1", "p2"), ("p2", "p3"), ("p3", "p4"), ("p4", "p5"), ("p5", "p1"), ("p1", "p4"), ("p2", "p5"))
+    for (a, b) in edges {
+      line(a, b, mark: (start: ">", end: ">"), stroke: 0.5pt + gray)
+    }
+  })
+]
 
 #align(center,
   table(
@@ -107,6 +218,7 @@ In *2020:* more than 1,000 papers on FL in the first half of the year (compared 
 
 == A Baseline Algorithm: FedAvg
 FedAvg (Federated Averaging) is a simple and widely used algorithm for FL. It extends the classic Stochastic Gradient Descent (SGD) algorithm to the federated setting by allowing each party to perform multiple local updates before averaging the model parameters across parties.
+
 === Basic Notations
 - We consider a set of $K$ parties (clients).
 - Each party $k$ holds a dataset $cal(D)_k$ of $n_k$ points.
