@@ -660,7 +660,7 @@ $
 $
 
 #figure(
-  canvas(length: 1cm, {
+  canvas(length: 1.04cm, {
     import draw: *
 
     // --- Panel 1: Raw vs Scaled Scores ---
@@ -1596,4 +1596,511 @@ In backpropagation, the gradient flows in the opposite direction (right → left
     content((3.52, 2.95), text(size: 7pt, fill: bp)[*Unchanged gradient highway*])
   }),
   caption: [Backpropagation through the Transformer layer (dashed red line): gradients flow from right to left. The residual connections act as direct highways, letting gradients bypass each sub-block without vanishing.]
+)
+
+== Transformer for NLP
+
+So far we have looked at the Transformer block. 
+
+A complete NLP pipeline built on Transformers processes text through three main stages:
+1. *Tokenization:* Splits raw text into a vocabulary of smaller constituent units (tokens).
+2. *Embeddings:* Maps each token to a learned vector representation.
+3. *Transformer layers:* Passes the sequence of embeddings through a stack of Transformer layers.
+
+=== Tokenization
+
+Treating full words as tokens introduces several practical issues:
+- *Out-of-vocabulary words:* Rare words or proper names will inevitably be missing from the vocabulary.
+- *Punctuation:* Marks like `?` carry crucial meaning and must be explicitly encoded.
+- *Morphological variants:* Words sharing the same root (e.g., _walk, walks, walked, walking_) would require separate, unrelated tokens.
+
+Using individual characters avoids these issues, but splits text into overly small pieces and forces the network to re-learn how letters form words.
+
+In practice, models use *sub-word tokenizers* such as *Byte Pair Encoding (BPE)*: a compromise between characters and full words that iteratively merges the most frequently occurring character pairs/sub-strings into a vocabulary containing both common words and reusable fragments.
+
+=== Embeddings
+
+Each token in the vocabulary $cal(V)$ is mapped to a fixed learned vector of size $D$ (the same token always maps to the same embedding):
+- The $N$ input tokens are represented as a matrix $T in RR^(|cal(V)| times N)$, where each column is a one-hot vector for one token.
+- The vocabulary embeddings are stored in a learned matrix $Omega_e in RR^(D times |cal(V)|)$.
+- The input embedding matrix is computed as:
+  $
+    X = Omega_e T
+  $
+
+With typical values such as $D = 1024$ and $|cal(V)| = 30,000$, the embedding layer alone already contains a very large number of trainable parameters.
+
+=== Transformer Model Families
+
+Depending on the task, the embedding matrix $X$ is passed through a stack of Transformer layers arranged into one of three architectures:
+1. *Encoder:* Transforms text embeddings into contextual representations useful for a variety of downstream tasks.
+2. *Decoder:* Autoregressively generates a new token that continues the input sequence.
+3. *Encoder-Decoder:* Used for sequence-to-sequence tasks where one text string is converted into another (e.g., machine translation).
+
+=== Encoder Model Example: BERT
+
+*BERT* is an encoder-only model that exploits *transfer learning*:
+- *Pretraining:* Parameters are learned via *self-supervision* on a large text corpus by predicting missing (masked) words, allowing the model to learn general language statistics.
+- *Fine-tuning:* The pretrained network is adapted to a specific task using a smaller supervised dataset.
+
+*Specifications:*
+- *Vocabulary:* 30,000 tokens
+- *Embedding size:* $D = 1024$
+- *Depth:* 24 Transformer layers (16 attention heads each; query, key, and value dimension = 64, i.e., projection matrices are $1024 times 64$)
+- *MLP hidden size:* 4096
+- *Parameters:* ~340 million
+
+A masked input sentence is passed through the embedding layer and then through the stack of Transformer layers. The output is a contextual representation for each token, which is then used to predict the masked word.
+
+#figure(
+  canvas(length: 1cm, {
+    import draw: *
+
+    // --- 0. Encoder Layer Container (DISENATO PER PRIMO così non copre le frecce) ---
+    rect((2.3, 0.15), (10.6, 3.85),
+      fill: rgb("#F4F6F8"),
+      stroke: (paint: rgb("#5C7A91"), thickness: 0.9pt),
+      radius: 5pt)
+    content((6.45, 3.55), text(size: 7.8pt, weight: "bold", fill: rgb("#2C3E50"))[24× Encoder Layer (inside view)])
+
+    // --- 1. Input Tokens (stacked vertically) ---
+    let tokens = ("The", "[MASK]", "ate")
+    let ty = (2.8, 1.9, 1.0)
+    content((0.75, 3.65), text(size: 7.5pt, weight: "bold")[Input])
+    for i in range(3) {
+      rect((0.0, ty.at(i) - 0.3), (1.5, ty.at(i) + 0.3),
+        fill: if i == 1 { rgb("#C9B6E4") } else { rgb("#EFE6DD") },
+        stroke: (paint: rgb("#7A4E9D"), thickness: 0.7pt),
+        radius: 3pt)
+      content((0.75, ty.at(i)), text(size: 6.5pt, weight: if i == 1 { "bold" } else { "regular" })[#tokens.at(i)])
+      // Arrow directly into Bidirectional Self-Attention
+      line((1.5, ty.at(i)), (2.65, ty.at(i)), mark: (end: ">"), stroke: 0.7pt + rgb("#555555"))
+    }
+    // Backslash davanti al + per evitare che Typst lo trasformi in "1."
+    content((0.75, 0.35), text(size: 6pt, fill: rgb("#555555"))[\+ Pos. Enc.])
+
+    // --- 2a. Bidirectional Self-Attention Box ---
+    rect((2.65, 0.65), (5.05, 3.15),
+      fill: rgb("#FCEAE4"),
+      stroke: (paint: rgb("#9E4B2E"), thickness: 0.8pt),
+      radius: 4pt)
+    content((3.85, 2.9), text(size: 6.3pt, weight: "bold", fill: rgb("#9E4B2E"))[Bidirectional])
+    content((3.85, 2.62), text(size: 6.3pt, weight: "bold", fill: rgb("#9E4B2E"))[Self-Attention])
+
+    // Left & right attention nodes with cross-connections
+    let ny = (2.15, 1.55, 0.95)
+    for i in range(3) {
+      for j in range(3) {
+        line((3.05, ny.at(i)), (4.65, ny.at(j)),
+          stroke: (paint: rgb("#D47A59"), thickness: if i == j { 0.8pt } else { 0.45pt }))
+      }
+    }
+    for i in range(3) {
+      circle((3.05, ny.at(i)), radius: 0.13, fill: rgb("#E08D6E"), stroke: 0.6pt + rgb("#9E4B2E"))
+      circle((4.65, ny.at(i)), radius: 0.13, fill: rgb("#E08D6E"), stroke: 0.6pt + rgb("#9E4B2E"))
+    }
+    content((3.85, 0.4), text(size: 5.8pt, fill: rgb("#555555"))[16 heads ($d_k = 64$)])
+
+    // Residual 1 junction dot + shortcut arc above attention
+    line((2.47, 2.85), (2.47, 3.32), stroke: 0.8pt + rgb("#5C7A91"))
+     line((2.47, 1.95), (2.47, 2.75), stroke: 0.8pt + rgb("#5C7A91"))
+      line((2.47, 1.05), (2.47, 1.85), stroke: 0.8pt + rgb("#5C7A91"))
+    line((2.47, 3.32), (5.55, 3.32), stroke: 0.8pt + rgb("#5C7A91"))
+    line((5.55, 3.32), (5.55, 2.06), mark: (end: ">"), stroke: 0.8pt + rgb("#5C7A91"))
+
+    // Attention -> Add 1
+    line((5.05, 1.9), (5.39, 1.9), mark: (end: ">"), stroke: 0.7pt + rgb("#444444"))
+    circle((5.55, 1.9), radius: 0.16, fill: white, stroke: 0.7pt)
+    content((5.55, 1.9), text(size: 7pt)[$+$])
+
+    // Add 1 -> LayerNorm 1 (estesa fino a 6.05)
+    line((5.71, 1.9), (6.05, 1.9), mark: (end: ">"), stroke: 0.7pt + rgb("#444444"))
+    rect((6.05, 1.25), (6.55, 2.55),
+      fill: rgb("#99E2DC"),
+      stroke: (paint: rgb("#2A7F78"), thickness: 0.7pt),
+      radius: 2pt)
+    content((6.3, 1.9), angle: 90deg, text(size: 6pt, weight: "bold", fill: rgb("#114B47"))[LayerNorm])
+
+    // LayerNorm 1 -> MLP
+    line((6.55, 1.9), (7.0, 1.9), mark: (end: ">"), stroke: 0.7pt + rgb("#444444"))
+
+    // Residual 2 junction dot + shortcut arc above MLP
+
+    line((6.75, 1.9), (6.75, 3.32), stroke: 0.65pt + rgb("#5C7A91"))
+    line((6.75, 3.32), (9.4, 3.32), stroke: 0.65pt + rgb("#5C7A91"))
+    line((9.4, 3.32), (9.4, 2.06), mark: (end: ">"), stroke: 0.65pt + rgb("#5C7A91"))
+
+    // --- 2b. Mini MLP (Fully Connected) ---
+    rect((7.0, 0.65), (8.9, 3.15),
+      fill: rgb("#EBF2F7"),
+      stroke: (paint: rgb("#5C7A91"), thickness: 0.8pt),
+      radius: 4pt)
+    content((7.95, 2.9), text(size: 6.3pt, weight: "bold", fill: rgb("#2C3E50"))[MLP (FFN)])
+
+    let in_y = (2.15, 1.55, 0.95)
+    let hid_y = (2.35, 1.9, 1.45, 1.0)
+    let out_y = (2.15, 1.55, 0.95)
+
+    // Connections: input -> hidden
+    for iy in in_y {
+      for hy in hid_y {
+        line((7.3, iy), (7.95, hy), stroke: (paint: rgb("#7FA3BC"), thickness: 0.4pt))
+      }
+    }
+    // Connections: hidden -> output
+    for hy in hid_y {
+      for oy in out_y {
+        line((7.95, hy), (8.6, oy), stroke: (paint: rgb("#7FA3BC"), thickness: 0.4pt))
+      }
+    }
+    // Nodes
+    for iy in in_y {
+      circle((7.3, iy), radius: 0.1, fill: rgb("#C8D8E4"), stroke: 0.5pt + rgb("#456173"))
+    }
+    for hy in hid_y {
+      circle((7.95, hy), radius: 0.1, fill: rgb("#89B0C9"), stroke: 0.5pt + rgb("#456173"))
+    }
+    for oy in out_y {
+      circle((8.6, oy), radius: 0.1, fill: rgb("#C8D8E4"), stroke: 0.5pt + rgb("#456173"))
+    }
+    content((7.95, 0.4), text(size: 5.8pt, fill: rgb("#555555"))[Hidden: 4096])
+
+    // MLP -> Add 2
+    line((8.9, 1.9), (9.24, 1.9), mark: (end: ">"), stroke: 0.7pt + rgb("#444444"))
+    circle((9.4, 1.9), radius: 0.16, fill: white, stroke: 0.7pt)
+    content((9.4, 1.9), text(size: 7pt)[$+$])
+
+    // Add 2 -> LayerNorm 2
+    line((9.56, 1.9), (9.85, 1.9), mark: (end: ">"), stroke: 0.7pt + rgb("#444444"))
+    rect((9.85, 1.25), (10.3, 2.55),
+      fill: rgb("#99E2DC"),
+      stroke: (paint: rgb("#2A7F78"), thickness: 0.7pt),
+      radius: 2pt)
+    content((10.075, 1.9), angle: 90deg, text(size: 5.8pt, weight: "bold", fill: rgb("#114B47"))[LayerNorm])
+
+    // --- 3. Output / Task Head ---
+    line((10.3, 1.9), (10.95, 1.9), mark: (end: ">"), stroke: 0.9pt + rgb("#444444"))
+    rect((10.95, 0.9), (13.05, 2.9),
+      fill: rgb("#D8E9DF"),
+      stroke: (paint: rgb("#1B4332"), thickness: 0.9pt),
+      radius: 4pt)
+    content((12.0, 2.4), text(size: 7.5pt, weight: "bold", fill: rgb("#1B4332"))[Task Head])
+    line((11.25, 2.05), (12.75, 2.05), stroke: 0.5pt + rgb("#81B29A"))
+    content((12.0, 1.45), align(center)[#text(size: 6.5pt, fill: rgb("#1B4332"))[Predicts\ #emph["woman"]\ for `[MASK]`]])
+  }),
+  caption: [High-level architecture of BERT (Encoder): input tokens pass through 24 stacked layers, each containing bidirectional self-attention, residual connections, LayerNorm, and a token-wise MLP, before reaching the final task head.]
+)
+
+
+#note[BERT stands for Bidirectional Encoder Representations from Transformers. It is bidirectional because the self-attention mechanism allows each token to attend to all other tokens in the input sequence, regardless of their position.]
+=== Decoder Model Example: GPT-3
+
+While structurally very similar to an encoder, a *decoder* has a different goal: generating the next token in a sequence.
+
+*GPT-3* constructs an *autoregressive* generative language model that factors the joint probability of $N$ tokens into a product of conditionals:
+
+$
+  Pr(t_1, t_2, dots, t_N) = Pr(t_1) product_(n=2)^N Pr(t_n mid(|) t_1, dots, t_(n-1))
+$
+
+To generate text, we start with a prompt (or a special `<start>` token), compute the probability distribution over possible next tokens, pick the most likely token or sample from the distribution, append it to the input, and repeat.
+
+*Specifications:*
+- *Context length:* 2,048 tokens (batch size: 3.2 million tokens)
+- *Embedding size:* $D = 12,288$
+- *Depth:* 96 Transformer layers (some using sparse attention)
+- *Attention heads:* 96 heads per layer ($d_k = d_q = d_v = 128$)
+- *Training & size:* Trained on 300 billion tokens; *175 billion parameters*
+
+#figure(
+  canvas(length: 1cm, {
+    import draw: *
+
+    // --- 0. Decoder Layer Container (disegnato per primo così non copre le frecce) ---
+    rect((2.3, 0.15), (10.6, 3.85),
+      fill: rgb("#F4F6F8"),
+      stroke: (paint: rgb("#5C7A91"), thickness: 0.9pt),
+      radius: 5pt)
+    content((6.45, 3.55), text(size: 7.8pt, weight: "bold", fill: rgb("#2C3E50"))[96× Decoder Layer (inside view)])
+
+    // --- 1. Input Tokens (stacked vertically) ---
+    let tokens = ("It", "takes", "great")
+    let ty = (2.8, 1.9, 1.0)
+    content((0.75, 3.65), text(size: 7.5pt, weight: "bold")[Prompt])
+    for i in range(3) {
+      rect((0.0, ty.at(i) - 0.3), (1.5, ty.at(i) + 0.3),
+        fill: rgb("#EFE6DD"),
+        stroke: (paint: rgb("#7A4E9D"), thickness: 0.7pt),
+        radius: 3pt)
+      content((0.75, ty.at(i)), text(size: 6.5pt)[#tokens.at(i)])
+      // Arrow directly into Masked Self-Attention
+      line((1.5, ty.at(i)), (2.65, ty.at(i)), mark: (end: ">"), stroke: 0.7pt + rgb("#555555"))
+    }
+    content((0.75, 0.35), text(size: 6pt, fill: rgb("#555555"))[\+ Pos. Enc.])
+
+    // --- 2a. Masked (Causal) Self-Attention Box ---
+    rect((2.65, 0.65), (5.05, 3.15),
+      fill: rgb("#FCEAE4"),
+      stroke: (paint: rgb("#9E4B2E"), thickness: 0.8pt),
+      radius: 4pt)
+    content((3.85, 2.9), text(size: 6.3pt, weight: "bold", fill: rgb("#9E4B2E"))[Masked (Causal)])
+    content((3.85, 2.62), text(size: 6.3pt, weight: "bold", fill: rgb("#9E4B2E"))[Self-Attention])
+
+    // Causal connections ONLY (token i attends only to j <= i, where index 0 is top "It")
+    let ny = (2.15, 1.55, 0.95)
+    for i in range(3) {
+      for j in range(3) {
+        if j <= i {
+          line((3.05, ny.at(j)), (4.65, ny.at(i)),
+            stroke: (paint: rgb("#D47A59"), thickness: if i == j { 0.85pt } else { 0.5pt }))
+        }
+      }
+    }
+    for i in range(3) {
+      circle((3.05, ny.at(i)), radius: 0.13, fill: rgb("#E08D6E"), stroke: 0.6pt + rgb("#9E4B2E"))
+      circle((4.65, ny.at(i)), radius: 0.13, fill: rgb("#E08D6E"), stroke: 0.6pt + rgb("#9E4B2E"))
+    }
+    content((3.85, 0.4), text(size: 5.8pt, fill: rgb("#555555"))[96 heads ($d_k = 128$)])
+
+    // Residual 1 junction dot + shortcut arc above attention
+    line((2.47, 2.85), (2.47, 3.32), stroke: 0.8pt + rgb("#5C7A91"))
+     line((2.47, 1.95), (2.47, 2.75), stroke: 0.8pt + rgb("#5C7A91"))
+     line((2.47, 1.05), (2.47, 1.85), stroke: 0.8pt + rgb("#5C7A91"))
+    line((2.47, 3.32), (5.55, 3.32), stroke: 0.8pt + rgb("#5C7A91"))
+    line((5.55, 3.32), (5.55, 2.06), mark: (end: ">"), stroke: 0.8pt + rgb("#5C7A91"))
+
+    // Attention -> Add 1
+    line((5.05, 1.9), (5.39, 1.9), mark: (end: ">"), stroke: 0.7pt + rgb("#444444"))
+    circle((5.55, 1.9), radius: 0.16, fill: white, stroke: 0.7pt)
+    content((5.55, 1.9), text(size: 7pt)[$+$])
+
+    // Add 1 -> LayerNorm 1
+    line((5.71, 1.9), (6.05, 1.9), mark: (end: ">"), stroke: 0.7pt + rgb("#444444"))
+    rect((6.05, 1.25), (6.55, 2.55),
+      fill: rgb("#99E2DC"),
+      stroke: (paint: rgb("#2A7F78"), thickness: 0.7pt),
+      radius: 2pt)
+    content((6.3, 1.9), angle: 90deg, text(size: 6pt, weight: "bold", fill: rgb("#114B47"))[LayerNorm])
+
+    // LayerNorm 1 -> MLP
+    line((6.55, 1.9), (7.0, 1.9), mark: (end: ">"), stroke: 0.7pt + rgb("#444444"))
+
+    // Residual 2 junction dot + shortcut arc above MLP
+    line((6.75, 1.9), (6.75, 3.32), stroke: 0.65pt + rgb("#5C7A91"))
+    line((6.75, 3.32), (9.4, 3.32), stroke: 0.65pt + rgb("#5C7A91"))
+    line((9.4, 3.32), (9.4, 2.06), mark: (end: ">"), stroke: 0.65pt + rgb("#5C7A91"))
+
+    // --- 2b. Mini MLP (Fully Connected) ---
+    rect((7.0, 0.65), (8.9, 3.15),
+      fill: rgb("#EBF2F7"),
+      stroke: (paint: rgb("#5C7A91"), thickness: 0.8pt),
+      radius: 4pt)
+    content((7.95, 2.9), text(size: 6.3pt, weight: "bold", fill: rgb("#2C3E50"))[MLP (FFN)])
+
+    let in_y = (2.15, 1.55, 0.95)
+    let hid_y = (2.35, 1.9, 1.45, 1.0)
+    let out_y = (2.15, 1.55, 0.95)
+
+    for iy in in_y {
+      for hy in hid_y {
+        line((7.3, iy), (7.95, hy), stroke: (paint: rgb("#7FA3BC"), thickness: 0.4pt))
+      }
+    }
+    for hy in hid_y {
+      for oy in out_y {
+        line((7.95, hy), (8.6, oy), stroke: (paint: rgb("#7FA3BC"), thickness: 0.4pt))
+      }
+    }
+    for iy in in_y {
+      circle((7.3, iy), radius: 0.1, fill: rgb("#C8D8E4"), stroke: 0.5pt + rgb("#456173"))
+    }
+    for hy in hid_y {
+      circle((7.95, hy), radius: 0.1, fill: rgb("#89B0C9"), stroke: 0.5pt + rgb("#456173"))
+    }
+    for oy in out_y {
+      circle((8.6, oy), radius: 0.1, fill: rgb("#C8D8E4"), stroke: 0.5pt + rgb("#456173"))
+    }
+    content((7.95, 0.4), text(size: 5.8pt, fill: rgb("#555555"))[$D = 12288$])
+
+    // MLP -> Add 2
+    line((8.9, 1.9), (9.24, 1.9), mark: (end: ">"), stroke: 0.7pt + rgb("#444444"))
+    circle((9.4, 1.9), radius: 0.16, fill: white, stroke: 0.7pt)
+    content((9.4, 1.9), text(size: 7pt)[$+$])
+
+    // Add 2 -> LayerNorm 2
+    line((9.56, 1.9), (9.85, 1.9), mark: (end: ">"), stroke: 0.7pt + rgb("#444444"))
+    rect((9.85, 1.25), (10.3, 2.55),
+      fill: rgb("#99E2DC"),
+      stroke: (paint: rgb("#2A7F78"), thickness: 0.7pt),
+      radius: 2pt)
+    content((10.075, 1.9), angle: 90deg, text(size: 5.8pt, weight: "bold", fill: rgb("#114B47"))[LayerNorm])
+
+    // --- 3. Output / LM Head (Softmax) ---
+    line((10.3, 1.9), (10.95, 1.9), mark: (end: ">"), stroke: 0.9pt + rgb("#444444"))
+    rect((10.95, 0.9), (13.05, 2.9),
+      fill: rgb("#D8E9DF"),
+      stroke: (paint: rgb("#1B4332"), thickness: 0.9pt),
+      radius: 4pt)
+    content((12.0, 2.4), text(size: 7.5pt, weight: "bold", fill: rgb("#1B4332"))[LM Head])
+    line((11.25, 2.05), (12.75, 2.05), stroke: 0.5pt + rgb("#81B29A"))
+    content((12.0, 1.45), align(center)[#text(size: 6.3pt, fill: rgb("#1B4332"))[Softmax →\ next token:\ #emph["courage"]]])
+
+    // --- 4. Autoregressive Feedback Loop ---
+    let loop_stroke = (paint: rgb("#C62828"), thickness: 0.9pt, dash: "dashed")
+    line((12.0, 0.9), (12.0, -0.3), stroke: loop_stroke)
+    line((12.0, -0.3), (0.75, -0.3), stroke: loop_stroke)
+    line((0.75, -0.3), (0.75, 0.15), mark: (end: ">"), stroke: loop_stroke)
+    content((6.45, -0.58), text(size: 6.5pt, fill: rgb("#C62828"))[*Autoregressive loop:* append predicted token and repeat])
+  }),
+  caption: [High-level architecture of GPT-3 (Decoder): input tokens pass through 96 stacked layers using causal/masked self-attention (attending only to past and current tokens), residual connections, LayerNorm, and a token-wise MLP. The LM Head outputs the next token, which is appended back to the prompt.]
+)
+
+
+Structurally, a decoder layer (like in GPT-3) is nearly identical to an encoder layer (like in BERT): both stack Self-Attention, residual connections, LayerNorm, and a token-wise MLP. Inside the layer, the main difference is *causal masking*, which ensures each token only attends to itself and previous tokens.
+
+At the macro level, the red feedback arrow in GPT-3 represents an *autoregressive loop*, which can visually resemble a backward skip connection or backpropagation, though it does something completely different:
+- *Not backpropagation:* It does not propagate gradients or update weights. The model parameters stay frozen during generation.
+- *Sequential forward passes:* Instead, the newly predicted token is simply appended to the input prompt, and the entire extended sequence runs through a fresh forward pass to predict the next token.
+
+=== Encoder–Decoder Example: Machine Translation
+
+Sequence-to-sequence tasks like machine translation (e.g., English → Italian) require both an *Encoder* to understand the source sentence and a *Decoder* to generate the target sentence:
+- The *Encoder* processes the entire source sentence bidirectionally through Transformer layers to build output representations for every token.
+- During training, the *Decoder* receives the ground-truth target sentence and learns to predict the next token at each position. During inference, it generates the translation autoregressively, one token at a time.
+- *Cross-attention (encoder–decoder attention):* In the decoder layers, an extra attention block lets the decoder consult the encoder's output at every step:
+  - *Queries ($Q$)* come from the *Decoder* (what the decoder is currently trying to translate).
+  - *Keys ($K$) and Values ($V$)* come from the *Encoder* (the full meaning of the source sentence).
+
+  Each translated word is therefore conditioned on both the previously generated output words and the entire source sentence.
+
+#figure(
+  canvas(length: 1cm, {
+    import draw: *
+
+    // --- 1. Encoder Side (Source: English) ---
+    rect((0.0, 0.3), (4.6, 3.6),
+      fill: col-purple-pale,
+      stroke: (paint: col-purple, thickness: 0.9pt),
+      radius: 5pt)
+    content((2.3, 3.3), text(size: 7.5pt, weight: "bold", fill: col-purple)[ENCODER (Source: EN)])
+
+    // Input tokens EN
+    let en = ("The", "cat", "sleeps")
+    let ey = (2.5, 1.7, 0.9)
+    for i in range(3) {
+      rect((0.25, ey.at(i) - 0.25), (1.35, ey.at(i) + 0.25),
+        fill: white, stroke: 0.6pt + col-purple, radius: 2pt)
+      content((0.8, ey.at(i)), text(size: 6.5pt)[#en.at(i)])
+      line((1.35, ey.at(i)), (1.85, ey.at(i)), mark: (end: ">"), stroke: 0.6pt + col-purple)
+    }
+
+    // Encoder layers block
+    rect((1.85, 0.65), (4.3, 2.8),
+      fill: col-purple, stroke: (paint: col-purple, thickness: 0.8pt), radius: 4pt)
+    content((3.075, 1.95), align(center)[#text(size: 7pt, weight: "bold", fill: white)[Bidirectional\ Self-Attention\ + MLP]])
+    content((3.075, 1.05), text(size: 6pt, fill: col-purple-pale)[Context vectors])
+
+    // --- Cross-Attention Bridge (K, V from Encoder) ---
+    line((4.3, 1.95), (6.0, 1.95), mark: (end: ">"), stroke: (paint: col-accent, thickness: 1.1pt))
+    content((5.15, 2.25), text(size: 6.5pt, weight: "bold", fill: col-accent)[$K, V$])
+    content((5.15, 1.65), text(size: 5.5pt, fill: col-slate)[from source])
+
+    // --- 2. Decoder Side (Target: IT) ---
+    rect((5.7, 0.3), (12.6, 3.6),
+      fill: col-green-pale,
+      stroke: (paint: col-dark, thickness: 0.9pt),
+      radius: 5pt)
+    content((9.15, 3.3), text(size: 7.5pt, weight: "bold", fill: col-dark)[DECODER (Target: IT)])
+
+    // Cross-Attention block
+    rect((6.0, 1.0), (8.2, 2.65),
+      fill: col-accent, stroke: (paint: col-accent, thickness: 0.8pt), radius: 4pt)
+    content((7.1, 2.05), align(center)[#text(size: 7pt, weight: "bold", fill: white)[Cross-\ Attention]])
+    content((7.1, 1.35), text(size: 6pt, fill: white)[$Q$ (dec) · $K, V$ (enc)])
+
+    // Arrow to Masked SA + MLP
+    line((8.2, 1.82), (8.75, 1.82), mark: (end: ">"), stroke: 0.8pt + col-dark)
+
+    // Decoder MLP / Masked SA
+    rect((8.75, 1.0), (10.55, 2.65),
+      fill: col-green, stroke: (paint: col-dark, thickness: 0.8pt), radius: 4pt)
+    content((9.65, 1.82), align(center)[#text(size: 6.8pt, weight: "bold", fill: white)[Masked SA\ + MLP\ + Softmax]])
+
+    // Output tokens IT
+    line((10.55, 1.82), (11.0, 1.82), mark: (end: ">"), stroke: 0.8pt + col-dark)
+    rect((11.0, 1.15), (12.35, 2.5),
+      fill: white, stroke: 0.8pt + col-dark, radius: 3pt)
+    content((11.675, 2.15), text(size: 6.5pt, weight: "bold", fill: col-dark)[Output])
+    content((11.675, 1.55), align(center)[#text(size: 6.3pt, style: "italic")[Il gatto\ dorme]])
+
+    // Query arrow (Q) coming from previously generated tokens
+    let loop_c = col-dark
+    line((11.675, 1.15), (11.675, 0.55), stroke: (paint: loop_c, thickness: 0.8pt, dash: "dashed"))
+    line((11.675, 0.55), (7.1, 0.55), stroke: (paint: loop_c, thickness: 0.8pt, dash: "dashed"))
+    line((7.1, 0.55), (7.1, 1.0), mark: (end: ">"), stroke: (paint: loop_c, thickness: 0.8pt, dash: "dashed"))
+    content((9.4, 0.75), text(size: 5.8pt, fill: col-dark)[*Autoregressive $Q$:* previously generated words])
+  }),
+  caption: [Machine translation with an Encoder–Decoder Transformer. The encoder reads the source sentence once and provides Keys and Values ($K, V$) via cross-attention, while the decoder generates the target sentence token by token.]
+)
+
+=== Encoder–Decoder Example: Whisper (Speech-to-Text)
+
+*Whisper* uses the *exact same* Encoder–Decoder Transformer paradigm, simply replacing input text tokens with *audio features*:
+1. Raw audio is converted into a *Log-Mel Spectrogram* (a 2D time–frequency representation).
+2. A short stack of *1D convolutions* processes the spectrogram and passes it to the *Transformer Encoder*, which builds audio representations.
+3. The *Transformer Decoder* takes special task tokens (e.g., `<|transcribe|>`, `<|it|>`) and uses *Cross-Attention* over the encoder's audio features to generate the text transcription autoregressively.
+
+#figure(
+  canvas(length: 1cm, {
+    import draw: *
+
+    // --- 1. Audio Input ---
+    rect((0.0, 1.1), (1.7, 2.5),
+      fill: col-gray-light, stroke: 0.8pt + col-slate, radius: 3pt)
+    content((0.85, 2.15), text(size: 6.8pt, weight: "bold", fill: col-slate)[Audio Wave])
+    // Simple stylized waveform
+    line((0.25, 1.55), (0.4, 1.85), (0.55, 1.3), (0.7, 1.9), (0.85, 1.4), (1.0, 1.8), (1.15, 1.35), (1.3, 1.75), (1.45, 1.55),
+      stroke: (paint: col-purple, thickness: 0.9pt))
+
+    line((1.7, 1.8), (2.15, 1.8), mark: (end: ">"), stroke: 0.8pt + col-slate)
+
+    // --- 2. Log-Mel Spectrogram ---
+    rect((2.15, 1.1), (3.8, 2.5),
+      fill: col-purple-pale, stroke: 0.8pt + col-purple, radius: 3pt)
+    content((2.975, 2.0), align(center)[#text(size: 6.3pt, weight: "bold", fill: col-purple)[Log-Mel\ Spectrogram]])
+    content((2.975, 1.38), text(size: 5.5pt, fill: col-slate)[(time × freq)])
+
+    line((3.8, 1.8), (4.25, 1.8), mark: (end: ">"), stroke: 0.8pt + col-purple)
+
+    // --- 3. Whisper Encoder ---
+    rect((4.25, 0.75), (6.5, 2.85),
+      fill: col-purple, stroke: 0.9pt + col-purple, radius: 4pt)
+    content((5.375, 2.5), text(size: 7pt, weight: "bold", fill: white)[ENCODER])
+    content((5.375, 1.7), align(center)[#text(size: 6.3pt, fill: col-purple-pale)[2× Conv1D\ + Transformer\ Encoder layers]])
+
+    // --- Cross-Attention Bridge ---
+    line((6.5, 1.8), (7.65, 1.8), mark: (end: ">"), stroke: (paint: col-accent, thickness: 1.1pt))
+    content((7.075, 2.12), text(size: 6.3pt, weight: "bold", fill: col-accent)[$K, V$])
+    content((7.075, 1.5), text(size: 5.3pt, fill: col-slate)[audio])
+
+    // --- 4. Whisper Decoder ---
+    rect((7.65, 0.75), (10.5, 2.85),
+      fill: col-green, stroke: 0.9pt + col-dark, radius: 4pt)
+    content((9.075, 2.5), text(size: 7pt, weight: "bold", fill: white)[DECODER])
+    rect((7.95, 1.1), (10.2, 2.15),
+      fill: col-accent, stroke: none, radius: 3pt)
+    content((9.075, 1.62), align(center)[#text(size: 6.2pt, weight: "bold", fill: white)[Masked SA +\ Cross-Attention\ + MLP]])
+
+    // --- 5. Text Output ---
+    line((10.5, 1.8), (11.0, 1.8), mark: (end: ">"), stroke: 0.8pt + col-dark)
+    rect((11.0, 1.1), (12.8, 2.5),
+      fill: col-green-pale, stroke: 0.8pt + col-dark, radius: 3pt)
+    content((11.9, 2.15), text(size: 6.8pt, weight: "bold", fill: col-dark)[Transcript])
+    content((11.9, 1.55), align(center)[#text(size: 6.1pt, style: "italic")["The cat\ sleeps."]])
+
+    // Task token prompt feeding decoder
+    content((9.075, 0.35), text(size: 5.6pt, fill: col-dark)[`<|start|> <|en|> <|transcribe|>`])
+    line((9.075, 0.5), (9.075, 0.75), mark: (end: ">"), stroke: 0.7pt + col-dark)
+  }),
+  caption: [High-level architecture of Whisper: an Encoder–Decoder Transformer where the encoder converts a Log-Mel spectrogram into audio features ($K, V$) and the decoder autoregressively transcribes them into text.]
 )

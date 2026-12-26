@@ -824,6 +824,8 @@ An example is machine translation: the encoder processes the sentence in the sou
   caption: [Seq2Seq diagram of machine translation using an Encoder–Decoder with context vector $z$.]
 )
 
+#note[These ideas will be expanded in detail in the next chapter on Transformers]
+
 === Data Compression
 
 In the context of compression, the encoder transforms data into an encoded representation that occupies less space or can be transmitted more efficiently. The decoder receives the representation and reconstructs the data.
