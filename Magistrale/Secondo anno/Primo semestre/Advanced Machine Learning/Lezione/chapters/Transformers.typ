@@ -27,8 +27,6 @@ Language datasets share some of the characteristics of image data:
 + The statistics are similar at every position (no need to re-learn the meaning of the word dog at every possible position in a body of text).
 + Language datasets have the complication that input sequences are of variable length, and unlike images, there is no easy way to resize them.
 
-== Processing Text Data
-
 Consider the following passage:
 
 #quote(block: true)[
@@ -651,6 +649,117 @@ Their dot product yields a high score for $bold(k)_("restaurant")^top bold(q)_("
   caption: [Full pipeline for computing dot-product attention weights ($N = 3, D = 4$): inputs are projected into queries $bold(q)_n$ and keys $bold(k)_m$ via shared parameters, combined through pairwise dot products, normalized by softmax, and expanded into the sparse attention weight matrix $a[bold(x)_m, bold(x)_n] bold(I)_D$.]
 )
 
+=== Scaled Dot-Product Self-Attention
+
+As the query/key dimension $D_q$ grows, the variance of the dot product $q dot k$ scales proportionally to $D_q$. Large scores push Softmax into flat, saturated regions where *gradients nearly vanish*, stalling training.
+
+To keep score variance around $1$ (assuming unit-variance inputs), the dot products are divided by $sqrt(D_q)$:
+
+$
+  "Sa"[X] = V dot "Softmax"(frac(K^T Q, sqrt(D_q)))
+$
+
+#figure(
+  canvas(length: 1cm, {
+    import draw: *
+
+    // --- Panel 1: Raw vs Scaled Scores ---
+    content((2.1, 3.65), [*1. Dot-product scores ($D_q = 4$)*])
+    content((2.1, 3.2), text(size: 7.5pt, fill: rgb("#555555"))[Raw inputs: $q dot k_1 = 4.0$, $q dot k_2 = 0.0$])
+
+    // Grid & axes
+    for y in (0.5, 1.0, 1.5, 2.0, 2.5) {
+      line((0, y), (4.2, y), stroke: (paint: rgb("#E5E5E5"), thickness: 0.5pt, dash: "dotted"))
+    }
+    line((0, 0), (4.2, 0), stroke: 0.9pt + rgb("#333333"))
+    line((0, 0), (0, 2.75), stroke: 0.9pt + rgb("#333333"))
+
+    // Y-axis ticks
+    for (val, label) in ((0.0, "0"), (1.25, "2"), (2.5, "4")) {
+      line((-0.1, val), (0, val), stroke: 0.8pt)
+      content((-0.2, val), anchor: "east", text(size: 7.5pt)[#label])
+    }
+
+    // Unscaled group (k1=4 -> 2.5, k2=0 -> 0.06)
+    rect((0.4, 0), (1.05, 2.5), fill: rgb("#C9B6E4"), stroke: 0.8pt + rgb("#7A4E9D"), radius: (north: 2pt))
+    content((0.725, 2.7), text(size: 7.5pt, weight: "bold")[4.0])
+    content((0.725, 0.25), text(size: 7pt, fill: rgb("#3A1F5D"))[$k_1$])
+
+    rect((1.15, 0), (1.8, 0.06), fill: rgb("#C9B6E4"), stroke: 0.8pt + rgb("#7A4E9D"))
+    content((1.475, 0.25), text(size: 7.5pt)[0.0 ($k_2$)])
+    content((1.1, -0.35), text(size: 8pt, weight: "bold")[Unscaled])
+
+    // Scaled group (k1=2 -> 1.25, k2=0 -> 0.06)
+    rect((2.35, 0), (3.0, 1.25), fill: rgb("#D8E9DF"), stroke: 0.8pt + rgb("#40916C"), radius: (north: 2pt))
+    content((2.675, 1.45), text(size: 7.5pt, weight: "bold")[2.0])
+    content((2.675, 0.25), text(size: 7pt, fill: rgb("#1B4332"))[$k_1$])
+
+    rect((3.1, 0), (3.75, 0.06), fill: rgb("#D8E9DF"), stroke: 0.8pt + rgb("#40916C"))
+    content((3.425, 0.25), text(size: 7.5pt)[0.0 ($k_2$)])
+    content((3.05, -0.35), text(size: 8pt, weight: "bold")[Scaled ($÷ 2$)])
+
+    // --- Connector Arrow ---
+    line((4.45, 1.35), (5.35, 1.35), mark: (end: ">"), stroke: 1.1pt + rgb("#555555"))
+    content((4.9, 1.65), text(size: 7.5pt, weight: "bold")[Softmax])
+
+    // --- Panel 2: Attention Weights ---
+    content((7.8, 3.65), [*2. Attention weights ($alpha_i$)*])
+    content((7.8, 3.2), text(size: 7.5pt, fill: rgb("#555555"))[Sum of weights = 100%])
+
+    let bar_x = 5.7
+    let max_w = 3.2
+
+    // Unscaled bars
+    content((bar_x, 2.55), anchor: "west", text(size: 8pt, weight: "bold", fill: rgb("#5A327A"))[Unscaled — saturated (winner takes all)])
+    rect((bar_x, 1.95), (bar_x + max_w * 0.982, 2.33), fill: rgb("#7A4E9D"), radius: 2pt)
+    content((bar_x + max_w * 0.982 + 0.15, 2.14), anchor: "west", text(size: 7.5pt, weight: "bold")[98.2% ($k_1$)])
+
+    rect((bar_x, 1.48), (bar_x + max_w * 0.018, 1.86), fill: rgb("#40916C"), radius: 1pt)
+    content((bar_x + max_w * 0.018 + 0.15, 1.67), anchor: "west", text(size: 7.5pt)[1.8% ($k_2$) — nearly ignored])
+
+    // Divider line
+    line((bar_x, 1.25), (bar_x + 4.3, 1.25), stroke: (paint: rgb("#E0E0E0"), thickness: 0.6pt))
+
+    // Scaled bars
+    content((bar_x, 0.95), anchor: "west", text(size: 8pt, weight: "bold", fill: rgb("#1B4332"))[Scaled — smoother distribution])
+    rect((bar_x, 0.35), (bar_x + max_w * 0.881, 0.73), fill: rgb("#7A4E9D"), radius: 2pt)
+    content((bar_x + max_w * 0.881 + 0.15, 0.54), anchor: "west", text(size: 7.5pt, weight: "bold")[88.1% ($k_1$)])
+
+    rect((bar_x, -0.12), (bar_x + max_w * 0.119, 0.26), fill: rgb("#40916C"), radius: 2pt)
+    content((bar_x + max_w * 0.119 + 0.15, 0.07), anchor: "west", text(size: 7.5pt)[11.9% ($k_2$) — contributes])
+
+    // --- Panel 3: Gradient Impact ---
+    rect((10.85, -0.25), (14.1, 2.85),
+      fill: rgb("#F8F9FA"),
+      stroke: (paint: rgb("#B0BEC5"), thickness: 0.8pt, dash: "dashed"),
+      radius: 4pt)
+    content((12.475, 3.65), [*3. Training signal*])
+    content((12.475, 3.2), text(size: 7.5pt, fill: rgb("#555555"))[Softmax gradient $p_1(1 - p_1)$])
+
+    // Mini gradient bar comparison
+    content((11.15, 2.35), anchor: "west", text(size: 7.5pt)[*Unscaled:* `0.018`])
+    rect((11.15, 1.9), (11.15 + 0.43, 2.18), fill: rgb("#7A4E9D"), radius: 1pt)
+
+    content((11.15, 1.45), anchor: "west", text(size: 7.5pt)[*Scaled:* `0.105`])
+    rect((11.15, 1.0), (11.15 + 2.5, 1.28), fill: rgb("#40916C"), radius: 1pt)
+
+    line((11.15, 0.72), (13.8, 0.72), stroke: 0.5pt + rgb("#CCCCCC"))
+    content((12.475, 0.25), align(center)[
+      #text(size: 8pt, fill: rgb("#1B4332"))[
+        *~6× stronger gradient*\
+        #text(size: 7pt, fill: rgb("#444444"))[avoids vanishing updates]
+      ]
+    ])
+  }),
+  caption: [Effect of scaling for $D_q = 4$.]
+)
+
+#note[*Key takeaways*:
+- *Prevents Softmax saturation:* Keeps attention scores in a well-behaved range regardless of $D_q$.
+- *Stabilizes training:* Larger gradients flow through Softmax back into $W^Q$ and $W^K$.
+- *Zero overhead:* Adds no trainable parameters and only a negligible $O(n^2)$ scaling step on top of the $O(n^2 D_q)$ matrix multiplication.
+]
+
 === Self-Attention Summary
 
 The $n$-th output is a weighted sum of the same linear transformation $bold(v)_m = bold(W)_v bold(x)_m + bold(b)_v$ applied to all inputs, where the attention weights are non-negative and sum to one. These weights depend on a measure of similarity between input $bold(x)_n$ and all other inputs.
@@ -1081,117 +1190,6 @@ This makes relative encodings especially strong at capturing local grammar, reco
   caption: [Relative distance matrix: each cell shows how many words ahead or behind another word is relative to the current word.]
 )
 
-== Scaled Dot-Product Self-Attention
-
-As the query/key dimension $D_q$ grows, the variance of the dot product $q dot k$ scales proportionally to $D_q$. Large scores push Softmax into flat, saturated regions where *gradients nearly vanish*, stalling training.
-
-To keep score variance around $1$ (assuming unit-variance inputs), the dot products are divided by $sqrt(D_q)$:
-
-$
-  "Sa"[X] = V dot "Softmax"(frac(K^T Q, sqrt(D_q)))
-$
-
-#figure(
-  canvas(length: 1cm, {
-    import draw: *
-
-    // --- Panel 1: Raw vs Scaled Scores ---
-    content((2.1, 3.65), [*1. Dot-product scores ($D_q = 4$)*])
-    content((2.1, 3.2), text(size: 7.5pt, fill: rgb("#555555"))[Raw inputs: $q dot k_1 = 4.0$, $q dot k_2 = 0.0$])
-
-    // Grid & axes
-    for y in (0.5, 1.0, 1.5, 2.0, 2.5) {
-      line((0, y), (4.2, y), stroke: (paint: rgb("#E5E5E5"), thickness: 0.5pt, dash: "dotted"))
-    }
-    line((0, 0), (4.2, 0), stroke: 0.9pt + rgb("#333333"))
-    line((0, 0), (0, 2.75), stroke: 0.9pt + rgb("#333333"))
-
-    // Y-axis ticks
-    for (val, label) in ((0.0, "0"), (1.25, "2"), (2.5, "4")) {
-      line((-0.1, val), (0, val), stroke: 0.8pt)
-      content((-0.2, val), anchor: "east", text(size: 7.5pt)[#label])
-    }
-
-    // Unscaled group (k1=4 -> 2.5, k2=0 -> 0.06)
-    rect((0.4, 0), (1.05, 2.5), fill: rgb("#C9B6E4"), stroke: 0.8pt + rgb("#7A4E9D"), radius: (north: 2pt))
-    content((0.725, 2.7), text(size: 7.5pt, weight: "bold")[4.0])
-    content((0.725, 0.25), text(size: 7pt, fill: rgb("#3A1F5D"))[$k_1$])
-
-    rect((1.15, 0), (1.8, 0.06), fill: rgb("#C9B6E4"), stroke: 0.8pt + rgb("#7A4E9D"))
-    content((1.475, 0.25), text(size: 7.5pt)[0.0 ($k_2$)])
-    content((1.1, -0.35), text(size: 8pt, weight: "bold")[Unscaled])
-
-    // Scaled group (k1=2 -> 1.25, k2=0 -> 0.06)
-    rect((2.35, 0), (3.0, 1.25), fill: rgb("#D8E9DF"), stroke: 0.8pt + rgb("#40916C"), radius: (north: 2pt))
-    content((2.675, 1.45), text(size: 7.5pt, weight: "bold")[2.0])
-    content((2.675, 0.25), text(size: 7pt, fill: rgb("#1B4332"))[$k_1$])
-
-    rect((3.1, 0), (3.75, 0.06), fill: rgb("#D8E9DF"), stroke: 0.8pt + rgb("#40916C"))
-    content((3.425, 0.25), text(size: 7.5pt)[0.0 ($k_2$)])
-    content((3.05, -0.35), text(size: 8pt, weight: "bold")[Scaled ($÷ 2$)])
-
-    // --- Connector Arrow ---
-    line((4.45, 1.35), (5.35, 1.35), mark: (end: ">"), stroke: 1.1pt + rgb("#555555"))
-    content((4.9, 1.65), text(size: 7.5pt, weight: "bold")[Softmax])
-
-    // --- Panel 2: Attention Weights ---
-    content((7.8, 3.65), [*2. Attention weights ($alpha_i$)*])
-    content((7.8, 3.2), text(size: 7.5pt, fill: rgb("#555555"))[Sum of weights = 100%])
-
-    let bar_x = 5.7
-    let max_w = 3.2
-
-    // Unscaled bars
-    content((bar_x, 2.55), anchor: "west", text(size: 8pt, weight: "bold", fill: rgb("#5A327A"))[Unscaled — saturated (winner takes all)])
-    rect((bar_x, 1.95), (bar_x + max_w * 0.982, 2.33), fill: rgb("#7A4E9D"), radius: 2pt)
-    content((bar_x + max_w * 0.982 + 0.15, 2.14), anchor: "west", text(size: 7.5pt, weight: "bold")[98.2% ($k_1$)])
-
-    rect((bar_x, 1.48), (bar_x + max_w * 0.018, 1.86), fill: rgb("#40916C"), radius: 1pt)
-    content((bar_x + max_w * 0.018 + 0.15, 1.67), anchor: "west", text(size: 7.5pt)[1.8% ($k_2$) — nearly ignored])
-
-    // Divider line
-    line((bar_x, 1.25), (bar_x + 4.3, 1.25), stroke: (paint: rgb("#E0E0E0"), thickness: 0.6pt))
-
-    // Scaled bars
-    content((bar_x, 0.95), anchor: "west", text(size: 8pt, weight: "bold", fill: rgb("#1B4332"))[Scaled — smoother distribution])
-    rect((bar_x, 0.35), (bar_x + max_w * 0.881, 0.73), fill: rgb("#7A4E9D"), radius: 2pt)
-    content((bar_x + max_w * 0.881 + 0.15, 0.54), anchor: "west", text(size: 7.5pt, weight: "bold")[88.1% ($k_1$)])
-
-    rect((bar_x, -0.12), (bar_x + max_w * 0.119, 0.26), fill: rgb("#40916C"), radius: 2pt)
-    content((bar_x + max_w * 0.119 + 0.15, 0.07), anchor: "west", text(size: 7.5pt)[11.9% ($k_2$) — contributes])
-
-    // --- Panel 3: Gradient Impact ---
-    rect((10.85, -0.25), (14.1, 2.85),
-      fill: rgb("#F8F9FA"),
-      stroke: (paint: rgb("#B0BEC5"), thickness: 0.8pt, dash: "dashed"),
-      radius: 4pt)
-    content((12.475, 3.65), [*3. Training signal*])
-    content((12.475, 3.2), text(size: 7.5pt, fill: rgb("#555555"))[Softmax gradient $p_1(1 - p_1)$])
-
-    // Mini gradient bar comparison
-    content((11.15, 2.35), anchor: "west", text(size: 7.5pt)[*Unscaled:* `0.018`])
-    rect((11.15, 1.9), (11.15 + 0.43, 2.18), fill: rgb("#7A4E9D"), radius: 1pt)
-
-    content((11.15, 1.45), anchor: "west", text(size: 7.5pt)[*Scaled:* `0.105`])
-    rect((11.15, 1.0), (11.15 + 2.5, 1.28), fill: rgb("#40916C"), radius: 1pt)
-
-    line((11.15, 0.72), (13.8, 0.72), stroke: 0.5pt + rgb("#CCCCCC"))
-    content((12.475, 0.25), align(center)[
-      #text(size: 8pt, fill: rgb("#1B4332"))[
-        *~6× stronger gradient*\
-        #text(size: 7pt, fill: rgb("#444444"))[avoids vanishing updates]
-      ]
-    ])
-  }),
-  caption: [Effect of scaling for $D_q = 4$ with raw scores $(4, 0)$. Dividing by $sqrt(D_q) = 2$ keeps Softmax out of saturation, allows secondary tokens ($k_2$) to contribute, and preserves a ~6× stronger gradient during backpropagation.]
-)
-
-#note[*Key takeaways*:
-- *Prevents Softmax saturation:* Keeps attention scores in a well-behaved range regardless of $D_q$.
-- *Stabilizes training:* Larger gradients flow through Softmax back into $W^Q$ and $W^K$.
-- *Zero overhead:* Adds no trainable parameters and only a negligible $O(n^2)$ scaling step on top of the $O(n^2 D_q)$ matrix multiplication.
-]
-
 == Multi-Head Self-Attention
 
 In practice, multiple self-attention mechanisms are applied *in parallel*; this is known as *multi-head self-attention*. 
@@ -1422,3 +1420,180 @@ To make the merging process richer or adaptive (similar in spirit to how archite
   $
 
 - *Mixture-of-Heads (MoH):* Inspired by Mixture-of-Experts, a learned router selects and weights only a subset of heads for each token, dynamically deciding which perspectives matter most for that specific input.
+
+== Transformer Layers
+
+Self-attention is only one component of a full *Transformer layer*. Each layer processes the sequence of token representations through two main sub-blocks:
+
+- *Multi-head self-attention:* Allows token representations to interact with each other and exchange context across the sequence.
+- *Parallel neural networks (MLP):* A fully connected network applied *independently* to each token representation to transform its features.
+
+Both sub-blocks use two key architectural ingredients:
+- *Residual connections:* The output of each sub-block is added back to its original input. This creates a direct shortcut for information—and especially for gradients during backpropagation—making deep networks much easier to train.
+- *LayerNorm:* Applied after each residual addition (similar to BatchNorm, but normalizing across the features of tokens within a *single* sequence). It keeps activations well-scaled and stabilizes training.
+
+In a real Transformer, many of these layers are stacked sequentially.
+
+#figure(
+  canvas(length: 0.95cm, {
+    import draw: *
+
+    // Helper labels
+    content((0.6, 3.65), anchor: "west", [*1. Forward Pass (data flows left → right)*])
+
+    // Container
+    rect((1.3, 0.35), (12.7, 3.25),
+      fill: rgb("#F4F6F8"),
+      stroke: (paint: rgb("#90A4AE"), thickness: 0.8pt),
+      radius: 6pt)
+
+    // Input & Output
+    rect((0.0, 1.0), (0.95, 2.0), fill: rgb("#FFFFFF"), stroke: 0.8pt)
+    content((0.475, 0.7), text(size: 7.5pt)[Input])
+    line((0.95, 1.5), (2.25, 1.5), mark: (end: ">"), stroke: 0.9pt + rgb("#333333"))
+
+    // Multi-head self-attention
+    rect((2.25, 0.95), (4.65, 2.05),
+      fill: rgb("#E08D6E"),
+      stroke: (paint: rgb("#9E4B2E"), thickness: 0.8pt),
+      radius: 5pt)
+    content((3.45, 1.5), align(center)[#text(size: 8pt, weight: "bold")[Multi-head\ self-attention]])
+
+    // Add 1
+    circle((5.35, 1.5), radius: 0.22, fill: white, stroke: 0.8pt)
+    content((5.35, 1.5), text(size: 9pt)[$+$])
+    line((4.65, 1.5), (5.13, 1.5), mark: (end: ">"), stroke: 0.9pt + rgb("#333333"))
+
+    // Residual 1
+    line((1.7, 1.5), (1.7, 2.7), stroke: 0.9pt + rgb("#333333"))
+    line((1.7, 2.7), (5.35, 2.7), stroke: 0.9pt + rgb("#333333"))
+    line((5.35, 2.7), (5.35, 1.72), mark: (end: ">"), stroke: 0.9pt + rgb("#333333"))
+    content((3.52, 2.93), text(size: 7.2pt)[Residual connection])
+
+    // LayerNorm 1
+    line((5.57, 1.5), (6.05, 1.5), mark: (end: ">"), stroke: 0.9pt + rgb("#333333"))
+    rect((6.05, 0.95), (7.25, 2.05),
+      fill: rgb("#99E2DC"),
+      stroke: (paint: rgb("#2A7F78"), thickness: 0.8pt),
+      radius: 4pt)
+    content((6.65, 1.5), text(size: 7.5pt, weight: "bold")[Layer\ Norm])
+
+    // Parallel MLP
+    line((7.25, 1.5), (8.05, 1.5), mark: (end: ">"), stroke: 0.9pt + rgb("#333333"))
+    for k in range(5) {
+      let y = 0.92 + k * 0.26
+      rect((8.05, y), (9.6, y + 0.16),
+        fill: rgb("#C8D8E4"),
+        stroke: (paint: rgb("#5C7A91"), thickness: 0.5pt),
+        radius: 1pt)
+    }
+    content((8.825, 0.62), text(size: 7pt)[Parallel MLP])
+
+    // Add 2
+    circle((10.3, 1.5), radius: 0.22, fill: white, stroke: 0.8pt)
+    content((10.3, 1.5), text(size: 9pt)[$+$])
+    line((9.6, 1.5), (10.08, 1.5), mark: (end: ">"), stroke: 0.9pt + rgb("#333333"))
+
+    // Residual 2
+    line((7.65, 1.5), (7.65, 2.7), stroke: 0.9pt + rgb("#333333"))
+    line((7.65, 2.7), (10.3, 2.7), stroke: 0.9pt + rgb("#333333"))
+    line((10.3, 2.7), (10.3, 1.72), mark: (end: ">"), stroke: 0.9pt + rgb("#333333"))
+    content((8.97, 2.93), text(size: 7.2pt)[Residual connection])
+
+    // LayerNorm 2
+    line((10.52, 1.5), (11.0, 1.5), mark: (end: ">"), stroke: 0.9pt + rgb("#333333"))
+    rect((11.0, 0.95), (12.2, 2.05),
+      fill: rgb("#99E2DC"),
+      stroke: (paint: rgb("#2A7F78"), thickness: 0.8pt),
+      radius: 4pt)
+    content((11.6, 1.5), text(size: 7.5pt, weight: "bold")[Layer\ Norm])
+
+    // Output
+    line((12.2, 1.5), (13.05, 1.5), mark: (end: ">"), stroke: 0.9pt + rgb("#333333"))
+    rect((13.05, 1.0), (14.0, 2.0), fill: rgb("#FFFFFF"), stroke: 0.8pt)
+    content((13.525, 0.7), text(size: 7.5pt)[Output])
+  }),
+  caption: [Forward pass through a single Transformer layer: data flows from left to right through Multi-head self-attention, residual additions, LayerNorm, and the parallel MLP.]
+)
+
+In backpropagation, the gradient flows in the opposite direction (right → left). The residual connections provide a direct path for the gradient to flow back through the network and is kept unchanged, which helps mitigate the vanishing gradient problem and allows for more effective training of deep Transformer models.
+
+#figure(
+  canvas(length: 0.95cm, {
+    import draw: *
+
+    content((0.6, 3.65), anchor: "west", [*2. Backpropagation (gradient flows right → left)*])
+
+    // Container
+    rect((1.3, 0.35), (12.7, 3.25),
+      fill: rgb("#F4F6F8"),
+      stroke: (paint: rgb("#90A4AE"), thickness: 0.8pt),
+      radius: 6pt)
+
+    // Faded blocks (same layout as forward pass)
+    rect((0.0, 1.0), (0.95, 2.0), fill: rgb("#FFFFFF"), stroke: 0.6pt + rgb("#999999"))
+    content((0.475, 0.7), text(size: 7.5pt, fill: rgb("#555555"))[Input])
+
+    rect((2.25, 0.95), (4.65, 2.05),
+      fill: rgb("#F0C5B4"),
+      stroke: (paint: rgb("#B87A62"), thickness: 0.6pt),
+      radius: 5pt)
+    content((3.45, 1.5), align(center)[#text(size: 8pt)[Multi-head\ self-attention]])
+
+    circle((5.35, 1.5), radius: 0.22, fill: white, stroke: 0.6pt + rgb("#888888"))
+    content((5.35, 1.5), text(size: 9pt)[$+$])
+
+    rect((6.05, 0.95), (7.25, 2.05),
+      fill: rgb("#CBEFEA"),
+      stroke: (paint: rgb("#6BA8A2"), thickness: 0.6pt),
+      radius: 4pt)
+    content((6.65, 1.5), text(size: 7.5pt)[Layer\ Norm])
+
+    for k in range(5) {
+      let y = 0.92 + k * 0.26
+      rect((8.05, y), (9.6, y + 0.16),
+        fill: rgb("#DDE6EE"),
+        stroke: (paint: rgb("#8EA4B5"), thickness: 0.5pt),
+        radius: 1pt)
+    }
+    content((8.825, 0.62), text(size: 7pt, fill: rgb("#555555"))[Parallel MLP])
+
+    circle((10.3, 1.5), radius: 0.22, fill: white, stroke: 0.6pt + rgb("#888888"))
+    content((10.3, 1.5), text(size: 9pt)[$+$])
+
+    rect((11.0, 0.95), (12.2, 2.05),
+      fill: rgb("#CBEFEA"),
+      stroke: (paint: rgb("#6BA8A2"), thickness: 0.6pt),
+      radius: 4pt)
+    content((11.6, 1.5), text(size: 7.5pt)[Layer\ Norm])
+
+    rect((13.05, 1.0), (14.0, 2.0), fill: rgb("#FFFFFF"), stroke: 0.6pt + rgb("#999999"))
+    content((13.525, 0.7), text(size: 7.5pt, fill: rgb("#555555"))[Output])
+
+    // --- Red Backpropagation Flow Line (right -> left) ---
+    let bp = rgb("#C62828")
+    let bp_stroke = (paint: bp, thickness: 1.3pt, dash: "dashed")
+
+    // Main backward path
+    line((13.05, 1.5), (12.2, 1.5), mark: (end: ">"), stroke: bp_stroke)
+    line((11.0, 1.5), (10.52, 1.5), mark: (end: ">"), stroke: bp_stroke)
+    line((10.08, 1.5), (9.6, 1.5), mark: (end: ">"), stroke: bp_stroke)
+    line((8.05, 1.5), (7.25, 1.5), mark: (end: ">"), stroke: bp_stroke)
+    line((6.05, 1.5), (5.57, 1.5), mark: (end: ">"), stroke: bp_stroke)
+    line((5.13, 1.5), (4.65, 1.5), mark: (end: ">"), stroke: bp_stroke)
+    line((2.25, 1.5), (0.95, 1.5), mark: (end: ">"), stroke: bp_stroke)
+
+    // Residual shortcut 2 (gradient highway)
+    line((10.3, 1.72), (10.3, 2.7), stroke: bp_stroke)
+    line((10.3, 2.7), (7.65, 2.7), mark: (end: ">"), stroke: bp_stroke)
+    line((7.65, 2.7), (7.65, 1.5), stroke: bp_stroke)
+    content((8.97, 2.95), text(size: 7pt, fill: bp)[*Unchanged gradient highway*])
+
+    // Residual shortcut 1 (gradient highway)
+    line((5.35, 1.72), (5.35, 2.7), stroke: bp_stroke)
+    line((5.35, 2.7), (1.7, 2.7), mark: (end: ">"), stroke: bp_stroke)
+    line((1.7, 2.7), (1.7, 1.5), stroke: bp_stroke)
+    content((3.52, 2.95), text(size: 7pt, fill: bp)[*Unchanged gradient highway*])
+  }),
+  caption: [Backpropagation through the Transformer layer (dashed red line): gradients flow from right to left. The residual connections act as direct highways, letting gradients bypass each sub-block without vanishing.]
+)
