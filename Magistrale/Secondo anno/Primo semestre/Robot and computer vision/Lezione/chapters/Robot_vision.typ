@@ -4485,9 +4485,7 @@ The main characteristics are:
 - *Global localization:* they can estimate the robot pose even when its
   initial position is unknown. Some variants can also address the
   kidnapped robot problem.
-
-The chapter presents two approaches:
-
+  
 *Monte Carlo Localization (MCL)* is a non-parametric approach and is arguably one of the most widely used localization algorithms.
 
 It represents the robot belief through a set of weighted particles, each corresponding to a possible robot pose.
